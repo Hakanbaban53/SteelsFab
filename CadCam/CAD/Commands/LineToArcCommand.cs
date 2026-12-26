@@ -91,8 +91,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public void DrawArcFromLines(double accuracy)
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
-            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine);
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Line)];
+            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(drawObject3 => drawObject3.ObjectType == CommonEnums.EShape.PolyLine);
             foreach (List<IDrawObject> item in from idrawObject_0 in source
                                                select PolyLineTool.GetLines(idrawObject_0.ShapeParam.Points) into list_0
                                                where list_0.Count > 0

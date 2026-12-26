@@ -104,20 +104,20 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void Scale(double xFactor, double yFactor)
         {
-            double double_ = FixedBoundingRectangle.X * xFactor;
-            double double_2 = FixedBoundingRectangle.Y * yFactor;
-            double double_3 = FixedBoundingRectangle.Width * xFactor;
-            double double_4 = FixedBoundingRectangle.Height * yFactor;
-            FixedBoundingRectangle = new RectangleF(double_, double_2, double_3, double_4);
+            double value6 = FixedBoundingRectangle.X * xFactor;
+            double value7 = FixedBoundingRectangle.Y * yFactor;
+            double value8 = FixedBoundingRectangle.Width * xFactor;
+            double value9 = FixedBoundingRectangle.Height * yFactor;
+            FixedBoundingRectangle = new RectangleF(value6, value7, value8, value9);
             DisplayBoundingRectangle.ShapeParam.Points = [.. DisplayBoundingRectangle.ShapeParam.Points.Select(pt => PointHelper.GetScaledPoint(pt, xFactor, yFactor))];
         }
 
         public void Scale(UnitPoint refPoint, double xFactor, double yFactor)
         {
             UnitPoint scaledPoint = PointHelper.GetScaledPoint(refPoint, new UnitPoint(FixedBoundingRectangle.Location), xFactor, yFactor);
-            double double_ = FixedBoundingRectangle.Width * xFactor;
-            double double_2 = FixedBoundingRectangle.Height * yFactor;
-            FixedBoundingRectangle = new RectangleF(scaledPoint.XWhole, scaledPoint.YWhole, double_, double_2);
+            double value6 = FixedBoundingRectangle.Width * xFactor;
+            double value7 = FixedBoundingRectangle.Height * yFactor;
+            FixedBoundingRectangle = new RectangleF(scaledPoint.XWhole, scaledPoint.YWhole, value6, value7);
             DisplayBoundingRectangle.ShapeParam.Points = [.. DisplayBoundingRectangle.ShapeParam.Points.Select(pt => PointHelper.GetScaledPoint(refPoint, pt, xFactor, yFactor))];
         }
 
@@ -165,9 +165,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private void MoveFixedBoundingRectangle(UnitPoint offset)
         {
-            double double_ = FixedBoundingRectangle.X + offset.X;
-            double double_2 = FixedBoundingRectangle.Y + offset.Y;
-            FixedBoundingRectangle = new RectangleF(double_, double_2, FixedBoundingRectangle.Width, FixedBoundingRectangle.Height);
+            double value6 = FixedBoundingRectangle.X + offset.X;
+            double value7 = FixedBoundingRectangle.Y + offset.Y;
+            FixedBoundingRectangle = new RectangleF(value6, value7, FixedBoundingRectangle.Width, FixedBoundingRectangle.Height);
             SetDirty(isDirty: true);
         }
 

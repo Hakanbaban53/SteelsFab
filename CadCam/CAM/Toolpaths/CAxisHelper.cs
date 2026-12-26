@@ -698,8 +698,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item, firstDrawObjects, bool_0: false);
-                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(item, firstDrawObjects, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item, firstDrawObjects, flag9: false);
+                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(item, firstDrawObjects, flag9: false);
                 if (drawObject != null && nextNonLoopShape != null && drawObject.ShapeParam.Bevel != null && nextNonLoopShape.ShapeParam.Bevel != null)
                 {
                     if (item.ObjectType == CommonEnums.EShape.Line)
@@ -906,11 +906,11 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         public static bool CalculateCAxisForLeadPointV2(LeadPoint leadPoint, BevelCuttingType bevelCuttingType0, bool isOuterShape, bool hasPartialBevel, bool bool4, bool bool5 = false)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
-            List<IDrawObject> list_ = leadPoint.DrawObjects.CloneWithSameId();
-            ShapeHelper.ReverseShapes(ref list_);
+            List<IDrawObject> drawObjects = leadPoint.DrawObjects.CloneWithSameId();
+            ShapeHelper.ReverseShapes(ref drawObjects);
             bool result = false;
             bool isReversed = false;
-            List<IDrawObject> collection = CalculateCAxis(list_, bevelCuttingType0, isOuterShape, leadPoint.LeadCuttingDirection.ManualCuttingDirection, ref isReversed, hasPartialBevel, bool4);
+            List<IDrawObject> collection = CalculateCAxis(drawObjects, bevelCuttingType0, isOuterShape, leadPoint.LeadCuttingDirection.ManualCuttingDirection, ref isReversed, hasPartialBevel, bool4);
             SetCAxisStatus(bool2: false);
             if (!isReversed)
             {
@@ -1637,8 +1637,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             for (int num2 = 0; num2 < otherDrawObjects.Count; num2++)
             {
-                IDrawObject gparam_ = otherDrawObjects[num2];
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, drawObjects, IsSameEdge);
+                IDrawObject drawObject2 = otherDrawObjects[num2];
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(drawObject2, drawObjects, IsSameEdge);
                 if (tuple != null)
                 {
                     otherDrawObjects[num2] = tuple.Item2;
@@ -1685,9 +1685,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 foreach (List<IDrawObject> thirdDrawObjects in loops)
                 {
-                    IDrawObject idrawObject_ = thirdDrawObjects.First();
+                    IDrawObject drawObject4 = thirdDrawObjects.First();
                     IDrawObject thirdDrawObject = thirdDrawObjects.Last();
-                    List<int> otherConnectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(idrawObject_, otherDrawObjects);
+                    List<int> otherConnectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(drawObject4, otherDrawObjects);
                     if (otherConnectedShapeIndices.IsNullOrEmpty())
                     {
                         otherConnectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(thirdDrawObject, otherDrawObjects);
@@ -1910,9 +1910,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         break;
                     }
-                    IDrawObject idrawObject_ = fourthDrawObjects[j];
+                    IDrawObject drawObject2 = fourthDrawObjects[j];
                     IDrawObject secondDrawObject = fourthDrawObjects[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(idrawObject_, secondDrawObject, bool0: false, bool1: true))
+                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, bool0: false, bool1: true))
                     {
                         List<IDrawObject> list5 = [.. fourthDrawObjects.Skip(nextIndex)];
                         list5.ForEach(item3 =>

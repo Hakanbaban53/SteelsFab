@@ -179,9 +179,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else if (!splineParameter.ControlPoints.IsNullOrEmpty())
                     {
-                        UnitPoint unitPoint_ = splineParameter.ControlPoints.ElementAtOrDefault(splineParameter.ControlPoints.Count - 2);
-                        Length.SetValue(PointHelper.Distance(unitPoint_, mousePoint));
-                        Angle.SetValue(LineHelper.LineAngle(unitPoint_, mousePoint));
+                        UnitPoint firstUnitPoint = splineParameter.ControlPoints.ElementAtOrDefault(splineParameter.ControlPoints.Count - 2);
+                        Length.SetValue(PointHelper.Distance(firstUnitPoint, mousePoint));
+                        Angle.SetValue(LineHelper.LineAngle(firstUnitPoint, mousePoint));
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.None:

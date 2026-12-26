@@ -29,10 +29,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        internal LinearDimensionCommand(bool bool_5, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
+        internal LinearDimensionCommand(bool isEditMode, CompositeDimensionTool? compositeDimensionTool, DrawingProperties form)
         {
-            IsEditMode = bool_5;
-            ExistingObject = dimensionToolV7_1;
+            IsEditMode = isEditMode;
+            ExistingObject = compositeDimensionTool;
             PropertyDialog = form;
             CaptureSnapPoint = true;
             isTypeAutomatic = true;
@@ -143,8 +143,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 secondPoint = secondPick.Point;
                 CommonEnums.DimensionType? onlyAxis = OnlyAxis(firstPoint, secondPoint);
                 isTypeAutomatic &= onlyAxis == null;
-                CommonEnums.DimensionType dimensionType_ = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
-                ShowNewDimension(dimensionType_, mousePoint);
+                CommonEnums.DimensionType dimensionType = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
+                ShowNewDimension(dimensionType, mousePoint);
             }
         }
 
@@ -370,15 +370,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             return result;
         }
 
-        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private static void RememberSteps(CompositeDimensionTool compositeDimensionTool, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter horizontalDimensionParameter)
+            if (compositeDimensionTool.ShapeParam is HorizontalDimensionParameter horizontalDimensionParameter)
             {
                 horizontalDimensionParameter.Step1point = mousePoint;
                 horizontalDimensionParameter.Step2point = firstUnitPoint;
                 horizontalDimensionParameter.Step3point = secondUnitPoint;
             }
-            else if (dimensionToolV7_1.ShapeParam is VerticalDimensionParameter verticalDimensionParameter)
+            else if (compositeDimensionTool.ShapeParam is VerticalDimensionParameter verticalDimensionParameter)
             {
                 verticalDimensionParameter.Step1point = mousePoint;
                 verticalDimensionParameter.Step2point = firstUnitPoint;

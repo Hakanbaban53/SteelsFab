@@ -139,12 +139,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Line)
                 {
                     LineParameter lineParameter = (LineParameter)item.ShapeParam;
-                    double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole;
-                    double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : lineParameter.StartPoint.YWhole;
-                    double double_3 = ParameterHelper.IsValidValue(Xe) ? Xe : lineParameter.EndPoint.XWhole;
-                    double double_4 = ParameterHelper.IsValidValue(Ye) ? Ye : lineParameter.EndPoint.YWhole;
-                    lineParameter.StartPoint = new UnitPoint(double_, double_2);
-                    lineParameter.EndPoint = new UnitPoint(double_3, double_4);
+                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : lineParameter.StartPoint.XWhole;
+                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : lineParameter.StartPoint.YWhole;
+                    double value8 = ParameterHelper.IsValidValue(Xe) ? Xe : lineParameter.EndPoint.XWhole;
+                    double value9 = ParameterHelper.IsValidValue(Ye) ? Ye : lineParameter.EndPoint.YWhole;
+                    lineParameter.StartPoint = new UnitPoint(value6, value7);
+                    lineParameter.EndPoint = new UnitPoint(value8, value9);
                     if (ParameterHelper.IsValidValue(Angle))
                     {
                         lineParameter.Angle = Angle;

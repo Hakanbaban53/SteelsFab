@@ -8,15 +8,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class CommonDimensionHelper
     {
-        private const double double_0 = 2.5;
+        private const double value = 2.5;
 
         public const double ArrowAngle = 30.0;
 
-        private const double double_1 = 10.0;
+        private const double value2 = 10.0;
 
-        private const double double_2 = 10.0;
+        private const double value3 = 10.0;
 
-        private const double double_3 = 5.0;
+        private const double value4 = 5.0;
 
         public static bool GetMousePointDirection(LineTool line, UnitPoint unitPoint)
         {
@@ -99,15 +99,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static LineTool GetArrowLine(UnitPoint unitPoint, double angle, double arrowAngle, double num)
         {
             UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(angle + arrowAngle), num, bool0: false);
-            LineParameter lineParameter_ = new(unitPoint, p);
-            return LineTool.GetLine(lineParameter_);
+            LineParameter lineParameter = new(unitPoint, p);
+            return LineTool.GetLine(lineParameter);
         }
 
         public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double offsetBy, CommonEnums.DimensionType dimensionType0)
         {
             UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, num, offsetBy, dimensionType0);
-            LineParameter lineParameter_ = new(firstUnitPoint, dimensionLineEP);
-            return LineTool.GetLine(lineParameter_);
+            LineParameter lineParameter = new(firstUnitPoint, dimensionLineEP);
+            return LineTool.GetLine(lineParameter);
         }
 
         public static ConnectingLineDetails GetConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -133,23 +133,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double GetDimensionTextSize()
         {
-            double num = double_1 * CommonConstants.MMScan;
+            double num = value2 * CommonConstants.MMScan;
             return DipHelper.PtToDip(num);
         }
 
         public static double GetDimensionArrowLength()
         {
-            return double_0 * CommonConstants.MMScan;
+            return value * CommonConstants.MMScan;
         }
 
         public static double GetConnectingLineMinLength()
         {
-            return double_2 * CommonConstants.MMScan;
+            return value3 * CommonConstants.MMScan;
         }
 
         public static double GetDimensionTextGuideLineLength()
         {
-            return double_3 * CommonConstants.MMScan;
+            return value4 * CommonConstants.MMScan;
         }
 
     }

@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        private PolygonTool(PolygonParameter polygonParameter_0)
+        private PolygonTool(PolygonParameter polygonParameter)
         {
-            ShapeParam = new PolygonParameter(polygonParameter_0);
+            ShapeParam = new PolygonParameter(polygonParameter);
         }
 
         public static PolygonTool GetPolygon(PolygonParameter polygonParameter0)
@@ -171,14 +171,14 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             PolyLine polyLine = new("0", OperationMode.ToColorCode());
             int num = PolygonParam.Points.Length - 1;
-            Vertex vertex_;
+            Vertex vertex;
             for (int i = 0; i < num; i++)
             {
-                vertex_ = new Vertex(PolygonParam.Points[i].XWhole, PolygonParam.Points[i].YWhole, "0");
-                polyLine.AddVertex(vertex_);
+                vertex = new Vertex(PolygonParam.Points[i].XWhole, PolygonParam.Points[i].YWhole, "0");
+                polyLine.AddVertex(vertex);
             }
-            vertex_ = new Vertex(PolygonParam.Points[0].XWhole, PolygonParam.Points[0].YWhole, "0");
-            polyLine.AddVertex(vertex_);
+            vertex = new Vertex(PolygonParam.Points[0].XWhole, PolygonParam.Points[0].YWhole, "0");
+            polyLine.AddVertex(vertex);
             return polyLine;
         }
 
@@ -277,12 +277,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(PolygonParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), PolygonParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(PolygonParam.Points.Min(point4 => point4.XWhole), PolygonParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(PolygonParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), PolygonParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(PolygonParam.Points.Max(point4 => point4.XWhole), PolygonParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -321,9 +321,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (int i = 0; i < unitPoints.Count; i++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
-                    UnitPoint unitPoint_ = unitPoints[i];
+                    UnitPoint firstUnitPoint = unitPoints[i];
                     UnitPoint secondUnitPoint = unitPoints[nextIndex];
-                    UnitPoint thirdUnitPoint = LineHelper.LineMidpoint(unitPoint_, secondUnitPoint);
+                    UnitPoint thirdUnitPoint = LineHelper.LineMidpoint(firstUnitPoint, secondUnitPoint);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
                         list.Add(new MidPointSnapPoint(this, thirdUnitPoint));
@@ -379,9 +379,9 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < unitPoints.Count; i++)
             {
                 int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
-                UnitPoint unitPoint_ = unitPoints[i];
+                UnitPoint firstUnitPoint = unitPoints[i];
                 UnitPoint secondUnitPoint = unitPoints[nextIndex];
-                UnitPoint otherUnitPoint = LineHelper.LineMidpoint(unitPoint_, secondUnitPoint);
+                UnitPoint otherUnitPoint = LineHelper.LineMidpoint(firstUnitPoint, secondUnitPoint);
                 list.Add(new VertexSnapPoint(this, otherUnitPoint));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);

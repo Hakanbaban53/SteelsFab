@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         private const int HeaderProbeBytes = 64 * 1024;
         private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252) ?? Encoding.Latin1;
 
-        private readonly List<string> list_0 = [];
+        private readonly List<string> texts = [];
         // Retain the common groups even when an entity-specific reader has no use for them.
         private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = [];
         private EntityDisplayAttributes? currentEntityAttributes;
@@ -26,30 +26,30 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public Document D { get; } = new();
 
-        private bool bool_0;
+        private bool flag2;
 
-        private readonly int int_0 = 100000;
+        private readonly int number2 = 100000;
 
-        private int int_1;
+        private int number3;
 
-        private Stream? stream_0;
+        private Stream? stream2;
 
         private TextReader? textReader;
         private bool leaveOpen;
         private CancellationToken readCancellation;
 
-        private int int_2;
+        private int number4;
 
 
-        public int FileLineNumber => ((int_1 - 1) * int_0) + CurrentLineNumber;
+        public int FileLineNumber => ((number3 - 1) * number2) + CurrentLineNumber;
 
         public int CurrentLineNumber
         {
-            get => int_2;
+            get => number4;
             set
             {
                 readCancellation.ThrowIfCancellationRequested();
-                int_2 = value;
+                number4 = value;
             }
         }
 
@@ -60,37 +60,37 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public string ReadCurrentLineUntrimmed()
         {
-            if (CurrentLineNumber >= list_0.Count)
+            if (CurrentLineNumber >= texts.Count)
             {
-                CurrentLineNumber -= list_0.Count;
-                if (bool_0 || !ReadLines())
+                CurrentLineNumber -= texts.Count;
+                if (flag2 || !ReadLines())
                 {
                     throw new InvalidDataException("The DXF file ended before its EOF marker.");
                 }
             }
-            return list_0[CurrentLineNumber];
+            return texts[CurrentLineNumber];
         }
 
         public string ReadNextLine()
         {
             int num = CurrentLineNumber + 1;
-            if (num >= list_0.Count)
+            if (num >= texts.Count)
             {
-                CurrentLineNumber = list_0.Count - CurrentLineNumber - 1;
-                string item = list_0[^1];
-                if (bool_0 || !ReadLines())
+                CurrentLineNumber = texts.Count - CurrentLineNumber - 1;
+                string item = texts[^1];
+                if (flag2 || !ReadLines())
                 {
                     throw new InvalidDataException("The DXF file ended before its EOF marker.");
                 }
                 if (CurrentLineNumber == 0)
                 {
-                    list_0.Insert(0, item);
+                    texts.Insert(0, item);
                     entityAttributeOffset = 1;
                 }
             }
-            return CurrentLineNumber + 1 >= list_0.Count
+            return CurrentLineNumber + 1 >= texts.Count
                 ? throw new InvalidDataException("The DXF file ended before its EOF marker.")
-                : list_0[CurrentLineNumber + 1];
+                : texts[CurrentLineNumber + 1];
         }
 
         internal EntityDisplayAttributes? CurrentEntityAttributes =>
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             readCancellation = cancellationToken;
             readCancellation.ThrowIfCancellationRequested();
-            stream_0 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            stream2 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             _ = ReadLines();
         }
 
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             ArgumentNullException.ThrowIfNull(stream);
 
-            using Reader reader = new() { stream_0 = stream, leaveOpen = true, readCancellation = cancellationToken };
+            using Reader reader = new() { stream2 = stream, leaveOpen = true, readCancellation = cancellationToken };
             _ = reader.ReadLines();
             bool valid = reader.ReadDrawing();
             cancellationToken.ThrowIfCancellationRequested();
@@ -118,15 +118,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public bool ReadLines()
         {
             readCancellation.ThrowIfCancellationRequested();
-            if (bool_0)
+            if (flag2)
             {
                 return false;
             }
-            textReader ??= OpenGroupReader(stream_0 ?? throw new InvalidOperationException());
-            list_0.Clear();
+            textReader ??= OpenGroupReader(stream2 ?? throw new InvalidOperationException());
+            texts.Clear();
             entityAttributes.Clear();
             entityAttributeOffset = 0;
-            while (list_0.Count < int_0)
+            while (texts.Count < number2)
             {
                 readCancellation.ThrowIfCancellationRequested();
                 string? code = textReader.ReadLine();
@@ -148,19 +148,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
 
                 CaptureEntityAttributes(code.AsSpan().Trim(), value.AsSpan().Trim());
-                list_0.Add(code);
-                list_0.Add(value);
+                texts.Add(code);
+                texts.Add(value);
             }
-            if (list_0.Count < int_0)
+            if (texts.Count < number2)
             {
                 CloseFile();
             }
 
-            if (list_0.Count > 0)
+            if (texts.Count > 0)
             {
-                int_1++;
+                number3++;
             }
-            return list_0.Count > 0;
+            return texts.Count > 0;
         }
 
         private void CaptureEntityAttributes(ReadOnlySpan<char> code, ReadOnlySpan<char> value)
@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 case "0":
                     currentEntityAttributes = new EntityDisplayAttributes();
-                    entityAttributes.Add(list_0.Count, currentEntityAttributes);
+                    entityAttributes.Add(texts.Count, currentEntityAttributes);
                     readingProductionRole = false;
                     break;
                 case "8" when currentEntityAttributes != null:
@@ -346,11 +346,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public void CloseFile()
         {
-            bool_0 = true;
+            flag2 = true;
             TextReader? groupReader = textReader;
-            Stream? input = stream_0;
+            Stream? input = stream2;
             textReader = null;
-            stream_0 = null;
+            stream2 = null;
             try
             {
                 groupReader?.Dispose();
@@ -540,7 +540,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 return;
             }
-            char[] char_ = [':', ','];
+            char[] symbols = [':', ','];
             try
             {
                 string[] array = string1.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
@@ -550,7 +550,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 0)
                 {
-                    string[]? array2 = Method2(array[0], char_);
+                    string[]? array2 = Method2(array[0], symbols);
                     if (array2?.Length >= 3)
                     {
                         float x = ReadSingle(array2[1]);
@@ -560,7 +560,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 1)
                 {
-                    string[]? array3 = Method2(array[1], char_);
+                    string[]? array3 = Method2(array[1], symbols);
                     if (array3?.Length >= 3)
                     {
                         float x2 = ReadSingle(array3[1]);
@@ -570,7 +570,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 2)
                 {
-                    string[]? array4 = Method2(array[2], char_);
+                    string[]? array4 = Method2(array[2], symbols);
                     if (array4?.Length >= 3)
                     {
                         float x3 = ReadSingle(array4[1]);
@@ -585,9 +585,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static string[]? Method2(string string_1, char[] char_0)
+        private static string[]? Method2(string text6, char[] symbols)
         {
-            return !string.IsNullOrEmpty(string_1) ? string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries) : null;
+            return !string.IsNullOrEmpty(text6) ? text6.Split(symbols, StringSplitOptions.RemoveEmptyEntries) : null;
         }
 
         public void Dispose()

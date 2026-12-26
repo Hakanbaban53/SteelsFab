@@ -44,12 +44,12 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             if (unitPoints != null && unitPoints.Count >= 3)
             {
                 int num = unitPoints.Count - 1;
-                List<int> list_1 = [0, num];
-                Smethod0(unitPoints, 0, num, simplifyTolerance, ref list_1);
+                List<int> numbers = [0, num];
+                Smethod0(unitPoints, 0, num, simplifyTolerance, ref numbers);
                 List<UnitPoint> list = [];
-                list_1.Sort();
+                numbers.Sort();
                 {
-                    foreach (int item in list_1)
+                    foreach (int item in numbers)
                     {
                         list.Add(unitPoints[item]);
                     }
@@ -59,13 +59,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return unitPoints;
         }
 
-        private static void Smethod0(List<UnitPoint> unitPoints, int int_0, int int_1, double simplifyTolerance, ref List<int> list_1)
+        private static void Smethod0(List<UnitPoint> unitPoints, int index3, int index4, double simplifyTolerance, ref List<int> numbers)
         {
             double num = 0.0;
             int num2 = 0;
-            for (int i = int_0; i < int_1; i++)
+            for (int i = index3; i < index4; i++)
             {
-                double num3 = Smethod1(unitPoints[int_0], unitPoints[int_1], unitPoints[i]);
+                double num3 = Smethod1(unitPoints[index3], unitPoints[index4], unitPoints[i]);
                 if (num3 > num)
                 {
                     num = num3;
@@ -74,9 +74,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             }
             if (num > simplifyTolerance && num2 != 0)
             {
-                list_1.Add(num2);
-                Smethod0(unitPoints, int_0, num2, simplifyTolerance, ref list_1);
-                Smethod0(unitPoints, num2, int_1, simplifyTolerance, ref list_1);
+                numbers.Add(num2);
+                Smethod0(unitPoints, index3, num2, simplifyTolerance, ref numbers);
+                Smethod0(unitPoints, num2, index4, simplifyTolerance, ref numbers);
             }
         }
 

@@ -45,26 +45,26 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            double double_ = (360.0 - _degree) % 360.0;
+            double degree = (360.0 - _degree) % 360.0;
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
             }
-            _ = RotationHelper.RotateShapeExtended(double_, _referencePoint, drawObject);
+            _ = RotationHelper.RotateShapeExtended(degree, _referencePoint, drawObject);
             if (canvas is CamCanvas wPFCamCanvas)
             {
                 if (_rotateLeadPoint)
                 {
                     if (drawObject is CAMShapeTool camshapeTool)
                     {
-                        _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool, double_, _referencePoint);
+                        _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool, degree, _referencePoint);
                     }
                 }
                 if (_rotateDimension)
                 {
-                    Method0(double_);
+                    Method0(degree);
                 }
             }
             drawObject.UpdateInRTreeDirect();
@@ -74,7 +74,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;

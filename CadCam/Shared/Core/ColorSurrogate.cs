@@ -10,19 +10,19 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(1)]
         public string? ColorValue { get; set; }
 
-        public static implicit operator ColorSurrogate(Color color_0)
+        public static implicit operator ColorSurrogate(Color color)
         {
             ColorSurrogate colorSurrogate = new()
             {
-                ColorValue = color_0.Name
+                ColorValue = color.Name
             };
             return colorSurrogate;
         }
 
-        public static implicit operator Color(ColorSurrogate colorSurrogate_0)
+        public static implicit operator Color(ColorSurrogate colorSurrogate)
         {
-            System.ArgumentNullException.ThrowIfNull(colorSurrogate_0);
-            return Color.FromName(colorSurrogate_0.ColorValue ?? throw new UnreachableException("ColorValue has no value."));
+            System.ArgumentNullException.ThrowIfNull(colorSurrogate);
+            return Color.FromName(colorSurrogate.ColorValue ?? throw new UnreachableException("ColorValue has no value."));
         }
 
         public Color ToColor()

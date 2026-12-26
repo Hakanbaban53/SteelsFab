@@ -28,10 +28,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
+        internal SmartDimensionCommand(bool isEditMode, CompositeDimensionTool? compositeDimensionTool, DrawingProperties form)
         {
-            IsEditMode = bool_5;
-            ExistingObject = dimensionToolV7_1;
+            IsEditMode = isEditMode;
+            ExistingObject = compositeDimensionTool;
             PropertyDialog = form;
             CaptureSnapPoint = true;
             isTypeAutomatic = false;
@@ -121,15 +121,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void MeasurePicked(UnitPoint mousePoint, IDrawObject idrawObject_2, IDrawObject? idrawObject_3)
+        private void MeasurePicked(UnitPoint mousePoint, IDrawObject drawObject2, IDrawObject? drawObject3)
         {
-            IDrawObject drawObject = idrawObject_3 ?? idrawObject_2;
-            pickedOwner = idrawObject_2;
-            pickedChild = idrawObject_3;
+            IDrawObject drawObject = drawObject3 ?? drawObject2;
+            pickedOwner = drawObject2;
+            pickedChild = drawObject3;
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Circle:
-                    ShowDiameterDimension(mousePoint, idrawObject_2, idrawObject_3);
+                    ShowDiameterDimension(mousePoint, drawObject2, drawObject3);
                     break;
                 case CommonEnums.EShape.Line:
                 case CommonEnums.EShape.Rectangle:
@@ -141,15 +141,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                         OrderBottomUp(ref firstPoint, ref secondPoint);
                         CommonEnums.DimensionType? onlyAxis = OnlyAxis(firstPoint, secondPoint);
                         isTypeAutomatic &= onlyAxis == null;
-                        CommonEnums.DimensionType dimensionType_ = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
-                        ShowLinearDimension(dimensionType_, mousePoint, idrawObject_2, idrawObject_3);
+                        CommonEnums.DimensionType dimensionType = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
+                        ShowLinearDimension(dimensionType, mousePoint, drawObject2, drawObject3);
                         break;
                     }
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
                 case CommonEnums.EShape.Curve:
-                    ShowRadiusDimension(mousePoint, idrawObject_2, idrawObject_3);
+                    ShowRadiusDimension(mousePoint, drawObject2, drawObject3);
                     break;
                 case CommonEnums.EShape.Ellipse or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
                     CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
@@ -446,13 +446,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private static void RememberTextPoint(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint)
+        private static void RememberTextPoint(CompositeDimensionTool compositeDimensionTool, UnitPoint unitPoint)
         {
-            if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter radiusDimensionParameter)
+            if (compositeDimensionTool.ShapeParam is RadiusDimensionParameter radiusDimensionParameter)
             {
                 radiusDimensionParameter.Step3point = unitPoint;
             }
-            if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter diameterDimensionParameter)
+            if (compositeDimensionTool.ShapeParam is DiameterDimensionParameter diameterDimensionParameter)
             {
                 diameterDimensionParameter.Step3point = unitPoint;
             }

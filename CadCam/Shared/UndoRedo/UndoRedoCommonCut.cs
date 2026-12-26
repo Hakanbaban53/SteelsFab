@@ -38,21 +38,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 if (canvas is CamCanvas camCanvas)
                 {
                     List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape =>
                     {
-                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint);
+                        camCanvas.ToolPath.MoveLeadPoint(camShape, unitPoint);
                     });
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape5 =>
                     {
-                        camshapeTool_0.CommoncutGroupId = _oldGroupId;
+                        camShape5.CommoncutGroupId = _oldGroupId;
                     });
-                    _commonObjectsConsider.ToList().ForEach(idrawObject_0 =>
+                    _commonObjectsConsider.ToList().ForEach(drawObject =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
-                    _commonObjectsIgnore.ToList().ForEach(idrawObject_0 =>
+                    _commonObjectsIgnore.ToList().ForEach(drawObject2 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        drawObject2.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
                 }
                 return true;
@@ -67,21 +67,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 if (canvas is CamCanvas camCanvas)
                 {
                     List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape =>
                     {
-                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, _offset);
+                        camCanvas.ToolPath.MoveLeadPoint(camShape, _offset);
                     });
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape5 =>
                     {
-                        camshapeTool_0.CommoncutGroupId = _newGroupId;
+                        camShape5.CommoncutGroupId = _newGroupId;
                     });
-                    _commonObjectsConsider.ToList().ForEach(idrawObject_0 =>
+                    _commonObjectsConsider.ToList().ForEach(drawObject =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
+                        drawObject.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                     });
-                    _commonObjectsIgnore.ToList().ForEach(idrawObject_0 =>
+                    _commonObjectsIgnore.ToList().ForEach(drawObject2 =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
+                        drawObject2.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
                     });
                 }
                 return true;

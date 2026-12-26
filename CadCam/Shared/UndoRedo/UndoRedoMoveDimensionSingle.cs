@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private CompositeDimensionTool? Method0(ICanvas canvas)
         {
-            return canvas.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(dimensionToolV7_0 => _shapeId.Contains(dimensionToolV7_0.Id, StringComparison.Ordinal));
+            return canvas.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(compositeDimensionTool => _shapeId.Contains(compositeDimensionTool.Id, StringComparison.Ordinal));
         }
 
     }

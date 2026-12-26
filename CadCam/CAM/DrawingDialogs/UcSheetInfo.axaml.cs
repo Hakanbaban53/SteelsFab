@@ -226,13 +226,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Method2(string path)
         {
-            if (SheetHelper.LoadSheet(path, out SheetInfo? sheetInfo_))
+            if (SheetHelper.LoadSheet(path, out SheetInfo? sheetInfo))
             {
-                System.Drawing.SizeF sheetSize = sheetInfo_.SheetSize;
-                int replicationCount = sheetInfo_.ReplicationCount;
+                System.Drawing.SizeF sheetSize = sheetInfo.SheetSize;
+                int replicationCount = sheetInfo.ReplicationCount;
                 SheetSize = new SizeF(sheetSize.Width, sheetSize.Height);
                 txtRepeatCount.Text = replicationCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                stockSheetInfo = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
+                stockSheetInfo = StockHelper.FindStockSheetInfo(sheetInfo.StockSheetId);
                 if (stockSheetInfo is StockUsedSheetInfo)
                 {
                     ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.UsedStockSheet"));
@@ -275,10 +275,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             SheetSize = new SizeF(num, sheetHeight);
             _ = new SheetInfo();
-            if (SheetHelper.LoadSheet(sheetName, out SheetInfo? sheetInfo_))
+            if (SheetHelper.LoadSheet(sheetName, out SheetInfo? sheetInfo))
             {
-                sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
-                _ = SheetHelper.SaveSheet(sheetInfo_);
+                sheetInfo.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
+                _ = SheetHelper.SaveSheet(sheetInfo);
                 if (camCanvas?.SelectedPanel == this)
                 {
                     camCanvas.ConfigurationSettings.SheetHeight = sheetHeight;

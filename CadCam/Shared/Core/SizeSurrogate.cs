@@ -11,19 +11,19 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(1)]
         public string? SizeString { get; set; }
 
-        public static implicit operator SizeSurrogate(SizeF sizeF_0)
+        public static implicit operator SizeSurrogate(SizeF sizeF)
         {
             SizeSurrogate sizeSurrogate = new()
             {
-                SizeString = sizeF_0.Width.ToString(CultureInfo.InvariantCulture) + ":" + sizeF_0.Height.ToString(CultureInfo.InvariantCulture)
+                SizeString = sizeF.Width.ToString(CultureInfo.InvariantCulture) + ":" + sizeF.Height.ToString(CultureInfo.InvariantCulture)
             };
             return sizeSurrogate;
         }
 
-        public static implicit operator SizeF(SizeSurrogate sizeSurrogate_0)
+        public static implicit operator SizeF(SizeSurrogate sizeSurrogate)
         {
-            System.ArgumentNullException.ThrowIfNull(sizeSurrogate_0);
-            string[] array = (sizeSurrogate_0.SizeString ?? throw new UnreachableException("SizeString has no value.")).Split(':');
+            System.ArgumentNullException.ThrowIfNull(sizeSurrogate);
+            string[] array = (sizeSurrogate.SizeString ?? throw new UnreachableException("SizeString has no value.")).Split(':');
             string s = array[0].Replace(',', '.');
             string s2 = array[1].Replace(',', '.');
             _ = float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out float result);

@@ -661,41 +661,41 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 }
                 UnitPoint[] polylinePoints = otherDrawObjects.First().GetPolylinePoints(isAllPoints: false);
                 UnitPoint unitPoint = polylinePoints[0];
-                UnitPoint unitPoint_ = polylinePoints[1];
+                UnitPoint secondUnitPoint = polylinePoints[1];
                 if (otherDrawObjects.Count > 1)
                 {
                     UnitPoint[] polylinePoints2 = otherDrawObjects[1].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints2.First().EqualsInPrecision4(unitPoint) || polylinePoints2.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints.Last();
-                        unitPoint_ = polylinePoints[^2];
+                        secondUnitPoint = polylinePoints[^2];
                     }
                 }
-                list.AddRange(CreateMicroJointArrowLines(unitPoint, unitPoint_));
+                list.AddRange(CreateMicroJointArrowLines(unitPoint, secondUnitPoint));
                 polylinePoints = otherDrawObjects.Last().GetPolylinePoints(isAllPoints: false);
                 unitPoint = polylinePoints.Last();
-                unitPoint_ = polylinePoints[^2];
+                secondUnitPoint = polylinePoints[^2];
                 if (otherDrawObjects.Count > 1)
                 {
                     UnitPoint[] polylinePoints3 = otherDrawObjects[^2].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints3.First().EqualsInPrecision4(unitPoint) || polylinePoints3.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints[0];
-                        unitPoint_ = polylinePoints[1];
+                        secondUnitPoint = polylinePoints[1];
                     }
                 }
-                list.AddRange(CreateMicroJointArrowLines(unitPoint, unitPoint_));
+                list.AddRange(CreateMicroJointArrowLines(unitPoint, secondUnitPoint));
             }
             return list;
         }
 
         private static IDrawObject[] CreateMicroJointArrowLines(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = 5.0 * CommonConstants.MMScan;
+            double length = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, num2 + num + Math.PI, double_, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(firstUnitPoint, num2 - num + Math.PI, double_, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, num2 + num + Math.PI, length, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(firstUnitPoint, num2 - num + Math.PI, length, roundToWhole: false);
             return [
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p)),
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p2)),

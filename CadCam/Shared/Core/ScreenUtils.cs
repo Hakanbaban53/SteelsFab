@@ -9,11 +9,11 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public static RectangleF GetRect(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
-            double double_2 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
-            double double_3 = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
-            double double_4 = Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole);
-            return GetRect(double_, double_2, double_3, double_4);
+            double value6 = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double value7 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
+            double value8 = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
+            double value9 = Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole);
+            return GetRect(value6, value7, value8, value9);
         }
 
         public static RectangleF GetRect(double double0, double double1, double double2, double double3)
@@ -161,11 +161,11 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static RectangleF GetRect(UnitPoint unitPoint, double firstRadius, double secondRadius)
         {
-            double double_2 = unitPoint.XWhole - firstRadius;
-            double double_3 = unitPoint.YWhole - secondRadius;
-            double double_4 = firstRadius * 2.0;
-            double double_5 = secondRadius * 2.0;
-            return GetRect(double_2, double_3, double_4, double_5);
+            double value6 = unitPoint.XWhole - firstRadius;
+            double value7 = unitPoint.YWhole - secondRadius;
+            double value8 = firstRadius * 2.0;
+            double value9 = secondRadius * 2.0;
+            return GetRect(value6, value7, value8, value9);
         }
 
         public static RectangleF GetRect(IReadOnlyList<UnitPoint> unitPoints)
@@ -203,23 +203,23 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal static Envelope Smethod_0(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
-            double double_2 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
-            double double_3 = Math.Max(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
-            double double_4 = Math.Max(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
-            return GetEnvelope(double_, double_2, double_3, double_4);
+            double value6 = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double value7 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
+            double value8 = Math.Max(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double value9 = Math.Max(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
+            return GetEnvelope(value6, value7, value8, value9);
         }
 
-        internal static Envelope Smethod1(UnitPoint unitPoint, double double_0, double double_1)
+        internal static Envelope Smethod1(UnitPoint unitPoint, double value6, double value7)
         {
-            double double_2 = unitPoint.XWhole - double_0;
-            double double_3 = unitPoint.YWhole - double_1;
-            double double_4 = unitPoint.XWhole + double_0;
-            double double_5 = unitPoint.YWhole + double_1;
-            return GetEnvelope(double_2, double_3, double_4, double_5);
+            double value8 = unitPoint.XWhole - value6;
+            double value9 = unitPoint.YWhole - value7;
+            double value10 = unitPoint.XWhole + value6;
+            double value11 = unitPoint.YWhole + value7;
+            return GetEnvelope(value8, value9, value10, value11);
         }
 
-        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
+        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
         {
             if (endAngle > 360.0)
             {
@@ -243,18 +243,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 flag3 = !(270.0 >= endAngle) || !(270.0 <= startAngle);
                 flag4 = !(360.0 >= endAngle) || !(360.0 <= startAngle);
             }
-            if (eArc3PDirection_0 == CommonEnums.EArc3PDirection.kCW)
+            if (eArc3PDirection == CommonEnums.EArc3PDirection.kCW)
             {
                 flag = !flag;
                 flag2 = !flag2;
                 flag3 = !flag3;
                 flag4 = !flag4;
             }
-            double double_3 = flag4 ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
-            double double_4 = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
-            double double_5 = flag2 ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
-            double double_6 = flag3 ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
-            return GetEnvelope(double_5, double_6, double_3, double_4);
+            double value6 = flag4 ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
+            double value7 = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
+            double value8 = flag2 ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
+            double value9 = flag3 ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
+            return GetEnvelope(value8, value9, value6, value7);
         }
 
         internal static Envelope GetEnvelope(CurveParameter curveParam)

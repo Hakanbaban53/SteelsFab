@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal sealed class HashManager
     {
-        private const ulong ulong_0 = 123456789uL;
+        private const ulong seed = 123456789uL;
 
         public static HashManager Instance { get; }
 
@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private HashManager()
         {
-            Hash = xxHashFactory.Instance.Create(new xxHashConfig { HashSizeInBits = 32, Seed = ulong_0 });
+            Hash = xxHashFactory.Instance.Create(new xxHashConfig { HashSizeInBits = 32, Seed = seed });
         }
 
         public string Compute(string uniqueId)

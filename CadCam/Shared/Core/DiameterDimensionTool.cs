@@ -111,9 +111,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 IDrawObject? childDrawingObject = ShapeHelper.GetChildDrawingObject(DiameterDimensionParameter.PointOnTargetObject, drawingObjectToMeasure);
                 DiameterDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, childDrawingObject);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
     }

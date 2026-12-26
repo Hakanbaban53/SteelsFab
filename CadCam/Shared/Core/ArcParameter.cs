@@ -100,8 +100,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             get
             {
-                double double_ = StartAngle + (SweepAngle / 2.0);
-                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(double_));
+                double value6 = StartAngle + (SweepAngle / 2.0);
+                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(value6));
             }
         }
 

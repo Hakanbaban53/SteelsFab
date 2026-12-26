@@ -22,9 +22,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => -1;
 
-        private TextMarkTool(TextMarkParameters textMarkParameters_0)
+        private TextMarkTool(TextMarkParameters textMarkParameters)
         {
-            ShapeParam = textMarkParameters_0;
+            ShapeParam = textMarkParameters;
         }
 
         public static TextMarkTool GetTextmarkShape(TextMarkParameters textMarkParameters0)

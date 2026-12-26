@@ -27,9 +27,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        private MTextTool(MTextParameter mtextParameter_0)
+        private MTextTool(MTextParameter mTextParameter)
         {
-            ShapeParam = new MTextParameter(mtextParameter_0);
+            ShapeParam = new MTextParameter(mTextParameter);
         }
 
         public static MTextTool GetMText(MTextParameter mtextParameter0)
@@ -108,12 +108,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(MTextParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), MTextParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(MTextParam.Points.Min(point4 => point4.XWhole), MTextParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(MTextParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), MTextParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(MTextParam.Points.Max(point4 => point4.XWhole), MTextParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)

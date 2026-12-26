@@ -176,10 +176,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             StockUsedSheetInfo? oldStockUsedSheetInfo = dummyUsedSheetInfo.OldStockUsedSheetInfo;
             List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo.LatestStockUsedSheetInfos;
             List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo.ReusableCloseShapes;
-            List<UsedPortionTool>? list_ = null;
+            List<UsedPortionTool>? usedPortions = null;
             if (oldStockUsedSheetInfo != null)
             {
-                list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
+                usedPortions = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
             }
             foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
             {
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         }
                     }
                 }
-                List<UsedPortionTool>? overlappingUsedPortions = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list_);
+                List<UsedPortionTool>? overlappingUsedPortions = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), usedPortions);
                 if (!overlappingUsedPortions.IsNullOrEmpty())
                 {
                     region.UsedPortions.AddRange(overlappingUsedPortions);

@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
+            Method_1(isEnabled2: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -205,12 +205,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void Method_1(bool bool_1)
+        private void Method_1(bool isEnabled2)
         {
-            txtCenterPointX.IsEnabled = bool_1;
-            txtCenterPointY.IsEnabled = bool_1;
-            txtXRadius.IsEnabled = bool_1;
-            txtYRadius.IsEnabled = bool_1;
+            txtCenterPointX.IsEnabled = isEnabled2;
+            txtCenterPointY.IsEnabled = isEnabled2;
+            txtXRadius.IsEnabled = isEnabled2;
+            txtYRadius.IsEnabled = isEnabled2;
         }
     }
 }

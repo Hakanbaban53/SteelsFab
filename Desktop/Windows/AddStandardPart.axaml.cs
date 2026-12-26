@@ -30,7 +30,7 @@ namespace SteelsFab.Desktop.Windows
         internal event Action? Finished;
         internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> ShowMessage { get; set; } = null!;
 
-        private readonly string string_0 = null!;
+        private readonly string filePath = null!;
         private StandardPartLibHelper.PartLibShape? SelectedPart { get; }
         private List<IDrawObject>? previewShapes;
         private Bitmap? preview;
@@ -47,7 +47,7 @@ namespace SteelsFab.Desktop.Windows
 
         public AddStandardPart(string file) : this()
         {
-            string_0 = file;
+            filePath = file;
             SelectedPart = StandardPartLibHelper.DeserializePart(file)!;
             string directory = ApplicationPaths.StandardPartImagesDirectory;
             if (!Directory.Exists(directory))
@@ -225,7 +225,7 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            if (StandardPartLibHelper.SerializePart(SelectedPart, string_0))
+            if (StandardPartLibHelper.SerializePart(SelectedPart, filePath))
             {
                 await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
             }

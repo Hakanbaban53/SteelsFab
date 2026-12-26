@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private UnitPoint unitPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint point;
 
         public BevelCuttingType BevelCuttingType { get; set; }
 
@@ -21,8 +21,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint MovingPoint
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => point;
+            set => point = value;
         }
 
         public bool IsMovingPointStartPoint { get; set; }

@@ -213,8 +213,8 @@ namespace SteelsFab.CadCam.CAM.Parts
             RectangleF rectangleF = new(new PointF(unitPoint.XWhole, unitPoint.YWhole), BoundingBox.Size);
             if (rectangleF.Location.X != pointF0.X || rectangleF.Location.Y != pointF0.Y)
             {
-                UnitPoint unitPoint_ = new(0.0 - rectangleF.Location.X + pointF0.X, 0.0 - rectangleF.Location.Y + pointF0.Y);
-                MoveShape(unitPoint_);
+                UnitPoint unitPoint2 = new(0.0 - rectangleF.Location.X + pointF0.X, 0.0 - rectangleF.Location.Y + pointF0.Y);
+                MoveShape(unitPoint2);
             }
         }
 
@@ -233,9 +233,9 @@ namespace SteelsFab.CadCam.CAM.Parts
             ArgumentNullException.ThrowIfNull(rectangleLight0);
             if (rectangleLight0.Left != pointF0.X || rectangleLight0.Top != pointF0.Y)
             {
-                UnitPoint unitPoint_ = new(0.0 - rectangleLight0.Left, 0.0 - rectangleLight0.Top);
-                unitPoint_ += new UnitPoint(pointF0.X, pointF0.Y);
-                MoveShape(unitPoint_);
+                UnitPoint unitPoint = new(0.0 - rectangleLight0.Left, 0.0 - rectangleLight0.Top);
+                unitPoint += new UnitPoint(pointF0.X, pointF0.Y);
+                MoveShape(unitPoint);
             }
         }
 
@@ -733,40 +733,40 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 UnitPoint[] polylinePoints = drawObjects.First().GetPolylinePoints(isAllPoints: false);
                 UnitPoint unitPoint = polylinePoints[0];
-                UnitPoint unitPoint_ = polylinePoints[1];
+                UnitPoint secondUnitPoint = polylinePoints[1];
                 if (drawObjects.Count > 1)
                 {
                     UnitPoint[] polylinePoints2 = drawObjects[1].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints2.First().EqualsInPrecision4(unitPoint) || polylinePoints2.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints.Last();
-                        unitPoint_ = polylinePoints[^2];
+                        secondUnitPoint = polylinePoints[^2];
                     }
                 }
-                DrawMicroJointArrow(context, pen, unitPoint, unitPoint_);
+                DrawMicroJointArrow(context, pen, unitPoint, secondUnitPoint);
                 polylinePoints = drawObjects.Last().GetPolylinePoints(isAllPoints: false);
                 unitPoint = polylinePoints.Last();
-                unitPoint_ = polylinePoints[^2];
+                secondUnitPoint = polylinePoints[^2];
                 if (drawObjects.Count > 1)
                 {
                     UnitPoint[] polylinePoints3 = drawObjects[^2].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints3.First().EqualsInPrecision4(unitPoint) || polylinePoints3.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints[0];
-                        unitPoint_ = polylinePoints[1];
+                        secondUnitPoint = polylinePoints[1];
                     }
                 }
-                DrawMicroJointArrow(context, pen, unitPoint, unitPoint_);
+                DrawMicroJointArrow(context, pen, unitPoint, secondUnitPoint);
             }
         }
 
         private static void DrawMicroJointArrow(DrawingContext context, IPen pen, UnitPoint unitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = 5.0 * CommonConstants.MMScan;
+            double length = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
-            UnitPoint point = HitUtil.LineEndpointFloating(unitPoint, num2 + num + Math.PI, double_, roundToWhole: false);
-            UnitPoint otherPoint = HitUtil.LineEndpointFloating(unitPoint, num2 - num + Math.PI, double_, roundToWhole: false);
+            UnitPoint point = HitUtil.LineEndpointFloating(unitPoint, num2 + num + Math.PI, length, roundToWhole: false);
+            UnitPoint otherPoint = HitUtil.LineEndpointFloating(unitPoint, num2 - num + Math.PI, length, roundToWhole: false);
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(point));
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(otherPoint));
         }

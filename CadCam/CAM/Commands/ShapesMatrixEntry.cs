@@ -57,11 +57,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonDrawObjs = [];
             if (list4 != null)
             {
-                list = [.. list.Where(idrawObject_0 => !list4.Contains(idrawObject_0.Id))];
+                list = [.. list.Where(drawObject => !list4.Contains(drawObject.Id))];
                 IntesectedEdgesIds = list4;
             }
-            list = [.. list.Where(idrawObject_0 => !ReflectedLineIds.Contains(idrawObject_0.Id))];
-            AllEdges = [.. list.Select(idrawObject_0 => new Edge(idrawObject_0))];
+            list = [.. list.Where(drawObject2 => !ReflectedLineIds.Contains(drawObject2.Id))];
+            AllEdges = [.. list.Select(drawObject3 => new Edge(drawObject3))];
             ArgumentNullException.ThrowIfNull(camshapeTool1);
             CommonDrawObjs.AddRange(camshapeTool1.CAMShapeParam.CommonCutObjects);
             CommonCutType = commonCutType1;

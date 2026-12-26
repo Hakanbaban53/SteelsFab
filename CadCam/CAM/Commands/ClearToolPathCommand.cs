@@ -36,35 +36,35 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method0()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
-            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, number7, flag9) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (bool_0)
+                if (flag9)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
                         wPFCamCanvas.ClearAll();
-                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                        wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                        wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                        wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
+                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                        wPFCamCanvas.ToolPath = sheetInfo.ToolPath;
+                        wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo);
+                        wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo.ReplicationCount;
                     });
                 }
                 wPFCamCanvas.ToolPath.Clear();
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
-            }, (wPFCamCanvas, sheetInfo_0, int_0) =>
+            }, (wPFCamCanvas, sheetInfo2, number8) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.ClearAll();
-                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                    wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
+                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo2.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo2.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                    wPFCamCanvas.ToolPath = sheetInfo2.ToolPath;
+                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo2);
+                    wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo2.ReplicationCount;
                 });
                 wPFCamCanvas.ToolPath.Clear();
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);

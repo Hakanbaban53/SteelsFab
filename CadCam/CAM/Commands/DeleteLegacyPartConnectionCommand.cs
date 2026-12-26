@@ -50,49 +50,49 @@ namespace SteelsFab.CadCam.CAM.Commands
             double rotationAngle = cAMShapeTool.RotationAngle;
             _ = cAMShapeTool.BoundingBox;
             List<CAMShapeTool> camShapes = [];
-            connectedPartInfo.RealCamShapes.ForEach(camshapeTool_0 =>
+            connectedPartInfo.RealCamShapes.ForEach(camShape =>
             {
-                camShapes.Add((CAMShapeTool)camshapeTool_0.Clone());
+                camShapes.Add((CAMShapeTool)camShape.Clone());
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(camShapes);
             UnitPoint referencePoint = default;
             ref UnitPoint reference = ref referencePoint;
             reference = new UnitPoint(boundingRectangle.Left + (boundingRectangle.Width / 2.0), boundingRectangle.Top + (boundingRectangle.Height / 2.0));
-            camShapes.ForEach(camshapeTool_0 =>
+            camShapes.ForEach(camShape5 =>
             {
-                camshapeTool_0.RotateShape(rotationAngle, referencePoint);
+                camShape5.RotateShape(rotationAngle, referencePoint);
             });
-            camShapes.ForEach(camshapeTool_0 =>
+            camShapes.ForEach(camShape6 =>
             {
-                camshapeTool_0.UpdateMeasurementsAndLocation();
+                camShape6.UpdateMeasurementsAndLocation();
             });
             boundingRectangle = RectangleHelper.GetBoundingRectangle(camShapes);
             UnitPoint unitPoint = default;
             ref UnitPoint reference2 = ref unitPoint;
             reference2 = new UnitPoint(cAMShapeTool.BoundingBox.Left - boundingRectangle.Left, cAMShapeTool.BoundingBox.Top - boundingRectangle.Top);
-            camShapes.ForEach(camshapeTool_0 =>
+            camShapes.ForEach(camShape7 =>
             {
-                camshapeTool_0.MoveShape(unitPoint);
+                camShape7.MoveShape(unitPoint);
             });
-            camShapes.ForEach(camshapeTool_0 =>
+            camShapes.ForEach(camShape8 =>
             {
-                camshapeTool_0.UpdateMeasurementsAndLocation();
+                camShape8.UpdateMeasurementsAndLocation();
             });
             List<LineTool> lines = connectedPartInfo.Lines;
             List<LineTool> otherLines = [];
-            lines.ForEach(lineTool_0 =>
+            lines.ForEach(lineTool4 =>
             {
-                otherLines.Add((LineTool)lineTool_0.Clone());
+                otherLines.Add((LineTool)lineTool4.Clone());
             });
-            otherLines.ForEach(lineTool_0 =>
+            otherLines.ForEach(lineTool5 =>
             {
-                lineTool_0.RotateShape(rotationAngle, referencePoint);
+                lineTool5.RotateShape(rotationAngle, referencePoint);
             });
-            otherLines.ForEach(lineTool_0 =>
+            otherLines.ForEach(lineTool6 =>
             {
-                lineTool_0.Move(unitPoint);
+                lineTool6.Move(unitPoint);
             });
-            LineTool? lineTool = otherLines.FirstOrDefault(lineTool_0 => lineTool_0.PointInObject(canvas, mousePoint));
+            LineTool? lineTool = otherLines.FirstOrDefault(lineTool7 => lineTool7.PointInObject(canvas, mousePoint));
             if (lineTool == null)
             {
                 return;
@@ -129,9 +129,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             canvas.DataModel.DeleteObject(cAMShapeTool);
             canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, [.. otherCamShapes]);
-            otherCamShapes.ForEach(camshapeTool_0 =>
+            otherCamShapes.ForEach(camShape9 =>
             {
-                camshapeTool_0.IsSelected = false;
+                camShape9.IsSelected = false;
             });
             canvas.DataModel.RemoveSelectedObjects();
             canvas.DoInvalidate();
@@ -183,11 +183,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                         break;
                     }
                     bool flag = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool.LineParam.StartPoint);
-                    UnitPoint unitPoint_ = lineTool.LineParam.StartPoint;
+                    UnitPoint startPoint = lineTool.LineParam.StartPoint;
                     if (!flag)
                     {
                         flag = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(lineTool.LineParam.EndPoint);
-                        unitPoint_ = lineTool.LineParam.EndPoint;
+                        startPoint = lineTool.LineParam.EndPoint;
                     }
                     if (!flag)
                     {
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 (line, lineTool) = (lineTool, line);
                             }
-                            CAMShapeTool? cAMShapeTool2 = RejoinParts(camCanvas, camShape, cAMShapeTool, lineTool, line, unitPoint_, unitPoint);
+                            CAMShapeTool? cAMShapeTool2 = RejoinParts(camCanvas, camShape, cAMShapeTool, lineTool, line, startPoint, unitPoint);
                             if (cAMShapeTool2 != null)
                             {
                                 otherCamShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
@@ -248,14 +248,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (drawObject != null && boundaryAt != null)
             {
                 List<IDrawObject> drawObjects = ConnectPartCommandHelper.UpdateShape(firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer(), drawObject, firstLine, secondLine);
-                firstCamShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+                firstCamShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(contour =>
                 {
-                    drawObjects.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+                    drawObjects.AddRange(contour.CloseShapeParam.DrawingObjects);
                 });
                 List<IDrawObject> otherDrawObjects = ConnectPartCommandHelper.UpdateShape(secondCamShape.CAMShapeParam.RequireClosedShapeOuterLayer(), boundaryAt, secondLine, firstLine);
-                secondCamShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+                secondCamShape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(contour2 =>
                 {
-                    otherDrawObjects.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+                    otherDrawObjects.AddRange(contour2.CloseShapeParam.DrawingObjects);
                 });
                 drawObjects.AddRange(otherDrawObjects);
                 drawObjects.Add(firstLine);

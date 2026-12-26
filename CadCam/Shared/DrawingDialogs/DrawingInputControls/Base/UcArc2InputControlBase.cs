@@ -11,11 +11,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty_1;
+        private DoubleProperty? doubleProperty2;
 
-        private DoubleProperty? doubleProperty_2;
+        private DoubleProperty? doubleProperty3;
 
-        private double double_0;
+        private double value2;
 
         public double MaxSides { get; set; } = double.MaxValue;
 
@@ -41,30 +41,30 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_1 ?? throw new UnreachableException("Angle has no value.");
+            get => doubleProperty2 ?? throw new UnreachableException("Angle has no value.");
             protected set
             {
-                doubleProperty_1 = value;
+                doubleProperty2 = value;
                 OnPropertyChanged(nameof(Angle));
             }
         }
 
         public DoubleProperty Radius
         {
-            get => doubleProperty_2 ?? throw new UnreachableException("Radius has no value.");
+            get => doubleProperty3 ?? throw new UnreachableException("Radius has no value.");
             protected set
             {
-                doubleProperty_2 = value;
+                doubleProperty3 = value;
                 OnPropertyChanged(nameof(Radius));
             }
         }
 
         public double MinRadius
         {
-            get => double_0;
+            get => value2;
             protected set
             {
-                double_0 = value;
+                value2 = value;
                 OnPropertyChanged(nameof(MinRadius));
             }
         }
@@ -87,21 +87,21 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty_1 == null)
+            if (doubleProperty2 == null)
             {
                 Angle = new DoubleProperty(angleTextBox);
             }
             else
             {
-                doubleProperty_1.ResetStatus();
+                doubleProperty2.ResetStatus();
             }
-            if (doubleProperty_2 == null)
+            if (doubleProperty3 == null)
             {
                 Radius = new DoubleProperty(radiusTextBox);
             }
             else
             {
-                doubleProperty_2.ResetStatus();
+                doubleProperty3.ResetStatus();
             }
         }
 

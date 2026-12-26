@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        private RectangleTool(RectangleParameter rectangleParameter_0)
+        private RectangleTool(RectangleParameter rectangleParameter)
         {
-            ShapeParam = new RectangleParameter(rectangleParameter_0);
+            ShapeParam = new RectangleParameter(rectangleParameter);
         }
 
         public static RectangleTool GetRectangle(RectangleParameter rectangleParameter0)
@@ -150,8 +150,8 @@ namespace SteelsFab.CadCam.Shared.Core
             polyLine.AddData(41, 0f);
             for (int i = 0; i < RectangleParam.Points.Length; i++)
             {
-                Vertex vertex_ = new(RectangleParam.Points[i].XWhole, RectangleParam.Points[i].YWhole, "0");
-                polyLine.AddVertex(vertex_);
+                Vertex vertex = new(RectangleParam.Points[i].XWhole, RectangleParam.Points[i].YWhole, "0");
+                polyLine.AddVertex(vertex);
             }
             return polyLine;
         }
@@ -227,12 +227,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RectangleParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), RectangleParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(RectangleParam.Points.Min(point4 => point4.XWhole), RectangleParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RectangleParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), RectangleParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(RectangleParam.Points.Max(point4 => point4.XWhole), RectangleParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -256,9 +256,9 @@ namespace SteelsFab.CadCam.Shared.Core
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = RectangleParam.Points;
-                foreach (UnitPoint unitPoint_ in points)
+                foreach (UnitPoint point4 in points)
                 {
-                    list.Add(new VertexSnapPoint(this, unitPoint_));
+                    list.Add(new VertexSnapPoint(this, point4));
                 }
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -315,9 +315,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = RectangleParam.Points;
-            foreach (UnitPoint unitPoint_ in points)
+            foreach (UnitPoint point4 in points)
             {
-                list.Add(new VertexSnapPoint(this, unitPoint_));
+                list.Add(new VertexSnapPoint(this, point4));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];

@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = CurrentCanvas.GetStatusBarMessage("SELECTSHAPE");
+            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("SELECTSHAPE");
             string empty;
             if (CurrentCanvas is CamCanvas)
             {
@@ -149,11 +149,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (CurrentCanvas.DataModel.SelectedCount == 1)
                 {
                     IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
-                    string_ = string.Empty;
+                    statusBarMessage = string.Empty;
                     empty = (drawObject.ObjectType != CommonEnums.EShape.PolyLine) ? drawObject.GetInfoAsString() : ((PolyLineTool)drawObject).GetPointInfoAsString();
                 }
             }
-            CurrentCanvas.SetStatusBarMessage(string_, empty);
+            CurrentCanvas.SetStatusBarMessage(statusBarMessage, empty);
         }
 
         private void EnableSnapOnCad()
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return;
             }
-            List<IDrawObject>? list_ = null;
+            List<IDrawObject>? drawObjects7 = null;
             if (CurrentCanvas.SelectionRectangle == null)
             {
                 return;
@@ -324,16 +324,16 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
                     List<CAMShapeTool> list = [.. HitList.OfType<CAMShapeTool>()];
-                    list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()] : [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
+                    drawObjects7 = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()] : [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
                     empty = CurrentCanvas.SelectionRectangle.ScreenRect();
                 }
                 else
                 {
-                    GetRectangleHits(ref list_, ref empty);
+                    GetRectangleHits(ref drawObjects7, ref empty);
                 }
-                if (!list_.IsNullOrEmpty())
+                if (!drawObjects7.IsNullOrEmpty())
                 {
-                    foreach (IDrawObject item in list_)
+                    foreach (IDrawObject item in drawObjects7)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
                         if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && wPFCamCanvas.CurrentBevelCamShapeId != (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).UniqueID)
@@ -348,8 +348,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
                         {
-                            IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
-                            UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
+                            IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
+                            UnitPoint midPoint = ShapeHelper.GetMidPoint(drawObject);
                             ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, includeBevels: false);
                             if (@class != null)
                             {
@@ -379,8 +379,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     HitList = [class2.CamShape];
                 }
-                CAMShapeTool? camshapeTool_ = HitList.First() as CAMShapeTool;
-                ToggleEdgeSelection(camshapeTool_);
+                CAMShapeTool? camShape = HitList.First() as CAMShapeTool;
+                ToggleEdgeSelection(camShape);
             }
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
@@ -433,8 +433,8 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CurrentCanvas is CamCanvas wPFCamCanvas && CurrentCanvas.SelectionRectangle != null)
             {
-                List<IDrawObject>? list_ = null;
-                RectangleF rectangleF_ = RectangleF.Empty;
+                List<IDrawObject>? drawObjects7 = null;
+                RectangleF rectangleF = RectangleF.Empty;
                 List<IDrawObject> drawObjects = [];
                 if (!HitList.IsNullOrEmpty())
                 {
@@ -443,28 +443,28 @@ namespace SteelsFab.CadCam.Shared.Commands
                         return null;
                     }
                     _ = CurrentCanvas.SelectionRectangle.Type;
-                    rectangleF_ = CurrentCanvas.SelectionRectangle.ScreenRect();
-                    list_ = HitList;
+                    rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
+                    drawObjects7 = HitList;
                 }
                 else
                 {
-                    TakeSelectionRectangle(ref list_, ref rectangleF_);
+                    TakeSelectionRectangle(ref drawObjects7, ref rectangleF);
                 }
-                if (!list_.IsNullOrEmpty())
+                if (!drawObjects7.IsNullOrEmpty())
                 {
-                    foreach (IDrawObject item in list_)
+                    foreach (IDrawObject item in drawObjects7)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref drawObjects);
+                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF, ref drawObjects);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
-                            PartSelectionHelper.HandleRectangleSelectionWithEdges(list, rectangleF_, ref drawObjects);
+                            PartSelectionHelper.HandleRectangleSelectionWithEdges(list, rectangleF, ref drawObjects);
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
                         {
-                            IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
-                            UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
+                            IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
+                            UnitPoint midPoint = ShapeHelper.GetMidPoint(drawObject);
                             ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, includeBevels: false);
                             if (@class != null)
                             {

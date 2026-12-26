@@ -6,7 +6,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private UnitPoint unitPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint point;
 
         public LineTool? FirstLine { get; set; }
 
@@ -20,8 +20,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public UnitPoint SecondLinePoint
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => point;
+            set => point = value;
         }
     }
 }

@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
     {
         private StockManager stockManager;
 
-        private bool bool_0;
+        private bool isEnabled;
         private bool isExporting;
 
         private readonly SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
@@ -333,7 +333,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     return;
                 }
-                if (bool_0)
+                if (isEnabled)
                 {
                     MessageBoxResult response = await PresentMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_SHEET_CHANGES"),
                         Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning).ConfigureAwait(true);
@@ -380,7 +380,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             StockSheetInfo? selected = grdSheets.SelectedItem as StockSheetInfo;
             if (!ReferenceEquals(SelectedStockSheetInfo, selected))
             {
-                bool_0 = false;
+                isEnabled = false;
                 SelectedStockSheetInfo = selected;
                 preview.Reset();
                 RefreshPreview();
@@ -393,7 +393,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             bool hasSelection = SelectedStockSheetInfo != null;
             btnEdit.IsEnabled = btnRemove.IsEnabled = hasSelection;
             btnMirrorH.IsEnabled = btnMirrorV.IsEnabled = btnRotateCW.IsEnabled = btnRotateCCW.IsEnabled = hasSelection;
-            btnSave.IsEnabled = bool_0;
+            btnSave.IsEnabled = isEnabled;
             btnOK.IsEnabled = SelectedStockSheetInfo is { IsBlocked: false, Quantity: > 0 };
             NoPreviewMessage.IsVisible = !hasSelection;
             EmptyStockMessage.IsVisible = stockManager.StockSheetInfos.Count == 0;
@@ -420,7 +420,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private async void OnSaveClick(object sender, RoutedEventArgs e)
         {
-            if (!bool_0 || SelectedStockSheetInfo is not StockSheetInfo sheet)
+            if (!isEnabled || SelectedStockSheetInfo is not StockSheetInfo sheet)
             {
                 return;
             }
@@ -430,7 +430,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 if (await SaveSheetChanges(sheet).ConfigureAwait(true) && ReferenceEquals(SelectedStockSheetInfo, sheet))
                 {
-                    bool_0 = false;
+                    isEnabled = false;
                 }
             }
             finally
@@ -508,7 +508,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private void SheetTransformed()
         {
             RefreshPreview();
-            bool_0 = true;
+            isEnabled = true;
             btnSave.IsEnabled = true;
         }
 

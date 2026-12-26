@@ -30,10 +30,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return new EllipseTool(ellipseParameter0);
         }
 
-        private EllipseTool(EllipseParameter ellipseParameter_0)
+        private EllipseTool(EllipseParameter ellipseParameter)
         {
-            ShapeParam = new EllipseParameter(ellipseParameter_0);
-            ellipseParameter_0.CloneExtraPropertiesTo(EllipseParam);
+            ShapeParam = new EllipseParameter(ellipseParameter);
+            ellipseParameter.CloneExtraPropertiesTo(EllipseParam);
         }
 
         protected override IDrawObject CloneMembers()
@@ -302,8 +302,8 @@ namespace SteelsFab.CadCam.Shared.Core
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
-            UnitPoint unitPoint_ = EllipseParam.Points[1];
-            double num = LineHelper.LineAngle(EllipseParam.CenterPoint, unitPoint_);
+            UnitPoint secondUnitPoint = EllipseParam.Points[1];
+            double num = LineHelper.LineAngle(EllipseParam.CenterPoint, secondUnitPoint);
             double num2 = num + 359.0;
             if (!EllipseParam.IsFullEllipse)
             {
@@ -390,8 +390,8 @@ namespace SteelsFab.CadCam.Shared.Core
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
-            UnitPoint unitPoint_ = EllipseParam.Points[1];
-            double num = LineHelper.LineAngle(EllipseParam.CenterPoint, unitPoint_);
+            UnitPoint secondUnitPoint = EllipseParam.Points[1];
+            double num = LineHelper.LineAngle(EllipseParam.CenterPoint, secondUnitPoint);
             double num2 = num + 359.0;
             if (!EllipseParam.IsFullEllipse)
             {

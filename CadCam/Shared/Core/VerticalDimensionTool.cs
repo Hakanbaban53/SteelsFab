@@ -150,9 +150,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 IDrawObject? drawingObjectToMeasure2 = ShapeHelper.GetDrawingObjectToMeasure(VerticalDimensionParameter.Step2point, objectList);
                 VerticalDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, drawingObjectToMeasure2);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
     }

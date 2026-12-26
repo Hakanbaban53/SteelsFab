@@ -187,7 +187,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (HasErrors())
             {
                 checkedShapeCount = 0.0;
-                shapeCount = overlapErrors.Count + intersectionErrors.Count + connectionErrors.Sum(keyValuePair_0 => keyValuePair_0.Value.Count);
+                shapeCount = overlapErrors.Count + intersectionErrors.Count + connectionErrors.Sum(entry => entry.Value.Count);
                 if (shapeCount > 0.0)
                 {
                     detectErrorResult.ErrorTools.OverlapErrorTools.AddRange(CreateOverlapErrors());
@@ -549,12 +549,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     pairResults[index] = new QuadrantPairResult(subject, quadrantDrawingObject, ConnectEndPoints(checkedEdgePairs, connectTolerance, subject, quadrantDrawingObject));
                 }
             });
-            Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_ = [];
+            Dictionary<UnitPoint, List<EdgeIntersection>> lookup3 = [];
             foreach (QuadrantPairResult @class in pairResults)
             {
                 if (@class != null && @class.ConnectedPointIndex != 0)
                 {
-                    AddSharedIntersection(dictionary_, @class, @class.ConnectedPoint());
+                    AddSharedIntersection(lookup3, @class, @class.ConnectedPoint());
                 }
             }
             bool flag = false;
@@ -595,7 +595,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (!subject.IsCloseShape)
             {
-                RecordSharedIntersections(dictionary_);
+                RecordSharedIntersections(lookup3);
             }
         }
 
@@ -735,7 +735,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return null;
             }
-            List<CloseShapeTool> list = [.. closeShapes.OrderBy(closeShapeTool_0 => closeShapeTool_0.Area())];
+            List<CloseShapeTool> list = [.. closeShapes.OrderBy(contour => contour.Area())];
             for (int num = 0; num < list.Count; num++)
             {
                 for (int index = num + 1; index < list.Count; index++)
@@ -743,7 +743,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     _ = list[index].IsIntersectWithAndSetParent(list[num]);
                 }
             }
-            List<CloseShapeTool> otherCloseShapes = [.. list.Where(closeShapeTool_0 => closeShapeTool_0.mlstParentObjects.Count > 1)];
+            List<CloseShapeTool> otherCloseShapes = [.. list.Where(contour2 => contour2.mlstParentObjects.Count > 1)];
             if (otherCloseShapes.IsNullOrEmpty())
             {
                 return null;
@@ -1246,19 +1246,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             CollisionStatus collisionStatus = new();
             double intersectTolerance = 0.0;
             double connectTolerance = 0.0;
-            double double_5 = 0.0;
-            double double_6 = 0.0;
+            double value6 = 0.0;
+            double value7 = 0.0;
             List<UnitPoint> list = [];
             CircleParameter circleParam = firstCircle.CircleParam;
             CircleParameter circleParam2 = secondCircle.CircleParam;
-            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref intersectTolerance, ref connectTolerance, ref double_5, ref double_6);
+            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref intersectTolerance, ref connectTolerance, ref value6, ref value7);
             if (num > 0)
             {
                 collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                 list.Add(new UnitPoint(intersectTolerance, connectTolerance));
-                if (!intersectTolerance.EqualsInPrecision4(double_5) && !connectTolerance.EqualsInPrecision4(double_6))
+                if (!intersectTolerance.EqualsInPrecision4(value6) && !connectTolerance.EqualsInPrecision4(value7))
                 {
-                    list.Add(new UnitPoint(double_5, double_6));
+                    list.Add(new UnitPoint(value6, value7));
                 }
             }
             else if (circleParam.CenterPoint.IsEqual(circleParam2.CenterPoint) && circleParam.Radius.EqualsInPrecision4(circleParam2.Radius))

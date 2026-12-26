@@ -103,22 +103,22 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public static Text DxfTextRead(Reader reader0)
         {
             ArgumentNullException.ThrowIfNull(reader0);
-            string string_ = string.Empty;
+            string text6 = string.Empty;
             string empty = string.Empty;
-            double double_ = 0.0;
-            double double_2 = 0.0;
-            double double_3 = 1.0;
-            double double_4 = 0.0;
-            double double_5 = 0.0;
-            double double_6 = 0.0;
-            double double_7 = 0.0;
-            double double_8 = 0.0;
-            double double_9 = 1.0;
-            double double_10 = 0.0;
-            double double_11 = 0.0;
-            short short_ = 0;
-            short short_2 = 0;
-            short short_3 = 0;
+            double value6 = 0.0;
+            double value7 = 0.0;
+            double value8 = 1.0;
+            double value9 = 0.0;
+            double value10 = 0.0;
+            double value11 = 0.0;
+            double value12 = 0.0;
+            double value13 = 0.0;
+            double value14 = 1.0;
+            double value15 = 0.0;
+            double value16 = 0.0;
+            short number7 = 0;
+            short number8 = 0;
+            short number9 = 0;
             while (true)
             {
                 string current = reader0.ReadCurrentLine();
@@ -141,15 +141,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 {
                     case (int)CommonEnums.EDXFCodes.Y20:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_6 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value11 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.Y21:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_11 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value16 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.DEFAULTTEXT1:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        string_ = reader0.ReadCurrentLineUntrimmed();
+                        text6 = reader0.ReadCurrentLineUntrimmed();
                         break;
                     case (int)CommonEnums.EDXFCodes.TEXTSTYLENAME7:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -160,39 +160,39 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.X10:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_5 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value10 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_10 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value15 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        number7 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTANGLE50:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_ = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value6 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.ENDANGLE51:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_2 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value7 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.RADIUS40:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_4 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value9 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTPARAM:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_3 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value8 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.HZTEXTJUST72:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_2 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        number8 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.VTTEXTJUST73:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_3 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        number9 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.HANDLE5:
                     case (int)CommonEnums.EDXFCodes.THICKNESS39:
@@ -206,18 +206,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONZ230:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_9 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value14 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONY220:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_8 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value13 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONX210:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        double_7 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        value12 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
-                        return new Text(string_, double_5, double_6, double_10, double_11, double_4, double_3, double_, double_2, short_, empty, double_7, double_8, double_9, short_2, short_3);
+                        return new Text(text6, value10, value11, value15, value16, value9, value8, value6, value7, number7, empty, value12, value13, value14, number8, number9);
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {

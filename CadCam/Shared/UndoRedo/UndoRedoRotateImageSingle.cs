@@ -20,21 +20,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            double double_ = (360.0 - _degree) % 360.0;
+            double degree = (360.0 - _degree) % 360.0;
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;
             }
-            _ = RotationHelper.RotateShapeExtended(double_, _referencePoint, drawObject);
+            _ = RotationHelper.RotateShapeExtended(degree, _referencePoint, drawObject);
             return true;
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;

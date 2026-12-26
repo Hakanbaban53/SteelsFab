@@ -63,20 +63,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return offsetCopy;
         }
 
-        private static CAMShapeTool? BuildOffsetShape(CAMShapeTool camShape, double distance, bool bool_0, CloseShapeTool outer)
+        private static CAMShapeTool? BuildOffsetShape(CAMShapeTool camShape, double distance, bool offsetInside, CloseShapeTool outer)
         {
-            if (!TryOffsetContour(distance, bool_0, outer))
+            if (!TryOffsetContour(distance, offsetInside, outer))
             {
                 return null;
             }
             List<CloseShapeTool> list = [];
-            bool bool_1 = !bool_0;
+            bool offsetInside2 = !offsetInside;
             for (int i = 0; i < camShape.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShape = camShape.CAMShapeParam.ClosedShapeInnerObjects[i];
                 closeShape.IsOuterShape = camShape.CAMShapeParam.ClosedShapeInnerObjects.Count > 1 && camShape.CAMShapeParam.ClosedShapeInnerObjects[i].IsOuterShape;
                 CloseShapeTool otherOuter = (CloseShapeTool)closeShape.Clone();
-                if (!TryOffsetContour(distance, bool_1, otherOuter)
+                if (!TryOffsetContour(distance, offsetInside2, otherOuter)
                     || new CAMShapeTool(otherOuter.CloseShapeParam.DrawingObjects).CAMShapeParam.ClosedShapeOuterLayer == null)
                 {
                     return null;
@@ -99,8 +99,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 OffsetBy = offsetBy,
                 OffsetInside = offsetInside
             };
-            OffsetShape offsetShape_ = offsetShape;
-            CloseShapeTool? closeShape = OffsetContour((CloseShapeTool)outer.Clone(), offsetShape_);
+            OffsetShape offsetShape2 = offsetShape;
+            CloseShapeTool? closeShape = OffsetContour((CloseShapeTool)outer.Clone(), offsetShape2);
             if (closeShape != null)
             {
                 List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
@@ -151,77 +151,77 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static List<IDrawObject>? Offset(OffsetShape offsetShape, CloseShapeTool closeShape)
         {
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, bool0: false);
-            List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list_);
+            List<IDrawObject> drawObjects7 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, bool0: false);
+            List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(drawObjects7);
             if (closedShapes.Count == 0)
             {
                 return null;
             }
             CloseShapeTool closeShapeTool = closedShapes.First();
-            list_ = closeShapeTool.CloseShapeParam.DrawingObjects;
-            for (int i = 0; i < list_.Count; i++)
+            drawObjects7 = closeShapeTool.CloseShapeParam.DrawingObjects;
+            for (int i = 0; i < drawObjects7.Count; i++)
             {
-                IDrawObject drawObject = list_[i];
+                IDrawObject drawObject = drawObjects7[i];
                 if (drawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)drawObject;
                     if (ArcHelper.GetArcLenght(arcTool.ArcParam) < 0.01)
                     {
-                        list_.RemoveAt(i);
+                        drawObjects7.RemoveAt(i);
                         i--;
                     }
                     else
                     {
                         drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction));
-                        list_[i] = drawObject;
+                        drawObjects7[i] = drawObject;
                     }
                 }
             }
-            AlignDirections(ref list_);
-            IEnumerable<UnitPoint> enumerable = GetOutlinePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
-            CommonEnums.EArc3PDirection eArc3PDirection = GetArcDirection(ienumerable_);
+            AlignDirections(ref drawObjects7);
+            IEnumerable<UnitPoint> enumerable = GetOutlinePoints(drawObjects7);
+            IEnumerable<UnitPoint> points3 = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
+            CommonEnums.EArc3PDirection eArc3PDirection = GetArcDirection(points3);
             if (offsetShape.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.EArc3PDirection.kCW)
                 {
                     eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
-                    ReverseContour(ref list_);
+                    ReverseContour(ref drawObjects7);
                 }
             }
             else if (eArc3PDirection == CommonEnums.EArc3PDirection.kCCW)
             {
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-                ReverseContour(ref list_);
+                ReverseContour(ref drawObjects7);
             }
             List<IDrawObject> list = [];
-            for (int j = 0; j < list_.Count; j++)
+            for (int j = 0; j < drawObjects7.Count; j++)
             {
-                list.Add(list_[j].Clone());
+                list.Add(drawObjects7[j].Clone());
             }
-            closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. list_])
+            closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. drawObjects7])
                 ?? throw new InvalidOperationException("The offset contour must contain drawing objects.");
-            for (int k = 0; k < list_.Count; k++)
+            for (int k = 0; k < drawObjects7.Count; k++)
             {
-                switch (list_[k].ObjectType)
+                switch (drawObjects7[k].ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
-                            CurveParameter curveParameter_ = (CurveParameter)list_[k].ShapeParam;
-                            curveParameter_ = OffsetHelper.OffsetCurve(curveParameter_, offsetShape.OffsetBy, offsetShape.OffsetInside, eArc3PDirection);
-                            if (curveParameter_.Radius > 0.0)
+                            CurveParameter shapeParam = (CurveParameter)drawObjects7[k].ShapeParam;
+                            shapeParam = OffsetHelper.OffsetCurve(shapeParam, offsetShape.OffsetBy, offsetShape.OffsetInside, eArc3PDirection);
+                            if (shapeParam.Radius > 0.0)
                             {
-                                list_[k].ShapeParam = curveParameter_;
+                                drawObjects7[k].ShapeParam = shapeParam;
                                 break;
                             }
-                            LineTool lineTool = (LineTool)(list_[k] = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list[k]));
+                            LineTool lineTool = (LineTool)(drawObjects7[k] = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list[k]));
                             list[k] = lineTool.Clone();
                             k--;
                             break;
                         }
                     case CommonEnums.EShape.Ellipse:
                         {
-                            EllipseTool ellipseTool = (EllipseTool)list_[k];
+                            EllipseTool ellipseTool = (EllipseTool)drawObjects7[k];
                             IDrawObject? otherDrawObject = ellipseTool.Offset(offsetShape.OffsetBy, offsetShape.OffsetInside, closeShape);
                             if (otherDrawObject is EllipseTool ellipse)
                             {
@@ -231,7 +231,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             break;
                         }
                     case CommonEnums.EShape.Line:
-                        list_[k].ShapeParam = OffsetHelper.OffsetLine((LineParameter)list_[k].ShapeParam, offsetShape.OffsetBy, offsetShape.OffsetInside, closeShape);
+                        drawObjects7[k].ShapeParam = OffsetHelper.OffsetLine((LineParameter)drawObjects7[k].ShapeParam, offsetShape.OffsetBy, offsetShape.OffsetInside, closeShape);
                         break;
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
                         CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
@@ -255,14 +255,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         break;
                 }
             }
-            if (list_.Count < 2)
+            if (drawObjects7.Count < 2)
             {
                 return null;
             }
-            if (list_.Count == 2)
+            if (drawObjects7.Count == 2)
             {
-                IDrawObject thirdDrawObject = list_[0];
-                IDrawObject fourthDrawObject = list_[1];
+                IDrawObject thirdDrawObject = drawObjects7[0];
+                IDrawObject fourthDrawObject = drawObjects7[1];
                 if (thirdDrawObject.ObjectType == CommonEnums.EShape.Line && fourthDrawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     return null;
@@ -274,24 +274,24 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             int num = 0;
             while (true)
             {
-                if (num < list_.Count)
+                if (num < drawObjects7.Count)
                 {
-                    int num2 = (num + 1) % list_.Count;
-                    IDrawObject drawObject6 = list_[num];
-                    IDrawObject drawObject7 = list_[num2];
+                    int num2 = (num + 1) % drawObjects7.Count;
+                    IDrawObject drawObject6 = drawObjects7[num];
+                    IDrawObject drawObject7 = drawObjects7[num2];
                     if (drawObject6.ObjectType == CommonEnums.EShape.Line && drawObject7.ObjectType == CommonEnums.EShape.Line)
                     {
-                        LineTool lineTool_ = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, drawObject6.ShapeParam);
+                        LineTool shape2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, drawObject6.ShapeParam);
                         LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, drawObject7.ShapeParam);
                         LineParameter lineParameter = (LineParameter)list[num].ShapeParam;
-                        otherDrawObjects = JoinLineToLine(lineTool_, shape, offsetShape.OffsetBy, offsetShape.OffsetInside, lineParameter.EndPoint, eArc3PDirection);
+                        otherDrawObjects = JoinLineToLine(shape2, shape, offsetShape.OffsetBy, offsetShape.OffsetInside, lineParameter.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject6.ObjectType == CommonEnums.EShape.Line && drawObject7.ObjectType == CommonEnums.EShape.Curve)
                     {
                         LineTool line = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, drawObject6.ShapeParam);
-                        CurveTool curveTool_ = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, drawObject7.ShapeParam);
+                        CurveTool shape3 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, drawObject7.ShapeParam);
                         LineParameter otherLineParameter = (LineParameter)list[num].ShapeParam;
-                        otherDrawObjects = JoinLineToCurve(line, curveTool_, offsetShape.OffsetBy, offsetShape.OffsetInside, otherLineParameter.EndPoint, eArc3PDirection);
+                        otherDrawObjects = JoinLineToCurve(line, shape3, offsetShape.OffsetBy, offsetShape.OffsetInside, otherLineParameter.EndPoint, eArc3PDirection);
                     }
                     else if (drawObject6.ObjectType == CommonEnums.EShape.Curve && drawObject7.ObjectType == CommonEnums.EShape.Line)
                     {
@@ -392,7 +392,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        private static List<IDrawObject> JoinLineToLine(LineTool firstLine, LineTool secondLine, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static List<IDrawObject> JoinLineToLine(LineTool firstLine, LineTool secondLine, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection)
         {
             List<IDrawObject> list = [];
             if (firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.StartPoint, CommonConstants.MeetTolerance))
@@ -419,13 +419,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offsetBy, useInternalJoin, endPoint, eArc3PDirection_0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offsetBy, useInternalJoin, endPoint, eArc3PDirection);
                 Bridge(list, firstLine, secondLine, new CurveParameter(firstLine.LineParam.EndPoint, p, secondLine.LineParam.StartPoint), new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
             }
             return list;
         }
 
-        private static List<IDrawObject> JoinLineToCurve(LineTool line, CurveTool curve, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static List<IDrawObject> JoinLineToCurve(LineTool line, CurveTool curve, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection)
         {
             List<IDrawObject> list = [];
             if (line.LineParam.EndPoint.IsConnected(curve.CurveParam.StartPoint, CommonConstants.MeetTolerance))
@@ -435,24 +435,24 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(curve);
                 return list;
             }
-            double double_1 = 0.0;
+            double value6 = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref double_1, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool = GetEndTangentLine(curve, bool_0: true);
-                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(line, lineTool, offsetBy, useInternalJoin, endPoint, eArc3PDirection_0);
+                LineTool lineTool = GetEndTangentLine(curve, flag9: true);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(line, lineTool, offsetBy, useInternalJoin, endPoint, eArc3PDirection);
                 Bridge(list, line, curve, new CurveParameter(line.LineParam.EndPoint, p, curve.CurveParam.StartPoint), new LineParameter(line.LineParam.EndPoint, lineTool.LineParam.StartPoint));
             }
             else
             {
-                UnitPoint unitPoint = new(double_1, firstY);
+                UnitPoint unitPoint = new(value6, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint = ChooseLineIntersection(line, unitPoint, secondUnitPoint, bool_0: true);
+                    unitPoint = ChooseLineIntersection(line, unitPoint, secondUnitPoint, flag9: true);
                 }
                 bool flag = LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, unitPoint, CommonConstants.PointTolerance);
                 bool isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, unitPoint, CommonConstants.PointTolerance);
@@ -474,7 +474,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static List<IDrawObject> JoinCurveToLine(CurveTool curve, LineTool line, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static List<IDrawObject> JoinCurveToLine(CurveTool curve, LineTool line, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection)
         {
             List<IDrawObject> list = [];
             if (curve.CurveParam.EndPoint.IsConnected(line.LineParam.StartPoint, CommonConstants.MeetTolerance))
@@ -484,24 +484,24 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(line);
                 return list;
             }
-            double double_1 = 0.0;
+            double value6 = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref double_1, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool = GetEndTangentLine(curve, bool_0: false);
-                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, line, offsetBy, useInternalJoin, endPoint, eArc3PDirection_0);
+                LineTool lineTool = GetEndTangentLine(curve, flag9: false);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, line, offsetBy, useInternalJoin, endPoint, eArc3PDirection);
                 Bridge(list, curve, line, new CurveParameter(curve.CurveParam.EndPoint, p, line.LineParam.StartPoint), new LineParameter(lineTool.LineParam.EndPoint, line.LineParam.StartPoint));
             }
             else
             {
-                UnitPoint unitPoint = new(double_1, firstY);
+                UnitPoint unitPoint = new(value6, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint = ChooseLineIntersection(line, unitPoint, secondUnitPoint, bool_0: false);
+                    unitPoint = ChooseLineIntersection(line, unitPoint, secondUnitPoint, flag9: false);
                 }
                 line.LineParam.StartPoint = unitPoint;
                 curve.CurveParam.EndPoint = unitPoint;
@@ -511,7 +511,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static List<IDrawObject> JoinCurveToCurve(CurveTool firstCurve, CurveTool secondCurve, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static List<IDrawObject> JoinCurveToCurve(CurveTool firstCurve, CurveTool secondCurve, double offsetBy, bool useInternalJoin, UnitPoint endPoint, CommonEnums.EArc3PDirection eArc3PDirection)
         {
             List<IDrawObject> list = [];
             if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.StartPoint, CommonConstants.MeetTolerance))
@@ -521,21 +521,21 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(secondCurve);
                 return list;
             }
-            double double_1 = 0.0;
-            double double_2 = 0.0;
-            double double_3 = 0.0;
-            double double_4 = 0.0;
-            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref double_1, ref double_2, ref double_3, ref double_4) == 0)
+            double value6 = 0.0;
+            double value7 = 0.0;
+            double value8 = 0.0;
+            double value9 = 0.0;
+            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref value6, ref value7, ref value8, ref value9) == 0)
             {
-                LineTool lineTool = GetEndTangentLine(firstCurve, bool_0: false);
-                LineTool endTangentLine = GetEndTangentLine(secondCurve, bool_0: true);
-                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, endTangentLine, offsetBy, useInternalJoin, endPoint, eArc3PDirection_0);
+                LineTool lineTool = GetEndTangentLine(firstCurve, flag9: false);
+                LineTool endTangentLine = GetEndTangentLine(secondCurve, flag9: true);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, endTangentLine, offsetBy, useInternalJoin, endPoint, eArc3PDirection);
                 Bridge(list, firstCurve, secondCurve, new CurveParameter(firstCurve.CurveParam.EndPoint, p, secondCurve.CurveParam.StartPoint), new LineParameter(lineTool.LineParam.EndPoint, endTangentLine.LineParam.StartPoint));
             }
             else
             {
-                UnitPoint unitPoint = new(double_1, double_2);
-                UnitPoint secondUnitPoint = new(double_3, double_4);
+                UnitPoint unitPoint = new(value6, value7);
+                UnitPoint secondUnitPoint = new(value8, value9);
                 unitPoint = ChooseCurveIntersection(firstCurve, secondCurve, unitPoint, secondUnitPoint);
                 bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);
                 bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);
@@ -548,8 +548,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else if (!flag && !isPointOnCurve)
                 {
-                    LineTool line = GetEndTangentLine(firstCurve, bool_0: false);
-                    LineTool otherEndTangentLine = GetEndTangentLine(secondCurve, bool_0: true);
+                    LineTool line = GetEndTangentLine(firstCurve, flag9: false);
+                    LineTool otherEndTangentLine = GetEndTangentLine(secondCurve, flag9: true);
                     IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(line.LineParam.EndPoint, otherEndTangentLine.LineParam.StartPoint));
                     list.Add(firstCurve);
                     list.Add(shape);
@@ -597,16 +597,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : firstUnitPoint;
         }
 
-        private static LineTool GetEndTangentLine(CurveTool curve, bool bool_0)
+        private static LineTool GetEndTangentLine(CurveTool curve, bool flag9)
         {
             UnitPoint[] polylinePoints = curve.GetPolylinePoints(isAllPoints: false);
-            List<UnitPoint> list = bool_0 ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 2)];
+            List<UnitPoint> list = flag9 ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 2)];
             return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(list[0], list[1]));
         }
 
-        private static UnitPoint ChooseLineIntersection(LineTool line, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool_0)
+        private static UnitPoint ChooseLineIntersection(LineTool line, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool flag9)
         {
-            UnitPoint anchor = bool_0 ? line.LineParam.EndPoint : line.LineParam.StartPoint;
+            UnitPoint anchor = flag9 ? line.LineParam.EndPoint : line.LineParam.StartPoint;
             return PointHelper.Distance(anchor, firstUnitPoint) > PointHelper.Distance(anchor, secondUnitPoint) ? secondUnitPoint : firstUnitPoint;
         }
 

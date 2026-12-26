@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Shift)
             {
-                foreach (LineTool line in lines.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
+                foreach (LineTool line in lines.Where(lineTool => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool)))
                 {
                     trimOperationArgs.Data.OriginalLines.Add(line, unitPoint);
                 }
@@ -114,8 +114,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list.Add(drawObject);
             }
             RunTrim(trimOperationArgs);
-            List<IDrawObject> list_ = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(lineTool_1 => lineTool_1.Clone())];
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list_));
+            List<IDrawObject> drawObjects = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(lineTool4 => lineTool4.Clone())];
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, drawObjects));
             CurrentCanvas.DeselectShapes();
             CurrentCanvas.SetCurrentOperationStatus(CommonEnums.EOperationStatus.TrimExtendStarted);
             CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendStarted;
@@ -137,13 +137,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 UnitPoint value = originalLine.Value;
                 LineParameter otherLineParameter = key.LineParam;
                 UnitPoint unitPoint = new(otherLineParameter.StartPoint);
-                UnitPoint unitPoint_ = new(otherLineParameter.EndPoint);
+                UnitPoint endPoint = new(otherLineParameter.EndPoint);
                 UnitPoint otherUnitPoint = new(lineParameter.StartPoint);
                 UnitPoint thirdUnitPoint = new(lineParameter.EndPoint);
-                UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint);
+                UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint);
                 if (intersectionPoint == UnitPoint.Empty)
                 {
-                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: false);
+                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: false);
                     if (!(apparentIntersectPoint == UnitPoint.Empty))
                     {
                         otherLineParameter.ExtendLineToPoint(apparentIntersectPoint);

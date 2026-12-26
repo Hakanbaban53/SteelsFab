@@ -8,9 +8,9 @@ namespace SteelsFab.Data.Providers
     /// <summary>Provides thickness records for the active material catalog.</summary>
     public sealed class MaterialThicknessDataProvider
     {
-        private int int_0 = -1;
+        private int materialId = -1;
 
-        private int int_1 = -1;
+        private int materialTypeId = -1;
 
         private static MaterialThicknessDataProvider? instance;
 
@@ -26,8 +26,8 @@ namespace SteelsFab.Data.Providers
         {
             if (e.Row is MaterialDataSet.MaterialThicknessRow materialThicknessRow && materialThicknessRow.IsMaterialIdNull())
             {
-                materialThicknessRow.MaterialId = int_0;
-                materialThicknessRow.MaterialTypeId = int_1;
+                materialThicknessRow.MaterialId = materialId;
+                materialThicknessRow.MaterialTypeId = materialTypeId;
                 materialThicknessRow.ArcVoltage = 1L;
                 materialThicknessRow.CuttingSpeed = 1000L;
                 materialThicknessRow.GasFlow = 1.0;
@@ -48,8 +48,8 @@ namespace SteelsFab.Data.Providers
         /// <summary>Filters the editable thickness view to the given material and type.</summary>
         public DataView GetMaterialThicknesses(int int2, int int3)
         {
-            int_0 = int2;
-            int_1 = int3;
+            materialId = int2;
+            materialTypeId = int3;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
             defaultView.RowFilter = FormattableString.Invariant($"MaterialId={int2} AND MaterialTypeId={int3}");
             return defaultView;
@@ -62,8 +62,8 @@ namespace SteelsFab.Data.Providers
             {
                 return null;
             }
-            int_0 = int2;
-            int_1 = -1;
+            materialId = int2;
+            materialTypeId = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
             defaultView.RowFilter = FormattableString.Invariant($"MaterialId={int2}");
             defaultView.Sort = "Thickness Asc";
@@ -77,8 +77,8 @@ namespace SteelsFab.Data.Providers
             {
                 return null;
             }
-            int_0 = -1;
-            int_1 = -1;
+            materialId = -1;
+            materialTypeId = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
             defaultView.RowFilter = FormattableString.Invariant($"MaterialThicknessId={materialThicknessId}");
             return defaultView;

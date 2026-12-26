@@ -37,10 +37,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CaptureSnapPoint = true;
         }
 
-        internal AngularDimensionCommand(bool bool_4, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
+        internal AngularDimensionCommand(bool isEditMode, CompositeDimensionTool? compositeDimensionTool, DrawingProperties form)
         {
-            IsEditMode = bool_4;
-            ExistingObject = dimensionToolV7_1;
+            IsEditMode = isEditMode;
+            ExistingObject = compositeDimensionTool;
             PropertyDialog = form;
             CaptureSnapPoint = true;
         }

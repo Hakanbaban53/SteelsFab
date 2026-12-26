@@ -40,8 +40,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)selectedObject;
                 if (cAMShapeTool.CAMShapeParam.CommonCutObjects != null && cAMShapeTool.CAMShapeParam.CommonCutObjects.Count != 0)
                 {
-                    CAMShapeTool camshapeTool_ = cAMShapeTool;
-                    LeadHelper.SetAutoCommonCutCuttingOrder(ref camshapeTool_, wPFCamCanvas);
+                    CAMShapeTool camShape = cAMShapeTool;
+                    LeadHelper.SetAutoCommonCutCuttingOrder(ref camShape, wPFCamCanvas);
                     continue;
                 }
                 break;

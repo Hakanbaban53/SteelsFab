@@ -95,8 +95,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
             List<UsedPortionTool> usedPortions = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
-                CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, isOuterShape: true);
+                CloseShapeTool contour = usedOuterCloseShapes[i];
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(contour, isOuterShape: true);
                 usedPortions.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)

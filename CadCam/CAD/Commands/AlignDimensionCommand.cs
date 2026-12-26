@@ -23,10 +23,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        internal AlignDimensionCommand(bool bool_4, CompositeDimensionTool? dimensionToolV7_1, DrawingProperties form)
+        internal AlignDimensionCommand(bool isEditMode, CompositeDimensionTool? compositeDimensionTool, DrawingProperties form)
         {
-            IsEditMode = bool_4;
-            ExistingObject = dimensionToolV7_1;
+            IsEditMode = isEditMode;
+            ExistingObject = compositeDimensionTool;
             PropertyDialog = form;
             CaptureSnapPoint = true;
         }
@@ -223,9 +223,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private static void RememberSteps(CompositeDimensionTool compositeDimensionTool, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            AlignDimensionParameter alignDimensionParameter = (AlignDimensionParameter)dimensionToolV7_1.ShapeParam;
+            AlignDimensionParameter alignDimensionParameter = (AlignDimensionParameter)compositeDimensionTool.ShapeParam;
             alignDimensionParameter.Step1point = mousePoint;
             alignDimensionParameter.Step2point = firstUnitPoint;
             alignDimensionParameter.Step3point = secondUnitPoint;

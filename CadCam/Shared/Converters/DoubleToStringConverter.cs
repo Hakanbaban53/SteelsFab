@@ -18,23 +18,23 @@ namespace SteelsFab.CadCam.Shared.Converters
             return Method0(value);
         }
 
-        private static double Method0(object? object_0)
+        private static double Method0(object? data3)
         {
-            if (object_0 is string text)
+            if (data3 is string text)
             {
-                return !IsDoubleRealNumber(text) ? double.NaN : object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(text) ? double.NaN : data3.ConvertToDoubleSafe().RoundToThreePrecision();
             }
-            double num = object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+            double num = data3.ConvertToDoubleSafe().RoundToThreePrecision();
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
-        private static object Method_1(object? object_0)
+        private static object Method_1(object? data3)
         {
-            if (object_0 is string text)
+            if (data3 is string text)
             {
-                return !IsDoubleRealNumber(text) ? MixedValueConverter.Label : object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(text) ? MixedValueConverter.Label : data3.ConvertToDoubleSafe().RoundToThreePrecision();
             }
-            double num = object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+            double num = data3.ConvertToDoubleSafe().RoundToThreePrecision();
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : MixedValueConverter.Label;
         }
 

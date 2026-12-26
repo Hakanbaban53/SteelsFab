@@ -47,9 +47,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             LineTool lineTool;
             if (flag)
             {
-                double double_ = curveTool.CurveParam.Radius - line.LineParam.Length;
+                double length = curveTool.CurveParam.Radius - line.LineParam.Length;
                 double angle = line.LineParam.Angle;
-                UnitPoint p = HitUtil.LineEndpointFloating(dimensionLocationPoint, ConversionHelper.DegressToRadians(angle), double_, roundToWhole: false);
+                UnitPoint p = HitUtil.LineEndpointFloating(dimensionLocationPoint, ConversionHelper.DegressToRadians(angle), length, roundToWhole: false);
                 lineTool = LineTool.GetLine(new LineParameter(dimensionLocationPoint, p));
             }
             else
@@ -103,8 +103,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 num2 = 90.0;
             }
             UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), dimensionTextGuideLineLength, bool0: false);
-            LineParameter lineParameter_ = new(lineTool.LineParam.StartPoint, p3);
-            LineTool line2 = LineTool.GetLine(lineParameter_);
+            LineParameter lineParameter = new(lineTool.LineParam.StartPoint, p3);
+            LineTool line2 = LineTool.GetLine(lineParameter);
             if (num2 == 0.0)
             {
                 unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));

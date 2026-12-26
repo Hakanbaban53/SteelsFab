@@ -130,7 +130,7 @@ namespace SteelsFab.Desktop.Windows
                 cadFileBeforeCorrection = cadCanvas.FileName;
                 cadDirtyBeforeCorrection = cadCanvas.IsDirty;
                 cadBeforeCorrection = cadCanvas.ExchangeDrawingModel(new DataModel());
-                addPart_0 = parts;
+                addPart2 = parts;
                 cadCanvas.FileName = parts.DxfToEditInCad;
                 cadCanvas.IsDirty = false;
                 cadCanvas.SetShapes(geometry, bool6: false);
@@ -149,7 +149,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task FinishCadCorrection(bool apply)
         {
-            if (applyingCorrection || cadBeforeCorrection == null || addPart_0 is not { } parts)
+            if (applyingCorrection || cadBeforeCorrection == null || addPart2 is not { } parts)
             {
                 return;
             }
@@ -170,7 +170,7 @@ namespace SteelsFab.Desktop.Windows
                 cadCanvas.FileName = cadFileBeforeCorrection!;
                 cadCanvas.IsDirty = cadDirtyBeforeCorrection;
                 SetCorrectionActions(false);
-                addPart_0 = null!;
+                addPart2 = null!;
                 parts.ContinueAfterCorrection();
                 SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
                 if (parts.JobSettings != null)
@@ -317,7 +317,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task AddWorkspaceParts(Func<AddPart, Task<bool>> prepare)
         {
-            if (transferringParts || IsCamBusy || addPart_0 != null)
+            if (transferringParts || IsCamBusy || addPart2 != null)
             {
                 return;
             }

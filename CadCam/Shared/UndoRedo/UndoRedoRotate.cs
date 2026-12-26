@@ -42,8 +42,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (canvas is CommonCanvas wPFCommonCanvas)
             {
-                double double_ = (360.0 - _degree) % 360.0;
-                wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(drawObject => (drawObject is not CAMShapeTool camShape) ? _lstshapeIds.Contains(drawObject.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
+                double degree = (360.0 - _degree) % 360.0;
+                wPFCommonCanvas.MCommandHelper.HandleRotate(degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(drawObject => (drawObject is not CAMShapeTool camShape) ? _lstshapeIds.Contains(drawObject.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 Predicate<IDrawObject>? predicate = null;
                 string current = enumerator.Current;
                 List<IDrawObject> drawingObjects = model.DrawingObjects;
-                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
+                predicate = drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 Predicate<IDrawObject>? predicate = null;
                 string current = enumerator.Current;
                 List<IDrawObject> drawingObjects = model.DrawingObjects;
-                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
+                predicate = drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {

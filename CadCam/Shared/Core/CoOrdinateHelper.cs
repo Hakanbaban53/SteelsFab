@@ -6,11 +6,11 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CoOrdinateHelper
     {
-        private double double_0 = 1.0;
+        private double value = 1.0;
 
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF3;
 
-        private RectangleF rectangleF_1;
+        private RectangleF rectangleF4;
 
         public CommonCanvas? CurrentCanvas { get; set; }
 
@@ -60,9 +60,9 @@ namespace SteelsFab.CadCam.Shared.Core
         public void ZoomWindow()
         {
             _ = GetViewRectangle();
-            if (!(double_0 - 0.4000000059604645 < 0.4000000059604645))
+            if (!(value - 0.4000000059604645 < 0.4000000059604645))
             {
-                double_0 -= 0.4000000059604645;
+                value -= 0.4000000059604645;
                 Method0();
             }
         }
@@ -86,21 +86,21 @@ namespace SteelsFab.CadCam.Shared.Core
         public void ZoomPercentage(int zoomingFactorInPercentage)
         {
             _ = GetViewRectangle();
-            _ = (100.0 / zoomingFactorInPercentage) - double_0;
-            double_0 = 100.0 / zoomingFactorInPercentage;
+            _ = (100.0 / zoomingFactorInPercentage) - value;
+            value = 100.0 / zoomingFactorInPercentage;
             Method0();
         }
 
         public void ZoomBy(double double2)
         {
-            double_0 += double2;
-            if (double_0 <= 0.20000000298023224)
+            value += double2;
+            if (value <= 0.20000000298023224)
             {
-                double_0 = 0.20000000298023224;
+                value = 0.20000000298023224;
             }
-            if (double_0 >= 15.0)
+            if (value >= 15.0)
             {
-                double_0 = 15.0;
+                value = 15.0;
             }
         }
 
@@ -110,18 +110,18 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void ZoomNormal()
         {
-            double_0 = 1.0;
+            value = 1.0;
             ZoomingFactorInPercentage = 100;
         }
 
         public double ToUnitX(double width)
         {
-            return width * double_0;
+            return width * value;
         }
 
         public double ToUnitY(double height)
         {
-            return height * double_0;
+            return height * value;
         }
 
         public static UnitPoint ToUnit(PointF pointF2)
@@ -133,55 +133,55 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public RectangleF GetViewRectangle()
         {
-            return new RectangleF(ToUnit(rectangleF_0.Location).Point, new SizeF(ToUnitX(rectangleF_0.Size.Width), 0.0 - ToUnitY(rectangleF_0.Size.Height)));
+            return new RectangleF(ToUnit(rectangleF3.Location).Point, new SizeF(ToUnitX(rectangleF3.Size.Width), 0.0 - ToUnitY(rectangleF3.Size.Height)));
         }
 
         public void SetInitialRectangle(RectangleF rectangleF2)
         {
-            rectangleF_0 = rectangleF2;
+            rectangleF3 = rectangleF2;
         }
 
         public void SetUnitRectangle(RectangleF rectangleF2)
         {
             if (rectangleF2.IsEmpty)
             {
-                rectangleF2 = rectangleF_0;
+                rectangleF2 = rectangleF3;
             }
             PointF pointF = default;
-            SizeF sizeF_ = default;
+            SizeF sizeF = default;
             if (rectangleF2.Left > rectangleF2.Right)
             {
                 pointF.X = rectangleF2.Right;
-                sizeF_.Width = rectangleF2.Left - rectangleF2.Right;
+                sizeF.Width = rectangleF2.Left - rectangleF2.Right;
             }
             else
             {
                 pointF.X = rectangleF2.Left;
-                sizeF_.Width = rectangleF2.Right - rectangleF2.Left;
+                sizeF.Width = rectangleF2.Right - rectangleF2.Left;
             }
             if (rectangleF2.Top > rectangleF2.Bottom)
             {
                 pointF.Y = rectangleF2.Top;
-                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
+                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             else
             {
                 pointF.Y = rectangleF2.Bottom;
-                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
+                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
-            rectangleF_1 = new RectangleF(pointF, sizeF_);
+            rectangleF4 = new RectangleF(pointF, sizeF);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, rectangleF_0.Width));
-            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, rectangleF_0.Height));
+            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Width, rectangleF3.Width));
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Height, rectangleF3.Height));
             if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
-                rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
+                rectangleF4.Height = rectangleF3.Height * UnitPerPixel;
             }
             else
             {
                 UnitPerPixel = unitPerPixel;
-                rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
+                rectangleF4.Width = rectangleF3.Width * UnitPerPixel;
             }
         }
 
@@ -189,50 +189,50 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             if (rectangleF2.IsEmpty)
             {
-                rectangleF2 = rectangleF_0;
+                rectangleF2 = rectangleF3;
             }
             PointF pointF = default;
-            SizeF sizeF_ = default;
+            SizeF sizeF = default;
             if (rectangleF2.Left > rectangleF2.Right)
             {
                 pointF.X = rectangleF2.Right;
-                sizeF_.Width = rectangleF2.Left - rectangleF2.Right;
+                sizeF.Width = rectangleF2.Left - rectangleF2.Right;
             }
             else
             {
                 pointF.X = rectangleF2.Left;
-                sizeF_.Width = rectangleF2.Right - rectangleF2.Left;
+                sizeF.Width = rectangleF2.Right - rectangleF2.Left;
             }
             if (rectangleF2.Top > rectangleF2.Bottom)
             {
                 pointF.Y = rectangleF2.Top;
-                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
+                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             else
             {
                 pointF.Y = rectangleF2.Bottom;
-                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
+                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
-            rectangleF_1 = new RectangleF(pointF, sizeF_);
+            rectangleF4 = new RectangleF(pointF, sizeF);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, secondDenominator));
-            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, firstDenominator));
+            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Width, secondDenominator));
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Height, firstDenominator));
             if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
-                rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
+                rectangleF4.Height = rectangleF3.Height * UnitPerPixel;
             }
             else
             {
                 UnitPerPixel = unitPerPixel;
-                rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
+                rectangleF4.Width = rectangleF3.Width * UnitPerPixel;
             }
-            rectangleF_1 = new RectangleF(rectangleF_1.X, rectangleF_1.Y, rectangleF_1.Width, 0.0 - rectangleF_1.Height);
+            rectangleF4 = new RectangleF(rectangleF4.X, rectangleF4.Y, rectangleF4.Width, 0.0 - rectangleF4.Height);
         }
 
         internal RectangleF Method_1()
         {
-            return rectangleF_0;
+            return rectangleF3;
         }
 
         public void Reset()

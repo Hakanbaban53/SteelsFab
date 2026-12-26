@@ -160,14 +160,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return rectangleF0.Left.EqualsInPrecision(Left, num) || rectangleF0.Left.EqualsInPrecision(Right, num) || rectangleF0.Right.EqualsInPrecision(Left, num) || rectangleF0.Right.EqualsInPrecision(Right, num) || rectangleF0.Top.EqualsInPrecision(Top, num) || rectangleF0.Top.EqualsInPrecision(Bottom, num) || rectangleF0.Bottom.EqualsInPrecision(Top, num) || rectangleF0.Bottom.EqualsInPrecision(Bottom, num);
         }
 
-        public static bool operator ==(RectangleF rectangleF_0, RectangleF rectangleF_1)
+        public static bool operator ==(RectangleF rectangleF, RectangleF rectangleF5)
         {
-            return rectangleF_0.Equals(rectangleF_1);
+            return rectangleF.Equals(rectangleF5);
         }
 
-        public static bool operator !=(RectangleF rectangleF_0, RectangleF rectangleF_1)
+        public static bool operator !=(RectangleF rectangleF, RectangleF rectangleF5)
         {
-            return !rectangleF_0.Equals(rectangleF_1);
+            return !rectangleF.Equals(rectangleF5);
         }
 
         public override readonly int GetHashCode()
@@ -185,9 +185,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return obj is not null && (obj is RectangleF ? Equals((RectangleF)obj) : base.Equals(obj));
         }
 
-        public readonly bool Equals(RectangleF rectangleF_0)
+        public readonly bool Equals(RectangleF rectangleF)
         {
-            return pt == rectangleF_0.pt && sz == rectangleF_0.sz;
+            return pt == rectangleF.pt && sz == rectangleF.sz;
         }
 
         public readonly bool IntersectsWith(RectangleF rectangleF0)
@@ -216,9 +216,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             pt.Y += yWhole;
         }
 
-        public static explicit operator System.Drawing.RectangleF(RectangleF rectangleF_0)
+        public static explicit operator System.Drawing.RectangleF(RectangleF rectangleF)
         {
-            return new System.Drawing.RectangleF((float)rectangleF_0.X, (float)rectangleF_0.Y, (float)rectangleF_0.Width, (float)rectangleF_0.Height);
+            return new System.Drawing.RectangleF((float)rectangleF.X, (float)rectangleF.Y, (float)rectangleF.Width, (float)rectangleF.Height);
         }
 
         public static RectangleF Union(RectangleF rectangleF0, RectangleF rectangleF1)
@@ -243,12 +243,12 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Width = Math.Round(Width);
         }
 
-        internal void Method_1(int int_0)
+        internal void Method_1(int number7)
         {
-            X = Math.Round(X, int_0);
-            Y = Math.Round(Y, int_0);
-            Height = Math.Round(Height, int_0);
-            Width = Math.Round(Width, int_0);
+            X = Math.Round(X, number7);
+            Y = Math.Round(Y, number7);
+            Height = Math.Round(Height, number7);
+            Width = Math.Round(Width, number7);
         }
     }
 }

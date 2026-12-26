@@ -147,12 +147,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return clone;
         }
 
-        private List<IDrawObject>? CreateCommonCutGuide(CloseShapeTool closeShape, LineTool lineTool_0)
+        private List<IDrawObject>? CreateCommonCutGuide(CloseShapeTool closeShape, LineTool lineTool)
         {
             List<IDrawObject> list = [];
-            double angle = lineTool_0.LineParam.Angle;
-            UnitPoint unitPoint_ = ArrowReferencePoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
-            UnitPoint start = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(angle), GuideArrowTailWidth / 2.0, roundToWhole: false);
+            double angle = lineTool.LineParam.Angle;
+            UnitPoint start3 = ArrowReferencePoint = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+            UnitPoint start = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(angle), GuideArrowTailWidth / 2.0, roundToWhole: false);
             UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle + 90.0), GuideArrowTailLength / 2.0, roundToWhole: false);
             UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle - 90.0), GuideArrowTailLength / 2.0, roundToWhole: false);
             if (!closeShape.IsPointInside(unitPoint))
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 (unitPoint, otherUnitPoint) = (otherUnitPoint, unitPoint);
             }
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint, otherUnitPoint));
-            UnitPoint otherStart = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(angle + 180.0), GuideArrowTailWidth / 2.0, roundToWhole: false);
+            UnitPoint otherStart = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(angle + 180.0), GuideArrowTailWidth / 2.0, roundToWhole: false);
             UnitPoint startPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(angle + 90.0), GuideArrowTailLength / 2.0, roundToWhole: false);
             UnitPoint endPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(angle - 90.0), GuideArrowTailLength / 2.0, roundToWhole: false);
             if (!closeShape.IsPointInside(startPoint))
@@ -232,32 +232,32 @@ namespace SteelsFab.CadCam.Shared.Core
             double firstLength = num2 * num7 / 100.0;
             double num9 = num3 * firstLength / 100.0;
             num9 = (num9 > num5) ? num5 : num9;
-            double double_ = num6;
-            UnitPoint unitPoint_ = UnitPoint.Empty;
+            double secondLength = num6;
+            UnitPoint firstUnitPoint = UnitPoint.Empty;
             UnitPoint unitPoint = UnitPoint.Empty;
             UnitPoint midPoint = GetMidPoint(line);
             switch (ArrowDirection)
             {
                 case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
-                    unitPoint_ = midPoint;
+                    firstUnitPoint = midPoint;
                     unitPoint = line.LineParam.StartPoint;
                     break;
                 case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
-                    unitPoint_ = midPoint;
+                    firstUnitPoint = midPoint;
                     unitPoint = line.LineParam.EndPoint;
                     break;
                 case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
-                    unitPoint_ = line.LineParam.StartPoint;
+                    firstUnitPoint = line.LineParam.StartPoint;
                     unitPoint = midPoint;
                     break;
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
-                    unitPoint_ = line.LineParam.EndPoint;
+                    firstUnitPoint = line.LineParam.EndPoint;
                     unitPoint = midPoint;
                     break;
                 default:
                     break;
             }
-            return Method5(firstLength, num9, unitPoint_, unitPoint, double_);
+            return Method5(firstLength, num9, firstUnitPoint, unitPoint, secondLength);
         }
 
         private CAMShapeTool? CreateArcArrow(ArcTool arc)
@@ -270,34 +270,34 @@ namespace SteelsFab.CadCam.Shared.Core
             double num5 = (arcLenght / 2.0 < 10.0 * CommonConstants.MMScan) ? (num * (arcLenght / 2.0) / 100.0) : num4;
             num5 = (num5 > num4) ? num4 : num5;
             double num6 = (arcLenght / 2.0) - num5;
-            double double_ = num2 * num6 / 100.0;
-            double double_2 = num3 * num6 / 100.0;
-            double double_3 = num5;
+            double value6 = num2 * num6 / 100.0;
+            double value7 = num3 * num6 / 100.0;
+            double value8 = num5;
             UnitPoint unitPoint = UnitPoint.Empty;
             UnitPoint midPoint = GetMidPoint(arc);
-            CurveTool? curveTool_ = null;
+            CurveTool? curveTool = null;
             switch (ArrowDirection)
             {
                 case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
                     unitPoint = arc.ArcParam.StartPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint, arc.ArcParam.StartPoint, CommonEnums.EArc3PDirection.kCW));
+                    curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint, arc.ArcParam.StartPoint, CommonEnums.EArc3PDirection.kCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.MidPointToEndPoint:
                     unitPoint = arc.ArcParam.EndPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint, arc.ArcParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
+                    curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint, arc.ArcParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.StartPointToMidPoint:
                     unitPoint = midPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.StartPoint, midPoint, CommonEnums.EArc3PDirection.kCCW));
+                    curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.StartPoint, midPoint, CommonEnums.EArc3PDirection.kCCW));
                     break;
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
                     unitPoint = midPoint;
-                    curveTool_ = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.EndPoint, midPoint, CommonEnums.EArc3PDirection.kCW));
+                    curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.EndPoint, midPoint, CommonEnums.EArc3PDirection.kCW));
                     break;
                 default:
                     break;
             }
-            return curveTool_ == null ? null : Method6(curveTool_, double_, double_2, unitPoint, double_3);
+            return curveTool == null ? null : Method6(curveTool, value6, value7, unitPoint, value8);
         }
 
         private CAMShapeTool? CreateLineDirectionMarker(LineTool line)
@@ -311,7 +311,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num6 = (line.LineParam.Length < num2) ? (num4 * line.LineParam.Length / 100.0) : num2;
             num6 = (num6 > num) ? num : num6;
             UnitPoint midPoint = GetMidPoint(line);
-            UnitPoint unitPoint_ = midPoint;
+            UnitPoint start = midPoint;
             UnitPoint unitPoint = UnitPoint.Empty;
             switch (ArrowDirection)
             {
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 default:
                     break;
             }
-            return Method7(num5, num6, unitPoint_, unitPoint);
+            return Method7(num5, num6, start, unitPoint);
         }
 
         private CAMShapeTool? CreateArcDirectionMarker(ArcTool arc)
@@ -458,21 +458,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return guide;
         }
 
-        private CAMShapeTool? Method5(double firstLength, double double_1, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double secondLength)
+        private CAMShapeTool? Method5(double firstLength, double value6, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double secondLength)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
             UnitPoint start = HitUtil.LineEndpointFloating(firstUnitPoint, ConversionHelper.DegressToRadians(num), secondLength, roundToWhole: false);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), double_1 / 2.0, roundToWhole: false);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num - 90.0), double_1 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), value6 / 2.0, roundToWhole: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num - 90.0), value6 / 2.0, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint, otherUnitPoint));
             UnitPoint thirdUnitPoint = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), firstLength, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(unitPoint, thirdUnitPoint));
             UnitPoint fourthUnitPoint = HitUtil.LineEndpointFloating(otherUnitPoint, ConversionHelper.DegressToRadians(num), firstLength, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(otherUnitPoint, fourthUnitPoint));
-            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(thirdUnitPoint, ConversionHelper.DegressToRadians(num + 90.0), double_1 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(thirdUnitPoint, ConversionHelper.DegressToRadians(num + 90.0), value6 / 2.0, roundToWhole: false);
             LineTool line4 = LineTool.GetLine(new LineParameter(thirdUnitPoint, unitPoint5));
-            UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(fourthUnitPoint, ConversionHelper.DegressToRadians(num - 90.0), double_1 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(fourthUnitPoint, ConversionHelper.DegressToRadians(num - 90.0), value6 / 2.0, roundToWhole: false);
             LineTool line5 = LineTool.GetLine(new LineParameter(fourthUnitPoint, unitPoint6));
             LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint5, secondUnitPoint));
             LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint6, secondUnitPoint));
@@ -487,45 +487,45 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method6(CurveTool curveTool_0, double double_0, double double_1, UnitPoint unitPoint_1, double double_2)
+        private CAMShapeTool? Method6(CurveTool curveTool, double value6, double value7, UnitPoint point4, double value8)
         {
             List<IDrawObject> list = [];
-            double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius, double_2);
-            double num = (curveTool_0.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
-            if (!ArcHelper.IsAngleOnCurve(curveTool_0, num, 0.0))
+            double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, value8);
+            double num = (curveTool.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
+            if (!ArcHelper.IsAngleOnCurve(curveTool, num, 0.0))
             {
-                num = (curveTool_0.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
-                if (!ArcHelper.IsAngleOnCurve(curveTool_0, num, 0.0))
+                num = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
+                if (!ArcHelper.IsAngleOnCurve(curveTool, num, 0.0))
                 {
                     return null;
                 }
             }
-            UnitPoint start = CircleHelper.PointOnCircleAtAngle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, num);
-            double num2 = LineHelper.LineAngle(start, curveTool_0.CurveParam.CenterPoint);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num2), double_1 / 2.0, roundToWhole: false);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num2 + 180.0), double_1 / 2.0, roundToWhole: false);
+            UnitPoint start = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num);
+            double num2 = LineHelper.LineAngle(start, curveTool.CurveParam.CenterPoint);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num2), value7 / 2.0, roundToWhole: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num2 + 180.0), value7 / 2.0, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint, otherUnitPoint));
-            arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius - (double_1 / 2.0), double_0);
+            arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius - (value7 / 2.0), value6);
             double angle = (num - arcSweepAngle + 360.0) % 360.0;
-            if (!ArcHelper.IsAngleOnCurve(curveTool_0, angle, 0.0))
+            if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
             {
                 angle = (num + arcSweepAngle + 360.0) % 360.0;
-                if (!ArcHelper.IsAngleOnCurve(curveTool_0, angle, 0.0))
+                if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
                 {
                     return null;
                 }
             }
-            UnitPoint thirdUnitPoint = CircleHelper.PointOnCircleAtAngle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius - (double_1 / 2.0), angle);
-            CurveTool curve = CurveTool.GetCurve(new CurveParameter(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius - (double_1 / 2.0), unitPoint, thirdUnitPoint, curveTool_0.CurveParam.Direction));
-            UnitPoint fourthUnitPoint = CircleHelper.PointOnCircleAtAngle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius + (double_1 / 2.0), angle);
-            CurveTool curve2 = CurveTool.GetCurve(new CurveParameter(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius + (double_1 / 2.0), otherUnitPoint, fourthUnitPoint, curveTool_0.CurveParam.Direction));
-            double num4 = LineHelper.LineAngle(thirdUnitPoint, curveTool_0.CurveParam.CenterPoint);
-            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(thirdUnitPoint, ConversionHelper.DegressToRadians(num4), double_1 / 2.0, roundToWhole: false);
+            UnitPoint thirdUnitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius - (value7 / 2.0), angle);
+            CurveTool curve = CurveTool.GetCurve(new CurveParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius - (value7 / 2.0), unitPoint, thirdUnitPoint, curveTool.CurveParam.Direction));
+            UnitPoint fourthUnitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius + (value7 / 2.0), angle);
+            CurveTool curve2 = CurveTool.GetCurve(new CurveParameter(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius + (value7 / 2.0), otherUnitPoint, fourthUnitPoint, curveTool.CurveParam.Direction));
+            double num4 = LineHelper.LineAngle(thirdUnitPoint, curveTool.CurveParam.CenterPoint);
+            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(thirdUnitPoint, ConversionHelper.DegressToRadians(num4), value7 / 2.0, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(thirdUnitPoint, unitPoint5));
-            UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(fourthUnitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), double_1 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(fourthUnitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), value7 / 2.0, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(fourthUnitPoint, unitPoint6));
-            LineTool line4 = LineTool.GetLine(new LineParameter(unitPoint5, unitPoint_1));
-            LineTool line5 = LineTool.GetLine(new LineParameter(unitPoint6, unitPoint_1));
+            LineTool line4 = LineTool.GetLine(new LineParameter(unitPoint5, point4));
+            LineTool line5 = LineTool.GetLine(new LineParameter(unitPoint6, point4));
             list.Add(line);
             list.Add(curve);
             list.Add(curve2);
@@ -537,14 +537,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method7(double double_0, double double_1, UnitPoint start, UnitPoint unitPoint_1)
+        private CAMShapeTool? Method7(double value6, double value7, UnitPoint start, UnitPoint secondUnitPoint)
         {
             List<IDrawObject> list = [];
-            double num = LineHelper.LineAngle(start, unitPoint_1);
-            UnitPoint otherStart = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 180.0), double_0 / 2.0, roundToWhole: false);
-            UnitPoint p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num), double_0 / 2.0, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num + 90.0), double_1 / 2.0, roundToWhole: false);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), double_1 / 2.0, roundToWhole: false);
+            double num = LineHelper.LineAngle(start, secondUnitPoint);
+            UnitPoint otherStart = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 180.0), value6 / 2.0, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num), value6 / 2.0, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num + 90.0), value7 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), value7 / 2.0, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p2, unitPoint));
             LineTool line2 = LineTool.GetLine(new LineParameter(p2, p));
             LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, p));
@@ -555,12 +555,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method8(double double_1, UnitPoint unitPoint_0, UnitPoint empty, UnitPoint centerPoint)
+        private CAMShapeTool? Method8(double value6, UnitPoint firstUnitPoint, UnitPoint empty, UnitPoint centerPoint)
         {
             List<IDrawObject> list = [];
-            double num = LineHelper.LineAngle(unitPoint_0, centerPoint);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num), double_1 / 2.0, roundToWhole: false);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num + 180.0), double_1 / 2.0, roundToWhole: false);
+            double num = LineHelper.LineAngle(firstUnitPoint, centerPoint);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, ConversionHelper.DegressToRadians(num), value6 / 2.0, roundToWhole: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(firstUnitPoint, ConversionHelper.DegressToRadians(num + 180.0), value6 / 2.0, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, unitPoint));
             LineTool line2 = LineTool.GetLine(new LineParameter(p, empty));
             LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, empty));

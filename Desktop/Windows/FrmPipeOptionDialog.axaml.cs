@@ -11,7 +11,7 @@ namespace SteelsFab.Desktop.Windows
 {
     internal partial class FrmPipeOptionDialog : Window
     {
-        private readonly List<EventHandler> list_0 = [];
+        private readonly List<EventHandler> eventHandlers = [];
 
         public CamCanvas CamCanvas { get; set; } = null!;
 
@@ -21,12 +21,12 @@ namespace SteelsFab.Desktop.Windows
         {
             add
             {
-                list_0.Add(value);
+                eventHandlers.Add(value);
                 ucPipesOptionDialog.SettingsChanged += value;
             }
             remove
             {
-                _ = list_0.Remove(value);
+                _ = eventHandlers.Remove(value);
                 ucPipesOptionDialog.SettingsChanged -= value;
             }
         }
@@ -40,11 +40,11 @@ namespace SteelsFab.Desktop.Windows
         {
         }
 
-        public FrmPipeOptionDialog(List<CommonEnums.PipeOptionDialogTabs> list_1)
+        public FrmPipeOptionDialog(List<CommonEnums.PipeOptionDialogTabs> pipeOptionDialogTabsList)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "mainwindow");
-            ucPipesOptionDialog.LoadTabs(list_1);
+            ucPipesOptionDialog.LoadTabs(pipeOptionDialogTabsList);
             UcPipeOptionDialog ucPipeOptionDialog = ucPipesOptionDialog;
             ucPipeOptionDialog.CloseWindowHandler = (UcPipeOptionDialog.CloseWindowDelegate)Delegate.Combine(ucPipeOptionDialog.CloseWindowHandler, new UcPipeOptionDialog.CloseWindowDelegate(Close));
         }
@@ -74,10 +74,10 @@ namespace SteelsFab.Desktop.Windows
 
         public void RemoveEventHandlers()
         {
-            int num = list_0.Count - 1;
+            int num = eventHandlers.Count - 1;
             for (int index = num; index >= 0; index--)
             {
-                EventHandler value = list_0[index];
+                EventHandler value = eventHandlers[index];
                 SettingsChanged -= value;
             }
         }

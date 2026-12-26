@@ -92,17 +92,17 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 {
                     result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                 }
-                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
+                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(contour => contour.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(contour2 => contour2.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
+                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(contour3 => contour3.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(contour4 => contour4.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
+                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(contour5 => contour5.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(contour6 => contour6.Id == closeShapeId);
                 }
                 return result;
             }

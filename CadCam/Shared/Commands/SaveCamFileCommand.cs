@@ -20,9 +20,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal partial class SaveCamFileCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
     {
-        private string string_0 = "";
+        private string exportDirectory = "";
 
-        private int int_0;
+        private int existingCounter;
 
         public bool WorkspaceOnly { get; set; }
 
@@ -116,7 +116,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 selectedFormat = saveFileDialogWithPreview2.SelectedFormat;
                 exportEssiOnly = saveFileDialogWithPreview2.ExportEssiOnly;
                 text = Path.GetExtension(path).ToUpperInvariant();
-                string_0 = Path.GetDirectoryName(path) ?? string.Empty;
+                exportDirectory = Path.GetDirectoryName(path) ?? string.Empty;
             }
             try
             {
@@ -132,11 +132,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ExportDxfCommand generateDXFCommandV = new()
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             generateDXFCommandV.SetFileNameUsingDialogMethod(Method7);
-                            generateDXFCommandV.ExistingCounter = int_0;
+                            generateDXFCommandV.ExistingCounter = existingCounter;
                             parentCamCanvas.SetCommand(generateDXFCommandV);
                             parentCamCanvas.CurrentCommand.Execute();
                             break;
@@ -147,11 +147,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 IsQuickExport = false,
                                 ExportEssiOnly = exportEssiOnly,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             generateEssiCommandV.SetFileNameUsingDialogMethod(Method7);
-                            generateEssiCommandV.ExistingCounter = int_0;
+                            generateEssiCommandV.ExistingCounter = existingCounter;
                             parentCamCanvas.SetCommand(generateEssiCommandV);
                             parentCamCanvas.CurrentCommand.Execute();
                             break;
@@ -161,7 +161,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode)
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             parentCamCanvas.SetCommand(generatePDFCommandV2);
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool5: true)
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             parentCamCanvas.SetCommand(generatePDFCommandV);
@@ -190,11 +190,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 OutputWritten = GCodeWritten,
                                 CurrentSheetOnly = ExportCurrentSheetOnly,
                                 IsQuickExport = true,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = Path.GetFileNameWithoutExtension(path)
                             };
                             generateGCodeCommandV.SetFileNameUsingDialogMethod(Method7);
-                            generateGCodeCommandV.ExistingCounter = int_0;
+                            generateGCodeCommandV.ExistingCounter = existingCounter;
                             generateGCodeCommandV.CurrentFileExtension = Path.GetExtension(path)[1..];
                             parentCamCanvas.SetCommand(generateGCodeCommandV);
                             parentCamCanvas.CurrentCommand.Execute();
@@ -213,11 +213,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                             GenerateLXDCommand generateLXDCommand = new()
                             {
                                 IsQuickExport = true,
-                                ExportDirectory = string_0,
+                                ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
                             generateLXDCommand.SetFileNameUsingDialogMethod(Method7);
-                            generateLXDCommand.ExistingCounter = int_0;
+                            generateLXDCommand.ExistingCounter = existingCounter;
                             generateLXDCommand.CurrentFileExtension = text;
                             parentCamCanvas.SetCommand(generateLXDCommand);
                             parentCamCanvas.CurrentCommand.Execute();
@@ -243,7 +243,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private bool ConfirmSave(SaveFileDialogWithPreview dialog)
         {
-            int_0 = 0;
+            existingCounter = 0;
             if (CurrentCanvas is not CamCanvas canvas)
             {
                 return false;
@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return File.Exists(bevelSummary) ? bevelSummary : null;
         }
 
-        private bool Method2(SaveFileDialogWithPreview saveFileDialogWithPreview, int int_1, string filePath, string symbolBetweenFileNameAndNumber)
+        private bool Method2(SaveFileDialogWithPreview saveFileDialogWithPreview, int number7, string filePath, string symbolBetweenFileNameAndNumber)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(filePath);
             string extension = Path.GetExtension(filePath);
@@ -383,9 +383,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
-            bool flag2 = int_1 > 1;
+            bool flag2 = number7 > 1;
             string path = string.Empty;
-            for (int i = fileCounterV; i <= fileCounterV + int_1; i++)
+            for (int i = fileCounterV; i <= fileCounterV + number7; i++)
             {
                 path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
@@ -418,7 +418,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return false;
             }
-            int_0 = FindExistingFileCounter(filePath, symbolBetweenFileNameAndNumber);
+            existingCounter = FindExistingFileCounter(filePath, symbolBetweenFileNameAndNumber);
             return true;
         }
 
@@ -449,32 +449,32 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag = LeadingDigits().IsMatch(fileNameWithoutExtension);
             string text = flag ? $"{symbolBetweenFileNameAndNumber}*" : $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}*";
             DirectoryInfo directoryInfo = new(directoryName);
-            IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending(fileInfo_0 => fileInfo_0.Name);
+            IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending(fileInfo => fileInfo.Name);
             if (flag)
             {
-                source = source.Where(fileInfo_0 => LeadingAsciiDigits().IsMatch(Path.GetFileName(fileInfo_0.Name)));
+                source = source.Where(fileInfo2 => LeadingAsciiDigits().IsMatch(Path.GetFileName(fileInfo2.Name)));
             }
             string[] numberedNames = [.. source.Select(file => Path.GetFileNameWithoutExtension(file.Name)).Where(Method5)];
             if (numberedNames.Length == 0)
             {
                 return -1;
             }
-            int int_0 = numberedNames[0].Length;
-            IEnumerable<string> source4 = numberedNames.Where(text2 => text2.Length == int_0);
-            string string_3 = source4.OrderBy(result => result).Last();
-            return Method4(string_3, symbolBetweenFileNameAndNumber);
+            int length = numberedNames[0].Length;
+            IEnumerable<string> source4 = numberedNames.Where(text2 => text2.Length == length);
+            string text6 = source4.OrderBy(result => result).Last();
+            return Method4(text6, symbolBetweenFileNameAndNumber);
         }
 
-        private static int Method4(string string_1, string symbolBetweenFileNameAndNumber)
+        private static int Method4(string text6, string symbolBetweenFileNameAndNumber)
         {
             int result;
             if (!string.IsNullOrEmpty(symbolBetweenFileNameAndNumber))
             {
-                string s = string_1.Split([.. symbolBetweenFileNameAndNumber]).Last();
+                string s = text6.Split([.. symbolBetweenFileNameAndNumber]).Last();
                 _ = int.TryParse(s, out result);
                 return result;
             }
-            List<char> list = [.. string_1.ToCharArray()];
+            List<char> list = [.. text6.ToCharArray()];
             string text = string.Empty;
             while (int.TryParse(list.Last().ToString(), out result))
             {
@@ -501,9 +501,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new string(array);
         }
 
-        private static bool Method5(string? string_1)
+        private static bool Method5(string? text6)
         {
-            return string_1 != null && TrailingDigits().IsMatch(string_1);
+            return text6 != null && TrailingDigits().IsMatch(text6);
         }
 
         [GeneratedRegex(@"^\d+")]
@@ -543,7 +543,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private string Method7(CamCanvas camCanvas, CommonEnums.FileExtension fileExtension, SheetInfo sheetInfo)
         {
-            string initialDirectory = string_0;
+            string initialDirectory = exportDirectory;
             using OverrideCursor cursor = new(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
             string result = string.Empty;
             SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension)
@@ -565,7 +565,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (saveFileDialogWithPreview2.ShowForSave())
                 {
                     string filePath = saveFileDialogWithPreview2.GetFilePath();
-                    string_0 = Path.GetDirectoryName(filePath) ?? string.Empty;
+                    exportDirectory = Path.GetDirectoryName(filePath) ?? string.Empty;
                     result = filePath;
                 }
             }

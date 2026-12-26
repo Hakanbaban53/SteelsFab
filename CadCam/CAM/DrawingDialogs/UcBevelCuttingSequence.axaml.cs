@@ -92,9 +92,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private string Method_1(string string_0)
+        private string Method_1(string text6)
         {
-            return Resources[string_0]?.ToString() ?? string_0;
+            return Resources[text6]?.ToString() ?? text6;
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)

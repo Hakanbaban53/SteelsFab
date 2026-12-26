@@ -46,17 +46,17 @@ namespace SteelsFab.CadCam.CAM.Parts
         public override void AddOffset(UnitPoint offset)
         {
             RequireClosedShapeOuterLayer().CloseShapeParam.AddOffset(offset);
-            ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+            ClosedShapeInnerObjects.ForEach(contour =>
             {
-                closeShapeTool_0.CloseShapeParam.AddOffset(offset);
+                contour.CloseShapeParam.AddOffset(offset);
             });
-            MarkingShapes.ForEach(closeShapeTool_0 =>
+            MarkingShapes.ForEach(contour2 =>
             {
-                closeShapeTool_0.CloseShapeParam.AddOffset(offset);
+                contour2.CloseShapeParam.AddOffset(offset);
             });
-            OpenShapes.ForEach(closeShapeTool_0 =>
+            OpenShapes.ForEach(contour3 =>
             {
-                closeShapeTool_0.CloseShapeParam.AddOffset(offset);
+                contour3.CloseShapeParam.AddOffset(offset);
             });
         }
 

@@ -13,13 +13,13 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         public EventHandler? OnManualNestingPartAdded { get; set; }
 
-        private bool bool_3;
+        private bool flag;
 
-        private UnitPoint unitPoint_1 = UnitPoint.Empty;
+        private UnitPoint referencePoint = UnitPoint.Empty;
 
-        private UnitPoint unitPoint_2 = UnitPoint.Empty;
+        private UnitPoint referencePoint2 = UnitPoint.Empty;
 
-        private UnitPoint unitPoint_3 = UnitPoint.Empty;
+        private UnitPoint referencePoint3 = UnitPoint.Empty;
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseMove:
-                    if (bool_3)
+                    if (flag)
                     {
                         Method2(mousePoint);
                     }
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void Method0()
         {
-            if (bool_3)
+            if (flag)
             {
                 ToggleShapeRotation();
             }
@@ -95,15 +95,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
 
-            bool_3 = !bool_3;
-            if (bool_3)
+            flag = !flag;
+            if (flag)
             {
                 currentShapeShadow.UpdateMeasurementsAndLocation();
                 currentShape.UpdateMeasurementsAndLocation();
                 currentShapeOffsetted.UpdateMeasurementsAndLocation();
-                unitPoint_1 = RectangleHelper.RectangleCenterPoint(currentShapeShadow.CurrentLocation);
-                unitPoint_2 = RectangleHelper.RectangleCenterPoint(currentShape.CurrentLocation);
-                unitPoint_3 = RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.CurrentLocation);
+                referencePoint = RectangleHelper.RectangleCenterPoint(currentShapeShadow.CurrentLocation);
+                referencePoint2 = RectangleHelper.RectangleCenterPoint(currentShape.CurrentLocation);
+                referencePoint3 = RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.CurrentLocation);
                 return;
             }
             UnitPoint offset = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset;
@@ -115,9 +115,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             currentShapeShadow.UpdateMeasurementsAndLocation();
             currentShape.UpdateMeasurementsAndLocation();
             currentShapeOffsetted.UpdateMeasurementsAndLocation();
-            unitPoint_1 = UnitPoint.Empty;
-            unitPoint_2 = UnitPoint.Empty;
-            unitPoint_3 = UnitPoint.Empty;
+            referencePoint = UnitPoint.Empty;
+            referencePoint2 = UnitPoint.Empty;
+            referencePoint3 = UnitPoint.Empty;
             if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
             {
                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
@@ -128,9 +128,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-            ManualNesting.RequireCurrentShapeShadow().RotateShape(rotationAngle, unitPoint_1);
-            ManualNesting.RequireCurrentShape().RotateShape(rotationAngle, unitPoint_2);
-            ManualNesting.RequireCurrentShapeOffsetted().RotateShape(rotationAngle, unitPoint_3);
+            ManualNesting.RequireCurrentShapeShadow().RotateShape(rotationAngle, referencePoint);
+            ManualNesting.RequireCurrentShape().RotateShape(rotationAngle, referencePoint2);
+            ManualNesting.RequireCurrentShapeOffsetted().RotateShape(rotationAngle, referencePoint3);
         }
 
         private void Method2(UnitPoint unitPoint)
@@ -138,10 +138,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = ManualNesting.CurrentShapeShadow;
             _ = ManualNesting.CurrentShape;
             _ = ManualNesting.CurrentShapeOffsetted;
-            double rotationAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_1, unitPoint, 0.0));
+            double rotationAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(referencePoint, unitPoint, 0.0));
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
-            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = unitPoint_1;
-            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = unitPoint_2;
+            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = referencePoint;
+            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = referencePoint2;
             CurrentCanvas.DoInvalidate();
         }
     }

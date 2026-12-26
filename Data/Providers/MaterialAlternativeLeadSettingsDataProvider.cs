@@ -7,7 +7,7 @@ namespace SteelsFab.Data.Providers
     /// <summary>Provides alternative lead settings for the active material catalog.</summary>
     public class MaterialAlternativeLeadSettingsDataProvider
     {
-        private int int_0 = -1;
+        private int materialThicknessId2 = -1;
 
         private static MaterialAlternativeLeadSettingsDataProvider? instance;
 
@@ -23,7 +23,7 @@ namespace SteelsFab.Data.Providers
         {
             if (e.Row is MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow && materialAlternativeLeadSettingsRow.IsMaterialThicknessIdNull())
             {
-                materialAlternativeLeadSettingsRow.MaterialThicknessId = int_0;
+                materialAlternativeLeadSettingsRow.MaterialThicknessId = materialThicknessId2;
                 materialAlternativeLeadSettingsRow.IsCalculatedUsingFormulas = false;
             }
         }
@@ -37,7 +37,7 @@ namespace SteelsFab.Data.Providers
         /// <summary>Finds the alternative lead settings for the thickness or creates a detached row with default values.</summary>
         public MaterialDataSet.MaterialAlternativeLeadSettingsRow GetMaterialLeadSettingRow(int materialThicknessId)
         {
-            int_0 = materialThicknessId;
+            materialThicknessId2 = materialThicknessId;
             string filterExpression = $"MaterialThicknessId={materialThicknessId}";
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialAlternativeLeadSettings.Select(filterExpression);
             if (array.Length > 0)
@@ -73,9 +73,9 @@ namespace SteelsFab.Data.Providers
             {
                 _ = MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialAlternativeLeadSettings);
             }
-            catch (DBConcurrencyException exception_)
+            catch (DBConcurrencyException dbConcurrencyException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(dbConcurrencyException);
             }
         }
 

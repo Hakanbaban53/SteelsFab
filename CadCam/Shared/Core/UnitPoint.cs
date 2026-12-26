@@ -198,21 +198,21 @@ namespace SteelsFab.CadCam.Shared.Core
             localisNull = true;
         }
 
-        public static bool operator !=(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static bool operator !=(UnitPoint point4, UnitPoint point5)
         {
-            return !(unitPoint_0 == unitPoint_1);
+            return !(point4 == point5);
         }
 
-        public static bool operator ==(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static bool operator ==(UnitPoint point4, UnitPoint point5)
         {
-            return unitPoint_0.X == unitPoint_1.X ? unitPoint_0.Y == unitPoint_1.Y : unitPoint_0.IsEmpty && unitPoint_1.IsEmpty;
+            return point4.X == point5.X ? point4.Y == point5.Y : point4.IsEmpty && point5.IsEmpty;
         }
 
-        public static UnitPoint operator +(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static UnitPoint operator +(UnitPoint point4, UnitPoint point5)
         {
-            unitPoint_0.XWhole += unitPoint_1.XWhole;
-            unitPoint_0.YWhole += unitPoint_1.YWhole;
-            return unitPoint_0;
+            point4.XWhole += point5.XWhole;
+            point4.YWhole += point5.YWhole;
+            return point4;
         }
 
         public static UnitPoint Multiply(UnitPoint point, SizeF scale)
@@ -230,32 +230,32 @@ namespace SteelsFab.CadCam.Shared.Core
             return point / divisor;
         }
 
-        public static UnitPoint operator *(UnitPoint unitPoint_0, SizeF sizeF_0)
+        public static UnitPoint operator *(UnitPoint point4, SizeF sizeF)
         {
-            unitPoint_0.X *= sizeF_0.Width;
-            unitPoint_0.Y *= sizeF_0.Height;
-            return unitPoint_0;
+            point4.X *= sizeF.Width;
+            point4.Y *= sizeF.Height;
+            return point4;
         }
 
-        public static UnitPoint operator *(UnitPoint unitPoint_0, double double_0)
+        public static UnitPoint operator *(UnitPoint point4, double value6)
         {
-            unitPoint_0.X *= double_0;
-            unitPoint_0.Y *= double_0;
-            return unitPoint_0;
+            point4.X *= value6;
+            point4.Y *= value6;
+            return point4;
         }
 
-        public static UnitPoint operator /(UnitPoint unitPoint_0, double double_0)
+        public static UnitPoint operator /(UnitPoint point4, double value6)
         {
-            unitPoint_0.X /= double_0;
-            unitPoint_0.Y /= double_0;
-            return unitPoint_0;
+            point4.X /= value6;
+            point4.Y /= value6;
+            return point4;
         }
 
-        public static UnitPoint operator -(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static UnitPoint operator -(UnitPoint point4, UnitPoint point5)
         {
-            unitPoint_0.XWhole -= unitPoint_1.XWhole;
-            unitPoint_0.YWhole -= unitPoint_1.YWhole;
-            return unitPoint_0;
+            point4.XWhole -= point5.XWhole;
+            point4.YWhole -= point5.YWhole;
+            return point4;
         }
 
         private static UnitPoint CreateEmpty()
@@ -438,9 +438,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 return Distance(firstUnitPoint);
             }
 
-            double double_ = (((XWhole - firstUnitPoint.XWhole) * (secondUnitPoint.XWhole - firstUnitPoint.XWhole)) + ((YWhole - firstUnitPoint.YWhole) * (secondUnitPoint.YWhole - firstUnitPoint.YWhole))) / num;
+            double value6 = (((XWhole - firstUnitPoint.XWhole) * (secondUnitPoint.XWhole - firstUnitPoint.XWhole)) + ((YWhole - firstUnitPoint.YWhole) * (secondUnitPoint.YWhole - firstUnitPoint.YWhole))) / num;
             UnitPoint unitPoint = secondUnitPoint.Difference(firstUnitPoint);
-            unitPoint.Scale(double_);
+            unitPoint.Scale(value6);
             UnitPoint otherUnitPoint = firstUnitPoint.Clone();
             _ = otherUnitPoint.Add(unitPoint);
             return Distance(otherUnitPoint);

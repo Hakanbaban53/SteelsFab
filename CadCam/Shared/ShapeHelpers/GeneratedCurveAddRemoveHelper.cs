@@ -452,8 +452,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             if (bool0)
             {
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool0: true);
+                CommonEnums.EArc3PDirection eArc3PDirection = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, bool0: true);
                 if (list != null)
                 {
                     closeShape.CloseShapeParam.DrawingObjects.Clear();
@@ -742,14 +742,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint, UnitPoint centerPoint, double radius, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape)
+        private static double MeasureArcLength(UnitPoint startPoint, UnitPoint unitPoint, UnitPoint centerPoint, double radius, CommonEnums.EArc3PDirection eArc3PDirection, CommonEnums.EShape eShape)
         {
             if (eShape == CommonEnums.EShape.Curve)
             {
-                CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, unitPoint_0, unitPoint, eArc3PDirection_0));
+                CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, startPoint, unitPoint, eArc3PDirection));
                 return ArcHelper.GetCurveLenght(curve.CurveParam);
             }
-            ArcTool arc = ArcTool.GetArc(new ArcParameter(centerPoint, radius, unitPoint_0, unitPoint, eArc3PDirection_0));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(centerPoint, radius, startPoint, unitPoint, eArc3PDirection));
             return ArcHelper.GetArcLenght(arc.ArcParam);
         }
 
@@ -764,14 +764,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : CircleHelper.PointOnCircle(parameter.CenterPoint, parameter.Radius, ConversionHelper.DegressToRadians(endpointAngle + sweep));
         }
 
-        private static CurveTool CreateGeneratedCurve(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint center, UnitPoint end, UnitPoint start, double kerf)
+        private static CurveTool CreateGeneratedCurve(CommonEnums.EArc3PDirection eArc3PDirection, UnitPoint center, UnitPoint end, UnitPoint start, double kerf)
         {
-            CurveParameter curveParameter = new(center, kerf / 2.0, end, start, eArc3PDirection_0)
+            CurveParameter curveParameter = new(center, kerf / 2.0, end, start, eArc3PDirection)
             {
                 IsGenerated = true
             };
-            CurveParameter curveParameter_ = curveParameter;
-            return CurveTool.GetCurve(curveParameter_);
+            CurveParameter curveParameter2 = curveParameter;
+            return CurveTool.GetCurve(curveParameter2);
         }
 
         private static void ArrangeStartToEnd(IDrawObject previous, IDrawObject transition, IDrawObject next)

@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private CommandEnums.InputPropertyStatus inputPropertyStatus;
 
-        private CommandEnums.InputPropertyStatus inputPropertyStatus_1;
+        private CommandEnums.InputPropertyStatus inputPropertyStatus4;
 
         public CommandEnums.InputPropertyStatus XStatus
         {
@@ -21,10 +21,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus YStatus
         {
-            get => inputPropertyStatus_1;
+            get => inputPropertyStatus4;
             set
             {
-                inputPropertyStatus_1 = value;
+                inputPropertyStatus4 = value;
                 OnPropertyChanged("YStatus");
             }
         }

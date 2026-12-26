@@ -716,17 +716,17 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = LineHelper.LineAngle(startPoint, endPoint);
             double num2 = LineHelper.LineAngle(startPoint, MousePoint);
             int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
-            double double_ = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
+            double length = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), length, roundToWhole: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), length, roundToWhole: false);
             double num4 = LineHelper.LineAngle(unitPoint, otherUnitPoint);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
+            UnitPoint unitPoint2 = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint2 = new(unitPoint_.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint_.Y + (dimensionTextBoundingBox.Height / 2.0));
+            UnitPoint startPoint2 = new(unitPoint2.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
             double offsetBy = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), offsetBy, bool0: false);
-            UnitPoint anotherPoint = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), offsetBy, bool0: false);
+            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4 + 180.0), offsetBy, bool0: false);
+            UnitPoint anotherPoint = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), offsetBy, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if (PointHelper.Distance(unitPoint, otherUnitPoint) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
             {

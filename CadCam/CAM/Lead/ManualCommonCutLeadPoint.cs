@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
         {
-            BuildFromInput(newLeadPointInput0, bool_0: false);
+            BuildFromInput(newLeadPointInput0, flag9: false);
         }
 
         public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             BuildFromInput(updateLeadPointInput0, bool0);
         }
 
-        private void BuildFromInput(LeadPointInput leadPointInput, bool bool_0)
+        private void BuildFromInput(LeadPointInput leadPointInput, bool flag9)
         {
             IDrawObject targetShape = leadPointInput.RequireTargetShape();
             CAMShapeTool targetCamShape = leadPointInput.RequireTargetCamShape();
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list)
                 ?? throw new LeadPointFailedException();
             UnitPoint[] polylinePoints = targetShape.GetPolylinePoints(isAllPoints: true);
-            if (bool_0)
+            if (flag9)
             {
                 closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam.ChangeParameterOrder();
                 polylinePoints = closeShapeTool.CloseShapeParam.DrawingObjects.First().GetPolylinePoints(isAllPoints: true);
@@ -55,8 +55,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (isAllowedToValidate)
             {
-                LeadPoint leadPoint_ = this;
-                leadPointInput.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint_, bool0: false);
+                LeadPoint leadPoint = this;
+                leadPointInput.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint, bool0: false);
             }
         }
 

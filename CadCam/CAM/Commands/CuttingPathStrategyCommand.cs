@@ -38,41 +38,41 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1(CamCanvas camCanvas)
         {
 
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
-            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
+            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, number7, flag9) =>
             {
                 LeadHelper.SetLeadValidationParameters();
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (bool_0)
+                if (flag9)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
                         wPFCamCanvas.DataModel.DeleteAllObject();
-                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                        wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
+                        wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                        wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                        wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo);
                         wPFCamCanvas.RebuildCanvasGeometry();
                     });
                 }
-                wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
-                wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
+                wPFCamCanvas.UpdateOriginPoint(sheetInfo.OriginPoint);
+                wPFCamCanvas.ToolPath = sheetInfo.ToolPath;
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }, (wPFCamCanvas, sheetInfo_0, int_0) =>
+            }, (wPFCamCanvas, sheetInfo2, number8) =>
             {
                 LeadHelper.SetLeadValidationParameters();
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.DataModel.DeleteAllObject();
-                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo_0.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo_0.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
+                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo2.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo2.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo2);
                     wPFCamCanvas.RebuildCanvasGeometry();
                 });
-                wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
-                wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
+                wPFCamCanvas.UpdateOriginPoint(sheetInfo2.OriginPoint);
+                wPFCamCanvas.ToolPath = sheetInfo2.ToolPath;
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });

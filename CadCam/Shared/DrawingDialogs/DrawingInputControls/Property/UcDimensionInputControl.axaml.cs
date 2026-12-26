@@ -63,9 +63,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             }
         }
 
-        private void Method3(bool visibility_0)
+        private void Method3(bool isVisible)
         {
-            Method_4(visibility_0, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
+            Method_4(isVisible, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
             Method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
         }
 

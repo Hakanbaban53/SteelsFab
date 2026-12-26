@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
+            Method_1(isEnabled2: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -227,11 +227,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             IsVisible = visible;
         }
 
-        private void Method_1(bool bool_1)
+        private void Method_1(bool isEnabled2)
         {
-            txtReferencePointX.IsEnabled = bool_1;
-            txtReferencePointY.IsEnabled = bool_1;
-            txtAngle.IsEnabled = bool_1;
+            txtReferencePointX.IsEnabled = isEnabled2;
+            txtReferencePointY.IsEnabled = isEnabled2;
+            txtAngle.IsEnabled = isEnabled2;
         }
     }
 }

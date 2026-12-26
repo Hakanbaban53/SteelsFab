@@ -221,18 +221,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
                     return null;
                 }
                 double num2 = 0.0;
-                double double_ = num2 + num;
+                double value6 = num2 + num;
                 UnitPoint a = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
                 for (int i = 0; i < int0; i++)
                 {
-                    UnitPoint unitPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(double_));
+                    UnitPoint unitPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(value6));
                     ArcParameter arcParameter = new(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, a, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
                         Bevel = BevelShapeHelper.CloneBevelParameters(circle.CircleParam.Bevel),
@@ -244,10 +244,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     ShapeHelper.CopyFamilyId(circle, arc);
                     list.Add(arc);
                     num2 += num;
-                    double_ = num2 + num;
+                    value6 = num2 + num;
                     a = unitPoint;
                 }
-                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_);
+                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
             }
             return null;
         }
@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
@@ -284,7 +284,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num3 = (num3 + num) % 360.0;
                     startPoint = unitPoint;
                 }
-                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_);
+                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
             }
             return null;
         }
@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!isOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                CommonEnums.EArc3PDirection eArc3PDirection = (!isOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 int num = 360 / int0;
                 if (num <= 0)
                 {
@@ -321,7 +321,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num3 = (num3 + num) % 360.0;
                     startPoint = unitPoint;
                 }
-                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_);
+                return ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
             }
             return null;
         }

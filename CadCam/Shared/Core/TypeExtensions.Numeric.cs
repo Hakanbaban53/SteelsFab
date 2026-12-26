@@ -99,11 +99,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return Smethod0(float0.ToString(CultureInfo.CurrentCulture));
         }
 
-        private static double Smethod0(string string_0)
+        private static double Smethod0(string text6)
         {
-            return double.TryParse(string_0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
+            return double.TryParse(text6, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
                 ? result
-                : Convert.ToDouble(string_0, CultureInfo.CurrentUICulture.NumberFormat);
+                : Convert.ToDouble(text6, CultureInfo.CurrentUICulture.NumberFormat);
         }
 
         public static double ConvertToDoubleSafe(this string? string0)

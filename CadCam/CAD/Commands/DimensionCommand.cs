@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 && CurrentCanvas.NewDrawingObject != null && CurrentCanvas.NewDrawingObject.ObjectType == CommonEnums.EShape.Dimension)
             {
-                IDrawObject? drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id);
+                IDrawObject? drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id == CurrentCanvas.NewDrawingObject.Id);
                 if (drawObject != null)
                 {
                     CurrentCanvas.DataModel.DeleteObject(drawObject);
@@ -265,7 +265,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     IsDimensionCommandCompleted = true;
                     CurrentCanvas.NewDrawingObject = null;
-                    CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+                    CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject2 => drawObject2.ObjectType != CommonEnums.EShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                     PlaceDimension(unitPoint);
                     CurrentCanvas.NewDrawingObject = null;
                     CommandParam = new DimensionParameter();

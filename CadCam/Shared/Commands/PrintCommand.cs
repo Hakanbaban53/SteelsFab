@@ -126,9 +126,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return rectangleF;
         }

@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             List<CircleTool> list = [];
             List<UnitPoint> unitPoints = [];
-            using IEnumerator<CircleTool> enumerator = circles.OrderByDescending(circleTool_0 => circleTool_0.CircleParam.Radius).GetEnumerator();
+            using IEnumerator<CircleTool> enumerator = circles.OrderByDescending(circleTool => circleTool.CircleParam.Radius).GetEnumerator();
             while (enumerator.MoveNext())
             {
                 CircleTool circle = enumerator.Current;
@@ -99,14 +99,14 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected static bool IsLineBelongToCircle(LineTool line, CircleTool circle)
         {
             System.ArgumentNullException.ThrowIfNull(circle);
-            double double_ = circle.CircleParam.Radius * 2.0;
+            double value6 = circle.CircleParam.Radius * 2.0;
             System.ArgumentNullException.ThrowIfNull(line);
-            if (!IsMatching(line.LineParam.Length, double_))
+            if (!IsMatching(line.LineParam.Length, value6))
             {
                 return false;
             }
-            UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(line.LineParam.StartPoint, line.LineParam.EndPoint);
-            return IsMatching(unitPoint_, circle.CircleParam.CenterPoint);
+            UnitPoint firstUnitPoint = LineHelper.LineMidpointWhole(line.LineParam.StartPoint, line.LineParam.EndPoint);
+            return IsMatching(firstUnitPoint, circle.CircleParam.CenterPoint);
         }
 
         protected static bool IsSmallerThan(double double0, double selectedMarkingValue)

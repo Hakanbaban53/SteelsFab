@@ -24,7 +24,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
 
-        private readonly CamCanvas? wpfcamCanvas_0;
+        private readonly CamCanvas? camCanvas;
         private readonly UcDesktopFolderBrowser wPFExplorerTree1;
         private UcSheetStockHolding? ucSheetStockHolding;
         private bool closing;
@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             };
             fileExplorerHost.Child = wPFExplorerTree1;
             wPFExplorerTree1.CancelRequested += CancelSelection;
-            wpfcamCanvas_0 = canvas;
+            camCanvas = canvas;
             List<FileTypeOption> filters = [.. (FileManager.GetFilters(extensions) ?? throw new UnreachableException("extensions has no value.")).Select(option => new FileTypeOption(option.Value,
                 FileManager.GetSearchPattern(option.Key), canvas != null && !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
                 option.Key == CommonEnums.FileExtension.IMAGE))];
@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             spContainer.IsVisible = showStock;
             if (showStock)
             {
-                if (wpfcamCanvas_0 is not { } canvas)
+                if (camCanvas is not { } canvas)
                 {
                     return;
                 }

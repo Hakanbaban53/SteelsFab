@@ -461,13 +461,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             e.Handled = true;
         }
-        private void OnUcPartPreviewDeletePart(IPartInfo? ipartInfo_0)
+        private void OnUcPartPreviewDeletePart(IPartInfo? partInfo2)
         {
-            if (ipartInfo_0 == null)
+            if (partInfo2 == null)
             {
                 return;
             }
-            Grid? grid = FindPartCell(ipartInfo_0);
+            Grid? grid = FindPartCell(partInfo2);
             if (grid == null)
             {
                 return;
@@ -992,12 +992,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         continue;
                     }
-                    string string_ = $"movingPartGrid{Grid.GetRow(grid3)}{column}";
+                    string name2 = $"movingPartGrid{Grid.GetRow(grid3)}{column}";
                     if (!isColumn)
                     {
-                        string_ = $"movingPartGrid{row}{Grid.GetColumn(grid3)}";
+                        name2 = $"movingPartGrid{row}{Grid.GetColumn(grid3)}";
                     }
-                    Grid grid4 = CreateDragGrid(string_, grid3.Bounds.Height, grid3.Bounds.Width);
+                    Grid grid4 = CreateDragGrid(name2, grid3.Bounds.Height, grid3.Bounds.Width);
                     if (grid4 == null)
                     {
                         continue;
@@ -1227,21 +1227,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            int int_0 = Grid.GetColumn(firstGrid);
-            int int_1 = Grid.GetColumn(secondGrid);
-            if (int_0 == int_1)
+            int column = Grid.GetColumn(firstGrid);
+            int column2 = Grid.GetColumn(secondGrid);
+            if (column == column2)
             {
                 return;
             }
             List<Control> list = [.. from control in gridPartsContainer.Children.OfType<Control>()
-                                  where Grid.GetColumn(control) == int_0
+                                  where Grid.GetColumn(control) == column
                                   select control];
             if (list == null || list.Count == 0)
             {
                 return;
             }
             List<Control> controls = [.. from control in gridPartsContainer.Children.OfType<Control>()
-                                   where Grid.GetColumn(control) == int_1
+                                   where Grid.GetColumn(control) == column2
                                    select control];
             if (controls == null || controls.Count == 0)
             {
@@ -1249,8 +1249,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             if (controls.Count > list.Count)
             {
-                int_0 = Grid.GetColumn(secondGrid);
-                int_1 = Grid.GetColumn(firstGrid);
+                column = Grid.GetColumn(secondGrid);
+                column2 = Grid.GetColumn(firstGrid);
                 (controls, list) = (list, controls);
             }
             foreach (Control item in list)
@@ -1267,7 +1267,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         break;
                     }
-                    Grid grid2 = CreateDragGrid($"{PartGridPrefix}{row}{int_1}", grid.Height, grid.Width);
+                    Grid grid2 = CreateDragGrid($"{PartGridPrefix}{row}{column2}", grid.Height, grid.Width);
                     if (grid2 != null)
                     {
                         ListenForPartPresses(grid2);
@@ -1275,7 +1275,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid2.Children.Add(element);
                         gridPartsContainer.Children.Add(grid2);
                         Grid.SetRow(grid2, row);
-                        Grid.SetColumn(grid2, int_1);
+                        Grid.SetColumn(grid2, column2);
                     }
                 }
                 else if (uIElement is Grid grid3 && IsPartCell(grid3))
@@ -1291,21 +1291,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            int int_0 = Grid.GetRow(firstGrid);
-            int int_1 = Grid.GetRow(secondGrid);
-            if (int_0 == int_1)
+            int row = Grid.GetRow(firstGrid);
+            int row2 = Grid.GetRow(secondGrid);
+            if (row == row2)
             {
                 return;
             }
             List<Control> list = [.. from control in gridPartsContainer.Children.OfType<Control>()
-                                  where Grid.GetRow(control) == int_0
+                                  where Grid.GetRow(control) == row
                                   select control];
             if (list == null || list.Count == 0)
             {
                 return;
             }
             List<Control> controls = [.. from control in gridPartsContainer.Children.OfType<Control>()
-                                   where Grid.GetRow(control) == int_1
+                                   where Grid.GetRow(control) == row2
                                    select control];
             if (controls == null || controls.Count == 0)
             {
@@ -1313,7 +1313,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             if (controls.Count > list.Count)
             {
-                (int_1, int_0) = (int_0, int_1);
+                (row2, row) = (row, row2);
                 (controls, list) = (list, controls);
             }
             foreach (Control item in list)
@@ -1330,14 +1330,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         break;
                     }
-                    Grid grid2 = CreateDragGrid($"{PartGridPrefix}{int_1}{column}", grid.Height, grid.Width);
+                    Grid grid2 = CreateDragGrid($"{PartGridPrefix}{row2}{column}", grid.Height, grid.Width);
                     if (grid2 != null)
                     {
                         ListenForPartPresses(grid2);
                         grid.Children.Clear();
                         grid2.Children.Add(element);
                         gridPartsContainer.Children.Add(grid2);
-                        Grid.SetRow(grid2, int_1);
+                        Grid.SetRow(grid2, row2);
                         Grid.SetColumn(grid2, column);
                     }
                 }
@@ -1381,58 +1381,58 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            int int_0 = row;
-            int int_1 = column;
+            int number7 = row;
+            int number8 = column;
             bool flag3 = true;
             while (true)
             {
                 if (flag3)
                 {
-                    int int_2 = -1;
-                    int int_3 = -1;
+                    int number9 = -1;
+                    int number10 = -1;
                     if (flag && flag2)
                     {
-                        int_2 = int_0;
-                        int_3 = int_1 + 1;
-                        if (int_3 >= count)
+                        number9 = number7;
+                        number10 = number8 + 1;
+                        if (number10 >= count)
                         {
-                            int_2 = int_0 + 1;
-                            int_3 = 1;
+                            number9 = number7 + 1;
+                            number10 = 1;
                         }
                     }
                     else if (!flag && !flag2)
                     {
-                        int_2 = int_0;
-                        int_3 = int_1 - 1;
-                        if (int_3 < 1)
+                        number9 = number7;
+                        number10 = number8 - 1;
+                        if (number10 < 1)
                         {
-                            int_2 = int_0 - 1;
-                            int_3 = count - 1;
+                            number9 = number7 - 1;
+                            number10 = count - 1;
                         }
                     }
                     else if (!flag)
                     {
-                        int_2 = int_0;
-                        int_3 = flag2 ? int_1 + 1 : int_1 - 1;
+                        number9 = number7;
+                        number10 = flag2 ? number8 + 1 : number8 - 1;
                     }
-                    Control? uIElement = source.FirstOrDefault(control => control is Grid && Grid.GetRow(control) == int_0 && Grid.GetColumn(control) == int_1);
+                    Control? uIElement = source.FirstOrDefault(control => control is Grid && Grid.GetRow(control) == number7 && Grid.GetColumn(control) == number8);
                     if (uIElement == null)
                     {
-                        int_0 = int_2;
-                        int_1 = int_3;
-                        if (int_0 == row2 && int_1 == column2)
+                        number7 = number9;
+                        number8 = number10;
+                        if (number7 == row2 && number8 == column2)
                         {
                             flag3 = false;
                         }
                     }
                     else if (uIElement is Grid grid && IsPartCell(grid))
                     {
-                        Control? uIElement2 = source.FirstOrDefault(control => control is Grid && Grid.GetRow(control) == int_2 && Grid.GetColumn(control) == int_3);
+                        Control? uIElement2 = source.FirstOrDefault(control => control is Grid && Grid.GetRow(control) == number9 && Grid.GetColumn(control) == number10);
                         if (uIElement2 == null)
                         {
-                            int_0 = int_2;
-                            int_1 = int_3;
-                            if (int_0 == row2 && int_1 == column2)
+                            number7 = number9;
+                            number8 = number10;
+                            if (number7 == row2 && number8 == column2)
                             {
                                 flag3 = false;
                             }
@@ -1454,18 +1454,18 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                                 grid2.Children.Clear();
                                 grid.Children.Clear();
                             }
-                            int_0 = int_2;
-                            int_1 = int_3;
-                            if (int_0 == row2 && int_1 == column2)
+                            number7 = number9;
+                            number8 = number10;
+                            if (number7 == row2 && number8 == column2)
                             {
                                 flag3 = false;
                             }
                         }
                         else
                         {
-                            int_0 = int_2;
-                            int_1 = int_3;
-                            if (int_0 == row2 && int_1 == column2)
+                            number7 = number9;
+                            number8 = number10;
+                            if (number7 == row2 && number8 == column2)
                             {
                                 flag3 = false;
                             }
@@ -1473,9 +1473,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     }
                     else
                     {
-                        int_0 = int_2;
-                        int_1 = int_3;
-                        if (int_0 == row2 && int_1 == column2)
+                        number7 = number9;
+                        number8 = number10;
+                        if (number7 == row2 && number8 == column2)
                         {
                             flag3 = false;
                         }
@@ -1593,9 +1593,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            int int_0 = Grid.GetColumn(firstGrid);
-            int int_1 = Grid.GetColumn(secondGrid);
-            if (int_0 == int_1)
+            int column = Grid.GetColumn(firstGrid);
+            int column2 = Grid.GetColumn(secondGrid);
+            if (column == column2)
             {
                 return;
             }
@@ -1613,7 +1613,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     Height = GridLength.Auto
                 });
-                Control? uIElement = source.FirstOrDefault(control => Grid.GetRow(control) == i && Grid.GetColumn(control) == int_0);
+                Control? uIElement = source.FirstOrDefault(control => Grid.GetRow(control) == i && Grid.GetColumn(control) == column);
                 if (uIElement != null)
                 {
                     _ = gridPartsContainer.Children.Remove(uIElement);
@@ -1627,48 +1627,48 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            if (int_0 < int_1)
+            if (column < column2)
             {
-                int int_2;
-                for (int_2 = int_0 + 1; int_2 <= int_1; int_2++)
+                int number7;
+                for (number7 = column + 1; number7 <= column2; number7++)
                 {
-                    int int_3 = int_2 - 1;
-                    List<Control> firstControls = [.. source.Where(control => Grid.GetColumn(control) == int_3)];
+                    int number8 = number7 - 1;
+                    List<Control> firstControls = [.. source.Where(control => Grid.GetColumn(control) == number8)];
                     if (firstControls != null && firstControls.Count != 0)
                     {
-                        List<Control> secondControls = [.. source.Where(control => Grid.GetColumn(control) == int_2)];
+                        List<Control> secondControls = [.. source.Where(control => Grid.GetColumn(control) == number7)];
                         if (secondControls != null && secondControls.Count != 0)
                         {
-                            FillColumnCells(int_3, count, firstControls, secondControls);
+                            FillColumnCells(number8, count, firstControls, secondControls);
                         }
                     }
                 }
             }
             else
             {
-                int int_4;
-                for (int_4 = int_0 - 1; int_4 >= int_1; int_4--)
+                int number9;
+                for (number9 = column - 1; number9 >= column2; number9--)
                 {
-                    int int_5 = int_4 + 1;
-                    List<Control> controls = [.. source.Where(control => Grid.GetColumn(control) == int_5)];
+                    int number10 = number9 + 1;
+                    List<Control> controls = [.. source.Where(control => Grid.GetColumn(control) == number10)];
                     if (controls != null && controls.Count != 0)
                     {
-                        List<Control> otherSecondControls = [.. source.Where(control => Grid.GetColumn(control) == int_4)];
+                        List<Control> otherSecondControls = [.. source.Where(control => Grid.GetColumn(control) == number9)];
                         if (otherSecondControls != null && otherSecondControls.Count != 0)
                         {
-                            FillColumnCells(int_5, count, controls, otherSecondControls);
+                            FillColumnCells(number10, count, controls, otherSecondControls);
                         }
                     }
                 }
             }
-            List<Control> otherFirstControls = [.. source.Where(control => Grid.GetColumn(control) == int_1)];
+            List<Control> otherFirstControls = [.. source.Where(control => Grid.GetColumn(control) == column2)];
             if (otherFirstControls != null && otherFirstControls.Count != 0)
             {
-                FillColumnCells(int_1, count, otherFirstControls, list);
+                FillColumnCells(column2, count, otherFirstControls, list);
             }
         }
 
-        private void FillColumnCells(int int_0, int count, List<Control> firstControls, List<Control> secondControls)
+        private void FillColumnCells(int number7, int count, List<Control> firstControls, List<Control> secondControls)
         {
             int i;
             for (i = 1; i < count; i++)
@@ -1719,7 +1719,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         continue;
                     }
-                    Grid grid3 = CreateDragGrid($"{PartGridPrefix}{i}{int_0}", grid2.Height, grid2.Width);
+                    Grid grid3 = CreateDragGrid($"{PartGridPrefix}{i}{number7}", grid2.Height, grid2.Width);
                     if (grid3 != null)
                     {
                         ListenForPartPresses(grid3);
@@ -1731,7 +1731,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid3.Children.Add(element2);
                         gridPartsContainer.Children.Add(grid3);
                         Grid.SetRow(grid3, i);
-                        Grid.SetColumn(grid3, int_0);
+                        Grid.SetColumn(grid3, number7);
                     }
                 }
             }
@@ -1743,9 +1743,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            int int_0 = Grid.GetRow(firstGrid);
-            int int_1 = Grid.GetRow(secondGrid);
-            if (int_0 == int_1)
+            int row = Grid.GetRow(firstGrid);
+            int row2 = Grid.GetRow(secondGrid);
+            if (row == row2)
             {
                 return;
             }
@@ -1763,7 +1763,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     Width = GridLength.Auto
                 });
-                Control? uIElement = source.FirstOrDefault(control => Grid.GetRow(control) == int_0 && Grid.GetColumn(control) == i);
+                Control? uIElement = source.FirstOrDefault(control => Grid.GetRow(control) == row && Grid.GetColumn(control) == i);
                 if (uIElement != null)
                 {
                     _ = gridPartsContainer.Children.Remove(uIElement);
@@ -1777,48 +1777,48 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            if (int_0 < int_1)
+            if (row < row2)
             {
-                int int_2;
-                for (int_2 = int_0 + 1; int_2 <= int_1; int_2++)
+                int number7;
+                for (number7 = row + 1; number7 <= row2; number7++)
                 {
-                    int int_3 = int_2 - 1;
-                    List<Control> firstControls = [.. source.Where(control => Grid.GetRow(control) == int_3)];
+                    int number8 = number7 - 1;
+                    List<Control> firstControls = [.. source.Where(control => Grid.GetRow(control) == number8)];
                     if (firstControls != null && firstControls.Count != 0)
                     {
-                        List<Control> secondControls = [.. source.Where(control => Grid.GetRow(control) == int_2)];
+                        List<Control> secondControls = [.. source.Where(control => Grid.GetRow(control) == number7)];
                         if (secondControls != null && secondControls.Count != 0)
                         {
-                            FillRowCells(int_3, count, firstControls, secondControls);
+                            FillRowCells(number8, count, firstControls, secondControls);
                         }
                     }
                 }
             }
             else
             {
-                int int_4;
-                for (int_4 = int_0 - 1; int_4 >= int_1; int_4--)
+                int number9;
+                for (number9 = row - 1; number9 >= row2; number9--)
                 {
-                    int int_5 = int_4 + 1;
-                    List<Control> controls = [.. source.Where(control => Grid.GetRow(control) == int_5)];
+                    int number10 = number9 + 1;
+                    List<Control> controls = [.. source.Where(control => Grid.GetRow(control) == number10)];
                     if (controls != null && controls.Count != 0)
                     {
-                        List<Control> otherSecondControls = [.. source.Where(control => Grid.GetRow(control) == int_4)];
+                        List<Control> otherSecondControls = [.. source.Where(control => Grid.GetRow(control) == number9)];
                         if (otherSecondControls != null && otherSecondControls.Count != 0)
                         {
-                            FillRowCells(int_5, count, controls, otherSecondControls);
+                            FillRowCells(number10, count, controls, otherSecondControls);
                         }
                     }
                 }
             }
-            List<Control> otherFirstControls = [.. source.Where(control => Grid.GetRow(control) == int_1)];
+            List<Control> otherFirstControls = [.. source.Where(control => Grid.GetRow(control) == row2)];
             if (otherFirstControls != null && otherFirstControls.Count != 0)
             {
-                FillRowCells(int_1, count, otherFirstControls, list);
+                FillRowCells(row2, count, otherFirstControls, list);
             }
         }
 
-        private void FillRowCells(int int_0, int count, List<Control> firstControls, List<Control> secondControls)
+        private void FillRowCells(int number7, int count, List<Control> firstControls, List<Control> secondControls)
         {
             int i;
             for (i = 1; i < count; i++)
@@ -1869,7 +1869,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         continue;
                     }
-                    Grid grid3 = CreateDragGrid($"{PartGridPrefix}{int_0}{i}", grid2.Height, grid2.Width);
+                    Grid grid3 = CreateDragGrid($"{PartGridPrefix}{number7}{i}", grid2.Height, grid2.Width);
                     if (grid3 != null)
                     {
                         ListenForPartPresses(grid3);
@@ -1880,7 +1880,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid2.Children.Clear();
                         grid3.Children.Add(element2);
                         gridPartsContainer.Children.Add(grid3);
-                        Grid.SetRow(grid3, int_0);
+                        Grid.SetRow(grid3, number7);
                         Grid.SetColumn(grid3, i);
                     }
                 }

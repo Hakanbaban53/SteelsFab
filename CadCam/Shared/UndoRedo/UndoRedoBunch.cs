@@ -50,29 +50,29 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _lstUndoRedoCommands.Reverse();
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
-            bool bool_0 = true;
+            bool flag9 = true;
             _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                bool_0 = undoRedoBase.DoUndo(canvas) && bool_0;
+                flag9 = undoRedoBase.DoUndo(canvas) && flag9;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
             _lstUndoRedoCommands.Reverse();
-            return bool_0;
+            return flag9;
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            bool bool_0 = true;
+            bool flag9 = true;
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                bool_0 = undoRedoBase.DoRedo(canvas) && bool_0;
+                flag9 = undoRedoBase.DoRedo(canvas) && flag9;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
-            return bool_0;
+            return flag9;
         }
 
         public List<IUndoRedoBase> GetMarkingCommands()

@@ -4,8 +4,8 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public IntersectionErrorParameter IntersectionErrorParameter => (IntersectionErrorParameter)ShapeParam;
 
-        private IntersectionErrorTool(IntersectionErrorParameter intersectionErrorParameter_0)
-            : base(ErrorToolType.Intersection, intersectionErrorParameter_0)
+        private IntersectionErrorTool(IntersectionErrorParameter intersectionErrorParameter)
+            : base(ErrorToolType.Intersection, intersectionErrorParameter)
         {
         }
 

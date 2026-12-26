@@ -139,11 +139,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         {
             ArgumentNullException.ThrowIfNull(rectangleLight0);
             ArgumentNullException.ThrowIfNull(rectangleLight1);
-            double double_ = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
-            double double_2 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
-            double double_3 = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
-            double double_4 = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
-            return FromLTRB(double_, double_3, double_2, double_4);
+            double value6 = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
+            double value7 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
+            double value8 = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
+            double value9 = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
+            return FromLTRB(value6, value8, value7, value9);
         }
 
         public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> rectangleLights)

@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         internal static bool HasMissingToolPaths(ToolPath toolPath, IEnumerable<IDrawObject> geometry)
         {
             bool flag = false;
-            List<LeadPoint> list = [.. toolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)];
+            List<LeadPoint> list = [.. toolPath.Where(leadPoint4 => leadPoint4 is not OriginLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)];
             List<CAMShapeTool> source = [.. geometry.OfType<CAMShapeTool>()];
             if (source.Count > 0 && list.Count == 0)
             {
@@ -50,24 +50,24 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     Predicate<LeadPoint>? predicate = null;
                     CAMShapeTool camShape = enumerator.Current;
-                    predicate = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(camShape.UniqueID, StringComparison.OrdinalIgnoreCase);
+                    predicate = leadPoint5 => leadPoint5.CamShape != null && leadPoint5.RequireCamShape().UniqueID.Equals(camShape.UniqueID, StringComparison.OrdinalIgnoreCase);
                     List<LeadPoint> all = list.FindAll(predicate);
-                    int int_0 = 0;
-                    List<string> list_1 = [];
+                    int number7 = 0;
+                    List<string> texts2 = [];
                     CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
                     bool hasVaryingBevelSideHeight = LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer);
                     bool hasSideAndBevelTransition = LeadPoint.HasSideAndBevelTransition(closedShapeOuterLayer);
                     if (hasVaryingBevelSideHeight)
                     {
                         bool flag4 = true;
-                        if (closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
+                        if (closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
                         {
-                            flag4 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider);
+                            flag4 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider);
                         }
                         if (flag4)
                         {
-                            int_0++;
-                            list_1.Add(closedShapeOuterLayer.Id);
+                            number7++;
+                            texts2.Add(closedShapeOuterLayer.Id);
                         }
                     }
                     bool flag5 = true;
@@ -109,48 +109,48 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     if (closedShapeOuterLayer.TopBevelCloseShape != null && flag5)
                     {
-                        int_0++;
-                        list_1.Add(closedShapeOuterLayer.TopBevelCloseShape.Id);
+                        number7++;
+                        texts2.Add(closedShapeOuterLayer.TopBevelCloseShape.Id);
                     }
                     if (closedShapeOuterLayer.BottomBevelCloseShape != null && flag6)
                     {
-                        int_0++;
-                        list_1.Add(closedShapeOuterLayer.BottomBevelCloseShape.Id);
+                        number7++;
+                        texts2.Add(closedShapeOuterLayer.BottomBevelCloseShape.Id);
                     }
                     List<CloseShapeTool> closedShapeInnerObjects = camShape.CAMShapeParam.ClosedShapeInnerObjects;
                     foreach (CloseShapeTool item in closedShapeInnerObjects)
                     {
                         if (hasVaryingBevelSideHeight = LeadHelper.HasVaryingBevelSideHeight(item))
                         {
-                            int_0++;
-                            list_1.Add(item.Id);
+                            number7++;
+                            texts2.Add(item.Id);
                         }
                         if (item.TopBevelCloseShape != null)
                         {
-                            int_0++;
-                            list_1.Add(item.TopBevelCloseShape.Id);
+                            number7++;
+                            texts2.Add(item.TopBevelCloseShape.Id);
                         }
                         if (item.BottomBevelCloseShape != null)
                         {
-                            int_0++;
-                            list_1.Add(item.BottomBevelCloseShape.Id);
+                            number7++;
+                            texts2.Add(item.BottomBevelCloseShape.Id);
                         }
                     }
-                    camShape.CAMShapeParam.MarkingShapes.ForEach(closeShapeTool_0 =>
+                    camShape.CAMShapeParam.MarkingShapes.ForEach(contour =>
                     {
-                        int_0++;
-                        list_1.Add(closeShapeTool_0.Id);
+                        number7++;
+                        texts2.Add(contour.Id);
                     });
-                    camShape.CAMShapeParam.OpenShapes.ForEach(closeShapeTool_0 =>
+                    camShape.CAMShapeParam.OpenShapes.ForEach(contour2 =>
                     {
-                        int_0++;
-                        list_1.Add(closeShapeTool_0.Id);
+                        number7++;
+                        texts2.Add(contour2.Id);
                     });
-                    if (list_1.Any(string_0 => !Enumerable.Any(all, leadPoint_0 =>
+                    if (texts2.Any(text6 => !Enumerable.Any(all, leadPoint6 =>
                     {
-                        return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
-                            ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
-                            : leadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                        return leadPoint6 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
+                            ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint => lastCutEdgeLeadPoint.RequireOriginalDrawObject().Id.Equals(text6, StringComparison.OrdinalIgnoreCase))
+                            : leadPoint6.RequireOriginalDrawObject().Id.Equals(text6, StringComparison.OrdinalIgnoreCase);
                     })))
                     {
                         flag = true;
@@ -167,44 +167,44 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         Predicate<LeadPoint>? predicate2 = null;
                         CAMShapeTool otherCamShape = otherEnumerator.Current;
-                        predicate2 = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(otherCamShape.UniqueID, StringComparison.OrdinalIgnoreCase);
+                        predicate2 = leadPoint7 => leadPoint7.CamShape != null && leadPoint7.RequireCamShape().UniqueID.Equals(otherCamShape.UniqueID, StringComparison.OrdinalIgnoreCase);
                         List<LeadPoint> otherAll = list.FindAll(predicate2);
-                        int int_1 = 0;
-                        List<string> list_3 = [];
+                        int number8 = 0;
+                        List<string> texts3 = [];
                         List<CloseShapeTool> closedShapeInnerObjects2 = otherCamShape.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool closeShape in closedShapeInnerObjects2)
                         {
                             if (LeadHelper.HasVaryingBevelSideHeight(closeShape))
                             {
-                                int_1++;
-                                list_3.Add(closeShape.Id);
+                                number8++;
+                                texts3.Add(closeShape.Id);
                             }
                             if (closeShape.TopBevelCloseShape != null)
                             {
-                                int_1++;
-                                list_3.Add(closeShape.TopBevelCloseShape.Id);
+                                number8++;
+                                texts3.Add(closeShape.TopBevelCloseShape.Id);
                             }
                             if (closeShape.BottomBevelCloseShape != null)
                             {
-                                int_1++;
-                                list_3.Add(closeShape.BottomBevelCloseShape.Id);
+                                number8++;
+                                texts3.Add(closeShape.BottomBevelCloseShape.Id);
                             }
                         }
-                        otherCamShape.CAMShapeParam.MarkingShapes.ForEach(closeShapeTool_0 =>
+                        otherCamShape.CAMShapeParam.MarkingShapes.ForEach(contour3 =>
                         {
-                            int_1++;
-                            list_3.Add(closeShapeTool_0.Id);
+                            number8++;
+                            texts3.Add(contour3.Id);
                         });
-                        otherCamShape.CAMShapeParam.OpenShapes.ForEach(closeShapeTool_0 =>
+                        otherCamShape.CAMShapeParam.OpenShapes.ForEach(contour4 =>
                         {
-                            int_1++;
-                            list_3.Add(closeShapeTool_0.Id);
+                            number8++;
+                            texts3.Add(contour4.Id);
                         });
-                        if (list_3.Any(string_0 => !Enumerable.Any(otherAll, leadPoint_0 =>
+                        if (texts3.Any(text7 => !Enumerable.Any(otherAll, leadPoint8 =>
                         {
-                            return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
-                                ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
-                                : leadPoint_0.RequireOriginalDrawObject().Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                            return leadPoint8 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
+                                ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint2 => lastCutEdgeLeadPoint2.RequireOriginalDrawObject().Id.Equals(text7, StringComparison.OrdinalIgnoreCase))
+                                : leadPoint8.RequireOriginalDrawObject().Id.Equals(text7, StringComparison.OrdinalIgnoreCase);
                         })))
                         {
                             flag = true;
@@ -217,8 +217,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = [.. toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()];
                     if (autoOrderedCommonCutCloseShapeLeadPoints.Count > 0)
                     {
-                        List<LeadPoint> leadPoints = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(leadPoint_0 => leadPoint_0.IsSliceCut)];
-                        List<LeadPoint> otherLeadPoints = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(leadPoint_0 => !leadPoint_0.IsSliceCut)];
+                        List<LeadPoint> leadPoints = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(autoOrderedCommonCutCloseShapeLeadPoint => autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)];
+                        List<LeadPoint> otherLeadPoints = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(autoOrderedCommonCutCloseShapeLeadPoint2 => !autoOrderedCommonCutCloseShapeLeadPoint2.IsSliceCut)];
                         if (otherLeadPoints != null && otherLeadPoints.Count > 0)
                         {
                             using List<CAMShapeTool>.Enumerator thirdEnumerator = otherCamShapes.ToList().GetEnumerator();
@@ -226,7 +226,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 Func<LeadPoint, bool>? func = null;
                                 CAMShapeTool thirdCamShape = thirdEnumerator.Current;
-                                func = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID.Equals(thirdCamShape.UniqueID, StringComparison.OrdinalIgnoreCase);
+                                func = leadPoint9 => leadPoint9.CamShape != null && leadPoint9.RequireCamShape().UniqueID.Equals(thirdCamShape.UniqueID, StringComparison.OrdinalIgnoreCase);
                                 LeadPoint? leadPoint = otherLeadPoints.FirstOrDefault(func);
                                 if (leadPoint != null)
                                 {

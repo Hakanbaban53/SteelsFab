@@ -16,11 +16,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return IsNotClearlyGreater(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && IsNotClearlyGreater(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && IsNotClearlyGreater(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && IsNotClearlyGreater(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height);
         }
 
-        private static bool IsNotClearlyGreater(double double_0, double double_1)
+        private static bool IsNotClearlyGreater(double value6, double value7)
         {
             double num = 0.0001;
-            double num2 = Math.Floor(double_0 / num);
-            double num3 = Math.Floor(double_1 / num);
+            double num2 = Math.Floor(value6 / num);
+            double num3 = Math.Floor(value7 / num);
             return !(num2 - num3 > 1.0);
         }
     }

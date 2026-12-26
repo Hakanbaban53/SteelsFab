@@ -164,10 +164,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> drawObjects)
         {
-            return [.. drawObjects.Select(idrawObject_0 =>
+            return [.. drawObjects.Select(drawObject2 =>
             {
-                IDrawObject drawObject = idrawObject_0.Clone();
-                drawObject.Id = idrawObject_0.Id;
+                IDrawObject drawObject = drawObject2.Clone();
+                drawObject.Id = drawObject2.Id;
                 return drawObject;
             })];
         }
@@ -314,14 +314,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            int int_0 = ienumerable0.SelectMany(gparam_0 => DigitSequence().Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderBy(gparam_0 => DigitSequence().Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int number7 = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderBy(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(number7, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            int int_0 = ienumerable0.SelectMany(gparam_0 => DigitSequence().Matches(func3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderByDescending(gparam_0 => DigitSequence().Replace(func3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int number7 = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderByDescending(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(number7, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static bool IsNullOrEmpty([NotNullWhen(false)] this ConnectionDataContainer? connectionDataContainer0)
@@ -506,9 +506,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 

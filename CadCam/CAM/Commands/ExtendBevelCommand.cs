@@ -55,18 +55,18 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
+            string secondEmpty = string.Empty;
             string empty = string.Empty;
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_FIRST_BEVEL_OBJECT");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("SELECT_FIRST_BEVEL_OBJECT");
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_BEVEL_OBJECT") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_BEVEL_OBJECT") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH");
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
-                    string_ = CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_CTRL_PLUS_TO_MEET_OBJECTS");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_CTRL_PLUS_TO_MEET_OBJECTS");
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Select:
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 default:
                     break;
             }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            CurrentCanvas.SetStatusBarMessage(empty, secondEmpty);
         }
 
         private void Method0()
@@ -133,12 +133,12 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             UnitPoint fixedPoint = UnitPoint.Empty;
             UnitPoint movingPoint = UnitPoint.Empty;
-            bool bool_ = false;
+            bool isMovingPointStartPoint = false;
             foreach (IDrawObject drawingObject in closeShape.CloseShapeParam.DrawingObjects)
             {
                 if (drawingObject.ObjectType != CommonEnums.EShape.Circle && drawingObject.PointInObject(commonCanvas, unitPoint))
                 {
-                    Method5(drawingObject, unitPoint, ref fixedPoint, ref movingPoint, ref bool_);
+                    Method5(drawingObject, unitPoint, ref fixedPoint, ref movingPoint, ref isMovingPointStartPoint);
                     if (FirstObject == null)
                     {
                         FirstObject = new ExtendBevelObjectDetail
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             FixedPoint = fixedPoint,
                             MovingPoint = movingPoint,
                             Object = drawingObject,
-                            IsMovingPointStartPoint = bool_
+                            IsMovingPointStartPoint = isMovingPointStartPoint
                         };
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                         return true;
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             FixedPoint = fixedPoint,
                             MovingPoint = movingPoint,
                             Object = drawingObject,
-                            IsMovingPointStartPoint = bool_
+                            IsMovingPointStartPoint = isMovingPointStartPoint
                         };
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
                         return true;
@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool bool_3)
+        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool flag9)
         {
             switch (drawObject)
             {
@@ -183,13 +183,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = curveTool.CurveParam.EndPoint;
                             movingPoint = curveTool.CurveParam.StartPoint;
-                            bool_3 = true;
+                            flag9 = true;
                         }
                         else
                         {
                             fixedPoint = curveTool.CurveParam.StartPoint;
                             movingPoint = curveTool.CurveParam.EndPoint;
-                            bool_3 = false;
+                            flag9 = false;
                         }
                         break;
                     }
@@ -202,13 +202,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = lineTool.LineParam.EndPoint;
                             movingPoint = lineTool.LineParam.StartPoint;
-                            bool_3 = true;
+                            flag9 = true;
                         }
                         else
                         {
                             fixedPoint = lineTool.LineParam.StartPoint;
                             movingPoint = lineTool.LineParam.EndPoint;
-                            bool_3 = false;
+                            flag9 = false;
                         }
                         break;
                     }
@@ -221,13 +221,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = arcTool.ArcParam.EndPoint;
                             movingPoint = arcTool.ArcParam.StartPoint;
-                            bool_3 = true;
+                            flag9 = true;
                         }
                         else
                         {
                             fixedPoint = arcTool.ArcParam.StartPoint;
                             movingPoint = arcTool.ArcParam.EndPoint;
-                            bool_3 = false;
+                            flag9 = false;
                         }
                         break;
                     }

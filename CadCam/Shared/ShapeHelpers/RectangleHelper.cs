@@ -200,11 +200,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return flag && flag2 && flag3 && result;
         }
 
-        private static bool IsClearlyLess(double double_0, double double_1)
+        private static bool IsClearlyLess(double value6, double value7)
         {
             double num = 0.0001;
-            double num2 = Math.Floor(double_0 / num);
-            double num3 = Math.Floor(double_1 / num);
+            double num2 = Math.Floor(value6 / num);
+            double num3 = Math.Floor(value7 / num);
             return num2 - num3 < -1.0;
         }
 
@@ -225,8 +225,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 rectangleParam.EndPoint,
                 rectangleParam.FirstPoint,
             ];
-            List<UnitPoint> list_ = list;
-            return ShapeHelper.IsPointInsidePolygon(unitPoint, list_);
+            List<UnitPoint> points3 = list;
+            return ShapeHelper.IsPointInsidePolygon(unitPoint, points3);
         }
 
         public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint)

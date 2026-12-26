@@ -148,10 +148,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         double num = LineHelper.LineAngle(arc3Parameter.P1, arc3Parameter.P3);
                         double x = PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0;
-                        double double_ = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
-                        UnitPoint unitPoint_ = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
-                        UnitPoint start = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num + 90.0), double_, roundToWhole: false);
-                        UnitPoint otherStart = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, roundToWhole: false);
+                        double length = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
+                        UnitPoint start3 = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
+                        UnitPoint start = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(num + 90.0), length, roundToWhole: false);
+                        UnitPoint otherStart = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(num - 90.0), length, roundToWhole: false);
                         UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, roundToWhole: false);
                         UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, roundToWhole: false);
                         List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
+            Method_1(isEnabled2: true);
             Method0(false);
             switch (commandStatus)
             {
@@ -228,13 +228,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void Method_1(bool bool_1)
+        private void Method_1(bool isEnabled2)
         {
-            txtStartPointX.IsEnabled = bool_1;
-            txtStartPointY.IsEnabled = bool_1;
-            txtLength.IsEnabled = bool_1;
-            txtAngle.IsEnabled = bool_1;
-            txtRadius.IsEnabled = bool_1;
+            txtStartPointX.IsEnabled = isEnabled2;
+            txtStartPointY.IsEnabled = isEnabled2;
+            txtLength.IsEnabled = isEnabled2;
+            txtAngle.IsEnabled = isEnabled2;
+            txtRadius.IsEnabled = isEnabled2;
         }
 
     }

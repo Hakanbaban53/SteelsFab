@@ -121,12 +121,12 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 string directoryName = Path.GetDirectoryName(string5) ?? string.Empty;
                 string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string5);
-                int num = nestingReport0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
+                int num = nestingReport0.Content.Select(nestingReportSheet2 => nestingReportSheet2.EssiFileName).Distinct().Count();
                 bool flag = num == 1;
                 for (int index = 0; index < nestingReport0.Content.Count; index++)
                 {
                     Document document = new();
-                    Section section_ = document.AddSection();
+                    Section section = document.AddSection();
                     NestingReportHeader nestingReportHeader = nestingReport0.Headers[index];
                     NestingReportSheet nestingReportSheet = nestingReport0.Content[index];
                     nestingReportHeader.FileName = nestingReportSheet.EssiFileName;
@@ -158,10 +158,10 @@ namespace SteelsFab.CadCam.CAM.Reports
                         }
                         empty = Path.Combine(directoryName, fileNameWithoutExtension2 + ".pdf");
                     }
-                    AddSheetHeader(nestingReportHeader, nestingReportSheet, section_);
-                    AddSheetDetails(nestingReportSheet, pdfExportSettings0, section_);
-                    ApplyPageSetup(section_);
-                    AddNoteFooter(!pdfExportSettings0.SavePdfSeparately, section_);
+                    AddSheetHeader(nestingReportHeader, nestingReportSheet, section);
+                    AddSheetDetails(nestingReportSheet, pdfExportSettings0, section);
+                    ApplyPageSetup(section);
+                    AddNoteFooter(!pdfExportSettings0.SavePdfSeparately, section);
                     WritePdf(document, empty);
                 }
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
@@ -184,10 +184,10 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 throw;
             }
-            catch (Exception exception_2) when (exception_2 is ArgumentException or InvalidOperationException
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException
                 or InvalidDataException or FormatException or NotSupportedException or UnauthorizedAccessException)
             {
-                ExceptionHelper.LogError(exception_2);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
@@ -241,10 +241,10 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 throw;
             }
-            catch (Exception exception_2) when (exception_2 is ArgumentException or InvalidOperationException
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException
                 or InvalidDataException or FormatException or NotSupportedException or UnauthorizedAccessException)
             {
-                ExceptionHelper.LogError(exception_2);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
@@ -395,8 +395,8 @@ namespace SteelsFab.CadCam.CAM.Reports
             _ = Math.Round(nestingReportSheet.SheetWeight, 4);
             _ = nestingReportSheet.TotalPartsWeight;
             double value = nestingReportSheet.TotalCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
-            TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
-            DisplayTimeDetails displayTimeDetails = new(nestingReportSheet.PiercingTime, nestingReportSheet.LeadInLeadOutTime, timeSpan_, nestingReportSheet.RapidTraversingTime, nestingReportSheet.ExtraTime.LoopsCuttingTime, nestingReportSheet.ExtraTime.MicroJointCuttingTime, nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet.MarkingTime);
+            TimeSpan timeSpan = TimeSpan.FromSeconds(value);
+            DisplayTimeDetails displayTimeDetails = new(nestingReportSheet.PiercingTime, nestingReportSheet.LeadInLeadOutTime, timeSpan, nestingReportSheet.RapidTraversingTime, nestingReportSheet.ExtraTime.LoopsCuttingTime, nestingReportSheet.ExtraTime.MicroJointCuttingTime, nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet.MarkingTime);
             int num = 10;
             int height = 10;
             AddVerticalSpace(section, 2);
@@ -746,14 +746,14 @@ namespace SteelsFab.CadCam.CAM.Reports
             cell2.VerticalAlignment = VerticalAlignment.Top;
             cell2.Borders.Color = Colors.White;
             cell2.Borders.Width = CellBorderWidth;
-            string string_ = Localized("PART_NOTE") + ":";
+            string text6 = Localized("PART_NOTE") + ":";
             string empty = Localized("PAGE_NOTE");
-            AddCellText(string_, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: true, 10.0);
+            AddCellText(text6, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: true, 10.0);
             AddCellText(empty, cell2, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: false, 10.0);
             Row row2 = table.AddRow();
             row2.Height = 13;
-            Cell cell_ = row2.Cells[2];
-            AddPageNumberCell(cell_, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
+            Cell cell3 = row2.Cells[2];
+            AddPageNumberCell(cell3, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
             return table;
         }
 
@@ -1163,15 +1163,15 @@ namespace SteelsFab.CadCam.CAM.Reports
                     num5 += content.TotalPartsWeight.Round(2) * content.SheetRepeatCount;
                     num6 += content.CuttingLength * content.SheetRepeatCount;
                     double value = content.TotalCuttingTime.TotalSeconds - content.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - content.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - content.ExtraTime.MicroJointCuttingTime.TotalSeconds - content.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
-                    TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
-                    DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, timeSpan_, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
+                    TimeSpan timeSpan4 = TimeSpan.FromSeconds(value);
+                    DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, timeSpan4, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
                     TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * content.SheetRepeatCount);
                     timeSpan = timeSpan += timeSpan2;
-                    int int_0;
-                    for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
+                    int index3;
+                    for (index3 = 0; index3 < content.Parts.Count; index3++)
                     {
-                        PartInfo partInfo = content.Parts[int_0];
-                        PartSummary? partSummary = list.FirstOrDefault(partSummary_0 => Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0]), StringComparison.Ordinal));
+                        PartInfo partInfo = content.Parts[index3];
+                        PartSummary? partSummary = list.FirstOrDefault(partSummary3 => Path.GetFileNameWithoutExtension(partSummary3.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[index3]), StringComparison.Ordinal));
                         bool flag = false;
                         if (partSummary == null)
                         {
@@ -1179,7 +1179,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             partSummary = new PartSummary();
                         }
                         partSummary.Page += flag ? (i + 1).ToString(CultureInfo.CurrentCulture) : (", " + (i + 1));
-                        partSummary.Picture = content.ShapesImgFilePaths[int_0];
+                        partSummary.Picture = content.ShapesImgFilePaths[index3];
                         partSummary.PartName = partInfo.Name;
                         string rectangle = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
                         if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)

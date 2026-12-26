@@ -148,8 +148,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         Units = item.TextInputParameter.Units,
                         VectorTextType = item.TextInputParameter.VectorTextType
                     };
-                    VectorTextParam vectorTextParam_ = vectorTextParam;
-                    drawObjects = Method0(location, vectorTextParam_);
+                    VectorTextParam vectorTextParam2 = vectorTextParam;
+                    drawObjects = Method0(location, vectorTextParam2);
                     if (drawObjects.IsNullOrEmpty())
                     {
                         return null;
@@ -168,9 +168,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         }
                     }
                 }
-                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+                catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
-                    ExceptionHelper.LogError(exception_);
+                    ExceptionHelper.LogError(exception);
                 }
             }
             return list;

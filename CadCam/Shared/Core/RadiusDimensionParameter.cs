@@ -179,21 +179,21 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            UnitPoint unitPoint_ = dimensionOwnerDetail.Points.First();
-            if (!unitPoint_.IsEmpty)
+            UnitPoint firstUnitPoint = dimensionOwnerDetail.Points.First();
+            if (!firstUnitPoint.IsEmpty)
             {
-                unitPoint_ = PointHelper.GetRotatedPoint(unitPoint_, referencePoint, degree);
-                dimensionOwnerDetail.Points[0] = unitPoint_;
+                firstUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, referencePoint, degree);
+                dimensionOwnerDetail.Points[0] = firstUnitPoint;
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
                 if (dimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
-                    DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail.OwnerObject);
+                    DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, dimensionOwnerDetail.OwnerObject);
                     return;
                 }
                 _TargetChildObject?.RotateShape(degree, referencePoint);
-                DimensionObjects = GetRadiusDimensionObjects(unitPoint_, _TargetChildObject);
+                DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, _TargetChildObject);
             }
         }
 
@@ -209,25 +209,25 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            UnitPoint unitPoint_ = dimensionOwnerDetail2.Points.First();
-            if (!unitPoint_.IsEmpty)
+            UnitPoint firstUnitPoint = dimensionOwnerDetail2.Points.First();
+            if (!firstUnitPoint.IsEmpty)
             {
-                unitPoint_ = PointHelper.GetRotatedPoint(unitPoint_, referencePoint, degree);
-                dimensionOwnerDetail2.Points[0] = unitPoint_;
+                firstUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, referencePoint, degree);
+                dimensionOwnerDetail2.Points[0] = firstUnitPoint;
                 if (!IsNullOrEmpty(dimensionOwnerDetail))
                 {
-                    dimensionOwnerDetail.Points[0] = unitPoint_;
+                    dimensionOwnerDetail.Points[0] = firstUnitPoint;
                 }
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
                 if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
-                    DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail2.OwnerObject);
+                    DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, dimensionOwnerDetail2.OwnerObject);
                     return;
                 }
                 _TargetChildObject?.RotateShape(degree, referencePoint);
-                DimensionObjects = GetRadiusDimensionObjects(unitPoint_, _TargetChildObject);
+                DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, _TargetChildObject);
             }
         }
 

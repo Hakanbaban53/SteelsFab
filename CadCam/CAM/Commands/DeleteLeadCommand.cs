@@ -32,16 +32,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            IDrawObject? idrawObject_ = null;
+            IDrawObject? drawObject = null;
             List<CAMShapeTool> currentCamShapes = wPFCamCanvas.GetCurrentCamShapes();
-            double double_ = 0.0;
+            double lineAngle = 0.0;
             foreach (CAMShapeTool item in currentCamShapes)
             {
-                UnitPoint pointOnShapeBorder = item.GetPointOnShapeBorder(wPFCamCanvas, MousePoint, ref idrawObject_, ref double_);
+                UnitPoint pointOnShapeBorder = item.GetPointOnShapeBorder(wPFCamCanvas, MousePoint, ref drawObject, ref lineAngle);
                 if (!pointOnShapeBorder.IsEmpty)
                 {
                     MousePoint = pointOnShapeBorder;
-                    _ = wPFCamCanvas.ToolPath.DeleteLeadPoint((idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape.")).Id);
+                    _ = wPFCamCanvas.ToolPath.DeleteLeadPoint((drawObject ?? throw new UnreachableException("A point on the border belongs to a shape.")).Id);
                     break;
                 }
             }

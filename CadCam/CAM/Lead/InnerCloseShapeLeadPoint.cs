@@ -30,11 +30,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
-            bool bool_ = HasSideAndBevelTransition(closeShapeTool);
+            bool hasSideAndBevelTransition = HasSideAndBevelTransition(closeShapeTool);
             CamShape = targetCamShape;
             IsOuterLead = false;
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, bool_) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.WarnIntersectionAction, bool_);
+            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, hasSideAndBevelTransition) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.WarnIntersectionAction, hasSideAndBevelTransition);
             newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             if ((!newLeadPointInput0.IsValid) ?? false)
             {
@@ -147,11 +147,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
                 return;
             }
-            int int_ = toolPath.IndexOf(this);
+            int number7 = toolPath.IndexOf(this);
             InnerCloseShapeLeadPoint? innerCloseShapeLeadPoint = Clone() as LeadPoint as InnerCloseShapeLeadPoint;
             if (DeleteLeadInLeadOutHelper.DeleteLeadOut(innerCloseShapeLeadPoint))
             {
-                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, innerCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, innerCloseShapeLeadPoint, number7);
             }
         }
 

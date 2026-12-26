@@ -308,9 +308,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ShapeParam is ArcParameter arcParameter)
                 {
                     UnitPoint centerPoint = arcParameter.CenterPoint;
-                    double double_ = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
-                    double double_2 = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
-                    arcParameter.CenterPoint = new UnitPoint(double_, double_2);
+                    double value6 = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
+                    double value7 = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
+                    arcParameter.CenterPoint = new UnitPoint(value6, value7);
                     UnitPoint newstartPoint = arcParameter.StartPoint;
                     UnitPoint newendPoint = arcParameter.EndPoint;
                     UpdateStartAndEndPointsV2(arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.CenterPoint - centerPoint, ref newstartPoint, ref newendPoint);
@@ -332,9 +332,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 }
                 else if (item.ShapeParam is Arc3Parameter arc3Parameter)
                 {
-                    double double_3 = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
-                    double double_4 = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
-                    arc3Parameter.CenterPoint = new UnitPoint(double_3, double_4);
+                    double value8 = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
+                    double value9 = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
+                    arc3Parameter.CenterPoint = new UnitPoint(value8, value9);
                     if (ParameterHelper.IsValidValue(StartAngle))
                     {
                         arc3Parameter.StartAngle = StartAngle;

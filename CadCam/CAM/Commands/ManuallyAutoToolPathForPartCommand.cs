@@ -97,12 +97,12 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static UnitPoint Smethod0(CloseShapeTool closeShape, UnitPoint unitPoint)
         {
             RectangleF boundingBox = closeShape.BoundingBox;
-            double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
+            double length = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
             double num = LineHelper.LineAngleR(closeShape.CenterOfGravityPoint, unitPoint, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, num, double_, roundToWhole: true);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint, num + Math.PI, double_, roundToWhole: true);
-            LightLineParameter lightLineParameter_ = new(p, p2);
-            return Smethod1(closeShape, lightLineParameter_)
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, num, length, roundToWhole: true);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint, num + Math.PI, length, roundToWhole: true);
+            LightLineParameter lightLineParameter = new(p, p2);
+            return Smethod1(closeShape, lightLineParameter)
                 .OrderBy(point => PointHelper.Distance(point, unitPoint)).FirstOrDefault(UnitPoint.Empty);
         }
 

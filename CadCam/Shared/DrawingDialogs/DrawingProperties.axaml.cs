@@ -437,14 +437,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.DimensionType.Angular:
                     {
                         IDrawObject drawObject = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        CurrentCanvas.SetCommand(new AngularDimensionCommand(isEditMode: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Align:
                     {
                         IDrawObject drawObject = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        CurrentCanvas.SetCommand(new AlignDimensionCommand(isEditMode: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
@@ -452,15 +452,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.DimensionType.Radius:
                     {
                         IDrawObject drawObject = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        CurrentCanvas.SetCommand(new SmartDimensionCommand(isEditMode: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Horizontal:
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        IDrawObject idrawObject_ = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new LinearDimensionCommand(bool_5: true, idrawObject_.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject drawObject2 = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new LinearDimensionCommand(isEditMode: true, drawObject2.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
@@ -470,27 +470,27 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void OnFirstPointButton(object object_0)
+        private void OnFirstPointButton(object data3)
         {
             if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)object_0).BtnFirstPoint);
+                HideForPointSelection(((UcDimensionInputControl)data3).BtnFirstPoint);
             }
         }
 
-        private void OnSecondPointButton(object object_0)
+        private void OnSecondPointButton(object data3)
         {
             if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)object_0).BtnSecondPoint);
+                HideForPointSelection(((UcDimensionInputControl)data3).BtnSecondPoint);
             }
         }
 
-        private void OnThirdPointButton(object object_0)
+        private void OnThirdPointButton(object data3)
         {
             if (currentCanvas != null)
             {
@@ -503,7 +503,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
                 }
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)object_0).BtnThirdPoint);
+                HideForPointSelection(((UcDimensionInputControl)data3).BtnThirdPoint);
             }
         }
 
@@ -839,17 +839,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        double double_ = double.PositiveInfinity;
-                        double double_2 = double.PositiveInfinity;
+                        double positiveInfinity = double.PositiveInfinity;
+                        double positiveInfinity2 = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => x.StartPoint.XWhole.EqualsInPrecision4(firstrectangleParam.StartPoint.XWhole)))
                         {
-                            double_ = firstrectangleParam.StartPoint.XWhole;
+                            positiveInfinity = firstrectangleParam.StartPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => x.StartPoint.YWhole.EqualsInPrecision4(firstrectangleParam.StartPoint.YWhole)))
                         {
-                            double_2 = firstrectangleParam.StartPoint.YWhole;
+                            positiveInfinity2 = firstrectangleParam.StartPoint.YWhole;
                         }
-                        rectangleInputParameter.StartPoint = new UnitPoint(double_, double_2);
+                        rectangleInputParameter.StartPoint = new UnitPoint(positiveInfinity, positiveInfinity2);
                     }
                     if (selectedObjectShapeParamList.All(x => x.EndPoint.EqualsInPrecision4(firstrectangleParam.EndPoint)))
                     {
@@ -857,17 +857,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        double double_3 = double.PositiveInfinity;
-                        double double_4 = double.PositiveInfinity;
+                        double positiveInfinity3 = double.PositiveInfinity;
+                        double positiveInfinity4 = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => x.EndPoint.XWhole.EqualsInPrecision4(firstrectangleParam.EndPoint.XWhole)))
                         {
-                            double_3 = firstrectangleParam.EndPoint.XWhole;
+                            positiveInfinity3 = firstrectangleParam.EndPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => x.EndPoint.YWhole.EqualsInPrecision4(firstrectangleParam.EndPoint.YWhole)))
                         {
-                            double_4 = firstrectangleParam.EndPoint.YWhole;
+                            positiveInfinity4 = firstrectangleParam.EndPoint.YWhole;
                         }
-                        rectangleInputParameter.EndPoint = new UnitPoint(double_3, double_4);
+                        rectangleInputParameter.EndPoint = new UnitPoint(positiveInfinity3, positiveInfinity4);
                     }
                     bool flag3 = selectedObjectShapeParamList.All(x => x.Height.EqualsInPrecision4(firstrectangleParam.Height));
                     rectangleInputParameter.Height = flag3 ? firstrectangleParam.Height : double.PositiveInfinity;
@@ -963,17 +963,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        double double_ = double.PositiveInfinity;
+                        double positiveInfinity2 = double.PositiveInfinity;
                         double positiveInfinity = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.XWhole.EqualsInPrecision4(firstArcParam.CenterPoint.XWhole)))
                         {
-                            double_ = firstArcParam.CenterPoint.XWhole;
+                            positiveInfinity2 = firstArcParam.CenterPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.YWhole.EqualsInPrecision4(firstArcParam.CenterPoint.YWhole)))
                         {
                             positiveInfinity = firstArcParam.CenterPoint.YWhole;
                         }
-                        arcInputParameter.CenterPoint = new UnitPoint(double_, positiveInfinity);
+                        arcInputParameter.CenterPoint = new UnitPoint(positiveInfinity2, positiveInfinity);
                     }
                     int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
                     bool flag = num == selectedObjectShapeParamList.Count;
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (updateDrawingItem.Value.ObjectList != null && matchedObjectParameter != null)
                 {
-                    List<string> list_ = [.. updateDrawingItem.Value.ObjectList.Select(idrawObject_0 => idrawObject_0.Id)];
+                    List<string> texts2 = [.. updateDrawingItem.Value.ObjectList.Select(drawObject => drawObject.Id)];
                     List<IShapeParameter> list = [];
                     List<IShapeParameter> collection = [.. updateDrawingItem.Value.ObjectList.Select(dObj => dObj.ShapeParam.CloneParameter())];
                     list.AddRange(collection);
@@ -1024,11 +1024,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         matchedObjectParameter.UpdateOriginalObjects(updateDrawingItem.Value.ObjectList);
                     }
                     List<IShapeParameter> shapeParameters = [];
-                    updateDrawingItem.Value.ObjectList.ForEach(idrawObject_0 =>
+                    updateDrawingItem.Value.ObjectList.ForEach(drawObject2 =>
                     {
-                        shapeParameters.Add(idrawObject_0.ShapeParam);
+                        shapeParameters.Add(drawObject2.ShapeParam);
                     });
-                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(list_, list, shapeParameters));
+                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(texts2, list, shapeParameters));
                 }
                 CurrentCanvas.DataModel.UpdateRTree();
             }

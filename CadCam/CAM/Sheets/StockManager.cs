@@ -6,7 +6,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal sealed class StockManager
     {
-        private static StockManager? stockManager_0;
+        private static StockManager? stockManager2;
         public static bool IsStable { get; internal set; } = true;
 
         public Collection<StockSheetInfo> StockSheetInfos { get; } = [];
@@ -15,8 +15,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             get
             {
-                stockManager_0 ??= Smethod0();
-                return stockManager_0;
+                stockManager2 ??= Smethod0();
+                return stockManager2;
             }
         }
 
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public static void ReInit()
         {
-            stockManager_0 = null;
+            stockManager2 = null;
         }
 
         internal void UpdateSheetInfo(List<SheetInfo> sheetInfos)
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             System.ArgumentNullException.ThrowIfNull(sheetInfos);
             sheetInfos.ForEach(sheetInfo =>
             {
-                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo.StockSheetId);
+                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo2 => stockSheetInfo2.StockSheetInfoId == sheetInfo.StockSheetId);
                 if (stockSheetInfo != null)
                 {
                     stockSheetInfo.Quantity -= sheetInfo.ReplicationCount;

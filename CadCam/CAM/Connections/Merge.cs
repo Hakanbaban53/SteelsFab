@@ -30,20 +30,20 @@ namespace SteelsFab.CadCam.CAM.Connections
         public IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
-            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(list_, bool0: true);
-            list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
+            List<IDrawObject> drawObjects7 = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
+            ShapeHelper.ConvertArcToCurve(drawObjects7, bool0: true);
+            drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
+            UnitPoint point4 = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(connectionLine2);
             UnitPoint point = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             List<IDrawObject> list = [];
             int num = -1;
             int num2 = -1;
-            for (int i = 0; i < list_.Count; i++)
+            for (int i = 0; i < drawObjects7.Count; i++)
             {
-                IDrawObject drawObject = list_[i];
-                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_, CommonConstants.MeetTolerance))
+                IDrawObject drawObject = drawObjects7[i];
+                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, point4, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
@@ -62,8 +62,8 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 if (!num.Equals(-1) && !num2.Equals(-1))
                 {
-                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2) ?? [];
-                    List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num) ?? [];
+                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num, num2) ?? [];
+                    List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num2, num) ?? [];
                     if (!objectsBetweenIndexes.IsNullOrEmpty() && !objectsBetweenIndexes2.IsNullOrEmpty())
                     {
                         ArgumentNullException.ThrowIfNull(shapeData);
@@ -164,8 +164,8 @@ namespace SteelsFab.CadCam.CAM.Connections
                     List<IDrawObject> list = [circle];
                     return list;
                 }
-                CurveParameter curveParameter_ = new(centerPoint, radius, fourthCurve.CurveParam.StartPoint, curveTool.CurveParam.EndPoint, curveTool.CurveParam.Direction);
-                CurveTool curve = CurveTool.GetCurve(curveParameter_);
+                CurveParameter curveParameter = new(centerPoint, radius, fourthCurve.CurveParam.StartPoint, curveTool.CurveParam.EndPoint, curveTool.CurveParam.Direction);
+                CurveTool curve = CurveTool.GetCurve(curveParameter);
                 List<IDrawObject> drawObjects = [curve];
                 return drawObjects;
             }
@@ -181,8 +181,8 @@ namespace SteelsFab.CadCam.CAM.Connections
                     List<IDrawObject> otherDrawObjects = [circle2];
                     return otherDrawObjects;
                 }
-                ArcParameter arcParameter_ = new(centerPoint2, radius2, arcTool2.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction);
-                ArcTool arc = ArcTool.GetArc(arcParameter_);
+                ArcParameter arcParameter = new(centerPoint2, radius2, arcTool2.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction);
+                ArcTool arc = ArcTool.GetArc(arcParameter);
                 List<IDrawObject> thirdDrawObjects = [arc];
                 return thirdDrawObjects;
             }
@@ -204,8 +204,8 @@ namespace SteelsFab.CadCam.CAM.Connections
                     startPoint = fourthLine.LineParam.StartPoint;
                     endPoint = lineTool.LineParam.EndPoint;
                 }
-                LineParameter lineParameter_ = new(startPoint, endPoint);
-                LineTool line = LineTool.GetLine(lineParameter_);
+                LineParameter lineParameter = new(startPoint, endPoint);
+                LineTool line = LineTool.GetLine(lineParameter);
                 List<IDrawObject> fourthDrawObjects = [line];
                 return fourthDrawObjects;
             }
@@ -215,17 +215,17 @@ namespace SteelsFab.CadCam.CAM.Connections
                 CurveTool? curveTool3 = secondDrawObject as CurveTool;
                 lineTool3 ??= secondDrawObject as LineTool;
                 curveTool3 ??= firstDrawObject as CurveTool;
-                double double_ = 0.0;
+                double value6 = 0.0;
                 double firstY = 0.0;
                 double secondX = 0.0;
                 double secondY = 0.0;
                 CurveParameter curveParam = (curveTool3 ?? throw new UnreachableException("curveTool3 has no value.")).CurveParam;
                 LineParameter lineParam = (lineTool3 ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
-                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref double_, ref firstY, ref secondX, ref secondY) == 0)
+                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY) == 0)
                 {
                     return null;
                 }
-                UnitPoint unitPoint = new(double_, firstY);
+                UnitPoint unitPoint = new(value6, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 UnitPoint startPoint2 = ShapeHelper.GetStartPoint(secondDrawObject);
                 UnitPoint otherUnitPoint = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, secondUnitPoint)) ? unitPoint : secondUnitPoint;

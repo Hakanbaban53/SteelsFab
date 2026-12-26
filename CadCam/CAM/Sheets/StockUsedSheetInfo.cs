@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 }
             }
             list = [.. list.Except(drawObjects)];
-            double area = list.Sum(idrawObject_0 => idrawObject_0.Area());
+            double area = list.Sum(drawObject2 => drawObject2.Area());
             double num3 = Math.Round(SheetHelper.CalculateWeight(area, MaterialThickness, num, MeasurementUnit), 2);
             return weight - num3;
         }

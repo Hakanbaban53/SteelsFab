@@ -585,10 +585,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     MaterialThicknessDetails = MaterialThicknessDetails.DefaultView.ToTable();
                 }
             }
-            catch (Exception exception_) when (exception_ is DataException or ArgumentException or IOException or
+            catch (Exception exception) when (exception is DataException or ArgumentException or IOException or
                 UnauthorizedAccessException or JsonException or InvalidOperationException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -2437,10 +2437,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 SaveProgram(targetPath, preparedProgram);
                 _ = Common.ShowMessage(string.Format(CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Diagnostics.SavedFile"), targetPath));
             }
-            catch (Exception exception_) when (exception_ is IOException or UnauthorizedAccessException or
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or
                 ArgumentException or FormatException or InvalidDataException or InvalidOperationException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 

@@ -27,11 +27,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
 {
     internal partial class CadCanvasControl : DrawingCanvasControl
     {
-        private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = [];
+        private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> lookup = [];
 
         private IModel? renderedModel;
 
-        private readonly float float_0 = 1f;
+        private readonly float strokeWidth2 = 1f;
 
         public UcImageOpacity ImageOpacityControl => ucImageOpacity;
         internal UcDrawingInputControlBase? DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
@@ -107,7 +107,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 if (!ReferenceEquals(renderedModel, model))
                 {
                     renderedModel = model;
-                    dictionary_0.Clear();
+                    lookup.Clear();
                     bitmaps.DisposeAll();
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 List<IDrawObject> allLayerObjects = CurrentCanvas.GetAllLayerObjects();
                 if (allLayerObjects.Count != 0)
                 {
-                    CanvasD2D.PanImage = GeneratePanningImage(allLayerObjects, dictionary_0);
+                    CanvasD2D.PanImage = GeneratePanningImage(allLayerObjects, lookup);
                 }
             }
         }
@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             target.DrawGrid();
         }
 
-        private void Method3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps)
+        private void Method3(CanvasRenderTarget canvasRenderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null)
             {
@@ -165,17 +165,17 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             try
             {
-                CanvasRenderTarget renderTarget = renderTargetD2D_0;
-                float float_ = 1f / renderTarget.Transform.M11;
+                CanvasRenderTarget renderTarget = canvasRenderTarget;
+                float strokeWidth = 1f / renderTarget.Transform.M11;
                 if (CanvasD2D.PanImage != null)
                 {
-                    DrawViewportBackground(renderTargetD2D_0);
-                    Display.DrawImage(renderTargetD2D_0, CanvasD2D.PanImage, CanvasD2D.PanRect, 1f);
+                    DrawViewportBackground(canvasRenderTarget);
+                    Display.DrawImage(canvasRenderTarget, CanvasD2D.PanImage, CanvasD2D.PanRect, 1f);
                     if (CurrentCanvas.NewDrawingObject is { } newDrawingObject)
                     {
                         newDrawingObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     }
-                    DrawOrientationIndicator(renderTargetD2D_0);
+                    DrawOrientationIndicator(canvasRenderTarget);
                     return;
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 if (activeLayerBitmap != null)
                 {
-                    DrawViewportBackground(renderTargetD2D_0);
+                    DrawViewportBackground(canvasRenderTarget);
                     Matrix3x2 transform = renderTarget.Transform;
                     try
                     {
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         renderTarget.Transform = transform;
                     }
                 }
-                DrawTemporaryLayer(renderTargetD2D_0, float_0);
+                DrawTemporaryLayer(canvasRenderTarget, strokeWidth2);
                 if (CurrentCanvas.DataModel.CrossHairLinesLayer != null)
                 {
                     DrawLayerObjects(CurrentCanvas.DataModel.CrossHairLinesLayer);
@@ -228,8 +228,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     mouseHoverObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                 }
-                DrawOrientationIndicator(renderTargetD2D_0);
-                DrawSelectionRectangle(renderTargetD2D_0, float_);
+                DrawOrientationIndicator(canvasRenderTarget);
+                DrawSelectionRectangle(canvasRenderTarget, strokeWidth);
                 if (CurrentCanvas.NewDrawingObject is { } drawingObjectToDraw)
                 {
                     drawingObjectToDraw.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
@@ -267,13 +267,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 if (Debugger.IsAttached)
                 {
                     Debugger.Break();
                 }
-                DrawFallbackFrame(renderTargetD2D_0, exception_);
+                DrawFallbackFrame(canvasRenderTarget, exception);
             }
         }
 
@@ -345,9 +345,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             preview.DrawGuideObjects();
         }
 
-        private static bool Method9(Vector2 vector2_3, Vector2 vector2_4)
+        private static bool Method9(Vector2 vector24, Vector2 vector25)
         {
-            return vector2_3.X != vector2_4.X || vector2_3.Y != vector2_4.Y;
+            return vector24.X != vector25.X || vector24.Y != vector25.Y;
         }
 
         private void Method10(List<ICanvasLayer> canvasLayers)
@@ -373,13 +373,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private void Method11(ICanvasLayer canvasLayer)
         {
             canvasLayer.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, canvasLayer);
-            if (!dictionary_0.TryGetValue(canvasLayer.Type, out LayerGeometryBase? value))
+            if (!lookup.TryGetValue(canvasLayer.Type, out LayerGeometryBase? value))
             {
-                dictionary_0.Add(canvasLayer.Type, canvasLayer.LayerGeometry);
+                lookup.Add(canvasLayer.Type, canvasLayer.LayerGeometry);
             }
             else if (value == null)
             {
-                dictionary_0[canvasLayer.Type] = canvasLayer.LayerGeometry;
+                lookup[canvasLayer.Type] = canvasLayer.LayerGeometry;
             }
         }
 
@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 Method11(CurrentCanvas.DataModel.BackgroundLayer);
             }
-            foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
+            foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in lookup)
             {
                 item.Value?.Draw();
             }
@@ -406,11 +406,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private void Method15()
         {
-            foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
+            foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in lookup)
             {
                 item.Value?.Clear();
             }
-            dictionary_0.Clear();
+            lookup.Clear();
         }
 
         public override void ResetToNew()

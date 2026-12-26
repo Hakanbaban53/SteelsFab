@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty_1;
+        private DoubleProperty? doubleProperty2;
 
         public UnitPointProperty CenterPoint
         {
@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty YRadius
         {
-            get => doubleProperty_1 ?? throw new UnreachableException("YRadius has no value.");
+            get => doubleProperty2 ?? throw new UnreachableException("YRadius has no value.");
             protected set
             {
-                doubleProperty_1 = value;
+                doubleProperty2 = value;
                 OnPropertyChanged(nameof(YRadius));
             }
         }
@@ -61,13 +61,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty_1 == null)
+            if (doubleProperty2 == null)
             {
                 YRadius = new DoubleProperty(yRadiusTextBox);
             }
             else
             {
-                doubleProperty_1.ResetStatus();
+                doubleProperty2.ResetStatus();
             }
         }
 

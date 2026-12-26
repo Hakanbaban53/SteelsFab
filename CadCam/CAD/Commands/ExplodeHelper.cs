@@ -18,15 +18,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IDrawObject drawObject = drawObjects[i];
                 if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
+                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, bool_0: false));
+                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, flag9: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, bool_0: true));
+                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, flag9: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 else if (drawObject is EllipseTool ellipseTool)
                 {
                     UnitPoint[] polylinePoints = ellipseTool.GetPolylinePoints(isAllPoints: true);
-                    list.AddRange(Smethod0(polylinePoints, bool_0: false));
+                    list.AddRange(Smethod0(polylinePoints, flag9: false));
                 }
                 else
                 {
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> unitPoints, bool bool_0)
+        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> unitPoints, bool flag9)
         {
             List<LineTool> list = [];
             using IEnumerator<UnitPoint> points = unitPoints.GetEnumerator();
@@ -77,15 +77,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list.Add(LineTool.GetLine(new LineParameter(p, points.Current)));
                 p = points.Current;
             }
-            if (bool_0)
+            if (flag9)
             {
                 list.Add(LineTool.GetLine(new LineParameter(p, first)));
-                List<IDrawObject> list_ = [.. list.Cast<IDrawObject>()];
-                CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
+                List<IDrawObject> drawObjects = [.. list.Cast<IDrawObject>()];
+                CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(drawObjects);
                 if (direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
-                    list = [.. list_.Cast<LineTool>()];
+                    drawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW);
+                    list = [.. drawObjects.Cast<LineTool>()];
                 }
             }
             return list;
@@ -121,15 +121,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
+                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, bool_0: false));
+                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, flag9: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, bool_0: true));
+                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, flag9: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {

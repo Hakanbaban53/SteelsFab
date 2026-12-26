@@ -10,54 +10,54 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private readonly Configuration configuration = Configuration.GetConfiguration();
 
-        private string string_1;
+        private string text2;
 
-        private string string_2;
+        private string text3;
 
-        private string string_3;
+        private string text4;
 
-        private string string_4;
+        private string text5;
 
         public string MarkDrillingPoint
         {
-            get => string_1;
-            [MemberNotNull(nameof(string_1))]
+            get => text2;
+            [MemberNotNull(nameof(text2))]
             set
             {
-                string_1 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                text2 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkDrillingPoint");
             }
         }
 
         public string PierceDrillingPoint
         {
-            get => string_2;
-            [MemberNotNull(nameof(string_2))]
+            get => text3;
+            [MemberNotNull(nameof(text3))]
             set
             {
-                string_2 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                text3 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("PierceDrillingPoint");
             }
         }
 
         public string MarkCirclePoint
         {
-            get => string_3;
-            [MemberNotNull(nameof(string_3))]
+            get => text4;
+            [MemberNotNull(nameof(text4))]
             set
             {
-                string_3 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                text4 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkCirclePoint");
             }
         }
 
         public string MarkCenterCross
         {
-            get => string_4;
-            [MemberNotNull(nameof(string_4))]
+            get => text5;
+            [MemberNotNull(nameof(text5))]
             set
             {
-                string_4 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                text5 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkCenterCross");
             }
         }

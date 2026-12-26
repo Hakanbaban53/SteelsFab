@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
                 CurrentCanvas.DataModel.DeleteObjects(drawObjects);
                 joins.ForEach(CurrentCanvas.DataModel.AddObject);
-                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(joins.ConvertAll((Converter<JoinTool, IDrawObject>)(joinTool_0 => joinTool_0)));
+                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(joins.ConvertAll((Converter<JoinTool, IDrawObject>)(joinTool => joinTool)));
                 CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = true;
             }
             UndoRedoBunch undoRedoBunch = new();

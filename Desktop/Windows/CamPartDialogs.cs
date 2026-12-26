@@ -114,7 +114,7 @@ namespace SteelsFab.Desktop.Windows
                 return false;
             }
 
-            addPart_0 = null!;
+            addPart2 = null!;
             BevelOffset.ClearMaterialThicknessDetails();
             CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
             camCanvas.IsAddPart = false;
@@ -255,7 +255,7 @@ namespace SteelsFab.Desktop.Windows
                     }
 
                     RunCommand(new NoneCommand());
-                    UpdateToolPathButtons(bool_6: true);
+                    UpdateToolPathButtons(isEnabled: true);
                 }
                 else
                 {

@@ -21,8 +21,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double AxisForFlip { get; internal set; } = -1.0;
         private static UnitPoint unitPoint;
-        private static UnitPoint unitPoint_1;
-        private static UnitPoint unitPoint_2;
+        private static UnitPoint point;
+        private static UnitPoint point2;
 
         public static UnitPoint OffsetPoint
         {
@@ -32,16 +32,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static UnitPoint ReferencePoint
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => point;
+            set => point = value;
         }
 
         public static double RotationAngle { get; set; }
 
         public static UnitPoint OriginPoint
         {
-            get => unitPoint_2;
-            set => unitPoint_2 = value;
+            get => point2;
+            set => point2 = value;
         }
 
         public static double XScaleFactor { get; set; }
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            FlippedDimensionState? @class = flippedDimensionStates.FirstOrDefault(class1254_0 => class1254_0.String_0 == firstDrawObject.Id);
+            FlippedDimensionState? @class = flippedDimensionStates.FirstOrDefault(flippedDimensionState2 => flippedDimensionState2.String_0 == firstDrawObject.Id);
             if (@class != null)
             {
                 ArgumentNullException.ThrowIfNull(secondDrawObject);
@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             foreach (DimensionTool dimension in list)
             {
-                if (!dimension.DimensionParam.AssociatedIDrawObjects.Exists(string_0 => string_0 == firstDrawObject.Id))
+                if (!dimension.DimensionParam.AssociatedIDrawObjects.Exists(text6 => text6 == firstDrawObject.Id))
                 {
                     continue;
                 }
@@ -156,9 +156,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             for (int num = 0; num < flippedDimensionStates.Count; num++)
             {
-                string string_0 = flippedDimensionStates[num].String_1;
+                string text6 = flippedDimensionStates[num].String_1;
                 string id = drawObjects[num].Id;
-                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == string_0))];
+                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == text6))];
                 if (dimensions == null || dimensions.Count <= 0)
                 {
                     continue;
@@ -166,9 +166,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 for (int index = 0; index < dimensions.Count; index++)
                 {
                     DimensionTool dimensionTool = dimensions[index];
-                    if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == string_0))
+                    if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == text6))
                     {
-                        _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(string_0);
+                        _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(text6);
                         dimensionTool.DimensionParam.AssociatedIDrawObjects.Add(id);
                     }
                 }

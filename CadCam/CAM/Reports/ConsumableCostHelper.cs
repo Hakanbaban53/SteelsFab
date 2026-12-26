@@ -148,11 +148,11 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        private static int Smethod0(string string_0)
+        private static int Smethod0(string text6)
         {
             string text = string.Empty;
             bool flag = false;
-            char[] array = string_0.ToCharArray();
+            char[] array = text6.ToCharArray();
             foreach (char c in array)
             {
                 if (char.IsDigit(c))

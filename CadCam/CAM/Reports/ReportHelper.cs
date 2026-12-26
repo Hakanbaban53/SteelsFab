@@ -48,14 +48,14 @@ namespace SteelsFab.CadCam.CAM.Reports
                 ids = [];
             }
 
-            public string GetShortId(string string_0)
+            public string GetShortId(string text6)
             {
-                if (ids.TryGetValue(string_0, out string? value))
+                if (ids.TryGetValue(text6, out string? value))
                 {
                     return value;
                 }
                 value = nextId.ToString(CultureInfo.CurrentCulture);
-                ids.Add(string_0, value);
+                ids.Add(text6, value);
                 nextId++;
                 return value;
             }
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 ShortIdMap shortIds = new();
                 List<CAMShapeTool> camShapes = [];
                 _ = SheetHelper.SaveSheet(wpfcamCanvas0, selectedPanel.Name);
-                SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas0, (wPFCamCanvas, sheet, int_0, flag) =>
+                SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas0, (wPFCamCanvas, sheet, index3, flag) =>
                 {
                     if (CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
                     {
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             rapidSpeed *= 0.03937;
                             travelSpeed *= 0.03937;
                         }
-                        ReportMaterialInfo class2543_ = new()
+                        ReportMaterialInfo reportMaterialInfo = new()
                         {
                             MachineName = machineName,
                             MaterialDensity = material["MaterialDensity"].ConvertToDoubleSafe(),
@@ -254,11 +254,11 @@ namespace SteelsFab.CadCam.CAM.Reports
                             RapidSpeed = rapidSpeed,
                             TravelSpeed = travelSpeed
                         };
-                        string essiFileName = int_0 < list0.Count ? Path.GetFileName(list0[int_0]) ?? string.Empty : string.Empty;
-                        AddSheetReport(wPFCamCanvas, configuration, class2543_, nestingReportSheets, ref totalPartsWeight, ref cuttingLength, wpfcamCanvas0.GetCurrentCamShapes(), shortIds, bool0 ? pdfExportSettings1 : pdfExportSettings0, sheet, essiFileName);
+                        string essiFileName = index3 < list0.Count ? Path.GetFileName(list0[index3]) ?? string.Empty : string.Empty;
+                        AddSheetReport(wPFCamCanvas, configuration, reportMaterialInfo, nestingReportSheets, ref totalPartsWeight, ref cuttingLength, wpfcamCanvas0.GetCurrentCamShapes(), shortIds, bool0 ? pdfExportSettings1 : pdfExportSettings0, sheet, essiFileName);
                         camShapes.AddRange(wpfcamCanvas0.GetCurrentCamShapes());
                     }
-                }, (wPFCamCanvas, sheet, int_0) =>
+                }, (wPFCamCanvas, sheet, number7) =>
                 {
                     if (sheet.ReplicationCount != 0)
                     {
@@ -280,12 +280,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     ExcelReportHelper excelReportHelper = new();
                     string path = reportPath;
-                    bool bool_1 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
+                    bool multipleSheets = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
                     result = pdfExportSettings1.SavePdfSeparately ? excelReportHelper.CreateSheetPlanSheetBySheet(path, new NestingReport
                     {
                         Headers = headers,
                         Content = nestingReportSheets
-                    }, pdfExportSettings1, bool_1, pdfExportSettings0) : excelReportHelper.CreateSheetPlan(path, new NestingReport
+                    }, pdfExportSettings1, multipleSheets, pdfExportSettings0) : excelReportHelper.CreateSheetPlan(path, new NestingReport
                     {
                         Headers = headers,
                         Content = nestingReportSheets
@@ -293,12 +293,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 else if (configuration.PdfExportSettings.SavePdfSeparately)
                 {
-                    bool bool_2 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
+                    bool flag9 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
                     result = PdfHelper.SavePdfSheetBySheet(reportPath, new NestingReport
                     {
                         Headers = headers,
                         Content = nestingReportSheets
-                    }, pdfExportSettings0, bool_2, func44);
+                    }, pdfExportSettings0, flag9, func44);
                 }
                 else
                 {
@@ -313,9 +313,9 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 throw;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError("Pdf report generation fail", exception_);
+                ExceptionHelper.LogError("Pdf report generation fail", exception);
                 _ = SheetHelper.LoadSheetToCanvas(name, wpfcamCanvas0);
             }
             return result;
@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 return null;
             }
-            ShortIdMap class2542_ = new();
+            ShortIdMap shortIdMap = new();
             try
             {
                 List<PartInfo> list = [];
@@ -392,7 +392,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         Height = boundingRectWOThreshold.Height.Round(2)
                     };
                     FindMatchingPartShapes(item.Key, camShapes, out List<CAMShapeTool> otherCamShapes);
-                    List<PartInfo> bevelParts = CreateBevelPartInfos(item.Key, partInfo, otherCamShapes, camCanvas, class2542_);
+                    List<PartInfo> bevelParts = CreateBevelPartInfos(item.Key, partInfo, otherCamShapes, camCanvas, shortIdMap);
                     if (!bevelParts.IsNullOrEmpty())
                     {
                         partInfo.BevelParts = bevelParts;
@@ -401,9 +401,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 return list;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return null;
         }
@@ -430,7 +430,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             pdfExportSettings ??= PdfExportSettings.GetDefaultPdfExportSettings();
             Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(camShapes, camCanvas);
             List<CAMShapeTool> otherCamShapes = [.. camShapes.Where(cAMShapeTool2 => cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)];
-            Dictionary<string, string> dictionary_0 = MapShapesToPartIds(camCanvas, otherCamShapes);
+            Dictionary<string, string> lookup3 = MapShapesToPartIds(camCanvas, otherCamShapes);
             List<Utils.PerimeterDetail> perimeterDetails = [];
             List<IPartInfo> partInfos = [];
             TimeSpan timeSpan = TimeSpan.FromSeconds(0.0);
@@ -443,11 +443,11 @@ namespace SteelsFab.CadCam.CAM.Reports
                     continue;
                 }
                 List<CAMShapeTool>? thirdCamShapes = null;
-                Dictionary<string, string> dictionary = dictionary_0;
+                Dictionary<string, string> dictionary = lookup3;
                 KeyValuePair<SinglePartInfo, int> keyValuePair = pair;
                 if (dictionary.ContainsValue(keyValuePair.Key.Part.Id))
                 {
-                    thirdCamShapes = [.. otherCamShapes.Where(cAMShapeTool2 => (from keyValuePair8 in dictionary_0.Where(keyValuePair8 =>
+                    thirdCamShapes = [.. otherCamShapes.Where(cAMShapeTool2 => (from keyValuePair8 in lookup3.Where(keyValuePair8 =>
                     {
                             string value = keyValuePair8.Value;
                             KeyValuePair<SinglePartInfo, int> keyValuePair9 = pair;
@@ -470,10 +470,10 @@ namespace SteelsFab.CadCam.CAM.Reports
                     partInfo.Width = boundingRectWOThreshold.Width.Round(2);
                     partInfo.Height = boundingRectWOThreshold.Height.Round(2);
                     partInfo.NetWeight = SheetHelper.CalculateWeight(realPart.GetNetArea(), materialThickness, materialDensity, configuration.MeasurementUnit);
-                    Utils.PerimeterDetail perimeterDetail_ = new();
+                    Utils.PerimeterDetail perimeterDetail2 = new();
                     KeyValuePair<SinglePartInfo, int> keyValuePair7 = pair;
-                    partInfo.CuttingTime = PartCuttingTime(camCanvas, keyValuePair7.Key, configuration, camCanvas.ToolPath, material, out perimeterDetail_);
-                    partInfo.Perimeter = Math.Round(perimeterDetail_.CuttingPerimeter, 4);
+                    partInfo.CuttingTime = PartCuttingTime(camCanvas, keyValuePair7.Key, configuration, camCanvas.ToolPath, material, out perimeterDetail2);
+                    partInfo.Perimeter = Math.Round(perimeterDetail2.CuttingPerimeter, 4);
                     totalPartsWeight += Math.Round(partInfo.NetWeight, 3) * partInfo.Quantity;
                     cuttingLength += perimeterDetail.CuttingPerimeter + perimeterDetail.OpenPerimeter;
                     partInfo.StrCirlceDiameters = DescribeCircleDiameters(realPart);
@@ -497,12 +497,12 @@ namespace SteelsFab.CadCam.CAM.Reports
             ExtraTime extraTime = ToCuttingTime(cuttingSpeed, extraPerimeter);
             TimeSpan markingTime = TimeSpan.FromMinutes(extraPerimeter.MarkingPerimeter / rapidSpeed);
             int pierceCount = 0;
-            TimeSpan ts = ToolPathCuttingTime(camCanvas.ToolPath, cuttingSpeed, out int int_);
-            pierceCount = 0 + int_;
+            TimeSpan ts = ToolPathCuttingTime(camCanvas.ToolPath, cuttingSpeed, out int number7);
+            pierceCount = 0 + number7;
             double num8 = num;
             TimeSpan piercingTime = TimeSpan.FromSeconds(num8 * pierceCount);
             TimeSpan leadInLeadOutTime = TimeSpan.Zero;
-            if (int_ > 0)
+            if (number7 > 0)
             {
                 leadInLeadOutTime = leadInLeadOutTime.Add(ts);
             }
@@ -607,12 +607,12 @@ namespace SteelsFab.CadCam.CAM.Reports
             List<PartInfo> list = [];
             try
             {
-                if (CollectPartBevels(singlePartInfo, camShapes, out Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_) && !dictionary_.IsNullOrEmpty())
+                if (CollectPartBevels(singlePartInfo, camShapes, out Dictionary<string, Dictionary<string, List<IBevel>>> lookup3) && !lookup3.IsNullOrEmpty())
                 {
-                    foreach (KeyValuePair<string, Dictionary<string, List<IBevel>>> item in dictionary_)
+                    foreach (KeyValuePair<string, Dictionary<string, List<IBevel>>> item in lookup3)
                     {
                         string key = item.Key;
-                        Dictionary<string, List<IBevel>> dictionary = dictionary_[key];
+                        Dictionary<string, List<IBevel>> dictionary = lookup3[key];
                         if (dictionary.IsNullOrEmpty())
                         {
                             continue;
@@ -638,9 +638,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return list;
         }
@@ -677,9 +677,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                     secondCamShapes.AddRange(collection);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -696,9 +696,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects;
                 return (closedShapeInnerObjects.IsNullOrEmpty() || closedShapeInnerObjects2.IsNullOrEmpty() || HaveSameContourBevels(closedShapeInnerObjects, closedShapeInnerObjects2)) && result;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return false;
         }
@@ -711,17 +711,17 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     for (int i = 0; i < firstCloseShapes.Count; i++)
                     {
-                        CloseShapeTool closeShapeTool_ = firstCloseShapes[i];
+                        CloseShapeTool contour = firstCloseShapes[i];
                         CloseShapeTool closeShape = secondCloseShapes[i];
-                        if (!CompareShapesForBevel(closeShapeTool_, closeShape))
+                        if (!CompareShapesForBevel(contour, closeShape))
                         {
                             return false;
                         }
                     }
                 }
-                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+                catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
-                    ExceptionHelper.LogError(exception_);
+                    ExceptionHelper.LogError(exception);
                 }
                 return true;
             }
@@ -755,9 +755,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return true;
         }
@@ -812,25 +812,25 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 bevelsByPart = collected;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return true;
         }
 
         private static Dictionary<string, List<IBevel>> GroupBevelsByFamily(List<CloseShapeTool> closeShapes)
         {
-            Dictionary<string, List<IBevel>> dictionary_ = [];
+            Dictionary<string, List<IBevel>> lookup3 = [];
             foreach (CloseShapeTool item in closeShapes)
             {
-                if (!dictionary_.ContainsKey(item.FamilyId))
+                if (!lookup3.ContainsKey(item.FamilyId))
                 {
-                    dictionary_.Add(item.FamilyId, []);
+                    lookup3.Add(item.FamilyId, []);
                 }
-                _ = AddContourBevels(item, ref dictionary_);
+                _ = AddContourBevels(item, ref lookup3);
             }
-            return dictionary_;
+            return lookup3;
         }
 
         private static Dictionary<string, List<IBevel>> AddContourBevels(CloseShapeTool closeShape, ref Dictionary<string, List<IBevel>> bevelsByFamily)
@@ -912,8 +912,8 @@ namespace SteelsFab.CadCam.CAM.Reports
         private static void AddFamilyBevels(string familyId, List<IBevel> bevels, ref Dictionary<string, List<IBevel>> bevelsByFamily)
         {
             BevelEqualityComparer comparer = new();
-            List<IBevel> ienumerable_ = bevelsByFamily[familyId];
-            if (ienumerable_.IsNullOrEmpty())
+            List<IBevel> bevels2 = bevelsByFamily[familyId];
+            if (bevels2.IsNullOrEmpty())
             {
                 bevelsByFamily[familyId] = bevels;
                 return;
@@ -1141,7 +1141,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         private static TimeSpan SinglePartCuttingTime(double cuttingSpeed, SinglePartInfo singlePartInfo, List<LeadPoint> leadPoints)
         {
             TimeSpan result = TimeSpan.Zero;
-            if (singlePartInfo.RealPart is not CAMShapeTool camshapeTool_)
+            if (singlePartInfo.RealPart is not CAMShapeTool camShape)
             {
                 return result;
             }
@@ -1152,7 +1152,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     if (leadPoint is OpenShapeLeadPoint)
                     {
-                        TimeSpan timeSpan = LeadCuttingTime(CommonEnums.EOperationMode.OpenShape, cuttingSpeed, leadPoint, camshapeTool_);
+                        TimeSpan timeSpan = LeadCuttingTime(CommonEnums.EOperationMode.OpenShape, cuttingSpeed, leadPoint, camShape);
                         if (timeSpan != TimeSpan.Zero)
                         {
                             result = result.Add(timeSpan);
@@ -1161,7 +1161,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 else
                 {
-                    TimeSpan timeSpan2 = LeadCuttingTime(CommonEnums.EOperationMode.Cutting, cuttingSpeed, leadPoint, camshapeTool_);
+                    TimeSpan timeSpan2 = LeadCuttingTime(CommonEnums.EOperationMode.Cutting, cuttingSpeed, leadPoint, camShape);
                     if (timeSpan2 != TimeSpan.Zero)
                     {
                         result = result.Add(timeSpan2);
@@ -1262,7 +1262,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         private static TimeSpan LeadCuttingTime(CommonEnums.EOperationMode eOperationMode, double cuttingSpeed, LeadPoint leadPoint, CAMShapeTool camShape)
         {
             _ = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeTool_ = FindMatchingContour(leadPoint.OriginalDrawObject as CloseShapeTool, camShape);
+            CloseShapeTool? matchingContour = FindMatchingContour(leadPoint.OriginalDrawObject as CloseShapeTool, camShape);
             ExportEssiCommand generateEssiCommandV = new();
             if (leadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
@@ -1278,8 +1278,8 @@ namespace SteelsFab.CadCam.CAM.Reports
                         double num = leadPoint.Type == BevelCuttingType.Bottom ? bevel.BottomAngle : bevel.TopAngle;
                         double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num, sheetThicknessBasedOnCurrentCuttingSequence);
                         cuttingSpeed = bevelCuttingSpeed;
-                        closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(bevelLeadPoint.DrawObjects);
-                        zero += ContourCuttingTime(eOperationMode, cuttingSpeed, closeShapeTool_);
+                        matchingContour = CloseShapeTool.CreateCloseShapeFromShapes(bevelLeadPoint.DrawObjects);
+                        zero += ContourCuttingTime(eOperationMode, cuttingSpeed, matchingContour);
                     }
                     return zero;
                 }
@@ -1295,7 +1295,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 double bevelCuttingSpeedForSide = generateEssiCommandV.GetBevelCuttingSpeedForSide(sheetThicknessBasedOnCurrentCuttingSequence2);
                 cuttingSpeed = bevelCuttingSpeedForSide;
             }
-            return ContourCuttingTime(eOperationMode, cuttingSpeed, closeShapeTool_);
+            return ContourCuttingTime(eOperationMode, cuttingSpeed, matchingContour);
         }
 
         private static TimeSpan ContourCuttingTime(CommonEnums.EOperationMode eOperationMode, double cuttingSpeed, CloseShapeTool? closeShape)
@@ -1477,7 +1477,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             double num = material.PierceSeconds;
             double cuttingSpeed = material.CuttingSpeed;
             double rapidSpeed = material.RapidSpeed;
-            double double_ = material.TravelSpeed;
+            double travelSpeed = material.TravelSpeed;
             if (singlePartInfo.Part is not CAMShapeTool camShape || singlePartInfo.RealPart is not CAMShapeTool realPart)
             {
                 perimeterDetail = new Utils.PerimeterDetail();
@@ -1566,7 +1566,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             perimeterDetail = Utils.GetCamShapePerimeter(realPart);
             LeadPoint leadPoint = leadPoints[0];
             UnitPoint leadInPoint = leadPoint.LeadInPoint;
-            timeSpan = TimeSpan.FromMinutes(TravelDistance(leadInPoint, leadPoints) / double_);
+            timeSpan = TimeSpan.FromMinutes(TravelDistance(leadInPoint, leadPoints) / travelSpeed);
             double markingPerimeter = perimeterDetail.MarkingPerimeter;
             TimeSpan ts2 = TimeSpan.FromMinutes(markingPerimeter / rapidSpeed);
             double openPerimeter = perimeterDetail.OpenPerimeter;
@@ -1727,8 +1727,8 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private static double ToolPathTravelDistance(UnitPoint unitPoint, ToolPath toolPath)
         {
-            List<LeadPoint> list_ = [.. toolPath.Skip(1)];
-            return TravelDistance(unitPoint, list_);
+            List<LeadPoint> leadPoints = [.. toolPath.Skip(1)];
+            return TravelDistance(unitPoint, leadPoints);
         }
 
         private static double TravelDistance(UnitPoint unitPoint, List<LeadPoint> leadPoints)
@@ -1842,7 +1842,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                                      orderby PointHelper.Distance(unitPoint, circle.CircleParam.CenterPoint, bool0: true) descending
                                      select (circle.CircleParam.Radius * 2.0).Round(2)).Distinct()];
                 return list.Count > 0
-                    ? text + list.Select(double_2 => "Ø" + double_2).Aggregate((string_2, string_3) => string_2 + " " + string_3)
+                    ? text + list.Select(value6 => "Ø" + value6).Aggregate((text6, text7) => text6 + " " + text7)
                     : text;
             }
             return text;
@@ -1897,9 +1897,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 num2 += nestingReportSheet.CuttingLength * nestingReportSheet.SheetRepeatCount;
                 totalCuttingPathLength += nestingReportSheet.CuttingLength * nestingReportSheet.SheetRepeatCount;
                 double value = nestingReportSheet.TotalCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
-                TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
+                TimeSpan timeSpan2 = TimeSpan.FromSeconds(value);
                 nestedSheetSummary.TotalMarkingCuttingLength += nestingReportSheet.MarkingCuttingLength * nestingReportSheet.SheetRepeatCount;
-                DisplayTimeDetails displayTimeDetails = new(nestingReportSheet.PiercingTime, nestingReportSheet.LeadInLeadOutTime, timeSpan_, nestingReportSheet.RapidTraversingTime, nestingReportSheet.ExtraTime.LoopsCuttingTime, nestingReportSheet.ExtraTime.MicroJointCuttingTime, nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet.MarkingTime);
+                DisplayTimeDetails displayTimeDetails = new(nestingReportSheet.PiercingTime, nestingReportSheet.LeadInLeadOutTime, timeSpan2, nestingReportSheet.RapidTraversingTime, nestingReportSheet.ExtraTime.LoopsCuttingTime, nestingReportSheet.ExtraTime.MicroJointCuttingTime, nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet.MarkingTime);
                 TimeSpan timeSpan = TimeSpan.FromSeconds(displayTimeDetails.TotalPartCuttingTime.TotalSeconds * nestingReportSheet.SheetRepeatCount);
                 totalPartCuttingTime += timeSpan;
                 timeSpan = TimeSpan.FromSeconds(displayTimeDetails.TotalPiercingTime.TotalSeconds * nestingReportSheet.SheetRepeatCount);

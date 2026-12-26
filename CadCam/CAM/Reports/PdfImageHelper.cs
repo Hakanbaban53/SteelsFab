@@ -16,21 +16,21 @@ namespace SteelsFab.CadCam.CAM.Reports
             System.ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF boundingBox = camshapeTool0.BoundingBox;
             bool flag;
-            UnitPoint unitPoint_;
+            UnitPoint firstUnitPoint;
             UnitPoint unitPoint;
             if (flag = boundingBox.Width < boundingBox.Height)
             {
-                unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
+                firstUnitPoint = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
                 unitPoint = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
                 height = boundingBox.Height;
             }
             else
             {
-                unitPoint_ = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y - 10.0);
+                firstUnitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y - 10.0);
                 unitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
                 width = boundingBox.Width;
             }
-            LineTool? lineTool = Smethod0(camshapeTool0, unitPoint_, unitPoint);
+            LineTool? lineTool = Smethod0(camshapeTool0, firstUnitPoint, unitPoint);
             if (lineTool == null)
             {
                 return UnitPoint.Empty;

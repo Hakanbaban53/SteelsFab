@@ -46,14 +46,14 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private PolyLineTool(PolyLineParameter polyLineParameter_0)
+        private PolyLineTool(PolyLineParameter polyLineParameter)
         {
-            ShapeParam = new PolyLineParameter(polyLineParameter_0);
+            ShapeParam = new PolyLineParameter(polyLineParameter);
         }
 
-        private PolyLineTool(UnitPoint[] unitPoint_0)
+        private PolyLineTool(UnitPoint[] points3)
         {
-            ShapeParam = new PolyLineParameter(unitPoint_0);
+            ShapeParam = new PolyLineParameter(points3);
         }
 
         public static PolyLineTool GetPolyLine(PolyLineParameter polyLineParameter0)
@@ -232,9 +232,9 @@ namespace SteelsFab.CadCam.Shared.Core
             List<LineParameter> list = [];
             for (int i = 1; i < points.Length; i++)
             {
-                UnitPoint unitPoint_ = points[i - 1];
+                UnitPoint firstUnitPoint = points[i - 1];
                 UnitPoint unitPoint = points[i];
-                LineParameter item = OffsetHelper.OffsetLine(unitPoint_, unitPoint, offsetBy, isInsideOffset, closeShape);
+                LineParameter item = OffsetHelper.OffsetLine(firstUnitPoint, unitPoint, offsetBy, isInsideOffset, closeShape);
                 list.Add(item);
             }
             int num = list.Count - 1;
@@ -278,14 +278,14 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return PolyLineParam.Points.Length == 0
                 ? UnitPoint.Empty
-                : new UnitPoint(PolyLineParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), PolyLineParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+                : new UnitPoint(PolyLineParam.Points.Min(point4 => point4.XWhole), PolyLineParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
             return PolyLineParam.Points.Length == 0
                 ? UnitPoint.Empty
-                : new UnitPoint(PolyLineParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), PolyLineParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+                : new UnitPoint(PolyLineParam.Points.Max(point4 => point4.XWhole), PolyLineParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override UnitPoint CenterOfGravity()
@@ -325,10 +325,10 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             UnitPoint[] points = PolyLineParam.Points;
             UnitPoint[] array = points;
-            foreach (UnitPoint unitPoint_ in array)
+            foreach (UnitPoint unitPoint in array)
             {
                 LXDEntity lXDEntity = new(CommonEnums.EShape.Point);
-                lXDEntity.AddCordinate(unitPoint_);
+                lXDEntity.AddCordinate(unitPoint);
                 ArgumentNullException.ThrowIfNull(list);
                 list.Add(lXDEntity);
             }
@@ -416,9 +416,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 else
                 {
                     UnitPoint[] points = PolyLineParam.Points;
-                    foreach (UnitPoint unitPoint_ in points)
+                    foreach (UnitPoint point4 in points)
                     {
-                        list.Add(new VertexSnapPoint(this, unitPoint_));
+                        list.Add(new VertexSnapPoint(this, point4));
                     }
                 }
             }
@@ -469,9 +469,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = PolyLineParam.Points;
-            foreach (UnitPoint unitPoint_ in points)
+            foreach (UnitPoint point4 in points)
             {
-                list.Add(new VertexSnapPoint(this, unitPoint_));
+                list.Add(new VertexSnapPoint(this, point4));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             List<UnitPoint> unitPoints = [.. GetPolylinePoints(isAllPoints: true).Distinct()];

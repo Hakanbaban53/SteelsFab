@@ -131,10 +131,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private static Style Smethod0(Reader reader)
         {
-            string string_ = string.Empty;
+            string text6 = string.Empty;
             string empty = string.Empty;
-            bool bool_ = false;
-            bool bool_2 = false;
+            bool flag9 = false;
+            bool flag10 = false;
             double result = 0.0;
             double result2 = 0.0;
             double result3 = 0.0;
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
                     reader.IncreaseCurrentLineNumberBy1();
-                    string_ = reader.ReadCurrentLine();
+                    text6 = reader.ReadCurrentLine();
                 }
                 else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
@@ -182,16 +182,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     reader.IncreaseCurrentLineNumberBy1();
                     if (reader.ReadCurrentLine() == "6")
                     {
-                        bool_ = true;
-                        bool_2 = true;
+                        flag9 = true;
+                        flag10 = true;
                     }
                     else if (reader.ReadCurrentLine() == "2")
                     {
-                        bool_ = true;
+                        flag9 = true;
                     }
                     else if (reader.ReadCurrentLine() == "4")
                     {
-                        bool_2 = true;
+                        flag10 = true;
                     }
                 }
                 else if (!(reader.ReadCurrentLine() == "42") && !(reader.ReadCurrentLine() == "70") && !(reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
@@ -207,14 +207,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Style(string_, bool0: false, result, result2, result3, bool_, bool_2, empty);
+            return new Style(text6, bool0: false, result, result2, result3, flag9, flag10, empty);
         }
 
         private static Layer Smethod1(Reader reader)
         {
-            string string_ = string.Empty;
+            string text6 = string.Empty;
             string empty = string.Empty;
-            short short_ = 0;
+            short number7 = 0;
             while (true)
             {
                 if (!reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
@@ -232,12 +232,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
                         reader.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        number7 = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                     }
                     else if (reader.ReadCurrentLine() == "6")
                     {
                         reader.IncreaseCurrentLineNumberBy1();
-                        string_ = reader.ReadCurrentLine();
+                        text6 = reader.ReadCurrentLine();
                     }
                     else if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 reader.ThrowExceptionIfEOFBeforeExpected();
                 reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Layer(empty, short_, string_);
+            return new Layer(empty, number7, text6);
         }
     }
 }

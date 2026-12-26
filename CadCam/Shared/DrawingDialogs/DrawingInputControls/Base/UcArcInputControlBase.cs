@@ -12,9 +12,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty_1;
+        private DoubleProperty? doubleProperty2;
 
-        private DoubleProperty? doubleProperty_2;
+        private DoubleProperty? doubleProperty3;
 
         public UnitPointProperty CenterPoint
         {
@@ -38,20 +38,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty StartAngle
         {
-            get => doubleProperty_1 ?? throw new UnreachableException("StartAngle has no value.");
+            get => doubleProperty2 ?? throw new UnreachableException("StartAngle has no value.");
             protected set
             {
-                doubleProperty_1 = value;
+                doubleProperty2 = value;
                 OnPropertyChanged(nameof(StartAngle));
             }
         }
 
         public DoubleProperty EndAngle
         {
-            get => doubleProperty_2 ?? throw new UnreachableException("EndAngle has no value.");
+            get => doubleProperty3 ?? throw new UnreachableException("EndAngle has no value.");
             protected set
             {
-                doubleProperty_2 = value;
+                doubleProperty3 = value;
                 OnPropertyChanged(nameof(EndAngle));
             }
         }
@@ -74,21 +74,21 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty_1 == null)
+            if (doubleProperty2 == null)
             {
                 StartAngle = new DoubleProperty(startAngleTextBox);
             }
             else
             {
-                doubleProperty_1.ResetStatus();
+                doubleProperty2.ResetStatus();
             }
-            if (doubleProperty_2 == null)
+            if (doubleProperty3 == null)
             {
                 EndAngle = new DoubleProperty(endAngleTextBox);
             }
             else
             {
-                doubleProperty_2.ResetStatus();
+                doubleProperty3.ResetStatus();
             }
         }
 

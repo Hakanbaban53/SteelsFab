@@ -30,9 +30,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private LineTool(LineParameter lineParameter_0)
+        private LineTool(LineParameter lineParameter)
         {
-            ShapeParam = new LineParameter(lineParameter_0);
+            ShapeParam = new LineParameter(lineParameter);
         }
 
         public static LineTool GetLine(LineParameter lineParameter)
@@ -105,8 +105,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, ShapeParam.Bevel.CAxisStartAngle, bevelCutting);
             }
-            string string_ = ("G01 X" + Math.Round(ShapeParam.Points[1].X, 1) + " Y" + Math.Round(ShapeParam.Points[1].Y, 1) + text).Trim();
-            sr.WriteGcodeLine(string_);
+            string text6 = ("G01 X" + Math.Round(ShapeParam.Points[1].X, 1) + " Y" + Math.Round(ShapeParam.Points[1].Y, 1) + text).Trim();
+            sr.WriteGcodeLine(text6);
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)

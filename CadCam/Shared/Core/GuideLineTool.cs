@@ -9,9 +9,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private GuideLineTool(LineParameter lineParameter_0)
+        private GuideLineTool(LineParameter lineParameter)
         {
-            ShapeParam = new LineParameter(lineParameter_0);
+            ShapeParam = new LineParameter(lineParameter);
         }
 
         public static GuideLineTool GetGuideLine(LineParameter lineParameter)

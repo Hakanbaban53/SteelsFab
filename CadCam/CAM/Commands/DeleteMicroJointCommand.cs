@@ -13,15 +13,15 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeleteMicroJointCommand : BaseCommand
     {
-        private class MicroJointDeletion(CAMShapeTool camshapeTool_1, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, List<IDrawObject> list_3)
+        private class MicroJointDeletion(CAMShapeTool camShape, CloseShapeTool contour, List<IDrawObject> drawObjects, List<IDrawObject> drawObjects7)
         {
-            public CAMShapeTool camshapeTool_0 = camshapeTool_1;
+            public CAMShapeTool camshapeTool_0 = camShape;
 
-            public CloseShapeTool closeShapeTool_0 = closeShapeTool_1;
+            public CloseShapeTool closeShapeTool_0 = contour;
 
-            public List<IDrawObject> list_0 = list_2;
+            public List<IDrawObject> list_0 = drawObjects;
 
-            public List<IDrawObject> list_1 = list_3;
+            public List<IDrawObject> list_1 = drawObjects7;
         }
 
         public override void Execute()
@@ -52,34 +52,34 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            ShapeFinder.CloseShapeHit? class2134_0 = ShapeFinder.FindSegmentHit(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
-            if (class2134_0 == null)
+            ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.FindSegmentHit(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
+            if (segmentHit == null)
             {
                 return;
             }
             List<CAMShapeTool>? list = null;
-            if (class2134_0.CamShape.CommoncutGroupId > 0)
+            if (segmentHit.CamShape.CommoncutGroupId > 0)
             {
                 list = [.. from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects
-                        where camshapeTool_0.CommoncutGroupId == class2134_0.CamShape.CommoncutGroupId
+                        where camshapeTool_0.CommoncutGroupId == segmentHit.CamShape.CommoncutGroupId
                         select camshapeTool_0];
             }
             else
             {
-                List<CAMShapeTool> camShapes = [class2134_0.CamShape];
+                List<CAMShapeTool> camShapes = [segmentHit.CamShape];
                 list = camShapes;
             }
             List<MicroJointDeletion> microJointDeletions = [];
             foreach (CAMShapeTool item in list)
             {
-                class2134_0 = ShapeFinder.HitSegment(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
-                if (class2134_0 == null)
+                segmentHit = ShapeFinder.HitSegment(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
+                if (segmentHit == null)
                 {
                     continue;
                 }
-                CloseShapeTool closeShape = class2134_0.Contour;
-                int num = class2134_0.SegmentIndex;
-                List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                CloseShapeTool closeShape = segmentHit.Contour;
+                int num = segmentHit.SegmentIndex;
+                List<IDrawObject> drawObjects7 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
                 if (!MicroJointHelper.HasMicroJoint(drawObjects))
                 {
@@ -143,10 +143,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 foreach (IDrawObject thirdDrawObject in otherDrawObjects)
                 {
-                    int int_ = drawObjects.IndexOf(thirdDrawObject);
-                    drawObjects = MicroJointHelper.DeleteMicroJoints(drawObjects, closeShape.IsOuterShape, int_);
+                    int index3 = drawObjects.IndexOf(thirdDrawObject);
+                    drawObjects = MicroJointHelper.DeleteMicroJoints(drawObjects, closeShape.IsOuterShape, index3);
                 }
-                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, drawObjects, list_));
+                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, drawObjects, drawObjects7));
                 if (otherDrawObjects.Count != 0)
                 {
                     item.InvalidateOverlayGeometry();
@@ -154,11 +154,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            microJointDeletions.ForEach(class1132_0 =>
+            microJointDeletions.ForEach(microJointDeletion =>
             {
-                MicroJointHelper.RemoveLeadPoints(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
-                UndoRedoMicroJoint iundoRedoBase_ = new(class1132_0.camshapeTool_0.UniqueID, class1132_0.closeShapeTool_0.Id, class1132_0.list_0, class1132_0.list_1);
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
+                MicroJointHelper.RemoveLeadPoints(microJointDeletion.closeShapeTool_0, camCanvas.ToolPath);
+                UndoRedoMicroJoint undoRedoMicroJoint = new(microJointDeletion.camshapeTool_0.UniqueID, microJointDeletion.closeShapeTool_0.Id, microJointDeletion.list_0, microJointDeletion.list_1);
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
             });
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             camCanvas.DoInvalidate();

@@ -83,9 +83,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Circle)
                 {
                     CircleParameter circleParameter = (CircleParameter)item.ShapeParam;
-                    double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;
-                    double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole;
-                    circleParameter.CenterPoint = new UnitPoint(double_, double_2);
+                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;
+                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole;
+                    circleParameter.CenterPoint = new UnitPoint(value6, value7);
                     if (ParameterHelper.IsValidValue(Radius))
                     {
                         circleParameter.Radius = Radius;

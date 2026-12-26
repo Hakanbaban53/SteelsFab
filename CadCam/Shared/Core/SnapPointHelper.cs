@@ -43,8 +43,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)secondDrawObject;
-                    double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
-                    UnitPoint nearestRadialPoint = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                    double angle2 = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
+                    UnitPoint nearestRadialPoint = FindNearestRadialPoint(angle2, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
                     return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
                 }
                 if (secondDrawObject is not Arc3Tool arc3Tool)
@@ -75,8 +75,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Ellipse)
                     {
-                        EllipseTool ellipseTool_ = (EllipseTool)secondDrawObject;
-                        List<UnitPoint>? perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool_, unitPoint);
+                        EllipseTool ellipseTool = (EllipseTool)secondDrawObject;
+                        List<UnitPoint>? perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool, unitPoint);
                         return FindNearestPoint(perpendicularPoints, mousePoint);
                     }
                     return UnitPoint.Empty;
@@ -127,8 +127,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Ellipse)
                     {
-                        EllipseTool ellipseTool_ = (EllipseTool)secondDrawObject;
-                        List<UnitPoint>? tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool_, unitPoint);
+                        EllipseTool ellipseTool = (EllipseTool)secondDrawObject;
+                        List<UnitPoint>? tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool, unitPoint);
                         return FindNearestPoint(tangentPoints, mousePoint);
                     }
                     return UnitPoint.Empty;
@@ -158,8 +158,8 @@ namespace SteelsFab.CadCam.Shared.Core
             if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcTool arcTool = (ArcTool)secondDrawObject;
-                double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
-                UnitPoint nearestRadialPoint = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                double angle2 = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
+                UnitPoint nearestRadialPoint = FindNearestRadialPoint(angle2, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
                 return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
             }
             if (secondDrawObject is not Arc3Tool arc3Tool)

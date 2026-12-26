@@ -10,9 +10,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static bool AlignStartSegment(ref List<IDrawObject> shapes, IShapeParameter firstShapeParam)
         {
             UnitPoint[] unitPoints = firstShapeParam.Points;
-            IDrawObject? drawObject = shapes.FirstOrDefault(idrawObject_0 =>
+            IDrawObject? drawObject = shapes.FirstOrDefault(drawObject2 =>
             {
-                if (idrawObject_0.ShapeParam.Points.Length == unitPoints.Length)
+                if (drawObject2.ShapeParam.Points.Length == unitPoints.Length)
                 {
                     int num2 = 0;
                     while (true)
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         {
                             return true;
                         }
-                        if (!unitPoints[num2].IsConnected(idrawObject_0.ShapeParam.Points[num2], 0.09))
+                        if (!unitPoints[num2].IsConnected(drawObject2.ShapeParam.Points[num2], 0.09))
                         {
                             break;
                         }
@@ -64,13 +64,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.YFlip);
-            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects;
-            ReverseLineParameters(list_);
-            list_.Reverse();
+            List<IDrawObject> drawingObjects3 = closeShape.CloseShapeParam.DrawingObjects;
+            ReverseLineParameters(drawingObjects3);
+            drawingObjects3.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
-            if (AlignStartSegment(ref list_, shapeParam))
+            if (AlignStartSegment(ref drawingObjects3, shapeParam))
             {
-                closeShape.CloseShapeParam.DrawingObjects = list_;
+                closeShape.CloseShapeParam.DrawingObjects = drawingObjects3;
             }
             closeShape.UpdateMeasurementsAndLocation();
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
@@ -116,13 +116,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.XFlip);
-            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects;
-            ReverseLineParameters(list_);
-            list_.Reverse();
+            List<IDrawObject> drawingObjects3 = closeShape.CloseShapeParam.DrawingObjects;
+            ReverseLineParameters(drawingObjects3);
+            drawingObjects3.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
-            if (AlignStartSegment(ref list_, shapeParam))
+            if (AlignStartSegment(ref drawingObjects3, shapeParam))
             {
-                closeShape.CloseShapeParam.DrawingObjects = list_;
+                closeShape.CloseShapeParam.DrawingObjects = drawingObjects3;
             }
             closeShape.UpdateMeasurementsAndLocation();
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;

@@ -9,7 +9,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
     {
-        private bool bool_0;
+        private bool flag;
 
         public int ControlPointsMatchCount { get; set; }
 
@@ -19,10 +19,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 
         public bool IsEnableControl
         {
-            get => bool_0;
+            get => flag;
             set
             {
-                bool_0 = value;
+                flag = value;
                 OnPropertyChanged(nameof(IsEnableControl));
             }
         }

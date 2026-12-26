@@ -146,9 +146,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                     _ = Directory.CreateDirectory(text);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
             return text;
         }

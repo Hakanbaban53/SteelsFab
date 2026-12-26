@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => drawObject2.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool polygonTool)
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => drawObject2.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool polygonTool)

@@ -35,16 +35,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double connectingLineMinLength = CommonDimensionHelper.GetConnectingLineMinLength();
-            double double_ = CommonDimensionHelper.GetDimensionTextGuideLineLength();
+            double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
             UnitPoint otherUnitPoint = firstLine.LineParam.StartPoint;
             UnitPoint thirdUnitPoint = firstLine.LineParam.EndPoint;
             CommonDimensionHelper.DecideLineStartPointEndPoint(ref otherUnitPoint, ref thirdUnitPoint);
             LineTool line = LineTool.GetLine(new LineParameter(otherUnitPoint, thirdUnitPoint));
             UnitPoint fourthUnitPoint = secondLine.LineParam.StartPoint;
-            UnitPoint unitPoint_4 = secondLine.LineParam.EndPoint;
-            CommonDimensionHelper.DecideLineStartPointEndPoint(ref fourthUnitPoint, ref unitPoint_4);
-            LineTool line2 = LineTool.GetLine(new LineParameter(fourthUnitPoint, unitPoint_4));
+            UnitPoint endPoint = secondLine.LineParam.EndPoint;
+            CommonDimensionHelper.DecideLineStartPointEndPoint(ref fourthUnitPoint, ref endPoint);
+            LineTool line2 = LineTool.GetLine(new LineParameter(fourthUnitPoint, endPoint));
             if (Convert.ToInt32(line.LineParam.Angle) % 180 == Convert.ToInt32(line2.LineParam.Angle) % 180)
             {
                 return list;
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             };
             item = class4;
             angleLineInfos.Add(item);
-            angleLineInfos = [.. angleLineInfos.OrderBy(class1253_0 => class1253_0.Line.LineParam.Angle)];
+            angleLineInfos = [.. angleLineInfos.OrderBy(angleLineInfo => angleLineInfo.Line.LineParam.Angle)];
             double num7 = LineHelper.LineAngle(unitPoint, mousePoint);
             int num8 = -1;
             int num9 = -1;
@@ -142,8 +142,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
-            CurveParameter curveParameter_ = curveParameter;
-            CurveTool curve = CurveTool.GetCurve(curveParameter_);
+            CurveParameter curveParameter2 = curveParameter;
+            CurveTool curve = CurveTool.GetCurve(curveParameter2);
             dimensionParameter.ArcCenterPoint = curve.CurveParam.ArcCenter;
             if (!angleLineInfos[num8].Boolean_0)
             {
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     connectingLineMinLength = num20;
                     num = num20 / 4.0;
-                    double_ = num20 / 2.0;
+                    dimensionTextGuideLineLength = num20 / 2.0;
                 }
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(radius, connectingLineMinLength);
                 double startAngle = curve2.CurveParam.StartAngle - arcSweepAngle2;
@@ -288,9 +288,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     num21 = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), double_, bool0: false);
-                LineParameter lineParameter_ = new(curve2.CurveParam.StartPoint, p);
-                LineTool line11 = LineTool.GetLine(lineParameter_);
+                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), dimensionTextGuideLineLength, bool0: false);
+                LineParameter lineParameter = new(curve2.CurveParam.StartPoint, p);
+                LineTool line11 = LineTool.GetLine(lineParameter);
                 if (num21 == 0.0)
                 {
                     firstPoint = new UnitPoint(line11.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));

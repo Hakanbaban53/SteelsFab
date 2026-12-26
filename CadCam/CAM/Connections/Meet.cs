@@ -30,20 +30,20 @@ namespace SteelsFab.CadCam.CAM.Connections
         public IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
-            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(list_, bool0: true);
-            list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
+            List<IDrawObject> drawObjects7 = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
+            ShapeHelper.ConvertArcToCurve(drawObjects7, bool0: true);
+            drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
+            UnitPoint point4 = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(connectionLine2);
             UnitPoint point = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             List<IDrawObject> list = [];
             int num = -1;
             int num2 = -1;
-            for (int i = 0; i < list_.Count; i++)
+            for (int i = 0; i < drawObjects7.Count; i++)
             {
-                IDrawObject drawObject = list_[i];
-                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, unitPoint_, CommonConstants.MeetTolerance))
+                IDrawObject drawObject = drawObjects7[i];
+                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, point4, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
@@ -64,8 +64,8 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             if (!num.Equals(-1) && !num2.Equals(-1))
             {
-                List<IDrawObject> drawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2) ?? []];
-                List<IDrawObject> otherDrawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num) ?? []];
+                List<IDrawObject> drawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num, num2) ?? []];
+                List<IDrawObject> otherDrawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num2, num) ?? []];
                 if (!drawObjects.IsNullOrEmpty() && !otherDrawObjects.IsNullOrEmpty())
                 {
                     ArgumentNullException.ThrowIfNull(shapeData);
@@ -147,29 +147,29 @@ namespace SteelsFab.CadCam.CAM.Connections
             IDrawObject drawObject = drawObjects.First().Clone();
             IDrawObject otherDrawObject = drawObjects.Last().Clone();
             IDrawObject thirdDrawObject = drawObjects.First();
-            IDrawObject idrawObject_ = (drawObjects.Count == 1) ? thirdDrawObject : drawObjects.Last();
-            UnitPoint unitPoint_ = UnitPoint.Null;
+            IDrawObject drawObject2 = (drawObjects.Count == 1) ? thirdDrawObject : drawObjects.Last();
+            UnitPoint thirdUnitPoint = UnitPoint.Null;
             UnitPoint unitPoint = UnitPoint.Null;
             bool flag;
             if (!(flag = ShapeHelper.IsObjectsConnected(firstLine, thirdDrawObject)))
             {
-                flag = ShapeHelper.IsObjectsConnected(firstLine, idrawObject_);
-                unitPoint = ShapeHelper.GetConnectionPoint(firstLine, idrawObject_);
+                flag = ShapeHelper.IsObjectsConnected(firstLine, drawObject2);
+                unitPoint = ShapeHelper.GetConnectionPoint(firstLine, drawObject2);
             }
             else
             {
-                unitPoint_ = ShapeHelper.GetConnectionPoint(firstLine, thirdDrawObject);
+                thirdUnitPoint = ShapeHelper.GetConnectionPoint(firstLine, thirdDrawObject);
             }
 
             bool isObjectsConnected;
             if (!(isObjectsConnected = ShapeHelper.IsObjectsConnected(secondLine, thirdDrawObject)))
             {
-                isObjectsConnected = ShapeHelper.IsObjectsConnected(secondLine, idrawObject_);
-                unitPoint = ShapeHelper.GetConnectionPoint(secondLine, idrawObject_);
+                isObjectsConnected = ShapeHelper.IsObjectsConnected(secondLine, drawObject2);
+                unitPoint = ShapeHelper.GetConnectionPoint(secondLine, drawObject2);
             }
             else
             {
-                unitPoint_ = ShapeHelper.GetConnectionPoint(secondLine, thirdDrawObject);
+                thirdUnitPoint = ShapeHelper.GetConnectionPoint(secondLine, thirdDrawObject);
             }
             if (flag && isObjectsConnected)
             {
@@ -181,23 +181,23 @@ namespace SteelsFab.CadCam.CAM.Connections
                 {
                     if (ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject1, otherDrawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject1, otherDrawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        Method4(thirdDrawObject, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint);
+                        Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                     }
                 }
                 else
                 {
-                    Method4(thirdDrawObject, idrawObject_, MeetingPoint1, MeetingPoint2, unitPoint_, unitPoint);
+                    Method4(thirdDrawObject, drawObject2, MeetingPoint1, MeetingPoint2, thirdUnitPoint, unitPoint);
                 }
                 if (!ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
                 {
                     if (ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, otherDrawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, otherDrawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        Method4(thirdDrawObject, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint);
+                        Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                     }
                 }
                 else
                 {
-                    Method4(thirdDrawObject, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint);
+                    Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                 }
                 return drawObjects;
             }

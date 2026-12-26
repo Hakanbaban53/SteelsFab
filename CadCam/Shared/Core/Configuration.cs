@@ -709,9 +709,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     SetAllSheetStockDetails();
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError("Error occured while validating configuration", exception_);
+                ExceptionHelper.LogError("Error occured while validating configuration", exception);
             }
         }
 
@@ -1297,11 +1297,11 @@ namespace SteelsFab.CadCam.Shared.Core
             ReduceNodesTolerance = mMUnitConverter.GetConvertedValue(ReduceNodesTolerance, 1, 3);
             ConvertToArcsTolerance = mMUnitConverter.GetConvertedValue(ConvertToArcsTolerance, 1, 3);
             ConnectPartOffset = mMUnitConverter.GetConvertedValue(ConnectPartOffset);
-            double double_ = SimulationCuttingOffset;
+            double value6 = SimulationCuttingOffset;
             SimulationCuttingOffset = mMUnitConverter.GetConvertedValue(SimulationCuttingOffset);
             if (MeasurementUnit == CommonEnums.EMeasurementUnit.INCH && SimulationCuttingOffset.EqualsInPrecision4(0.0))
             {
-                SimulationCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(double_, 3);
+                SimulationCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(value6, 3);
             }
             DistanceBetweenShapes = mMUnitConverter.GetConvertedValue(DistanceBetweenShapes);
             HorizontalScanDistance = mMUnitConverter.GetConvertedValue(HorizontalScanDistance);
@@ -1339,9 +1339,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 ConfigurationOverrides.Save(ConfigurationFileName, conf, CreateApplicationDefaults());
                 objConfiguration = conf;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -1352,9 +1352,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 ConfigurationOverrides.Save(PipeConfigurationFileName, conf, CreatePipeDefaults());
                 objPipeConfiguration = conf;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -1365,9 +1365,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 ConfigurationOverrides.Save(CAMConfigurationFileName, conf, CreateCamDefaults());
                 objCAMConfiguration = conf;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 

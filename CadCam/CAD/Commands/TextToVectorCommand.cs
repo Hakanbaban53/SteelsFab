@@ -59,10 +59,10 @@ namespace SteelsFab.CadCam.CAD.Commands
         internal static List<IDrawObject> Smethod_0(TextTool text, double skewAngle = 0.0, Size? size = null)
         {
             List<IDrawObject> list = text.TextParam.lstShapePolyLines;
-            float float_ = 0.01f;
+            float simplifyTolerance = 0.01f;
             for (int i = 0; i < list.Count; i++)
             {
-                list[i] = DouglasPeucker.DouglasPeuckerSimplify([list[i]], float_)[0];
+                list[i] = DouglasPeucker.DouglasPeuckerSimplify([list[i]], simplifyTolerance)[0];
             }
             if (size.HasValue)
             {

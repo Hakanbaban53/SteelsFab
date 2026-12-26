@@ -36,9 +36,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return curveTool;
         }
 
-        private CurveTool(CurveParameter curveParameter_0)
+        private CurveTool(CurveParameter curveParameter)
         {
-            ShapeParam = new CurveParameter(curveParameter_0);
+            ShapeParam = new CurveParameter(curveParameter);
         }
 
         protected override IDrawObject CloneMembers()
@@ -127,10 +127,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 reference = PointHelper.GetRotatedPoint(unitPoints[i], referencePoint, degree);
             }
             ShapeParam.Points = array;
-            UnitPoint unitPoint_ = array[0];
+            UnitPoint secondUnitPoint2 = array[0];
             UnitPoint firstUnitPoint = array[1];
             UnitPoint secondUnitPoint = array[2];
-            CurveParam.StartAngle = LineHelper.LineAngle(firstUnitPoint, unitPoint_);
+            CurveParam.StartAngle = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint2);
             CurveParam.EndAngle = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
         }
 
@@ -269,17 +269,17 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return [.. list];
             }
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
-            double distance = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
+            double distance = PointHelper.Distance(firstUnitPoint, CurveParam.CenterPoint);
             double num17 = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
             List<UnitPoint> unitPoints = [];
             int num18 = list.Count - 1;
             for (int i = 1; i < num18; i++)
             {
                 UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
-                double double_ = num17 * unitPoint.XWhole / CurveParam.Radius;
-                double double_2 = num17 * unitPoint.YWhole / CurveParam.Radius;
-                unitPoints.Add(list[i] + new UnitPoint(double_, double_2));
+                double value6 = num17 * unitPoint.XWhole / CurveParam.Radius;
+                double value7 = num17 * unitPoint.YWhole / CurveParam.Radius;
+                unitPoints.Add(list[i] + new UnitPoint(value6, value7));
             }
             unitPoints.Insert(0, list.First());
             unitPoints.Add(list.Last());
@@ -400,17 +400,17 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return [.. list];
             }
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
-            double distance = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
+            double distance = PointHelper.Distance(firstUnitPoint, CurveParam.CenterPoint);
             double num15 = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
             List<UnitPoint> unitPoints = [];
             int num16 = list.Count - 1;
             for (int i = 1; i < num16; i++)
             {
                 UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
-                double double_ = num15 * unitPoint.XWhole / CurveParam.Radius;
-                double double_2 = num15 * unitPoint.YWhole / CurveParam.Radius;
-                unitPoints.Add(list[i] + new UnitPoint(double_, double_2));
+                double value6 = num15 * unitPoint.XWhole / CurveParam.Radius;
+                double value7 = num15 * unitPoint.YWhole / CurveParam.Radius;
+                unitPoints.Add(list[i] + new UnitPoint(value6, value7));
             }
             unitPoints.Insert(0, list.First());
             unitPoints.Add(list.Last());
@@ -480,8 +480,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint CenterOfGravity()
         {
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(CurveParam.StartPoint, CurveParam.EndPoint);
-            return LineHelper.LineMidpoint(unitPoint_, CurveParam.ArcCenter);
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(CurveParam.StartPoint, CurveParam.EndPoint);
+            return LineHelper.LineMidpoint(firstUnitPoint, CurveParam.ArcCenter);
         }
 
         public override double Area()
@@ -492,31 +492,31 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            double double_ = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
+            double value6 = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
                 ? CurveParam.CenterPoint.XWhole - CurveParam.Radius
                 : (CurveParam.StartPoint.XWhole < CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
-            double double_2 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
+            double value7 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
                 ? CurveParam.CenterPoint.YWhole - CurveParam.Radius
                 : (CurveParam.StartPoint.YWhole < CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
-            return new UnitPoint(double_, double_2);
+            return new UnitPoint(value6, value7);
         }
 
         public override UnitPoint Maximum()
         {
-            double double_ = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
+            double value6 = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
                 ? CurveParam.CenterPoint.XWhole + CurveParam.Radius
                 : (CurveParam.StartPoint.XWhole > CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
-            double double_2 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
+            double value7 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
                 ? CurveParam.CenterPoint.YWhole + CurveParam.Radius
                 : (CurveParam.StartPoint.YWhole > CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
-            return new UnitPoint(double_, double_2);
+            return new UnitPoint(value6, value7);
         }
 
         public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
         {
             LXDEntity lXDEntity = new(CommonEnums.EShape.Curve);
-            double double_ = ConversionHelper.CalculateBulge(CurveParam.Direction == CommonEnums.EArc3PDirection.kCW, CurveParam.StartAngle, CurveParam.EndAngle);
-            lXDEntity.AddCordinate(CurveParam.StartPoint, double_);
+            double bulge = ConversionHelper.CalculateBulge(CurveParam.Direction == CommonEnums.EArc3PDirection.kCW, CurveParam.StartAngle, CurveParam.EndAngle);
+            lXDEntity.AddCordinate(CurveParam.StartPoint, bulge);
             lXDEntity.AddCordinate(CurveParam.EndPoint);
             ArgumentNullException.ThrowIfNull(list);
             list.Add(lXDEntity);

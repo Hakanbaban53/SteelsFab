@@ -45,71 +45,71 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     reader0.IncreaseCurrentLineNumberBy1();
                     if (reader0.ReadCurrentLine() == "$ACADVER")
                     {
-                        string string_ = "$ACADVER";
+                        string text6 = "$ACADVER";
                         reader0.IncreaseCurrentLineNumberBy1();
-                        int int_ = Convert.ToInt32(reader0.FileLineNumber);
+                        int number7 = Convert.ToInt32(reader0.FileLineNumber);
                         reader0.IncreaseCurrentLineNumberBy1();
-                        object object_ = reader0.ReadCurrentLine() == "AC1015"
+                        object data3 = reader0.ReadCurrentLine() == "AC1015"
                             ? "AC1015"
                             : reader0.ReadCurrentLine() == "AC1006"
                                 ? "AC1006"
                                 : reader0.ReadCurrentLine() == "AC1012"
                                 ? "AC1012"
                                 : reader0.ReadCurrentLine() == "AC1009" ? "AC1009" : (!(reader0.ReadCurrentLine() == "AC1021")) ? "Unknown" : "AC1021";
-                        variable = new Variable(string_, int_, object_);
+                        variable = new Variable(text6, number7, data3);
                     }
                     else if (reader0.ReadCurrentLine() == "$LIMMAX")
                     {
-                        double double_ = 0.0;
-                        double double_2 = 0.0;
+                        double value6 = 0.0;
+                        double value7 = 0.0;
                         reader0.IncreaseCurrentLineNumberBy1();
                         if (reader0.ReadCurrentLine() == "10")
                         {
-                            double_ = Reader.ReadSingle(reader0.ReadNextLine());
+                            value6 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy2();
                         if (reader0.ReadCurrentLine() == "20")
                         {
-                            double_2 = Reader.ReadSingle(reader0.ReadNextLine());
+                            value7 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex vertex = new(double_, double_2, "Layer");
+                        Vertex vertex = new(value6, value7, "Layer");
                         variable = new Variable("$LIMMAX", 1, vertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$LIMMIN")
                     {
-                        double double_3 = 0.0;
-                        double double_4 = 0.0;
+                        double value8 = 0.0;
+                        double value9 = 0.0;
                         reader0.IncreaseCurrentLineNumberBy1();
                         if (reader0.ReadCurrentLine() == "10")
                         {
-                            double_3 = Reader.ReadSingle(reader0.ReadNextLine());
+                            value8 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy2();
                         if (reader0.ReadCurrentLine() == "20")
                         {
-                            double_4 = Reader.ReadSingle(reader0.ReadNextLine());
+                            value9 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex otherVertex = new(double_3, double_4, "Layer");
+                        Vertex otherVertex = new(value8, value9, "Layer");
                         variable = new Variable("$LIMMIN", 1, otherVertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$INSBASE")
                     {
-                        double double_5 = 0.0;
-                        double double_6 = 0.0;
+                        double value10 = 0.0;
+                        double value11 = 0.0;
                         reader0.IncreaseCurrentLineNumberBy1();
                         if (reader0.ReadCurrentLine() == "10")
                         {
-                            double_5 = Reader.ReadSingle(reader0.ReadNextLine());
+                            value10 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy2();
                         if (reader0.ReadCurrentLine() == "20")
                         {
-                            double_6 = Reader.ReadSingle(reader0.ReadNextLine());
+                            value11 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex thirdVertex = new(double_5, double_6, "Layer");
+                        Vertex thirdVertex = new(value10, value11, "Layer");
                         variable = new Variable("$INSBASE", 1, thirdVertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$INSUNITS")
@@ -126,12 +126,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     }
                     else if (reader0.ReadCurrentLine() is not "$EXTMAX" and not "$EXTMIN")
                     {
-                        string string_ = reader0.ReadCurrentLine();
+                        string currentLine = reader0.ReadCurrentLine();
                         reader0.IncreaseCurrentLineNumberBy1();
-                        int int_ = Convert.ToInt32(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        int number8 = Convert.ToInt32(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         reader0.IncreaseCurrentLineNumberBy1();
-                        object object_ = reader0.ReadCurrentLine();
-                        variable = new Variable(string_, int_, object_);
+                        object currentLine2 = reader0.ReadCurrentLine();
+                        variable = new Variable(currentLine, number8, currentLine2);
                     }
                     header0 ??= new Header();
                     if (variable != null)

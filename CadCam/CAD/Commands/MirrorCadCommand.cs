@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private List<IDrawObject> drawObjects = [];
 
-        private List<IDrawObject> list_1 = [];
+        private List<IDrawObject> drawObjects2 = [];
 
         private bool previewAdded;
 
-        private bool bool_4;
+        private bool flag;
 
         private bool confirming;
 
@@ -75,13 +75,13 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             DeleteGuideLine();
             CurrentCanvas.DataModel.ClearTemporaryLayer();
-            if (bool_4)
+            if (flag)
             {
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
             }
 
             drawObjects = [];
-            list_1 = [];
+            drawObjects2 = [];
         }
 
         public override void ShowCommandStatus()
@@ -119,18 +119,18 @@ namespace SteelsFab.CadCam.CAD.Commands
             foreach (IDrawObject item in list)
             {
                 drawObjects.Add(item);
-                list_1.Add(item.Clone());
+                drawObjects2.Add(item.Clone());
             }
-            List<IDrawObject> list_ = [.. list_1.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
-            CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType);
+            List<IDrawObject> drawObjects7 = [.. drawObjects2.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
+            CanvasCommandHelper.HandleFlipForCAD(drawObjects7, eFlipType);
             Method_1();
-            bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
-            if (bool_4)
+            flag = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
+            if (flag)
             {
                 DimensionUpdateHelper.AxisForFlip = -1.0;
                 DimensionUpdateHelper.FlipType = eFlipType;
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
-                DimensionUpdateHelper.MapOriginalCloneObject(drawObjects, list_1);
+                DimensionUpdateHelper.MapOriginalCloneObject(drawObjects, drawObjects2);
             }
             list.Clear();
             list = [];
@@ -138,25 +138,25 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method_1()
         {
-            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from idrawObject_0 in list_1
+            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from idrawObject_0 in drawObjects2
                                                                      where !string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)
                                                                      group idrawObject_0 by idrawObject_0.MarkingGroupId;
             if (enumerable.IsNullOrEmpty())
             {
                 return;
             }
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
+            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects2);
             foreach (IGrouping<string, IDrawObject> item in enumerable)
             {
                 List<IDrawObject> list = [.. item];
                 if (!list.IsNullOrEmpty())
                 {
-                    List<IDrawObject> list_ = list.CloneWithSameId();
-                    CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType, boundingRectangle);
+                    List<IDrawObject> drawObjects7 = list.CloneWithSameId();
+                    CanvasCommandHelper.HandleFlipForCAD(drawObjects7, eFlipType, boundingRectangle);
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list);
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
                     CanvasCommandHelper.HandleFlipForCADV2(list, unitPoint);
-                    RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
+                    RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(drawObjects7);
                     UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
                     UnitPoint offSet = otherUnitPoint - unitPoint;
                     list.ForEach(drawObject =>
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 if (UpdateMirrorAxis() && !previewAdded)
                 {
                     previewAdded = true;
-                    CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_1);
+                    CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, drawObjects2);
                 }
                 CurrentCanvas.DoInvalidate();
             }
@@ -227,9 +227,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
                 RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
                 double num = MousePoint.Y - boundingRectangle.Bottom;
-                double double_ = boundingRectangle.Height + (num * 2.0);
-                UnitPoint unitPoint = new(0.0, double_);
-                foreach (IDrawObject item in list_1)
+                double value6 = boundingRectangle.Height + (num * 2.0);
+                UnitPoint unitPoint = new(0.0, value6);
+                foreach (IDrawObject item in drawObjects2)
                 {
                     item.Move(unitPoint);
                 }
@@ -282,14 +282,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 CurrentCanvas.DataModel.DeleteSelectedObjects();
             }
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects2)
             {
                 item.RotateShape(rotation, axisStart);
                 item.IsMirrorObject = false;
                 item.IsMirrorObjectOriginal = false;
                 item.IsSelected = false;
             }
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_1);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 

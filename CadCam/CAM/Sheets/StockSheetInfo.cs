@@ -13,12 +13,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private double? nullable_0;
+        private double? value2;
 
-        private double double_0;
+        private double value3;
 
-        private double double_1;
-        private double double_2;
+        private double value4;
+        private double value5;
 
         public int StockSheetInfoId { get; set; }
 
@@ -66,32 +66,32 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public double Height
         {
-            get => double_0;
+            get => value3;
             set
             {
                 double height = value.Round(2);
-                if (double_0 == height)
+                if (value3 == height)
                 {
                     return;
                 }
 
-                double_0 = height;
+                value3 = height;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Height)));
             }
         }
 
         public double Width
         {
-            get => double_1;
+            get => value4;
             set
             {
                 double width = value.Round(2);
-                if (double_1 == width)
+                if (value4 == width)
                 {
                     return;
                 }
 
-                double_1 = width;
+                value4 = width;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Width)));
             }
         }
@@ -106,17 +106,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             get
             {
-                if (!nullable_0.HasValue)
+                if (!value2.HasValue)
                 {
-                    nullable_0 = Math.Abs(ComputeWeight() * Quantity);
+                    value2 = Math.Abs(ComputeWeight() * Quantity);
                 }
-                return nullable_0.Value.Round(2);
+                return value2.Value.Round(2);
             }
         }
 
         public double Cost
         {
-            get => double_2; set => double_2 = value.Round(2);
+            get => value5; set => value5 = value.Round(2);
         }
 
         public double TotalCost => (Cost * Weight).Round(2);
@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             if (MMachineId <= 0 || string.IsNullOrEmpty(MMachineName))
             {
                 Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-                KeyValuePair<int, string> keyValuePair = (MMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key == MMachineId);
+                KeyValuePair<int, string> keyValuePair = (MMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(entry => entry.Key == MMachineId);
                 _ = keyValuePair.Key;
                 if (keyValuePair.Key != 0)
                 {

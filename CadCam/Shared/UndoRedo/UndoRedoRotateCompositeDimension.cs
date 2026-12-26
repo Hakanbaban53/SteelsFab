@@ -20,10 +20,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(4)]
         private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
-        private UndoRedoRotateCompositeDimension(double double_0, UnitPoint unitPoint_0)
+        private UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint4)
         {
-            _Degree = double_0;
-            _ReferencePoint = unitPoint_0;
+            _Degree = degree;
+            _ReferencePoint = referencePoint4;
             _Dimensions = [];
         }
 
@@ -47,8 +47,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            double double_ = (360.0 - _Degree) % 360.0;
-            return Method0(double_, _ReferencePoint, canvas);
+            double degree = (360.0 - _Degree) % 360.0;
+            return Method0(degree, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
@@ -88,10 +88,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
         }
 
-        private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool dimensionToolV7_0)
+        private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool compositeDimensionTool)
         {
             List<DimensionOwnerDetail> list = [];
-            foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
+            foreach (DimensionOwnerDetail dimensionOwnerDetail in compositeDimensionTool.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
                 {

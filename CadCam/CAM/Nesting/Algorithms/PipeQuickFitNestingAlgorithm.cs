@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             taskContextOrNull = nestingTaskContext;
             totalShapeCount = lstCloseShapes.Count;
             double num = halfShapeSpacing * 2.0;
-            SizeF sizeF_ = default;
+            SizeF sizeF = default;
             camCanvas.CurrentSheetReplicateCount = 1;
             List<CAMShapeTool> camShapes = UniqueShapesAtOrigin(lstCloseShapes);
             PrepareRotations(camShapes);
@@ -199,19 +199,19 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         camCanvas.InitNewSheet();
                     }
                     placedShapes.AddRange(camCanvas.DataModel.InformerDrawingObjects.Cast<CAMShapeTool>());
-                    Dictionary<int, RectangleF> dictionary_ = [];
+                    Dictionary<int, RectangleF> lookup3 = [];
                     while (camShapes.Count > 0)
                     {
                         for (int i = 0; i < lstNestingShapeGroup.Count; i++)
                         {
-                            PlaceGroup(i, lstNestingShapeGroup, ref camCanvas, ref lstCloseShapes, ref camShapes, ref sizeF_, num, ref dictionary_);
+                            PlaceGroup(i, lstNestingShapeGroup, ref camCanvas, ref lstCloseShapes, ref camShapes, ref sizeF, num, ref lookup3);
                         }
                     }
                     List<CAMShapeTool> otherCamShapes = UniqueShapes(placedShapes);
                     List<NestingShapeGroup> nestingShapeGroups = [.. lstNestingShapeGroup.Where(nestingShapeGroup => otherCamShapes.Any(camShape => camShape.Id == nestingShapeGroup.Shapes[0].Id))];
                     for (int index = 0; index < nestingShapeGroups.Count; index++)
                     {
-                        if (dictionary_.TryGetValue(index, out RectangleF value))
+                        if (lookup3.TryGetValue(index, out RectangleF value))
                         {
                             bool flag3 = true;
                             NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];

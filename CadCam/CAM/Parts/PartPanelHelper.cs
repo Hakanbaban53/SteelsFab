@@ -193,12 +193,12 @@ namespace SteelsFab.CadCam.CAM.Parts
             IEnumerable<CAMShapeTool> enumerable = shapes.Distinct(new CAMShapeToolDataComparer());
             foreach (CAMShapeTool item in enumerable)
             {
-                string? string_0 = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
-                IPartInfo? partInfoFromData = GetPartInfoFromData(string_0, wpfcamCanvas0);
+                string? text6 = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
+                IPartInfo? partInfoFromData = GetPartInfoFromData(text6, wpfcamCanvas0);
                 if (partInfoFromData != null)
                 {
                     if (partInfoFromData.RemainingParts < shapes.Count(camShape =>
-                        Convert.ToString(camShape.Data, System.Globalization.CultureInfo.CurrentCulture) == string_0))
+                        Convert.ToString(camShape.Data, System.Globalization.CultureInfo.CurrentCulture) == text6))
                     {
                         return false;
                     }
@@ -517,11 +517,11 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(IReadOnlyList<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
         {
-            List<string> list_1 = [.. from camshapeTool_0 in camShapes
+            List<string> texts2 = [.. from camshapeTool_0 in camShapes
                                    where !string.IsNullOrEmpty(camshapeTool_0.Data as string)
                                    select camshapeTool_0.Data as string];
             Dictionary<string, int> dictionary = [];
-            dictionary = list_1.Distinct().ToDictionary(string_0 => string_0, string_0 => Enumerable.Count(list_1, text => text.Equals(string_0, StringComparison.OrdinalIgnoreCase)));
+            dictionary = texts2.Distinct().ToDictionary(text6 => text6, text7 => Enumerable.Count(texts2, text => text.Equals(text7, StringComparison.OrdinalIgnoreCase)));
             Dictionary<IPartInfo, int> dictionary2 = [];
             foreach (KeyValuePair<string, int> item in dictionary)
             {
@@ -645,15 +645,15 @@ namespace SteelsFab.CadCam.CAM.Parts
             List<ConnectedPartInfo> connectedPartInfos = [];
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             List<ConnectedPartInfo> otherConnectedPartInfos = [.. wpfcamCanvas0.PartsCollection.OfType<ConnectedPartInfo>()];
-            connectedPartInfos = [.. otherConnectedPartInfos.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key is SinglePartInfo && keyValuePair_0.Key.RequirePart().Id == singlePartInfo0.RequirePart().Id))];
-            connectedPartInfos.ForEach(connectedPartInfo_0 =>
+            connectedPartInfos = [.. otherConnectedPartInfos.Where(connectedPartInfo => connectedPartInfo.RequireParentParts().Any(entry => entry.Key is SinglePartInfo && entry.Key.RequirePart().Id == singlePartInfo0.RequirePart().Id))];
+            connectedPartInfos.ForEach(connectedPartInfo2 =>
             {
-                _ = otherConnectedPartInfos.Remove(connectedPartInfo_0);
+                _ = otherConnectedPartInfos.Remove(connectedPartInfo2);
             });
-            int int_0;
-            for (int_0 = 0; int_0 < connectedPartInfos.Count; int_0++)
+            int index3;
+            for (index3 = 0; index3 < connectedPartInfos.Count; index3++)
             {
-                List<ConnectedPartInfo> list = [.. otherConnectedPartInfos.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key.RequirePart().Id == connectedPartInfos[int_0].RequirePart().Id))];
+                List<ConnectedPartInfo> list = [.. otherConnectedPartInfos.Where(connectedPartInfo3 => connectedPartInfo3.RequireParentParts().Any(entry2 => entry2.Key.RequirePart().Id == connectedPartInfos[index3].RequirePart().Id))];
                 if (list != null && list.Count != 0)
                 {
                     connectedPartInfos.AddRange(list);

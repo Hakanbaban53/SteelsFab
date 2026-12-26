@@ -18,9 +18,9 @@ namespace SteelsFab.CadCam.CAM.Lead
         [LegacyName("mBevelCuttingSequence")]
         public IEnumerable<BevelCuttingType> BevelCuttingSequence { get; private set; } = defaultCuttingDequence;
 
-        private CloseShapeCuttingSequence(IEnumerable<BevelCuttingType> ienumerable_0)
+        private CloseShapeCuttingSequence(IEnumerable<BevelCuttingType> bevelCuttingTypes)
         {
-            BevelCuttingSequence = ienumerable_0;
+            BevelCuttingSequence = bevelCuttingTypes;
         }
 
         private void SetBevelCuttingSequence(IEnumerable<BevelCuttingType> bevelCuttingSequence)

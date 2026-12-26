@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcMoveOriginInputDialog : PropertyDialogPanel
     {
-        private bool bool_0;
+        private bool flag;
 
         private readonly OriginDetails? originDetails;
 
@@ -27,12 +27,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             DataContext = originDetails;
             Method0();
             FocusControl(txtXShift);
-            bool_0 = true;
+            flag = true;
         }
 
         private void OnXShiftTextChanged(object sender, TextChangedEventArgs e)
         {
-            if (bool_0)
+            if (flag)
             {
                 Method_1();
             }
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void OnYShiftTextChanged(object sender, TextChangedEventArgs e)
         {
-            if (bool_0)
+            if (flag)
             {
                 Method_1();
             }

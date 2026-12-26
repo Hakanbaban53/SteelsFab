@@ -355,7 +355,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list);
             foreach (IDrawObject item in list)
             {
-                IDrawObject? drawObject = ShapeHelper.GetNextNonLoopShape(item, list, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.GetNextNonLoopShape(item, list, flag9: false);
                 if (drawObject != null && ShapeHelper.IsObjectsConnected(item, drawObject, bool0: false, bool1: true))
                 {
                     if (item.ShapeParam.Bevel is not { } firstBevel || drawObject.ShapeParam.Bevel is not { } nextBevel)
@@ -1001,13 +1001,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             for (int i = 0; i < cAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
-                CloseShapeTool closeShapeTool_ = cAMShapeParam.ClosedShapeInnerObjects[i];
-                List<IDrawObject>? thirdDrawObjects = GetBevelDrawObjects(BevelCuttingType.Top, closeShapeTool_);
+                CloseShapeTool contour = cAMShapeParam.ClosedShapeInnerObjects[i];
+                List<IDrawObject>? thirdDrawObjects = GetBevelDrawObjects(BevelCuttingType.Top, contour);
                 if (thirdDrawObjects != null)
                 {
                     list.AddRange(thirdDrawObjects);
                 }
-                List<IDrawObject>? fourthDrawObjects = GetBevelDrawObjects(BevelCuttingType.Bottom, closeShapeTool_);
+                List<IDrawObject>? fourthDrawObjects = GetBevelDrawObjects(BevelCuttingType.Bottom, contour);
                 if (fourthDrawObjects != null)
                 {
                     list.AddRange(fourthDrawObjects);

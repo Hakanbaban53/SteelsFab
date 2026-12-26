@@ -370,8 +370,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     DataRow dataRow = machineDetailsByMaterialThicknessId.Tables[0].Rows[0];
                     if (dataRow != null && dataRow.ItemArray.Length > 0)
                     {
-                        string? string_ = Convert.ToString(dataRow.ItemArray[1], CultureInfo.CurrentCulture);
-                        flag = CommonConstants.MachineTypes.IsLaserMachine(string_);
+                        string? text6 = Convert.ToString(dataRow.ItemArray[1], CultureInfo.CurrentCulture);
+                        flag = CommonConstants.MachineTypes.IsLaserMachine(text6);
                     }
                 }
             }

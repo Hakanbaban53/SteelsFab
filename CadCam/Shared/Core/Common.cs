@@ -733,7 +733,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public const string FOLDERCONTAINSINVALIDCHARACTERS = "FOLDER_CONTAINS_INVALID_CHARACTERS";
 
 
-        private static readonly Dictionary<string, string> dictionary_0 = [];
+        private static readonly Dictionary<string, string> lookup = [];
 
         public static readonly Version DXFExportFirstpointVersion = new("6.0.51.1675");
 
@@ -835,7 +835,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return textString;
             }
-            if (dictionary_0.TryGetValue(textString, out string? value))
+            if (lookup.TryGetValue(textString, out string? value))
             {
                 return value;
             }
@@ -858,7 +858,7 @@ namespace SteelsFab.CadCam.Shared.Core
             value = stringBuilder.ToString()
                 .Replace("%%d", '°'.ToString(), StringComparison.Ordinal)
                 .Replace("%%c", 'Ø'.ToString(), StringComparison.Ordinal);
-            dictionary_0.Add(textString, value);
+            lookup.Add(textString, value);
             return value;
         }
     }

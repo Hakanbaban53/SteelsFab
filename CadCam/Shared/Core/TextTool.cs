@@ -29,9 +29,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        private TextTool(TextParameter textParameter_0)
+        private TextTool(TextParameter textParameter)
         {
-            ShapeParam = new TextParameter(textParameter_0);
+            ShapeParam = new TextParameter(textParameter);
         }
 
         public static TextTool GetText(TextParameter textParameter0)
@@ -106,12 +106,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(TextParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), TextParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(TextParam.Points.Min(point4 => point4.XWhole), TextParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(TextParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), TextParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(TextParam.Points.Max(point4 => point4.XWhole), TextParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)

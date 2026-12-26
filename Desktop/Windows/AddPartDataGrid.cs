@@ -10,18 +10,18 @@ namespace SteelsFab.Desktop.Windows
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private int int_0;
+        private int number;
 
         public string ShapeName { get; set; } = null!;
 
         public int Quantity
         {
-            get => int_0;
+            get => number;
             set
             {
-                if (int_0 != value)
+                if (number != value)
                 {
-                    int_0 = value;
+                    number = value;
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Quantity)));
                 }
             }

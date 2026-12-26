@@ -27,9 +27,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                     bitmap.Save(string1, PngBitmapEncoderOptions.Default);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
     }

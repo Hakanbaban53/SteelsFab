@@ -51,14 +51,14 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method4(CanvasRenderTarget renderTargetD2D_0, float strokeWidth)
+        private void Method4(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
         {
             if (layerToDraw.IsDirty)
             {
                 Method2(layerToDraw);
             }
-            DisplayColors colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
-            CamGeometry.DrawLayer(renderTargetD2D_0, GetParts(), strokeWidth,
+            DisplayColors colors = canvasRenderTarget.DisplayBrush.DisplayColor;
+            CamGeometry.DrawLayer(canvasRenderTarget, GetParts(), strokeWidth,
                 (context, shapes) => DrawParts(context, colors, strokeWidth, shapes));
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();

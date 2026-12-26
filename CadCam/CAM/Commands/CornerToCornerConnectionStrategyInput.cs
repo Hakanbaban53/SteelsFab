@@ -6,7 +6,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private UnitPoint unitPoint;
 
-        private UnitPoint unitPoint_4;
+        private UnitPoint point;
 
         public new UnitPoint CornerConnectingPoint1
         {
@@ -16,8 +16,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint CornerConnectingPoint2
         {
-            get => unitPoint_4;
-            set => unitPoint_4 = value;
+            get => point;
+            set => point = value;
         }
 
         public CornerToCornerConnectionStrategyInput()

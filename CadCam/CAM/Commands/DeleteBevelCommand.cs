@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (leadPoint is not null and LastCutCloseShapeLeadPoint)
             {
                 LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = (LastCutCloseShapeLeadPoint)leadPoint.Clone();
-                _ = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.RemoveAll(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == bevelCuttingType);
+                _ = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.RemoveAll(lastCutEdgeLeadPoint2 => lastCutEdgeLeadPoint2.Type == bevelCuttingType);
                 bool flag = true;
                 foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints)
                 {
@@ -843,8 +843,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    _ = value.Select(keyValuePair_0 => keyValuePair_0.Value.Id).ToList();
-                    List<IDrawObject> list = [.. value.Select(keyValuePair_0 => keyValuePair_0.Value)];
+                    _ = value.Select(entry => entry.Value.Id).ToList();
+                    List<IDrawObject> list = [.. value.Select(entry2 => entry2.Value)];
                     if (!HasBevelForMode(closeShapeTool, removalType))
                     {
                         continue;
@@ -994,7 +994,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         Dictionary<int, IDrawObject> value = item.Value;
                         _ = new List<IDrawObject>();
                         Dictionary<CloseShapeTool, List<string>>? dictionary = [];
-                        _ = value.Select(keyValuePair_0 => keyValuePair_0.Value).ToList();
+                        _ = value.Select(entry => entry.Value).ToList();
                         List<CloseShapeTool> closeShapes = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                         List<CloseShapeTool> otherCloseShapes = closeShapes;
                         dictionary = MatchEdgesByIndex(otherCloseShapes, value);
@@ -1008,7 +1008,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         closeShape = item2.Key;
                         Dictionary<IDrawObject, UnitPoint> value2 = item2.Value;
                         Dictionary<CloseShapeTool, List<string>> otherDictionary = [];
-                        _ = value2.Select(keyValuePair_0 => keyValuePair_0.Key.Id).ToList();
+                        _ = value2.Select(entry2 => entry2.Key.Id).ToList();
                         if (!closeShape.IsOuterShape)
                         {
                             CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShape.FamilyId);

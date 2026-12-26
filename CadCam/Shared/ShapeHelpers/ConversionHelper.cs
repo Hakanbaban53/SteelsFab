@@ -22,13 +22,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double CalculateBulge(bool bool0, double startAngle, double endAngle)
         {
-            double double_2 = bool0 ? (startAngle - endAngle) : (endAngle - startAngle);
-            double_2 = DegressToRadians(double_2);
-            if (double_2 < 0.0)
+            double value6 = bool0 ? (startAngle - endAngle) : (endAngle - startAngle);
+            value6 = DegressToRadians(value6);
+            if (value6 < 0.0)
             {
-                double_2 += Math.PI * 2.0;
+                value6 += Math.PI * 2.0;
             }
-            double num = Math.Tan(double_2 / 4.0);
+            double num = Math.Tan(value6 / 4.0);
             if (bool0)
             {
                 num = 0.0 - num;

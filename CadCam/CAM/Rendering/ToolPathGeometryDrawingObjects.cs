@@ -13,15 +13,15 @@ namespace SteelsFab.CadCam.CAM.Rendering
     {
         private IReadOnlyList<IDrawObject> drawObjects;
 
-        private IReadOnlyList<IDrawObject> list_1;
+        private IReadOnlyList<IDrawObject> drawObjects2;
 
-        private IReadOnlyList<IDrawObject> list_2;
+        private IReadOnlyList<IDrawObject> drawObjects3;
 
-        private IReadOnlyList<IDrawObject> list_3;
+        private IReadOnlyList<IDrawObject> drawObjects4;
 
-        private IReadOnlyList<IDrawObject> list_4;
+        private IReadOnlyList<IDrawObject> drawObjects5;
 
-        private IReadOnlyList<IDrawObject> list_5;
+        private IReadOnlyList<IDrawObject> drawObjects6;
 
         public IReadOnlyList<IDrawObject> ToolPathGeometry
         {
@@ -35,50 +35,50 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> LeadInDrawObjects
         {
-            get => list_1;
+            get => drawObjects2;
             set
             {
-                list_1 = value;
+                drawObjects2 = value;
                 screenPaths = null;
             }
         }
 
         public IReadOnlyList<IDrawObject> LeadOutDrawObjects
         {
-            get => list_2;
+            get => drawObjects3;
             set
             {
-                list_2 = value;
+                drawObjects3 = value;
                 screenPaths = null;
             }
         }
 
         public IReadOnlyList<IDrawObject> PiercingHoleDrawObjects
         {
-            get => list_3;
+            get => drawObjects4;
             set
             {
-                list_3 = value;
+                drawObjects4 = value;
                 screenPaths = null;
             }
         }
 
         public IReadOnlyList<IDrawObject> BevelPiercingHoleDrawObjects
         {
-            get => list_4;
+            get => drawObjects5;
             set
             {
-                list_4 = value;
+                drawObjects5 = value;
                 screenPaths = null;
             }
         }
 
         public IReadOnlyList<IDrawObject> ZeroLeadInPiercingHoleDrawObjects
         {
-            get => list_5;
+            get => drawObjects6;
             set
             {
-                list_5 = value;
+                drawObjects6 = value;
                 screenPaths = null;
             }
         }
@@ -86,11 +86,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
         public ToolPathGeometryDrawingObjects()
         {
             drawObjects = [];
-            list_1 = [];
-            list_2 = [];
-            list_3 = [];
-            list_4 = [];
-            list_5 = [];
+            drawObjects2 = [];
+            drawObjects3 = [];
+            drawObjects4 = [];
+            drawObjects5 = [];
+            drawObjects6 = [];
         }
 
         private ScreenPaths? screenPaths;

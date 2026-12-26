@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool Method0(IModel model)
         {
-            IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+            IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => drawObject2.Id.Equals(_shapeId, StringComparison.Ordinal));
             if (drawObject != null)
             {
                 drawObject.ShapeParam = _oldShapeParam;
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool Method_1(IModel model)
         {
-            IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+            IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => drawObject2.Id.Equals(_shapeId, StringComparison.Ordinal));
             if (drawObject != null)
             {
                 drawObject.ShapeParam = _newShapeParam;

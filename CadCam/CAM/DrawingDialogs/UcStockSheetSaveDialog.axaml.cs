@@ -81,24 +81,24 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
             StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
-            RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
+            RectangleF rectangleF = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method2(usedPortionInfo, CommonEnums.EFlipType.YFlip, rectangleF_);
+                Method2(usedPortionInfo, CommonEnums.EFlipType.YFlip, rectangleF);
             }
-            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.YFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.YFlip, rectangleF);
             imgPrev.Invalidate();
         }
 
         private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
             StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
-            RectangleF rectangleF_ = new(0.0, 0.0, selected.Width, selected.Height);
+            RectangleF rectangleF = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method2(usedPortionInfo, CommonEnums.EFlipType.XFlip, rectangleF_);
+                Method2(usedPortionInfo, CommonEnums.EFlipType.XFlip, rectangleF);
             }
-            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.XFlip, rectangleF_);
+            Method_1(selected.RemnantMarkingTexts, CommonEnums.EFlipType.XFlip, rectangleF);
             imgPrev.Invalidate();
         }
 
@@ -106,15 +106,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
             int num = -90;
-            UnitPoint unitPoint_ = new(0.0, selected.Width);
+            UnitPoint offSet = new(0.0, selected.Width);
             (selected.Height, selected.Width) = (selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method3(usedPortionInfo, -90.0, unitPoint_);
+                Method3(usedPortionInfo, -90.0, offSet);
             }
             if (!selected.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                Method0(selected.RemnantMarkingTexts, num, unitPoint_);
+                Method0(selected.RemnantMarkingTexts, num, offSet);
             }
             imgPrev.Invalidate();
         }
@@ -123,15 +123,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             StockUsedSheetInfo selected = _SelectedStockSheetInfo ?? throw new UnreachableException("_SelectedStockSheetInfo has no value.");
             int num = 90;
-            UnitPoint unitPoint_ = new(selected.Height, 0.0);
+            UnitPoint offSet = new(selected.Height, 0.0);
             (selected.Height, selected.Width) = (selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                Method3(usedPortionInfo, 90.0, unitPoint_);
+                Method3(usedPortionInfo, 90.0, offSet);
             }
             if (!selected.RemnantMarkingTexts.IsNullOrEmpty())
             {
-                Method0(selected.RemnantMarkingTexts, num, unitPoint_);
+                Method0(selected.RemnantMarkingTexts, num, offSet);
             }
             imgPrev.Invalidate();
         }

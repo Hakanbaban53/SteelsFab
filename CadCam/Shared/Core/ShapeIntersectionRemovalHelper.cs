@@ -441,7 +441,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (LoopHelper.HasLoops(offsettedPart))
             {
                 List<IDrawObject> list = [.. offsettedPart.CloseShapeParam.DrawingObjects];
-                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = list.RemoveAll(drawObject => drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
                 if (list != null && list.Count > 0)
                 {
                     CloseShapeTool otherCloseShape = CloseShapeTool.CreateCloseShapeFromShapes(list)
@@ -454,7 +454,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (LoopHelper.HasLoops(closeShape))
             {
                 List<IDrawObject> drawObjects = [.. closeShape.CloseShapeParam.DrawingObjects];
-                _ = drawObjects.RemoveAll(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = drawObjects.RemoveAll(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
                 if (drawObjects != null && drawObjects.Count > 0)
                 {
                     CloseShapeTool thirdCloseShape = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects)

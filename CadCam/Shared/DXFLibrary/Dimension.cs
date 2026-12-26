@@ -26,24 +26,24 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
         internal double LabelHorizontalAlignment { get; set; }
 
-        private System.Drawing.PointF pointF_0;
+        private System.Drawing.PointF pointF2;
 
-        private System.Drawing.PointF pointF_1;
+        private System.Drawing.PointF pointF3;
 
-        private System.Drawing.PointF pointF_2;
+        private System.Drawing.PointF pointF4;
 
-        private System.Drawing.PointF pointF_3;
-        private System.Drawing.PointF pointF_4;
+        private System.Drawing.PointF pointF5;
+        private System.Drawing.PointF pointF6;
 
-        private System.Drawing.PointF pointF_5;
+        private System.Drawing.PointF pointF7;
 
-        private System.Drawing.PointF pointF_6;
+        private System.Drawing.PointF pointF8;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_7;
+        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF9;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_8;
+        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF17;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_9;
+        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF18;
 
         public short Color { get; set; }
 
@@ -51,26 +51,26 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public System.Drawing.PointF DimensionReferencePoint1
         {
-            get => pointF_0;
-            set => pointF_0 = value;
+            get => pointF2;
+            set => pointF2 = value;
         }
 
         public System.Drawing.PointF DimensionReferencePoint2
         {
-            get => pointF_1;
-            set => pointF_1 = value;
+            get => pointF3;
+            set => pointF3 = value;
         }
 
         public System.Drawing.PointF DimensionLocationPoint
         {
-            get => pointF_2;
-            set => pointF_2 = value;
+            get => pointF4;
+            set => pointF4 = value;
         }
 
         public System.Drawing.PointF DimensionTextMidPoint
         {
-            get => pointF_3;
-            set => pointF_3 = value;
+            get => pointF5;
+            set => pointF5 = value;
         }
 
         public CommonEnums.DimensionType DimensionType { get; set; }
@@ -87,38 +87,38 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public System.Drawing.PointF Step1Point
         {
-            get => pointF_4;
-            set => pointF_4 = value;
+            get => pointF6;
+            set => pointF6 = value;
         }
 
         public System.Drawing.PointF Step2Point
         {
-            get => pointF_5;
-            set => pointF_5 = value;
+            get => pointF7;
+            set => pointF7 = value;
         }
 
         public System.Drawing.PointF Step3Point
         {
-            get => pointF_6;
-            set => pointF_6 = value;
+            get => pointF8;
+            set => pointF8 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ArcDefinitionPoint
         {
-            get => pointF_7;
-            set => pointF_7 = value;
+            get => pointF9;
+            set => pointF9 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF CircumferencePoint
         {
-            get => pointF_8;
-            set => pointF_8 = value;
+            get => pointF17;
+            set => pointF17 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF OppositeCircumferencePoint
         {
-            get => pointF_9;
-            set => pointF_9 = value;
+            get => pointF18;
+            set => pointF18 = value;
         }
 
         public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, CommonEnums.DimensionType dimensionType1, short short1, string string7, bool bool1)
@@ -319,19 +319,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension Smethod1(string blockName, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType, short color, string string_6)
+        private static Dimension Smethod1(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string text6)
         {
-            bool bool_ = false;
-            if (string_6 == " ")
+            bool flag9 = false;
+            if (text6 == " ")
             {
-                bool_ = true;
+                flag9 = true;
             }
-            string_6 = string_6.Trim();
-            if (string_6.Equals("null", StringComparison.OrdinalIgnoreCase) || string_6 == "<>")
+            text6 = text6.Trim();
+            if (text6.Equals("null", StringComparison.OrdinalIgnoreCase) || text6 == "<>")
             {
-                string_6 = Smethod2(pointF_10, pointF_11, dimensionType);
+                text6 = Smethod2(pointF, pointF10, dimensionType);
             }
-            return new Dimension(blockName, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType, color, string_6, bool_);
+            return new Dimension(blockName, pointF, pointF10, pointF11, pointF12, pointF13, pointF14, pointF15, dimensionType, color, text6, flag9);
         }
 
         private static string Smethod2(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)

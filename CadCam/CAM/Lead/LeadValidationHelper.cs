@@ -142,23 +142,23 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 case CommonEnums.CheckLeadPointValidation.LeadInOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: true);
-                        result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
+                        IDrawObject? leadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, flag9: true);
+                        result = IsInsideValidationRegion(leadOutShape, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.LeadOutOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: false);
-                        result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
+                        IDrawObject? leadOutShape2 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: false);
+                        result = IsInsideValidationRegion(leadOutShape2, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.Both:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: true);
-                        if (result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0))
+                        IDrawObject? leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: true);
+                        if (result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0))
                         {
-                            idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: false);
-                            result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
+                            leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: false);
+                            result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0);
                         }
                         break;
                     }
@@ -536,8 +536,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         LineParameter lineParameter = (LineParameter)leadShapeParameter;
                         LightLineParameter lightLineParameter = (LightLineParameter)lstShapeParameter2;
-                        UnitPoint unitPoint_ = LineHelper.LinesIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
-                        if (!unitPoint_.IsEmpty && !IsSamePointOrEmpty(unitPoint_, leadInOutPoint))
+                        UnitPoint firstUnitPoint = LineHelper.LinesIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
+                        if (!firstUnitPoint.IsEmpty && !IsSamePointOrEmpty(firstUnitPoint, leadInOutPoint))
                         {
                             return true;
                         }
@@ -582,12 +582,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return true;
             }
-            double double_ = 0.01;
-            double double_2 = 0.1;
+            double value6 = 0.01;
+            double value7 = 0.1;
             bool result;
-            if (!(result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, double_)))
+            if (!(result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, value6)))
             {
-                result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, double_2);
+                result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, value7);
             }
             return result;
         }

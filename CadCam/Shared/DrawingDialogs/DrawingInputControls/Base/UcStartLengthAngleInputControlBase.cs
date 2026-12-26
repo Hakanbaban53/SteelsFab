@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty_1;
+        private DoubleProperty? doubleProperty2;
 
         public UnitPointProperty StartPoint
         {
@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_1 ?? throw new UnreachableException("Angle has no value.");
+            get => doubleProperty2 ?? throw new UnreachableException("Angle has no value.");
             protected set
             {
-                doubleProperty_1 = value;
+                doubleProperty2 = value;
                 OnPropertyChanged(nameof(Angle));
             }
         }
@@ -61,13 +61,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty_1 == null)
+            if (doubleProperty2 == null)
             {
                 Angle = new DoubleProperty(angleTextBox);
             }
             else
             {
-                doubleProperty_1.ResetStatus();
+                doubleProperty2.ResetStatus();
             }
         }
 

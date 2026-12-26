@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         protected bool _IsBitmapRefreshRequired;
 
-        private UnitPoint unitPoint_0 = new(0.0, 0.0);
+        private UnitPoint point2 = new(0.0, 0.0);
 
         internal Action? OpenContextMenu { get; set; }
 
@@ -35,12 +35,12 @@ namespace SteelsFab.CadCam.Shared.Rendering
         public static readonly StyledProperty<UnitPoint> MousePointProperty =
             AvaloniaProperty.Register<DrawingCanvasControl, UnitPoint>(nameof(MousePoint));
 
-        private UnitPoint unitPoint_1;
-        private Vector2 vector2_0;
+        private UnitPoint point3;
+        private Vector2 vector2;
 
-        private Vector2 vector2_1;
+        private Vector2 vector22;
 
-        private Vector2 vector2_2;
+        private Vector2 vector23;
 
         public CommonCanvas CurrentCanvas
         {
@@ -54,33 +54,33 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public UnitPoint LastMouseWheelPoint
         {
-            get => unitPoint_1;
-            private set => unitPoint_1 = value;
+            get => point3;
+            private set => point3 = value;
         }
 
         public UnitPoint SheetOriginPointOffset
         {
-            get => unitPoint_0; set => unitPoint_0 = value;
+            get => point2; set => point2 = value;
         }
 
         public DrawingCanvasSurface CanvasD2D { get; private set; }
 
         public Vector2 BitmapTranslation
         {
-            get => vector2_0;
-            set => vector2_0 = value;
+            get => vector2;
+            set => vector2 = value;
         }
 
         public Vector2 BitmapScaling
         {
-            get => vector2_1;
-            set => vector2_1 = value;
+            get => vector22;
+            set => vector22 = value;
         }
 
         public Vector2 TempLayerBitmapTranslation
         {
-            get => vector2_2;
-            set => vector2_2 = value;
+            get => vector23;
+            set => vector23 = value;
         }
 
         public float StrokeWidth => 1f / GetZoomValue();

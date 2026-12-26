@@ -150,14 +150,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        public static bool operator ==(SizeF sizeF_0, SizeF sizeF_1)
+        public static bool operator ==(SizeF sizeF, SizeF sizeF2)
         {
-            return sizeF_0.Equals(sizeF_1);
+            return sizeF.Equals(sizeF2);
         }
 
-        public static bool operator !=(SizeF sizeF_0, SizeF sizeF_1)
+        public static bool operator !=(SizeF sizeF, SizeF sizeF2)
         {
-            return !sizeF_0.Equals(sizeF_1);
+            return !sizeF.Equals(sizeF2);
         }
 
         public override readonly string ToString()
@@ -175,9 +175,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return obj is not null && (obj is SizeF ? Equals((SizeF)obj) : base.Equals(obj));
         }
 
-        public readonly bool Equals(SizeF sizeF_0)
+        public readonly bool Equals(SizeF sizeF)
         {
-            return width == sizeF_0.width && height == sizeF_0.height;
+            return width == sizeF.width && height == sizeF.height;
         }
     }
 }

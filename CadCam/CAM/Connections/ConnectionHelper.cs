@@ -102,18 +102,18 @@ namespace SteelsFab.CadCam.CAM.Connections
                 return null;
             }
             int count = drawObjects.Count;
-            ConnectionCandidate?[] class1249_0 = new ConnectionCandidate?[count];
+            ConnectionCandidate?[] connectionCandidates = new ConnectionCandidate?[count];
             _ = Parallel.For(0, count, index =>
             {
                 if (startPointEndPointPairs[index] is { } candidateEndpoints)
                 {
-                    class1249_0[index] = Smethod3(index, tolerance, startPointEndPointPair, candidateEndpoints, drawObjects[index]);
+                    connectionCandidates[index] = Smethod3(index, tolerance, startPointEndPointPair, candidateEndpoints, drawObjects[index]);
                 }
             });
-            return !Smethod2(class1249_0, unitPoints) ? null : Smethod4(class1249_0);
+            return !Smethod2(connectionCandidates, unitPoints) ? null : Smethod4(connectionCandidates);
         }
 
-        private static bool Smethod2(ConnectionCandidate?[] class1249_0, List<UnitPoint> unitPoints)
+        private static bool Smethod2(ConnectionCandidate?[] connectionCandidates, List<UnitPoint> unitPoints)
         {
             if (unitPoints.IsNullOrEmpty())
             {
@@ -122,10 +122,10 @@ namespace SteelsFab.CadCam.CAM.Connections
             int num = 0;
             while (true)
             {
-                if (num < class1249_0.Length)
+                if (num < connectionCandidates.Length)
                 {
-                    ConnectionCandidate? class1249_1 = class1249_0[num];
-                    if (class1249_1 != null && unitPoints.Any(unitPoint => unitPoint.EqualsInPrecision4(class1249_1.UnitPoint_0)))
+                    ConnectionCandidate? connectionCandidate = connectionCandidates[num];
+                    if (connectionCandidate != null && unitPoints.Any(unitPoint => unitPoint.EqualsInPrecision4(connectionCandidate.UnitPoint_0)))
                     {
                         break;
                     }
@@ -143,48 +143,48 @@ namespace SteelsFab.CadCam.CAM.Connections
             UnitPoint endPoint = firstStartPointEndPointPair.EndPoint;
             UnitPoint startPoint2 = secondStartPointEndPointPair.StartPoint;
             UnitPoint endPoint2 = secondStartPointEndPointPair.EndPoint;
-            double double_1 = double.NaN;
-            bool flag = endPoint.IsConnected(startPoint2, arrangeTolerance, ref double_1);
-            double double_2 = double.NaN;
-            bool flag2 = endPoint.IsConnected(endPoint2, arrangeTolerance, ref double_2);
-            double double_3 = double.NaN;
-            bool flag3 = startPoint.IsConnected(endPoint2, arrangeTolerance, ref double_3);
-            double double_4 = double.NaN;
-            bool flag4 = startPoint.IsConnected(startPoint2, arrangeTolerance, ref double_4);
+            double naN = double.NaN;
+            bool flag = endPoint.IsConnected(startPoint2, arrangeTolerance, ref naN);
+            double naN2 = double.NaN;
+            bool flag2 = endPoint.IsConnected(endPoint2, arrangeTolerance, ref naN2);
+            double naN3 = double.NaN;
+            bool flag3 = startPoint.IsConnected(endPoint2, arrangeTolerance, ref naN3);
+            double naN4 = double.NaN;
+            bool flag4 = startPoint.IsConnected(startPoint2, arrangeTolerance, ref naN4);
             double num = double.MaxValue;
-            Enum13 enum13_ = 0;
-            UnitPoint unitPoint_ = UnitPoint.Null;
+            Enum13 enum13 = 0;
+            UnitPoint point4 = UnitPoint.Null;
             if (flag)
             {
-                num = double_1;
-                unitPoint_ = endPoint;
+                num = naN;
+                point4 = endPoint;
             }
             if (flag2)
             {
-                if (num > double_2)
+                if (num > naN2)
                 {
-                    num = double_2;
-                    enum13_ = (Enum13)2;
+                    num = naN2;
+                    enum13 = (Enum13)2;
                 }
-                unitPoint_ = endPoint;
+                point4 = endPoint;
             }
             if (flag3)
             {
-                if (num > double_3)
+                if (num > naN3)
                 {
-                    num = double_3;
-                    enum13_ = (Enum13)1;
+                    num = naN3;
+                    enum13 = (Enum13)1;
                 }
-                unitPoint_ = startPoint;
+                point4 = startPoint;
             }
             if (flag4)
             {
-                if (num > double_4)
+                if (num > naN4)
                 {
-                    num = double_4;
-                    enum13_ = (Enum13)3;
+                    num = naN4;
+                    enum13 = (Enum13)3;
                 }
-                unitPoint_ = startPoint;
+                point4 = startPoint;
             }
             if (num == double.MaxValue)
             {
@@ -194,17 +194,17 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 Index = index,
                 Double_0 = num,
-                Enum13_0 = enum13_,
+                Enum13_0 = enum13,
                 IDrawObject_0 = drawObject,
-                UnitPoint_0 = unitPoint_
+                UnitPoint_0 = point4
             };
             return @class;
         }
 
-        private static ConnectionCandidate? Smethod4(ConnectionCandidate?[] class1249_0)
+        private static ConnectionCandidate? Smethod4(ConnectionCandidate?[] connectionCandidates)
         {
             ConnectionCandidate? @class = null;
-            foreach (ConnectionCandidate? class2 in class1249_0)
+            foreach (ConnectionCandidate? class2 in connectionCandidates)
             {
                 if (class2 != null)
                 {

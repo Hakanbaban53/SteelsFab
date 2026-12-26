@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
     [ProtoContract(SkipConstructor = true)]
     internal class InsertTool : IDrawObject
     {
-        private static int int_0 = -1;
+        private static int number = -1;
 
         public InsertParameter InsertParam => (InsertParameter)ShapeParam;
 
@@ -28,9 +28,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 1;
 
-        private InsertTool(InsertParameter insertParameter_0)
+        private InsertTool(InsertParameter insertParameter)
         {
-            ShapeParam = new InsertParameter(insertParameter_0);
+            ShapeParam = new InsertParameter(insertParameter);
         }
 
         public static InsertTool GetInsert(InsertParameter insertParameter0)
@@ -101,9 +101,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            int int_0 = -1;
-            _ = InsertParam.InsertObjects.Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
-            return int_0;
+            int number7 = -1;
+            _ = InsertParam.InsertObjects.Any(drawObject => (number7 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
+            return number7;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -116,8 +116,8 @@ namespace SteelsFab.CadCam.Shared.Core
         internal Block GetDXFBlock()
         {
             Block block = new();
-            block.SetName("*U" + int_0);
-            block.SetHandle(int_0.ToString(System.Globalization.CultureInfo.CurrentCulture));
+            block.SetName("*U" + number);
+            block.SetHandle(number.ToString(System.Globalization.CultureInfo.CurrentCulture));
             block.SetLayer("Insert");
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {
@@ -129,9 +129,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal override Entity GetDXFEntity()
         {
-            int_0++;
-            string string_ = "*U" + int_0;
-            return new DXFLibrary.Insert(string_, InsertParam.StartX, InsertParam.StartY, "0");
+            number++;
+            string text6 = "*U" + number;
+            return new DXFLibrary.Insert(text6, InsertParam.StartX, InsertParam.StartY, "0");
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -195,9 +195,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                double double_ = InsertParam.InsertObjects.Min(idrawObject_0 => idrawObject_0.Minimum().XWhole);
-                double double_2 = InsertParam.InsertObjects.Min(idrawObject_0 => idrawObject_0.Minimum().YWhole);
-                return new UnitPoint(double_, double_2);
+                double value6 = InsertParam.InsertObjects.Min(drawObject => drawObject.Minimum().XWhole);
+                double value7 = InsertParam.InsertObjects.Min(drawObject2 => drawObject2.Minimum().YWhole);
+                return new UnitPoint(value6, value7);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
@@ -209,9 +209,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                double double_ = InsertParam.InsertObjects.Max(idrawObject_0 => idrawObject_0.Maximum().XWhole);
-                double double_2 = InsertParam.InsertObjects.Max(idrawObject_0 => idrawObject_0.Maximum().YWhole);
-                return new UnitPoint(double_, double_2);
+                double value6 = InsertParam.InsertObjects.Max(drawObject => drawObject.Maximum().XWhole);
+                double value7 = InsertParam.InsertObjects.Max(drawObject2 => drawObject2.Maximum().YWhole);
+                return new UnitPoint(value6, value7);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.Shared.Core
             IEnumerable<EntityObject> entities = InsertParam.InsertObjects
                 .Select(shape => DxfImportExport.GetNetDxfEntityWithDisplay(shape, inBlock: true))
                 .OfType<EntityObject>();
-            netDxf.Blocks.Block block = new("U" + System.Threading.Interlocked.Increment(ref int_0), entities);
+            netDxf.Blocks.Block block = new("U" + System.Threading.Interlocked.Increment(ref number), entities);
             return new netDxf.Entities.Insert(block, new Vector2(InsertParam.StartX, InsertParam.StartY))
             {
                 Layer = new netDxf.Tables.Layer("Insert")

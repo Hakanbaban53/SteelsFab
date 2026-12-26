@@ -224,8 +224,8 @@ namespace SteelsFab.Desktop.Windows
                 CAMShapeTool? offset = null;
                 if (mode == StandardPartWindowMode.CAM)
                 {
-                    double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;
-                    offset = shape.Offset(double_, isInsideOffset: false, cloneShapes: true);
+                    double offsetBy = Configuration.GetConfiguration().CuttingOffset / 2.0;
+                    offset = shape.Offset(offsetBy, isInsideOffset: false, cloneShapes: true);
                     if (offset == null)
                     {
                         await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
@@ -256,16 +256,16 @@ namespace SteelsFab.Desktop.Windows
                 }
                 addedParts.Add(part);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
         private static CAMShapeTool ReadPartShape(string path)
         {
             List<IDrawObject> list = StaticCanvas.OpenFile(path);
-            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension);
+            _ = list.RemoveAll(drawObject2 => drawObject2.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension);
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];

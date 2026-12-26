@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private UnitPoint unitPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint point;
 
         private CAMShapeTool? camShape1;
 
@@ -42,8 +42,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint Point2
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => point;
+            set => point = value;
         }
 
         public ConnectingResult ConnectingResult1

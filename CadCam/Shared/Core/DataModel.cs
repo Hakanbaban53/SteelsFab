@@ -592,8 +592,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (flag && UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoRemove iundoRedoBase_ = lstLeads.Any() ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
-                    UndoRedoBuffer.AddCommand(iundoRedoBase_);
+                    UndoRedoRemove undoRedoRemove = lstLeads.Any() ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
+                    UndoRedoBuffer.AddCommand(undoRedoRemove);
                 }
                 ResetSelection();
             }

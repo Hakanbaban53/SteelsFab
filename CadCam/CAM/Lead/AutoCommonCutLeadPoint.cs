@@ -38,20 +38,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             SetLeadObject();
             if (newLeadPointInput0.IsAllowedToValidate)
             {
-                LeadPoint leadPoint_ = this;
-                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_, bool0: false);
+                LeadPoint leadPoint = this;
+                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint, bool0: false);
             }
         }
 
         private static bool TryBuildCommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
-            ShapeHelper.ConnectShapes(ref list_);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
+            List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
+            ShapeHelper.ConnectShapes(ref shapesToLinesAndCurves);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(shapesToLinesAndCurves);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
-                ShapeHelper.ReverseShapes(ref list_);
+                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
             }
             CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
             closeShapeTool.Id = closeShape.Id;
@@ -73,9 +73,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             int num = -1;
             int num2 = -1;
             UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
-            for (int j = 0; j < list_.Count; j++)
+            for (int j = 0; j < shapesToLinesAndCurves.Count; j++)
             {
-                IDrawObject otherDrawObject = list_[j];
+                IDrawObject otherDrawObject = shapesToLinesAndCurves[j];
                 bool flag = false;
                 switch (otherDrawObject.ObjectType)
                 {
@@ -122,9 +122,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             int num3 = -1;
             UnitPoint endPoint = lineParameter.EndPoint;
-            for (int k = 0; k < list_.Count; k++)
+            for (int k = 0; k < shapesToLinesAndCurves.Count; k++)
             {
-                IDrawObject thirdDrawObject = list_[k];
+                IDrawObject thirdDrawObject = shapesToLinesAndCurves[k];
                 bool flag2 = false;
                 switch (thirdDrawObject.ObjectType)
                 {
@@ -180,36 +180,36 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (num3 == -1)
             {
-                num3 = (list_.Count / 2) + num2;
-                if (num3 > list_.Count - 1)
+                num3 = (shapesToLinesAndCurves.Count / 2) + num2;
+                if (num3 > shapesToLinesAndCurves.Count - 1)
                 {
-                    num3 = num3 - list_.Count - 1;
+                    num3 = num3 - shapesToLinesAndCurves.Count - 1;
                 }
             }
             List<IDrawObject> drawObjects = [];
             List<IDrawObject> otherDrawObjects = [];
             if (num2 > num3)
             {
-                drawObjects.AddRange([.. list_.Skip(num2)]);
-                drawObjects.AddRange([.. list_.Take(num3)]);
-                otherDrawObjects.AddRange([.. list_.Skip(num3).Take(num2 - num3)]);
+                drawObjects.AddRange([.. shapesToLinesAndCurves.Skip(num2)]);
+                drawObjects.AddRange([.. shapesToLinesAndCurves.Take(num3)]);
+                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Skip(num3).Take(num2 - num3)]);
             }
             else if (num2 == num3)
             {
-                for (int l = num3; l < list_.Count; l++)
+                for (int l = num3; l < shapesToLinesAndCurves.Count; l++)
                 {
-                    drawObjects.Add(list_[l]);
+                    drawObjects.Add(shapesToLinesAndCurves[l]);
                 }
                 for (int m = 0; m < num3; m++)
                 {
-                    drawObjects.Add(list_[m]);
+                    drawObjects.Add(shapesToLinesAndCurves[m]);
                 }
             }
             else
             {
-                drawObjects.AddRange([.. list_.Skip(num2).Take(num3 - num2)]);
-                otherDrawObjects.AddRange([.. list_.Skip(num3)]);
-                otherDrawObjects.AddRange([.. list_.Take(num2)]);
+                drawObjects.AddRange([.. shapesToLinesAndCurves.Skip(num2).Take(num3 - num2)]);
+                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Skip(num3)]);
+                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Take(num2)]);
             }
             if (num2 == num3)
             {
@@ -217,8 +217,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     drawObjects.Reverse();
                 }
-                UnitPoint unitPoint_ = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject fourthDrawObject = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                UnitPoint point4 = drawObjects[0].ShapeParam.Points.First();
+                IDrawObject fourthDrawObject = (!point4.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 drawObjects.Insert(0, fourthDrawObject);
                 bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
                 bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
@@ -298,12 +298,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static bool TryBuildType2CommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
-            ShapeHelper.ConnectShapes(ref list_);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
+            List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
+            ShapeHelper.ConnectShapes(ref shapesToLinesAndCurves);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(shapesToLinesAndCurves);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
-                ShapeHelper.ReverseShapes(ref list_);
+                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
             }
             CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
             closeShapeTool.Id = closeShape.Id;
@@ -325,9 +325,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             int num = -1;
             int num2 = -1;
             UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
-            for (int j = 0; j < list_.Count; j++)
+            for (int j = 0; j < shapesToLinesAndCurves.Count; j++)
             {
-                IDrawObject otherDrawObject = list_[j];
+                IDrawObject otherDrawObject = shapesToLinesAndCurves[j];
                 bool flag = false;
                 switch (otherDrawObject.ObjectType)
                 {
@@ -374,9 +374,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             int num3 = -1;
             UnitPoint endPoint = lineParameter.EndPoint;
-            for (int k = 0; k < list_.Count; k++)
+            for (int k = 0; k < shapesToLinesAndCurves.Count; k++)
             {
-                IDrawObject thirdDrawObject = list_[k];
+                IDrawObject thirdDrawObject = shapesToLinesAndCurves[k];
                 bool flag2 = false;
                 switch (thirdDrawObject.ObjectType)
                 {
@@ -431,22 +431,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             List<IDrawObject> drawObjects = [];
-            List<IDrawObject> source = [.. list_];
+            List<IDrawObject> source = [.. shapesToLinesAndCurves];
             num3++;
-            if (num3 <= list_.Count)
+            if (num3 <= shapesToLinesAndCurves.Count)
             {
                 drawObjects.AddRange([.. source.Skip(num3 - 1)]);
                 drawObjects.AddRange(source.Take(num3 - 1));
             }
             else if (num2 == num3)
             {
-                for (int l = num3; l < list_.Count; l++)
+                for (int l = num3; l < shapesToLinesAndCurves.Count; l++)
                 {
-                    drawObjects.Add(list_[l]);
+                    drawObjects.Add(shapesToLinesAndCurves[l]);
                 }
                 for (int m = 0; m < num3; m++)
                 {
-                    drawObjects.Add(list_[m]);
+                    drawObjects.Add(shapesToLinesAndCurves[m]);
                 }
             }
             if (num2 == num3)
@@ -455,8 +455,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     drawObjects.Reverse();
                 }
-                UnitPoint unitPoint_ = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject fourthDrawObject = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                UnitPoint point4 = drawObjects[0].ShapeParam.Points.First();
+                IDrawObject fourthDrawObject = (!point4.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 drawObjects.Insert(0, fourthDrawObject);
                 bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
                 bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);

@@ -34,9 +34,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     File.Delete(string0);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -185,23 +185,23 @@ namespace SteelsFab.CadCam.Shared.Core
             return Smethod0(string0[(separator + 1)..]);
         }
 
-        private static string Smethod0(string string_0)
+        private static string Smethod0(string text6)
         {
-            if (string.IsNullOrEmpty(string_0))
+            if (string.IsNullOrEmpty(text6))
             {
-                return string_0;
+                return text6;
             }
-            string fileExtension = GetFileExtension(string_0);
+            string fileExtension = GetFileExtension(text6);
             if (string.IsNullOrEmpty(fileExtension))
             {
-                return string_0;
+                return text6;
             }
             IReadOnlyList<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             return allExtensions != null && allExtensions.Count != 0
                 ? allExtensions.Any(text => string.Equals(text.Trim(), fileExtension.Trim(), StringComparison.OrdinalIgnoreCase))
-                    ? Path.GetFileNameWithoutExtension(string_0)
-                    : string_0
-                : string_0;
+                    ? Path.GetFileNameWithoutExtension(text6)
+                    : text6
+                : text6;
         }
 
         public static string GetSearchPattern(CommonEnums.FileExtension fileExtension0)

@@ -4,8 +4,8 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public ConnectionErrorParameter ConnectionErrorParameter => (ConnectionErrorParameter)ShapeParam;
 
-        private ConnectionErrorTool(ConnectionErrorParameter connectionErrorParameter_0)
-            : base(ErrorToolType.NotConnectedPoint, connectionErrorParameter_0)
+        private ConnectionErrorTool(ConnectionErrorParameter connectionErrorParameter)
+            : base(ErrorToolType.NotConnectedPoint, connectionErrorParameter)
         {
         }
 

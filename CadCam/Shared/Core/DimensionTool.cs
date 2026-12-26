@@ -40,31 +40,31 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 3;
 
-        private DimensionTool(DimensionParameter dimensionParameter_0)
+        private DimensionTool(DimensionParameter dimensionParameter)
         {
-            switch (dimensionParameter_0.DimensionType)
+            switch (dimensionParameter.DimensionType)
             {
                 case CommonEnums.DimensionType.Horizontal:
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
-                    ShapeParam = new DimensionParameter(dimensionParameter_0)
+                    ShapeParam = new DimensionParameter(dimensionParameter)
                     {
-                        AssociatedIDrawObjects = dimensionParameter_0.AssociatedIDrawObjects
+                        AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects
                     };
                     break;
                 case CommonEnums.DimensionType.Angular:
-                    ShapeParam = new DimensionParameter(dimensionParameter_0.Object1, dimensionParameter_0.Object2, dimensionParameter_0.DimensionLocationPoint, dimensionParameter_0.DimensionType, dimensionParameter_0.DimensionObjects, dimensionParameter_0.DimensionText)
+                    ShapeParam = new DimensionParameter(dimensionParameter.Object1, dimensionParameter.Object2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
                     {
-                        AssociatedIDrawObjects = dimensionParameter_0.AssociatedIDrawObjects,
-                        ArcCenterPoint = dimensionParameter_0.ArcCenterPoint,
-                        ReferencedLine1 = dimensionParameter_0.ReferencedLine1,
-                        ReferencedLine2 = dimensionParameter_0.ReferencedLine2
+                        AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects,
+                        ArcCenterPoint = dimensionParameter.ArcCenterPoint,
+                        ReferencedLine1 = dimensionParameter.ReferencedLine1,
+                        ReferencedLine2 = dimensionParameter.ReferencedLine2
                     };
                     break;
                 case CommonEnums.DimensionType.Diameter:
-                    ShapeParam = new DimensionParameter(dimensionParameter_0.Object1, dimensionParameter_0.DimensionLocationPoint, dimensionParameter_0.DimensionType, dimensionParameter_0.DimensionObjects, dimensionParameter_0.DimensionText)
+                    ShapeParam = new DimensionParameter(dimensionParameter.Object1, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
                     {
-                        AssociatedIDrawObjects = dimensionParameter_0.AssociatedIDrawObjects
+                        AssociatedIDrawObjects = dimensionParameter.AssociatedIDrawObjects
                     };
                     break;
                 case CommonEnums.DimensionType.Diagonal:
@@ -119,9 +119,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            int int_0 = -1;
-            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
-            return int_0;
+            int number7 = -1;
+            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => (number7 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
+            return number7;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -163,12 +163,12 @@ namespace SteelsFab.CadCam.Shared.Core
         internal override Entity? GetDXFEntity()
         {
             blockID++;
-            System.Drawing.PointF pointF_ = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);
+            System.Drawing.PointF pointF10 = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);
             System.Drawing.PointF pointF = new((float)DimensionParam.DimensionReferencePoint2.XWhole, (float)DimensionParam.DimensionReferencePoint2.YWhole);
             System.Drawing.PointF otherPointF = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF thirdPointF = new(0f, 0f);
-            string string_ = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
+            string text6 = "*D" + blockID;
+            DXFLibrary.Dimension dimension = new("Dimensions", text6, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)

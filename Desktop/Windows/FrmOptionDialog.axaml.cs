@@ -13,9 +13,9 @@ namespace SteelsFab.Desktop.Windows
 {
     internal partial class FrmOptionDialog : Window
     {
-        private readonly List<EventHandler> list_0 = [];
+        private readonly List<EventHandler> eventHandlers = [];
 
-        private Mode mode_0;
+        private Mode mode;
         internal UcOptionDialog OptionsView { get; }
 
         public CamCanvas? CamCanvas
@@ -26,10 +26,10 @@ namespace SteelsFab.Desktop.Windows
 
         public Mode DialogMode
         {
-            get => mode_0;
+            get => mode;
             set
             {
-                mode_0 = value;
+                mode = value;
                 if (value == Mode.OptionDialog)
                 {
                     OptionsView.MakeSheetOptionsDisable();
@@ -48,12 +48,12 @@ namespace SteelsFab.Desktop.Windows
         {
             add
             {
-                list_0.Add(value);
+                eventHandlers.Add(value);
                 OptionsView.SettingsChanged += value;
             }
             remove
             {
-                _ = list_0.Remove(value);
+                _ = eventHandlers.Remove(value);
                 OptionsView.SettingsChanged -= value;
             }
         }

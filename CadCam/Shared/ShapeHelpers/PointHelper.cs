@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num = ConversionHelper.DegressToRadians(degree);
             double num2 = firstUnitPoint.XWhole - secondUnitPoint.XWhole;
             double num3 = firstUnitPoint.YWhole - secondUnitPoint.YWhole;
-            double double_1 = (Math.Cos(num) * num2) - (Math.Sin(num) * num3) + secondUnitPoint.XWhole;
-            double double_2 = (Math.Sin(num) * num2) + (Math.Cos(num) * num3) + secondUnitPoint.YWhole;
-            return new UnitPoint(double_1, double_2);
+            double value6 = (Math.Cos(num) * num2) - (Math.Sin(num) * num3) + secondUnitPoint.XWhole;
+            double value7 = (Math.Sin(num) * num2) + (Math.Cos(num) * num3) + secondUnitPoint.YWhole;
+            return new UnitPoint(value6, value7);
         }
 
         public static UnitPoint GetScallingOffset(UnitPoint firstUnitPoint, SizeF sizeF0, UnitPoint secondUnitPoint)

@@ -31,9 +31,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 Method0(list);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -59,8 +59,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 IsOverWrite = dialog.IsOverWrite,
                 ShapesToPerformMarking = shapesToPerformMarking
             };
-            MarkingCommandArgs markingCommandArgs_ = markingCommandArgs;
-            MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);
+            MarkingCommandArgs markingCommandArgs2 = markingCommandArgs;
+            MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs2);
             if (markingCommand == null)
             {
                 CurrentCanvas.SetCommand(new NoneCommand());

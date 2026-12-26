@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         public bool IsIntersectWithEntries(CloseShapeTool closeShape)
         {
             System.ArgumentNullException.ThrowIfNull(closeShape);
-            UnitPoint[] ienumerable_ = [.. closeShape.CloseShapeParam.DrawingObjects.Select(drawObject =>
+            UnitPoint[] points3 = [.. closeShape.CloseShapeParam.DrawingObjects.Select(drawObject =>
             {
                 if (drawObject is LineTool line)
                 {
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     ? curveTool.CurveParam.ArcCenter
                     : (drawObject is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : drawObject.GetPolylinePoints(isAllPoints: false).Last();
             })];
-            return IsIntersectWithEntries(ienumerable_);
+            return IsIntersectWithEntries(points3);
         }
 
         public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)

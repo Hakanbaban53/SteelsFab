@@ -47,7 +47,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MachineMasterRow this[int int_0] => (MachineMasterRow)Rows[int_0];
+            public MachineMasterRow this[int index] => (MachineMasterRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -63,9 +63,9 @@ namespace SteelsFab.Data.Model
             /// <summary>Finds a row by its machine identifier, when present.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MachineMasterRow? FindByMachineId(long long_0)
+            public MachineMasterRow? FindByMachineId(long number)
             {
-                return (MachineMasterRow?)Rows.Find(long_0);
+                return (MachineMasterRow?)Rows.Find(number);
             }
 
             /// <inheritdoc/>
@@ -212,7 +212,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialTypeRow this[int int_0] => (MaterialTypeRow)Rows[int_0];
+            public MaterialTypeRow this[int index] => (MaterialTypeRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -228,9 +228,9 @@ namespace SteelsFab.Data.Model
             /// <summary>Finds a row by its material type identifier, when present.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialTypeRow? FindByMaterialTypeId(long long_0)
+            public MaterialTypeRow? FindByMaterialTypeId(long number)
             {
-                return (MaterialTypeRow?)Rows.Find(long_0);
+                return (MaterialTypeRow?)Rows.Find(number);
             }
 
             /// <inheritdoc/>
@@ -455,7 +455,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialAlternativeLeadSettingsRow this[int int_0] => (MaterialAlternativeLeadSettingsRow)Rows[int_0];
+            public MaterialAlternativeLeadSettingsRow this[int index] => (MaterialAlternativeLeadSettingsRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -479,13 +479,13 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
+            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double value2, double value3, double value4, double value5, double value6, double value7, double value8, double value9, double value10, double value11, double value12, double value13, double value14, double value15, double value16)
             {
                 MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow = (MaterialAlternativeLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
                 {
-                    null, null, bool_0, double_0, double_1, double_2, double_3, double_4, double_5, double_6,
-                    double_7, double_8, double_9, double_10, double_11, double_12, double_13, double_14, double_15
+                    null, null, flag, value, value2, value3, value4, value5, value6, value7,
+                    value8, value9, value10, value11, value12, value13, value14, value15, value16
                 };
                 if (materialThicknessRow != null)
                 {
@@ -754,7 +754,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialLeadSettingsRow this[int int_0] => (MaterialLeadSettingsRow)Rows[int_0];
+            public MaterialLeadSettingsRow this[int index] => (MaterialLeadSettingsRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -778,13 +778,13 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
+            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double value2, double value3, double value4, double value5, double value6, double value7, double value8, double value9, double value10, double value11, double value12, double value13, double value14, double value15, double value16)
             {
                 MaterialLeadSettingsRow materialLeadSettingsRow = (MaterialLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
                 {
-                    null, null, bool_0, double_0, double_1, double_2, double_3, double_4, double_5, double_6,
-                    double_7, double_8, double_9, double_10, double_11, double_12, double_13, double_14, double_15
+                    null, null, flag, value, value2, value3, value4, value5, value6, value7,
+                    value8, value9, value10, value11, value12, value13, value14, value15, value16
                 };
                 if (materialThicknessRow != null)
                 {
@@ -978,7 +978,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MaterialMasterRow this[int int_0] => (MaterialMasterRow)Rows[int_0];
+            public MaterialMasterRow this[int index] => (MaterialMasterRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -994,9 +994,9 @@ namespace SteelsFab.Data.Model
             /// <summary>Finds a row by its material identifier, when present.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialMasterRow? FindByMaterialId(long long_0)
+            public MaterialMasterRow? FindByMaterialId(long number)
             {
-                return (MaterialMasterRow?)Rows.Find(long_0);
+                return (MaterialMasterRow?)Rows.Find(number);
             }
 
             /// <inheritdoc/>
@@ -1197,7 +1197,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Gets the typed row at the specified table index.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MaterialThicknessRow this[int int_0] => (MaterialThicknessRow)Rows[int_0];
+            public MaterialThicknessRow this[int index] => (MaterialThicknessRow)Rows[index];
 
             /// <summary>Initializes the catalog table with its columns, defaults, and constraints.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -1213,9 +1213,9 @@ namespace SteelsFab.Data.Model
             /// <summary>Finds a row by its material thickness identifier, when present.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialThicknessRow? FindByMaterialThicknessId(long long_0)
+            public MaterialThicknessRow? FindByMaterialThicknessId(long number)
             {
-                return (MaterialThicknessRow?)Rows.Find(long_0);
+                return (MaterialThicknessRow?)Rows.Find(number);
             }
 
             /// <inheritdoc/>
@@ -1417,8 +1417,8 @@ namespace SteelsFab.Data.Model
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            internal MachineMasterRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MachineMasterRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 machineMasterDataTable = (MachineMasterDataTable)Table;
             }
@@ -1527,8 +1527,8 @@ namespace SteelsFab.Data.Model
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            internal MaterialTypeRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MaterialTypeRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 materialTypeDataTable = (MaterialTypeDataTable)Table;
             }
@@ -1975,8 +1975,8 @@ namespace SteelsFab.Data.Model
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            internal MaterialAlternativeLeadSettingsRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MaterialAlternativeLeadSettingsRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 materialAlternativeLeadSettingsDataTable = (MaterialAlternativeLeadSettingsDataTable)Table;
             }
@@ -2423,8 +2423,8 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            internal MaterialLeadSettingsRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MaterialLeadSettingsRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 materialLeadSettingsDataTable = (MaterialLeadSettingsDataTable)Table;
             }
@@ -2527,8 +2527,8 @@ namespace SteelsFab.Data.Model
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            internal MaterialMasterRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MaterialMasterRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 materialMasterDataTable = (MaterialMasterDataTable)Table;
             }
@@ -2850,8 +2850,8 @@ namespace SteelsFab.Data.Model
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            internal MaterialThicknessRow(DataRowBuilder dataRowBuilder_0)
-                : base(dataRowBuilder_0)
+            internal MaterialThicknessRow(DataRowBuilder dataRowBuilder)
+                : base(dataRowBuilder)
             {
                 materialThicknessDataTable = (MaterialThicknessDataTable)Table;
             }

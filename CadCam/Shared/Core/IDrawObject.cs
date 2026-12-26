@@ -695,8 +695,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 return null;
             }
             Envelope envelope = GetEnvelope();
-            IEnumerable<RTreeNode> ienumerable_ = ShapeParam.Layer.RTree.SearchIntersecting(envelope);
-            List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(ienumerable_);
+            IEnumerable<RTreeNode> rTreeNodes = ShapeParam.Layer.RTree.SearchIntersecting(envelope);
+            List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(rTreeNodes);
             if (list.IsNullOrEmpty())
             {
                 return null;

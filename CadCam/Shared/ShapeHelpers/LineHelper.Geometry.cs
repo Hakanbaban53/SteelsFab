@@ -143,14 +143,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static UnitPoint FindApparentIntersectPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint endPoint, bool bool0, bool bool1)
         {
-            double double_ = 0.0;
-            double double_2 = 0.0;
-            return !TryIntersect(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, endPoint.XWhole, endPoint.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
+            double value6 = 0.0;
+            double value7 = 0.0;
+            return !TryIntersect(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, endPoint.XWhole, endPoint.YWhole, ref value6, ref value7, flag9: true, bool0, bool1)
                 ? UnitPoint.Empty
-                : new UnitPoint(double_, double_2);
+                : new UnitPoint(value6, value7);
         }
 
-        private static bool TryIntersect(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
+        private static bool TryIntersect(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole, ref double value6, ref double value7, bool flag9, bool flag10, bool flag11)
         {
             double num = ((fourthYWhole - thirdYWhole) * (secondXWhole - firstXWhole)) - ((fourthXWhole - thirdXWhole) * (secondYWhole - firstYWhole));
             if (num == 0.0)
@@ -161,29 +161,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num3 = ((secondXWhole - firstXWhole) * (firstYWhole - thirdYWhole)) - ((secondYWhole - firstYWhole) * (firstXWhole - thirdXWhole));
             double num4 = num2 / num;
             double num5 = num3 / num;
-            if (!bool_1 && (num4 < 0.0 || num4 > 1.0))
+            if (!flag10 && (num4 < 0.0 || num4 > 1.0))
             {
                 return false;
             }
-            if (!bool_2 && (num5 < 0.0 || num5 > 1.0))
+            if (!flag11 && (num5 < 0.0 || num5 > 1.0))
             {
                 return false;
             }
-            if (!bool_1 && !bool_2)
+            if (!flag10 && !flag11)
             {
                 if (num4 >= 0.0 && num4 <= 1.0 && num5 >= 0.0 && num5 <= 1.0)
                 {
-                    if (bool_0)
+                    if (flag9)
                     {
-                        double_8 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
-                        double_9 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
+                        value6 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
+                        value7 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
                     }
                     return true;
                 }
                 return false;
             }
-            double_8 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
-            double_9 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
+            value6 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
+            value7 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
             return true;
         }
     }

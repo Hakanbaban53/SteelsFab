@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
+            string secondEmpty = string.Empty;
             string empty = string.Empty;
             CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
             if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.EditProperty)
@@ -65,27 +65,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     case CommonEnums.EShape.Line:
                         empty = CurrentCanvas.GetStatusBarMessage("LINE");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_AND_ANGLE");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_AND_ANGLE");
                         break;
                     case CommonEnums.EShape.Circle:
                         empty = CurrentCanvas.GetStatusBarMessage("CIRCLE");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
                         break;
                     case CommonEnums.EShape.Arc:
                         empty = CurrentCanvas.GetStatusBarMessage("ARC");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
                         break;
                     case CommonEnums.EShape.Rectangle:
                         empty = CurrentCanvas.GetStatusBarMessage("RECTANGLE");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH_AND_ANGLE");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH_AND_ANGLE");
                         break;
                     case CommonEnums.EShape.Ellipse:
                         empty = CurrentCanvas.GetStatusBarMessage("ELLIPSE");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH");
                         break;
                     case CommonEnums.EShape.Polygon:
                         empty = CurrentCanvas.GetStatusBarMessage("POLYGON");
-                        string_ = CurrentCanvas.GetStatusBarMessage("INPUT_SIDES_RADIUS");
+                        secondEmpty = CurrentCanvas.GetStatusBarMessage("INPUT_SIDES_RADIUS");
                         break;
                     case CommonEnums.EShape.PolyLine or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
                         CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         break;
                 }
             }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            CurrentCanvas.SetStatusBarMessage(empty, secondEmpty);
         }
 
         internal async Task UpdateProperties(CadCanvas cadCanvas, IEnumerable<IDrawObject> drawObjects)

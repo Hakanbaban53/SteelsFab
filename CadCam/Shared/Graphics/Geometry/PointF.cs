@@ -161,14 +161,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        public static bool operator ==(PointF pointF_0, PointF pointF_1)
+        public static bool operator ==(PointF pointF, PointF pointF10)
         {
-            return pointF_0.Equals(pointF_1);
+            return pointF.Equals(pointF10);
         }
 
-        public static bool operator !=(PointF pointF_0, PointF pointF_1)
+        public static bool operator !=(PointF pointF, PointF pointF10)
         {
-            return !pointF_0.Equals(pointF_1);
+            return !pointF.Equals(pointF10);
         }
 
         public override readonly string ToString()
@@ -186,9 +186,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return obj is not null && (obj is PointF ? Equals((PointF)obj) : base.Equals(obj));
         }
 
-        public readonly bool Equals(PointF pointF_0)
+        public readonly bool Equals(PointF pointF)
         {
-            return x == pointF_0.x && y == pointF_0.y;
+            return x == pointF.x && y == pointF.y;
         }
 
         public static PointF Add(PointF pointF0, SizeF sizeF0)

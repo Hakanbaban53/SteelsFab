@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                     .. item.PolyLineParam.PolylinePoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
                 ];
                 Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float0);
-                list.Add(PolyLineTool.GetPolyLine([.. vertices2.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]));
+                list.Add(PolyLineTool.GetPolyLine([.. vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]));
             }
             return list;
         }
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 .. unitPoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
             ];
             Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, simplifyTolerance);
-            return vertices2.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y));
+            return vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y));
         }
 
         public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float float0)
@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 otherVertices.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
             });
             Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(otherVertices, float0);
-            return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]);
+            return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]);
         }
 
         public static CloseShapeTool? Simplify(CloseShapeTool closeShape, float float0)

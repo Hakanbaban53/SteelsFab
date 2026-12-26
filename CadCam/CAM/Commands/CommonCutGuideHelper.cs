@@ -114,12 +114,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             UnitPoint offSet = otherLine.LineParam.StartPoint - lineTool.LineParam.StartPoint;
             lineTool.Move(offSet);
-            UnitPoint unitPoint_ = otherLine.LineParam.EndPoint;
+            UnitPoint endPoint = otherLine.LineParam.EndPoint;
             if (lineTool.LineParam.Length != otherLine.LineParam.Length)
             {
-                unitPoint_ = HitUtil.LineEndpointFloating(otherLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle), lineTool.LineParam.Length, roundToWhole: false);
+                endPoint = HitUtil.LineEndpointFloating(otherLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle), lineTool.LineParam.Length, roundToWhole: false);
             }
-            return PointHelper.Distance(unitPoint_, lineTool.LineParam.EndPoint) <= 0.001;
+            return PointHelper.Distance(endPoint, lineTool.LineParam.EndPoint) <= 0.001;
         }
 
         private static void ClearPreview(CommonCanvas canvas, CommonCutCombination selection)
@@ -183,14 +183,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAMShapeTool camShape, LineTool sourceLine, GuideTool guide)
         {
             double arrowAngle = guide.GuideParam.ArrowAngle;
-            double double_ = (commonCanvas.Width > commonCanvas.Height) ? commonCanvas.Width : commonCanvas.Height;
-            UnitPoint p = HitUtil.LineEndpointFloating(sourceLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
+            double length = (commonCanvas.Width > commonCanvas.Height) ? commonCanvas.Width : commonCanvas.Height;
+            UnitPoint p = HitUtil.LineEndpointFloating(sourceLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, p));
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(arrowAngle + 180.0), CommonConstants.MMScan, roundToWhole: false);
-            p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
+            UnitPoint start = LineHelper.LineMidpoint(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(arrowAngle + 180.0), CommonConstants.MMScan, roundToWhole: false);
+            p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(arrowAngle), length, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(p2, p));
-            p = HitUtil.LineEndpointFloating(sourceLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
+            p = HitUtil.LineEndpointFloating(sourceLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(arrowAngle), length, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.EndPoint, p));
             LineTool line4 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint));
             LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
@@ -271,16 +271,16 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static double Smethod8(CAMShapeTool camShape, LineTool line)
         {
             double result = -1.0;
-            double double_ = 1.0 * CommonConstants.MMScan;
+            double length = 1.0 * CommonConstants.MMScan;
             UnitPoint unitPoint = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0), double_, roundToWhole: false);
-            if (camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_))
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0), length, roundToWhole: false);
+            if (camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint2))
             {
-                return LineHelper.LineAngle(unitPoint_, unitPoint);
+                return LineHelper.LineAngle(unitPoint2, unitPoint);
             }
-            unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), double_, roundToWhole: false);
-            return camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_)
-                ? LineHelper.LineAngle(unitPoint_, unitPoint)
+            unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), length, roundToWhole: false);
+            return camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint2)
+                ? LineHelper.LineAngle(unitPoint2, unitPoint)
                 : result;
         }
 

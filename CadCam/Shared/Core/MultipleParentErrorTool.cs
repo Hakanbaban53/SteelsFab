@@ -7,8 +7,8 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public MultipleParentErrorParameter MultipleParentErrorParameter => (MultipleParentErrorParameter)ShapeParam;
 
-        private MultipleParentErrorTool(MultipleParentErrorParameter multipleParentErrorParameter_0)
-            : base(ErrorToolType.MultipleParent, multipleParentErrorParameter_0)
+        private MultipleParentErrorTool(MultipleParentErrorParameter multipleParentErrorParameter)
+            : base(ErrorToolType.MultipleParent, multipleParentErrorParameter)
         {
         }
 

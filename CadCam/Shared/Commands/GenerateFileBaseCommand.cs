@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.Shared.Commands
     internal abstract class GenerateFileBaseCommand : BaseCommand
     {
 
-        private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? func_0;
+        private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? callback;
 
         public string? ExportDirectory { get; set; }
 
@@ -32,14 +32,14 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func1)
         {
-            func_0 = func1;
+            callback = func1;
         }
 
         protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? stem, int sheetIndex, bool bool4, string currentFileExtension, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
+            if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && callback != null)
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
                 empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, bool4), currentFileExtension.Trim(".".ToCharArray())));
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = (func_0 ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(currentFileExtension), sheetInfo0);
+                empty = (callback ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(currentFileExtension), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -62,14 +62,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             return empty;
         }
 
-        private string? Method0(PdfExportSettings pdfExportSettings, string? stem, int sheetIndex, bool bool_4)
+        private string? Method0(PdfExportSettings pdfExportSettings, string? stem, int sheetIndex, bool multipleSheets)
         {
             int existingCounter = ExistingCounter;
             if (existingCounter > 0)
             {
                 ExistingCounter++;
             }
-            return FormatExportStem(pdfExportSettings, stem, sheetIndex, bool_4, existingCounter);
+            return FormatExportStem(pdfExportSettings, stem, sheetIndex, multipleSheets, existingCounter);
         }
 
         internal static string? FormatExportStem(PdfExportSettings settings, string? stem, int sheetIndex, bool multipleSheets, int existingCounter = 0)

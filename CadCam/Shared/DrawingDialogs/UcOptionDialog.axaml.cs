@@ -95,33 +95,33 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private Bitmap? pendingPdfLogo;
 
-        private readonly double double_0 = 1500.0 * CommonConstants.MMScan;
+        private readonly double sheetHeight = 1500.0 * CommonConstants.MMScan;
 
-        private readonly double double_1 = 3000.0 * CommonConstants.MMScan;
+        private readonly double sheetWidth = 3000.0 * CommonConstants.MMScan;
 
-        private bool bool_0;
+        private bool flag2;
 
-        private bool bool_1;
+        private bool flag3;
 
-        private StockSheetInfo? stockSheetInfo_0;
+        private StockSheetInfo? stockSheetInfo;
 
-        private bool bool_2;
+        private bool flag4;
 
-        private bool bool_3;
+        private bool flag5;
 
-        private bool bool_4;
+        private bool flag6;
 
-        private bool bool_5;
+        private bool doNotShowUseManualLeadInLeadOutSettingsWarning;
 
-        private bool bool_6;
+        private bool flag7;
 
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
 
-        private double double_2;
+        private double value2;
 
-        private double double_3;
+        private double value3;
 
-        private bool bool_7 = true;
+        private bool flag8 = true;
 
         public bool IsShowBevelTopChanged { get; private set; }
 
@@ -164,30 +164,30 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public double SheetWidth
         {
-            get => double_2;
+            get => value2;
             set
             {
-                double_2 = value;
+                value2 = value;
                 OnPropertyChanged("SheetWidth");
             }
         }
 
         public double SheetHeight
         {
-            get => double_3;
+            get => value3;
             set
             {
-                double_3 = value;
+                value3 = value;
                 OnPropertyChanged("SheetHeight");
             }
         }
 
         public bool IsNewTorch
         {
-            get => bool_7;
+            get => flag8;
             set
             {
-                bool_7 = value;
+                flag8 = value;
                 OnPropertyChanged("IsNewTorch");
             }
         }
@@ -409,10 +409,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             RefreshAvaloniaSettingsTheme(this, EventArgs.Empty);
             Loaded += (_, _) => AppTheme.Changed += RefreshAvaloniaSettingsTheme;
             Unloaded += (_, _) => AppTheme.Changed -= RefreshAvaloniaSettingsTheme;
-            TxtSheetHeight.Text = double_0.ToString(CultureInfo.CurrentCulture);
-            TxtSheetWidth.Text = double_1.ToString(CultureInfo.CurrentCulture);
-            SheetHeight = double_0;
-            SheetWidth = double_1;
+            TxtSheetHeight.Text = sheetHeight.ToString(CultureInfo.CurrentCulture);
+            TxtSheetWidth.Text = sheetWidth.ToString(CultureInfo.CurrentCulture);
+            SheetHeight = sheetHeight;
+            SheetWidth = sheetWidth;
             DataContext = this;
         }
 
@@ -455,7 +455,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             initialized = true;
             SetLanguangeDictionary();
-            bool_6 = false;
+            flag7 = false;
             if (CamCanvas != null)
             {
                 CurrentApplicationMode = CamCanvas.CurrentApplicationMode;
@@ -473,7 +473,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ShowInvalidFileNameChars();
             CanGenerate3DSheet = true;
             Show3DSheetPreview(null);
-            bool_6 = true;
+            flag7 = true;
             LoadAutosaveWorkspace();
         }
 
@@ -526,7 +526,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
             SetOptionTabsVisible(false);
-            List<CommonEnums.OptionDialogTabs> collection = [.. list3.OrderBy(optionDialogTabs_0 => optionDialogTabs_0)];
+            List<CommonEnums.OptionDialogTabs> collection = [.. list3.OrderBy(optionDialogTabs2 => optionDialogTabs2)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.OptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
@@ -588,7 +588,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
 
-            if (OptionDialogTabs.Exists(optionDialogTabs_0 => optionDialogTabs_0 == CommonEnums.OptionDialogTabs.All))
+            if (OptionDialogTabs.Exists(optionDialogTabs3 => optionDialogTabs3 == CommonEnums.OptionDialogTabs.All))
             {
                 tabControl.SelectedIndex = 0;
                 return;
@@ -606,7 +606,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public bool IsJobPreparation { get; set; }
         internal Configuration? PreparedJob { get; private set; }
-        internal StockSheetInfo? PreparedStock => (bool_0 || bool_1) ? stockSheetInfo_0 : null;
+        internal StockSheetInfo? PreparedStock => (flag2 || flag3) ? stockSheetInfo : null;
         internal Func<Task<StockSheetInfo?>>? SelectJobStock { get; set; }
         internal Func<Func<string, bool>, Task>? ImportJobSheet { get; set; }
 
@@ -640,13 +640,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return false;
             }
 
-            if (!bool_0 && !bool_1)
+            if (!flag2 && !flag3)
             {
                 StockManager.RemoveSelection();
             }
             else
             {
-                StockManager.SelectedSheetInfo = stockSheetInfo_0;
+                StockManager.SelectedSheetInfo = stockSheetInfo;
             }
             return true;
         }
@@ -682,12 +682,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             CmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
             _ = CmbSimulationKurf.Items.Add(comboBoxItem);
-            CommonEnums.EMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
+            CommonEnums.EMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             for (int i = 1; i < 6; i++)
             {
                 ComboBoxItem comboBoxItem2 = new()
                 {
-                    Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit_).ToString(CultureInfo.CurrentCulture)
+                    Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit).ToString(CultureInfo.CurrentCulture)
                 };
                 _ = CmbSimulationKurf.Items.Add(comboBoxItem2);
             }
@@ -724,7 +724,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 configuration.AllowLeadOutsideSheet = ChkAllowLeadInOutPointOutsideCanvas.IsChecked == true;
                 configuration.UseLeadSettingsFromDatabase = true;
-                configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning = bool_5;
+                configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning = doNotShowUseManualLeadInLeadOutSettingsWarning;
                 configuration.UseManualLeadInLeadOutSettings = ChkManualLeadInput.IsChecked == true;
                 configuration.LeadInOutThickness = (double?)UdLeadThickness.Value ?? configuration.LeadInOutThickness;
             }
@@ -967,9 +967,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 configuration.SimulationKerf = flag ? result : configuration.CuttingOffset;
             }
             LeadSettings.Save(configuration.UseManualLeadInLeadOutSettings);
-            IsShowBevelTopChanged = bool_2 != configuration.ShowBevelTopObjects;
-            IsShowBevelSideChanged = bool_3 != configuration.ShowBevelSideObjects;
-            IsShowBevelBottomChanged = bool_4 != configuration.ShowBevelBottomObjects;
+            IsShowBevelTopChanged = flag4 != configuration.ShowBevelTopObjects;
+            IsShowBevelSideChanged = flag5 != configuration.ShowBevelSideObjects;
+            IsShowBevelBottomChanged = flag6 != configuration.ShowBevelBottomObjects;
         }
 
         private void LoadConfigurationIntoControls()
@@ -984,7 +984,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             CmbMachine.SelectedValue = configuration.MachineId;
             CmbMateril.SelectedValue = configuration.MaterialId;
             CmbMaterilType.SelectedValue = configuration.MaterialTypeId;
-            if (CmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration.MaterialThicknessId))
+            if (CmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(entry => entry.Key == configuration.MaterialThicknessId))
             {
                 CmbThickness.SelectedValue = configuration.MaterialThicknessId;
             }
@@ -1004,7 +1004,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             TxtCuttingOffset.IsEnabled = !configuration.UseOffsetFromDatabase;
             TxtDAIBValue.Text = configuration.DAngleIncreaseByValue.ToString(CultureInfo.CurrentCulture);
             ChkMergeLinesHavingSameDangle.IsChecked = configuration.MergeLinesHavingSameDAngle;
-            bool_5 = configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning;
+            doNotShowUseManualLeadInLeadOutSettingsWarning = configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning;
             ChkUseOffsetFromDatabase.IsChecked = !configuration.UseOffsetFromDatabase;
             ChkManualLeadInput.IsChecked = configuration.UseManualLeadInLeadOutSettings;
             if (ChkManualLeadInput.IsChecked != true)
@@ -1207,9 +1207,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 List<double> incrementAngles = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles != null && incrementAngles.Count > 0)
                 {
-                    incrementAngles.Distinct().ToList().ForEach(double_4 =>
+                    incrementAngles.Distinct().ToList().ForEach(value6 =>
                     {
-                        _ = LbIncrementTrackAngles.Items.Add(double_4);
+                        _ = LbIncrementTrackAngles.Items.Add(value6);
                     });
                 }
                 TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
@@ -1237,16 +1237,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 List<double> incrementAngles2 = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles2 != null && incrementAngles2.Count > 0)
                 {
-                    incrementAngles2.Distinct().ToList().ForEach(double_4 =>
+                    incrementAngles2.Distinct().ToList().ForEach(value7 =>
                     {
-                        _ = LbIncrementTrackAngles.Items.Add(double_4);
+                        _ = LbIncrementTrackAngles.Items.Add(value7);
                     });
                 }
                 TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
             }
-            bool_2 = configuration.ShowBevelTopObjects;
-            bool_3 = configuration.ShowBevelSideObjects;
-            bool_4 = configuration.ShowBevelBottomObjects;
+            flag4 = configuration.ShowBevelTopObjects;
+            flag5 = configuration.ShowBevelSideObjects;
+            flag6 = configuration.ShowBevelBottomObjects;
             TxtWorkDistance.Text = configuration.BevelSetting.WorkDistance.ToString(CultureInfo.CurrentCulture);
             ChkHeightControl.IsChecked = configuration.BevelSetting.HeightControl;
             ChkShowTopBevelObjects.IsChecked = configuration.ShowBevelTopObjects;
@@ -1551,14 +1551,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 CmbThickness.ItemsSource = MaterialThicknessDataProvider.Instance.GetMaterialThicknessValues(CurrentMaterialId, CurrentMaterialTypeId);
             }
-            if (!bool_0)
+            if (!flag2)
             {
                 CmbThickness.SelectedIndex = 0;
             }
-            if (bool_0 && CmbMaterilType.SelectedValue != null)
+            if (flag2 && CmbMaterilType.SelectedValue != null)
             {
                 LoadDefaultThickness();
-                CmbThickness.SelectedValue = (stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialThicknessId;
+                CmbThickness.SelectedValue = (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialThicknessId;
                 OnThicknessSelectionChanged(CmbThickness, e);
                 if (CmbThickness.SelectedValue == null)
                 {
@@ -1656,7 +1656,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (ChkUseOffsetFromDatabase.IsChecked == true)
             {
-                if (bool_6)
+                if (flag7)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
                     MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
@@ -1717,28 +1717,28 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (selected != null)
             {
                 CanGenerate3DSheet = false;
-                bool_0 = true;
-                bool_1 = false;
-                stockSheetInfo_0 = selected;
-                TxtSheetHeight.Text = stockSheetInfo_0.Height.ToString(CultureInfo.CurrentCulture);
+                flag2 = true;
+                flag3 = false;
+                stockSheetInfo = selected;
+                TxtSheetHeight.Text = stockSheetInfo.Height.ToString(CultureInfo.CurrentCulture);
                 TxtSheetHeight.IsEnabled = false;
-                TxtSheetWidth.Text = stockSheetInfo_0.Width.ToString(CultureInfo.CurrentCulture);
+                TxtSheetWidth.Text = stockSheetInfo.Width.ToString(CultureInfo.CurrentCulture);
                 TxtSheetWidth.IsEnabled = false;
-                CmbMachine.SelectedValue = stockSheetInfo_0.MachineId;
+                CmbMachine.SelectedValue = stockSheetInfo.MachineId;
                 MaterialMasterDataProvider.Flush();
-                CmbMateril.ItemsSource = stockSheetInfo_0.GetMaterials();
-                CmbMateril.SelectedValue = stockSheetInfo_0.MaterialId;
+                CmbMateril.ItemsSource = stockSheetInfo.GetMaterials();
+                CmbMateril.SelectedValue = stockSheetInfo.MaterialId;
                 MaterialTypeDataProvider.Flush();
                 CmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
-                Dictionary<int, string> dictionary_ = (Dictionary<int, string>)stockSheetInfo_0.Method_1();
-                int num = SelectFirstMaterial(dictionary_, out int int_);
+                Dictionary<int, string> lookup3 = (Dictionary<int, string>)stockSheetInfo.Method_1();
+                int num = SelectFirstMaterial(lookup3, out int selectedValue);
                 if (num >= 0)
                 {
                     CmbMaterilType.SelectedIndex = num;
                 }
                 else
                 {
-                    CmbMaterilType.SelectedValue = int_;
+                    CmbMaterilType.SelectedValue = selectedValue;
                 }
                 if (ChkUseOffsetFromDatabase.IsChecked == true)
                 {
@@ -1753,7 +1753,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     list = StockHelper.CreateUsedPortionTools(usedSheet);
                 }
-                Rect sheet = new(0, -stockSheetInfo_0.Height, stockSheetInfo_0.Width, stockSheetInfo_0.Height);
+                Rect sheet = new(0, -stockSheetInfo.Height, stockSheetInfo.Width, stockSheetInfo.Height);
                 using SKPath remaining = RemnantHelper.CreateStockBoundary(sheet, list);
                 if (!remaining.IsEmpty)
                 {
@@ -1769,13 +1769,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             _ = btnNext.Focus();
         }
 
-        private int SelectFirstMaterial(Dictionary<int, string> dictionary_0, out int key)
+        private int SelectFirstMaterial(Dictionary<int, string> lookup3, out int key)
         {
             key = -1;
             int result = -1;
-            if (dictionary_0.Count > 0)
+            if (lookup3.Count > 0)
             {
-                int num = key = dictionary_0.FirstOrDefault().Key;
+                int num = key = lookup3.FirstOrDefault().Key;
                 for (int i = 0; i < CmbMaterilType.Items.Count; i++)
                 {
                     if (CmbMaterilType.Items[i] is KeyValuePair<int, string> material && material.Key == num)
@@ -1831,8 +1831,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             List<UsedPortionTool> usedPortions = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
-                CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, isOuterShape: true);
+                CloseShapeTool contour = usedOuterCloseShapes[i];
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(contour, isOuterShape: true);
                 usedPortions.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
@@ -1858,14 +1858,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
-            stockSheetInfo_0 = stockUsedSheetInfo2;
+            stockSheetInfo = stockUsedSheetInfo2;
             CanGenerate3DSheet = false;
-            TxtSheetHeight.Text = stockSheetInfo_0.Height.ToString(CultureInfo.CurrentCulture);
+            TxtSheetHeight.Text = stockSheetInfo.Height.ToString(CultureInfo.CurrentCulture);
             TxtSheetHeight.IsEnabled = false;
-            TxtSheetWidth.Text = stockSheetInfo_0.Width.ToString(CultureInfo.CurrentCulture);
+            TxtSheetWidth.Text = stockSheetInfo.Width.ToString(CultureInfo.CurrentCulture);
             TxtSheetWidth.IsEnabled = false;
-            bool_0 = false;
-            bool_1 = true;
+            flag2 = false;
+            flag3 = true;
             SheetCamShape = cAMShapeTool;
             CanGenerate3DSheet = true;
             Show3DSheetPreview(cAMShapeTool);
@@ -1879,18 +1879,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
-            int int_ = (int)CmbMaterilType.SelectedValue;
-            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses((stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialId, int_);
-            int materialThicknessId = stockSheetInfo_0.MaterialThicknessId;
+            int selectedValue = (int)CmbMaterilType.SelectedValue;
+            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses((stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialId, selectedValue);
+            int materialThicknessId = stockSheetInfo.MaterialThicknessId;
             foreach (DataRowView item in materialThicknesses)
             {
-                if (double.Parse(item["Thickness"].ToString() ?? string.Empty, CultureInfo.CurrentCulture) == stockSheetInfo_0.MaterialThickness)
+                if (double.Parse(item["Thickness"].ToString() ?? string.Empty, CultureInfo.CurrentCulture) == stockSheetInfo.MaterialThickness)
                 {
                     materialThicknessId = int.Parse(item["MaterialThicknessId"].ToString() ?? string.Empty, CultureInfo.CurrentCulture);
                     break;
                 }
             }
-            stockSheetInfo_0.MaterialThicknessId = materialThicknessId;
+            stockSheetInfo.MaterialThicknessId = materialThicknessId;
         }
 
         private void FillMeasurementUnits()
@@ -2095,8 +2095,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
 
-            bool_5 = false;
-            if (bool_6)
+            doNotShowUseManualLeadInLeadOutSettingsWarning = false;
+            if (flag7)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
                 MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
@@ -2168,7 +2168,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     continue;
                 }
-                PartInfoItem? @class = MPartInfosList.FirstOrDefault(class2439_0 => class2439_0.Part == singlePartInfo.Part);
+                PartInfoItem? @class = MPartInfosList.FirstOrDefault(partInfoItem => partInfoItem.Part == singlePartInfo.Part);
                 if (@class == null)
                 {
                     continue;
@@ -2181,8 +2181,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (!configuration.LastNestingShapes.IsNullOrEmpty())
                 {
-                    string? string_0 = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
-                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
+                    string? text6 = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
+                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape2 => nestingShape2.ShapeFilePath == text6);
                     if (nestingShape != null && nestingShape.Notes != null)
                     {
                         nestingShape.Notes.Note = singlePartInfo.ExtraInfo.Note;
@@ -2286,8 +2286,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return;
                 }
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), num, height));
-                CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                camShape = CAMShapeTool.CreateCAMShape(closeShapeTool_);
+                CloseShapeTool closeShapeFromDrawObject = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
+                camShape = CAMShapeTool.CreateCAMShape(closeShapeFromDrawObject);
                 if (camShape == null)
                 {
                     return;
@@ -2339,16 +2339,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void ShowInvalidFileNameChars()
         {
             StringBuilder stringBuilder = new();
-            Path.GetInvalidFileNameChars().ToList().ForEach(char_0 =>
+            Path.GetInvalidFileNameChars().ToList().ForEach(symbol =>
             {
-                _ = stringBuilder.Append(PrintableChar(char_0));
+                _ = stringBuilder.Append(PrintableChar(symbol));
             });
             TbkInvalidFileNameChar.Text = stringBuilder.ToString();
         }
 
-        private static string PrintableChar(char char_0)
+        private static string PrintableChar(char symbol)
         {
-            return char.IsWhiteSpace(char_0) ? string.Empty : $"{char_0:c}";
+            return char.IsWhiteSpace(symbol) ? string.Empty : $"{symbol:c}";
         }
 
         private void TxtSymbolBetweenFileNameAndNumberPreviewTextInput(object? sender, Avalonia.Input.TextInputEventArgs e)

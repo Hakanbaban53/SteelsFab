@@ -135,9 +135,9 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (num4 <= 30.0)
                 {
-                    double double_1 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
-                    double double_2 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
-                    if (CircleHelper.PointInPoint(new UnitPoint(double_1, double_2), point, double0))
+                    double value6 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
+                    double value7 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
+                    if (CircleHelper.PointInPoint(new UnitPoint(value6, value7), point, double0))
                     {
                         break;
                     }

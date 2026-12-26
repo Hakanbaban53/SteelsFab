@@ -22,9 +22,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        private LineToolExtended(LineExtendedParameter lineExtendedParameter_0)
+        private LineToolExtended(LineExtendedParameter lineExtendedParameter)
         {
-            ShapeParam = new LineExtendedParameter(lineExtendedParameter_0);
+            ShapeParam = new LineExtendedParameter(lineExtendedParameter);
         }
 
         public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter0)

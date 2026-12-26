@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private readonly CommonEnums.FileExtension[]? fileExtensions;
 
-        private List<IDrawObject>? list_0;
+        private List<IDrawObject>? drawObjects2;
         private RectangleF rectangleF;
 
         private List<string> ImportFiles { get; set; } = [];
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
 
             ImportFiles = [file];
-            list_0 = drawing;
+            drawObjects2 = drawing;
             BoundingRectangle = bounds;
             importedDxfSize = drawingSize;
             SupportedFileTypes = EFileType.DXF | EFileType.ESSI;
@@ -364,22 +364,22 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject>? list = list_0;
+                List<IDrawObject>? list = drawObjects2;
                 if (!list.IsNullOrEmpty())
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
                     UnitPoint unitPoint = default;
                     ref UnitPoint reference = ref unitPoint;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
-                    List<IDrawObject> drawObjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
-                    List<IDrawObject> drawobjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension)];
-                    drawObjects.ForEach(idrawObject_0 =>
+                    List<IDrawObject> drawObjects = [.. list.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension)];
+                    List<IDrawObject> drawobjects = [.. list.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Dimension)];
+                    drawObjects.ForEach(drawObject3 =>
                     {
-                        idrawObject_0.Move(unitPoint);
+                        drawObject3.Move(unitPoint);
                     });
-                    drawobjects.ForEach(idrawObject_0 =>
+                    drawobjects.ForEach(drawObject4 =>
                     {
-                        idrawObject_0.Move(unitPoint);
+                        drawObject4.Move(unitPoint);
                     });
                     if (!drawObjects.IsNullOrEmpty())
                     {
@@ -400,7 +400,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.SelectionRectangle?.Reset();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            list_0 = null;
+            drawObjects2 = null;
         }
 
         private void Method7()
@@ -492,21 +492,21 @@ namespace SteelsFab.CadCam.Shared.Commands
         private bool Method9()
         {
             string text = ImportFiles.First();
-            if (CurrentCanvas is not CamCanvas wpfcamCanvas_)
+            if (CurrentCanvas is not CamCanvas camCanvas2)
             {
                 return false;
             }
 
             bool isNewSheet = false;
-            if (wpfcamCanvas_.DataModel.DrawingObjects.Count > 0)
+            if (camCanvas2.DataModel.DrawingObjects.Count > 0)
             {
-                _ = SheetHelper.SaveSheet(wpfcamCanvas_);
+                _ = SheetHelper.SaveSheet(camCanvas2);
                 isNewSheet = true;
             }
             bool isAllowAddPartsToPanel = false;
-            if (!ESSIImportExport.Open(text, ref wpfcamCanvas_, ref isAllowAddPartsToPanel))
+            if (!ESSIImportExport.Open(text, ref camCanvas2, ref isAllowAddPartsToPanel))
             {
-                wpfcamCanvas_.DoInvalidate();
+                camCanvas2.DoInvalidate();
                 return false;
             }
             else

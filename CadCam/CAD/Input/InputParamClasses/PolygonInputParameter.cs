@@ -66,9 +66,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Polygon)
                 {
                     PolygonParameter polygonParameter = (PolygonParameter)item.ShapeParam;
-                    double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;
-                    double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole;
-                    polygonParameter.CenterPoint = new UnitPoint(double_, double_2);
+                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;
+                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole;
+                    polygonParameter.CenterPoint = new UnitPoint(value6, value7);
                     if (ParameterHelper.IsValidValue(Radius))
                     {
                         polygonParameter.Radius = Radius;
@@ -90,12 +90,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
             for (int i = 0; i < polygonParameter.Sides; i++)
             {
-                double double_ = polygonParameter.InclinedAngle + (i * num);
-                double num2 = ConversionHelper.DegressToRadians(double_);
-                double double_2 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(num2));
-                double double_3 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(num2));
+                double value6 = polygonParameter.InclinedAngle + (i * num);
+                double num2 = ConversionHelper.DegressToRadians(value6);
+                double value7 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(num2));
+                double value8 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(num2));
                 ref UnitPoint reference = ref array[i];
-                reference = new UnitPoint(double_2, double_3);
+                reference = new UnitPoint(value7, value8);
             }
             polygonParameter.PolygonPoints = [.. array];
             polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);

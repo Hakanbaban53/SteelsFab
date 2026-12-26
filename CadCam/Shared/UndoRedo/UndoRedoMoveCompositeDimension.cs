@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2)]
         private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
-        private UndoRedoMoveCompositeDimension(UnitPoint unitPoint_0)
+        private UndoRedoMoveCompositeDimension(UnitPoint offset)
         {
-            _Offset = unitPoint_0;
+            _Offset = offset;
             _Dimensions = [];
         }
 
@@ -81,10 +81,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
         }
 
-        private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool dimensionToolV7_0)
+        private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool compositeDimensionTool)
         {
             List<DimensionOwnerDetail> list = [];
-            foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
+            foreach (DimensionOwnerDetail dimensionOwnerDetail in compositeDimensionTool.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
                 {

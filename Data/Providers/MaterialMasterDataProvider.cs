@@ -8,7 +8,7 @@ namespace SteelsFab.Data.Providers
     /// <summary>Provides material rows and their editable view for the active machine.</summary>
     public sealed class MaterialMasterDataProvider
     {
-        private int int_0 = -1;
+        private int machineId = -1;
         private readonly MaterialDataSet.MaterialMasterDataTable table;
 
         private static MaterialMasterDataProvider? instance;
@@ -26,7 +26,7 @@ namespace SteelsFab.Data.Providers
         {
             if (e.Row is MaterialDataSet.MaterialMasterRow materialMasterRow)
             {
-                materialMasterRow.MachineId = int_0;
+                materialMasterRow.MachineId = machineId;
                 materialMasterRow.MaterialName = "MaterialName";
                 materialMasterRow.MaterialDensity = 1.0;
             }
@@ -45,7 +45,7 @@ namespace SteelsFab.Data.Providers
         /// <summary>Filters the editable material view to a machine and sets the default for new rows.</summary>
         public DataView GetMaterialMasters(int selectedMachineId)
         {
-            int_0 = selectedMachineId;
+            machineId = selectedMachineId;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialMaster.DefaultView;
             defaultView.RowFilter = string.Create(CultureInfo.InvariantCulture, $"MachineId={selectedMachineId}");
             defaultView.AllowNew = true;

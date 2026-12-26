@@ -11,9 +11,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal abstract class BaseCommand : ICommand
     {
-        private bool bool_0;
+        private bool flag;
 
-        private bool bool_1 = true;
+        private bool flag2 = true;
         // Assigned by the canvas before the command runs.
         private CommonCanvas commonCanvas = null!;
 
@@ -21,18 +21,18 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private CommandEnums.CommandStatusExtended commandStatusExtended;
 
-        private UnitPoint unitPoint_0;
+        private UnitPoint point;
 
         private LineTool? GuideLineState { get; set; }
 
         public virtual bool CanCompleteExecution
         {
-            get => bool_0; set => bool_0 = value;
+            get => flag; set => flag = value;
         }
 
         public virtual bool CanCancelExecution
         {
-            get => bool_1; set => bool_1 = value;
+            get => flag2; set => flag2 = value;
         }
 
         public virtual CommonCanvas CurrentCanvas
@@ -55,8 +55,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public virtual UnitPoint MousePoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => point;
+            set => point = value;
         }
 
         public bool CaptureSnapPoint { get; set; }

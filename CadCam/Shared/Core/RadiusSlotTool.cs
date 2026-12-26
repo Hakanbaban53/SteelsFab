@@ -74,7 +74,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
-            foreach (LineTool item in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>())
+            foreach (LineTool item in RadiusSlotParameter.DrawingObjects.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>())
             {
                 int num = item.IsHitPoint(canvas, pointToCheck);
                 if (num > 0)
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     return PointToEdit;
                 }
             }
-            foreach (ArcTool arc in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
+            foreach (ArcTool arc in RadiusSlotParameter.DrawingObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
                 int num2 = arc.IsHitPoint(canvas, pointToCheck);
                 if (num2 > 0)
@@ -105,8 +105,8 @@ namespace SteelsFab.CadCam.Shared.Core
             List<UnitPoint[]> list = [.. RadiusSlotParameter.DrawingObjects.Select(drawObject => drawObject.GetPolylinePoints(isAllPoints: true))];
             List<UnitPoint> unitPoints = [];
             list.ForEach(unitPoints.AddRange);
-            PolyLineParameter polyLineParameter_ = new([.. unitPoints]);
-            PolyLineTool polyLine = PolyLineTool.GetPolyLine(polyLineParameter_);
+            PolyLineParameter polyLineParameter = new([.. unitPoints]);
+            PolyLineTool polyLine = PolyLineTool.GetPolyLine(polyLineParameter);
             return polyLine.GetDXFEntity();
         }
 
@@ -186,9 +186,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RadiusSlotTool(radiusSlotParameter0);
         }
 
-        private RadiusSlotTool(RadiusSlotParameter radiusSlotParameter_0)
+        private RadiusSlotTool(RadiusSlotParameter radiusSlotParameter)
         {
-            ShapeParam = new RadiusSlotParameter(radiusSlotParameter_0);
+            ShapeParam = new RadiusSlotParameter(radiusSlotParameter);
         }
 
 

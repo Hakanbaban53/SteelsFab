@@ -57,27 +57,27 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Select(drawObject => drawObject.Clone())];
             CamShape = targetCamShape;
             OriginalDrawObject = closeShapeTool;
-            UnitPoint unitPoint_ = UnitPoint.Empty;
-            Configuration configuration_;
+            UnitPoint unitPoint = UnitPoint.Empty;
+            Configuration configuration;
             if (leadPointInput is NewLeadPointInput newLeadPointInput)
             {
-                configuration_ = newLeadPointInput.Configuration;
+                configuration = newLeadPointInput.Configuration;
             }
             else if (leadPointInput is NewLeadPointManuallyInput newLeadPointManuallyInput)
             {
-                configuration_ = newLeadPointManuallyInput.Configuration;
-                unitPoint_ = newLeadPointManuallyInput.MousePoint;
+                configuration = newLeadPointManuallyInput.Configuration;
+                unitPoint = newLeadPointManuallyInput.MousePoint;
             }
             else if (leadPointInput is UpdateLeadPointInput updateLeadPointInput)
             {
-                configuration_ = updateLeadPointInput.Configuration;
-                unitPoint_ = updateLeadPointInput.MousePoint;
+                configuration = updateLeadPointInput.Configuration;
+                unitPoint = updateLeadPointInput.MousePoint;
             }
             else
             {
                 throw new InvalidOperationException("The lead input has no configuration.");
             }
-            if (!TryPlaceNewMarkingLead(unitPoint_, this, configuration_))
+            if (!TryPlaceNewMarkingLead(unitPoint, this, configuration))
             {
                 throw new LeadPointFailedException();
             }
@@ -94,11 +94,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = originalDrawObject;
 
-            Configuration configuration_ = updateLeadPointInput.Configuration;
-            UnitPoint unitPoint_ = updateLeadPointInput.MousePoint;
+            Configuration configuration = updateLeadPointInput.Configuration;
+            UnitPoint mousePoint = updateLeadPointInput.MousePoint;
             SetManualCuttingDirectionSettings(updateLeadPointInput);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            if (!TryPlaceUpdatedMarkingLead(unitPoint_, this, configuration_))
+            if (!TryPlaceUpdatedMarkingLead(mousePoint, this, configuration))
             {
                 throw new LeadPointFailedException();
             }
@@ -107,18 +107,18 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static bool TryPlaceNewMarkingLead(UnitPoint unitPoint, LeadPoint leadPoint, Configuration configuration)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
-            ShapeHelper.ConnectShapes(ref list_);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
+            List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
+            ShapeHelper.ConnectShapes(ref shapesToLinesAndCurves);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(shapesToLinesAndCurves);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
-                ShapeHelper.ReverseShapes(ref list_);
+                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
             }
-            if (!unitPoint.IsEmpty && PointHelper.Distance(unitPoint, list_.First().ShapeParam.Points.First()) > PointHelper.Distance(unitPoint, list_.Last().ShapeParam.Points.Last()))
+            if (!unitPoint.IsEmpty && PointHelper.Distance(unitPoint, shapesToLinesAndCurves.First().ShapeParam.Points.First()) > PointHelper.Distance(unitPoint, shapesToLinesAndCurves.Last().ShapeParam.Points.Last()))
             {
-                ShapeHelper.ReverseShapes(ref list_);
+                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
             }
-            leadPoint.DrawObjects = list_;
+            leadPoint.DrawObjects = shapesToLinesAndCurves;
             IDrawObject drawObject = leadPoint.DrawObjects.First();
             IDrawObject otherDrawObject = leadPoint.DrawObjects.Last();
             switch (drawObject.ObjectType)
@@ -196,8 +196,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool TryPlaceUpdatedMarkingLead(UnitPoint unitPoint, LeadPoint leadPoint, Configuration configuration)
         {
-            List<IDrawObject> list_ = leadPoint.DrawObjects.CloneWithSameId();
-            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(list_);
+            List<IDrawObject> drawObjects7 = leadPoint.DrawObjects.CloneWithSameId();
+            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects7);
             ShapeHelper.ConnectShapes(ref drawObjects);
             if (!unitPoint.IsEmpty && PointHelper.Distance(unitPoint, drawObjects.First().ShapeParam.Points.First()) > PointHelper.Distance(unitPoint, drawObjects.Last().ShapeParam.Points.Last()))
             {
@@ -311,8 +311,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double lineAngle = LineHelper.LineAngle(unitPoint, leadPoint.LiPointOnShape);
                     if (num != 0.0 && leadInRadius != 0.0)
                     {
-                        double double_ = lineAngle - num5;
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, double_, bool0: true);
+                        double value6 = lineAngle - num5;
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, value6, bool0: true);
                         leadPoint.LeadInArcCenterPoint = unitPoint;
                         leadPoint.LeadInLength = 0.0;
                         leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
@@ -370,8 +370,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     double num3 = leadPoint.LeadInLength / (Math.PI * 2.0 * leadPoint.LeadInRadius) * 360.0;
                     UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(lineAngle), leadPoint.LeadInRadius, bool0: false);
-                    double double_ = lineAngle - num3 + 180.0;
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadInRadius, double_, bool0: true);
+                    double value6 = lineAngle - num3 + 180.0;
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadInRadius, value6, bool0: true);
                     leadPoint.LeadInArcCenterPoint = unitPoint;
                     leadPoint.LeadInLength = 0.0;
                     leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
@@ -383,8 +383,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    double double_2 = lineAngle + 90.0 - leadPoint.LeadInAngle;
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, double_2, bool0: true);
+                    double value7 = lineAngle + 90.0 - leadPoint.LeadInAngle;
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, value7, bool0: true);
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
                     leadPoint.PreviousLeadInObjectAngle = leadPoint.LeadInAngle;
                     leadPoint.LeadInLength = 0.0;
@@ -453,8 +453,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 else
                 {
                     leadPoint.LeadInLength = 0.0;
-                    double double_ = num3 + 90 - leadPoint.LeadInAngle;
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadPoint.LeadInLength, double_, bool0: true);
+                    double value6 = num3 + 90 - leadPoint.LeadInAngle;
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadPoint.LeadInLength, value6, bool0: true);
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
                     leadPoint.PreviousLeadInObjectAngle = leadPoint.LeadInAngle;
                     leadPoint.LeadInLength = 0.0;
@@ -488,9 +488,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void PlaceMarkingLeadOnEllipse(IDrawObject idrawObject_0, LeadPoint leadPoint, Configuration configuration)
+        private static void PlaceMarkingLeadOnEllipse(IDrawObject drawObject2, LeadPoint leadPoint, Configuration configuration)
         {
-            EllipseTool ellipseTool = (EllipseTool)idrawObject_0;
+            EllipseTool ellipseTool = (EllipseTool)drawObject2;
             double leadInRadius = 0.0;
             double num;
             leadPoint.LeadInRadius = leadInRadius;
@@ -515,9 +515,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     drawObject = list[num5];
                 }
                 leadPoint.LiloPointOnShape = ellipsePolyLineAtAngle.LineParam.StartPoint;
-                UnitPoint unitPoint_ = drawObject.ShapeParam.Points[0];
+                UnitPoint firstUnitPoint = drawObject.ShapeParam.Points[0];
                 UnitPoint secondUnitPoint = drawObject.ShapeParam.Points[1];
-                double num6 = LineHelper.LineAngle(unitPoint_, secondUnitPoint);
+                double num6 = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
                 if (num != 0.0 && leadInRadius != 0.0)
                 {
                     double num7 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;

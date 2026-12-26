@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, bool_1: true);
+            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, flag9: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [];
         }
 
-        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool bool_1)
+        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool flag9)
         {
             ArgumentNullException.ThrowIfNull(arcParameter);
             TrackArcTool trackArcTool = new(arcParameter)
@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 TrackingType = trackingType
             };
             TrackArcTool trackArcTool2 = trackArcTool;
-            if (!bool_1)
+            if (!flag9)
             {
                 trackArcTool2.SetMouseHover(isTrue: false);
             }
@@ -123,8 +123,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                double double_ = LineHelper.LineAngle(ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
-                UnitPoint unitPoint = SnapPointHelper.FindNearestRadialPoint(double_, ArcParam.Radius, ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
+                double angle = LineHelper.LineAngle(ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
+                UnitPoint unitPoint = SnapPointHelper.FindNearestRadialPoint(angle, ArcParam.Radius, ArcParam.CenterPoint, wPFCadCanvas.MousePoint);
                 empty = unitPoint;
             }
             if (empty == UnitPoint.Empty)

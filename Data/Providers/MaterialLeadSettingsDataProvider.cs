@@ -7,7 +7,7 @@ namespace SteelsFab.Data.Providers
     /// <summary>Provides standard lead settings for the active material catalog.</summary>
     public class MaterialLeadSettingsDataProvider
     {
-        private int int_0 = -1;
+        private int materialThicknessId2 = -1;
 
         private static MaterialLeadSettingsDataProvider? instance;
 
@@ -23,7 +23,7 @@ namespace SteelsFab.Data.Providers
         {
             if (e.Row is MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow && materialLeadSettingsRow.IsMaterialThicknessIdNull())
             {
-                materialLeadSettingsRow.MaterialThicknessId = int_0;
+                materialLeadSettingsRow.MaterialThicknessId = materialThicknessId2;
                 materialLeadSettingsRow.IsCalculatedUsingFormulas = false;
             }
         }
@@ -37,7 +37,7 @@ namespace SteelsFab.Data.Providers
         /// <summary>Finds the standard lead settings for the thickness or creates a detached row with default values.</summary>
         public MaterialDataSet.MaterialLeadSettingsRow GetMaterialLeadSettingRow(int materialThicknessId)
         {
-            int_0 = materialThicknessId;
+            materialThicknessId2 = materialThicknessId;
             string filterExpression = $"MaterialThicknessId={materialThicknessId}";
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.Select(filterExpression);
             if (array.Length > 0)
@@ -73,9 +73,9 @@ namespace SteelsFab.Data.Providers
             {
                 _ = MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialLeadSettings);
             }
-            catch (DBConcurrencyException exception_)
+            catch (DBConcurrencyException dbConcurrencyException)
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(dbConcurrencyException);
             }
         }
 

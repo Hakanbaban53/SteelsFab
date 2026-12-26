@@ -7,16 +7,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class DoubleProperty : INotifyPropertyChanged
     {
-        private double double_0;
+        private double value2;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus;
 
         public double Value
         {
-            get => double_0;
+            get => value2;
             private set
             {
-                double_0 = value;
+                value2 = value;
                 OnPropertyChanged("Value");
             }
         }

@@ -4,7 +4,7 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private UnitPoint unitPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint point;
 
         public LineTool? FirstLine { get; set; }
 
@@ -18,8 +18,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public UnitPoint SecondLinePoint
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => point;
+            set => point = value;
         }
     }
 }

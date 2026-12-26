@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 list.Add(text);
             }
-            List<string> list_ = list;
+            List<string> texts2 = list;
             ExecutingCanvas.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
             if (ExecutingCanvas.SelectedPanel is not { } selectedPanel)
@@ -101,15 +101,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             string name = selectedPanel.Name;
-            Func<int, string>? func_ = null;
+            Func<int, string>? callback2 = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                func_ = Method_1;
+                callback2 = Method_1;
             }
             bool flag;
             using (new OverrideCursor(ExecutingCanvas))
             {
-                flag = ReportHelper.CreateSheetReport(name, text, ExecutingCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
+                flag = ReportHelper.CreateSheetReport(name, text, ExecutingCanvas, texts2, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, callback2);
             }
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             if (flag)
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private string Method_1(int int_0)
+        private string Method_1(int index3)
         {
             if (CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
             {
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
-                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[int_0])
+                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[index3])
                     ?? throw new InvalidDataException("The sheet to export could not be read.");
                 saveFileDialogWithPreview2.SetOutputPreview(sheet);
                 saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;

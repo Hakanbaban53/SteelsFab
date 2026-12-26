@@ -115,9 +115,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 camShapes = SetShapesInOrder(camShapes, configuration);
-                List<CAMShapeTool> list_ = [];
-                GetShapes(camShapes, ref list_);
-                return list_;
+                List<CAMShapeTool> camShapes4 = [];
+                GetShapes(camShapes, ref camShapes4);
+                return camShapes4;
             }
             return [];
         }
@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<CloseShapeTool> closeShapes = SortContoursByStrategy(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.ClosedShapeInnerObjects);
                 item.CAMShapeParam.ClosedShapeInnerObjects.Clear();
                 item.CAMShapeParam.ClosedShapeInnerObjects.AddRange(closeShapes);
-                foreach (CloseShapeTool closeShape in closeShapes.Where(closeShapeTool_0 => closeShapeTool_0.Children.Count > 0))
+                foreach (CloseShapeTool closeShape in closeShapes.Where(contour => contour.Children.Count > 0))
                 {
                     List<CAMShapeTool> collection = SetShapesInOrder(closeShape.Children, configuration0);
                     closeShape.Children.Clear();
@@ -711,7 +711,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (bool0)
             {
-                drawObjects = [.. drawObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
+                drawObjects = [.. drawObjects.Where(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
             }
             if (drawObjects.Count == 1 && drawObjects[0].ObjectType == CommonEnums.EShape.Circle)
             {
@@ -722,7 +722,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<UnitPoint> source = [.. from unitPoint_0 in closeShape.GetPolylinePoints(isAllPoints: true)
                                       where Math.Abs(unitPoint_0.Y - boundingRectangleCached.Top) < CommonConstants.MMScan
                                       select unitPoint_0];
-            List<UnitPoint> list = [.. source.OrderByDescending(unitPoint_0 => unitPoint_0.XWhole)];
+            List<UnitPoint> list = [.. source.OrderByDescending(point4 => point4.XWhole)];
             List<IDrawObject> otherDrawObjects = [];
             foreach (UnitPoint item in list)
             {
@@ -772,21 +772,21 @@ namespace SteelsFab.CadCam.CAM.Lead
                 flag = true;
                 otherDrawObjects.AddRange(drawObjects);
             }
-            Dictionary<string, UnitPoint[]> dictionary_0 = [];
+            Dictionary<string, UnitPoint[]> lookup3 = [];
             foreach (IDrawObject otherDrawObject in otherDrawObjects)
             {
-                dictionary_0.Add(otherDrawObject.Id, otherDrawObject.GetPolylinePoints(isAllPoints: true));
+                lookup3.Add(otherDrawObject.Id, otherDrawObject.GetPolylinePoints(isAllPoints: true));
             }
             otherDrawObjects = [.. from idrawObject_0 in otherDrawObjects
-                      orderby dictionary_0[idrawObject_0.Id].Min(unitPoint_0 => unitPoint_0.Y.RoundToThreePrecision()), dictionary_0[idrawObject_0.Id].Max(unitPoint_0 => unitPoint_0.X.RoundToThreePrecision()) descending
+                      orderby lookup3[idrawObject_0.Id].Min(point5 => point5.Y.RoundToThreePrecision()), lookup3[idrawObject_0.Id].Max(point6 => point6.X.RoundToThreePrecision()) descending
                       select idrawObject_0];
             if (!flag)
             {
-                drawObjects.ForEach(idrawObject_0 =>
+                drawObjects.ForEach(drawObject3 =>
                 {
-                    if (!otherDrawObjects.Contains(idrawObject_0))
+                    if (!otherDrawObjects.Contains(drawObject3))
                     {
-                        otherDrawObjects.Add(idrawObject_0);
+                        otherDrawObjects.Add(drawObject3);
                     }
                 });
             }
@@ -816,14 +816,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             return new UnitPoint(boundingRect.Left, boundingRect.Top);
         }
 
-        internal static UnitPoint GetPreferredLeadPoint(CommonEnums.LeadLocationStrategy leadLocationStrategy, IDrawObject? drawObject, CommonEnums.TryLeadAt tryLeadAt, bool bool_0 = false)
+        internal static UnitPoint GetPreferredLeadPoint(CommonEnums.LeadLocationStrategy leadLocationStrategy, IDrawObject? drawObject, CommonEnums.TryLeadAt tryLeadAt, bool flag9 = false)
         {
             List<UnitPoint> list = [];
             switch (drawObject)
             {
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
-                        if (bool_0)
+                        if (flag9)
                         {
                             list.Add(curve.CurveParam.StartPoint);
                             list.Add(curve.CurveParam.EndPoint);
@@ -889,48 +889,48 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CurveTool curveTool = (CurveTool)drawObject;
                 UnitPoint startPoint = curveTool.CurveParam.StartPoint;
                 UnitPoint endPoint = curveTool.CurveParam.EndPoint;
-                double double_ = 0.01;
+                double value6 = 0.01;
                 UnitPoint pointOnCurveAtAngle = ArcHelper.GetPointOnCurveAtAngle(curveTool.CurveParam, item, MidpointRounding.AwayFromZero);
                 if (pointOnCurveAtAngle.IsEmpty && !(pointOnCurveAtAngle != UnitPoint.Empty))
                 {
-                    UnitPoint unitPoint_ = UnitPoint.Empty;
+                    UnitPoint firstUnitPoint = UnitPoint.Empty;
                     UnitPoint unitPoint = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref unitPoint_, ref unitPoint, nearLineEnd: false) == 0)
+                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref firstUnitPoint, ref unitPoint, nearLineEnd: false) == 0)
                     {
                         return UnitPoint.Empty;
                     }
-                    if (!ArcHelper.IsPointOnCurve(curveTool.CurveParam, unitPoint_, MidpointRounding.AwayFromZero))
+                    if (!ArcHelper.IsPointOnCurve(curveTool.CurveParam, firstUnitPoint, MidpointRounding.AwayFromZero))
                     {
-                        unitPoint_ = UnitPoint.Empty;
+                        firstUnitPoint = UnitPoint.Empty;
                     }
                     if (!ArcHelper.IsPointOnCurve(curveTool.CurveParam, unitPoint, MidpointRounding.AwayFromZero))
                     {
                         unitPoint = UnitPoint.Empty;
                     }
-                    if ((!unitPoint_.IsEmpty && !(unitPoint_ == UnitPoint.Empty)) || (!unitPoint.IsEmpty && !(unitPoint == UnitPoint.Empty)))
+                    if ((!firstUnitPoint.IsEmpty && !(firstUnitPoint == UnitPoint.Empty)) || (!unitPoint.IsEmpty && !(unitPoint == UnitPoint.Empty)))
                     {
-                        if ((!unitPoint_.IsEmpty && !(unitPoint_ == UnitPoint.Empty)) || (unitPoint.IsEmpty && !(unitPoint != UnitPoint.Empty)))
+                        if ((!firstUnitPoint.IsEmpty && !(firstUnitPoint == UnitPoint.Empty)) || (unitPoint.IsEmpty && !(unitPoint != UnitPoint.Empty)))
                         {
-                            if ((unitPoint_.IsEmpty && !(unitPoint_ != UnitPoint.Empty)) || (!unitPoint.IsEmpty && !(unitPoint == UnitPoint.Empty)))
+                            if ((firstUnitPoint.IsEmpty && !(firstUnitPoint != UnitPoint.Empty)) || (!unitPoint.IsEmpty && !(unitPoint == UnitPoint.Empty)))
                             {
-                                if (unitPoint_.EqualsInPrecision4(unitPoint))
+                                if (firstUnitPoint.EqualsInPrecision4(unitPoint))
                                 {
-                                    return unitPoint_;
+                                    return firstUnitPoint;
                                 }
-                                pointOnCurveAtAngle = (!(PointHelper.Distance(line.LineParam.StartPoint, unitPoint_) < PointHelper.Distance(line.LineParam.StartPoint, unitPoint))) ? unitPoint : unitPoint_;
-                                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_)
+                                pointOnCurveAtAngle = (!(PointHelper.Distance(line.LineParam.StartPoint, firstUnitPoint) < PointHelper.Distance(line.LineParam.StartPoint, unitPoint))) ? unitPoint : firstUnitPoint;
+                                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, value6)
                                     ? startPoint
-                                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
+                                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, value6) ? endPoint : pointOnCurveAtAngle;
                             }
-                            return unitPoint_;
+                            return firstUnitPoint;
                         }
                         return unitPoint;
                     }
                     return UnitPoint.Empty;
                 }
-                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_)
+                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, value6)
                     ? startPoint
-                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
+                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, value6) ? endPoint : pointOnCurveAtAngle;
             }
             if (drawObject.ObjectType == CommonEnums.EShape.Circle)
             {
@@ -940,13 +940,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             return UnitPoint.Empty;
         }
 
-        internal static List<IDrawObject> ArrangeObjectsByLeadLocation(CommonEnums.LeadLocationStrategy leadLocationStrategy, List<IDrawObject> drawObjects, bool bool_0 = false)
+        internal static List<IDrawObject> ArrangeObjectsByLeadLocation(CommonEnums.LeadLocationStrategy leadLocationStrategy, List<IDrawObject> drawObjects, bool flag9 = false)
         {
             if (!drawObjects.IsNullOrEmpty() && drawObjects.Count != 1)
             {
-                if (bool_0)
+                if (flag9)
                 {
-                    drawObjects = [.. drawObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
+                    drawObjects = [.. drawObjects.Where(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
                 }
                 List<UnitPoint> list = [];
                 List<Tuple<IDrawObject, List<UnitPoint>>> list2 = [];
@@ -975,7 +975,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             continue;
                         }
-                        List<Tuple<IDrawObject, List<UnitPoint>>> list4 = [.. list2.Where(tuple_0 => tuple_0.Item2.Exists(unitPoint_3 => unitPoint_3.EqualsInPrecision4(otherUnitPoint)))];
+                        List<Tuple<IDrawObject, List<UnitPoint>>> list4 = [.. list2.Where(pair => pair.Item2.Exists(point4 => point4.EqualsInPrecision4(otherUnitPoint)))];
                         if (list4 == null || list4.Count == 0)
                         {
                             continue;
@@ -987,7 +987,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             _ = list2.Remove(tuple);
                             continue;
                         }
-                        RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(list4.Select(tuple_0 => tuple_0.Item1).ToList());
+                        RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(list4.Select(pair2 => pair2.Item1).ToList());
                         Tuple<double, LineTool> tuple2 = GetDirectionLine(leadLocationStrategy, boundingRectangleCached);
                         LineTool item = tuple2.Item2;
                         List<Tuple<IDrawObject, List<UnitPoint>>> list5 = [];
@@ -1037,7 +1037,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 double distance = PointHelper.Distance(otherUnitPoint, ShapeHelper.GetStartPoint(tuple5.Item1));
                                 list6.Add(Tuple.Create(tuple5, distance));
                             }
-                            Tuple<Tuple<IDrawObject, List<UnitPoint>>, double>? tuple6 = list6.OrderBy(tuple_0 => tuple_0.Item2).FirstOrDefault();
+                            Tuple<Tuple<IDrawObject, List<UnitPoint>>, double>? tuple6 = list6.OrderBy(pair3 => pair3.Item2).FirstOrDefault();
                             if (tuple6 != null)
                             {
                                 otherDrawObjects.Add(tuple6.Item1.Item1);
@@ -1069,8 +1069,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy2:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_2 = firstUnitPoint.Y - secondUnitPoint.Y;
-                            return double_2.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
+                            double value6 = firstUnitPoint.Y - secondUnitPoint.Y;
+                            return value6.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.TopRight;
                     case CommonEnums.CuttingStrategy.Strategy3:
@@ -1078,8 +1078,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_ = firstUnitPoint.X - secondUnitPoint.X;
-                            return double_.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
+                            double value7 = firstUnitPoint.X - secondUnitPoint.X;
+                            return value7.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
                     case CommonEnums.CuttingStrategy.Strategy5:
@@ -1096,8 +1096,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy2:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_4 = secondUnitPoint.Y - firstUnitPoint.Y;
-                            return double_4.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.TopRight;
+                            double value8 = secondUnitPoint.Y - firstUnitPoint.Y;
+                            return value8.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.TopRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
                     case CommonEnums.CuttingStrategy.Strategy3:
@@ -1105,8 +1105,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_3 = firstUnitPoint.X - secondUnitPoint.X;
-                            return double_3.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
+                            double value9 = firstUnitPoint.X - secondUnitPoint.X;
+                            return value9.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
                     case CommonEnums.CuttingStrategy.Strategy5:
@@ -1123,8 +1123,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy2:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_6 = firstUnitPoint.Y - secondUnitPoint.Y;
-                            return double_6.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
+                            double value10 = firstUnitPoint.Y - secondUnitPoint.Y;
+                            return value10.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.TopRight;
                     case CommonEnums.CuttingStrategy.Strategy3:
@@ -1132,8 +1132,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_5 = secondUnitPoint.X - firstUnitPoint.X;
-                            return double_5.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
+                            double value11 = secondUnitPoint.X - firstUnitPoint.X;
+                            return value11.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomLeft;
                     case CommonEnums.CuttingStrategy.Strategy5:
@@ -1150,8 +1150,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy2:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_8 = secondUnitPoint.Y - firstUnitPoint.Y;
-                            return double_8.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.TopRight;
+                            double value12 = secondUnitPoint.Y - firstUnitPoint.Y;
+                            return value12.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.TopRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
                     case CommonEnums.CuttingStrategy.Strategy3:
@@ -1159,8 +1159,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double double_7 = secondUnitPoint.X - firstUnitPoint.X;
-                            return double_7.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
+                            double value13 = secondUnitPoint.X - firstUnitPoint.X;
+                            return value13.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomLeft;
                     case CommonEnums.CuttingStrategy.Strategy5:
@@ -1205,7 +1205,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static Tuple<double, LineTool> GetDirectionLine(CommonEnums.LeadLocationStrategy leadLocationStrategy, RectangleF rectangleF)
         {
-            double double_ = Math.Sqrt((rectangleF.Width * rectangleF.Width) + (rectangleF.Height * rectangleF.Height));
+            double length = Math.Sqrt((rectangleF.Width * rectangleF.Width) + (rectangleF.Height * rectangleF.Height));
             UnitPoint unitPoint = UnitPoint.Empty;
             UnitPoint p = UnitPoint.Empty;
             double item = 0.0;
@@ -1215,25 +1215,25 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case CommonEnums.LeadLocationStrategy.RightBottom:
                     item = 315.0;
                     unitPoint = new UnitPoint(rectangleF.Right, rectangleF.Top);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(135.0), double_, roundToWhole: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(135.0), length, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.BottomLeft:
                 case CommonEnums.LeadLocationStrategy.LeftBottom:
                     item = 225.0;
                     unitPoint = new UnitPoint(rectangleF.Left, rectangleF.Top);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(45.0), double_, roundToWhole: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(45.0), length, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.TopLeft:
                 case CommonEnums.LeadLocationStrategy.LeftTop:
                     item = 135.0;
                     unitPoint = new UnitPoint(rectangleF.Left, rectangleF.Bottom);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(315.0), double_, roundToWhole: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(315.0), length, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.TopRight:
                 case CommonEnums.LeadLocationStrategy.RightTop:
                     item = 45.0;
                     unitPoint = new UnitPoint(rectangleF.Right, rectangleF.Bottom);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(225.0), double_, roundToWhole: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(225.0), length, roundToWhole: false);
                     break;
                 default:
                     break;
@@ -1322,7 +1322,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (closeShape != null && !drawObjects.IsNullOrEmpty())
             {
-                if (!drawObjects.Exists(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve))
+                if (!drawObjects.Exists(drawObject2 => drawObject2.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve))
                 {
                     return drawObjects;
                 }
@@ -1359,7 +1359,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return drawObjects;
             }
-            if (!drawObjects.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line))
+            if (!drawObjects.Exists(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Line))
             {
                 return drawObjects;
             }

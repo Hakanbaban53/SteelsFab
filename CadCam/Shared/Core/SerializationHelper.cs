@@ -19,9 +19,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 ProtobufDrawingFile.Write(fileStream, gparam0);
                 fileStream.Close();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
@@ -58,9 +58,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 fileStream.Close();
                 return result;
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return result;
             }
         }
@@ -73,9 +73,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 using FileStream stream = File.Create(string0);
                 xmlSerializer.Serialize(stream, gparam0);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
@@ -90,9 +90,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 using XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
                 return (T?)xmlSerializer.Deserialize(reader);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return null;
             }
         }

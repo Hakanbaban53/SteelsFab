@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CopyAsArrayByOptionCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = [];
+        private List<IDrawObject> drawObjects2 = [];
 
 
         private CopyAsArrayByOptionCadInputParam? copyAsArrayByOptionCadInputParam;
@@ -150,24 +150,24 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method2()
         {
-            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
-            Method5(list_);
+            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
+            Method5(drawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            list_0.Clear();
-            list_0 = [];
+            drawObjects2.Clear();
+            drawObjects2 = [];
         }
 
         private void Method3()
         {
-            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
-            Method4(list_);
+            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
+            Method4(drawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            list_0.Clear();
-            list_0 = [];
+            drawObjects2.Clear();
+            drawObjects2 = [];
         }
 
         private void Method4(List<IDrawObject> drawObjects)
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         otherDrawObject.RotateShape(i * num2, unitPoint);
                         list.Add(otherDrawObject);
                     }
-                    list_0.AddRange(list);
+                    drawObjects2.AddRange(list);
                     list.Clear();
                 }
                 return;
@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     fourthDrawObject.Move(offSet);
                     otherDrawObjects.Add(fourthDrawObject);
                 }
-                list_0.AddRange(otherDrawObjects);
+                drawObjects2.AddRange(otherDrawObjects);
                 otherDrawObjects.Clear();
             }
         }
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         otherDrawObject.IsSelected = false;
                         list.Add(otherDrawObject);
                     }
-                    list_0.AddRange(list);
+                    drawObjects2.AddRange(list);
                     list.Clear();
                 }
             }

@@ -121,8 +121,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             IDrawObject first = firstDrawObject.Clone();
             IDrawObject second = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(first, corner, bool_0: false);
-            ShapeHelper.SetShapeEndPoint(second, corner, bool_0: true);
+            ShapeHelper.SetShapeEndPoint(first, corner, flag9: false);
+            ShapeHelper.SetShapeEndPoint(second, corner, flag9: true);
             List<IDrawObject> pair = [first, second];
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(pair);
             if (direction == turn)
@@ -131,8 +131,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             first = firstDrawObject.Clone();
             second = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(first, corner, bool_0: true);
-            ShapeHelper.SetShapeEndPoint(second, corner, bool_0: false);
+            ShapeHelper.SetShapeEndPoint(first, corner, flag9: true);
+            ShapeHelper.SetShapeEndPoint(second, corner, flag9: false);
             List<IDrawObject> reversedPair = [first, second];
             direction = ShapeHelper.GetDirection(reversedPair);
             return direction == turn
@@ -235,15 +235,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 UnitPoint unitPoint = intersection;
                 if (ShapeHelper.IsObjectsConnected(firstCurve, secondCurve))
                 {
-                    double double_ = 0.01;
+                    double value6 = 0.01;
                     UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(firstCurve, secondCurve, CommonConstants.CamCorrectCountourTolerance);
                     if (connectionPoint != UnitPoint.Empty)
                     {
-                        if (intersection.EqualsInPrecision(connectionPoint, double_) && !secondUnitPoint.EqualsInPrecision(connectionPoint, double_))
+                        if (intersection.EqualsInPrecision(connectionPoint, value6) && !secondUnitPoint.EqualsInPrecision(connectionPoint, value6))
                         {
                             unitPoint = secondUnitPoint;
                         }
-                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, double_) && !intersection.EqualsInPrecision(connectionPoint, double_))
+                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, value6) && !intersection.EqualsInPrecision(connectionPoint, value6))
                         {
                             unitPoint = intersection;
                         }
@@ -452,7 +452,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int i = 0; i < drawObjects.Count; i++)
             {
                 IDrawObject drawObject = drawObjects[i];
-                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, bool_0: false);
+                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, flag9: false);
                 if (drawObject == null || nextNonLoopShape == null || ShapeHelper.IsObjectsConnected(drawObject, nextNonLoopShape))
                 {
                     continue;
@@ -463,14 +463,14 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     if (nextNonLoopShape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.SetShapeEndPoint(nextNonLoopShape, endPoint, bool_0: true);
+                        ShapeHelper.SetShapeEndPoint(nextNonLoopShape, endPoint, flag9: true);
                     }
                 }
                 else if (IntersectionHelper.ContainsPointOnEdge(drawObject, startPoint))
                 {
                     if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.SetShapeEndPoint(drawObject, startPoint, bool_0: false);
+                        ShapeHelper.SetShapeEndPoint(drawObject, startPoint, flag9: false);
                     }
                 }
                 else
@@ -538,8 +538,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
                             if (ShapeHelper.IsInnerPathShorter(drawObjects, i, j))
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, bool_0: false);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, bool_0: true);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, flag9: false);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, flag9: true);
                                 for (int k = i + 1; k < j; k++)
                                 {
                                     drawObjects.RemoveAt(i + 1);
@@ -547,8 +547,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             else
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, bool_0: true);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, bool_0: false);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, flag9: true);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, flag9: false);
                                 if (i == 0 && j == drawObjects.Count - 1)
                                 {
                                     break;

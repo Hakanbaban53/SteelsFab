@@ -16,24 +16,24 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private TrackLineTool(LineParameter lineParameter_0)
+        private TrackLineTool(LineParameter lineParameter)
         {
-            ShapeParam = new LineParameter(lineParameter_0);
+            ShapeParam = new LineParameter(lineParameter);
         }
 
         public static TrackLineTool GetTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter, isSelected: false, bool_1: true);
+            return Smethod1(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter, isSelected: false, flag9: true);
         }
 
         public static TrackLineTool GetCrossHairTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter, isSelected: false, bool_1: false);
+            return Smethod1(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter, isSelected: false, flag9: false);
         }
 
         public static TrackLineTool GetExtensionTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter, isSelected: false, bool_1: true);
+            return Smethod1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter, isSelected: false, flag9: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [];
         }
 
-        private static TrackLineTool Smethod1(CommonEnums.TrackingTypes trackingType, LineParameter lineParameter, bool isSelected, bool bool_1)
+        private static TrackLineTool Smethod1(CommonEnums.TrackingTypes trackingType, LineParameter lineParameter, bool isSelected, bool flag9)
         {
             ArgumentNullException.ThrowIfNull(lineParameter);
             TrackLineTool trackLineTool = new(lineParameter)
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 TrackingType = trackingType
             };
             TrackLineTool trackLineTool2 = trackLineTool;
-            if (!bool_1)
+            if (!flag9)
             {
                 trackLineTool2.SetMouseHover(isTrue: false);
             }
@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            double double_ = LineHelper.LineAngle(LineParam.StartPoint, empty).Round(1);
+            double value6 = LineHelper.LineAngle(LineParam.StartPoint, empty).Round(1);
             double num = PointHelper.Distance(LineParam.StartPoint, empty).RoundToSmallPrecision();
             double num2 = cadCanvas.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
             bool flag = false;
@@ -200,13 +200,13 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (flag)
             {
-                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(double_), num, roundToWhole: false);
+                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(value6), num, roundToWhole: false);
             }
             LineParam.EndPoint = empty;
             SetMouseHover(isTrue: true);
             draw(CommonEnums.EDrawingColorType.TrackLineColor);
             string uIMessage = CommonFunction.GetUIMessage(CommonEnums.SnapPointType.ExtensionSnapPoint.ToString());
-            cadCanvas.ShowTrackingObjectDetails(double_, num, uIMessage);
+            cadCanvas.ShowTrackingObjectDetails(value6, num, uIMessage);
         }
 
         private bool Method6(CadCanvas? cadCanvas)
@@ -277,8 +277,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return false;
             }
-            double double_ = lineTool.LineParam.Length + PointHelper.Distance(lineTool.LineParam.StartPoint, cadCanvas.MousePoint);
-            UnitPoint endPoint = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(lineTool.LineParam.Angle), double_);
+            double offsetBy = lineTool.LineParam.Length + PointHelper.Distance(lineTool.LineParam.StartPoint, cadCanvas.MousePoint);
+            UnitPoint endPoint = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(lineTool.LineParam.Angle), offsetBy);
             lineTool.LineParam.EndPoint = endPoint;
             if (!LineHelper.IsPointInLine(lineTool.LineParam, cadCanvas.MousePoint, CommonConstants.ExtensionObjectHitwidth))
             {
@@ -328,9 +328,9 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            double double_ = LineHelper.LineAngle(snapPoint.SnapPoint, empty).Round(1);
+            double value6 = LineHelper.LineAngle(snapPoint.SnapPoint, empty).Round(1);
             double num = PointHelper.Distance(snapPoint.SnapPoint, empty).RoundToSmallPrecision();
-            cadCanvas.ShowTrackingObjectDetails(double_, num, snapPoint.Text);
+            cadCanvas.ShowTrackingObjectDetails(value6, num, snapPoint.Text);
             temporaryTrackPointData.PointOnTrackObject = empty;
         }
 

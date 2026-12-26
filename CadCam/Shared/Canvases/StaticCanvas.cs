@@ -38,20 +38,20 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public static CAMShapeTool GetCamShapeFromFile(string data)
         {
-            List<IDrawObject> list_ = OpenFile(data);
-            list_ = [.. list_.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
+            List<IDrawObject> drawing = OpenFile(data);
+            drawing = [.. drawing.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool))];
-            list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
+            drawing = ShapeHelper.ConvertSplinesToPolylines(drawing);
             if (Path.GetExtension(data).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
-                list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_);
+                drawing = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing);
             }
-            if (list_.Count == 1 && list_[0] is CAMShapeTool single)
+            if (drawing.Count == 1 && drawing[0] is CAMShapeTool single)
             {
                 return single;
             }
-            list_ = CorrectContourCommand.CorrectShapesForCam(list_);
-            return new CAMShapeTool(list_);
+            drawing = CorrectContourCommand.CorrectShapesForCam(drawing);
+            return new CAMShapeTool(drawing);
         }
 
         internal static Bitmap GetBitmapImageFromCamShapesForPdf(CamCanvas canvas,

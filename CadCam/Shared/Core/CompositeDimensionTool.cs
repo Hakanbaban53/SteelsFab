@@ -85,13 +85,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            int int_0 = -1;
+            int number7 = -1;
             if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
-                return int_0;
+                return number7;
             }
-            _ = DimensionParameter.DimensionObjects.Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
-            return int_0;
+            _ = DimensionParameter.DimensionObjects.Any(drawObject => (number7 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
+            return number7;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -216,9 +216,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 List<DimensionOwnerDetail>? list = Method_1(drawObject);
                 if (!list.IsNullOrEmpty())
                 {
-                    list.ForEach(dimensionOwnerDetail_0 =>
+                    list.ForEach(dimensionOwnerDetail2 =>
                     {
-                        dimensionOwnerDetail_0.OwnerObject = ownerObject;
+                        dimensionOwnerDetail2.OwnerObject = ownerObject;
                     });
                 }
             }

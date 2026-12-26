@@ -26,15 +26,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
         }
 
-        internal StockSheetEditor(StockSheetInfo stockSheetInfo_1, bool creating)
+        internal StockSheetEditor(StockSheetInfo stockSheetInfo2, bool creating)
         {
-            StockSheetInfo = stockSheetInfo_1;
+            StockSheetInfo = stockSheetInfo2;
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetcreatemodify");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             Title = DialogHelper.FindLocalizedResource(this, creating ? "CreateStockSheet" : "EditStockSheet") ?? string.Empty;
             Method_1();
-            if (stockSheetInfo_1.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
+            if (stockSheetInfo2.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 lblUnitPrice.Content = Resources["UnitPriceLbs"];
             }

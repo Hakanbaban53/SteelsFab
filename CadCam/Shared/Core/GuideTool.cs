@@ -38,10 +38,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => -1;
 
-        private GuideTool(GuideParameter guideParameter_0)
+        private GuideTool(GuideParameter guideParameter)
         {
-            GuideType = guideParameter_0.GuideType;
-            ShapeParam = new GuideParameter(guideParameter_0);
+            GuideType = guideParameter.GuideType;
+            ShapeParam = new GuideParameter(guideParameter);
         }
 
         public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)

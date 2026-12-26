@@ -17,10 +17,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(3, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects;
 
-        private UndoRedoRotateCAD(double double_0, UnitPoint unitPoint_0)
+        private UndoRedoRotateCAD(double degree, UnitPoint referencePoint4)
         {
-            _Degree = double_0;
-            _ReferencePoint = unitPoint_0;
+            _Degree = degree;
+            _ReferencePoint = referencePoint4;
             _DrawingObjects = [];
         }
 
@@ -42,8 +42,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            double double_ = (360.0 - _Degree) % 360.0;
-            return Method0(double_, _ReferencePoint, canvas);
+            double degree = (360.0 - _Degree) % 360.0;
+            return Method0(degree, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)

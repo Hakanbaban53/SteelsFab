@@ -207,10 +207,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected static IDrawObject GetArrow(UnitPoint targetPoint, UnitPoint anotherPoint)
         {
-            double double_ = 2.5 * CommonConstants.MMScan;
+            double offsetBy = 2.5 * CommonConstants.MMScan;
             double num = LineHelper.LineAngle(targetPoint, anotherPoint);
-            UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), double_, bool0: false);
-            UnitPoint unitPoint = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool0: false);
+            UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), offsetBy, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), offsetBy, bool0: false);
             List<UnitPoint> list = [item, targetPoint, unitPoint, item];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list));
             return CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
@@ -260,12 +260,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static double GetDimensionTextSize()
         {
-            double double_ = 10.0 * CommonConstants.MMScan;
+            double value6 = 10.0 * CommonConstants.MMScan;
             if (!ApplicationInfo.IsCad() && Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
-                double_ = 10.0 * CommonConstants.MMScan;
+                value6 = 10.0 * CommonConstants.MMScan;
             }
-            return DipHelper.PtToDip(double_);
+            return DipHelper.PtToDip(value6);
         }
 
         private static TextParameter? GetDimensionTextParameter(List<IDrawObject>? drawingObjects)

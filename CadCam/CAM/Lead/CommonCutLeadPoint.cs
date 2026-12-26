@@ -52,14 +52,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double num = LineHelper.LineAngle(LoPointOnShape, LiPointOnShape);
                 double num2 = LeadInLength / (Math.PI * 2.0 * LeadInRadius) * 360.0;
                 UnitPoint unitPoint = HitUtil.LineEndpoint(LiPointOnShape, ConversionHelper.DegressToRadians(num), LeadInRadius, bool0: false);
-                double double_ = num - num2 + 180.0;
-                LeadInPoint = CircleHelper.PointOnCircle(unitPoint, LeadInRadius, double_, bool0: true);
+                double value6 = num - num2 + 180.0;
+                LeadInPoint = CircleHelper.PointOnCircle(unitPoint, LeadInRadius, value6, bool0: true);
                 LeadInArcCenterPoint = unitPoint;
             }
             else
             {
-                double double_2 = LineHelper.LineAngle(LoPointOnShape, LiPointOnShape);
-                LeadInPoint = CircleHelper.PointOnCircle(LiPointOnShape, LeadInLength, double_2, bool0: true);
+                double value7 = LineHelper.LineAngle(LoPointOnShape, LiPointOnShape);
+                LeadInPoint = CircleHelper.PointOnCircle(LiPointOnShape, LeadInLength, value7, bool0: true);
             }
             if (isLeadOutAsArcSelected)
             {
@@ -68,8 +68,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double num3 = LineHelper.LineAngle(LiPointOnShape, LoPointOnShape);
                     double num4 = LeadOutLength / (Math.PI * 2.0 * LeadOutRadius) * 360.0;
                     UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(LoPointOnShape, ConversionHelper.DegressToRadians(num3), LeadOutRadius, bool0: false);
-                    double double_3 = num3 + num4 + 180.0;
-                    LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, LeadOutRadius, double_3, bool0: true);
+                    double value8 = num3 + num4 + 180.0;
+                    LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, LeadOutRadius, value8, bool0: true);
                     LeadOutArcCenterPoint = leadOutArcCenterPoint;
                 }
                 else
@@ -79,8 +79,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                double double_4 = LineHelper.LineAngle(LiPointOnShape, LoPointOnShape);
-                LeadOutPoint = CircleHelper.PointOnCircle(LoPointOnShape, LeadInLength, double_4, bool0: true);
+                double value9 = LineHelper.LineAngle(LiPointOnShape, LoPointOnShape);
+                LeadOutPoint = CircleHelper.PointOnCircle(LoPointOnShape, LeadInLength, value9, bool0: true);
             }
             base.SetLeadObject();
         }

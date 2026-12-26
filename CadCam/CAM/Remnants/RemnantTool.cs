@@ -31,9 +31,9 @@ namespace SteelsFab.CadCam.CAM.Remnants
 
         public override int MaxDrawingPoints => -1;
 
-        private RemnantTool(RemnantParameter remnantParameter_0)
+        private RemnantTool(RemnantParameter remnantParameter)
         {
-            ShapeParam = remnantParameter_0;
+            ShapeParam = remnantParameter;
         }
 
         public static RemnantTool GetRemnantShape(RemnantParameter remnantParameter0)
@@ -184,12 +184,12 @@ namespace SteelsFab.CadCam.CAM.Remnants
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RemnantParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), RemnantParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(RemnantParam.Points.Min(point4 => point4.XWhole), RemnantParam.Points.Min(point5 => point5.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
+            return new UnitPoint(RemnantParam.Points.Max(point4 => point4.XWhole), RemnantParam.Points.Max(point5 => point5.YWhole));
         }
 
         public override EntityObject? GetNetDXFEntity()

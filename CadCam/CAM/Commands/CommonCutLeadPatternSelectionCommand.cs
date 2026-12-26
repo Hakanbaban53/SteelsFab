@@ -54,18 +54,18 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
+            string secondEmpty = string.Empty;
             string statusBarMessage = CurrentCanvas.GetStatusBarMessage("PATTERN");
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_COMMON_CUT_OBJECT");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("SELECT_COMMON_CUT_OBJECT");
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_TO_INITIATE_PATTERN");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT_TO_INITIATE_PATTERN");
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
-                    string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_ARROW_TO_SELECT_DIRECTION") + ", " + CurrentCanvas.GetStatusBarMessage("PRESS_I_TO_START_NEW_PATTERN");
+                    secondEmpty = CurrentCanvas.GetStatusBarMessage("CLICK_ON_ARROW_TO_SELECT_DIRECTION") + ", " + CurrentCanvas.GetStatusBarMessage("PRESS_I_TO_START_NEW_PATTERN");
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Select:
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 default:
                     break;
             }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            CurrentCanvas.SetStatusBarMessage(statusBarMessage, secondEmpty);
         }
 
         public void ModifyCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended1)

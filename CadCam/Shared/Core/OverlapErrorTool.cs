@@ -6,8 +6,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal bool HasCoincidentEdges { get; set; }
 
-        private OverlapErrorTool(OverlapErrorParameter overlapErrorParameter_0)
-            : base(ErrorToolType.Overlapping, overlapErrorParameter_0)
+        private OverlapErrorTool(OverlapErrorParameter overlapErrorParameter)
+            : base(ErrorToolType.Overlapping, overlapErrorParameter)
         {
         }
 

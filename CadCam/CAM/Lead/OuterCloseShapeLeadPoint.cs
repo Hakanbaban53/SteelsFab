@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
-            bool bool_ = newLeadPointInput0.IsAllowedToValidate;
+            bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             CloseShapeTool closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool
                 ?? throw new ArgumentException("TargetShape must be a close-shape tool.", nameof(newLeadPointInput0));
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
@@ -43,18 +43,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool outerCloseShapeLeadPoint = false;
             if (useManualLeadInLeadOutSettings && !flag)
             {
-                outerCloseShapeLeadPoint = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt);
+                outerCloseShapeLeadPoint = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt);
             }
             else
             {
-                outerCloseShapeLeadPoint = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt, newLeadPointInput0.CanUseAlternativeLeadSettings, flag);
+                outerCloseShapeLeadPoint = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt, newLeadPointInput0.CanUseAlternativeLeadSettings, flag);
                 if (flag)
                 {
                     LeadPointType = CommonEnums.LeadPointType.TransitBevelLeadpoint;
                 }
             }
             newLeadPointInput0.IsValid = outerCloseShapeLeadPoint;
-            newLeadPointInput0.IsAllowedToValidate = bool_;
+            newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             IsGeneratedBasedOnNewStrategy = true;
         }
 
@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = newLeadPointInput0.TargetShape;
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
-            bool bool_ = newLeadPointInput0.IsAllowedToValidate;
+            bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             DrawObjects = MergeBevelToSideWhileSideIsZero(closedShapeOuterLayer);
@@ -72,8 +72,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = true;
             bool flag = HasSideAndBevelTransition(closedShapeOuterLayer);
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt);
-            newLeadPointInput0.IsAllowedToValidate = bool_;
+            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt);
+            newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             IsGeneratedBasedOnNewStrategy = true;
         }
 
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
-            bool bool_ = updateLeadPointInput0.IsAllowedToValidate;
+            bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool
                 ?? throw new ArgumentException("TargetShape must be a close-shape tool.", nameof(updateLeadPointInput0));
@@ -96,31 +96,31 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool canUseAlternativeLeadSettings = false;
             if (useManualLeadInLeadOutSettings && !flag)
             {
-                LeadPoint leadPoint_ = this;
+                LeadPoint leadPoint = this;
                 if (LeadStrategyHelper.TryCopyModifiedState(this, MOldLeadPoint))
                 {
                     if (!canUseAlternativeLeadSettings)
                     {
-                        LeadHelper.ApplyLeadSettings(ref leadPoint_, updateLeadPointInput0.Configuration.DefaultLeadSettings);
+                        LeadHelper.ApplyLeadSettings(ref leadPoint, updateLeadPointInput0.Configuration.DefaultLeadSettings);
                     }
                     else
                     {
-                        LeadHelper.ApplyLeadSettings(ref leadPoint_, updateLeadPointInput0.Configuration.AlternativeLeadSettings);
+                        LeadHelper.ApplyLeadSettings(ref leadPoint, updateLeadPointInput0.Configuration.AlternativeLeadSettings);
                     }
                 }
                 else
                 {
-                    LeadHelper.CopyModifiedLeadDimensions(leadPoint_, MOldLeadPoint, DrawObjects, double0);
+                    LeadHelper.CopyModifiedLeadDimensions(leadPoint, MOldLeadPoint, DrawObjects, double0);
                 }
-                outerCloseShapeLeadPoint = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt);
+                outerCloseShapeLeadPoint = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref isAllowedToValidate, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt);
             }
             else
             {
-                outerCloseShapeLeadPoint = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt, flag);
+                outerCloseShapeLeadPoint = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref isAllowedToValidate, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt, flag);
             }
             MOldLeadPoint = null;
             updateLeadPointInput0.IsValid = outerCloseShapeLeadPoint;
-            updateLeadPointInput0.IsAllowedToValidate = bool_;
+            updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             IsGeneratedBasedOnNewStrategy = true;
         }
 
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = oldLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             bool hasSideAndBevelTransition = HasSideAndBevelTransition(closeShapeTool);
-            bool bool_2 = false;
+            bool flag9 = false;
             bool useAlternativeSettings = false;
             if (oldLeadPoint.IsModified)
             {
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LiloPointOnShape = oldLeadPoint.LiloPointOnShape;
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref bool_2, useAlternativeSettings, double0, hasSideAndBevelTransition);
+            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref flag9, useAlternativeSettings, double0, hasSideAndBevelTransition);
             updateLeadPointInput0.IsValid = outerCloseShapeLeadPointForCuttingDirection;
             updateLeadPointInput0.IsAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             CuttingDrawingObjects = null;
@@ -171,8 +171,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
         public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShape, Configuration configuration0, List<CAMShapeTool> camShapes)
         {
-            LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShape, camshapeTool0, camShapes, leadPointValidityInput_, null, configuration0)
+            LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
+            NewLeadPointInput newLeadPointInput = new(closeShape, camshapeTool0, camShapes, leadPointValidityInput, null, configuration0)
             {
                 IsAllowedToValidate = true
             };
@@ -201,11 +201,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
                 return;
             }
-            int int_ = toolPath.IndexOf(this);
+            int number7 = toolPath.IndexOf(this);
             OuterCloseShapeLeadPoint? outerCloseShapeLeadPoint = Clone() as LeadPoint as OuterCloseShapeLeadPoint;
             if (DeleteLeadInLeadOutHelper.DeleteLeadOut(outerCloseShapeLeadPoint))
             {
-                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, outerCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, outerCloseShapeLeadPoint, number7);
             }
         }
 

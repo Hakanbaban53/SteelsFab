@@ -23,9 +23,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(3)]
         private readonly CommonEnums.CanvasLayers _CanvasLayerType;
 
-        private UndoRedoAdd(ICanvasLayer icanvasLayer_0)
+        private UndoRedoAdd(ICanvasLayer canvasLayer)
         {
-            _CanvasLayerType = icanvasLayer_0.Type;
+            _CanvasLayerType = canvasLayer.Type;
             _drawObjects = [];
         }
 
@@ -56,13 +56,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             if (Method0(layer, canvas.DataModel))
             {
-                if (canvas is CamCanvas wpfcamCanvas_)
+                if (canvas is CamCanvas camCanvas2)
                 {
-                    IEnumerable<CAMShapeTool> ienumerable_ = _drawObjects.OfType<CAMShapeTool>();
-                    if (!ienumerable_.IsNullOrEmpty())
+                    IEnumerable<CAMShapeTool> camShapes = _drawObjects.OfType<CAMShapeTool>();
+                    if (!camShapes.IsNullOrEmpty())
                     {
-                        Method2(wpfcamCanvas_, ienumerable_);
-                        Method4(bool_0: true, wpfcamCanvas_, ienumerable_);
+                        Method2(camCanvas2, camShapes);
+                        Method4(flag9: true, camCanvas2, camShapes);
                     }
                 }
                 return true;
@@ -80,13 +80,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             if (Method_1(layer, canvas.DataModel))
             {
-                if (canvas is CamCanvas wpfcamCanvas_)
+                if (canvas is CamCanvas camCanvas2)
                 {
-                    IEnumerable<CAMShapeTool> ienumerable_ = _drawObjects.OfType<CAMShapeTool>();
-                    if (!ienumerable_.IsNullOrEmpty())
+                    IEnumerable<CAMShapeTool> camShapes = _drawObjects.OfType<CAMShapeTool>();
+                    if (!camShapes.IsNullOrEmpty())
                     {
-                        Method3(wpfcamCanvas_);
-                        Method4(bool_0: false, wpfcamCanvas_, ienumerable_);
+                        Method3(camCanvas2);
+                        Method4(flag9: false, camCanvas2, camShapes);
                     }
                 }
                 return true;
@@ -147,9 +147,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _leadObjs.Clear();
         }
 
-        private static void Method4(bool bool_0, CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
+        private static void Method4(bool flag9, CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
         {
-            camCanvas.RaiseUndoRedoPartsQuantityChanged(camShapes, !bool_0);
+            camCanvas.RaiseUndoRedoPartsQuantityChanged(camShapes, !flag9);
         }
 
     }

@@ -13,12 +13,12 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             for (int i = 0; i < cAngleDatas.Count; i++)
             {
                 List<CAngleData> otherCAngleDatas = cAngleDatas[i];
-                List<CAngleData> value = ProcessForward(otherCAngleDatas, out bool bool_);
-                if (bool_)
+                List<CAngleData> value = ProcessForward(otherCAngleDatas, out bool flag9);
+                if (flag9)
                 {
-                    value = ProcessBackward(otherCAngleDatas, out bool_);
+                    value = ProcessBackward(otherCAngleDatas, out flag9);
                 }
-                if (!bool_)
+                if (!flag9)
                 {
                     result = true;
                     cAngleDatas[i] = value;
@@ -76,10 +76,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return cAngleDatas;
         }
 
-        private static bool Smethod0(double double_0)
+        private static bool Smethod0(double value6)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            return configuration.IsNewTorch || (double_0 >= -90.0 && double_0 <= 450.0);
+            return configuration.IsNewTorch || (value6 >= -90.0 && value6 <= 450.0);
         }
 
         public static List<CAngleData> ProcessBackward(List<CAngleData> cAngleDatas, out bool bool0)

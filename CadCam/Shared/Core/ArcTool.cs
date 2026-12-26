@@ -38,9 +38,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private ArcTool(ArcParameter arcParameter_0)
+        private ArcTool(ArcParameter arcParameter)
         {
-            ShapeParam = new ArcParameter(arcParameter_0);
+            ShapeParam = new ArcParameter(arcParameter);
         }
 
         protected override IDrawObject CloneMembers()
@@ -226,8 +226,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[0], list[1]);
-            double num7 = Math.Abs(PointHelper.Distance(unitPoint_, ArcParam.CenterPoint));
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[0], list[1]);
+            double num7 = Math.Abs(PointHelper.Distance(firstUnitPoint, ArcParam.CenterPoint));
             double num8 = (ArcParam.Radius * ArcParam.Radius / num7) - ArcParam.Radius;
             _ = num8 / ArcParam.Radius;
             List<UnitPoint> unitPoints = [];
@@ -296,8 +296,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint CenterOfGravity()
         {
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(ArcParam.StartPoint, ArcParam.EndPoint);
-            return LineHelper.LineMidpoint(unitPoint_, ArcParam.ArcCenter);
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(ArcParam.StartPoint, ArcParam.EndPoint);
+            return LineHelper.LineMidpoint(firstUnitPoint, ArcParam.ArcCenter);
         }
 
         public override double Area()
@@ -308,24 +308,24 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            double double_ = ArcParam.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance)
+            double value6 = ArcParam.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance)
                 ? ArcParam.CenterPoint.XWhole - ArcParam.Radius
                 : (ArcParam.StartPoint.XWhole < ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole;
-            double double_2 = ArcParam.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance)
+            double value7 = ArcParam.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance)
                 ? ArcParam.CenterPoint.YWhole - ArcParam.Radius
                 : (ArcParam.StartPoint.YWhole < ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole;
-            return new UnitPoint(double_, double_2);
+            return new UnitPoint(value6, value7);
         }
 
         public override UnitPoint Maximum()
         {
-            double double_ = ArcParam.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance)
+            double value6 = ArcParam.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance)
                 ? ArcParam.CenterPoint.XWhole + ArcParam.Radius
                 : (ArcParam.StartPoint.XWhole > ArcParam.EndPoint.XWhole) ? ArcParam.StartPoint.XWhole : ArcParam.EndPoint.XWhole;
-            double double_2 = ArcParam.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance)
+            double value7 = ArcParam.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance)
                 ? ArcParam.CenterPoint.YWhole + ArcParam.Radius
                 : (ArcParam.StartPoint.YWhole > ArcParam.EndPoint.YWhole) ? ArcParam.StartPoint.YWhole : ArcParam.EndPoint.YWhole;
-            return new UnitPoint(double_, double_2);
+            return new UnitPoint(value6, value7);
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -362,9 +362,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     int num2;
                     for (num2 = 90; num < ArcParam.EndAngle; num += num2)
                     {
-                        double double_ = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_, ArcParam.Radius, roundToWhole: false);
-                        QuadrantSnapPoint quadrantSnapPoint = new(this, unitPoint_);
+                        double angle2 = ConversionHelper.DegressToRadians(num);
+                        UnitPoint point4 = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, angle2, ArcParam.Radius, roundToWhole: false);
+                        QuadrantSnapPoint quadrantSnapPoint = new(this, point4);
                         list.Add(quadrantSnapPoint);
                     }
                     num2 = -90;

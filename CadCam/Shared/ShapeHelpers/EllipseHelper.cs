@@ -302,10 +302,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return null;
             }
-            LineParameter lineParameter_ = new(p, p2);
+            LineParameter lineParameter2 = new(p, p2);
             LineParameter lineParameter = new(p, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, isCloseShape: true);
-            List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, bool_0: true, isCloseShape: true);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter2, flag9: true, isCloseShape: true);
+            List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, flag9: true, isCloseShape: true);
             List<UnitPoint> otherUnitPoints = [];
             if (list != null)
             {
@@ -330,19 +330,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             LineTool line2 = LineTool.GetLine(new LineParameter(unitPoint0, p2));
             double angleBetweenLines = LineHelper.GetAngleBetweenLines(line, line2, unitPoint0);
             double num = angleBetweenLines / 2.0;
-            double double_ = line.LineParam.Angle + num;
-            if (!LineHelper.IsAngleInBetweenBasedOnDistance(double_, line.LineParam.Angle, line2.LineParam.Angle))
+            double value6 = line.LineParam.Angle + num;
+            if (!LineHelper.IsAngleInBetweenBasedOnDistance(value6, line.LineParam.Angle, line2.LineParam.Angle))
             {
-                double_ = line.LineParam.Angle - num;
+                value6 = line.LineParam.Angle - num;
             }
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, roundToWhole: false);
-            LineParameter lineParameter_ = new(unitPoint0, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, isCloseShape: false);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(value6), 1.0, roundToWhole: false);
+            LineParameter lineParameter = new(unitPoint0, p3);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter, flag9: true, isCloseShape: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list;
         }
 
-        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool bool_0, bool isCloseShape)
+        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool flag9, bool isCloseShape)
         {
             EllipseTool ellipseTool = (EllipseTool)ellipse.Clone();
             ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
@@ -350,13 +350,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             lineTool.RotateShape(0.0 - ellipse.EllipseParam.Angle, ellipse.EllipseParam.CenterPoint);
             lineParameter = lineTool.LineParam;
             UnitPoint unitPoint = ellipseTool.EllipseParam.CenterPoint - new UnitPoint(ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
-            RectangleF rectangleF_ = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
-            List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF_, lineParameter.StartPoint, lineParameter.EndPoint, bool_0: false);
-            if (bool_0 || isCloseShape)
+            RectangleF rectangleF = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
+            List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF, lineParameter.StartPoint, lineParameter.EndPoint, flag9: false);
+            if (flag9 || isCloseShape)
             {
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if ((bool_0 && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (isCloseShape && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
+                    if ((flag9 && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (isCloseShape && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
                     {
                         list.RemoveAt(i);
                         i--;
@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static List<UnitPoint> IntersectRectangleEllipseWithLine(RectangleF rectangleF, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool_0)
+        private static List<UnitPoint> IntersectRectangleEllipseWithLine(RectangleF rectangleF, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool flag9)
         {
             if (rectangleF.Width != 0.0 && rectangleF.Height != 0.0 && (firstUnitPoint.X != secondUnitPoint.X || firstUnitPoint.Y != secondUnitPoint.Y))
             {
@@ -446,7 +446,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     foreach (float item in list)
                     {
                         float num9 = item;
-                        if (!bool_0 || (num9 >= 0f && num9 <= 1f))
+                        if (!flag9 || (num9 >= 0f && num9 <= 1f))
                         {
                             float num10 = Convert.ToSingle(firstUnitPoint.X + ((secondUnitPoint.X - firstUnitPoint.X) * (double)num9) + (double)num);
                             float num11 = Convert.ToSingle(firstUnitPoint.Y + ((secondUnitPoint.Y - firstUnitPoint.Y) * (double)num9) + (double)num2);
@@ -473,9 +473,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 num = ellipseParameter.YRadius;
                 yRadius = ellipseParameter.XRadius;
             }
-            double double_ = Math.Sqrt(Math.Pow(num, 2.0) - Math.Pow(yRadius, 2.0));
-            UnitPoint item = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle), double_, roundToWhole: false);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle + 180.0), double_, roundToWhole: false);
+            double length = Math.Sqrt(Math.Pow(num, 2.0) - Math.Pow(yRadius, 2.0));
+            UnitPoint item = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle), length, roundToWhole: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle + 180.0), length, roundToWhole: false);
             List<UnitPoint> list = [item, unitPoint];
             return list;
         }

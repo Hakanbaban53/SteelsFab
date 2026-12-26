@@ -12,9 +12,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static UnitPoint PointOnCircle(double xWhole, double yWhole, double double2, double double3)
         {
-            double double_4 = yWhole + (Math.Sin(double3) * double2);
-            double double_5 = xWhole + (Math.Cos(double3) * double2);
-            return new UnitPoint(double_5, double_4);
+            double value6 = yWhole + (Math.Sin(double3) * double2);
+            double value7 = xWhole + (Math.Cos(double3) * double2);
+            return new UnitPoint(value7, value6);
         }
 
         public static UnitPoint PointOnCircle(UnitPoint unitPoint, double double0, double double1, bool bool0)

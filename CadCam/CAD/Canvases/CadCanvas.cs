@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             list ??= [];
             bool flag = Method_46();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
-            if (flag && !list.Exists(idrawObject_0 => idrawObject_0 == NewDrawingObject))
+            if (flag && !list.Exists(drawObject2 => drawObject2 == NewDrawingObject))
             {
                 if (NewDrawingObject is { } newDrawingObject)
                 {
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 if (flag && newDrawingObject?.Id == drawObject.Id)
                 {
-                    ISnapPoint? snapPoint = snapPoints.FirstOrDefault(isnapPoint_2 => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
+                    ISnapPoint? snapPoint = snapPoints.FirstOrDefault(snapPoint3 => snapPoint3.SnapPoint.EqualsInPrecision4(MousePoint));
                     if (snapPoint == null)
                     {
                         continue;

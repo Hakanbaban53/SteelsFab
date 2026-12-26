@@ -183,9 +183,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 EnsureOutputDirectory(path);
                 DxfExportCompatibility.SaveR12(document, path);
             }
-            catch (Exception exception_2) when (ErrorPolicy.IsRecoverable(exception_2))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_2);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
@@ -240,9 +240,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 EnsureOutputDirectory(path);
                 return DxfExportCompatibility.Save(dxfDocument, path);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
         }
@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Func<SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits = null)
         {
             List<IDrawObject> list = [];
-            bool bool_ = false;
+            bool legacyTextPlacement = false;
             using Reader reader = new();
             try
             {
@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         && Version.TryParse(reader.D.CreatedBy[Common.DXFCREATEDBY.Length..], out Version? result)
                         && result < Common.DXFExportFirstpointVersion)
                     {
-                        bool_ = true;
+                        legacyTextPlacement = true;
                     }
                 }
                 double globalLinetypeScale = reader.D.Header?.GetVariableValue("$LTSCALE") is not string drawingScale ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
@@ -457,24 +457,24 @@ namespace SteelsFab.CadCam.Shared.Core
                                 ApplyMarkingGroup(polyline.Comment, drawObject);
                                 break;
                             case Text text:
-                                drawObject = DrawTextDxf(text, bool_);
+                                drawObject = DrawTextDxf(text, legacyTextPlacement);
                                 break;
                             case SpLine spline:
                                 drawObject = DrawSPLineDXF(spline);
                                 break;
                             case Insert insert:
-                                blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, bool_, CancellationToken);
+                                blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, legacyTextPlacement, CancellationToken);
                                 drawObject = blockExpansion.Expand(insert);
                                 break;
                             case Dimension dimension:
-                                drawObject = DrawDimensionDXF(dimension, reader.D.Blocks, reader.D.Tables, bool_);
+                                drawObject = DrawDimensionDXF(dimension, reader.D.Blocks, reader.D.Tables, legacyTextPlacement);
                                 if (drawObject != null)
                                 {
                                     dimensions.Add(drawObject, dimension);
                                 }
                                 break;
                             case MText text:
-                                drawObject = DrawMTextDxf(text, bool_);
+                                drawObject = DrawMTextDxf(text, legacyTextPlacement);
                                 break;
                             case Point point:
                                 drawObject = DrawPointDXF(point);
@@ -898,7 +898,7 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(entity0);
             Text text = (Text)entity0;
             string textString = text.TextString;
-            UnitPoint unitPoint_ = new(text.X, text.Y);
+            UnitPoint point4 = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
             if (string.IsNullOrEmpty(textString))
             {
@@ -906,11 +906,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (text.HorizontalAlignment != 0 || text.VerticalAlignment != 0)
             {
-                unitPoint_ = unitPoint;
+                point4 = unitPoint;
             }
-            unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
+            point4 = OCSToWCSUtil.ConvertOCSToWCS(point4, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
             double x = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(text.Angle, 0.0), text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ).X;
-            TextParameter textParameter = new(unitPoint_)
+            TextParameter textParameter = new(point4)
             {
                 Angle = x,
                 ObliqueAngle = text.ObliqueAngle,
@@ -960,7 +960,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return null;
             }
             List<IDrawObject> list = [];
-            UnitPoint unitPoint_ = dimension.DefinitionPoint;
+            UnitPoint definitionPoint = dimension.DefinitionPoint;
             UnitPoint first = dimension.FirstReferencePoint;
             UnitPoint second = dimension.SecondReferencePoint;
             CommonEnums.DimensionType dimensionType = dimension.DimensionType;
@@ -1039,9 +1039,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (dimensionType is CommonEnums.DimensionType.Diameter or CommonEnums.DimensionType.Radius or CommonEnums.DimensionType.Angular)
             {
-                unitPoint_ = new UnitPoint(0.0, 0.0);
+                definitionPoint = new UnitPoint(0.0, 0.0);
             }
-            IDrawObject? drawing = CreateImportedDimension(dimensionType, first, second, unitPoint_, list, pointOnTarget, firstUnitPoint, secondUnitPoint);
+            IDrawObject? drawing = CreateImportedDimension(dimensionType, first, second, definitionPoint, list, pointOnTarget, firstUnitPoint, secondUnitPoint);
             if (drawing != null && !dimension.UsesAutomaticText)
             {
                 drawing.DxfDimensionTextOverride = Common.DecodeEncodedNonAsciiCharacters(dimension.UserText);
@@ -1643,15 +1643,15 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num *= 0.75;
             }
-            UnitPoint unitPoint_ = new(text.X, text.Y);
+            UnitPoint point4 = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
             if (text.HorizontalAlignment != 0 || text.VerticalAlignment != 0)
             {
-                unitPoint_ = unitPoint;
+                point4 = unitPoint;
             }
-            unitPoint_ = OCSToWCSUtil.ConvertOCSToWCS(unitPoint_, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
+            point4 = OCSToWCSUtil.ConvertOCSToWCS(point4, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
             double x = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(text.Angle, 0.0), text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ).X;
-            TextParameter textParameter = new(unitPoint_, Common.DecodeEncodedNonAsciiCharacters(textString))
+            TextParameter textParameter = new(point4, Common.DecodeEncodedNonAsciiCharacters(textString))
             {
                 Angle = x,
                 FontSize = num

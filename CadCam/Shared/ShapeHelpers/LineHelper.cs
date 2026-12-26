@@ -28,8 +28,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 double num2 = Math.Abs(Math.Atan(d2));
                 double a = Math.Abs(num2 - num);
                 double distance = PointHelper.Distance(unitPoint, secondSecondUnitPoint);
-                double double_1 = Math.Abs(distance * Math.Sin(a));
-                return double_1.LessOrEqualsInPrecision4(pointTolerance);
+                double value6 = Math.Abs(distance * Math.Sin(a));
+                return value6.LessOrEqualsInPrecision4(pointTolerance);
             }
             return true;
         }
@@ -255,25 +255,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static UnitPoint LinesIntersectPoint(UnitPoint startPoint, UnitPoint endPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool0, bool bool1)
         {
-            double double_ = 0.0;
-            double double_2 = 0.0;
-            return !TryIntersect(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
+            double value6 = 0.0;
+            double value7 = 0.0;
+            return !TryIntersect(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, ref value6, ref value7, flag9: true, bool0, bool1)
                 ? UnitPoint.Empty
-                : new UnitPoint(double_, double_2);
+                : new UnitPoint(value6, value7);
         }
 
         public static UnitPoint LinesIntersectPoint(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole)
         {
-            double double_8 = 0.0;
-            double double_9 = 0.0;
-            return !TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref double_8, ref double_9, bool_0: true, bool_1: false, bool_2: false)
+            double value6 = 0.0;
+            double value7 = 0.0;
+            return !TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref value6, ref value7, flag9: true, flag10: false, flag11: false)
                 ? UnitPoint.Empty
-                : new UnitPoint(double_8, double_9);
+                : new UnitPoint(value6, value7);
         }
 
         public static bool LinesIntersectPoint(ref double firstXWhole, ref double firstYWhole, ref double secondXWhole, ref double secondYWhole, ref double thirdXWhole, ref double thirdYWhole, ref double fourthXWhole, ref double fourthYWhole, ref double double8, ref double double9)
         {
-            return TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
+            return TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref double8, ref double9, flag9: true, flag10: false, flag11: false);
         }
 
         public static UnitPoint LineMidpointWhole(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -298,10 +298,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static bool LinesIntersect(UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondStartPoint, UnitPoint secondEndPoint, ref UnitPoint unitPoint, bool bool0, bool bool1)
         {
-            double double_ = 0.0;
-            double double_2 = 0.0;
-            bool flag = LinesIntersect(firstStartPoint, firstEndPoint, secondStartPoint, secondEndPoint, ref double_, ref double_2, bool0: true, bool0, bool1);
-            unitPoint = flag ? new UnitPoint(double_, double_2) : UnitPoint.Empty;
+            double value6 = 0.0;
+            double value7 = 0.0;
+            bool flag = LinesIntersect(firstStartPoint, firstEndPoint, secondStartPoint, secondEndPoint, ref value6, ref value7, bool0: true, bool0, bool1);
+            unitPoint = flag ? new UnitPoint(value6, value7) : UnitPoint.Empty;
             return flag;
         }
 
@@ -327,7 +327,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return NearestPointOnLine(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, bool0);
         }
 
-        private static UnitPoint ProjectAtAngle(double xWhole, double yWhole, double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double double_6)
+        private static UnitPoint ProjectAtAngle(double xWhole, double yWhole, double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double value6)
         {
             if (xWhole == secondXWhole)
             {
@@ -339,7 +339,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 firstYWhole = num2;
             }
             double num3 = LineAngleR(xWhole, yWhole, secondXWhole, secondYWhole, 0.0);
-            double num4 = LineAngleR(xWhole, yWhole, firstXWhole, firstYWhole, double_6);
+            double num4 = LineAngleR(xWhole, yWhole, firstXWhole, firstYWhole, value6);
             double d = num3 - num4;
             double num5 = (xWhole - secondXWhole) / Math.Cos(num3);
             double num6 = Math.Cos(d) * num5;
@@ -350,9 +350,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(num7, num8);
         }
 
-        private static UnitPoint ProjectAtAngleSingle(double double_0, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double double_6)
+        private static UnitPoint ProjectAtAngleSingle(double value6, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double value7)
         {
-            float num = (float)double_0;
+            float num = (float)value6;
             float num2 = (float)firstYWhole;
             float num3 = (float)secondXWhole;
             float num4 = (float)secondYWhole;
@@ -368,7 +368,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 num4 = num8;
             }
             float num9 = (float)LineAngleR(num, num2, num5, num6, 0.0);
-            float num10 = (float)LineAngleR(num, num2, num3, num4, double_6);
+            float num10 = (float)LineAngleR(num, num2, num3, num4, value7);
             float num11 = num9 - num10;
             float num12 = (num - num5) / (float)Math.Cos(num9);
             float num13 = (float)Math.Cos(num11) * num12;
@@ -544,8 +544,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double AngleBetweenTwoLines(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint startPoint, UnitPoint endPoint)
         {
-            double double_ = Math.Atan2(Math.Abs(((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.Y - startPoint.Y)) - ((endPoint.X - startPoint.X) * (secondUnitPoint.Y - firstUnitPoint.Y))), ((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.X - startPoint.X)) + ((secondUnitPoint.Y - firstUnitPoint.Y) * (endPoint.Y - startPoint.Y)));
-            return ConversionHelper.RadiansToDegrees(double_);
+            double value6 = Math.Atan2(Math.Abs(((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.Y - startPoint.Y)) - ((endPoint.X - startPoint.X) * (secondUnitPoint.Y - firstUnitPoint.Y))), ((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.X - startPoint.X)) + ((secondUnitPoint.Y - firstUnitPoint.Y) * (endPoint.Y - startPoint.Y)));
+            return ConversionHelper.RadiansToDegrees(value6);
         }
 
         public static UnitPoint FindApparentIntersectPoint(LineTool firstLine, LineTool? secondLine, bool bool0, bool bool1)
@@ -602,14 +602,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     line.LineParam.EndPoint
                 ];
             }
-            double double_ = line.LineParam.Length / int0;
+            double value6 = line.LineParam.Length / int0;
             double num = LineAngleR(line.LineParam.StartPoint, line.LineParam.EndPoint, 0.0);
             list.Add(line.LineParam.StartPoint);
             UnitPoint unitPoint = line.LineParam.StartPoint;
             int num2 = int0 - 2;
             for (int i = 0; i < num2; i++)
             {
-                UnitPoint firstUnitPoint = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, double_);
+                UnitPoint firstUnitPoint = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, value6);
                 if (HasLineAngle(firstUnitPoint, line.LineParam.EndPoint, num))
                 {
                     list.Add(firstUnitPoint);

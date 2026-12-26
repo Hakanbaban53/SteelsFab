@@ -68,13 +68,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0(bool_1: true);
+            Method0(isEnabled2: true);
         }
 
-        private void Method0(bool bool_1)
+        private void Method0(bool isEnabled2)
         {
-            txtCenterPointX.IsEnabled = bool_1;
-            txtCenterPointY.IsEnabled = bool_1;
+            txtCenterPointX.IsEnabled = isEnabled2;
+            txtCenterPointY.IsEnabled = isEnabled2;
         }
     }
 }
