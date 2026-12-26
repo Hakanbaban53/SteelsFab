@@ -16,26 +16,26 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             [LocCategory("")]
             [LocalizedDisplayName("ENTER_QUNATITY")]
-            public int Int32_0 { get; set; }
+            public int Quantity { get; set; }
 
             public CopyAsArrayQuantityInput()
             {
-                Int32_0 = 0;
+                Quantity = 0;
             }
         }
 
         private class CopyAsArraySpacingInput
         {
-            private double double_0;
+            private double distance;
 
-            private double double_1;
+            private double angle;
 
             [LocalizedDisplayName("Distance_Between")]
             [LocalizedDescription("Distance_Between")]
             [LocCategory("")]
-            public double Double_0
+            public double Distance
             {
-                get => double_0; set => double_0 = value.RoundToThreePrecision();
+                get => distance; set => distance = value.RoundToThreePrecision();
             }
 
             [LocalizedDescription("Angle")]
@@ -43,17 +43,17 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocCategory("")]
             public double Angle
             {
-                get => double_1; set => double_1 = value.RoundToThreePrecision();
+                get => angle; set => angle = value.RoundToThreePrecision();
             }
         }
 
-        private int int_0 = 1;
+        private int quantity = 1;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint startPoint;
 
-        private readonly List<List<IDrawObject>> list_0 = [];
+        private readonly List<List<IDrawObject>> copyGroups = [];
 
-        private UnitPoint unitPoint_2;
+        private UnitPoint lastPoint;
 
         private LineTool? line;
 
@@ -61,12 +61,12 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                if (CurrentCanvas is CadCanvas && !Smethod0(ref int_0))
+                if (CurrentCanvas is CadCanvas && !TryAskQuantity(ref quantity))
                 {
                     CurrentCanvas.SetCommand(new NoneCommand());
                     return;
                 }
-                Method0();
+                CreateCopies();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -79,13 +79,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method_1();
+                        HandleClick();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        Method2();
+                        PreviewAtMouse();
                         break;
                     case CommandEnums.CommandSenderType.MouseDownRight:
-                        Method4(mousePoint);
+                        PlaceBySpacing(mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -104,10 +104,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method_1();
+                        HandleClick();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        Method2();
+                        PreviewAtMouse();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
@@ -121,11 +121,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void Cancel()
         {
-            CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-            CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
-            CurrentCanvas.DataModel.DrawingObjects.ForEach(idrawObject_0 =>
+            CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+            CurrentCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
+            CurrentCanvas.DataModel.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.IsCopyAsArrayOriginal = false;
+                drawObject.IsCopyAsArrayOriginal = false;
             });
         }
 
@@ -149,24 +149,24 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
         }
 
-        private void Method0()
+        private void CreateCopies()
         {
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
-            for (int i = 0; i < int_0; i++)
+            for (int i = 0; i < quantity; i++)
             {
                 List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Select(drawObject => drawObject.Clone())];
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
-                list_0.Add(list);
+                copyGroups.Add(list);
             }
         }
 
-        private void Method_1()
+        private void HandleClick()
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInit)
             {
-                unitPoint_1 = MousePoint;
-                unitPoint_2 = MousePoint;
-                line = LineTool.GetLine(new LineParameter(unitPoint_1, MousePoint));
+                startPoint = MousePoint;
+                lastPoint = MousePoint;
+                line = LineTool.GetLine(new LineParameter(startPoint, MousePoint));
                 line.Id = CommonConstants.ReferenceLineId;
                 line.IsSelected = false;
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, line);
@@ -179,15 +179,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return;
                 }
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(line);
-                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
-                list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+                List<IDrawObject> copies = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
+                copies.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                foreach (IDrawObject item in list)
+                foreach (IDrawObject copy in copies)
                 {
-                    item.IsCopyAsArrayObject = false;
-                    item.IsCopyAsArrayOriginal = false;
-                    item.IsSelected = false;
-                    CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, item);
+                    copy.IsCopyAsArrayObject = false;
+                    copy.IsCopyAsArrayOriginal = false;
+                    copy.IsSelected = false;
+                    CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, copy);
                 }
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -197,84 +197,84 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method2()
+        private void PreviewAtMouse()
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInited && CurrentCanvas.DataModel.SelectedObjects.Any())
             {
                 if (CurrentCanvas.CanDrawStraight)
                 {
-                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints((line ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.StartPoint, MousePoint);
+                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints((line ?? throw new UnreachableException("The command has no reference line.")).LineParam.StartPoint, MousePoint);
                 }
-                UnitPoint unitPoint_ = MousePoint - unitPoint_2;
-                Method3(list_0, unitPoint_, isCopyAsArrayObject: true);
-                (line ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.EndPoint = MousePoint;
-                unitPoint_2 = MousePoint;
+                UnitPoint step = MousePoint - lastPoint;
+                MoveCopyGroups(copyGroups, step, isCopyAsArrayObject: true);
+                (line ?? throw new UnreachableException("The command has no reference line.")).LineParam.EndPoint = MousePoint;
+                lastPoint = MousePoint;
                 CurrentCanvas.DoInvalidate();
             }
         }
 
-        private static bool Smethod0(ref int int_1)
+        private static bool TryAskQuantity(ref int quantity)
         {
-            CopyAsArrayQuantityInput @class = new()
+            CopyAsArrayQuantityInput input = new()
             {
-                Int32_0 = int_1
+                Quantity = quantity
             };
-            CopyAsArrayQuantityInput gparam_ = @class;
-            CopyAsArrayQuantityInput? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
-            if (dialogInputV != null)
+            CopyAsArrayQuantityInput request = input;
+            CopyAsArrayQuantityInput? result = DialogHelper.GetDialogInputV2(request);
+            if (result != null)
             {
-                if (dialogInputV.Int32_0 <= 0)
+                if (result.Quantity <= 0)
                 {
                     return false;
                 }
-                int_1 = dialogInputV.Int32_0;
+                quantity = result.Quantity;
                 return true;
             }
             return false;
         }
 
-        private static void Method3(List<List<IDrawObject>> drawObjects, UnitPoint unitPoint, bool isCopyAsArrayObject)
+        private static void MoveCopyGroups(List<List<IDrawObject>> groups, UnitPoint step, bool isCopyAsArrayObject)
         {
-            for (int i = 1; i <= drawObjects.Count; i++)
+            for (int i = 1; i <= groups.Count; i++)
             {
-                UnitPoint offSet = unitPoint * i;
-                foreach (IDrawObject item in drawObjects[i - 1])
+                UnitPoint offset = step * i;
+                foreach (IDrawObject item in groups[i - 1])
                 {
-                    item.Move(offSet);
+                    item.Move(offset);
                     item.IsCopyAsArrayObject = isCopyAsArrayObject;
                 }
             }
         }
 
-        private void Method4(UnitPoint unitPoint_3)
+        private void PlaceBySpacing(UnitPoint mousePoint)
         {
-            MousePoint = unitPoint_3;
-            CopyAsArraySpacingInput @class = new()
+            MousePoint = mousePoint;
+            CopyAsArraySpacingInput input = new()
             {
-                Double_0 = 0.0,
+                Distance = 0.0,
                 Angle = 0.0
             };
-            CopyAsArraySpacingInput gparam_ = @class;
-            CopyAsArraySpacingInput? dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
-            if (dialogInputV != null)
+            CopyAsArraySpacingInput request = input;
+            CopyAsArraySpacingInput? result = DialogHelper.GetDialogInputV2(request);
+            if (result != null)
             {
-                UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);
+                UnitPoint origin = MousePoint = new UnitPoint(0.0, 0.0);
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(line);
-                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
-                list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-                list_0.Clear();
-                Method0();
+                List<IDrawObject> previews = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
+                previews.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+                copyGroups.Clear();
+                CreateCopies();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
-                Method_1();
+                HandleClick();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInited;
-                double angle = dialogInputV.Angle;
-                double double_ = dialogInputV.Double_0;
-                double double_2 = ConversionHelper.DegressToRadians(angle);
-                UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, roundToWhole: false);
-                unitPoint_2 = MousePoint;
-                MousePoint = mousePoint;
-                Method2();
-                Method_1();
+                double degrees = result.Angle;
+                double spacing = result.Distance;
+                double radians = ConversionHelper.DegressToRadians(degrees);
+                UnitPoint target = HitUtil.LineEndpointFloating(origin, radians, spacing, roundToWhole: false);
+                lastPoint = MousePoint;
+                MousePoint = target;
+                PreviewAtMouse();
+                HandleClick();
             }
         }
 
