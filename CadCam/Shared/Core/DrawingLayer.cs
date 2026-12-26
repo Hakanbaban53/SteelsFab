@@ -45,8 +45,8 @@ namespace SteelsFab.CadCam.Shared.Core
             mlstIdrawObjects.Insert(index, drawObject);
             ArgumentNullException.ThrowIfNull(drawObject);
             drawObject.ShapeParam.Layer = this;
-            Method_1(drawObject);
-            Method5(drawObject);
+            AddToTree(drawObject);
+            TrackSelection(drawObject);
             IsDirty = true;
         }
 
@@ -54,8 +54,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             IDrawObject drawObject = mlstIdrawObjects[index];
             mlstIdrawObjects.RemoveAt(index);
-            Method3(drawObject);
-            Method7(drawObject);
+            RemoveFromTree(drawObject);
+            RemoveGeometry(drawObject);
             ClearDrawingObjectLayerReference(drawObject);
             _ = SelectedObjects.Remove(drawObject);
             IsDirty = true;
@@ -66,24 +66,24 @@ namespace SteelsFab.CadCam.Shared.Core
             mlstIdrawObjects.Add(drawobject);
             ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.ShapeParam.Layer = this;
-            Method_1(drawobject);
-            Method5(drawobject);
+            AddToTree(drawobject);
+            TrackSelection(drawobject);
             IsDirty = true;
         }
 
-        public void AddObject(IReadOnlyList<IDrawObject>? lstDrawObject)
+        public void AddObject(IReadOnlyList<IDrawObject>? drawObjects)
         {
-            if (lstDrawObject.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (IDrawObject item in lstDrawObject)
+            foreach (IDrawObject item in drawObjects)
             {
                 mlstIdrawObjects.Add(item);
                 item.ShapeParam.Layer = this;
-                Method5(item);
+                TrackSelection(item);
             }
-            Method2(lstDrawObject);
+            AddAllToTree(drawObjects);
             IsDirty = true;
         }
 
@@ -91,8 +91,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             if (drawobject != null)
             {
-                Method7(drawobject);
-                Method3(drawobject);
+                RemoveGeometry(drawobject);
+                RemoveFromTree(drawobject);
                 ClearDrawingObjectLayerReference(drawobject);
                 _ = mlstIdrawObjects.Remove(drawobject);
                 _ = SelectedObjects.Remove(drawobject);
@@ -114,8 +114,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     DeleteObject(removed[0]);
                     return;
                 }
-                Method8(removed);
-                Method4([.. removed]);
+                RemoveGeometries(removed);
+                RemoveAllFromTree([.. removed]);
                 ClearDrawingObjectsLayerReference(removed);
                 mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
                 SelectedObjects = [.. SelectedObjects.Except(removed)];
@@ -129,8 +129,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            Method8(SelectedObjects);
-            Method4([.. SelectedObjects]);
+            RemoveGeometries(SelectedObjects);
+            RemoveAllFromTree([.. SelectedObjects]);
             ClearDrawingObjectsLayerReference(SelectedObjects);
             _ = mlstIdrawObjects.RemoveAll(drawObject => drawObject.IsSelected);
             ArgumentNullException.ThrowIfNull(undoRedoBuffer);
@@ -159,24 +159,24 @@ namespace SteelsFab.CadCam.Shared.Core
             IsDirty = true;
             if (!Objects.Any())
             {
-                Method9();
+                ClearGeometry();
             }
         }
 
         public void DeleteAll()
         {
             ClearRTree();
-            Method9();
+            ClearGeometry();
             mlstIdrawObjects = [];
             GuideObjects = [];
             ClearSelectedObjects();
             IsDirty = true;
         }
 
-        public static void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
+        public static void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(ienumerable0);
-            foreach (IDrawObject item in ienumerable0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            foreach (IDrawObject item in drawObjects)
             {
                 ClearDrawingObjectLayerReference(item);
             }
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.Shared.Core
             GuideObjects = [];
         }
 
-        private void Method_1(IDrawObject drawObject)
+        private void AddToTree(IDrawObject drawObject)
         {
             if (_CanUpdate)
             {
@@ -235,24 +235,24 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private void Method2(IReadOnlyList<IDrawObject> drawObjects)
+        private void AddAllToTree(IReadOnlyList<IDrawObject> drawObjects)
         {
             if (_CanUpdate)
             {
                 int count = drawObjects.Count;
-                RTreeNode[] rTreeNodes = new RTreeNode[count];
-                _ = Parallel.For(0, count, int_0 =>
+                RTreeNode[] nodes = new RTreeNode[count];
+                _ = Parallel.For(0, count, index =>
                 {
-                    IDrawObject drawObject = drawObjects[int_0];
+                    IDrawObject drawObject = drawObjects[index];
                     Envelope envelope = drawObject.GetEnvelope();
                     RTreeNode rTreeNode = new(drawObject, envelope);
-                    rTreeNodes[int_0] = rTreeNode;
+                    nodes[index] = rTreeNode;
                 });
-                RTree.Insert(rTreeNodes);
+                RTree.Insert(nodes);
             }
         }
 
-        private void Method3(IDrawObject drawObject)
+        private void RemoveFromTree(IDrawObject drawObject)
         {
             if (_CanUpdate)
             {
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private void Method4(List<IDrawObject> drawObjects)
+        private void RemoveAllFromTree(List<IDrawObject> drawObjects)
         {
             if (_CanUpdate)
             {
@@ -275,7 +275,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private void Method5(IDrawObject drawObject)
+        private void TrackSelection(IDrawObject drawObject)
         {
             if (drawObject.IsSelected && !SelectedObjects.Contains(drawObject))
             {
@@ -283,12 +283,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private void Method7(IDrawObject drawObject)
+        private void RemoveGeometry(IDrawObject drawObject)
         {
             LayerGeometry?.DeleteDrawObject(drawObject);
         }
 
-        private void Method8(IEnumerable<IDrawObject> drawObjects)
+        private void RemoveGeometries(IEnumerable<IDrawObject> drawObjects)
         {
             if (LayerGeometry == null)
             {
@@ -301,7 +301,7 @@ namespace SteelsFab.CadCam.Shared.Core
             LayerGeometry.CreateOrUpdateGeometry();
         }
 
-        private void Method9()
+        private void ClearGeometry()
         {
             LayerGeometry?.Clear();
         }
