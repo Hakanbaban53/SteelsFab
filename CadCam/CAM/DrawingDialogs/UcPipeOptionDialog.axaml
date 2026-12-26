@@ -52,7 +52,7 @@
                 <ComboBox Name="cmbMaterilType" Grid.Row="2" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
                           DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" SelectionChanged="OnMaterilTypeSelectionChanged" />
                 <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
-                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" SelectionChanged="OnThicknessSelectionChanged" />
+                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" />
               </Grid>
               <Grid Margin="6" MinWidth="230" ColumnDefinitions="*,1.2*" RowDefinitions="Auto,Auto">
                 <TextBlock Text="{DynamicResource PipeSheetLength}" Classes="pipe-setting-label" />

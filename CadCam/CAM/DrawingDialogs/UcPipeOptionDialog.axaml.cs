@@ -216,8 +216,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return;
             }
             SetTabsVisible(false);
-            List<CommonEnums.PipeOptionDialogTabs> collection = [.. optionDialogTabs.OrderBy(pipeOptionDialogTabs => pipeOptionDialogTabs)];
-            OptionDialogTabs = [.. collection];
+            OptionDialogTabs = [.. optionDialogTabs.Order()];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
                 switch (optionDialogTab)
@@ -317,9 +316,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             configuration.DistanceBetweenShapes = PartSpacing;
             configuration.SheetRightMargin = EdgeMargin;
             configuration.SheetLeftMargin = ChunkMargin;
-            double sheetTopMargin = 0.0;
             configuration.SheetBottomMargin = 0.0;
-            configuration.SheetTopMargin = sheetTopMargin;
+            configuration.SheetTopMargin = 0.0;
             configuration.PipeDiameter = Diameter;
             configuration.SheetWidth = PipeLength;
             configuration.SheetHeight = Diameter * Math.PI;
@@ -371,58 +369,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             e.Handled = true;
         }
 
-        private void OnThicknessSelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            _ = cmbThickness.SelectedValue;
-        }
-
         private void GoToAdjacentTab(int tabIndex, bool forward)
         {
-            if (OptionDialogTabs == null)
+            if (OptionDialogTabs == null || !CanLeaveTab(tabIndex))
             {
                 return;
             }
-            int target = tabIndex;
-            if (!CanLeaveTab(tabIndex))
+            int step = forward ? 1 : -1;
+            for (int target = tabIndex + step; forward ? target < tabControl.Items.Count : target > -1; target += step)
             {
-                return;
-            }
-            if (forward)
-            {
-                target++;
-                while (true)
+                if (OptionDialogTabs.Contains((CommonEnums.PipeOptionDialogTabs)target))
                 {
-                    if (target < tabControl.Items.Count)
-                    {
-                        if (OptionDialogTabs.Exists(tab => tab == (CommonEnums.PipeOptionDialogTabs)target))
-                        {
-                            break;
-                        }
-                        target++;
-                        continue;
-                    }
+                    tabControl.SelectedIndex = target;
+                    UpdateButtons();
                     return;
                 }
-                tabControl.SelectedIndex = target;
-                UpdateButtons();
-                return;
             }
-            target--;
-            while (true)
-            {
-                if (target > -1)
-                {
-                    if (OptionDialogTabs.Exists(tab => tab == (CommonEnums.PipeOptionDialogTabs)target))
-                    {
-                        break;
-                    }
-                    target--;
-                    continue;
-                }
-                return;
-            }
-            tabControl.SelectedIndex = target;
-            UpdateButtons();
         }
 
         private bool CanLeaveTab(int tabIndex)
