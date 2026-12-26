@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return $"{DimensionParam.DimensionType}: First Point:{DimensionParam.DimensionReferencePoint1} Second Point: {DimensionParam.DimensionReferencePoint2} Dimension Value: {DimensionParam.DimensionText}";
         }
 
-        public override SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
+        public override Graphics.Geometry.RectangleF GetRectangle()
         {
             return RectangleHelper.GetFullBoundingRectangle(DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."));
         }
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = stringBuilder.Append("0\n");
             _ = stringBuilder.Append("100\n");
             _ = stringBuilder.Append("AcDbBlockEnd");
-            block.EndGroup = new DXFLibrary.DxfGroup(0, stringBuilder.ToString());
+            block.EndGroup = new DxfGroup(0, stringBuilder.ToString());
             return block;
         }
 
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     LineTool? object2 = DimensionParam.Object2 as LineTool;
                     dimension.Object1 = @object;
                     dimension.Object2 = object2;
-                    dimension.ArcDefinitionPoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
+                    dimension.ArcDefinitionPoint = new Graphics.Geometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
                     dimension.SetData(DimensionParam.DimensionType);
                 }
             }
@@ -225,8 +225,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     num = curveTool.CurveParam.Radius;
                 }
                 UnitPoint otherUnitPoint = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
-                dimension.CircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole);
-                dimension.OppositeCircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(otherUnitPoint.XWhole, otherUnitPoint.YWhole);
+                dimension.CircumferencePoint = new Graphics.Geometry.PointF(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole);
+                dimension.OppositeCircumferencePoint = new Graphics.Geometry.PointF(otherUnitPoint.XWhole, otherUnitPoint.YWhole);
                 dimension.SetData(DimensionParam.DimensionType);
             }
             return dimension;

@@ -375,7 +375,7 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         internal List<IDrawObject> Open(string FileName, bool reportInvalidFormat,
-            Func<SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits = null)
+            Func<Graphics.Geometry.RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits = null)
         {
             List<IDrawObject> list = [];
             bool legacyTextPlacement = false;
@@ -770,7 +770,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return segments;
         }
 
-        private static JoinTool ImportHatch(SteelsFab.CadCam.Shared.DXFLibrary.SolidHatch source)
+        private static JoinTool ImportHatch(SolidHatch source)
         {
             const double connectionTolerance = 1e-9;
             JointToolParameter boundaries = new();
@@ -982,7 +982,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     foreach (object item2 in item.GetChildren())
                     {
-                        if (item2 is SteelsFab.CadCam.Shared.DXFLibrary.SolidHatch hatch)
+                        if (item2 is SolidHatch hatch)
                         {
                             list.Add(ImportHatch(hatch));
                             continue;
@@ -1130,9 +1130,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 .GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
-            private readonly Dictionary<string, SteelsFab.CadCam.Shared.DXFLibrary.LineType> linetypes = (tables?.GetChildren().OfType<Table>() ?? [])
+            private readonly Dictionary<string, LineType> linetypes = (tables?.GetChildren().OfType<Table>() ?? [])
                 .Where(table => table.Name == "LTYPE")
-                .SelectMany(table => table.GetChildren().OfType<SteelsFab.CadCam.Shared.DXFLibrary.LineType>())
+                .SelectMany(table => table.GetChildren().OfType<LineType>())
                 .GroupBy(type => type.PatternName, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
@@ -1175,7 +1175,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
                 return string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase)
                     ? null
-                    : linetypes.TryGetValue(name, out SteelsFab.CadCam.Shared.DXFLibrary.LineType? linetype) && linetype.Pattern is { } pattern
+                    : linetypes.TryGetValue(name, out LineType? linetype) && linetype.Pattern is { } pattern
                     ? pattern
                     : throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
                     LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
@@ -1203,7 +1203,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 shape.DxfEntityColor = new DxfColor(attributes.ColorIndex, attributes.TrueColor);
                 DxfColor effective = ResolveColor(entity, layer, insertColor);
                 shape.DxfEntityLinetype = EntityLinetype(entity);
-                if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out SteelsFab.CadCam.Shared.DXFLibrary.LineType? lineType))
+                if (!string.IsNullOrEmpty(definition?.Linetype) && linetypes.TryGetValue(definition.Linetype, out LineType? lineType))
                 {
                     shape.DxfLayerPattern = lineType.Pattern;
                 }
@@ -1295,7 +1295,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             case UnsupportedEntity unsupported:
                                 throw unsupported.ImportError();
-                            case SteelsFab.CadCam.Shared.DXFLibrary.SolidHatch hatch:
+                            case SolidHatch hatch:
                                 remainingEntities -= hatch.EdgeCount;
                                 if (remainingEntities < 0)
                                 {
@@ -1324,7 +1324,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             Insert nested => Expand(nested, layer, color, pattern),
                             MText text => DrawMTextDxf(text, legacyTextPlacement),
                             Point point => DrawPointDXF(point),
-                            SteelsFab.CadCam.Shared.DXFLibrary.SolidHatch hatch => ImportHatch(hatch),
+                            SolidHatch hatch => ImportHatch(hatch),
                             _ => null
                         };
                         if (shape is TextTool textShape && string.Equals((textShape.TextParam.Text ?? throw new UnreachableException("Text has no value.")).Trim(), "NIL", StringComparison.OrdinalIgnoreCase))

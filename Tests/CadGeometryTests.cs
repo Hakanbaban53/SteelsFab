@@ -1906,7 +1906,7 @@ namespace SteelsFab.Tests
                 edges, edges.Count, original, working, [], Configuration.GetConfiguration(), ref lead,
                 ref checkIntersections, ref failedIntersection));
 
-            Assert.Equal<IDrawObject>(originalOrder, edges);
+            Assert.Equal(originalOrder, edges);
             Assert.Equal(new UnitPoint(0, 5), lead.LiloPointOnShape);
             Assert.True(checkIntersections);
             Assert.False(failedIntersection);

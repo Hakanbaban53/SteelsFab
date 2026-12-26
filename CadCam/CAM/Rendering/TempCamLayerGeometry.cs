@@ -172,7 +172,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
         }
 
         internal RenderTargetBitmap? CreatePreviewBitmap(CanvasRenderTarget target,
-            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
+            Shared.Graphics.Geometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
         {
             RenderTargetBitmap? bitmap = null;
             try

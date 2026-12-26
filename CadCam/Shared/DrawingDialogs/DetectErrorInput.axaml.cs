@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
             txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);
             string hint = DialogHelper.FindLocalizedResource(this, "ToleranceDesc")
-                ?? throw new System.InvalidOperationException("Localized resource 'ToleranceDesc' was not found.");
+                ?? throw new InvalidOperationException("Localized resource 'ToleranceDesc' was not found.");
             txtToleranceHint.Text = usesInches
                 ? hint.Replace("0.1 mm", "0.004 in", StringComparison.Ordinal).Replace("0,1 mm", "0,004 in", StringComparison.Ordinal)
                 : hint;

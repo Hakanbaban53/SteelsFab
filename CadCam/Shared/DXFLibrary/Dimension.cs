@@ -39,11 +39,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private System.Drawing.PointF pointF8;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF9;
+        private Graphics.Geometry.PointF pointF9;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF17;
+        private Graphics.Geometry.PointF pointF17;
 
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF18;
+        private Graphics.Geometry.PointF pointF18;
 
         public short Color { get; set; }
 
@@ -103,19 +103,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             set => pointF8 = value;
         }
 
-        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ArcDefinitionPoint
+        public Graphics.Geometry.PointF ArcDefinitionPoint
         {
             get => pointF9;
             set => pointF9 = value;
         }
 
-        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF CircumferencePoint
+        public Graphics.Geometry.PointF CircumferencePoint
         {
             get => pointF17;
             set => pointF17 = value;
         }
 
-        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF OppositeCircumferencePoint
+        public Graphics.Geometry.PointF OppositeCircumferencePoint
         {
             get => pointF18;
             set => pointF18 = value;

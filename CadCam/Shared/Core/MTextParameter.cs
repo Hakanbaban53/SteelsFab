@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.Shared.Core
         protected UnitPoint mMidPoint41;
 
         [ProtoMember(9)]
-        protected SteelsFab.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
+        protected Graphics.Geometry.PointF mScalePoint;
 
         [ProtoMember(10)]
         protected string? mText;
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [Browsable(false)]
-        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
+        public Graphics.Geometry.PointF ScalePoint
         {
             get => mScalePoint;
             set
@@ -266,7 +266,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Text = T1;
         }
 
-        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, SteelsFab.CadCam.Shared.Graphics.Geometry.PointF S1)
+        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, Graphics.Geometry.PointF S1)
         {
             FourthPoint = P1;
             Text = T1;

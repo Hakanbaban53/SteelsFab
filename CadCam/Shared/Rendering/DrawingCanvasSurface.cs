@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private Vector2 lastPointer;
         private bool hasPointer;
         private bool hasInitialView;
-        private SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF? pendingFit;
+        private Graphics.Geometry.RectangleF? pendingFit;
         private bool isReadyForRendering;
         private Cursor? canvasCursor;
         private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
@@ -619,7 +619,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public bool UpdateViewPort()
         {
-            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
+            Graphics.Geometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
                 ? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
                 : default;
             bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
@@ -627,7 +627,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return result;
         }
 
-        public void SetFitToWindow(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF1)
+        public void SetFitToWindow(Graphics.Geometry.RectangleF rectangleF1)
         {
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
             {

@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         protected virtual void CanvasD2DOnMouseLeftUp(object? sender, EventArgs e)
         {
-            SteelsFab.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
+            Graphics.Geometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonUp(position);
         }
@@ -362,16 +362,16 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         protected virtual void CanvasD2DOnMouseLeftDown(object? sender, EventArgs e)
         {
-            SteelsFab.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
+            Graphics.Geometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonDown(position);
         }
 
-        protected SteelsFab.CadCam.Shared.Graphics.Geometry.PointF UpdatePointerPosition()
+        protected Graphics.Geometry.PointF UpdatePointerPosition()
         {
             Vector2 position = CanvasD2D.MousePoint;
             MousePoint = new UnitPoint(position.X, position.Y);
-            return new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(position.X, -position.Y);
+            return new Graphics.Geometry.PointF(position.X, -position.Y);
         }
 
         protected virtual void CanvasD2DOnRender(CanvasRenderTarget renderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
@@ -478,7 +478,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
         }
 
-        public virtual void FitToWindow(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF0)
+        public virtual void FitToWindow(Graphics.Geometry.RectangleF rectangleF0)
         {
             CanvasD2D.SetFitToWindow(rectangleF0);
             UpdateViewPort();
@@ -582,10 +582,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return result;
         }
 
-        public virtual SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetViewPort()
+        public virtual Graphics.Geometry.RectangleF GetViewPort()
         {
             RectangleF viewPort = CanvasD2D.ViewPort;
-            return new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(viewPort.X, viewPort.Y, viewPort.Width, viewPort.Height);
+            return new Graphics.Geometry.RectangleF(viewPort.X, viewPort.Y, viewPort.Width, viewPort.Height);
         }
 
         protected virtual void UpdateViewPort()

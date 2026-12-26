@@ -15,43 +15,43 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [LocalizedDisplayName("EnterText")]
         [LocCategory("EnterText")]
-        [PropertyOrderAttribute(0)]
+        [PropertyOrder(0)]
         [TypeConverter(typeof(TextStringConverter))]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public string? Text { get; set; }
 
-        [PropertyOrderAttribute(1)]
+        [PropertyOrder(1)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("TEXT_HEIGHT")]
         public double FontSize { get; set; }
 
         [LocalizedDisplayName("TEXT_WIDTH")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        [PropertyOrderAttribute(2)]
+        [PropertyOrder(2)]
         public double TextWidth { get; set; }
 
         [LocalizedDisplayName("SLANT")]
-        [PropertyOrderAttribute(3)]
+        [PropertyOrder(3)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public double SkewAngle { get; set; }
 
         public string? FontStyleValue { get; set; }
 
-        [PropertyOrderAttribute(4)]
+        [PropertyOrder(4)]
         [LocalizedDisplayName("TEXT_STYLE")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public CadFontStyle FontStyle { get; set; }
 
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("UNITS")]
-        [PropertyOrderAttribute(5)]
+        [PropertyOrder(5)]
         [ReadOnly(true)]
         public CommonEnums.EMeasurementUnit Units { get; set; }
 
         public string? FontFamilyValue { get; set; }
 
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        [PropertyOrderAttribute(6)]
+        [PropertyOrder(6)]
         [LocalizedDisplayName("TEXT_FONT")]
         public CadFont Font { get; set; }
 

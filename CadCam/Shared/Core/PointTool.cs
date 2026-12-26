@@ -85,9 +85,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return string.Format(CultureInfo.CurrentCulture, "{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture), PointParam.Y.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture));
         }
 
-        public override SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
+        public override Graphics.Geometry.RectangleF GetRectangle()
         {
-            return new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
+            return new Graphics.Geometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
         }
 
         public override Envelope GetEnvelope()

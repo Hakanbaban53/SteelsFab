@@ -1376,7 +1376,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 flag2 = column < column2;
             }
             int count = gridPartsContainer.ColumnDefinitions.Count;
-            Avalonia.Controls.Controls source = gridPartsContainer.Children;
+            Controls source = gridPartsContainer.Children;
             if (firstGrid.Children[0] is not Border element)
             {
                 return;

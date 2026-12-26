@@ -35,9 +35,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Selection = mode;
             if (showLeadPreviews)
             {
-                option1.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.OnlyCurrentPart);
-                option2.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.SamePositionParts);
-                option3.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.AllIdenticalParts);
+                option1.Child = new PartScopePreview(ApplyMode.OnlyCurrentPart);
+                option2.Child = new PartScopePreview(ApplyMode.SamePositionParts);
+                option3.Child = new PartScopePreview(ApplyMode.AllIdenticalParts);
             }
         }
 

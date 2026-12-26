@@ -105,9 +105,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return "Cutting tool shape.";
         }
 
-        public override SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
+        public override Shared.Graphics.Geometry.RectangleF GetRectangle()
         {
-            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
+            Shared.Graphics.Geometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
             boundingRectWOThreshold.Inflate(2.0, 2.0);
             return boundingRectWOThreshold;
         }
@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             throw new NotSupportedException("The method or operation is not supported.");
         }
 
-        public override SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetBoundingRectWOThreshold()
+        public override Shared.Graphics.Geometry.RectangleF GetBoundingRectWOThreshold()
         {
             return ScreenUtils.GetRect(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
         }

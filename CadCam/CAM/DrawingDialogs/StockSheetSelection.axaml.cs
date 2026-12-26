@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private bool isEnabled;
         private bool isExporting;
 
-        private readonly SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
+        private readonly StockSheetPreview preview = new();
 
         public StockSheetInfo? SelectedStockSheetInfo { get; private set; }
         public bool Accepted { get; private set; }
