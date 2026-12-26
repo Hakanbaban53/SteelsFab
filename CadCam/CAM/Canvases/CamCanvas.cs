@@ -945,7 +945,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
             CAxisHelper.ShowInvalidCAxisWarningMessage(this);
             (DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
-            MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
+            MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
             MCommandHelper.ResetMoveOffsetData();
             DoInvalidate();
         }

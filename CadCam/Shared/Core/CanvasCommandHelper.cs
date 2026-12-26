@@ -233,13 +233,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private void ResetManualNesting()
         {
-            ManualNestingMovingCamShapeData.Method_0();
+            ManualNestingMovingCamShapeData.Reset();
             ClearPreparedShapes();
         }
 
         public void ResetMoveOffsetData()
         {
-            ManualNestingMovingCamShapeData.Method_1();
+            ManualNestingMovingCamShapeData.CommitOffset();
             ClearPreparedShapes();
         }
 
@@ -888,7 +888,7 @@ namespace SteelsFab.CadCam.Shared.Core
             list_7.Clear();
             list_6.Clear();
             ShadowCopyOfCAMShapes.Clear();
-            ManualNestingMovingCamShapeData.Method_1();
+            ManualNestingMovingCamShapeData.CommitOffset();
             for (int i = 0; i < drawObjects.Count; i++)
             {
                 IDrawObject drawObject = drawObjects[i];

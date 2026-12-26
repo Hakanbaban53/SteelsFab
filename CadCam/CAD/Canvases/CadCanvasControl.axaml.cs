@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     renderedModel = model;
                     dictionary_0.Clear();
-                    bitmaps.Method_0();
+                    bitmaps.DisposeAll();
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
                 }
@@ -416,7 +416,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         public override void ResetToNew()
         {
             Method15();
-            CanvasD2D.LayerBitmaps.Method_0();
+            CanvasD2D.LayerBitmaps.DisposeAll();
         }
 
     }

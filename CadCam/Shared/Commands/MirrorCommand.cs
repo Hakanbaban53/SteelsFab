@@ -87,7 +87,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     Method6(eFlipType);
                 }
                 (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_0();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Reset();
             }
             else
             {

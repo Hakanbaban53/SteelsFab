@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             public Bitmap? TemporaryLayerBitmap { get; set; }
             public Bitmap? TemporaryLayerBitmapShadow { get; set; }
 
-            internal void Method_0()
+            internal void DisposeAll()
             {
                 ActiveLayerBitmap?.Dispose();
                 TemporaryLayerBitmap?.Dispose();
@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 CanvasRenderTarget.DisplayBrush.DisplayColor.PartFillBrushes.Clear();
             }
 
-            LayerBitmaps.Method_0();
+            LayerBitmaps.DisposeAll();
             PanImage?.Dispose();
             PanImage = null;
             CanvasRenderTarget.Resize(default);

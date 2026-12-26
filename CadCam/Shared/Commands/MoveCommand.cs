@@ -336,7 +336,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             DeleteGuideLine();
             if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
             {
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
                 tempCamLayerGeometry.UpdateGeometry();
             }
             CurrentCanvas.DoInvalidate();
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
                         {
-                            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
+                            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
                             tempCamLayerGeometry.UpdateGeometry();
                         }
                         OnManualNestingPartCopied?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);

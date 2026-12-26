@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             unitPoint_3 = UnitPoint.Empty;
             if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry is TempCamLayerGeometry tempCamLayerGeometry)
             {
-                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
+                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
                 tempCamLayerGeometry.UpdateGeometry();
             }
         }
