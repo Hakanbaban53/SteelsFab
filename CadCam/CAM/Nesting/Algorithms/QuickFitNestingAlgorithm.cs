@@ -1253,7 +1253,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             public void Add(NestingCell cell)
             {
                 Cells.Add(cell);
-                Area = (Cells.Count == 1) ? cell.RectangleF_0 : RectangleF.Union(Area, cell.RectangleF_0);
+                Area = (Cells.Count == 1) ? cell.Bounds : RectangleF.Union(Area, cell.Bounds);
             }
         }
 
@@ -1261,13 +1261,13 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
         {
             private RectangleF rectangleF;
 
-            public RectangleF RectangleF_0
+            public RectangleF Bounds
             {
                 get => rectangleF;
                 set => rectangleF = value;
             }
 
-            public List<CAMShapeTool> List_0 { get; set; } = [];
+            public List<CAMShapeTool> Shapes { get; set; } = [];
 
             public void AddShapes(List<CAMShapeTool> camShapes)
             {
@@ -1276,8 +1276,8 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
             public void Add(CAMShapeTool camShape)
             {
-                List_0.Add(camShape);
-                RectangleF_0 = (List_0.Count == 1) ? camShape.BoundingBox : RectangleF.Union(RectangleF_0, camShape.BoundingBox);
+                Shapes.Add(camShape);
+                Bounds = (Shapes.Count == 1) ? camShape.BoundingBox : RectangleF.Union(Bounds, camShape.BoundingBox);
             }
         }
 
@@ -1343,7 +1343,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         shape.UpdateMeasurementsAndLocation();
                         if (index == 0 && possibleQuantity == 1 && @class.Cells.Count > 0 && list.Count > 1)
                         {
-                            RectangleF rectangleF3 = @class.Cells.Last().RectangleF_0;
+                            RectangleF rectangleF3 = @class.Cells.Last().Bounds;
                             RectangleF boundingBox = shape.BoundingBox;
                             NestingHelper.MoveShapeToAbosoluteLocation(shape, rectangleF3.Left, rectangleF3.Bottom + (halfShapeSpacing * 2.0));
                             List<CAMShapeTool> source = placedShapes;
@@ -1391,7 +1391,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         return true;
                     }
                     SortSetByCompleteness(camShapes, list.Count);
-                    if (class2.List_0.Count > 0)
+                    if (class2.Shapes.Count > 0)
                     {
                         @class.Add(class2);
                     }
@@ -2296,10 +2296,10 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 while (num < nestingCells.Count)
                 {
                     NestingCell @class = nestingCells[num];
-                    int count = @class.List_0.Count;
+                    int count = @class.Shapes.Count;
                     List<CAMShapeTool> thirdCamShapes = [];
-                    string id = @class.List_0[0].Id;
-                    thirdCamShapes.AddRange(@class.List_0);
+                    string id = @class.Shapes[0].Id;
+                    thirdCamShapes.AddRange(@class.Shapes);
                     if (string.IsNullOrEmpty(text) || !string.Equals(text, id, StringComparison.Ordinal))
                     {
                         text = id;
@@ -2309,7 +2309,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     {
                         if (i == 0 && num == 0)
                         {
-                            SizeF sizeF = PackSideBySide(@class.List_0, camCanvas);
+                            SizeF sizeF = PackSideBySide(@class.Shapes, camCanvas);
                             height = sizeF.Height;
                             width = sizeF.Width;
                         }
@@ -2325,7 +2325,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         }
                         flag = false;
                     }
-                    List<CAMShapeTool> collection = [.. @class.List_0.Where(cAMShapeTool2 => !string.Equals(cAMShapeTool2.Id, id, StringComparison.Ordinal))];
+                    List<CAMShapeTool> collection = [.. @class.Shapes.Where(cAMShapeTool2 => !string.Equals(cAMShapeTool2.Id, id, StringComparison.Ordinal))];
                     List<CAMShapeTool> fourthCamShapes = [.. list];
                     List<CAMShapeTool> list5 = [.. otherCamShapes ?? throw new UnreachableException("list_11 has no value.")];
                     int num2 = -1;
@@ -2357,9 +2357,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     while (true)
                     {
                         NestingCell class2 = nestingCells[num];
-                        RectangleF rectangleF = class2.RectangleF_0;
+                        RectangleF rectangleF = class2.Bounds;
                         UnitPoint otherUnitPoint = new(rectangleF.Left - unitPoint.X, rectangleF.Top - unitPoint.Y);
-                        if (nestingCells[num].List_0.Count != count)
+                        if (nestingCells[num].Shapes.Count != count)
                         {
                             break;
                         }
@@ -2378,7 +2378,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             {
                                 NestingHelper.MoveAndUpdateShape(ref otherCamShape, otherUnitPoint);
                                 NestingHelper.MoveAndUpdateShape(ref thirdCamShape, otherUnitPoint);
-                                if (!ShapeIntersectionRemovalHelper.IsShapeIntersection(firstCamShapes, [thirdCamShape]) && rectangleF.Bottom > otherCamShape.BoundingBox.Top && rectangleF.Right > otherCamShape.BoundingBox.Left && NestingHelper.IsShapeInsideSheet(ref sheetArea, otherCamShape) && (i != currentStrips.Count - 1 || !(nestingCells[num].RectangleF_0.Right < otherCamShape.BoundingBox.Right)))
+                                if (!ShapeIntersectionRemovalHelper.IsShapeIntersection(firstCamShapes, [thirdCamShape]) && rectangleF.Bottom > otherCamShape.BoundingBox.Top && rectangleF.Right > otherCamShape.BoundingBox.Left && NestingHelper.IsShapeInsideSheet(ref sheetArea, otherCamShape) && (i != currentStrips.Count - 1 || !(nestingCells[num].Bounds.Right < otherCamShape.BoundingBox.Right)))
                                 {
                                     firstCamShapes.Add(otherCamShape);
                                     AddToSheet(camCanvas, otherCamShape);
