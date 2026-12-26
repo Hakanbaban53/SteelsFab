@@ -226,189 +226,150 @@ namespace SteelsFab.CadCam.CAM.Nesting
             moving.UpdateMeasurements();
             double fineStep = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
             ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-            while (true)
+            while (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
             {
-                if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                if (cancellationToken.IsCancellationRequested)
                 {
-                    if (cancellationToken.IsCancellationRequested)
+                    return [];
+                }
+                moving.MoveShape(new UnitPoint(0.0, horizontalScanDistance));
+                manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
+            }
+            while (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    return [];
+                }
+                moving.MoveShape(new UnitPoint(0.0, 0.0 - fineStep));
+                manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
+            }
+            CloseShapeTool candidate = (CloseShapeTool)moving.Clone();
+            candidate.Move(moving.DistanceOffset);
+            candidate.DistanceOffset = distanceOffset;
+            candidate.UpdateMeasurements();
+            RectangleF bestBounds = RectangleF.Union(fixedOutline.CurrentLocation, candidate.CurrentLocation);
+            CloseShapeTool? best = candidate;
+            moving.MoveShape(new UnitPoint(offsetShape.CurrentLocation.Left, offsetShape.CurrentLocation.Height + (offsetShape.CurrentLocation.Top - moving.CurrentLocation.Top)));
+            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
+            while (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    return [];
+                }
+                moving.MoveShape(new UnitPoint(0.0, 0.0 - horizontalScanDistance));
+                manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
+            }
+            while (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    return [];
+                }
+                moving.MoveShape(new UnitPoint(0.0, fineStep));
+                manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
+            }
+            CloseShapeTool turnedCandidate = (CloseShapeTool)moving.Clone();
+            turnedCandidate.Move(moving.DistanceOffset);
+            turnedCandidate.DistanceOffset = distanceOffset;
+            turnedCandidate.UpdateMeasurements();
+            RectangleF rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, turnedCandidate.CurrentLocation);
+            if (rectangleF.Area() < bestBounds.Area())
+            {
+                best = turnedCandidate;
+                bestBounds = rectangleF;
+            }
+            moving.UpdateMeasurements();
+            UnitPoint startOffset = new(offsetShape.CurrentLocation.Left - moving.CurrentLocation.Width, 0.0);
+            MoveAndUpdateShape(ref moving, startOffset);
+            double bestCount = CountFitsOnSheet(bestBounds, SheetRectangle);
+            while (moving.CurrentLocation.Left < first.CurrentLocation.Right)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    return [];
+                }
+                double collisionLeft = 0.0;
+                if (TryResolveCollision(fixedOutline, moving, cancellationToken))
+                {
+                    collisionLeft = moving.CurrentLocation.Left;
+                    rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, moving.CurrentLocation);
+                    double count = CountFitsOnSheet(rectangleF, SheetRectangle);
+                    if (count > bestCount || rectangleF.Area() < bestBounds.Area())
+                    {
+                        CompactLeft(fixedOutline, moving, distanceBetweenShapes);
+                        MoveAndUpdateShape(ref moving, moving.DistanceOffset);
+                        best = (CloseShapeTool)moving.Clone();
+                        bestBounds = rectangleF;
+                        bestCount = count;
+                    }
+                }
+                double backtrack = (collisionLeft > moving.CurrentLocation.Left) ? collisionLeft - moving.CurrentLocation.Left : 0.0;
+                unitPoint = new UnitPoint(HorizontalScanDistance + backtrack, offsetShape.CurrentLocation.Top - moving.CurrentLocation.Top);
+                moving.MoveShape(unitPoint);
+                if (moving.CurrentLocation.Left > first.CurrentLocation.Left)
+                {
+                    rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, moving.CurrentLocation);
+                    double count = CountFitsOnSheet(rectangleF, SheetRectangle);
+                    if (!(count > bestCount) && rectangleF.Area() < bestBounds.Area())
                     {
                         break;
                     }
-                    moving.MoveShape(new UnitPoint(0.0, horizontalScanDistance));
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-                    continue;
                 }
-                while (true)
-                {
-                    if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                    {
-                        if (cancellationToken.IsCancellationRequested)
-                        {
-                            break;
-                        }
-                        moving.MoveShape(new UnitPoint(0.0, 0.0 - fineStep));
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-                        continue;
-                    }
-                    CloseShapeTool candidate = (CloseShapeTool)moving.Clone();
-                    candidate.Move(moving.DistanceOffset);
-                    candidate.DistanceOffset = distanceOffset;
-                    candidate.UpdateMeasurements();
-                    RectangleF bestBounds = RectangleF.Union(fixedOutline.CurrentLocation, candidate.CurrentLocation);
-                    CloseShapeTool? best = candidate;
-                    moving.MoveShape(new UnitPoint(offsetShape.CurrentLocation.Left, offsetShape.CurrentLocation.Height + (offsetShape.CurrentLocation.Top - moving.CurrentLocation.Top)));
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-                    while (true)
-                    {
-                        if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                        {
-                            if (cancellationToken.IsCancellationRequested)
-                            {
-                                break;
-                            }
-                            moving.MoveShape(new UnitPoint(0.0, 0.0 - horizontalScanDistance));
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-                            continue;
-                        }
-                        while (true)
-                        {
-                            if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                            {
-                                if (cancellationToken.IsCancellationRequested)
-                                {
-                                    break;
-                                }
-                                moving.MoveShape(new UnitPoint(0.0, fineStep));
-                                manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(moving, fixedOutline);
-                                continue;
-                            }
-                            CloseShapeTool turnedCandidate = (CloseShapeTool)moving.Clone();
-                            turnedCandidate.Move(moving.DistanceOffset);
-                            turnedCandidate.DistanceOffset = distanceOffset;
-                            turnedCandidate.UpdateMeasurements();
-                            RectangleF rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, turnedCandidate.CurrentLocation);
-                            if (rectangleF.Area() < bestBounds.Area())
-                            {
-                                best = turnedCandidate;
-                                bestBounds = rectangleF;
-                            }
-                            moving.UpdateMeasurements();
-                            UnitPoint startOffset = new(offsetShape.CurrentLocation.Left - moving.CurrentLocation.Left, offsetShape.CurrentLocation.Top - moving.CurrentLocation.Top);
-                            startOffset = new UnitPoint(offsetShape.CurrentLocation.Left - moving.CurrentLocation.Width, 0.0);
-                            MoveAndUpdateShape(ref moving, startOffset);
-                            double bestCount = CountFitsOnSheet(bestBounds, SheetRectangle);
-                            double count = 0.0;
-                            RectangleF bestLocation = RectangleF.Null;
-                            while (moving.CurrentLocation.Left < first.CurrentLocation.Right)
-                            {
-                                if (!cancellationToken.IsCancellationRequested)
-                                {
-                                    double collisionLeft = 0.0;
-                                    if (TryResolveCollision(fixedOutline, moving, cancellationToken))
-                                    {
-                                        collisionLeft = moving.CurrentLocation.Left;
-                                        rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, moving.CurrentLocation);
-                                        count = CountFitsOnSheet(rectangleF, SheetRectangle);
-                                        if (count > bestCount)
-                                        {
-                                            CompactLeft(fixedOutline, moving, distanceBetweenShapes);
-                                            MoveAndUpdateShape(ref moving, moving.DistanceOffset);
-                                            best = (CloseShapeTool)moving.Clone();
-                                            bestBounds = rectangleF;
-                                            bestCount = count;
-                                            bestLocation = moving.CurrentLocation;
-                                        }
-                                        else if (rectangleF.Area() < bestBounds.Area())
-                                        {
-                                            CompactLeft(fixedOutline, moving, distanceBetweenShapes);
-                                            MoveAndUpdateShape(ref moving, moving.DistanceOffset);
-                                            best = (CloseShapeTool)moving.Clone();
-                                            bestBounds = rectangleF;
-                                            bestCount = count;
-                                            bestLocation = moving.CurrentLocation;
-                                        }
-                                    }
-                                    double backtrack = 0.0;
-                                    if (collisionLeft > moving.CurrentLocation.Left)
-                                    {
-                                        backtrack = collisionLeft - moving.CurrentLocation.Left;
-                                    }
-                                    unitPoint = new UnitPoint(HorizontalScanDistance + backtrack, offsetShape.CurrentLocation.Top - moving.CurrentLocation.Top);
-                                    moving.MoveShape(unitPoint);
-                                    if (moving.CurrentLocation.Left > first.CurrentLocation.Left)
-                                    {
-                                        rectangleF = RectangleF.Union(fixedOutline.CurrentLocation, moving.CurrentLocation);
-                                        count = CountFitsOnSheet(rectangleF, SheetRectangle);
-                                        if (!(count > bestCount) && rectangleF.Area() < bestBounds.Area())
-                                        {
-                                            break;
-                                        }
-                                    }
-                                    continue;
-                                }
-                                return [];
-                            }
-                            RectangleF pairBounds = RectangleF.Union(offsetShape.CurrentLocation, best.CurrentLocation);
-                            UnitPoint offSet = new(0.0 - pairBounds.Left, 0.0 - pairBounds.Top);
-                            offsetShape.Move(offSet);
-                            offsetShape.DistanceOffset = distanceOffset;
-                            offsetShape.UpdateMeasurements();
-                            best.Move(offSet);
-                            best.DistanceOffset = distanceOffset;
-                            best.UpdateMeasurements();
-                            UnitPoint centerOffset = offsetShape.BoundingBoxCenter - first.BoundingBoxCenter;
-                            bool alignByGravity = false;
-                            if (offsetShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(offsetShape.BoundingBoxCenter, isAllPoints: false))
-                            {
-                                centerOffset = offsetShape.CenterOfGravityPoint - first.CenterOfGravityPoint;
-                                alignByGravity = true;
-                            }
-                            first.Move(centerOffset);
-                            first.DistanceOffset = new UnitPoint(0.0, 0.0);
-                            first.UpdateMeasurements();
-                            second.UpdateMeasurements();
-                            UnitPoint bestCenter = new(best.CurrentLocation.Left + (best.CurrentLocation.Width / 2.0), best.CurrentLocation.Top + (best.CurrentLocation.Height / 2.0));
-                            centerOffset = bestCenter - second.BoundingBoxCenter;
-                            if (alignByGravity)
-                            {
-                                centerOffset = best.CenterOfGravityPoint - second.CenterOfGravityPoint;
-                            }
-                            second.Move(centerOffset);
-                            second.DistanceOffset = new UnitPoint(0.0, 0.0);
-                            second.UpdateMeasurements();
-                            List<CAMShapeTool> camShapes = [first, second];
-                            List<CAMShapeTool> source = camShapes;
-                            source = [.. source.OrderBy(shape => shape.CurrentLocation.Location.Y)];
-                            RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(source);
-                            RectangleF currentLocation = source[0].CurrentLocation;
-                            double boundsArea = boundingRectangleLight.Width * boundingRectangleLight.Height;
-                            double arrayArea = currentLocation.Width * 2.0 * currentLocation.Height;
-                            List<CAMShapeTool> lowest = [source[0]];
-                            SizeF sizeForCopyAsArray = CopyAsArrayHelper.GetSizeForCopyAsArray(lowest);
-                            RectangleF boundingBox = source[0].BoundingBox;
-                            if (sizeForCopyAsArray.Width + boundingBox.Width > SheetRectangle.Width)
-                            {
-                                sizeForCopyAsArray.Width = boundingBox.Width;
-                            }
-                            if (sizeForCopyAsArray.Height + boundingBox.Height > SheetRectangle.Height)
-                            {
-                                sizeForCopyAsArray.Height = boundingBox.Height;
-                            }
-                            arrayArea = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - (distanceBetweenShapes * 2.0)))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - (distanceBetweenShapes * 2.0))) * currentLocation.Height);
-                            if (!(arrayArea.RoundToSmallPrecision() > boundsArea.RoundToSmallPrecision()))
-                            {
-                                List<CAMShapeTool> single = [first];
-                                return single;
-                            }
-                            return source;
-                        }
-                        return [];
-                    }
-                    return [];
-                }
-                return [];
             }
-            return [];
+            RectangleF pairBounds = RectangleF.Union(offsetShape.CurrentLocation, best.CurrentLocation);
+            UnitPoint offSet = new(0.0 - pairBounds.Left, 0.0 - pairBounds.Top);
+            offsetShape.Move(offSet);
+            offsetShape.DistanceOffset = distanceOffset;
+            offsetShape.UpdateMeasurements();
+            best.Move(offSet);
+            best.DistanceOffset = distanceOffset;
+            best.UpdateMeasurements();
+            UnitPoint centerOffset = offsetShape.BoundingBoxCenter - first.BoundingBoxCenter;
+            bool alignByGravity = false;
+            if (offsetShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(offsetShape.BoundingBoxCenter, isAllPoints: false))
+            {
+                centerOffset = offsetShape.CenterOfGravityPoint - first.CenterOfGravityPoint;
+                alignByGravity = true;
+            }
+            first.Move(centerOffset);
+            first.DistanceOffset = new UnitPoint(0.0, 0.0);
+            first.UpdateMeasurements();
+            second.UpdateMeasurements();
+            UnitPoint bestCenter = new(best.CurrentLocation.Left + (best.CurrentLocation.Width / 2.0), best.CurrentLocation.Top + (best.CurrentLocation.Height / 2.0));
+            centerOffset = bestCenter - second.BoundingBoxCenter;
+            if (alignByGravity)
+            {
+                centerOffset = best.CenterOfGravityPoint - second.CenterOfGravityPoint;
+            }
+            second.Move(centerOffset);
+            second.DistanceOffset = new UnitPoint(0.0, 0.0);
+            second.UpdateMeasurements();
+            List<CAMShapeTool> camShapes = [first, second];
+            List<CAMShapeTool> source = [.. camShapes.OrderBy(shape => shape.CurrentLocation.Location.Y)];
+            RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(source);
+            RectangleF currentLocation = source[0].CurrentLocation;
+            double boundsArea = boundingRectangleLight.Width * boundingRectangleLight.Height;
+            double arrayArea = currentLocation.Width * 2.0 * currentLocation.Height;
+            List<CAMShapeTool> lowest = [source[0]];
+            SizeF sizeForCopyAsArray = CopyAsArrayHelper.GetSizeForCopyAsArray(lowest);
+            RectangleF boundingBox = source[0].BoundingBox;
+            if (sizeForCopyAsArray.Width + boundingBox.Width > SheetRectangle.Width)
+            {
+                sizeForCopyAsArray.Width = boundingBox.Width;
+            }
+            if (sizeForCopyAsArray.Height + boundingBox.Height > SheetRectangle.Height)
+            {
+                sizeForCopyAsArray.Height = boundingBox.Height;
+            }
+            arrayArea = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - (distanceBetweenShapes * 2.0)))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - (distanceBetweenShapes * 2.0))) * currentLocation.Height);
+            if (!(arrayArea.RoundToSmallPrecision() > boundsArea.RoundToSmallPrecision()))
+            {
+                List<CAMShapeTool> single = [first];
+                return single;
+            }
+            return source;
         }
 
         private static double CountFitsOnSheet(RectangleF part, RectangleF sheet)
