@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         fourthLeadPoints.Add(leadPoint);
                     }
                 }
-                AssignImportedLeadPoints(ref camShapes, ref wpfcamCanvas0, list, secondLeadPoints, thirdLeadPoints, fourthLeadPoints);
+                AssignImportedLeadPoints(camShapes, wpfcamCanvas0, list, secondLeadPoints, thirdLeadPoints, fourthLeadPoints);
                 if (essiHeaderDetail != null)
                 {
                     Configuration configuration = Configuration.GetConfiguration();
@@ -704,171 +704,84 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return result;
         }
 
-        private static LeadPoint? FindLeadPointOn(CamCanvas camCanvas, CloseShapeTool closeShape, List<LeadPoint> leadPoints)
-        {
-            LeadPoint? result = null;
-            foreach (LeadPoint leadPoint in leadPoints)
-            {
-                if (closeShape.PointInObject(camCanvas, leadPoint.LiloPointOnShape))
-                {
-                    result = leadPoint;
-                    break;
-                }
-            }
-            return result;
-        }
-
-        private static void AssignImportedLeadPoints(ref List<CAMShapeTool> camShapes, ref CamCanvas camCanvas, List<LeadPoint> markingLeads, List<LeadPoint> openLeads, List<LeadPoint> innerLeads, List<LeadPoint> outerLeads)
+        private static void AssignImportedLeadPoints(List<CAMShapeTool> camShapes, CamCanvas camCanvas, List<LeadPoint> markingLeads, List<LeadPoint> openLeads, List<LeadPoint> innerLeads, List<LeadPoint> outerLeads)
         {
             camCanvas.ToolPath.Clear();
-            for (int i = 0; i < camShapes.Count; i++)
+            foreach (CAMShapeTool camShape in camShapes)
             {
-                CAMShapeTool cAMShapeTool = camShapes[i];
-                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
+                if (camShape.CAMShapeParam.ClosedShapeOuterLayer is not CloseShapeTool outer)
                 {
                     continue;
                 }
-                foreach (CloseShapeTool markingShape in cAMShapeTool.CAMShapeParam.MarkingShapes)
+                foreach (CloseShapeTool markingShape in camShape.CAMShapeParam.MarkingShapes)
                 {
-                    if (markingLeads == null || markingLeads.Count == 0)
+                    if (markingLeads.Count == 0)
                     {
                         break;
                     }
-                    CloseShapeTool closeShapeTool = (CloseShapeTool)markingShape.Clone();
-                    closeShapeTool.Id = markingShape.Id;
-                    closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects);
-                    if (markingLeads.FirstOrDefault() is { } firstLead)
+                    if (AddImportedLead<MarkingShapeLeadPoint>(camCanvas, camShape, markingShape, markingLeads, CommonEnums.ERotationDirection.CCW, CommonEnums.EOperationMode.Marking) is LeadPoint used)
                     {
-                        LeadPoint? leadPoint = null;
-                        leadPoint = (!closeShapeTool.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? FindLeadPointOn(camCanvas, closeShapeTool, markingLeads) : firstLead;
-                        if (leadPoint != null)
-                        {
-                            MarkingShapeLeadPoint markingShapeLeadPoint = new()
-                            {
-                                CuttingDirection = CommonEnums.ERotationDirection.CCW,
-                                CamShape = cAMShapeTool,
-                                DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects,
-                                OriginalDrawObject = markingShape,
-                                OperationMode = CommonEnums.EOperationMode.Marking
-                            };
-                            MarkingShapeLeadPoint markingShapeLeadPoint2 = markingShapeLeadPoint;
-                            markingShapeLeadPoint2.LeadInArcCenterPoint = leadPoint.LeadInArcCenterPoint;
-                            markingShapeLeadPoint2.LeadInPoint = leadPoint.LeadInPoint;
-                            markingShapeLeadPoint2.LeadOutArcCenterPoint = leadPoint.LeadOutArcCenterPoint;
-                            markingShapeLeadPoint2.LeadOutPoint = leadPoint.LeadOutPoint;
-                            markingShapeLeadPoint2.LiloPointOnShape = leadPoint.LiloPointOnShape;
-                            markingShapeLeadPoint2.LineEndPoint = leadPoint.LineEndPoint;
-                            markingShapeLeadPoint2.LineStartPoint = leadPoint.LineStartPoint;
-                            camCanvas.ToolPath.Add(markingShapeLeadPoint2);
-                            _ = markingLeads.Remove(leadPoint);
-                        }
+                        _ = markingLeads.Remove(used);
                     }
                 }
-                foreach (CloseShapeTool openShape in cAMShapeTool.CAMShapeParam.OpenShapes)
+                foreach (CloseShapeTool openShape in camShape.CAMShapeParam.OpenShapes)
                 {
-                    if (openLeads == null || openLeads.Count == 0)
+                    if (openLeads.Count == 0)
                     {
                         break;
                     }
-                    CloseShapeTool closeShape = (CloseShapeTool)openShape.Clone();
-                    closeShape.Id = openShape.Id;
-                    closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
-                    if (openLeads.FirstOrDefault() is { } firstLead)
+                    if (AddImportedLead<OpenShapeLeadPoint>(camCanvas, camShape, openShape, openLeads, CommonEnums.ERotationDirection.CCW, CommonEnums.EOperationMode.OpenShape) is LeadPoint used)
                     {
-                        LeadPoint? otherLeadPoint = null;
-                        otherLeadPoint = (!closeShape.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? FindLeadPointOn(camCanvas, closeShape, openLeads) : firstLead;
-                        if (otherLeadPoint != null)
-                        {
-                            OpenShapeLeadPoint openShapeLeadPoint = new()
-                            {
-                                CuttingDirection = CommonEnums.ERotationDirection.CCW,
-                                CamShape = cAMShapeTool,
-                                DrawObjects = closeShape.CloseShapeParam.DrawingObjects,
-                                OriginalDrawObject = openShape,
-                                OperationMode = CommonEnums.EOperationMode.OpenShape
-                            };
-                            OpenShapeLeadPoint openShapeLeadPoint2 = openShapeLeadPoint;
-                            openShapeLeadPoint2.LeadInArcCenterPoint = otherLeadPoint.LeadInArcCenterPoint;
-                            openShapeLeadPoint2.LeadInPoint = otherLeadPoint.LeadInPoint;
-                            openShapeLeadPoint2.LeadOutArcCenterPoint = otherLeadPoint.LeadOutArcCenterPoint;
-                            openShapeLeadPoint2.LeadOutPoint = otherLeadPoint.LeadOutPoint;
-                            openShapeLeadPoint2.LiloPointOnShape = otherLeadPoint.LiloPointOnShape;
-                            openShapeLeadPoint2.LineEndPoint = otherLeadPoint.LineEndPoint;
-                            openShapeLeadPoint2.LineStartPoint = otherLeadPoint.LineStartPoint;
-                            camCanvas.ToolPath.Add(openShapeLeadPoint2);
-                            _ = openLeads.Remove(otherLeadPoint);
-                        }
+                        _ = openLeads.Remove(used);
                     }
                 }
-                foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
+                foreach (CloseShapeTool innerShape in camShape.CAMShapeParam.ClosedShapeInnerObjects)
                 {
-                    if (innerLeads == null || innerLeads.Count == 0)
+                    if (innerLeads.Count == 0)
                     {
                         break;
                     }
-                    CloseShapeTool otherCloseShape = (CloseShapeTool)closedShapeInnerObject.Clone();
-                    otherCloseShape.Id = closedShapeInnerObject.Id;
-                    otherCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherCloseShape.CloseShapeParam.DrawingObjects);
-                    if (innerLeads.FirstOrDefault() is { } firstLead)
-                    {
-                        LeadPoint? thirdLeadPoint = null;
-                        thirdLeadPoint = (!otherCloseShape.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? FindLeadPointOn(camCanvas, otherCloseShape, innerLeads) : firstLead;
-                        if (thirdLeadPoint != null)
-                        {
-                            InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new()
-                            {
-                                CuttingDirection = CommonEnums.ERotationDirection.CCW,
-                                CamShape = cAMShapeTool,
-                                DrawObjects = otherCloseShape.CloseShapeParam.DrawingObjects,
-                                OriginalDrawObject = closedShapeInnerObject,
-                                OperationMode = CommonEnums.EOperationMode.Cutting
-                            };
-                            InnerCloseShapeLeadPoint innerCloseShapeLeadPoint2 = innerCloseShapeLeadPoint;
-                            innerCloseShapeLeadPoint2.LeadInArcCenterPoint = thirdLeadPoint.LeadInArcCenterPoint;
-                            innerCloseShapeLeadPoint2.LeadInPoint = thirdLeadPoint.LeadInPoint;
-                            innerCloseShapeLeadPoint2.LeadOutArcCenterPoint = thirdLeadPoint.LeadOutArcCenterPoint;
-                            innerCloseShapeLeadPoint2.LeadOutPoint = thirdLeadPoint.LeadOutPoint;
-                            innerCloseShapeLeadPoint2.LiloPointOnShape = thirdLeadPoint.LiloPointOnShape;
-                            innerCloseShapeLeadPoint2.LineEndPoint = thirdLeadPoint.LineEndPoint;
-                            innerCloseShapeLeadPoint2.LineStartPoint = thirdLeadPoint.LineStartPoint;
-                            camCanvas.ToolPath.Add(innerCloseShapeLeadPoint2);
-                            _ = innerLeads.Remove(innerCloseShapeLeadPoint2);
-                        }
-                    }
+                    // A used inner lead stays in the list, so another inner contour can take it again.
+                    _ = AddImportedLead<InnerCloseShapeLeadPoint>(camCanvas, camShape, innerShape, innerLeads, CommonEnums.ERotationDirection.CCW, CommonEnums.EOperationMode.Cutting);
                 }
-                if (outerLeads == null || outerLeads.Count == 0)
+                if (outerLeads.Count == 0)
                 {
                     break;
                 }
-                CloseShapeTool thirdCloseShape = (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
-                thirdCloseShape.Id = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
-                thirdCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(thirdCloseShape.CloseShapeParam.DrawingObjects);
-                if (outerLeads.FirstOrDefault() is { } firstOuterLead)
+                if (AddImportedLead<OuterCloseShapeLeadPoint>(camCanvas, camShape, outer, outerLeads, CommonEnums.ERotationDirection.CW, CommonEnums.EOperationMode.Cutting) is LeadPoint usedOuter)
                 {
-                    LeadPoint? fourthLeadPoint = (!thirdCloseShape.PointInObject(camCanvas, firstOuterLead.LiloPointOnShape)) ? FindLeadPointOn(camCanvas, thirdCloseShape, outerLeads) : firstOuterLead;
-                    if (fourthLeadPoint != null)
-                    {
-                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new()
-                        {
-                            CuttingDirection = CommonEnums.ERotationDirection.CW,
-                            CamShape = cAMShapeTool,
-                            DrawObjects = thirdCloseShape.CloseShapeParam.DrawingObjects,
-                            OriginalDrawObject = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer,
-                            OperationMode = CommonEnums.EOperationMode.Cutting
-                        };
-                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint2 = outerCloseShapeLeadPoint;
-                        outerCloseShapeLeadPoint2.LeadInArcCenterPoint = fourthLeadPoint.LeadInArcCenterPoint;
-                        outerCloseShapeLeadPoint2.LeadInPoint = fourthLeadPoint.LeadInPoint;
-                        outerCloseShapeLeadPoint2.LeadOutArcCenterPoint = fourthLeadPoint.LeadOutArcCenterPoint;
-                        outerCloseShapeLeadPoint2.LeadOutPoint = fourthLeadPoint.LeadOutPoint;
-                        outerCloseShapeLeadPoint2.LiloPointOnShape = fourthLeadPoint.LiloPointOnShape;
-                        outerCloseShapeLeadPoint2.LineEndPoint = fourthLeadPoint.LineEndPoint;
-                        outerCloseShapeLeadPoint2.LineStartPoint = fourthLeadPoint.LineStartPoint;
-                        camCanvas.ToolPath.Add(outerCloseShapeLeadPoint2);
-                        _ = outerLeads.Remove(fourthLeadPoint);
-                    }
+                    _ = outerLeads.Remove(usedOuter);
                 }
             }
+        }
+
+        // Adds a lead point to the tool path with the geometry of the first imported lead that lies on the contour.
+        private static LeadPoint? AddImportedLead<T>(CamCanvas camCanvas, CAMShapeTool camShape, CloseShapeTool original, List<LeadPoint> imported, CommonEnums.ERotationDirection direction, CommonEnums.EOperationMode mode)
+            where T : LeadPoint, new()
+        {
+            CloseShapeTool contour = (CloseShapeTool)original.Clone();
+            contour.Id = original.Id;
+            contour.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(contour.CloseShapeParam.DrawingObjects);
+            if (imported.FirstOrDefault(lead => contour.PointInObject(camCanvas, lead.LiloPointOnShape)) is not LeadPoint source)
+            {
+                return null;
+            }
+            camCanvas.ToolPath.Add(new T
+            {
+                CuttingDirection = direction,
+                CamShape = camShape,
+                DrawObjects = contour.CloseShapeParam.DrawingObjects,
+                OriginalDrawObject = original,
+                OperationMode = mode,
+                LeadInArcCenterPoint = source.LeadInArcCenterPoint,
+                LeadInPoint = source.LeadInPoint,
+                LeadOutArcCenterPoint = source.LeadOutArcCenterPoint,
+                LeadOutPoint = source.LeadOutPoint,
+                LiloPointOnShape = source.LiloPointOnShape,
+                LineEndPoint = source.LineEndPoint,
+                LineStartPoint = source.LineStartPoint
+            });
+            return source;
         }
 
         private static List<EssiCloseShape> ReadShapes(string fileName, ref List<LeadPoint> leadPoints, out EssiHeaderDetail? essiHeaderDetail)
