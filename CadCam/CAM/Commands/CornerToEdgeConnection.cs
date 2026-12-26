@@ -148,11 +148,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                List<IDrawObject> firstEdges = [];
-                List<IDrawObject> secondEdges = [];
                 IDrawObject? generated = null;
-                firstEdges = firstResult.OuterCloseShapeDrawObjects;
-                secondEdges = secondResult.OuterCloseShapeDrawObjects;
+                List<IDrawObject> firstEdges = firstResult.OuterCloseShapeDrawObjects;
                 int fromIndex = firstEdges.FindIndex(edge => edge.Id.Equals(connection.ShapeData1.EffectiveObject1.Id, StringComparison.Ordinal));
                 int toIndex = firstEdges.FindIndex(edge => edge.Id.Equals(connection.ShapeData1.EffectiveObject2.Id, StringComparison.Ordinal));
                 List<IDrawObject>? forward = ShapeHelper.GetObjectsBetweenIndexes(firstEdges, fromIndex, toIndex);
@@ -202,7 +199,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 UpdateMeetingPoints(cornerData, meeting, originalPrevious, originalNext);
                 RemoveDegenerateEdges(firstEdges);
-                secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, leading, trailing, 0.01, secondHit, bool0: false, ref connection);
+                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, leading, trailing, 0.01, secondHit, bool0: false, ref connection);
                 firstEdges.AddRange(secondEdges);
                 firstEdges.Add(leading);
                 firstEdges.Add(trailing);
@@ -242,16 +239,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 guideEnd = HitUtil.LineEndpointFloating(far, across, lineOffset, roundToWhole: false);
                 guideStart = HitUtil.LineEndpointFloating(corner, across, lineOffset, roundToWhole: false);
             }
-            else if (angleToNext < angleToPrevious)
-            {
-                double along = ConversionHelper.DegressToRadians(nextAngle);
-                double across = ConversionHelper.DegressToRadians(-90.0);
-                start = HitUtil.LineEndpointFloating(corner, along, 0.0, roundToWhole: false);
-                end = HitUtil.LineEndpointFloating(far, along, 0.0, roundToWhole: false);
-                guideEnd = HitUtil.LineEndpointFloating(far, across, lineOffset, roundToWhole: false);
-                guideStart = HitUtil.LineEndpointFloating(corner, across, lineOffset, roundToWhole: false);
-            }
-            else if (angleToNext.EqualsInPrecision4(angleToPrevious))
+            else if (angleToNext < angleToPrevious || angleToNext.EqualsInPrecision4(angleToPrevious))
             {
                 double along = ConversionHelper.DegressToRadians(nextAngle);
                 double across = ConversionHelper.DegressToRadians(-90.0);
@@ -264,15 +252,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             LineTool guide = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(guideEnd, guideStart));
             firstLine.RotateShape(centerAngle, corner);
             guide.RotateShape(centerAngle, corner);
-            _ = cornerShapes.First();
-            _ = cornerShapes.Last();
             PossibleConnectionObject? nearest = FindNearestIntersection(firstLine, secondOuterCloseShapeDrawObjects, cornerConnectingPoint);
             if (nearest == null)
             {
                 return null;
             }
-            PossibleConnectionObject contact = nearest;
-            LineParameter firstParam = new(cornerConnectingPoint, contact.IntersectingPoint);
+            LineParameter firstParam = new(cornerConnectingPoint, nearest.IntersectingPoint);
             IReadOnlyList<PossibleConnectionObject> hits = FindIntersectionsOnShapes(guide.LineParam.EndPoint, guide.LineParam.StartPoint, firstOuterCloseShapeDrawObjects, secondOuterCloseShapeDrawObjects);
             if (hits.Count != 0)
             {
@@ -281,7 +266,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 IDrawObject edge;
                 if (angleToNext > angleToPrevious)
                 {
-                    edgeHits.Add(contact.DrawObject);
+                    edgeHits.Add(nearest.DrawObject);
                     edgeHits.Add(lastContact.DrawObject);
                     IDrawObject firstEdge = firstContact.DrawObject;
                     cornerShapes[0] = firstEdge;
@@ -296,7 +281,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else if (angleToNext < angleToPrevious)
                 {
                     edge = firstContact.DrawObject;
-                    edgeHits.Add(contact.DrawObject);
+                    edgeHits.Add(nearest.DrawObject);
                     edgeHits.Add(lastContact.DrawObject);
                     cornerShapes[1] = edge;
                     IReadOnlyList<LineTool>? trimmed2 = CreateConnectionLines(guide, edgeHits.Last(), edge, point, cornerConnectingPoint);
@@ -310,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else if (angleToNext.EqualsInPrecision4(angleToPrevious))
                 {
                     edge = firstContact.DrawObject;
-                    edgeHits.Add(contact.DrawObject);
+                    edgeHits.Add(nearest.DrawObject);
                     edgeHits.Add(lastContact.DrawObject);
                     cornerShapes[1] = edge;
                     IReadOnlyList<LineTool>? trimmed3 = CreateConnectionLines(guide, edgeHits.First(), edge, point, cornerConnectingPoint);
@@ -335,29 +320,18 @@ namespace SteelsFab.CadCam.CAM.Commands
         private PossibleConnectionObject? FindNearestIntersection(LineTool line, List<IDrawObject> drawObjects, UnitPoint cornerConnectingPoint)
         {
             LineParameter lineParam = new(line.LineParam.StartPoint, line.LineParam.EndPoint);
-            List<PossibleConnectionObject> list = [];
             List<PossibleConnectionObject> candidates = [];
-            using (List<IDrawObject>.Enumerator enumerator = drawObjects.GetEnumerator())
+            foreach (IDrawObject drawObject in drawObjects)
             {
-                while (enumerator.MoveNext())
+                List<UnitPoint> points = [.. GetIntersectingPoint(drawObject, lineParam)
+                    .Where(point => ShapeHelper.IsPointOnGeometry(drawObject, point, GetHitWidth()))];
+                if (points.Count > 0)
                 {
-                    IDrawObject drawObject = enumerator.Current;
-                    List<UnitPoint> points = [.. GetIntersectingPoint(drawObject, lineParam)
-                        .Where(point => ShapeHelper.IsPointOnGeometry(drawObject, point, GetHitWidth()))];
-                    if (points.Count > 0)
-                    {
-                        UnitPoint closest = points.OrderBy(point => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, point.XWhole, point.YWhole, bool0: false)).ToList().First();
-                        candidates.Add(new PossibleConnectionObject(drawObject, closest));
-                    }
+                    UnitPoint closest = points.OrderBy(point => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, point.XWhole, point.YWhole, bool0: false)).First();
+                    candidates.Add(new PossibleConnectionObject(drawObject, closest));
                 }
             }
-            if (candidates.Count == 0)
-            {
-                return null;
-            }
-            PossibleConnectionObject nearest = candidates.OrderBy(candidate => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, candidate.IntersectingPoint.XWhole, candidate.IntersectingPoint.YWhole, bool0: true)).ToList().First();
-            list.Add(nearest);
-            return nearest;
+            return candidates.OrderBy(candidate => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, candidate.IntersectingPoint.XWhole, candidate.IntersectingPoint.YWhole, bool0: true)).FirstOrDefault();
         }
     }
 }
