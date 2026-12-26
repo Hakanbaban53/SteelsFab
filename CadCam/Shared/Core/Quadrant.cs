@@ -18,8 +18,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public int Level { get; private set; }
 
-        public bool IsInitialQuadrant { get; private set; }
-
         public bool IsProcessed { get; set; }
 
         public QuadrantLocation? Location { get; }
@@ -43,7 +41,6 @@ namespace SteelsFab.CadCam.Shared.Core
             center = centerPoint;
             area = bounds;
             Level = 0;
-            IsInitialQuadrant = true;
         }
 
         public Quadrant(int row, int column, RectangleF bounds)
@@ -59,7 +56,6 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             smallestSize = minimumSize;
             Level = parentLevel + 1;
-            IsInitialQuadrant = false;
         }
 
         public bool CanCreateChildQuadrants()
@@ -79,7 +75,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant position)
         {
-            return CreateChild(position);
+            RectangleF childArea = GetChildArea(position);
+            return new Quadrant(Level, smallestSize, RectangleHelper.RectangleCenterPoint(childArea), childArea);
         }
 
         public void AddChildQuadrant(Quadrant child)
@@ -100,72 +97,75 @@ namespace SteelsFab.CadCam.Shared.Core
             return area;
         }
 
+        /// <summary>The lines from the center to the right, top, left and bottom edge.</summary>
         public List<LineTool> GetInnerQuadrantLines()
         {
-            List<LineTool> list = [];
             double halfWidth = area.Width / 2.0;
             double halfHeight = area.Height / 2.0;
-            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X + halfWidth, center.Y))));
-            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X, center.Y + halfHeight))));
-            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X - halfWidth, center.Y))));
-            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X, center.Y - halfHeight))));
-            return list;
+            return
+            [
+                Line(center, Offset(halfWidth, 0)),
+                Line(center, Offset(0, halfHeight)),
+                Line(center, Offset(-halfWidth, 0)),
+                Line(center, Offset(0, -halfHeight))
+            ];
         }
 
+        /// <summary>The two outer edge halves of each child quadrant.</summary>
         public List<List<LineTool>> GetOuterQuadrantLines()
         {
-            List<List<LineTool>> list = [];
             double halfWidth = area.Width / 2.0;
             double halfHeight = area.Height / 2.0;
-            UnitPoint unitPoint = new(center.X + halfWidth, center.Y);
-            UnitPoint otherUnitPoint = new(center.X, center.Y + halfHeight);
-            UnitPoint thirdUnitPoint = new(center.X - halfWidth, center.Y);
-            UnitPoint fourthUnitPoint = new(center.X, center.Y - halfHeight);
-            UnitPoint unitPoint5 = new(center.X + halfWidth, center.Y + halfHeight);
-            UnitPoint unitPoint6 = new(center.X - halfWidth, center.Y + halfHeight);
-            UnitPoint unitPoint7 = new(center.X - halfWidth, center.Y - halfHeight);
-            UnitPoint unitPoint8 = new(center.X + halfWidth, center.Y - halfHeight);
-            List<LineTool> lines =
+            UnitPoint right = Offset(halfWidth, 0);
+            UnitPoint top = Offset(0, halfHeight);
+            UnitPoint left = Offset(-halfWidth, 0);
+            UnitPoint bottom = Offset(0, -halfHeight);
+            UnitPoint topRight = Offset(halfWidth, halfHeight);
+            UnitPoint topLeft = Offset(-halfWidth, halfHeight);
+            UnitPoint bottomLeft = Offset(-halfWidth, -halfHeight);
+            UnitPoint bottomRight = Offset(halfWidth, -halfHeight);
+            return
             [
-                LineTool.GetLine(new LineParameter(unitPoint, unitPoint5)),
-                LineTool.GetLine(new LineParameter(unitPoint5, otherUnitPoint)),
+                [Line(right, topRight), Line(topRight, top)],
+                [Line(top, topLeft), Line(topLeft, left)],
+                [Line(left, bottomLeft), Line(bottomLeft, bottom)],
+                [Line(bottom, bottomRight), Line(bottomRight, right)]
             ];
-            List<LineTool> item = lines;
-            List<LineTool> otherLines =
-            [
-                LineTool.GetLine(new LineParameter(otherUnitPoint, unitPoint6)),
-                LineTool.GetLine(new LineParameter(unitPoint6, thirdUnitPoint)),
-            ];
-            List<LineTool> thirdLines = otherLines;
-            List<LineTool> fourthLines =
-            [
-                LineTool.GetLine(new LineParameter(thirdUnitPoint, unitPoint7)),
-                LineTool.GetLine(new LineParameter(unitPoint7, fourthUnitPoint)),
-            ];
-            List<LineTool> item3 = fourthLines;
-            List<LineTool> list5 =
-            [
-                LineTool.GetLine(new LineParameter(fourthUnitPoint, unitPoint8)),
-                LineTool.GetLine(new LineParameter(unitPoint8, unitPoint)),
-            ];
-            List<LineTool> item4 = list5;
-            list.Add(item);
-            list.Add(thirdLines);
-            list.Add(item3);
-            list.Add(item4);
-            return list;
         }
 
         public List<RectangleF> GetQuadrantBoundingBoxes()
         {
-            List<RectangleF> list = [];
+            return
+            [
+                GetChildArea(CommonEnums.Quadrant.First),
+                GetChildArea(CommonEnums.Quadrant.Second),
+                GetChildArea(CommonEnums.Quadrant.Third),
+                GetChildArea(CommonEnums.Quadrant.Fourth)
+            ];
+        }
+
+        private UnitPoint Offset(double x, double y)
+        {
+            return new UnitPoint(center.X + x, center.Y + y);
+        }
+
+        private static LineTool Line(UnitPoint start, UnitPoint end)
+        {
+            return LineTool.GetLine(new LineParameter(start, end));
+        }
+
+        private RectangleF GetChildArea(CommonEnums.Quadrant position)
+        {
             double halfWidth = area.Width / 2.0;
             double halfHeight = area.Height / 2.0;
-            list.Add(new RectangleF(center.X, center.Y, halfWidth, halfHeight));
-            list.Add(new RectangleF(center.X - halfWidth, center.Y, halfWidth, halfHeight));
-            list.Add(new RectangleF(center.X - halfWidth, center.Y - halfHeight, halfWidth, halfHeight));
-            list.Add(new RectangleF(center.X, center.Y - halfHeight, halfWidth, halfHeight));
-            return list;
+            return position switch
+            {
+                CommonEnums.Quadrant.First => new RectangleF(center.X, center.Y, halfWidth, halfHeight),
+                CommonEnums.Quadrant.Second => new RectangleF(center.X - halfWidth, center.Y, halfWidth, halfHeight),
+                CommonEnums.Quadrant.Third => new RectangleF(center.X - halfWidth, center.Y - halfHeight, halfWidth, halfHeight),
+                CommonEnums.Quadrant.Fourth => new RectangleF(center.X, center.Y - halfHeight, halfWidth, halfHeight),
+                _ => RectangleF.Empty
+            };
         }
 
         public void CountDistributedDrawingObjects()
@@ -178,31 +178,6 @@ namespace SteelsFab.CadCam.Shared.Core
         public void SetSmallestQuadrantSize(double double1)
         {
             smallestSize = double1;
-        }
-
-        private Quadrant CreateChild(CommonEnums.Quadrant position)
-        {
-            RectangleF childArea = RectangleF.Empty;
-            double halfWidth = area.Width / 2.0;
-            double halfHeight = area.Height / 2.0;
-            switch (position)
-            {
-                case CommonEnums.Quadrant.First:
-                    childArea = new RectangleF(center.X, center.Y, halfWidth, halfHeight);
-                    break;
-                case CommonEnums.Quadrant.Second:
-                    childArea = new RectangleF(center.X - halfWidth, center.Y, halfWidth, halfHeight);
-                    break;
-                case CommonEnums.Quadrant.Third:
-                    childArea = new RectangleF(center.X - halfWidth, center.Y - halfHeight, halfWidth, halfHeight);
-                    break;
-                case CommonEnums.Quadrant.Fourth:
-                    childArea = new RectangleF(center.X, center.Y - halfHeight, halfWidth, halfHeight);
-                    break;
-                default:
-                    break;
-            }
-            return new Quadrant(Level, smallestSize, RectangleHelper.RectangleCenterPoint(childArea), childArea);
         }
     }
 }
