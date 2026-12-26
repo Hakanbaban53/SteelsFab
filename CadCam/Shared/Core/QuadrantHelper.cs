@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class QuadrantHelper
     {
-        private static double double_2;
+        private static double intersectionTolerance;
 
         public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double toleranceValue, IReadOnlyList<QuadrantDrawingObject>? quadrantDrawingObjects)
         {
@@ -18,119 +18,119 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return null;
             }
-            RectangleF rectangleF = UnionBounds(quadrantDrawingObjects, 50.0 * CommonConstants.MMScan);
-            if (rectangleF.IsEmpty)
+            RectangleF bounds = UnionBounds(quadrantDrawingObjects, 50.0 * CommonConstants.MMScan);
+            if (bounds.IsEmpty)
             {
                 return null;
             }
-            UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(rectangleF);
-            if (unitPoint.IsEmpty)
+            UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
+            if (center.IsEmpty)
             {
                 return null;
             }
-            Quadrant quadrant = new(unitPoint, rectangleF);
-            double_2 = toleranceValue;
-            quadrant.SetSmallestQuadrantSize(Smethod0(rectangleF));
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(quadrantDrawingObjects, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
-            if (!Smethod2(dictionary))
+            Quadrant quadrant = new(center, bounds);
+            intersectionTolerance = toleranceValue;
+            quadrant.SetSmallestQuadrantSize(GetSmallestQuadrantSize(bounds));
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> objectsByQuadrant = SplitByQuadrant(quadrantDrawingObjects, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
+            if (!HasObjects(objectsByQuadrant))
             {
                 return null;
             }
-            foreach (KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> item in dictionary)
+            foreach (KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> item in objectsByQuadrant)
             {
-                Smethod1(item.Key, quadrant, item.Value);
+                DistributeIntoChildQuadrant(item.Key, quadrant, item.Value);
             }
             quadrant.CountDistributedDrawingObjects();
             return quadrant;
         }
 
-        private static double Smethod0(RectangleF rectangleF)
+        private static double GetSmallestQuadrantSize(RectangleF bounds)
         {
-            double num = 50.0 * CommonConstants.MMScan;
-            if (rectangleF.IsEmpty)
+            double maximumSize = 50.0 * CommonConstants.MMScan;
+            if (bounds.IsEmpty)
             {
-                return num;
+                return maximumSize;
             }
-            double num2 = (rectangleF.Width > rectangleF.Height) ? rectangleF.Height : rectangleF.Width;
-            double num3 = num2 * 0.1;
-            if (num2.LessOrEqualsInPrecision4(num))
+            double shortSide = (bounds.Width > bounds.Height) ? bounds.Height : bounds.Width;
+            double tenth = shortSide * 0.1;
+            if (shortSide.LessOrEqualsInPrecision4(maximumSize))
             {
                 double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
-                return !(num3 < toleranceValue) ? num3 : toleranceValue;
+                return !(tenth < toleranceValue) ? tenth : toleranceValue;
             }
-            return !(num3 < num) ? num3 : num;
+            return !(tenth < maximumSize) ? tenth : maximumSize;
         }
 
-        private static void Smethod1(CommonEnums.Quadrant firstQuadrant, Quadrant secondQuadrant, List<QuadrantDrawingObject>? quadrantDrawingObjects)
+        private static void DistributeIntoChildQuadrant(CommonEnums.Quadrant position, Quadrant parent, List<QuadrantDrawingObject>? objects)
         {
-            if (quadrantDrawingObjects.IsNullOrEmpty())
+            if (objects.IsNullOrEmpty())
             {
                 return;
             }
-            if (secondQuadrant.CanCreateChildQuadrants())
+            if (parent.CanCreateChildQuadrants())
             {
-                Quadrant newChildQuadrant = secondQuadrant.GetNewChildQuadrant(firstQuadrant);
-                List<LineTool> innerQuadrantLines = newChildQuadrant.GetInnerQuadrantLines();
-                List<List<LineTool>> outerQuadrantLines = newChildQuadrant.GetOuterQuadrantLines();
-                List<RectangleF> quadrantBoundingBoxes = newChildQuadrant.GetQuadrantBoundingBoxes();
-                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(quadrantDrawingObjects, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
-                if (!Smethod2(dictionary))
+                Quadrant child = parent.GetNewChildQuadrant(position);
+                List<LineTool> innerQuadrantLines = child.GetInnerQuadrantLines();
+                List<List<LineTool>> outerQuadrantLines = child.GetOuterQuadrantLines();
+                List<RectangleF> quadrantBoundingBoxes = child.GetQuadrantBoundingBoxes();
+                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> objectsByQuadrant = SplitByQuadrant(objects, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
+                if (!HasObjects(objectsByQuadrant))
                 {
-                    Smethod9(secondQuadrant, quadrantDrawingObjects);
+                    AddToQuadrant(parent, objects);
                     return;
                 }
                 innerQuadrantLines.Clear();
                 outerQuadrantLines.Clear();
                 quadrantBoundingBoxes.Clear();
-                secondQuadrant.AddChildQuadrant(newChildQuadrant);
-                foreach (KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> item in dictionary)
+                parent.AddChildQuadrant(child);
+                foreach (KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> item in objectsByQuadrant)
                 {
-                    Smethod1(item.Key, newChildQuadrant, item.Value);
+                    DistributeIntoChildQuadrant(item.Key, child, item.Value);
                 }
-                newChildQuadrant.CountDistributedDrawingObjects();
-                secondQuadrant.CountDistributedDrawingObjects();
+                child.CountDistributedDrawingObjects();
+                parent.CountDistributedDrawingObjects();
             }
             else
             {
-                Smethod9(secondQuadrant, quadrantDrawingObjects);
+                AddToQuadrant(parent, objects);
             }
         }
 
-        private static bool Smethod2(Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary)
+        private static bool HasObjects(Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> objectsByQuadrant)
         {
-            return !dictionary.IsNullOrEmpty() && dictionary.Any(keyValuePair_0 => !keyValuePair_0.Value.IsNullOrEmpty());
+            return !objectsByQuadrant.IsNullOrEmpty() && objectsByQuadrant.Any(entry => !entry.Value.IsNullOrEmpty());
         }
 
-        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(IReadOnlyList<QuadrantDrawingObject> quadrantDrawingObjects, List<RectangleF> rectangleFs, List<LineTool> firstLines, List<List<LineTool>> secondLines)
+        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> SplitByQuadrant(IReadOnlyList<QuadrantDrawingObject> objects, List<RectangleF> quadrantBounds, List<LineTool> innerLines, List<List<LineTool>> outerLines)
         {
-            int count = quadrantDrawingObjects.Count;
-            bool[] bool_0 = new bool[count];
-            QuadrantDrawingObject[] otherQuadrantDrawingObjects = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] thirdQuadrantDrawingObjects = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] fourthQuadrantDrawingObjects = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] quadrantDrawingObject_3 = new QuadrantDrawingObject[count];
-            _ = Parallel.For(0, count, int_0 =>
+            int count = objects.Count;
+            bool[] assigned = new bool[count];
+            QuadrantDrawingObject[] first = new QuadrantDrawingObject[count];
+            QuadrantDrawingObject[] second = new QuadrantDrawingObject[count];
+            QuadrantDrawingObject[] third = new QuadrantDrawingObject[count];
+            QuadrantDrawingObject[] fourth = new QuadrantDrawingObject[count];
+            _ = Parallel.For(0, count, index =>
             {
-                QuadrantDrawingObject quadrantDrawingObject = quadrantDrawingObjects[int_0];
-                List<CommonEnums.Quadrant> list = Smethod4(quadrantDrawingObject, rectangleFs, firstLines, secondLines);
-                if (!list.IsNullOrEmpty())
+                QuadrantDrawingObject item = objects[index];
+                List<CommonEnums.Quadrant> positions = FindQuadrants(item, quadrantBounds, innerLines, outerLines);
+                if (!positions.IsNullOrEmpty())
                 {
-                    bool_0[int_0] = true;
-                    for (int i = 0; i < list.Count; i++)
+                    assigned[index] = true;
+                    for (int i = 0; i < positions.Count; i++)
                     {
-                        switch (list[i])
+                        switch (positions[i])
                         {
                             case CommonEnums.Quadrant.First:
-                                otherQuadrantDrawingObjects[int_0] = quadrantDrawingObject;
+                                first[index] = item;
                                 break;
                             case CommonEnums.Quadrant.Second:
-                                thirdQuadrantDrawingObjects[int_0] = quadrantDrawingObject;
+                                second[index] = item;
                                 break;
                             case CommonEnums.Quadrant.Third:
-                                fourthQuadrantDrawingObjects[int_0] = quadrantDrawingObject;
+                                third[index] = item;
                                 break;
                             case CommonEnums.Quadrant.Fourth:
-                                quadrantDrawingObject_3[int_0] = quadrantDrawingObject;
+                                fourth[index] = item;
                                 break;
                             default:
                                 break;
@@ -138,155 +138,155 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             });
-            if (bool_0.Any(flag => !flag))
+            if (assigned.Any(isAssigned => !isAssigned))
             {
                 throw new QuadrantDistributionException("Some drawing objects are missed out.");
             }
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = new()
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> objectsByQuadrant = new()
             {
-                { CommonEnums.Quadrant.First, otherQuadrantDrawingObjects.ToList() },
-                { CommonEnums.Quadrant.Second, thirdQuadrantDrawingObjects.ToList() },
-                { CommonEnums.Quadrant.Third, fourthQuadrantDrawingObjects.ToList() },
-                { CommonEnums.Quadrant.Fourth, quadrantDrawingObject_3.ToList() }
+                { CommonEnums.Quadrant.First, first.ToList() },
+                { CommonEnums.Quadrant.Second, second.ToList() },
+                { CommonEnums.Quadrant.Third, third.ToList() },
+                { CommonEnums.Quadrant.Fourth, fourth.ToList() }
             };
-            return dictionary;
+            return objectsByQuadrant;
         }
 
-        private static List<CommonEnums.Quadrant> Smethod4(QuadrantDrawingObject quadrantDrawingObject, List<RectangleF> rectangleFs, List<LineTool> firstLines, List<List<LineTool>> secondLines)
+        private static List<CommonEnums.Quadrant> FindQuadrants(QuadrantDrawingObject item, List<RectangleF> quadrantBounds, List<LineTool> innerLines, List<List<LineTool>> outerLines)
         {
-            IDrawObject drawingObject = quadrantDrawingObject.DrawingObject;
-            bool bool_ = false;
-            List<CommonEnums.Quadrant> list = Smethod6(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), quadrantDrawingObject.BoundingBox, rectangleFs, ref bool_);
-            if (!bool_ && !list.IsNullOrEmpty())
+            IDrawObject drawingObject = item.DrawingObject;
+            bool needsLineCheck = false;
+            List<CommonEnums.Quadrant> byBounds = FindQuadrantsByBoundingBox(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), item.BoundingBox, quadrantBounds, ref needsLineCheck);
+            if (!needsLineCheck && !byBounds.IsNullOrEmpty())
             {
-                return [.. list.Distinct()];
+                return [.. byBounds.Distinct()];
             }
-            List<CommonEnums.Quadrant> quadrants = Smethod7(drawingObject, quadrantDrawingObject.PolyPoints, firstLines, secondLines);
-            List<CommonEnums.Quadrant> otherQuadrants = [];
-            if (!list.IsNullOrEmpty())
+            List<CommonEnums.Quadrant> byLines = FindQuadrantsByQuadrantLines(drawingObject, item.PolyPoints, innerLines, outerLines);
+            List<CommonEnums.Quadrant> combined = [];
+            if (!byBounds.IsNullOrEmpty())
             {
-                otherQuadrants.AddRange(list);
+                combined.AddRange(byBounds);
             }
-            if (!quadrants.IsNullOrEmpty())
+            if (!byLines.IsNullOrEmpty())
             {
-                otherQuadrants.AddRange(quadrants);
+                combined.AddRange(byLines);
             }
-            return [.. otherQuadrants.Distinct()];
+            return [.. combined.Distinct()];
         }
 
-        private static List<CommonEnums.Quadrant> Smethod6(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, RectangleF boundingBox, List<RectangleF> rectangleFs, ref bool bool_0)
+        private static List<CommonEnums.Quadrant> FindQuadrantsByBoundingBox(UnitPoint start, UnitPoint end, RectangleF boundingBox, List<RectangleF> quadrantBounds, ref bool needsLineCheck)
         {
-            List<CommonEnums.Quadrant> list = [];
+            List<CommonEnums.Quadrant> positions = [];
             if (boundingBox.IsEmpty)
             {
-                return list;
+                return positions;
             }
-            double num = 0.01;
-            for (int i = 0; i < rectangleFs.Count; i++)
+            double tolerance = 0.01;
+            for (int i = 0; i < quadrantBounds.Count; i++)
             {
-                RectangleF rectangleF = rectangleFs[i];
-                if (rectangleF.FullyContains(boundingBox) && RectangleHelper.IsPointInsideRectangle(rectangleF, firstUnitPoint) && RectangleHelper.IsPointInsideRectangle(rectangleF, secondUnitPoint))
+                RectangleF quadrant = quadrantBounds[i];
+                if (quadrant.FullyContains(boundingBox) && RectangleHelper.IsPointInsideRectangle(quadrant, start) && RectangleHelper.IsPointInsideRectangle(quadrant, end))
                 {
                     switch (i)
                     {
                         case 0:
-                            list.Add(CommonEnums.Quadrant.First);
+                            positions.Add(CommonEnums.Quadrant.First);
                             break;
                         case 1:
-                            list.Add(CommonEnums.Quadrant.Second);
+                            positions.Add(CommonEnums.Quadrant.Second);
                             break;
                         case 2:
-                            list.Add(CommonEnums.Quadrant.Third);
+                            positions.Add(CommonEnums.Quadrant.Third);
                             break;
                         case 3:
-                            list.Add(CommonEnums.Quadrant.Fourth);
+                            positions.Add(CommonEnums.Quadrant.Fourth);
                             break;
                         default:
                             break;
                     }
                 }
-                if (rectangleF.IsOverlapppingAtAnySide(boundingBox, num) && (RectangleHelper.IsPointOnOrInsideRectangle(rectangleF, firstUnitPoint, num) || RectangleHelper.IsPointOnOrInsideRectangle(rectangleF, secondUnitPoint, num)))
+                if (quadrant.IsOverlapppingAtAnySide(boundingBox, tolerance) && (RectangleHelper.IsPointOnOrInsideRectangle(quadrant, start, tolerance) || RectangleHelper.IsPointOnOrInsideRectangle(quadrant, end, tolerance)))
                 {
-                    bool_0 = true;
+                    needsLineCheck = true;
                     switch (i)
                     {
                         case 0:
-                            list.Add(CommonEnums.Quadrant.First);
+                            positions.Add(CommonEnums.Quadrant.First);
                             break;
                         case 1:
-                            list.Add(CommonEnums.Quadrant.Second);
+                            positions.Add(CommonEnums.Quadrant.Second);
                             break;
                         case 2:
-                            list.Add(CommonEnums.Quadrant.Third);
+                            positions.Add(CommonEnums.Quadrant.Third);
                             break;
                         case 3:
-                            list.Add(CommonEnums.Quadrant.Fourth);
+                            positions.Add(CommonEnums.Quadrant.Fourth);
                             break;
                         default:
                             break;
                     }
                 }
             }
-            return list;
+            return positions;
         }
 
-        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject drawObject, List<UnitPoint>? unitPoints, List<LineTool> firstLines, List<List<LineTool>> secondLines)
+        private static List<CommonEnums.Quadrant> FindQuadrantsByQuadrantLines(IDrawObject drawObject, List<UnitPoint>? polyPoints, List<LineTool> innerLines, List<List<LineTool>> outerLines)
         {
-            List<CommonEnums.Quadrant> list = [];
-            for (int i = 0; i < firstLines.Count; i++)
+            List<CommonEnums.Quadrant> positions = [];
+            for (int i = 0; i < innerLines.Count; i++)
             {
-                LineTool secondDrawObject = firstLines[i];
-                CollisionStatus? collisionStatus = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, secondDrawObject, double_2);
-                if (collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(drawObject, secondDrawObject, unitPoints))
+                LineTool innerLine = innerLines[i];
+                CollisionStatus? innerCollision = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, innerLine, intersectionTolerance);
+                if (innerCollision is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || HasPointOnOther(drawObject, innerLine, polyPoints))
                 {
                     switch (i)
                     {
                         case 0:
-                            list.Add(CommonEnums.Quadrant.First);
-                            list.Add(CommonEnums.Quadrant.Fourth);
+                            positions.Add(CommonEnums.Quadrant.First);
+                            positions.Add(CommonEnums.Quadrant.Fourth);
                             break;
                         case 1:
-                            list.Add(CommonEnums.Quadrant.First);
-                            list.Add(CommonEnums.Quadrant.Second);
+                            positions.Add(CommonEnums.Quadrant.First);
+                            positions.Add(CommonEnums.Quadrant.Second);
                             break;
                         case 2:
-                            list.Add(CommonEnums.Quadrant.Second);
-                            list.Add(CommonEnums.Quadrant.Third);
+                            positions.Add(CommonEnums.Quadrant.Second);
+                            positions.Add(CommonEnums.Quadrant.Third);
                             break;
                         case 3:
-                            list.Add(CommonEnums.Quadrant.Third);
-                            list.Add(CommonEnums.Quadrant.Fourth);
+                            positions.Add(CommonEnums.Quadrant.Third);
+                            positions.Add(CommonEnums.Quadrant.Fourth);
                             break;
                         default:
                             break;
                     }
                 }
             }
-            if (list.Count >= 2)
+            if (positions.Count >= 2)
             {
-                return list;
+                return positions;
             }
-            for (int j = 0; j < secondLines.Count; j++)
+            for (int j = 0; j < outerLines.Count; j++)
             {
-                for (int k = 0; k < secondLines[j].Count; k++)
+                for (int k = 0; k < outerLines[j].Count; k++)
                 {
-                    LineTool line = secondLines[j][k];
-                    CollisionStatus? collisionStatus2 = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, line, double_2);
-                    if (collisionStatus2 is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(drawObject, line, unitPoints))
+                    LineTool line = outerLines[j][k];
+                    CollisionStatus? outerCollision = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, line, intersectionTolerance);
+                    if (outerCollision is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || HasPointOnOther(drawObject, line, polyPoints))
                     {
                         switch (j)
                         {
                             case 0:
-                                list.Add(CommonEnums.Quadrant.First);
+                                positions.Add(CommonEnums.Quadrant.First);
                                 break;
                             case 1:
-                                list.Add(CommonEnums.Quadrant.Second);
+                                positions.Add(CommonEnums.Quadrant.Second);
                                 break;
                             case 2:
-                                list.Add(CommonEnums.Quadrant.Third);
+                                positions.Add(CommonEnums.Quadrant.Third);
                                 break;
                             case 3:
-                                list.Add(CommonEnums.Quadrant.Fourth);
+                                positions.Add(CommonEnums.Quadrant.Fourth);
                                 break;
                             default:
                                 break;
@@ -295,21 +295,21 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             }
-            return list;
+            return positions;
         }
 
-        private static bool Smethod8(IDrawObject firstDrawObject, IDrawObject secondDrawObject, List<UnitPoint>? unitPoints)
+        private static bool HasPointOnOther(IDrawObject drawObject, IDrawObject other, List<UnitPoint>? polyPoints)
         {
-            return (unitPoints ?? throw new UnreachableException("PolyPoints has no value.")).Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(secondDrawObject, unitPoint_0, double_2)) || secondDrawObject.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(firstDrawObject, unitPoint_0, double_2));
+            return (polyPoints ?? throw new UnreachableException("PolyPoints has no value.")).Any(point => ShapeHelper.IsPointOnGeometry(other, point, intersectionTolerance)) || other.ShapeParam.Points.Any(point => ShapeHelper.IsPointOnGeometry(drawObject, point, intersectionTolerance));
         }
 
-        private static void Smethod9(Quadrant quadrant, List<QuadrantDrawingObject> quadrantDrawingObjects)
+        private static void AddToQuadrant(Quadrant quadrant, List<QuadrantDrawingObject> objects)
         {
-            if (quadrant == null || quadrantDrawingObjects.IsNullOrEmpty())
+            if (quadrant == null || objects.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (QuadrantDrawingObject item in quadrantDrawingObjects)
+            foreach (QuadrantDrawingObject item in objects)
             {
                 if (quadrant.CanAddDrawingObject(item.DrawingObject))
                 {
