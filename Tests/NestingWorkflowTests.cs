@@ -138,11 +138,14 @@ namespace SteelsFab.Tests
                 };
                 parts.NestingShapeGroupList.Add(new(part, 3));
                 _ = typeof(MainWorkspace).GetMethod("NestAddedParts", Hidden)!.Invoke(workspace, [parts]);
-                for (int attempt = 0; attempt < 200 && canvas.GetCurrentCamShapes().Count < 3; attempt++)
+                // The shapes appear before the nesting ends, and closing while it runs asks a modal question.
+                for (int attempt = 0; attempt < 1200 && (workspace.IsCamBusy || canvas.GetCurrentCamShapes().Count < 3); attempt++)
                 {
                     await Task.Delay(50, TestContext.Current.CancellationToken).ConfigureAwait(true);
                     Dispatcher.UIThread.RunJobs();
                 }
+
+                Assert.False(workspace.IsCamBusy);
 
                 foreach (CAMShapeTool shape in canvas.GetCurrentCamShapes())
                 {

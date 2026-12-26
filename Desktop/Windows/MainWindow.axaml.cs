@@ -80,6 +80,8 @@ namespace SteelsFab.Desktop.Windows
             workspace.VerifyStartup = verifyStartup;
         }
 
+        internal Task InitialDrawingOpened => workspace.InitialDrawingOpened;
+
         internal bool HasOpenedDrawing(string path)
         {
             return workspace.HasOpenedDrawing(path);
@@ -91,6 +93,11 @@ namespace SteelsFab.Desktop.Windows
         private readonly List<UcSheetInfo> ucSheetInfos;
 
         private bool isMultiSheetSelected;
+
+        private readonly TaskCompletionSource initialDrawingOpened = new();
+
+        /// <summary>Completes once the drawing given at startup has been read, or its reading has failed.</summary>
+        internal Task InitialDrawingOpened => initialDrawingOpened.Task;
 
         private BusyIndicatorManager? busyIndicatorManager;
         private ConvertToArcsCommand? convertToArcs;
@@ -6687,7 +6694,15 @@ namespace SteelsFab.Desktop.Windows
         {
             string? path = StartupFilePath;
             StartupFilePath = null!;
-            await OpenStartupFile(path!).ConfigureAwait(true);
+            try
+            {
+                await OpenStartupFile(path!).ConfigureAwait(true);
+            }
+            finally
+            {
+                // Signalled before the tip, which is modal and waits for the user.
+                initialDrawingOpened.SetResult();
+            }
             ShowStartupDrawingTip();
             if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
