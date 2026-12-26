@@ -24,14 +24,14 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private static readonly ResourceManager resourceManager = CustomResourceManager.CResourceManager();
 
-        public static string GetUIMessage(string string0)
+        public static string GetUIMessage(string key)
         {
-            return resourceManager.GetString(string0, Thread.CurrentThread.CurrentUICulture) ?? throw new MissingManifestResourceException(string0);
+            return resourceManager.GetString(key, Thread.CurrentThread.CurrentUICulture) ?? throw new MissingManifestResourceException(key);
         }
 
-        public static string? GetUIMessageByCurrentSettingLanguage(string string0)
+        public static string? GetUIMessageByCurrentSettingLanguage(string key)
         {
-            return resourceManager.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
+            return resourceManager.GetString(key, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
         }
 
         internal static CultureInfo GetInterfaceCulture(CommonEnums.ELanguare language)
@@ -55,17 +55,17 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             bool flag = wpfcommonCanvas0.InputModifiers == KeyModifiers.Shift;
-            bool flag2 = wpfcommonCanvas0.InputModifiers == KeyModifiers.Control;
-            bool flag3 = false;
+            bool isControlPressed = wpfcommonCanvas0.InputModifiers == KeyModifiers.Control;
+            bool hasChanged = false;
             int num = 0;
             if (icollection0 != null)
             {
                 num = icollection0.Count;
             }
-            bool flag4 = wpfcommonCanvas0.DataModel.SelectedObjects.Any();
-            if (flag2 && num > 0)
+            bool hadSelection = wpfcommonCanvas0.DataModel.SelectedObjects.Any();
+            if (isControlPressed && num > 0)
             {
-                flag3 = true;
+                hasChanged = true;
                 ArgumentNullException.ThrowIfNull(icollection0);
                 foreach (IDrawObject item in icollection0)
                 {
@@ -81,16 +81,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (flag && num > 0)
             {
-                flag3 = true;
+                hasChanged = true;
                 ArgumentNullException.ThrowIfNull(icollection0);
                 foreach (IDrawObject drawobject in icollection0)
                 {
                     wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
-            if (!flag && !flag2 && num > 0)
+            if (!flag && !isControlPressed && num > 0)
             {
-                flag3 = true;
+                hasChanged = true;
                 ArgumentNullException.ThrowIfNull(icollection0);
                 wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
                 foreach (IDrawObject drawObject in icollection0)
@@ -98,12 +98,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawObject);
                 }
             }
-            if (!flag && !flag2 && num == 0 && flag4)
+            if (!flag && !isControlPressed && num == 0 && hadSelection)
             {
-                flag3 = true;
+                hasChanged = true;
                 wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
             }
-            if (flag3)
+            if (hasChanged)
             {
                 wpfcommonCanvas0.DoInvalidate();
             }

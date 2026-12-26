@@ -123,25 +123,25 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint Minimum()
         {
             ArcParameter arcParameter = new(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);
-            double value6 = arcParameter.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance)
+            double minimumX = arcParameter.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance)
                 ? arcParameter.CenterPoint.XWhole - arcParameter.Radius
                 : (arcParameter.StartPoint.XWhole < arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
-            double value7 = arcParameter.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance)
+            double minimumY = arcParameter.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance)
                 ? arcParameter.CenterPoint.YWhole - arcParameter.Radius
                 : (arcParameter.StartPoint.YWhole < arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
-            return new UnitPoint(value6, value7);
+            return new UnitPoint(minimumX, minimumY);
         }
 
         public override UnitPoint Maximum()
         {
             ArcParameter arcParameter = new(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);
-            double value6 = arcParameter.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance)
+            double maximumX = arcParameter.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance)
                 ? arcParameter.CenterPoint.XWhole + arcParameter.Radius
                 : (arcParameter.StartPoint.XWhole > arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
-            double value7 = arcParameter.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance)
+            double maximumY = arcParameter.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance)
                 ? arcParameter.CenterPoint.YWhole + arcParameter.Radius
                 : (arcParameter.StartPoint.YWhole > arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
-            return new UnitPoint(value6, value7);
+            return new UnitPoint(maximumX, maximumY);
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
@@ -165,10 +165,10 @@ namespace SteelsFab.CadCam.Shared.Core
             double endAngle = Arc3Param.EndAngle;
             List<UnitPoint> list = [];
             double num = Arc3Param.SweepAngle / 10.0;
-            double num2 = endAngle - startAngle;
+            double sweep = endAngle - startAngle;
             if (isAllPoints)
             {
-                num = (int)num2;
+                num = (int)sweep;
             }
             if (Arc3Param.SweepAngle < 10.0 && !isAllPoints)
             {
@@ -178,36 +178,36 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num = 1.0;
             }
-            num2 = (num2 == 0.0) ? 1.0 : num2;
-            double num3 = num2 / num;
-            double num4 = startAngle * (Math.PI / 180.0);
+            sweep = (sweep == 0.0) ? 1.0 : sweep;
+            double angleIncrement = sweep / num;
+            double startRadians = startAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = (Math.Cos(num4) * radius) + x,
-                Y = (Math.Sin(num4) * radius) + y
+                X = (Math.Cos(startRadians) * radius) + x,
+                Y = (Math.Sin(startRadians) * radius) + y
             };
             list.Add(item);
-            double num5 = startAngle;
+            double angle = startAngle;
             for (int i = 0; i < num; i++)
             {
-                num5 += num3;
-                if (num5 >= endAngle)
+                angle += angleIncrement;
+                if (angle >= endAngle)
                 {
                     break;
                 }
-                double num6 = num5 * (Math.PI / 180.0);
+                double angleRadians = angle * (Math.PI / 180.0);
                 UnitPoint unitPoint = new()
                 {
-                    X = (Math.Cos(num6) * radius) + x,
-                    Y = (Math.Sin(num6) * radius) + y
+                    X = (Math.Cos(angleRadians) * radius) + x,
+                    Y = (Math.Sin(angleRadians) * radius) + y
                 };
                 list.Add(unitPoint);
             }
-            num4 = endAngle * (Math.PI / 180.0);
+            startRadians = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
             {
-                X = (Math.Cos(num4) * radius) + x,
-                Y = (Math.Sin(num4) * radius) + y
+                X = (Math.Cos(startRadians) * radius) + x,
+                Y = (Math.Sin(startRadians) * radius) + y
             };
             list.Add(item);
             if (num <= 1.0)
@@ -219,12 +219,12 @@ namespace SteelsFab.CadCam.Shared.Core
                 return [.. list];
             }
             UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[0], list[1]);
-            double num7 = Math.Abs(PointHelper.Distance(firstUnitPoint, Arc3Param.CenterPoint));
-            double num8 = (Arc3Param.Radius * Arc3Param.Radius / num7) - Arc3Param.Radius;
-            _ = num8 / Arc3Param.Radius;
+            double pointerDistance = Math.Abs(PointHelper.Distance(firstUnitPoint, Arc3Param.CenterPoint));
+            double radialOffset = (Arc3Param.Radius * Arc3Param.Radius / pointerDistance) - Arc3Param.Radius;
+            _ = radialOffset / Arc3Param.Radius;
             List<UnitPoint> unitPoints = [];
-            int num9 = list.Count - 1;
-            for (int j = 1; j < num9; j++)
+            int lastIndex = list.Count - 1;
+            for (int j = 1; j < lastIndex; j++)
             {
                 _ = list[j].XWhole;
                 _ = Arc3Param.CenterPoint.XWhole;
@@ -250,46 +250,46 @@ namespace SteelsFab.CadCam.Shared.Core
             double endAngle = Arc3Param.EndAngle;
             List<UnitPoint> list = [];
             int num = 2;
-            double num2 = endAngle - startAngle;
-            num2 = (num2 == 0.0) ? 1.0 : num2;
-            double num3 = num2 / num;
-            double num4 = startAngle * (Math.PI / 180.0);
+            double sweep = endAngle - startAngle;
+            sweep = (sweep == 0.0) ? 1.0 : sweep;
+            double angleIncrement = sweep / num;
+            double startRadians = startAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = (Math.Cos(num4) * radius) + x,
-                Y = (Math.Sin(num4) * radius) + y
+                X = (Math.Cos(startRadians) * radius) + x,
+                Y = (Math.Sin(startRadians) * radius) + y
             };
             list.Add(item);
-            double num5 = startAngle;
+            double angle = startAngle;
             for (int i = 0; i < num; i++)
             {
-                num5 += num3;
-                if (num5 >= endAngle)
+                angle += angleIncrement;
+                if (angle >= endAngle)
                 {
                     break;
                 }
-                double num6 = num5 * (Math.PI / 180.0);
+                double angleRadians = angle * (Math.PI / 180.0);
                 UnitPoint unitPoint = new()
                 {
-                    X = (Math.Cos(num6) * radius) + x,
-                    Y = (Math.Sin(num6) * radius) + y
+                    X = (Math.Cos(angleRadians) * radius) + x,
+                    Y = (Math.Sin(angleRadians) * radius) + y
                 };
                 list.Add(unitPoint);
             }
-            num4 = endAngle * (Math.PI / 180.0);
+            startRadians = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
             {
-                X = (Math.Cos(num4) * radius) + x,
-                Y = (Math.Sin(num4) * radius) + y
+                X = (Math.Cos(startRadians) * radius) + x,
+                Y = (Math.Sin(startRadians) * radius) + y
             };
             list.Add(item);
             UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[0], list[1]);
-            double num7 = Math.Abs(PointHelper.Distance(firstUnitPoint, Arc3Param.CenterPoint));
-            double num8 = (Arc3Param.Radius * Arc3Param.Radius / num7) - Arc3Param.Radius;
-            _ = num8 / Arc3Param.Radius;
+            double pointerDistance = Math.Abs(PointHelper.Distance(firstUnitPoint, Arc3Param.CenterPoint));
+            double radialOffset = (Arc3Param.Radius * Arc3Param.Radius / pointerDistance) - Arc3Param.Radius;
+            _ = radialOffset / Arc3Param.Radius;
             List<UnitPoint> unitPoints = [];
-            int num9 = list.Count - 1;
-            for (int j = 1; j < num9; j++)
+            int lastIndex = list.Count - 1;
+            for (int j = 1; j < lastIndex; j++)
             {
                 _ = list[j].XWhole;
                 _ = Arc3Param.CenterPoint.XWhole;
@@ -398,16 +398,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double arcBisectorAngle = Arc3Param.GetArcBisectorAngle();
                     double num = arcBisectorAngle;
-                    int num2;
-                    for (num2 = 90; num < Arc3Param.EndAngle; num += num2)
+                    int quadrantStep;
+                    for (quadrantStep = 90; num < Arc3Param.EndAngle; num += quadrantStep)
                     {
                         double angle2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint point4 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle2, Arc3Param.Radius, roundToWhole: false);
-                        QuadrantSnapPoint quadrantSnapPoint = new(this, point4);
+                        UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle2, Arc3Param.Radius, roundToWhole: false);
+                        QuadrantSnapPoint quadrantSnapPoint = new(this, quadrantPoint);
                         list.Add(quadrantSnapPoint);
                     }
-                    num2 = -90;
-                    for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += num2)
+                    quadrantStep = -90;
+                    for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += quadrantStep)
                     {
                         double angle = ConversionHelper.DegressToRadians(num);
                         UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle, Arc3Param.Radius, roundToWhole: false);

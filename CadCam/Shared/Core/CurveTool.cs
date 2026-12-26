@@ -165,45 +165,45 @@ namespace SteelsFab.CadCam.Shared.Core
             endAngle %= 360.0;
             List<UnitPoint> list = [];
             double absoluteSweepAngle = Math.Abs(CurveParam.SweepAngle);
-            double num4 = absoluteSweepAngle / 10.0;
+            double segmentCount = absoluteSweepAngle / 10.0;
             if (absoluteSweepAngle < 10.0)
             {
-                num4 = absoluteSweepAngle;
+                segmentCount = absoluteSweepAngle;
             }
-            double num5 = absoluteSweepAngle;
+            double sweepValue = absoluteSweepAngle;
             if (isAllPoints)
             {
-                num4 = (int)num5;
+                segmentCount = (int)sweepValue;
             }
-            double num6 = Math.Round(num5);
-            num6 = (num6 == 0.0) ? 1.0 : num6;
-            double num7 = num6 / (num4 - 2.0) * (Math.PI / 180.0);
-            if (num7 < 0.0)
+            double roundedSweep = Math.Round(sweepValue);
+            roundedSweep = (roundedSweep == 0.0) ? 1.0 : roundedSweep;
+            double angleStep = roundedSweep / (segmentCount - 2.0) * (Math.PI / 180.0);
+            if (angleStep < 0.0)
             {
-                num7 = Math.PI / 180.0;
+                angleStep = Math.PI / 180.0;
             }
-            double num8 = num * (Math.PI / 180.0);
-            double num9 = endAngle * (Math.PI / 180.0);
+            double startRadians = num * (Math.PI / 180.0);
+            double endRadians = endAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = (Math.Cos(num8) * radius) + xWhole,
-                Y = (Math.Sin(num8) * radius) + yWhole
+                X = (Math.Cos(startRadians) * radius) + xWhole,
+                Y = (Math.Sin(startRadians) * radius) + yWhole
             };
             list.Add(item);
             if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 if (num < endAngle)
                 {
-                    for (double num10 = num8 - num7; num10 >= 0.0; num10 -= num7)
+                    for (double angle = startRadians - angleStep; angle >= 0.0; angle -= angleStep)
                     {
                         item = new UnitPoint
                         {
-                            X = (Math.Cos(num10) * radius) + xWhole,
-                            Y = (Math.Sin(num10) * radius) + yWhole
+                            X = (Math.Cos(angle) * radius) + xWhole,
+                            Y = (Math.Sin(angle) * radius) + yWhole
                         };
                         list.Add(item);
                     }
-                    for (double num11 = (Math.PI * 2.0) - num7; num11 > num9; num11 -= num7)
+                    for (double num11 = (Math.PI * 2.0) - angleStep; num11 > endRadians; num11 -= angleStep)
                     {
                         item = new UnitPoint
                         {
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    for (double num12 = num8 - num7; num12 > num9; num12 -= num7)
+                    for (double num12 = startRadians - angleStep; num12 > endRadians; num12 -= angleStep)
                     {
                         item = new UnitPoint
                         {
@@ -228,7 +228,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (num > endAngle)
             {
-                for (double num13 = num8 + num7; num13 <= Math.PI * 2.0; num13 += num7)
+                for (double num13 = startRadians + angleStep; num13 <= Math.PI * 2.0; num13 += angleStep)
                 {
                     item = new UnitPoint
                     {
@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     };
                     list.Add(item);
                 }
-                for (double num14 = num7; num14 < num9; num14 += num7)
+                for (double num14 = angleStep; num14 < endRadians; num14 += angleStep)
                 {
                     item = new UnitPoint
                     {
@@ -249,7 +249,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                for (double num15 = num8 + num7; num15 < num9; num15 += num7)
+                for (double num15 = startRadians + angleStep; num15 < endRadians; num15 += angleStep)
                 {
                     item = new UnitPoint
                     {
@@ -261,8 +261,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             item = new UnitPoint
             {
-                X = (Math.Cos(num9) * radius) + xWhole,
-                Y = (Math.Sin(num9) * radius) + yWhole
+                X = (Math.Cos(endRadians) * radius) + xWhole,
+                Y = (Math.Sin(endRadians) * radius) + yWhole
             };
             list.Add(item);
             if (list.Count <= 2)
@@ -271,15 +271,15 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
             double distance = PointHelper.Distance(firstUnitPoint, CurveParam.CenterPoint);
-            double num17 = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
+            double radialOffset = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
             List<UnitPoint> unitPoints = [];
-            int num18 = list.Count - 1;
-            for (int i = 1; i < num18; i++)
+            int lastIndex = list.Count - 1;
+            for (int i = 1; i < lastIndex; i++)
             {
                 UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
-                double value6 = num17 * unitPoint.XWhole / CurveParam.Radius;
-                double value7 = num17 * unitPoint.YWhole / CurveParam.Radius;
-                unitPoints.Add(list[i] + new UnitPoint(value6, value7));
+                double offsetX = radialOffset * unitPoint.XWhole / CurveParam.Radius;
+                double offsetY = radialOffset * unitPoint.YWhole / CurveParam.Radius;
+                unitPoints.Add(list[i] + new UnitPoint(offsetX, offsetY));
             }
             unitPoints.Insert(0, list.First());
             unitPoints.Add(list.Last());

@@ -18,29 +18,29 @@ namespace SteelsFab.CadCam.Shared.Converters
             return ToDouble(value);
         }
 
-        private static double ToDouble(object? data3)
+        private static double ToDouble(object? value)
         {
-            if (data3 is string text)
+            if (value is string text)
             {
-                return !IsDoubleRealNumber(text) ? double.NaN : data3.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(text) ? double.NaN : value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
-            double num = data3.ConvertToDoubleSafe().RoundToThreePrecision();
+            double num = value.ConvertToDoubleSafe().RoundToThreePrecision();
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
-        private static object ToDisplayValue(object? data3)
+        private static object ToDisplayValue(object? value)
         {
-            if (data3 is string text)
+            if (value is string text)
             {
-                return !IsDoubleRealNumber(text) ? MixedValueConverter.Label : data3.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(text) ? MixedValueConverter.Label : value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
-            double num = data3.ConvertToDoubleSafe().RoundToThreePrecision();
+            double num = value.ConvertToDoubleSafe().RoundToThreePrecision();
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : MixedValueConverter.Label;
         }
 
-        public static bool IsDoubleRealNumber(string string1)
+        public static bool IsDoubleRealNumber(string text)
         {
-            return double.TryParse(string1, out double result) && !double.IsNaN(result) && !double.IsInfinity(result);
+            return double.TryParse(text, out double result) && !double.IsNaN(result) && !double.IsInfinity(result);
         }
     }
 }

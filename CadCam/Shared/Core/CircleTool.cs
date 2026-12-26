@@ -106,15 +106,15 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
-            UnitPoint unitPoint2 = CircleParam.AnglePoint(0.0);
+            UnitPoint startPoint = CircleParam.AnglePoint(0.0);
             UnitPoint otherUnitPoint = CircleParam.AnglePoint(90.0);
             UnitPoint thirdUnitPoint = CircleParam.AnglePoint(180.0);
             UnitPoint fourthUnitPoint = CircleParam.AnglePoint(270.0);
             sr.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
             sr.WriteGcodeLine("G00 X" + Convert.ToDouble(fourthUnitPoint.X) + " Y" + Convert.ToSingle(fourthUnitPoint.Y));
             UnitPoint unitPoint = CircleParam.CenterPoint.Subtract(fourthUnitPoint);
-            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint2.X, 1) + " Y" + Math.Round(unitPoint2.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
-            unitPoint = CircleParam.CenterPoint.Subtract(unitPoint2);
+            sr.WriteGcodeLine("G03 X" + Math.Round(startPoint.X, 1) + " Y" + Math.Round(startPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            unitPoint = CircleParam.CenterPoint.Subtract(startPoint);
             sr.WriteGcodeLine("G03 X" + Math.Round(otherUnitPoint.X, 1) + " Y" + Math.Round(otherUnitPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             unitPoint = CircleParam.CenterPoint.Subtract(otherUnitPoint);
             sr.WriteGcodeLine("G03 X" + Math.Round(thirdUnitPoint.X, 1) + " Y" + Math.Round(thirdUnitPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
@@ -158,8 +158,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return [CircleParam.CenterPoint];
             }
-            int num2 = 360 / num;
-            for (int i = 0; i < 360; i += num2)
+            int angleStep = 360 / num;
+            for (int i = 0; i < 360; i += angleStep)
             {
                 list.Add(new UnitPoint
                 {
@@ -168,16 +168,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 });
             }
             UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
-            double num3 = Math.Abs(PointHelper.Distance(firstUnitPoint, CircleParam.CenterPoint));
-            double num4 = (CircleParam.Radius * CircleParam.Radius / num3) - CircleParam.Radius;
-            double num5 = num4 / CircleParam.Radius;
+            double pointerDistance = Math.Abs(PointHelper.Distance(firstUnitPoint, CircleParam.CenterPoint));
+            double radialOffset = (CircleParam.Radius * CircleParam.Radius / pointerDistance) - CircleParam.Radius;
+            double offsetRatio = radialOffset / CircleParam.Radius;
             List<UnitPoint> unitPoints = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
-                double num6 = num5 * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
-                double num7 = num5 * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
-                unitPoints.Add(new UnitPoint(list[j].XWhole + num6, list[j].YWhole + num7));
+                double offsetX = offsetRatio * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
+                double offsetY = offsetRatio * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
+                unitPoints.Add(new UnitPoint(list[j].XWhole + offsetX, list[j].YWhole + offsetY));
             }
             unitPoints.Insert(0, list.First());
             unitPoints.Add(list.First());
@@ -204,16 +204,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 });
             }
             UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
-            double num2 = Math.Abs(PointHelper.Distance(firstUnitPoint, CircleParam.CenterPoint));
-            double num3 = (CircleParam.Radius * CircleParam.Radius / num2) - CircleParam.Radius;
-            double num4 = num3 / CircleParam.Radius;
+            double pointerDistance = Math.Abs(PointHelper.Distance(firstUnitPoint, CircleParam.CenterPoint));
+            double radialOffset = (CircleParam.Radius * CircleParam.Radius / pointerDistance) - CircleParam.Radius;
+            double offsetRatio = radialOffset / CircleParam.Radius;
             List<UnitPoint> unitPoints = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
-                double num5 = num4 * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
-                double num6 = num4 * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
-                unitPoints.Add(new UnitPoint(list[j].XWhole + num5, list[j].YWhole + num6));
+                double offsetX = offsetRatio * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
+                double offsetY = offsetRatio * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
+                unitPoints.Add(new UnitPoint(list[j].XWhole + offsetX, list[j].YWhole + offsetY));
             }
             unitPoints.Insert(0, list.First());
             unitPoints.Add(list.First());
@@ -284,8 +284,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (; i < 359; i += num)
                 {
                     double angle = ConversionHelper.DegressToRadians(i);
-                    UnitPoint point4 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle, CircleParam.Radius, roundToWhole: false);
-                    ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertexSnapPoint(this, point4) : ((SnapPointBase)new QuadrantSnapPoint(this, point4));
+                    UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle, CircleParam.Radius, roundToWhole: false);
+                    ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertexSnapPoint(this, quadrantPoint) : ((SnapPointBase)new QuadrantSnapPoint(this, quadrantPoint));
                     list.Add(snapPoint);
                 }
             }
@@ -335,8 +335,8 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int num = 90; i < 359; i += num)
             {
                 double angle2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint point4 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle2, CircleParam.Radius, roundToWhole: false);
-                ISnapPoint snapPoint = new VertexSnapPoint(this, point4);
+                UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle2, CircleParam.Radius, roundToWhole: false);
+                ISnapPoint snapPoint = new VertexSnapPoint(this, quadrantPoint);
                 list.Add(snapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.QuadrantSnapPoint, list);

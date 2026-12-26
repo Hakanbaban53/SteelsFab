@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             {
                 return MarkingHelper.GetConnectedShapes(DrawingShapes, CommonConstants.CheckCloseShapeTolerance).Last();
             }
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, bool0: false, bool1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, keepOpenShapes: false, keepOriginals: false);
             CloseShapeTool? closeShapeTool = closedShape.Count > 1
                 ? closedShape.OrderByDescending(closeShape => closeShape.GetNetArea()).First()
                 : (closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First();
@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             {
                 return;
             }
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, 0.1, bool0: false, bool1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, 0.1, keepOpenShapes: false, keepOriginals: false);
             if (closedShape != null && closedShape.Count != 0)
             {
                 return;

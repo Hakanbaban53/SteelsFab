@@ -231,22 +231,22 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool flag2 = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
-            if (!flag && !flag2)
+            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            if (!flag && !isEndOwned)
             {
                 if (!moveForcefully)
                 {
                     return;
                 }
                 flag = true;
-                flag2 = true;
+                isEndOwned = true;
             }
             if (flag)
             {
                 empty += offset;
                 dimensionOwnerDetail2.Points[0] = empty;
             }
-            if (flag2)
+            if (isEndOwned)
             {
                 empty2 += offset;
                 dimensionOwnerDetail3.Points[0] = empty2;
@@ -365,7 +365,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = false;
-            bool flag2 = false;
+            bool isEndShared = false;
             DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
@@ -412,9 +412,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                flag2 = true;
+                isEndShared = true;
             }
-            if (!flag && !flag2)
+            if (!flag && !isEndShared)
             {
                 return;
             }
@@ -427,7 +427,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     dimensionOwnerDetail7.Points[0] = unitPoint;
                 }
             }
-            if (flag2)
+            if (isEndShared)
             {
                 endPoint += offset;
                 dimensionOwnerDetail10.Points[0] = endPoint;
@@ -499,15 +499,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool flag2 = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
-            if (flag || flag2)
+            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            if (flag || isEndOwned)
             {
                 if (flag)
                 {
                     empty = PointHelper.GetRotatedPoint(empty, referencePoint, degree);
                     dimensionOwnerDetail2.Points[0] = empty;
                 }
-                if (flag2)
+                if (isEndOwned)
                 {
                     empty2 = PointHelper.GetRotatedPoint(empty2, referencePoint, degree);
                     dimensionOwnerDetail3.Points[0] = empty2;
@@ -627,7 +627,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = false;
-            bool flag2 = false;
+            bool isEndShared = false;
             DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
@@ -674,9 +674,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                flag2 = true;
+                isEndShared = true;
             }
-            if (!flag && !flag2)
+            if (!flag && !isEndShared)
             {
                 return;
             }
@@ -689,7 +689,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     dimensionOwnerDetail7.Points[0] = unitPoint;
                 }
             }
-            if (flag2)
+            if (isEndShared)
             {
                 otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
                 dimensionOwnerDetail10.Points[0] = otherUnitPoint;

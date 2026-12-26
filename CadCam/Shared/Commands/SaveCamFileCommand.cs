@@ -383,11 +383,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
-            bool flag2 = multiSheetFileNamesCount > 1;
+            bool isMultiSheet = multiSheetFileNamesCount > 1;
             string path = string.Empty;
             for (int i = fileCounterV; i <= fileCounterV + multiSheetFileNamesCount; i++)
             {
-                path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
+                path = !isMultiSheet || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
                     : (!Path.GetFileNameWithoutExtension(filePath).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
                 if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
@@ -460,21 +460,21 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return -1;
             }
             int length = numberedNames[0].Length;
-            IEnumerable<string> source4 = numberedNames.Where(text2 => text2.Length == length);
-            string text6 = source4.OrderBy(result => result).Last();
-            return ParseFileNumber(text6, symbolBetweenFileNameAndNumber);
+            IEnumerable<string> source4 = numberedNames.Where(candidate => candidate.Length == length);
+            string lastName = source4.OrderBy(result => result).Last();
+            return ParseFileNumber(lastName, symbolBetweenFileNameAndNumber);
         }
 
-        private static int ParseFileNumber(string text6, string symbolBetweenFileNameAndNumber)
+        private static int ParseFileNumber(string fileName, string symbolBetweenFileNameAndNumber)
         {
             int result;
             if (!string.IsNullOrEmpty(symbolBetweenFileNameAndNumber))
             {
-                string s = text6.Split([.. symbolBetweenFileNameAndNumber]).Last();
+                string s = fileName.Split([.. symbolBetweenFileNameAndNumber]).Last();
                 _ = int.TryParse(s, out result);
                 return result;
             }
-            List<char> list = [.. text6.ToCharArray()];
+            List<char> list = [.. fileName.ToCharArray()];
             string text = string.Empty;
             while (int.TryParse(list.Last().ToString(), out result))
             {
@@ -493,17 +493,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             return result;
         }
 
-        public static string Reverse(string string1)
+        public static string Reverse(string text)
         {
-            ArgumentNullException.ThrowIfNull(string1);
-            char[] array = string1.ToCharArray();
+            ArgumentNullException.ThrowIfNull(text);
+            char[] array = text.ToCharArray();
             Array.Reverse(array);
             return new string(array);
         }
 
-        private static bool HasTrailingDigits(string? text6)
+        private static bool HasTrailingDigits(string? text)
         {
-            return text6 != null && TrailingDigits().IsMatch(text6);
+            return text != null && TrailingDigits().IsMatch(text);
         }
 
         [GeneratedRegex(@"^\d+")]

@@ -66,26 +66,26 @@ internal class ArcFitter
                 i++;
                 otherUnitPoint = unitPoints[i];
             }
-            int num2 = i + 1;
+            int nextIndex = i + 1;
             UnitPoint empty;
-            if (num2 < unitPoints.Count)
+            if (nextIndex < unitPoints.Count)
             {
-                empty = unitPoints[num2];
-                while (num2 < unitPoints.Count && otherUnitPoint.EqualsInPrecision4(empty))
+                empty = unitPoints[nextIndex];
+                while (nextIndex < unitPoints.Count && otherUnitPoint.EqualsInPrecision4(empty))
                 {
-                    num2++;
-                    if (num2 == unitPoints.Count)
+                    nextIndex++;
+                    if (nextIndex == unitPoints.Count)
                     {
                         break;
                     }
-                    empty = unitPoints[num2];
+                    empty = unitPoints[nextIndex];
                 }
                 ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, otherUnitPoint, empty, checkStraightLine: true);
                 if (validArcParamFromThreePoints != null)
                 {
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
                     list.Add(item);
-                    num = num2 - 1;
+                    num = nextIndex - 1;
                 }
                 else
                 {
@@ -104,9 +104,9 @@ internal class ArcFitter
                     else
                     {
                         list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherUnitPoint, empty)));
-                        if (num2 == unitPoints.Count - 1)
+                        if (nextIndex == unitPoints.Count - 1)
                         {
-                            for (; i < num2; i++)
+                            for (; i < nextIndex; i++)
                             {
                                 list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[i], unitPoints[i + 1])));
                             }
@@ -117,7 +117,7 @@ internal class ArcFitter
             }
             else
             {
-                num2 = unitPoints.Count - 1;
+                nextIndex = unitPoints.Count - 1;
                 i = num--;
                 if (num < 0)
                 {
@@ -125,7 +125,7 @@ internal class ArcFitter
                 }
                 unitPoint = unitPoints[num];
                 otherUnitPoint = unitPoints[i];
-                empty = unitPoints[num2];
+                empty = unitPoints[nextIndex];
                 ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, otherUnitPoint, empty);
                 if (validArcParamFromPreviousPoints != null)
                 {
@@ -136,7 +136,7 @@ internal class ArcFitter
                 {
                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherUnitPoint, empty)));
                 }
-                num = num2 - 1;
+                num = nextIndex - 1;
             }
         }
         return list;

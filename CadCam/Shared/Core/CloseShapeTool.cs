@@ -569,18 +569,18 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = 0.0;
             double y = 0.0;
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
-            int num3 = polylinePoints.Length - 1;
-            if (num3 <= 0)
+            int segmentCount = polylinePoints.Length - 1;
+            if (segmentCount <= 0)
             {
                 return UnitPoint.Empty;
             }
 
-            for (int i = 0; i < num3; i++)
+            for (int i = 0; i < segmentCount; i++)
             {
                 num += polylinePoints[i].X;
                 y += polylinePoints[i].Y;
             }
-            return new UnitPoint(num / num3, y / num3);
+            return new UnitPoint(num / segmentCount, y / segmentCount);
         }
 
         internal override Entity? GetDXFEntity()
@@ -743,9 +743,9 @@ namespace SteelsFab.CadCam.Shared.Core
                             CurveTool curveTool = curve;
                             if (ArcHelper.IsPointInCurve(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle, unitPoint, arrangeTolerance, curveTool.CurveParam.Direction))
                             {
-                                double num2 = LineHelper.LineAngleR(curveTool.CurveParam.CenterPoint, unitPoint, 0.0);
-                                lineAngle = ConversionHelper.RadiansToDegrees(num2);
-                                return CircleHelper.PointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num2);
+                                double curveAngle = LineHelper.LineAngleR(curveTool.CurveParam.CenterPoint, unitPoint, 0.0);
+                                lineAngle = ConversionHelper.RadiansToDegrees(curveAngle);
+                                return CircleHelper.PointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveAngle);
                             }
                             continue;
                         }
@@ -775,9 +775,9 @@ namespace SteelsFab.CadCam.Shared.Core
                             ArcTool arcTool = arc;
                             if (ArcHelper.IsPointInArc(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle.RoundToThreePrecision(), arcTool.ArcParam.EndAngle.RoundToThreePrecision(), unitPoint, arrangeTolerance))
                             {
-                                double num3 = LineHelper.LineAngleR(arcTool.ArcParam.CenterPoint, unitPoint, 0.0);
-                                lineAngle = ConversionHelper.RadiansToDegrees(num3);
-                                return CircleHelper.PointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, num3);
+                                double arcAngle = LineHelper.LineAngleR(arcTool.ArcParam.CenterPoint, unitPoint, 0.0);
+                                lineAngle = ConversionHelper.RadiansToDegrees(arcAngle);
+                                return CircleHelper.PointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcAngle);
                             }
                             continue;
                         }
@@ -975,7 +975,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = default;
             UnitPoint otherUnitPoint = default;
             bool flag = false;
-            bool flag2 = false;
+            bool isInside = false;
             PolyLineTool polyLine = GetPolyLine();
             UnitPoint[] points = polyLine.ShapeParam.Points;
             ArgumentNullException.ThrowIfNull(closeShape);
@@ -987,18 +987,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num < points2.Length)
                 {
                     UnitPoint thirdUnitPoint = points2[num];
-                    double num2 = 0.0;
+                    double angleSum = 0.0;
                     for (int i = 0; i < points.Length; i++)
                     {
                         unitPoint.X = points[i].X - thirdUnitPoint.X;
                         unitPoint.Y = points[i].Y - thirdUnitPoint.Y;
                         otherUnitPoint.X = points[(i + 1) % points.Length].X - thirdUnitPoint.X;
                         otherUnitPoint.Y = points[(i + 1) % points.Length].Y - thirdUnitPoint.Y;
-                        num2 += HitUtil.Angle2D(unitPoint.X, unitPoint.Y, otherUnitPoint.X, otherUnitPoint.Y);
+                        angleSum += HitUtil.Angle2D(unitPoint.X, unitPoint.Y, otherUnitPoint.X, otherUnitPoint.Y);
                     }
-                    if (Math.Abs(num2) < Math.PI)
+                    if (Math.Abs(angleSum) < Math.PI)
                     {
-                        flag2 = true;
+                        isInside = true;
                         if (flag)
                         {
                             return true;
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     else
                     {
                         flag = true;
-                        if (flag2)
+                        if (isInside)
                         {
                             break;
                         }
@@ -1129,7 +1129,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return closeShapeTool;
         }
 
-        public static CloseShapeTool? CreateCloseShapeFromShapes(bool bool0, List<IDrawObject> drawObjects)
+        public static CloseShapeTool? CreateCloseShapeFromShapes(bool isSilent, List<IDrawObject> drawObjects)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
             if (drawObjects.Count == 0)
@@ -1137,7 +1137,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return null;
             }
             CloseShapeParameter closeShapeParameter = new();
-            if (bool0)
+            if (isSilent)
             {
                 drawObjects.ForEach(drawObject2 =>
                 {
@@ -1155,9 +1155,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return closeShapeTool;
         }
 
-        public static CloseShapeTool? CreateCloseShapeFromShapes(List<IDrawObject> drawObjects, bool bool0)
+        public static CloseShapeTool? CreateCloseShapeFromShapes(List<IDrawObject> drawObjects, bool isSilent)
         {
-            if (!bool0)
+            if (!isSilent)
             {
                 return CreateCloseShapeFromShapes(drawObjects);
             }
@@ -1201,7 +1201,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public static List<CloseShapeTool> GetClosedShapes(List<IDrawObject> drawObjects)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            return GetClosedShape(drawObjects, configuration.ToleranceValue, bool0: false, bool1: false);
+            return GetClosedShape(drawObjects, configuration.ToleranceValue, keepOpenShapes: false, keepOriginals: false);
         }
 
         public static List<CloseShapeTool> GetClosedShapes(List<IDrawObject> drawObjects, double tolerance, ref List<IShapeParameter> shapeParameters)
@@ -1285,8 +1285,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     closeShapes.Add(newCloseShapeTool);
                 }
                 CloseShapeTool activeCloseShapeTool = closeShapeTool ?? throw new InvalidOperationException("The current close shape must be initialized before adding connected objects.");
-                int num2 = pointOfShapes.FindIndex(pointOfShape3 => pointOfShape3.PointOfObject.IsConnected(unitPoint));
-                if (num2 == -1)
+                int vertexIndex = pointOfShapes.FindIndex(pointOfShape3 => pointOfShape3.PointOfObject.IsConnected(unitPoint));
+                if (vertexIndex == -1)
                 {
                     List<ShapeHelper.VertexConnection2> points = [];
                     for (int index = 0; index < pointOfShapes.Count; index++)
@@ -1305,29 +1305,29 @@ namespace SteelsFab.CadCam.Shared.Core
                     ShapeHelper.VertexConnection2? vertexConnection = points.FirstOrDefault(vertexConnection22 => vertexConnection22.Distance == points.Min(vertexConnection2 => vertexConnection2.Distance));
                     if (vertexConnection != null)
                     {
-                        num2 = vertexConnection.Index;
+                        vertexIndex = vertexConnection.Index;
                     }
                 }
-                if (num2 != -1)
+                if (vertexIndex != -1)
                 {
-                    IDrawObject thirdDrawObject = pointOfShapes[num2].DrawObject;
-                    if (eShapePoints == pointOfShapes[num2].WhichPoint)
+                    IDrawObject thirdDrawObject = pointOfShapes[vertexIndex].DrawObject;
+                    if (eShapePoints == pointOfShapes[vertexIndex].WhichPoint)
                     {
                         thirdDrawObject.ShapeParam.ChangeParameterOrder();
                     }
-                    pointOfShapes.RemoveAt(num2);
+                    pointOfShapes.RemoveAt(vertexIndex);
                     if (pointOfShapes.Count == 0)
                     {
                         break;
                     }
-                    int num4 = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.DrawObject == thirdDrawObject);
-                    if (num4 < 0)
+                    int connectedIndex = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.DrawObject == thirdDrawObject);
+                    if (connectedIndex < 0)
                     {
                         otherDrawObject = null;
                         continue;
                     }
                     activeCloseShapeTool.CloseShapeParam.DrawingObjects.Insert(0, thirdDrawObject);
-                    PointOfShape pointOfShape2 = pointOfShapes[num4];
+                    PointOfShape pointOfShape2 = pointOfShapes[connectedIndex];
                     otherDrawObject = pointOfShape2.DrawObject;
                     unitPoint = pointOfShape2.PointOfObject;
                     _ = pointOfShapes.Remove(pointOfShape2);
@@ -1350,7 +1350,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
             }
             List<IShapeParameter> secondShapeParameters = [];
-            int num5 = closeShapes.FindIndex(closeShape =>
+            int containerIndex = closeShapes.FindIndex(closeShape =>
             {
                 List<PointOfShape> otherPointOfShapes = [];
                 closeShape.CloseShapeParam.DrawingObjects.ForEach(drawObject4 =>
@@ -1362,16 +1362,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 });
                 return (closeShape.CloseShapeParam.DrawingObjects.Count != 1 || !closeShape.CloseShapeParam.DrawingObjects[0].IsCloseShape) && HitUtil.IsShapeSelfIntersectsForAllExtended(closeShape.GetLineCurvesLightWeightWithoutOrder(), ref secondShapeParameters, tolerance);
             });
-            if (num5 >= 0)
+            if (containerIndex >= 0)
             {
                 shapeParameters = secondShapeParameters;
                 return [];
             }
             foreach (CloseShapeTool item in closeShapes)
             {
-                for (int num6 = 0; num6 < item.CloseShapeParam.DrawingObjects.Count; num6++)
+                for (int edgeIndex = 0; edgeIndex < item.CloseShapeParam.DrawingObjects.Count; edgeIndex++)
                 {
-                    IDrawObject fourthDrawObject = item.CloseShapeParam.DrawingObjects[num6];
+                    IDrawObject fourthDrawObject = item.CloseShapeParam.DrawingObjects[edgeIndex];
                     if (fourthDrawObject.ObjectType == CommonEnums.EShape.Curve)
                     {
                         CurveParameter curveParameter = (CurveParameter)fourthDrawObject.ShapeParam;
@@ -1379,7 +1379,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             curveParameter.ChangeParameterOrder();
                         }
-                        item.CloseShapeParam.DrawingObjects[num6] = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
+                        item.CloseShapeParam.DrawingObjects[edgeIndex] = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
                     }
                 }
             }
@@ -1388,10 +1388,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static List<CloseShapeTool> GetClosedShapes(List<IDrawObject> drawObjects, double toleranceValue)
         {
-            return GetClosedShape(drawObjects, toleranceValue, bool0: false, bool1: false);
+            return GetClosedShape(drawObjects, toleranceValue, keepOpenShapes: false, keepOriginals: false);
         }
 
-        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double toleranceValue, bool bool0, bool bool1)
+        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double toleranceValue, bool keepOpenShapes, bool keepOriginals)
         {
             double num = 0.1 * CommonConstants.MMScan;
             if (toleranceValue <= num)
@@ -1400,12 +1400,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             double connectionTolerance = CommonConstants.ConnectionTolerance;
             drawObjects = [.. drawObjects];
-            for (int num2 = drawObjects.Count - 1; num2 >= 0; num2--)
+            for (int objectIndex = drawObjects.Count - 1; objectIndex >= 0; objectIndex--)
             {
-                IDrawObject drawObject = drawObjects[num2];
-                if ((!bool0 && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking) || (!bool1 && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape))
+                IDrawObject drawObject = drawObjects[objectIndex];
+                if ((!keepOpenShapes && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking) || (!keepOriginals && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape))
                 {
-                    drawObjects.RemoveAt(num2);
+                    drawObjects.RemoveAt(objectIndex);
                 }
                 else
                 {
@@ -1414,19 +1414,19 @@ namespace SteelsFab.CadCam.Shared.Core
                         case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                             {
                                 Arc3Tool arc3Tool = arc3;
-                                drawObjects[num2] = CurveTool.GetCurve(arc3Tool.Arc3Param.GetCurveParameter());
+                                drawObjects[objectIndex] = CurveTool.GetCurve(arc3Tool.Arc3Param.GetCurveParameter());
                                 break;
                             }
                         case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
-                            drawObjects[num2] = ArcHelper.ConvertArcToCurve(arc);
+                            drawObjects[objectIndex] = ArcHelper.ConvertArcToCurve(arc);
                             break;
                         case PointTool point when point.ObjectType == CommonEnums.EShape.Point:
-                            drawObjects[num2] = point.GetIDrawForCAM();
+                            drawObjects[objectIndex] = point.GetIDrawForCAM();
                             break;
                         case { ObjectType: CommonEnums.EShape.Dimension }:
                         case { ObjectType: CommonEnums.EShape.Insert }:
                         case { ObjectType: CommonEnums.EShape.MText }:
-                            drawObjects.RemoveAt(num2);
+                            drawObjects.RemoveAt(objectIndex);
                             break;
                         default:
                             break;
@@ -1436,7 +1436,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Dictionary<int, PointOfShape> lookup3 = [];
             List<CloseShapeTool> closeShapes = [];
             List<PointOfShape> points = [];
-            int num3 = 0;
+            int pointId = 0;
             foreach (IDrawObject otherDrawObject in drawObjects)
             {
                 if (otherDrawObject.IsCloseShape)
@@ -1445,7 +1445,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (otherDrawObject.ObjectType != CommonEnums.EShape.Line || PointHelper.Distance(otherDrawObject.ShapeParam.Points[0], otherDrawObject.ShapeParam.Points[1]) != 0.0)
                 {
-                    PointOfShape[] array = CreateLinkedEndPoints(otherDrawObject.Clone(), ++num3, ++num3);
+                    PointOfShape[] array = CreateLinkedEndPoints(otherDrawObject.Clone(), ++pointId, ++pointId);
                     PointOfShape pointOfShape = array[0];
                     points.Add(pointOfShape);
                     lookup3.Add(pointOfShape.Id, pointOfShape);
@@ -1489,8 +1489,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 CloseShapeTool activeCloseShapeTool = closeShapeTool ?? throw new InvalidOperationException("The current close shape must be initialized before adding connected objects.");
                 PointOfShape? pointOfShape3 = null;
-                int num4 = -1;
-                int num5 = -1;
+                int exactIndex = -1;
+                int nearIndex = -1;
                 if (pointIndex != null)
                 {
                     PointOfShape[] pointOfShapes = pointIndex.Nearest(unitPoint.XWhole, unitPoint.YWhole, 10);
@@ -1504,9 +1504,9 @@ namespace SteelsFab.CadCam.Shared.Core
                         double distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, item.PointOfObject.XWhole, item.PointOfObject.YWhole, bool0: true);
                         if (distance <= connectionTolerance)
                         {
-                            if (num4 == -1)
+                            if (exactIndex == -1)
                             {
-                                num4 = i;
+                                exactIndex = i;
                             }
                             if (item.DrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop && item.WhichPoint == CommonEnums.EShapePoints.End)
                             {
@@ -1514,20 +1514,20 @@ namespace SteelsFab.CadCam.Shared.Core
                                 break;
                             }
                         }
-                        else if (distance <= toleranceValue && num5 == -1)
+                        else if (distance <= toleranceValue && nearIndex == -1)
                         {
-                            num5 = i;
+                            nearIndex = i;
                         }
                     }
                     if (pointOfShape3 == null)
                     {
-                        if (num4 > -1)
+                        if (exactIndex > -1)
                         {
-                            pointOfShape3 = pointOfShapes[num4];
+                            pointOfShape3 = pointOfShapes[exactIndex];
                         }
-                        else if (num5 > -1)
+                        else if (nearIndex > -1)
                         {
-                            pointOfShape3 = pointOfShapes[num5];
+                            pointOfShape3 = pointOfShapes[nearIndex];
                         }
                     }
                 }
@@ -1565,33 +1565,33 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             fourthPointOfShapes.AddRange([.. otherPointOfShapes.Where(pointOfShape5 => pointOfShape5.DrawObject == thirdPointOfShapes[index3].DrawObject)]);
                         }
-                        fourthPointOfShapes.ForEach(item3 =>
+                        fourthPointOfShapes.ForEach(visited =>
                         {
-                            _ = otherPointOfShapes.Remove(item3);
+                            _ = otherPointOfShapes.Remove(visited);
                         });
-                        for (int num7 = 0; num7 < fourthPointOfShapes.Count; num7++)
+                        for (int visitedIndex = 0; visitedIndex < fourthPointOfShapes.Count; visitedIndex++)
                         {
-                            PointOfShape thirdPointOfShape = fourthPointOfShapes[num7];
-                            List<PointOfShape> list4 = [.. otherPointOfShapes.Where(pointOfShape5 => pointOfShape5.PointOfObject.IsConnected(thirdPointOfShape.PointOfObject, connectionTolerance))];
-                            if (list4.Count == 0)
+                            PointOfShape thirdPointOfShape = fourthPointOfShapes[visitedIndex];
+                            List<PointOfShape> branchPoints = [.. otherPointOfShapes.Where(pointOfShape5 => pointOfShape5.PointOfObject.IsConnected(thirdPointOfShape.PointOfObject, connectionTolerance))];
+                            if (branchPoints.Count == 0)
                             {
                                 continue;
                             }
-                            list4.ForEach(item3 =>
+                            branchPoints.ForEach(branchPoint =>
                             {
-                                _ = otherPointOfShapes.Remove(item3);
+                                _ = otherPointOfShapes.Remove(branchPoint);
                             });
                             List<PointOfShape> pointOfShapes2 = [];
-                            list4.ForEach(pointOfShape5 =>
+                            branchPoints.ForEach(pointOfShape5 =>
                             {
                                 pointOfShapes2.AddRange(otherPointOfShapes.Where(pointOfShape6 => pointOfShape6.DrawObject == pointOfShape5.DrawObject));
                             });
-                            pointOfShapes2.ForEach(item3 =>
+                            pointOfShapes2.ForEach(usedPoint =>
                             {
-                                _ = otherPointOfShapes.Remove(item3);
+                                _ = otherPointOfShapes.Remove(usedPoint);
                             });
-                            list4.AddRange(pointOfShapes2);
-                            fourthPointOfShapes.AddRange(list4);
+                            branchPoints.AddRange(pointOfShapes2);
+                            fourthPointOfShapes.AddRange(branchPoints);
                             if (otherPointOfShapes.Count == 0)
                             {
                                 break;
@@ -1601,10 +1601,10 @@ namespace SteelsFab.CadCam.Shared.Core
                         List<UnitPoint> unitPoints = [otherUnitPoint];
                         List<UnitPoint> otherUnitPoints = unitPoints;
                         otherUnitPoints.AddRange(fourthPointOfShapes.Select(pointOfShape5 => pointOfShape5.PointOfObject));
-                        for (int num8 = 0; num8 < fourthPointOfShapes.Count; num8++)
+                        for (int secondVisitedIndex = 0; secondVisitedIndex < fourthPointOfShapes.Count; secondVisitedIndex++)
                         {
-                            PointOfShape fourthPointOfShape = fourthPointOfShapes[num8];
-                            if (Enumerable.Count(otherUnitPoints, unitPoint2 => unitPoint2.IsConnected(fourthPointOfShape.PointOfObject, connectionTolerance)) <= 1)
+                            PointOfShape fourthPointOfShape = fourthPointOfShapes[secondVisitedIndex];
+                            if (Enumerable.Count(otherUnitPoints, candidate => candidate.IsConnected(fourthPointOfShape.PointOfObject, connectionTolerance)) <= 1)
                             {
                                 otherOtherReference = fourthPointOfShape;
                                 _ = fourthPointOfShapes.RemoveAll(pointOfShape5 => pointOfShape5.DrawObject == fourthPointOfShape.DrawObject);
@@ -1612,7 +1612,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                         }
                         UnitPoint thirdUnitPoint = otherUnitPoint;
-                        for (int num9 = 0; num9 < fourthPointOfShapes.Count; num9++)
+                        for (int thirdVisitedIndex = 0; thirdVisitedIndex < fourthPointOfShapes.Count; thirdVisitedIndex++)
                         {
                             PointOfShape? pointOfShape7 = fourthPointOfShapes.FirstOrDefault(pointOfShape5 => pointOfShape5.PointOfObject.IsConnected(thirdUnitPoint, connectionTolerance) && pointOfShape5.WhichPoint == eShapePoints);
                             if (pointOfShape7 == null)
@@ -1637,18 +1637,18 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             _ = lookup3.Remove(pointOfShape7.Id);
                             _ = lookup3.Remove((pointOfShape7.OtherReference ?? throw new UnreachableException("OtherReference has no value.")).Id);
-                            num9 = -1;
+                            thirdVisitedIndex = -1;
                         }
                         if (otherOtherReference == null)
                         {
                             thirdDrawObject = null;
                             continue;
                         }
-                        List<PointOfShape> list7 = [.. from pointOfShape5 in lookup3.Values.ToArray()
+                        List<PointOfShape> openEnds = [.. from pointOfShape5 in lookup3.Values.ToArray()
                                                     where pointOfShape5.DrawObject == otherOtherReference.DrawObject
                                                     select pointOfShape5];
-                        _ = list7.Remove(otherOtherReference);
-                        list7.ForEach(pointOfShape5 =>
+                        _ = openEnds.Remove(otherOtherReference);
+                        openEnds.ForEach(pointOfShape5 =>
                         {
                             _ = lookup3.Remove(pointOfShape5.Id);
                         });
@@ -1698,12 +1698,12 @@ namespace SteelsFab.CadCam.Shared.Core
             });
             foreach (CloseShapeTool closeShape in closeShapes)
             {
-                for (int num11 = 0; num11 < closeShape.CloseShapeParam.DrawingObjects.Count; num11++)
+                for (int curveIndex = 0; curveIndex < closeShape.CloseShapeParam.DrawingObjects.Count; curveIndex++)
                 {
-                    IDrawObject drawObject4 = closeShape.CloseShapeParam.DrawingObjects[num11];
+                    IDrawObject drawObject4 = closeShape.CloseShapeParam.DrawingObjects[curveIndex];
                     if (drawObject4.ObjectType == CommonEnums.EShape.Curve)
                     {
-                        closeShape.CloseShapeParam.DrawingObjects[num11] = ArcHelper.ConvertCurveToArc((CurveTool)drawObject4);
+                        closeShape.CloseShapeParam.DrawingObjects[curveIndex] = ArcHelper.ConvertCurveToArc((CurveTool)drawObject4);
                     }
                 }
             }
@@ -1740,14 +1740,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return [pointOfShape2, pointOfShape4];
         }
 
-        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double arrangeTolerance, bool bool0, bool bool1, bool bool2)
+        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double arrangeTolerance, bool keepOpenShapes, bool keepOriginals, bool convertCurves)
         {
             double connectionTolerance = CommonConstants.ConnectionTolerance;
-            if (!bool0)
+            if (!keepOpenShapes)
             {
                 drawObjects = [.. drawObjects.Where(drawObject4 => drawObject4.OperationMode.Mode != CommonEnums.EOperationMode.Marking)];
             }
-            if (!bool1)
+            if (!keepOriginals)
             {
                 drawObjects = [.. drawObjects.Where(drawObject4 => drawObject4.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)];
             }
@@ -1784,19 +1784,19 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (otherDrawObject == null)
                 {
-                    int num2 = -1;
-                    while (num2 < pointOfShapes.Count - 1)
+                    int previousIndex = -1;
+                    while (previousIndex < pointOfShapes.Count - 1)
                     {
-                        num2++;
-                        if (pointOfShapes[num2].DrawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
+                        previousIndex++;
+                        if (pointOfShapes[previousIndex].DrawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                         {
                             break;
                         }
                     }
-                    otherDrawObject = pointOfShapes[num2].DrawObject;
-                    otherUnitPoint = pointOfShapes[num2].PointOfObject;
-                    eShapePoints = pointOfShapes[num2].WhichPoint;
-                    pointOfShapes.RemoveAt(num2);
+                    otherDrawObject = pointOfShapes[previousIndex].DrawObject;
+                    otherUnitPoint = pointOfShapes[previousIndex].PointOfObject;
+                    eShapePoints = pointOfShapes[previousIndex].WhichPoint;
+                    pointOfShapes.RemoveAt(previousIndex);
                     if (otherDrawObject == null)
                     {
                         break;
@@ -1807,23 +1807,23 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 CloseShapeTool activeCloseShapeTool = closeShapeTool ?? throw new InvalidOperationException("The current close shape must be initialized before adding connected objects.");
                 int index = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance) && pointOfShape4.DrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop && pointOfShape4.WhichPoint == CommonEnums.EShapePoints.End);
-                int num4 = index;
-                if (num4 == -1)
+                int matchIndex = index;
+                if (matchIndex == -1)
                 {
-                    num4 = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance));
+                    matchIndex = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance));
                 }
-                if (num4 == -1)
+                if (matchIndex == -1)
                 {
                     List<ShapeHelper.VertexConnection2> points = [];
-                    for (int num5 = 0; num5 < pointOfShapes.Count; num5++)
+                    for (int pointIndex = 0; pointIndex < pointOfShapes.Count; pointIndex++)
                     {
-                        PointOfShape pointOfShape = pointOfShapes[num5];
+                        PointOfShape pointOfShape = pointOfShapes[pointIndex];
                         double distance = double.NaN;
                         if (pointOfShape.PointOfObject.IsConnected(otherUnitPoint, arrangeTolerance, ref distance))
                         {
                             points.Add(new ShapeHelper.VertexConnection2
                             {
-                                Index = num5,
+                                Index = pointIndex,
                                 Distance = distance
                             });
                         }
@@ -1831,23 +1831,23 @@ namespace SteelsFab.CadCam.Shared.Core
                     ShapeHelper.VertexConnection2? vertexConnection = points.FirstOrDefault(vertexConnection22 => vertexConnection22.Distance == points.Min(vertexConnection2 => vertexConnection2.Distance));
                     if (vertexConnection != null)
                     {
-                        num4 = vertexConnection.Index;
+                        matchIndex = vertexConnection.Index;
                     }
                 }
-                if (num4 != -1)
+                if (matchIndex != -1)
                 {
-                    IDrawObject thirdDrawObject = pointOfShapes[num4].DrawObject;
-                    if (eShapePoints == pointOfShapes[num4].WhichPoint)
+                    IDrawObject thirdDrawObject = pointOfShapes[matchIndex].DrawObject;
+                    if (eShapePoints == pointOfShapes[matchIndex].WhichPoint)
                     {
                         thirdDrawObject.ShapeParam.ChangeParameterOrder();
                     }
-                    pointOfShapes.RemoveAt(num4);
+                    pointOfShapes.RemoveAt(matchIndex);
                     if (pointOfShapes.Count == 0)
                     {
                         break;
                     }
-                    int num6 = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.DrawObject == thirdDrawObject);
-                    if (num6 < 0)
+                    int linkedIndex = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.DrawObject == thirdDrawObject);
+                    if (linkedIndex < 0)
                     {
                         otherDrawObject = null;
                         continue;
@@ -1856,10 +1856,10 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                     {
                         List<PointOfShape> otherPointOfShapes = [.. pointOfShapes.Where(pointOfShape4 => pointOfShape4.DrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)];
-                        PointOfShape otherPointOfShape = pointOfShapes[num6];
+                        PointOfShape otherPointOfShape = pointOfShapes[linkedIndex];
                         UnitPoint thirdUnitPoint = otherPointOfShape.PointOfObject;
                         _ = otherPointOfShapes.RemoveAll(pointOfShape4 => pointOfShape4.DrawObject == otherPointOfShape.DrawObject);
-                        pointOfShapes.RemoveAt(num6);
+                        pointOfShapes.RemoveAt(linkedIndex);
                         List<PointOfShape> thirdPointOfShapes = [.. otherPointOfShapes.Where(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(thirdUnitPoint, connectionTolerance))];
                         List<PointOfShape> list = [];
                         int index3;
@@ -1871,9 +1871,9 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             _ = otherPointOfShapes.Remove(item);
                         });
-                        for (int num7 = 0; num7 < list.Count; num7++)
+                        for (int chainIndex = 0; chainIndex < list.Count; chainIndex++)
                         {
-                            PointOfShape thirdPointOfShape = list[num7];
+                            PointOfShape thirdPointOfShape = list[chainIndex];
                             List<PointOfShape> fourthPointOfShapes = [.. otherPointOfShapes.Where(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(thirdPointOfShape.PointOfObject, connectionTolerance))];
                             if (fourthPointOfShapes.Count == 0)
                             {
@@ -1903,9 +1903,9 @@ namespace SteelsFab.CadCam.Shared.Core
                         List<UnitPoint> unitPoints = [thirdUnitPoint];
                         List<UnitPoint> otherUnitPoints = unitPoints;
                         otherUnitPoints.AddRange(list.Select(pointOfShape4 => pointOfShape4.PointOfObject));
-                        for (int num8 = 0; num8 < list.Count; num8++)
+                        for (int secondChainIndex = 0; secondChainIndex < list.Count; secondChainIndex++)
                         {
-                            PointOfShape pointOfShape6 = list[num8];
+                            PointOfShape pointOfShape6 = list[secondChainIndex];
                             if (Enumerable.Count(otherUnitPoints, unitPoint => unitPoint.IsConnected(pointOfShape6.PointOfObject, connectionTolerance)) <= 1)
                             {
                                 fourthPointOfShape = pointOfShape6;
@@ -1914,7 +1914,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                         }
                         UnitPoint fourthUnitPoint = thirdUnitPoint;
-                        for (int num9 = 0; num9 < list.Count; num9++)
+                        for (int thirdChainIndex = 0; thirdChainIndex < list.Count; thirdChainIndex++)
                         {
                             PointOfShape? pointOfShape7 = list.FirstOrDefault(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(fourthUnitPoint, connectionTolerance) && pointOfShape4.WhichPoint == eShapePoints);
                             if (pointOfShape7 == null)
@@ -1938,23 +1938,23 @@ namespace SteelsFab.CadCam.Shared.Core
                                 fourthUnitPoint = pointOfShape7.PointOfObject;
                             }
                             _ = pointOfShapes.RemoveAll(pointOfShape4 => pointOfShape4.DrawObject == pointOfShape7.DrawObject);
-                            num9 = -1;
+                            thirdChainIndex = -1;
                         }
                         if (fourthPointOfShape == null)
                         {
                             otherDrawObject = null;
                             continue;
                         }
-                        List<PointOfShape> list5 = [.. pointOfShapes.Where(pointOfShape4 => pointOfShape4.DrawObject == fourthPointOfShape.DrawObject)];
-                        _ = list5.Remove(fourthPointOfShape);
-                        list5.ForEach(item =>
+                        List<PointOfShape> siblingPoints = [.. pointOfShapes.Where(pointOfShape4 => pointOfShape4.DrawObject == fourthPointOfShape.DrawObject)];
+                        _ = siblingPoints.Remove(fourthPointOfShape);
+                        siblingPoints.ForEach(item =>
                         {
                             _ = pointOfShapes.Remove(item);
                         });
-                        num6 = pointOfShapes.IndexOf(fourthPointOfShape);
+                        linkedIndex = pointOfShapes.IndexOf(fourthPointOfShape);
                         activeCloseShapeTool.CloseShapeParam.DrawingObjects.Insert(0, fourthPointOfShape.DrawObject);
                     }
-                    PointOfShape pointOfShape3 = pointOfShapes[num6];
+                    PointOfShape pointOfShape3 = pointOfShapes[linkedIndex];
                     otherDrawObject = pointOfShape3.DrawObject;
                     otherUnitPoint = pointOfShape3.PointOfObject;
                     _ = pointOfShapes.Remove(pointOfShape3);
@@ -1967,10 +1967,10 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return [];
             }
-            if (bool2)
+            if (convertCurves)
             {
                 List<IShapeParameter> shapeParameters = [];
-                int num10 = closeShapes.FindIndex(closeShape =>
+                int outerIndex = closeShapes.FindIndex(closeShape =>
                 {
                     List<PointOfShape> pointOfShapes3 = [];
                     closeShape.CloseShapeParam.DrawingObjects.ForEach(drawObject4 =>
@@ -1982,19 +1982,19 @@ namespace SteelsFab.CadCam.Shared.Core
                     });
                     return (closeShape.CloseShapeParam.DrawingObjects.Count != 1 || !closeShape.CloseShapeParam.DrawingObjects[0].IsCloseShape) && HitUtil.IsShapeSelfIntersectsForAllExtended(closeShape.LineCurvesLight, ref shapeParameters, arrangeTolerance);
                 });
-                if (num10 >= 0)
+                if (outerIndex >= 0)
                 {
                     return [];
                 }
             }
             foreach (CloseShapeTool item in closeShapes)
             {
-                for (int num11 = 0; num11 < item.CloseShapeParam.DrawingObjects.Count; num11++)
+                for (int innerEdgeIndex = 0; innerEdgeIndex < item.CloseShapeParam.DrawingObjects.Count; innerEdgeIndex++)
                 {
-                    IDrawObject fourthDrawObject = item.CloseShapeParam.DrawingObjects[num11];
+                    IDrawObject fourthDrawObject = item.CloseShapeParam.DrawingObjects[innerEdgeIndex];
                     if (fourthDrawObject.ObjectType == CommonEnums.EShape.Curve)
                     {
-                        item.CloseShapeParam.DrawingObjects[num11] = ArcHelper.ConvertCurveToArc((CurveTool)fourthDrawObject);
+                        item.CloseShapeParam.DrawingObjects[innerEdgeIndex] = ArcHelper.ConvertCurveToArc((CurveTool)fourthDrawObject);
                     }
                 }
             }
@@ -2055,9 +2055,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Offset(isInsideOffset, offsetBy, this);
         }
 
-        public CloseShapeTool? Offset(double offsetBy, bool isInsideOffset, bool bool1)
+        public CloseShapeTool? Offset(double offsetBy, bool isInsideOffset, bool keepSource)
         {
-            return Offset(isInsideOffset, offsetBy, bool1 ? (Clone() as CloseShapeTool) : this);
+            return Offset(isInsideOffset, offsetBy, keepSource ? (Clone() as CloseShapeTool) : this);
         }
 
         private static CloseShapeTool? Offset(bool offsetInside, double offsetBy, CloseShapeTool? closeShape)
@@ -2539,10 +2539,10 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
 
-        public void MoveShape(UnitPoint unitPoint, bool bool0)
+        public void MoveShape(UnitPoint unitPoint, bool isOffsetIncluded)
         {
             GeometryOffset += unitPoint;
-            if (bool0)
+            if (isOffsetIncluded)
             {
                 MoveBevelCloseShape(unitPoint);
             }
@@ -2566,9 +2566,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return closeShapeTool.Offset(offsetBy, isInsideOffset: true, closeShapeTool) as CloseShapeTool;
         }
 
-        public CloseShapeTool? OffsetPartInside(double num, bool bool0)
+        public CloseShapeTool? OffsetPartInside(double num, bool skipCache)
         {
-            if (!bool0)
+            if (!skipCache)
             {
                 return OffsetPartInside(num);
             }
@@ -2698,13 +2698,13 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(this, bevelCuttingType);
             }
-            bool flag3;
-            bool flag2 = !(flag3 = !flag);
-            if (!flag3)
+            bool isReversed;
+            bool isSameDirection = !(isReversed = !flag);
+            if (!isReversed)
             {
-                flag3 = BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnParameters(this, bevelCuttingType);
+                isReversed = BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnParameters(this, bevelCuttingType);
             }
-            if (flag3)
+            if (isReversed)
             {
                 flag = false;
                 CommonEnums.EArc3PDirection eArc3PDirection = (!IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
@@ -2714,7 +2714,7 @@ namespace SteelsFab.CadCam.Shared.Core
             closeShape.CloseShapeParam.DrawingObjects.Clear();
             closeShape.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(bevelCuttingType, closeShape, flag, bool1: true);
-            if (flag2)
+            if (isSameDirection)
             {
                 OneBlastingHelper.BuildOneBlastingContour(this, closeShape, bevelCuttingType);
             }
@@ -2805,7 +2805,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override IDrawObject? ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
-            if (!TryOffsetInPlace(offsetBy, isInsideOffset, flag9: false, closeShape, canResolveLoop: true))
+            if (!TryOffsetInPlace(offsetBy, isInsideOffset, isReversedOffset: false, closeShape, canResolveLoop: true))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShape);
                 if (cAMShapeTool == null)
@@ -2830,7 +2830,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return closeShape;
         }
 
-        private static bool TryOffsetInPlace(double offsetBy, bool offsetInside, bool flag9, CloseShapeTool closeShape, bool canResolveLoop)
+        private static bool TryOffsetInPlace(double offsetBy, bool offsetInside, bool isReversedOffset, CloseShapeTool closeShape, bool canResolveLoop)
         {
             try
             {
@@ -2842,7 +2842,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 };
                 OffsetShape offsetShape2 = offsetShape;
                 CloseShapeTool? otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
-                ShapeHelper.ReverseOffsetCloseShape(ref otherCloseShape, offsetShape2, flag9);
+                ShapeHelper.ReverseOffsetCloseShape(ref otherCloseShape, offsetShape2, isReversedOffset);
                 if (otherCloseShape != null)
                 {
                     List<IDrawObject> drawingObjects = otherCloseShape.CloseShapeParam.DrawingObjects;

@@ -115,7 +115,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
 
                 settings.ExportDirectoryPath = Path.GetDirectoryName(written[^1]) ?? string.Empty;
-                UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool4: false);
+                UpdateFileCounterV7(targets[0].Path, written.Count, settings, isSheetExport: false);
                 Configuration.Save(settings);
                 Configuration.ReadAndUpdateLastJobConfig();
                 string message = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Program.ExportResult"), written.Count, skipped);

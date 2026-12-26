@@ -93,18 +93,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                 : stem + settings.SymbolBetweenFileNameAndNumber + suffix;
         }
 
-        protected static void UpdateFileCounterV7(string string3, int int1, Configuration configuration0, bool bool4)
+        protected static void UpdateFileCounterV7(string filePath, int savedCount, Configuration configuration0, bool isSheetExport)
         {
             ArgumentNullException.ThrowIfNull(configuration0);
             PdfExportSettings pdfExportSettings = configuration0.PdfExportSettings;
             if (pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                if (pdfExportSettings.IsExcludeFirstFileFromCounting || (int1 == 1 && !Path.GetFileNameWithoutExtension(string3).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)))
+                if (pdfExportSettings.IsExcludeFirstFileFromCounting || (savedCount == 1 && !Path.GetFileNameWithoutExtension(filePath).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)))
                 {
-                    int1--;
+                    savedCount--;
                 }
-                configuration0.PdfExportSettings.FileCounterV7 += int1;
-                if (bool4)
+                configuration0.PdfExportSettings.FileCounterV7 += savedCount;
+                if (isSheetExport)
                 {
                     Configuration.Save(configuration0);
                     Configuration.ReadAndUpdateLastJobConfig();

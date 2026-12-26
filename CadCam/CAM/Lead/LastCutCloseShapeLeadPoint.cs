@@ -1059,7 +1059,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CloseShapeTool>? list = null;
             if (bevelType != BevelCuttingType.Side)
             {
-                list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelType, !isOuterShape, CuttingDirection, bool3: true);
+                list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelType, !isOuterShape, CuttingDirection, isPreview: true);
                 if (list == null)
                 {
                     return null;
@@ -1175,7 +1175,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return null;
             }
-            List<IDrawObject>? list = LastCutEdgeHelper.ArrangeShapesAsPerLastCut(contour.CloseShapeParam.DrawingObjects, bool0: false);
+            List<IDrawObject>? list = LastCutEdgeHelper.ArrangeShapesAsPerLastCut(contour.CloseShapeParam.DrawingObjects, isPreview: false);
             if (list != null && list.Count != 0)
             {
                 if (LoopHelper.HasLoops(contour))
@@ -1513,7 +1513,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             bool flag = LastCutEdgeHelper.IsLastCutApplied(contour);
             List<IDrawObject>? list = [];
-            list = (!flag) ? [.. contour.CloseShapeParam.DrawingObjects] : LastCutEdgeHelper.ArrangeShapesAsPerLastCut(contour.CloseShapeParam.DrawingObjects, bool0: false);
+            list = (!flag) ? [.. contour.CloseShapeParam.DrawingObjects] : LastCutEdgeHelper.ArrangeShapesAsPerLastCut(contour.CloseShapeParam.DrawingObjects, isPreview: false);
             if (list != null && list.Count != 0)
             {
                 if (flag)

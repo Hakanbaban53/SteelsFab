@@ -235,22 +235,22 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool flag2 = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
-            if (!flag && !flag2)
+            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            if (!flag && !isEndOwned)
             {
                 if (!moveForcefully)
                 {
                     return;
                 }
                 flag = true;
-                flag2 = true;
+                isEndOwned = true;
             }
             if (flag)
             {
                 empty += offset;
                 dimensionOwnerDetail2.Points[0] = empty;
             }
-            if (flag2)
+            if (isEndOwned)
             {
                 empty2 += offset;
                 dimensionOwnerDetail3.Points[0] = empty2;
@@ -369,7 +369,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = false;
-            bool flag2 = false;
+            bool isEndShared = false;
             DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
@@ -416,9 +416,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                flag2 = true;
+                isEndShared = true;
             }
-            if (!flag && !flag2)
+            if (!flag && !isEndShared)
             {
                 return;
             }
@@ -431,7 +431,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     dimensionOwnerDetail7.Points[0] = unitPoint;
                 }
             }
-            if (flag2)
+            if (isEndShared)
             {
                 endPoint += offset;
                 dimensionOwnerDetail10.Points[0] = endPoint;
@@ -503,15 +503,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool flag2 = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
-            if (flag || flag2)
+            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            if (flag || isEndOwned)
             {
                 if (flag)
                 {
                     empty = PointHelper.GetRotatedPoint(empty, referencePoint, degree);
                     dimensionOwnerDetail2.Points[0] = empty;
                 }
-                if (flag2)
+                if (isEndOwned)
                 {
                     empty2 = PointHelper.GetRotatedPoint(empty2, referencePoint, degree);
                     dimensionOwnerDetail3.Points[0] = empty2;
@@ -631,7 +631,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             bool flag = false;
-            bool flag2 = false;
+            bool isEndShared = false;
             DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
             DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
@@ -678,9 +678,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                flag2 = true;
+                isEndShared = true;
             }
-            if (!flag && !flag2)
+            if (!flag && !isEndShared)
             {
                 return;
             }
@@ -693,7 +693,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     dimensionOwnerDetail7.Points[0] = unitPoint;
                 }
             }
-            if (flag2)
+            if (isEndShared)
             {
                 otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
                 dimensionOwnerDetail10.Points[0] = otherUnitPoint;
@@ -714,56 +714,56 @@ namespace SteelsFab.CadCam.Shared.Core
             List<IDrawObject> list = [];
             OrderPointsAccordingToYValues(ref startPoint, ref endPoint);
             double num = LineHelper.LineAngle(startPoint, endPoint);
-            double num2 = LineHelper.LineAngle(startPoint, MousePoint);
-            int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
-            double length = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), length, roundToWhole: false);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), length, roundToWhole: false);
-            double num4 = LineHelper.LineAngle(unitPoint, otherUnitPoint);
-            UnitPoint unitPoint2 = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
+            double mouseAngle = LineHelper.LineAngle(startPoint, MousePoint);
+            int offsetSign = num.GreaterThanInP4(mouseAngle) ? (-90) : 90;
+            double length = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - mouseAngle))) * PointHelper.Distance(startPoint, MousePoint);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + offsetSign), length, roundToWhole: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + offsetSign), length, roundToWhole: false);
+            double dimensionAngle = LineHelper.LineAngle(unitPoint, otherUnitPoint);
+            UnitPoint textCenter = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint2 = new(unitPoint2.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
+            UnitPoint startPoint2 = new(textCenter.X - (dimensionTextBoundingBox.Width / 2.0), textCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
             double offsetBy = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4 + 180.0), offsetBy, bool0: false);
-            UnitPoint anotherPoint = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), offsetBy, bool0: false);
+            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), offsetBy, bool0: false);
+            UnitPoint anotherPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle), offsetBy, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if (PointHelper.Distance(unitPoint, otherUnitPoint) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
             {
-                thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool0: false);
-                anotherPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool0: false);
-                double num5 = 0.0;
-                double num6 = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
-                if (num6 is not 0.0 and not 180.0)
+                thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), minBirdgeLineLength, bool0: false);
+                anotherPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(dimensionAngle), minBirdgeLineLength, bool0: false);
+                double textRotation = 0.0;
+                double extensionAngle = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
+                if (extensionAngle is not 0.0 and not 180.0)
                 {
-                    if (num6 is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
+                    if (extensionAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if (num6 is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
+                        if (extensionAngle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
-                            num5 = 180.0;
+                            textRotation = 180.0;
                         }
                     }
                     else
                     {
-                        num5 = 0.0;
+                        textRotation = 0.0;
                     }
                 }
                 else
                 {
-                    num5 = 90.0;
+                    textRotation = 90.0;
                 }
                 double dimensionTailLineLength = GetDimensionTailLineLength();
-                UnitPoint p = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(num5), dimensionTailLineLength, bool0: false);
+                UnitPoint p = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTailLineLength, bool0: false);
                 list.Add(LineTool.GetLine(new LineParameter(thirdUnitPoint, p)));
-                if (num5 == 0.0)
+                if (textRotation == 0.0)
                 {
                     startPoint2 = new UnitPoint(p.X + (dimensionTextBoundingBox.Height / 2.0), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
-                else if (num5 == 180.0)
+                else if (textRotation == 180.0)
                 {
                     startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
-                else if (num5 == 90.0)
+                else if (textRotation == 90.0)
                 {
                     startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width / 2.0), p.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
                 }

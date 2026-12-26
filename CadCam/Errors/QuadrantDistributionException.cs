@@ -11,8 +11,8 @@ namespace SteelsFab.CadCam.Errors
         }
 
         /// <summary>Creates the exception with a message.</summary>
-        public QuadrantDistributionException(string string0)
-            : base(string0)
+        public QuadrantDistributionException(string message)
+            : base(message)
         {
         }
 

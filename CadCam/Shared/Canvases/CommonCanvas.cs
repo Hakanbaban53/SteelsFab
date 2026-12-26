@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
         public DelegateHideDrawingInputControl? HideDrawingInputControl { get; set; }
         private ICommand? command2;
         private DataModel dataModel = new();
-        private bool flag2 = true;
+        private bool isFirstPaint = true;
         private DateTime lastMouseMoveErrorUtc;
 
         protected CommonEnums.ECommandType MCommandType { get; set; }
@@ -123,9 +123,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private bool suppressCommandChanged;
 
         private UnitPoint point;
-        private RectangleF rectangleF2;
+        private RectangleF cachedCanvasRect;
 
-        private RectangleF rectangleF3;
+        private RectangleF cachedSheetArea;
 
         public abstract CommonEnums.CanvasType Type { get; }
 
@@ -264,16 +264,16 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public RectangleF ViewPort
         {
-            get => rectangleF2;
-            set => rectangleF2 = value;
+            get => cachedCanvasRect;
+            set => cachedCanvasRect = value;
         }
 
         public CancellationToken CancellationToken { get; set; }
 
         public RectangleF CanvasRectangle
         {
-            get => rectangleF3;
-            set => rectangleF3 = value;
+            get => cachedSheetArea;
+            set => cachedSheetArea = value;
         }
 
         public event MouseLeftButtonUpCallBackDelegate? HandleMouseLeftButtonUpCallBack;
@@ -1085,7 +1085,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case CommonEnums.EOperationStatus.CorrectContoursSelectionDone:
                     if (CanvasOperationArgs2 is CorrectContoursOperationEventArgs e)
                     {
-                        RunCorrectContours(e.Data.CorrectionTolerance, [.. DataModel.SelectedObjects], bool6: true);
+                        RunCorrectContours(e.Data.CorrectionTolerance, [.. DataModel.SelectedObjects], isSilent: true);
                         DataModel.RemoveSelectedObjects();
                         SetCurrentOperationStatus(CommonEnums.EOperationStatus.None);
                         SetCommand(CommonEnums.ECommandType.Select);
@@ -1161,9 +1161,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
             for (int index = 0; index <= num; index++)
             {
                 bool flag = false;
-                for (int num3 = 0; num3 <= num; num3++)
+                for (int candidateIndex = 0; candidateIndex <= num; candidateIndex++)
                 {
-                    if (index != num3 && (UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[num3].StartPoint, correctionTolerance) || UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[num3].EndPoint, correctionTolerance)))
+                    if (index != candidateIndex && (UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[candidateIndex].StartPoint, correctionTolerance) || UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[candidateIndex].EndPoint, correctionTolerance)))
                     {
                         flag = true;
                         break;
@@ -1184,15 +1184,15 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     list.Add(item);
                 }
             }
-            for (int num4 = num; num4 >= 0; num4--)
+            for (int reverseIndex = num; reverseIndex >= 0; reverseIndex--)
             {
                 bool flag = false;
-                int num5 = num;
-                while (num5 >= 0)
+                int scanIndex = num;
+                while (scanIndex >= 0)
                 {
-                    if (num4 == num5 || (!UnitPoint.IsConnected(objectForCorrectContours[num4].EndPoint, objectForCorrectContours[num5].StartPoint, correctionTolerance) && !UnitPoint.IsConnected(objectForCorrectContours[num4].EndPoint, objectForCorrectContours[num5].EndPoint, correctionTolerance)))
+                    if (reverseIndex == scanIndex || (!UnitPoint.IsConnected(objectForCorrectContours[reverseIndex].EndPoint, objectForCorrectContours[scanIndex].StartPoint, correctionTolerance) && !UnitPoint.IsConnected(objectForCorrectContours[reverseIndex].EndPoint, objectForCorrectContours[scanIndex].EndPoint, correctionTolerance)))
                     {
-                        num5--;
+                        scanIndex--;
                         continue;
                     }
                     flag = true;
@@ -1200,7 +1200,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 if (!flag)
                 {
-                    ObjectForCorrectContour objectForCorrectContour3 = objectForCorrectContours[num4];
+                    ObjectForCorrectContour objectForCorrectContour3 = objectForCorrectContours[reverseIndex];
                     ObjectForCorrectContour objectForCorrectContour4 = new()
                     {
                         Shape = objectForCorrectContour3.Shape,
@@ -1216,7 +1216,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             return list;
         }
 
-        public void RunCorrectContours(double correctionTolerance, IReadOnlyList<IDrawObject> drawObjects, bool bool6)
+        public void RunCorrectContours(double correctionTolerance, IReadOnlyList<IDrawObject> drawObjects, bool isSilent)
         {
             List<ObjectForCorrectContour> list = FindContourGaps(drawObjects, 0.5);
             List<MeetShapesPair> meetShapesPairs = [];
@@ -1230,7 +1230,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     {
                         ObjectForCorrectContour objectForCorrectContour = list[num];
                         double minValue = double.MinValue;
-                        int num3 = -1;
+                        int gapIndex = -1;
                         for (int i = 0; i < list.Count; i++)
                         {
                             if (num == i || dictionary.ContainsKey(i))
@@ -1243,23 +1243,23 @@ namespace SteelsFab.CadCam.Shared.Canvases
                                 double distance = PointHelper.Distance(objectForCorrectContour.Point, objectForCorrectContour2.Point);
                                 if (double.MinValue == minValue || distance < minValue)
                                 {
-                                    num3 = i;
+                                    gapIndex = i;
                                     minValue = distance;
                                 }
                             }
                         }
-                        if (num3 == -1)
+                        if (gapIndex == -1)
                         {
                             break;
                         }
                         MeetShapesPair meetShapesPair = new()
                         {
                             First = objectForCorrectContour,
-                            Second = list[num3]
+                            Second = list[gapIndex]
                         };
                         MeetShapesPair item = meetShapesPair;
                         meetShapesPairs.Add(item);
-                        dictionary.Add(num3, num3);
+                        dictionary.Add(gapIndex, gapIndex);
                     }
                     num++;
                     continue;
@@ -1284,7 +1284,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 {
                     _ = Common.ShowMessage(GetUIMessage("CAM_SHAPE_INVALID"), GetUIMessage("OPERATION_FAILED"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
-                else if (bool6)
+                else if (isSilent)
                 {
                     CheckClosedShape();
                 }
@@ -1321,21 +1321,21 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 return false;
             }
-            double value6 = 0.0;
-            double value7 = 0.0;
+            double intersectionX = 0.0;
+            double intersectionY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.CircleCirlceIntersection(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, arcParameter2.CenterPoint.X, arcParameter2.CenterPoint.Y, arcParameter2.Radius, ref value6, ref value7, ref secondX, ref secondY);
+            int num = CircleHelper.CircleCirlceIntersection(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, arcParameter2.CenterPoint.X, arcParameter2.CenterPoint.Y, arcParameter2.Radius, ref intersectionX, ref intersectionY, ref secondX, ref secondY);
             if (num == 1)
             {
-                UnitPoint unitPoint = new(value6, value7);
+                UnitPoint unitPoint = new(intersectionX, intersectionY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (!unitPoint.IsEmpty && !secondUnitPoint.IsEmpty)
                 {
                     UnitPoint firstUnitPoint = firstObjectForCorrectContour.ChangeStartPoint ? firstObjectForCorrectContour.StartPoint : firstObjectForCorrectContour.EndPoint;
-                    double num2 = PointHelper.Distance(firstUnitPoint, unitPoint);
-                    double num3 = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
-                    firstUnitPoint = (num2 < num3) ? unitPoint : secondUnitPoint;
+                    double distanceToFirst = PointHelper.Distance(firstUnitPoint, unitPoint);
+                    double distanceToSecond = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
+                    firstUnitPoint = (distanceToFirst < distanceToSecond) ? unitPoint : secondUnitPoint;
                     if (firstObjectForCorrectContour.ChangeStartPoint)
                     {
                         arcParameter.StartPoint = firstUnitPoint;
@@ -1773,11 +1773,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
         }
 
-        private void SelectHitObjects(UnitPoint unitPoint, ref List<IDrawObject>? drawObjects, ref RectangleF rectangleF5)
+        private void SelectHitObjects(UnitPoint unitPoint, ref List<IDrawObject>? drawObjects, ref RectangleF selectionBounds)
         {
             if (SelectionRectangle != null)
             {
-                rectangleF5 = SelectionRectangle.ScreenRect();
+                selectionBounds = SelectionRectangle.ScreenRect();
                 RectangleF rectangleF = SelectionRectangle.Selection();
                 CommonEnums.SelectionRectangleType type = SelectionRectangle.Type;
                 drawObjects = (rectangleF != RectangleF.Empty) ? DataModel.GetHitObjects(rectangleF, type) : dataModel.GetHitObjects(this, unitPoint);
@@ -1813,10 +1813,10 @@ namespace SteelsFab.CadCam.Shared.Canvases
             MCoOrdinateSystem.SetUnitRectangle(new RectangleF((0.0 - rectangleF.Width) / 2.0, (0.0 - rectangleF.Height) / 2.0, rectangleF.Width, rectangleF.Height));
         }
 
-        public void ZoomNormal(bool bool6)
+        public void ZoomNormal(bool keepSheetSize)
         {
             MCoOrdinateSystem.ZoomNormal();
-            if (bool6)
+            if (keepSheetSize)
             {
                 DoInvalidate();
             }
@@ -1880,16 +1880,16 @@ namespace SteelsFab.CadCam.Shared.Canvases
             CreateClosedShapes(0.5);
         }
 
-        public string GetUIMessage(string string4)
+        public string GetUIMessage(string key)
         {
             CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
-            return UiResources.GetString(string4, CurrentUICulture) ?? string4;
+            return UiResources.GetString(key, CurrentUICulture) ?? key;
         }
 
-        public string GetStatusBarMessage(string string4)
+        public string GetStatusBarMessage(string key)
         {
             CurrentUICulture = Thread.CurrentThread.CurrentUICulture;
-            return StatusBarResources.GetString(string4, CurrentUICulture) ?? string4;
+            return StatusBarResources.GetString(key, CurrentUICulture) ?? key;
         }
 
         public static CAMShapeTool? CreateCAMShape(List<IDrawObject> drawObjects)
@@ -1913,7 +1913,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
         }
 
-        internal bool SaveCadCommon(ref string text6, out string? splineNotice, List<IDrawObject>? drawObjects = null)
+        internal bool SaveCadCommon(ref string targetPath, out string? splineNotice, List<IDrawObject>? drawObjects = null)
         {
             splineNotice = null;
             string? extension = Path.GetExtension(FileName)?.ToUpperInvariant();
@@ -1943,7 +1943,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     DataModel.Save(selectedFile, drawObjects);
                 }
                 FileName = selectedFile;
-                text6 = selectedFile;
+                targetPath = selectedFile;
                 splineNotice = DxfImportExport.GetSplineSaveNotice(FileName, drawObjects ?? DataModel.DrawingObjects);
                 return true;
             }
@@ -2003,7 +2003,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 DataModel.DeleteAllObject();
                 try
                 {
-                    SetShapes(DataModel.Open(fileName), bool6: false);
+                    SetShapes(DataModel.Open(fileName), moveToOrigin: false);
                     DataModel.UndoRedoBuffer.Dirty = false;
                     IsDirty = false;
                 }
@@ -2016,9 +2016,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
             DoInvalidate();
         }
 
-        public bool SaveDXF(bool bool6)
+        public bool SaveDXF(bool isSaveAs)
         {
-            if (!FileName.Contains(GetUIMessage("DXF_FILE_EXT"), StringComparison.Ordinal) || bool6)
+            if (!FileName.Contains(GetUIMessage("DXF_FILE_EXT"), StringComparison.Ordinal) || isSaveAs)
             {
                 _ = Path.GetDirectoryName(FileName);
                 _ = Path.GetFileName(FileName);
@@ -2211,7 +2211,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
         {
             DataModel.DeleteAllObject();
             DataModel.UndoRedoBuffer.Clear();
-            SetShapes(geometry, bool6: true);
+            SetShapes(geometry, moveToOrigin: true);
             FileName = path;
             DataModel.UndoRedoBuffer.Dirty = false;
             IsDirty = false;
@@ -2247,7 +2247,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
                 DataModel.DeleteAllObject();
                 DataModel.UndoRedoBuffer.Clear();
-                SetShapes(geometry, bool6: false);
+                SetShapes(geometry, moveToOrigin: false);
                 FileName = path;
                 DataModel.UndoRedoBuffer.Dirty = false;
                 IsDirty = false;
@@ -2278,21 +2278,21 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
             DataModel.DeleteAllObject();
             DataModel.UndoRedoBuffer.Clear();
-            SetShapes(geometry, bool6: false);
+            SetShapes(geometry, moveToOrigin: false);
             FileName = path;
             DataModel.UndoRedoBuffer.Dirty = false;
             IsDirty = false;
             SetCommand(CommonEnums.ECommandType.Select);
         }
 
-        public void SetShapes(List<IDrawObject> drawObjects, bool bool6)
+        public void SetShapes(List<IDrawObject> drawObjects, bool moveToOrigin)
         {
             lock (setShapesLock)
             {
-                ZoomNormal(bool6: false);
+                ZoomNormal(keepSheetSize: false);
                 bool canCapture = DataModel.UndoRedoBuffer.CanCapture;
                 DataModel.UndoRedoBuffer.CanCapture = false;
-                if (bool6)
+                if (moveToOrigin)
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
                     UnitPoint unitPoint = default;
@@ -2341,7 +2341,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
         {
             try
             {
-                if (flag2)
+                if (isFirstPaint)
                 {
                     UnitPoint unitPoint = CoOrdinateHelper.ToUnit(position);
                     UpdateMouseHoverList(unitPoint);
@@ -3411,12 +3411,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public void DisableMouseMove()
         {
-            flag2 = false;
+            isFirstPaint = false;
         }
 
         public void EnableMouseMove()
         {
-            flag2 = true;
+            isFirstPaint = true;
         }
 
     }

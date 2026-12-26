@@ -594,17 +594,17 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 if (!unitPoint.IsEmpty)
                 {
-                    UpdateGuideLine(bool3: true, guidePoint);
-                    UpdateGuideLine(bool3: false, unitPoint);
+                    UpdateGuideLine(isTemporary: true, guidePoint);
+                    UpdateGuideLine(isTemporary: false, unitPoint);
                 }
                 else
                 {
-                    UpdateGuideLine(bool3: true, guidePoint);
+                    UpdateGuideLine(isTemporary: true, guidePoint);
                 }
             }
             else if (!unitPoint.IsEmpty)
             {
-                UpdateGuideLine(bool3: false, unitPoint);
+                UpdateGuideLine(isTemporary: false, unitPoint);
             }
         }
 

@@ -274,7 +274,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
             }
-            UpdateGuideLine(bool3: false, MousePoint);
+            UpdateGuideLine(isTemporary: false, MousePoint);
             if (guideLine.LineParam.Length <= 0.0)
             {
                 ShowCommandStatus(CurrentCommandStatusExtended);

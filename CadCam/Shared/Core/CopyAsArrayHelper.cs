@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static void MoveContour(CloseShapeTool closeShape, UnitPoint offset)
         {
-            closeShape.MoveShape(offset, bool0: true);
+            closeShape.MoveShape(offset, isOffsetIncluded: true);
             closeShape.UpdateMeasurementsAndLocation();
             closeShape.BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
         }

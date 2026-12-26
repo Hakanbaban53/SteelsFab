@@ -533,7 +533,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (item != null && item.Count != 0)
                         {
-                            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool0: true);
+                            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, isSilent: true);
                             if (closeShapeTool != null)
                             {
                                 closeShapeTool.IsOuterShape = closeShape.IsOuterShape;

@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.Shared.Commands
     {
         private bool flag;
 
-        private bool flag2 = true;
+        private bool isActive = true;
         // Assigned by the canvas before the command runs.
         private CommonCanvas commonCanvas = null!;
 
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public virtual bool CanCancelExecution
         {
-            get => flag2; set => flag2 = value;
+            get => isActive; set => isActive = value;
         }
 
         public virtual CommonCanvas CurrentCanvas
@@ -156,11 +156,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        protected void UpdateGuideLine(bool bool3, UnitPoint unitPoint)
+        protected void UpdateGuideLine(bool isTemporary, UnitPoint unitPoint)
         {
             if (!unitPoint.IsNullOrEmpty() && GuideLine != null)
             {
-                if (bool3)
+                if (isTemporary)
                 {
                     GuideLine.LineParam.StartPoint = unitPoint;
                 }

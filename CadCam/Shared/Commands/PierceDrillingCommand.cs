@@ -27,28 +27,28 @@ namespace SteelsFab.CadCam.Shared.Commands
             double selectedMarkingValue = MarkingCommandArgs.SelectedMarkingValue;
             List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            bool flag9;
+            bool hasLeadShapes;
             if (currentOperationType == OperationType.Apply)
             {
-                if (!TryApplyMarking(shapesToPerformMarking, selectedMarkingValue, isCAD, out flag9, isOverWrite))
+                if (!TryApplyMarking(shapesToPerformMarking, selectedMarkingValue, isCAD, out hasLeadShapes, isOverWrite))
                 {
-                    _ = flag9
+                    _ = hasLeadShapes
                         ? Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
                         : Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
             }
-            else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, bool1: true, out flag9))
+            else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, isSilent: true, out hasLeadShapes))
             {
-                _ = flag9
+                _ = hasLeadShapes
                     ? Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
                     : Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool TryApplyMarking(List<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, out bool flag9, bool isOverWrite = false)
+        private bool TryApplyMarking(List<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, out bool hasLeadShapes, bool isOverWrite = false)
         {
-            flag9 = false;
+            hasLeadShapes = false;
             if (!isCAD)
             {
                 List<CAMShapeTool> list = [.. shapesToPerformMarking.OfType<CAMShapeTool>()];
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     noHoles.Add(new Tuple<string, List<IDrawObject>>(pair.Item1, pair.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(closeShape => closeShape))));
                 });
-                if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, noHoles, out flag9))
+                if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, noHoles, out hasLeadShapes))
                 {
                     return false;
                 }
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 Dictionary<string, List<MappedData>> dictionary = [];
                 foreach (Tuple<string, List<IDrawObject>> item in noHoles)
                 {
-                    string text6 = item.Item1;
+                    string shapeId = item.Item1;
                     foreach (IDrawObject otherDrawObject in item.Item2)
                     {
                         if (otherDrawObject is not CloseShapeTool closeShapeTool)
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         shapeAt.SetOperationMode(CommonEnums.EOperationMode.OpenShape);
                         shapeAt = ((PointTool)shapeAt).GetIDrawForCAM();
                         CloseShapeTool markedCloseShape = CloseShapeTool.CreateCloseShapeFromDrawObject(shapeAt);
-                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camShape => camShape.UniqueID.Equals(text6, StringComparison.Ordinal));
+                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camShape => camShape.UniqueID.Equals(shapeId, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
                             cAMShapeTool.CAMShapeParam.OpenShapes.Add(markedCloseShape);
@@ -96,9 +96,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                             _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closeShapeTool);
                             cAMShapeTool.SetDirtyFlagOn();
                             cAMShapeTool.UpdateMeasurements();
-                            if (!dictionary.ContainsKey(text6))
+                            if (!dictionary.ContainsKey(shapeId))
                             {
-                                dictionary.Add(text6,
+                                dictionary.Add(shapeId,
                                 [
                                     new() {
                                         ParentCloseShapeId = closeShapeTool.Id,
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             else
                             {
                                 List<MappedData>? value = [];
-                                _ = dictionary.TryGetValue(text6, out value);
+                                _ = dictionary.TryGetValue(shapeId, out value);
                                 (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
                                     ParentCloseShapeId = closeShapeTool.Id,

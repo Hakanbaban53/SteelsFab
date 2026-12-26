@@ -1197,7 +1197,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 list.Add(item.Clone());
             }
-            closeShape = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, list)
+            closeShape = CloseShapeTool.CreateCloseShapeFromShapes(isSilent: false, list)
                 ?? throw new InvalidOperationException("The offset contour must contain drawing objects.");
             for (int num = 0; num < drawObjects7.Count; num++)
             {

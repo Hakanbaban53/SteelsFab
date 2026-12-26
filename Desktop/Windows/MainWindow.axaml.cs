@@ -4756,7 +4756,7 @@ namespace SteelsFab.Desktop.Windows
                             bool flag = false;
                             if (text == cadCanvas.GetUIMessage("DXF_FILE_EXT"))
                             {
-                                flag = cadCanvas.SaveDXF(bool6: true);
+                                flag = cadCanvas.SaveDXF(isSaveAs: true);
                             }
                             else if (text == cadCanvas.GetUIMessage("CCA_FILE_EXT"))
                             {
@@ -5007,7 +5007,7 @@ namespace SteelsFab.Desktop.Windows
             string? splineNotice = null;
             bool saveInPlace = saveCurrentDxf && string.Equals(Path.GetExtension(originalPath), ".dxf", StringComparison.OrdinalIgnoreCase);
             bool saved = saveInPlace
-                ? cadCanvas.SaveDXF(bool6: true)
+                ? cadCanvas.SaveDXF(isSaveAs: true)
                 : cadCanvas.SaveCadCommon(ref savedPath, out splineNotice);
             if (saved && saveInPlace)
             {
@@ -6795,7 +6795,7 @@ namespace SteelsFab.Desktop.Windows
                 {
                     CloseShapeTool? usedContour = usedPortion.CAMShapeParam.ClosedShapeOuterLayer;
                     if (CanvasCommandHelper.CheckIntersection(outer!, bottom, usedContour, null, bevelsIntersect, hasBottomBevel,
-                        checkBothSideShapes: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                        checkBothSideShapes: false, fixedHasBottomBevel: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         return false;
                     }

@@ -121,10 +121,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<IDrawObject> list = [.. enumerable.Where(drawObject => drawObject is CompositeDimensionTool)];
             List<IDrawObject> otherDrawObjects = [.. enumerable.Except(list)];
             bool flag = otherDrawObjects.IsNullOrEmpty() && !list.IsNullOrEmpty();
-            bool flag2 = !otherDrawObjects.IsNullOrEmpty() && list.IsNullOrEmpty();
+            bool hasOnlyOtherObjects = !otherDrawObjects.IsNullOrEmpty() && list.IsNullOrEmpty();
             if (!enumerable.IsNullOrEmpty())
             {
-                if (!flag && !flag2)
+                if (!flag && !hasOnlyOtherObjects)
                 {
                     enumerable = enumerable.Except(list);
                 }

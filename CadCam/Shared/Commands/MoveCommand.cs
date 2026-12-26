@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 unitPoint = inputControl.GetMousePoint(CurrentCommandStatusExtended, unitPoint, null);
             }
             _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint);
-            UpdateGuideLine(bool3: false, unitPoint);
+            UpdateGuideLine(isTemporary: false, unitPoint);
         }
 
         private void HandleKey(Key key)
@@ -495,7 +495,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = shadowRotationCenter;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = rotationCenter;
-            UpdateGuideLine(bool3: false, MousePoint);
+            UpdateGuideLine(isTemporary: false, MousePoint);
         }
 
         private bool HasNoShadowCopies()

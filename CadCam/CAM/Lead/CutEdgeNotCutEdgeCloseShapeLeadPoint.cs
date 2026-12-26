@@ -148,7 +148,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CloseShapeTool>? list;
             if (bevelType != BevelCuttingType.Side && ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.CAM)
             {
-                list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelType, !isOuterShape, CuttingDirection, bool3: true);
+                list = CAxisHelper.GetSplittedCloseShapesAccordingToCAxis(closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), OriginalSideCloseShape, bevelType, !isOuterShape, CuttingDirection, isPreview: true);
                 if (list == null)
                 {
                     return null;

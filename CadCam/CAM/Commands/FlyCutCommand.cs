@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (!run.IsNullOrEmpty())
                     {
-                        CloseShapeTool runContour = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, run)
+                        CloseShapeTool runContour = CloseShapeTool.CreateCloseShapeFromShapes(isSilent: false, run)
                             ?? throw new InvalidOperationException("A fly-cut contour must contain drawing objects.");
                         runContour.UpdateLocation();
                         runContour.UpdateMeasurementsAndLocation();

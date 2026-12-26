@@ -497,14 +497,14 @@ namespace SteelsFab.CadCam.Shared.Commands
         private void UpdateSelection(ICollection<IDrawObject> drawObjects)
         {
             bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
-            bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
+            bool isControlPressed = CurrentCanvas.InputModifiers == KeyModifiers.Control;
             int num = 0;
             if (drawObjects != null)
             {
                 num = drawObjects.Count;
             }
-            bool flag3 = CurrentCanvas.DataModel.SelectedObjects.Any();
-            if (flag2 && num > 0)
+            bool hadSelection = CurrentCanvas.DataModel.SelectedObjects.Any();
+            if (isControlPressed && num > 0)
             {
                 DataModel? dataModel = CurrentCanvas.DataModel as DataModel;
                 foreach (IDrawObject item in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
@@ -526,13 +526,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                     CurrentCanvas.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
-            if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
+            if (!flag && !isControlPressed && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
                 (drawObjects ?? throw new UnreachableException("drawObjects has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 return;
             }
-            if (!flag && !flag2 && num > 0)
+            if (!flag && !isControlPressed && num > 0)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 foreach (IDrawObject drawObject in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
@@ -540,7 +540,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     CurrentCanvas.DataModel.AddObjectToSelectedList(drawObject);
                 }
             }
-            if (!flag && !flag2 && num == 0 && flag3)
+            if (!flag && !isControlPressed && num == 0 && hadSelection)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
             }

@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (onEdgesOnly)
             {
                 IsLiloPointOnShapeDifferent = true;
-                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(updateLeadPointInput0.RequireOldLeadPoint().DrawObjects, bool0: true)
+                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(updateLeadPointInput0.RequireOldLeadPoint().DrawObjects, isSilent: true)
                     ?? throw new LeadPointFailedException();
                 closeShapeTool.IsOuterShape = !isInnerShape;
                 updateLeadPointInput0.TargetShape = closeShapeTool;

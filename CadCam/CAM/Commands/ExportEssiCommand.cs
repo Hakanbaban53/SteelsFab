@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 SheetHelper.LoadCanvasFromSheetInfo(sheet, canvas);
                 Workspace.RebuildCanvasGeometry();
             }, isSequential: true);
-            UpdateFileCounterV7(fileName, savedFiles.Length, configuration, bool4: false);
+            UpdateFileCounterV7(fileName, savedFiles.Length, configuration, isSheetExport: false);
             Configuration.Save(configuration);
             Configuration.ReadAndUpdateLastJobConfig();
             return [.. savedFiles];

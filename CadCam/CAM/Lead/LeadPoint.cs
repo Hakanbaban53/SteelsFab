@@ -2214,7 +2214,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     secondDrawObjectIndex = num;
                 }
                 ShapeHelper.ArrangeConnectedShapesInStartEndFormat(drawObject, secondDrawObject);
-                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, bool0: true);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, isSilent: true);
                 if (closeShapeTool != null)
                 {
                     closeShapeTool.IsOuterShape = true;

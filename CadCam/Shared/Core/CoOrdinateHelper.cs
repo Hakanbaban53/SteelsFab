@@ -8,9 +8,9 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private double value = 1.0;
 
-        private RectangleF rectangleF3;
+        private RectangleF screenRectangle;
 
-        private RectangleF rectangleF4;
+        private RectangleF unitRectangle;
 
         public CommonCanvas? CurrentCanvas { get; set; }
 
@@ -89,9 +89,9 @@ namespace SteelsFab.CadCam.Shared.Core
             value = 100.0 / zoomingFactorInPercentage;
         }
 
-        public void ZoomBy(double double2)
+        public void ZoomBy(double zoomDelta)
         {
-            value += double2;
+            value += zoomDelta;
             if (value <= 0.20000000298023224)
             {
                 value = 0.20000000298023224;
@@ -127,106 +127,106 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public RectangleF GetViewRectangle()
         {
-            return new RectangleF(ToUnit(rectangleF3.Location).Point, new SizeF(ToUnitX(rectangleF3.Size.Width), 0.0 - ToUnitY(rectangleF3.Size.Height)));
+            return new RectangleF(ToUnit(screenRectangle.Location).Point, new SizeF(ToUnitX(screenRectangle.Size.Width), 0.0 - ToUnitY(screenRectangle.Size.Height)));
         }
 
         public void SetInitialRectangle(RectangleF rectangleF)
         {
-            rectangleF3 = rectangleF;
+            screenRectangle = rectangleF;
         }
 
-        public void SetUnitRectangle(RectangleF rectangleF2)
+        public void SetUnitRectangle(RectangleF area)
         {
-            if (rectangleF2.IsEmpty)
+            if (area.IsEmpty)
             {
-                rectangleF2 = rectangleF3;
+                area = screenRectangle;
             }
             PointF pointF = default;
             SizeF sizeF = default;
-            if (rectangleF2.Left > rectangleF2.Right)
+            if (area.Left > area.Right)
             {
-                pointF.X = rectangleF2.Right;
-                sizeF.Width = rectangleF2.Left - rectangleF2.Right;
+                pointF.X = area.Right;
+                sizeF.Width = area.Left - area.Right;
             }
             else
             {
-                pointF.X = rectangleF2.Left;
-                sizeF.Width = rectangleF2.Right - rectangleF2.Left;
+                pointF.X = area.Left;
+                sizeF.Width = area.Right - area.Left;
             }
-            if (rectangleF2.Top > rectangleF2.Bottom)
+            if (area.Top > area.Bottom)
             {
-                pointF.Y = rectangleF2.Top;
-                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
+                pointF.Y = area.Top;
+                sizeF.Height = area.Top - area.Bottom;
             }
             else
             {
-                pointF.Y = rectangleF2.Bottom;
-                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
+                pointF.Y = area.Bottom;
+                sizeF.Height = area.Top - area.Bottom;
             }
-            rectangleF4 = new RectangleF(pointF, sizeF);
+            unitRectangle = new RectangleF(pointF, sizeF);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Width, rectangleF3.Width));
-            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Height, rectangleF3.Height));
+            double num = Math.Abs(GeometryMath.SafeRatio(unitRectangle.Width, screenRectangle.Width));
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(unitRectangle.Height, screenRectangle.Height));
             if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
-                rectangleF4.Height = rectangleF3.Height * UnitPerPixel;
+                unitRectangle.Height = screenRectangle.Height * UnitPerPixel;
             }
             else
             {
                 UnitPerPixel = unitPerPixel;
-                rectangleF4.Width = rectangleF3.Width * UnitPerPixel;
+                unitRectangle.Width = screenRectangle.Width * UnitPerPixel;
             }
         }
 
-        public void SetUnitRectangle(RectangleF rectangleF2, int firstDenominator, int secondDenominator)
+        public void SetUnitRectangle(RectangleF area, int firstDenominator, int secondDenominator)
         {
-            if (rectangleF2.IsEmpty)
+            if (area.IsEmpty)
             {
-                rectangleF2 = rectangleF3;
+                area = screenRectangle;
             }
             PointF pointF = default;
             SizeF sizeF = default;
-            if (rectangleF2.Left > rectangleF2.Right)
+            if (area.Left > area.Right)
             {
-                pointF.X = rectangleF2.Right;
-                sizeF.Width = rectangleF2.Left - rectangleF2.Right;
+                pointF.X = area.Right;
+                sizeF.Width = area.Left - area.Right;
             }
             else
             {
-                pointF.X = rectangleF2.Left;
-                sizeF.Width = rectangleF2.Right - rectangleF2.Left;
+                pointF.X = area.Left;
+                sizeF.Width = area.Right - area.Left;
             }
-            if (rectangleF2.Top > rectangleF2.Bottom)
+            if (area.Top > area.Bottom)
             {
-                pointF.Y = rectangleF2.Top;
-                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
+                pointF.Y = area.Top;
+                sizeF.Height = area.Top - area.Bottom;
             }
             else
             {
-                pointF.Y = rectangleF2.Bottom;
-                sizeF.Height = rectangleF2.Top - rectangleF2.Bottom;
+                pointF.Y = area.Bottom;
+                sizeF.Height = area.Top - area.Bottom;
             }
-            rectangleF4 = new RectangleF(pointF, sizeF);
+            unitRectangle = new RectangleF(pointF, sizeF);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Width, secondDenominator));
-            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF4.Height, firstDenominator));
+            double num = Math.Abs(GeometryMath.SafeRatio(unitRectangle.Width, secondDenominator));
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(unitRectangle.Height, firstDenominator));
             if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
-                rectangleF4.Height = rectangleF3.Height * UnitPerPixel;
+                unitRectangle.Height = screenRectangle.Height * UnitPerPixel;
             }
             else
             {
                 UnitPerPixel = unitPerPixel;
-                rectangleF4.Width = rectangleF3.Width * UnitPerPixel;
+                unitRectangle.Width = screenRectangle.Width * UnitPerPixel;
             }
-            rectangleF4 = new RectangleF(rectangleF4.X, rectangleF4.Y, rectangleF4.Width, 0.0 - rectangleF4.Height);
+            unitRectangle = new RectangleF(unitRectangle.X, unitRectangle.Y, unitRectangle.Width, 0.0 - unitRectangle.Height);
         }
 
         internal RectangleF GetBounds()
         {
-            return rectangleF3;
+            return screenRectangle;
         }
 
         public void Reset()

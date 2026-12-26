@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return false;
             }
 
-            UpdateGuideLine(bool3: false, end);
+            UpdateGuideLine(isTemporary: false, end);
             if (guideLine.LineParam.Length == 0.0)
             {
                 return false;

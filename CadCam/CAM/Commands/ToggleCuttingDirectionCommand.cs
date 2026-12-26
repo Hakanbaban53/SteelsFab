@@ -566,7 +566,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
             int childLeadPointIndex = selectedLeadPoint.ChildLeadPointIndex;
-            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(lastCutEdgeLeadPoint.DrawObjects, bool0: true);
+            CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(lastCutEdgeLeadPoint.DrawObjects, isSilent: true);
             if (closeShapeTool == null)
             {
                 return null;

@@ -91,7 +91,7 @@ namespace SteelsFab.Desktop.Windows
                 CancelActiveCommand();
                 cadCanvas.DataModel.DeleteAllObject();
                 cadCanvas.DataModel.UndoRedoBuffer.Clear();
-                cadCanvas.SetShapes(geometry, bool6: false);
+                cadCanvas.SetShapes(geometry, moveToOrigin: false);
                 cadCanvas.FileName = path;
                 cadCanvas.IsDirty = false;
                 cadCanvas.DataModel.UndoRedoBuffer.Dirty = false;
@@ -133,7 +133,7 @@ namespace SteelsFab.Desktop.Windows
                 addPart2 = parts;
                 cadCanvas.FileName = parts.DxfToEditInCad;
                 cadCanvas.IsDirty = false;
-                cadCanvas.SetShapes(geometry, bool6: false);
+                cadCanvas.SetShapes(geometry, moveToOrigin: false);
                 cadCanvasDx.FitToWindow(geometry);
                 SetCorrectionActions(true);
                 FitCanvasToWindow();

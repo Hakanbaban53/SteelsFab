@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                                 List<IDrawObject>? drawObjects = MergeLines(objectsBetweenIndexes, connectionLine1, connectionLine2);
                                 if (drawObjects != null)
                                 {
-                                    return CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, bool0: false)
+                                    return CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, isSilent: false)
                                         ?? throw new InvalidOperationException("A merged contour must contain drawing objects.");
                                 }
                             }
@@ -105,7 +105,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                                 List<IDrawObject>? otherDrawObjects = MergeLines(objectsBetweenIndexes2, connectionLine1, connectionLine2);
                                 if (otherDrawObjects != null)
                                 {
-                                    return CloseShapeTool.CreateCloseShapeFromShapes(otherDrawObjects, bool0: false)
+                                    return CloseShapeTool.CreateCloseShapeFromShapes(otherDrawObjects, isSilent: false)
                                         ?? throw new InvalidOperationException("A merged contour must contain drawing objects.");
                                 }
                             }

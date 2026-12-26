@@ -383,18 +383,18 @@ namespace SteelsFab.CadCam.Shared.Core
             mStartPoint = m_p1;
             mEndPoint = m_p3;
             double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p3, 0.0));
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
-            double num3 = num - num2;
+            double secondAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
+            double angleDifference = num - secondAngle;
             CommonEnums.EArc3PDirection direction = CommonEnums.EArc3PDirection.kCCW;
-            if (num3 is < 0.0 or > 180.0)
+            if (angleDifference is < 0.0 or > 180.0)
             {
                 direction = CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 0.0)
             {
-                direction = (num3 < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                direction = (angleDifference < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
-            if (num == 90.0 && num3 < -180.0)
+            if (num == 90.0 && angleDifference < -180.0)
             {
                 direction = CommonEnums.EArc3PDirection.kCCW;
             }

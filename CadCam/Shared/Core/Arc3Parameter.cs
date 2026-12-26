@@ -54,8 +54,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             get
             {
-                double value6 = StartAngle + (SweepAngle / 2.0);
-                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(value6));
+                double middleAngle = StartAngle + (SweepAngle / 2.0);
+                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(middleAngle));
             }
         }
 
@@ -178,14 +178,14 @@ namespace SteelsFab.CadCam.Shared.Core
         public bool IsPointsInLine()
         {
             double num = LineHelper.LineSlope(P1, P2);
-            double num2 = LineHelper.LineSlope(P1, P3);
-            return num == num2;
+            double closingSlope = LineHelper.LineSlope(P1, P3);
+            return num == closingSlope;
         }
 
         public void UpdateCenterNodeFromAngles()
         {
-            double value6 = StartAngle + (SweepAngle / 2.0);
-            mP2 = CircleHelper.PointOnCircle(mCenterPoint, mRadius, ConversionHelper.DegressToRadians(value6));
+            double middleAngle = StartAngle + (SweepAngle / 2.0);
+            mP2 = CircleHelper.PointOnCircle(mCenterPoint, mRadius, ConversionHelper.DegressToRadians(middleAngle));
         }
 
         private void UpdateArcFrom3Points()

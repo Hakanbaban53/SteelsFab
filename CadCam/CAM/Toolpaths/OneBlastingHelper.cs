@@ -235,15 +235,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 UnitPoint unitPoint = intersection;
                 if (ShapeHelper.IsObjectsConnected(firstCurve, secondCurve))
                 {
-                    double value6 = 0.01;
+                    double distanceTolerance = 0.01;
                     UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(firstCurve, secondCurve, CommonConstants.CamCorrectCountourTolerance);
                     if (connectionPoint != UnitPoint.Empty)
                     {
-                        if (intersection.EqualsInPrecision(connectionPoint, value6) && !secondUnitPoint.EqualsInPrecision(connectionPoint, value6))
+                        if (intersection.EqualsInPrecision(connectionPoint, distanceTolerance) && !secondUnitPoint.EqualsInPrecision(connectionPoint, distanceTolerance))
                         {
                             unitPoint = secondUnitPoint;
                         }
-                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, value6) && !intersection.EqualsInPrecision(connectionPoint, value6))
+                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, distanceTolerance) && !intersection.EqualsInPrecision(connectionPoint, distanceTolerance))
                         {
                             unitPoint = intersection;
                         }

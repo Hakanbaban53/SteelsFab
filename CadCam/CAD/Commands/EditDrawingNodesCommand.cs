@@ -471,7 +471,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 node.DrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
             }
 
-            UpdateGuideLine(bool3: false, MousePoint);
+            UpdateGuideLine(isTemporary: false, MousePoint);
             CurrentCanvas.SetStatusBarMessage(drawing.GetInfoAsString());
             CurrentCanvas.DoInvalidate();
         }

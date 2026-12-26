@@ -67,7 +67,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             get
             {
-                StoredCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
+                StoredCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(isAutomatic: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 return StoredCutEdgeNotCutEdgeInfo;
             }
 

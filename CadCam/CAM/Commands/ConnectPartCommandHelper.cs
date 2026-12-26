@@ -1291,7 +1291,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         internal static List<CloseShapeTool> GetCloseShapes(List<IDrawObject> drawObjects)
         {
-            return CloseShapeTool.GetClosedShape(drawObjects, 0.1, bool0: true, bool1: true);
+            return CloseShapeTool.GetClosedShape(drawObjects, 0.1, keepOpenShapes: true, keepOriginals: true);
         }
 
         public static void SetOuterCloseShapeDirection(ref CAMShapeTool camshapeTool0)
@@ -1473,7 +1473,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static List<CAMShapeTool> CreateParts(List<IDrawObject> drawObjects)
         {
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(drawObjects, Configuration.GetConfiguration().ToleranceValue, bool0: false, bool1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(drawObjects, Configuration.GetConfiguration().ToleranceValue, keepOpenShapes: false, keepOriginals: false);
             if (closedShape.Count == 0)
             {
                 return [];

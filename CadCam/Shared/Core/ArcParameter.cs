@@ -100,8 +100,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             get
             {
-                double value6 = StartAngle + (SweepAngle / 2.0);
-                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(value6));
+                double middleAngle = StartAngle + (SweepAngle / 2.0);
+                return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(middleAngle));
             }
         }
 
@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double num = ConversionHelper.DegressToRadians(0.0);
             double angle = StartAngle;
-            double num2 = EndAngle;
+            double endAngle = EndAngle;
             switch (pointToChange)
             {
                 case 1:
@@ -205,25 +205,25 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         angle = 360.0;
                     }
-                    if ((int)num2 == 0)
+                    if ((int)endAngle == 0)
                     {
-                        num2 = 360.0;
+                        endAngle = 360.0;
                     }
                     mRadius = PointHelper.Distance(CenterPoint, point);
                     mStartPoint = AnglePoint(angle);
-                    mEndPoint = AnglePoint(num2);
+                    mEndPoint = AnglePoint(endAngle);
                     SetDirty(isDirty: true);
                     break;
                 case 2:
                     angle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
-                    if (num2 == 0.0)
+                    if (endAngle == 0.0)
                     {
-                        num2 = 360.0;
+                        endAngle = 360.0;
                     }
                     mStartPoint = AnglePoint(angle);
-                    mEndPoint = AnglePoint(num2);
+                    mEndPoint = AnglePoint(endAngle);
                     mStartAngle = angle;
-                    mEndAngle = num2;
+                    mEndAngle = endAngle;
                     SetDirty(isDirty: true);
                     break;
                 case 3:
@@ -356,18 +356,18 @@ namespace SteelsFab.CadCam.Shared.Core
             StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(mCenterPoint, m_p1, 0.0));
             EndAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(mCenterPoint, m_p3, 0.0));
             double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p3, 0.0));
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
-            double num3 = num - num2;
+            double secondAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
+            double angleDifference = num - secondAngle;
             CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
-            if (num3 is < 0.0 or > 180.0)
+            if (angleDifference is < 0.0 or > 180.0)
             {
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
             }
             if (num == 0.0)
             {
-                eArc3PDirection = (num3 < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                eArc3PDirection = (angleDifference < -180.0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
-            if (num == 90.0 && num3 < -180.0)
+            if (num == 90.0 && angleDifference < -180.0)
             {
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
             }

@@ -877,7 +877,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 foreach (CommonCutType commonCutType in CreateCommonCutCandidates(cAMShapeTool, drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.")))
                 {
                     CAMShapeTool? modifiedShape = commonCutType.RequireModifiedShape();
-                    CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
+                    CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, keepOpenShapes: false, keepOriginals: false).FirstOrDefault();
                     if (closeShapeTool == null)
                     {
                         continue;
@@ -990,7 +990,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     foreach (CAMShapeTool otherCamShape in otherCamShapes)
                     {
                         CAMShapeTool cAMShapeTool = otherCamShape;
-                        CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
+                        CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, keepOpenShapes: false, keepOriginals: false).FirstOrDefault();
                         if (closeShapeTool != null)
                         {
                             cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool;
@@ -1092,7 +1092,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 foreach (CommonCutType commonCutType in CreateCommonCutCandidates(camShape, item))
                 {
                     CAMShapeTool? modifiedShape = commonCutType.RequireModifiedShape();
-                    CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
+                    CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, keepOpenShapes: false, keepOriginals: false).FirstOrDefault();
                     if (closeShapeTool == null)
                     {
                         continue;

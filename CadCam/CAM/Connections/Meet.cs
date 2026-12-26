@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             if (thirdDrawObjects != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(thirdDrawObjects, bool0: true);
-                                return CloseShapeTool.CreateCloseShapeFromShapes(thirdDrawObjects, bool0: false)
+                                return CloseShapeTool.CreateCloseShapeFromShapes(thirdDrawObjects, isSilent: false)
                                     ?? throw new InvalidOperationException("A met contour must contain drawing objects.");
                             }
                         }
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             if (fourthDrawObjects != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(fourthDrawObjects, bool0: true);
-                                return CloseShapeTool.CreateCloseShapeFromShapes(fourthDrawObjects, bool0: false)
+                                return CloseShapeTool.CreateCloseShapeFromShapes(fourthDrawObjects, isSilent: false)
                                     ?? throw new InvalidOperationException("A met contour must contain drawing objects.");
                             }
                         }

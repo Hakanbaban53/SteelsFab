@@ -283,7 +283,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (drawObject is CloseShapeTool closeShapeTool)
             {
                 bool isInsideOffset = closeShapeTool.IsPointOnOrInside(sidePoint);
-                return closeShapeTool.Offset(offsetBy, isInsideOffset, bool1: true);
+                return closeShapeTool.Offset(offsetBy, isInsideOffset, keepSource: true);
             }
             List<IDrawObject> list = [drawObject];
             if (CloseShapeTool.GetClosedShapes(list).FirstOrDefault() is not CloseShapeTool closeShape)

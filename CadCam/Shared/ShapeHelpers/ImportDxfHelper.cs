@@ -103,7 +103,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static List<CAMShapeTool> GetCamShapes(List<IDrawObject> drawObjects)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(drawObjects, configuration.ToleranceValue, bool0: false, bool1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(drawObjects, configuration.ToleranceValue, keepOpenShapes: false, keepOriginals: false);
             if (closedShape.Count == 0)
             {
                 return [];
@@ -660,7 +660,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             foreach (PossibleCloseShape possibleCloseShape in possibleCloseShapes)
             {
                 List<IDrawObject> thirdDrawObjects = [.. possibleCloseShape.AllObjects.Distinct()];
-                CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(thirdDrawObjects, 0.5, bool0: false, bool1: false, bool2: false).FirstOrDefault();
+                CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(thirdDrawObjects, 0.5, keepOpenShapes: false, keepOriginals: false, convertCurves: false).FirstOrDefault();
                 if (closeShapeTool != null)
                 {
                     closeShapes.Add(closeShapeTool);

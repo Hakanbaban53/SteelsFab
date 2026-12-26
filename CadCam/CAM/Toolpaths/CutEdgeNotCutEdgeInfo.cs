@@ -5,11 +5,11 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.CAM.Toolpaths
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class CutEdgeNotCutEdgeInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
+    internal class CutEdgeNotCutEdgeInfo(bool isAutomatic, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
     {
         [ProtoMember(1)]
         [LegacyName("_IsAppliedAutomatically")]
-        public bool IsAppliedAutomatically { get; private set; } = bool0;
+        public bool IsAppliedAutomatically { get; private set; } = isAutomatic;
 
         [ProtoMember(2)]
         [LegacyName("_Mode")]

@@ -443,7 +443,7 @@ namespace SteelsFab.CadCam.Shared.Core
         private static List<CloseShapeTool> CreateContours(List<List<QuadrantDrawingObject>> contours)
         {
             return [.. contours.AsParallel().AsOrdered()
-                .Select(contour => CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, Shapes(contour)))
+                .Select(contour => CloseShapeTool.CreateCloseShapeFromShapes(isSilent: false, Shapes(contour)))
                 .OfType<CloseShapeTool>()];
         }
 

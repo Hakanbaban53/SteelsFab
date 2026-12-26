@@ -618,7 +618,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             {
                                 drawObject3.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                             });
-                            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: true, drawObjects)
+                            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(isSilent: true, drawObjects)
                                 ?? throw new LeadPointFailedException();
                             closeShapeTool.IsOuterShape = closeShape.IsOuterShape;
                             fourthLeadPoint = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, closeShape, closeShape, configurationSettings, ignoreIntersection: true, camShapes, cutEdgeLeadPoint);

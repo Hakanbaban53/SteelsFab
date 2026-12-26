@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             totalAngle += angle;
             if (IsRotateWithMouse)
             {
-                UpdateGuideLine(bool3: false, MousePoint);
+                UpdateGuideLine(isTemporary: false, MousePoint);
             }
             CurrentCanvas.DoInvalidate();
         }

@@ -412,7 +412,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             CloseShapeTool closeShapeTool = larger.CAMShapeParam.ClosedShapeInnerObjects[holeIndex];
                             if (closeShapeTool.OffsettedInner == null)
                             {
-                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(halfSpacing, bool0: true);
+                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(halfSpacing, skipCache: true);
                                 BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: true);
                             }
                             (closeShapeTool.OffsettedInner ?? throw new UnreachableException("OffsettedInner has no value.")).UpdateMeasurementsAndLocation();

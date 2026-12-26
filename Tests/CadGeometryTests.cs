@@ -1959,9 +1959,9 @@ namespace SteelsFab.Tests
             CloseShapeTool second = CollisionRectangle(25, 0, 10, 10);
 
             Assert.Equal(IntersectionDetectionHelper.IntersectionResult.NoIntersection,
-                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: false, checkBothSideShapes: false, bool4: false));
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, checkMovingBothSides: false, movingHasBottomBevel: false, checkBothSideShapes: false, fixedHasBottomBevel: false));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: true, checkBothSideShapes: false, bool4: false));
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, checkMovingBothSides: false, movingHasBottomBevel: true, checkBothSideShapes: false, fixedHasBottomBevel: false));
         }
 
         [Fact]

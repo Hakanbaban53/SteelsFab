@@ -260,12 +260,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static double GetDimensionTextSize()
         {
-            double value6 = 10.0 * CommonConstants.MMScan;
+            double textHeight = 10.0 * CommonConstants.MMScan;
             if (!ApplicationInfo.IsCad() && Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
-                value6 = 10.0 * CommonConstants.MMScan;
+                textHeight = 10.0 * CommonConstants.MMScan;
             }
-            return DipHelper.PtToDip(value6);
+            return DipHelper.PtToDip(textHeight);
         }
 
         private static TextParameter? GetDimensionTextParameter(List<IDrawObject>? drawingObjects)

@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             LineTool line4 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint));
             LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
             List<IDrawObject> drawObjects = [line, line4, line3, line5];
-            CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(drawObjects, 0.0, bool0: false, bool1: false).FirstOrDefault();
+            CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(drawObjects, 0.0, keepOpenShapes: false, keepOriginals: false).FirstOrDefault();
             if (searchArea == null)
             {
                 return false;
