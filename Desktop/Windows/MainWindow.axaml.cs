@@ -2134,7 +2134,9 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
             double phoneMaxWidth = Bounds.Height < 420 ? 640 : 690;
-            CommandLayout next = width < phoneMaxWidth ? CommandLayout.Phone : width < 1220 ? CommandLayout.Tablet : CommandLayout.Desktop;
+            // Desktop targets are too small for fingers, so a wide Android screen keeps the tablet layout.
+            bool touchOnly = Application.Current?.ApplicationLifetime is IActivityApplicationLifetime;
+            CommandLayout next = width < phoneMaxWidth ? CommandLayout.Phone : touchOnly || width < 1220 ? CommandLayout.Tablet : CommandLayout.Desktop;
             bool desktop = next == CommandLayout.Desktop;
             bool phone = next == CommandLayout.Phone;
             sideTools.ApplyLayout(desktop, phone, width, Bounds.Height);
