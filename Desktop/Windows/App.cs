@@ -147,6 +147,8 @@ namespace SteelsFab.Desktop.Windows
                 window.Show();
                 if (startup.VerifyStartup)
                 {
+                    // Large drawings are read on a worker thread, so the check waits for the read to end.
+                    await window.InitialDrawingOpened.ConfigureAwait(true);
                     Dispatcher.UIThread.Post(() => window.RequestAnimationFrame(_ =>
                     {
                         bool opened = window.HasOpenedDrawing(path!);
