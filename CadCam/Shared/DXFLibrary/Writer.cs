@@ -40,44 +40,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             using StreamWriter streamWriter = new(stream);
             WriteGroup(new DxfGroup(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
             ArgumentNullException.ThrowIfNull(document);
-            WriteHeader(document.Header, streamWriter);
-            WriteTables(document.Tables, streamWriter);
-            WriteBlocks(document.Blocks, streamWriter);
-            WriteEntities(document.Entities, streamWriter);
+            WriteElement(document.Header, streamWriter);
+            WriteElement(document.Tables, streamWriter);
+            WriteElement(document.Blocks, streamWriter);
+            WriteElement(document.Entities, streamWriter);
             WriteGroup(new DxfGroup(0, "EOF"), streamWriter);
             streamWriter.Close();
-        }
-
-        private static void WriteHeader(Header? header, StreamWriter streamWriter)
-        {
-            if (header != null)
-            {
-                WriteElement(header, streamWriter);
-            }
-        }
-
-        private static void WriteEntities(Entities? entities, StreamWriter streamWriter)
-        {
-            if (entities != null)
-            {
-                WriteElement(entities, streamWriter);
-            }
-        }
-
-        private static void WriteBlocks(Blocks? blocks, StreamWriter streamWriter)
-        {
-            if (blocks != null)
-            {
-                WriteElement(blocks, streamWriter);
-            }
-        }
-
-        private static void WriteTables(Tables? tables, StreamWriter streamWriter)
-        {
-            if (tables != null)
-            {
-                WriteElement(tables, streamWriter);
-            }
         }
 
         private static void WriteElement(Element? element, StreamWriter streamWriter)
