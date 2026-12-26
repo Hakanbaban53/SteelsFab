@@ -79,13 +79,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             switch (MApplyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    Method2(wPFCamCanvas, leadPoint);
+                    ConvertOne(wPFCamCanvas, leadPoint);
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    Method4(wPFCamCanvas, leadPoint, bool_3: true);
+                    ConvertOnIdenticalParts(wPFCamCanvas, leadPoint, samePositionOnly: true);
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    Method4(wPFCamCanvas, leadPoint, bool_3: false);
+                    ConvertOnIdenticalParts(wPFCamCanvas, leadPoint, samePositionOnly: false);
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
                 default:
@@ -95,15 +95,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        private void Method2(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint)
+        private void ConvertOne(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint)
         {
             if (selectedLeadPoint.LeadObject is not { } geometry)
             {
                 return;
             }
 
-            bool flag;
-            CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
+            bool converted;
+            CommonEnums.CheckLeadPointValidation validation = (!selectedLeadPoint.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
             if (selectedLeadPoint.OriginalLeadPoint is BevelCloseShapeLeadPoint)
             {
                 if (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
@@ -112,15 +112,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint, bevelLeadPoint, geometry, !selectedLeadPoint.IsLeadOutSelected);
-                flag = LeadStrategyHelper.TryApplyLeadBevels(bevelLeadPoint);
-                if (!LeadHelper.AreLeadPointsInsideSheet(bevelLeadPoint, checkLeadPointValidation_))
+                converted = LeadStrategyHelper.TryApplyLeadBevels(bevelLeadPoint);
+                if (!LeadHelper.AreLeadPointsInsideSheet(bevelLeadPoint, validation))
                 {
-                    flag = false;
+                    converted = false;
                 }
             }
             else if (selectedLeadPoint.OriginalLeadPoint is LastCutCloseShapeLeadPoint)
             {
-                bool useManualLeadInLeadOutSettings = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
+                bool useManual = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
                 if (selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool
                     || selectedLeadPoint.ChildLeadPoint is not LastCutEdgeLeadPoint lastCutEdgeLeadPoint)
                 {
@@ -128,19 +128,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 BevelCuttingType type = lastCutEdgeLeadPoint.Type;
                 bool isOuterShape = closeShapeTool.IsOuterShape;
-                bool flag2 = false;
+                bool hasTransition = false;
                 if (isOuterShape)
                 {
-                    flag2 = LeadPoint.HasSideAndBevelTransition(closeShapeTool);
+                    hasTransition = LeadPoint.HasSideAndBevelTransition(closeShapeTool);
                 }
-                if (flag2)
+                if (hasTransition)
                 {
-                    IDrawObject idrawObject_ = selectedLeadPoint.IsLeadOutSelected ? lastCutEdgeLeadPoint.DrawObjects.Last() : lastCutEdgeLeadPoint.DrawObjects.First();
-                    flag2 = LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_);
+                    IDrawObject end = selectedLeadPoint.IsLeadOutSelected ? lastCutEdgeLeadPoint.DrawObjects.Last() : lastCutEdgeLeadPoint.DrawObjects.First();
+                    hasTransition = LeadPoint.IsSideAndBevelTransitionApplicable(end);
                 }
-                if (isOuterShape && !flag2 && useManualLeadInLeadOutSettings && type == BevelCuttingType.Side)
+                if (isOuterShape && !hasTransition && useManual && type == BevelCuttingType.Side)
                 {
-                    Method3(camCanvas, selectedLeadPoint);
+                    ConvertWithManualSettings(camCanvas, selectedLeadPoint);
                     return;
                 }
                 if (selectedLeadPoint.LeadPoint is not LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
@@ -148,33 +148,33 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, geometry, !selectedLeadPoint.IsLeadOutSelected);
-                flag = LeadStrategyHelper.TryApplyLeadBevels(lastCutEdgeLeadPoint);
-                if (!LeadHelper.AreLeadPointsInsideSheet(lastCutEdgeLeadPoint, checkLeadPointValidation_))
+                converted = LeadStrategyHelper.TryApplyLeadBevels(lastCutEdgeLeadPoint);
+                if (!LeadHelper.AreLeadPointsInsideSheet(lastCutEdgeLeadPoint, validation))
                 {
-                    flag = false;
+                    converted = false;
                 }
             }
             else if (selectedLeadPoint.OriginalLeadPoint is MicroJointCloseShapeLeadPoint)
             {
-                bool useManualLeadInLeadOutSettings2 = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
+                bool useManual = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
                 if (selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject is not CloseShapeTool closeShape
                     || selectedLeadPoint.ChildLeadPoint is not MicroJointLeadPoint microJointLeadPoint)
                 {
                     return;
                 }
-                bool flag3 = false;
+                bool hasTransition = false;
                 if (closeShape.IsOuterShape)
                 {
-                    flag3 = LeadPoint.HasSideAndBevelTransition(closeShape);
+                    hasTransition = LeadPoint.HasSideAndBevelTransition(closeShape);
                 }
-                if (flag3)
+                if (hasTransition)
                 {
-                    IDrawObject drawObject = selectedLeadPoint.IsLeadOutSelected ? microJointLeadPoint.DrawObjects.Last() : microJointLeadPoint.DrawObjects.First();
-                    flag3 = LeadPoint.IsSideAndBevelTransitionApplicable(drawObject);
+                    IDrawObject end = selectedLeadPoint.IsLeadOutSelected ? microJointLeadPoint.DrawObjects.Last() : microJointLeadPoint.DrawObjects.First();
+                    hasTransition = LeadPoint.IsSideAndBevelTransitionApplicable(end);
                 }
-                if (!flag3 && useManualLeadInLeadOutSettings2)
+                if (!hasTransition && useManual)
                 {
-                    Method3(camCanvas, selectedLeadPoint);
+                    ConvertWithManualSettings(camCanvas, selectedLeadPoint);
                     return;
                 }
                 if (selectedLeadPoint.LeadPoint is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
@@ -182,10 +182,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertMicroJointLead(microJointCloseShapeLeadPoint, microJointLeadPoint, geometry, !selectedLeadPoint.IsLeadOutSelected);
-                flag = LeadStrategyHelper.TryApplyLeadBevels(microJointLeadPoint);
-                if (!LeadHelper.AreLeadPointsInsideSheet(microJointLeadPoint, checkLeadPointValidation_))
+                converted = LeadStrategyHelper.TryApplyLeadBevels(microJointLeadPoint);
+                if (!LeadHelper.AreLeadPointsInsideSheet(microJointLeadPoint, validation))
                 {
-                    flag = false;
+                    converted = false;
                 }
             }
             else if (selectedLeadPoint.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
@@ -195,60 +195,60 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                bool useManualLeadInLeadOutSettings3 = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
+                bool useManual = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
                 _ = selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject;
-                if (useManualLeadInLeadOutSettings3)
+                if (useManual)
                 {
-                    Method3(camCanvas, selectedLeadPoint);
+                    ConvertWithManualSettings(camCanvas, selectedLeadPoint);
                     return;
                 }
                 _ = LeadConversionHelper.ConvertCutEdgeNotCutEdgeLead(cutEdgeCloseShapeLeadPoint, cutEdgeLeadPoint, geometry, !selectedLeadPoint.IsLeadOutSelected);
-                flag = LeadStrategyHelper.TryApplyLeadBevels(cutEdgeLeadPoint);
-                if (!LeadHelper.AreLeadPointsInsideSheet(cutEdgeLeadPoint, checkLeadPointValidation_))
+                converted = LeadStrategyHelper.TryApplyLeadBevels(cutEdgeLeadPoint);
+                if (!LeadHelper.AreLeadPointsInsideSheet(cutEdgeLeadPoint, validation))
                 {
-                    flag = false;
+                    converted = false;
                 }
             }
             else
             {
-                bool useManualLeadInLeadOutSettings4 = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
-                CloseShapeTool closeShapeTool_ = selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
-                bool flag4 = false;
+                bool useManual = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
+                CloseShapeTool outline = selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
+                bool hasTransition = false;
                 if (selectedLeadPoint.OriginalLeadPoint is OuterCloseShapeLeadPoint)
                 {
-                    flag4 = LeadPoint.HasSideAndBevelTransition(closeShapeTool_);
+                    hasTransition = LeadPoint.HasSideAndBevelTransition(outline);
                 }
-                if (flag4)
+                if (hasTransition)
                 {
-                    IDrawObject otherDrawObject = selectedLeadPoint.IsLeadOutSelected ? selectedLeadPoint.LeadPoint.DrawObjects.Last() : selectedLeadPoint.LeadPoint.DrawObjects.First();
-                    flag4 = LeadPoint.IsSideAndBevelTransitionApplicable(otherDrawObject);
+                    IDrawObject end = selectedLeadPoint.IsLeadOutSelected ? selectedLeadPoint.LeadPoint.DrawObjects.Last() : selectedLeadPoint.LeadPoint.DrawObjects.First();
+                    hasTransition = LeadPoint.IsSideAndBevelTransitionApplicable(end);
                 }
-                if (!flag4 && useManualLeadInLeadOutSettings4)
+                if (!hasTransition && useManual)
                 {
-                    Method3(camCanvas, selectedLeadPoint);
+                    ConvertWithManualSettings(camCanvas, selectedLeadPoint);
                     return;
                 }
                 _ = LeadConversionHelper.ConvertLead(selectedLeadPoint.LeadPoint, geometry, !selectedLeadPoint.IsLeadOutSelected);
-                flag = LeadStrategyHelper.TryApplyLeadBevels(selectedLeadPoint.LeadPoint);
-                if (!LeadHelper.AreLeadPointsInsideSheet(selectedLeadPoint.LeadPoint, checkLeadPointValidation_))
+                converted = LeadStrategyHelper.TryApplyLeadBevels(selectedLeadPoint.LeadPoint);
+                if (!LeadHelper.AreLeadPointsInsideSheet(selectedLeadPoint.LeadPoint, validation))
                 {
-                    flag = false;
+                    converted = false;
                 }
             }
-            if (!flag)
+            if (!converted)
             {
                 return;
             }
-            bool flag5;
-            if (!(flag5 = Method6(selectedLeadPoint)))
+            bool clear;
+            if (!(clear = IsClearOfOtherParts(selectedLeadPoint)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (LeadPartCheckState.bool_3)
                 {
-                    flag5 = true;
+                    clear = true;
                 }
             }
-            if (!flag5)
+            if (!clear)
             {
                 if (selectedLeadPoint.OriginalLeadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
@@ -259,7 +259,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadHelper.ReplaceSelectedLeadPoint(camCanvas, camCanvas.ToolPath, selectedLeadPoint);
         }
 
-        private void Method3(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint)
+        private void ConvertWithManualSettings(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint)
         {
             if (selectedLeadPoint.LeadObject is not { } geometry)
             {
@@ -273,57 +273,57 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 leadPoint = selectedLeadPoint.RequireChildLeadPoint();
             }
-            bool flag = leadPoint.IsModified;
-            CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
-            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, camCanvas.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
+            bool keepModified = leadPoint.IsModified;
+            CommonEnums.CheckLeadPointValidation validation = (!selectedLeadPoint.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
+            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, camCanvas.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint.IsLeadOutSelected, closeShapeTool.IsOuterShape, keepModified))
             {
                 return;
             }
-            bool flag2;
-            if (!(flag2 = Method6(selectedLeadPoint)))
+            bool clear;
+            if (!(clear = IsClearOfOtherParts(selectedLeadPoint)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (LeadPartCheckState.bool_3)
                 {
-                    flag2 = true;
+                    clear = true;
                 }
             }
-            if (!flag2 && leadPoint is CutEdgeNotCutEdgeLeadPoint)
+            if (!clear && leadPoint is CutEdgeNotCutEdgeLeadPoint)
             {
                 LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
-                flag2 = true;
+                clear = true;
             }
-            if (flag2)
+            if (clear)
             {
-                if (LeadHelper.AreLeadPointsInsideSheet(leadPoint, checkLeadPointValidation_))
+                if (LeadHelper.AreLeadPointsInsideSheet(leadPoint, validation))
                 {
                     LeadHelper.ReplaceSelectedLeadPoint(camCanvas, camCanvas.ToolPath, selectedLeadPoint);
                 }
                 return;
             }
-            if (flag)
+            if (keepModified)
             {
-                flag = false;
+                keepModified = false;
                 if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, camCanvas.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint.IsLeadOutSelected, closeShapeTool.IsOuterShape, bool2: false))
                 {
                     return;
                 }
-                if (!(flag2 = Method6(selectedLeadPoint)))
+                if (!(clear = IsClearOfOtherParts(selectedLeadPoint)))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                     if (LeadPartCheckState.bool_3)
                     {
-                        flag2 = true;
+                        clear = true;
                     }
                 }
-                if (!flag2 && leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+                if (!clear && leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
                     LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
-                    flag2 = true;
+                    clear = true;
                 }
-                if (flag2)
+                if (clear)
                 {
-                    if (LeadHelper.AreLeadPointsInsideSheet(leadPoint, checkLeadPointValidation_))
+                    if (LeadHelper.AreLeadPointsInsideSheet(leadPoint, validation))
                     {
                         LeadHelper.ReplaceSelectedLeadPoint(camCanvas, camCanvas.ToolPath, selectedLeadPoint);
                     }
@@ -331,48 +331,48 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             LeadSettings defaultLeadSettings = camCanvas.ConfigurationSettings.AlternativeLeadSettings;
-            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, defaultLeadSettings, !selectedLeadPoint.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
+            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, defaultLeadSettings, !selectedLeadPoint.IsLeadOutSelected, closeShapeTool.IsOuterShape, keepModified))
             {
                 return;
             }
-            if (!(flag2 = Method6(selectedLeadPoint)))
+            if (!(clear = IsClearOfOtherParts(selectedLeadPoint)))
             {
                 _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                 if (LeadPartCheckState.bool_3)
                 {
-                    flag2 = true;
+                    clear = true;
                 }
             }
-            if (!flag2 && leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+            if (!clear && leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
                 LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
-                flag2 = true;
+                clear = true;
             }
-            if (flag2 && LeadHelper.AreLeadPointsInsideSheet(leadPoint, checkLeadPointValidation_))
+            if (clear && LeadHelper.AreLeadPointsInsideSheet(leadPoint, validation))
             {
                 LeadHelper.ReplaceSelectedLeadPoint(camCanvas, camCanvas.ToolPath, selectedLeadPoint);
             }
         }
 
-        private void Method4(CamCanvas camCanvas, SelectedLeadPoint leadPoint, bool bool_3)
+        private void ConvertOnIdenticalParts(CamCanvas camCanvas, SelectedLeadPoint leadPoint, bool samePositionOnly)
         {
-            Method2(camCanvas, leadPoint);
+            ConvertOne(camCanvas, leadPoint);
             ToolPath toolPath = camCanvas.ToolPath;
             CAMShapeTool camShape = leadPoint.OriginalLeadPoint.RequireCamShape();
             CloseShapeTool closeShapeTool = leadPoint.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
-            List<CloseShapeTool>? list_ = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, leadPoint.Type);
-            Method5(camCanvas, toolPath, list_, leadPoint);
+            List<CloseShapeTool>? contours = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, leadPoint.Type);
+            ConvertInnerContours(camCanvas, toolPath, contours, leadPoint);
             foreach (LeadPoint item in toolPath.ToList())
             {
                 if (item is OriginLeadPoint || item is RemnantLeadPoint || leadPoint.Type != item.Type || LeadHelper.GetLeadPointType(leadPoint.OriginalLeadPoint) != LeadHelper.GetLeadPointType(item) || (item.RequireCamShape().UniqueID != camShape.UniqueID && item.RequireCamShape().Id != camShape.Id && Convert.ToString(item.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camShape.Data, CultureInfo.CurrentCulture)) || camShape == item.CamShape)
                 {
                     continue;
                 }
-                if (bool_3)
+                if (samePositionOnly)
                 {
-                    double double_ = item.RequireCamShape().RotationAngle % 360.0;
-                    double double_2 = camShape.RotationAngle % 360.0;
-                    if (!double_.EqualsInPrecision(double_2, 1.0))
+                    double itemAngle = item.RequireCamShape().RotationAngle % 360.0;
+                    double angle = camShape.RotationAngle % 360.0;
+                    if (!itemAngle.EqualsInPrecision(angle, 1.0))
                     {
                         continue;
                     }
@@ -383,17 +383,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(leadPoint, item, toolPath, camCanvas);
                     if (selectedLeadPoint != null)
                     {
-                        Method2(camCanvas, selectedLeadPoint);
-                        List<CloseShapeTool>? closeShapes = ShapeHelper.ApplyRotationToInnerContours(item.RequireCamShape(), list_, leadPoint.Type);
-                        Method5(camCanvas, toolPath, closeShapes, leadPoint);
+                        ConvertOne(camCanvas, selectedLeadPoint);
+                        List<CloseShapeTool>? closeShapes = ShapeHelper.ApplyRotationToInnerContours(item.RequireCamShape(), contours, leadPoint.Type);
+                        ConvertInnerContours(camCanvas, toolPath, closeShapes, leadPoint);
                         ShapeHelper.ResetRotationAngles(closeShapes);
                     }
                 }
             }
-            ShapeHelper.ResetRotationAngles(list_);
+            ShapeHelper.ResetRotationAngles(contours);
         }
 
-        private void Method5(CamCanvas camCanvas, ToolPath toolPath, List<CloseShapeTool>? closeShapes, SelectedLeadPoint selectedLeadPoint_0)
+        private void ConvertInnerContours(CamCanvas camCanvas, ToolPath toolPath, List<CloseShapeTool>? closeShapes, SelectedLeadPoint source)
         {
             if (closeShapes == null || closeShapes.Count == 0)
             {
@@ -401,43 +401,43 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (CloseShapeTool item in closeShapes)
             {
-                LeadPoint? leadPoint = toolPath.FindLeadPointByCloseShapeID(item.Id, selectedLeadPoint_0.Type);
-                if (leadPoint != null && LeadHelper.GetLeadPointType(selectedLeadPoint_0.OriginalLeadPoint) == LeadHelper.GetLeadPointType(leadPoint))
+                LeadPoint? leadPoint = toolPath.FindLeadPointByCloseShapeID(item.Id, source.Type);
+                if (leadPoint != null && LeadHelper.GetLeadPointType(source.OriginalLeadPoint) == LeadHelper.GetLeadPointType(leadPoint))
                 {
-                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, leadPoint, toolPath, camCanvas);
+                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(source, leadPoint, toolPath, camCanvas);
                     if (selectedLeadPoint != null)
                     {
-                        Method2(camCanvas, selectedLeadPoint);
+                        ConvertOne(camCanvas, selectedLeadPoint);
                     }
                 }
             }
         }
 
-        private bool Method6(SelectedLeadPoint selectedLeadPoint)
+        private bool IsClearOfOtherParts(SelectedLeadPoint selectedLeadPoint)
         {
             if (selectedLeadPoint.OriginalLeadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
-                bool flag;
-                if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint.OriginalSideCloseShape)))
+                bool isBeveled;
+                if (!(isBeveled = BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint.OriginalSideCloseShape)))
                 {
-                    flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint.OriginalSideCloseShape, selectedLeadPoint.Type);
+                    isBeveled = BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint.OriginalSideCloseShape, selectedLeadPoint.Type);
                 }
-                if (!flag)
+                if (!isBeveled)
                 {
-                    bool bool_ = !bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
+                    bool isInner = !bevelCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
                     LeadPoint childLeadPoint = selectedLeadPoint.RequireChildLeadPoint();
-                    CloseShapeTool? closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(childLeadPoint.DrawObjects);
-                    if (closeShapeTool_ is null)
+                    CloseShapeTool? leadShape = CloseShapeTool.CreateCloseShapeFromShapes(childLeadPoint.DrawObjects);
+                    if (leadShape is null)
                     {
                         return false;
                     }
-                    LeadPoint leadPoint_ = childLeadPoint;
-                    if (Method7(closeShapeTool_, ref leadPoint_, bool_, selectedLeadPoint.IsLeadOutSelected))
+                    LeadPoint checkedLead = childLeadPoint;
+                    if (FitsShape(leadShape, ref checkedLead, isInner, selectedLeadPoint.IsLeadOutSelected))
                     {
-                        List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
-                                                           where camshapeTool_0.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
-                                                           select camshapeTool_0];
-                        return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_, ienumerable_);
+                        List<CAMShapeTool> otherShapes = [.. from CAMShapeTool other in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
+                                                           where other.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
+                                                           select other];
+                        return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(checkedLead, otherShapes);
                     }
                     return false;
                 }
@@ -450,18 +450,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (selectedLeadPoint.OriginalLeadPoint is MicroJointCloseShapeLeadPoint)
             {
                 LeadPoint leadPoint = selectedLeadPoint.RequireChildLeadPoint();
-                bool flag2 = !(selectedLeadPoint.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
+                bool isInner = !(selectedLeadPoint.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
                 CloseShapeTool? closeShapeTool = MicroJointHelper.CreateCloseShapeFromLeadPoints(selectedLeadPoint.LeadPoint as MicroJointCloseShapeLeadPoint, keepMicroJoints: true);
                 if (closeShapeTool == null)
                 {
                     return false;
                 }
-                closeShapeTool.IsOuterShape = !flag2;
-                if (Method7(closeShapeTool, ref leadPoint, flag2, selectedLeadPoint.IsLeadOutSelected))
+                closeShapeTool.IsOuterShape = !isInner;
+                if (FitsShape(closeShapeTool, ref leadPoint, isInner, selectedLeadPoint.IsLeadOutSelected))
                 {
-                    List<CAMShapeTool> camShapes = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
-                                                        where camshapeTool_0.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
-                                                        select camshapeTool_0];
+                    List<CAMShapeTool> camShapes = [.. from CAMShapeTool other in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
+                                                        where other.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
+                                                        select other];
                     return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes);
                 }
                 return false;
@@ -469,50 +469,50 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (selectedLeadPoint.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
                 LeadPoint otherLeadPoint = selectedLeadPoint.RequireChildLeadPoint();
-                bool flag3 = !(selectedLeadPoint.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
+                bool isInner = !(selectedLeadPoint.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
                 CloseShapeTool? closeShape = CutEdgeNotCutEdgeHelper.ToCloseShape(selectedLeadPoint.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint);
                 if (closeShape == null)
                 {
                     return false;
                 }
-                closeShape.IsOuterShape = !flag3;
-                if (Method7(closeShape, ref otherLeadPoint, flag3, selectedLeadPoint.IsLeadOutSelected))
+                closeShape.IsOuterShape = !isInner;
+                if (FitsShape(closeShape, ref otherLeadPoint, isInner, selectedLeadPoint.IsLeadOutSelected))
                 {
-                    List<CAMShapeTool> otherCamShapes = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
-                                                        where camshapeTool_0.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
-                                                        select camshapeTool_0];
+                    List<CAMShapeTool> otherCamShapes = [.. from CAMShapeTool other in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
+                                                        where other.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
+                                                        select other];
                     return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(otherLeadPoint, otherCamShapes);
                 }
                 return false;
             }
-            CloseShapeTool? closeShapeFromShapes = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint.LeadPoint.DrawObjects);
-            if (closeShapeFromShapes is null)
+            CloseShapeTool? wholeShape = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint.LeadPoint.DrawObjects);
+            if (wholeShape is null)
             {
                 return false;
             }
-            bool bool_2 = selectedLeadPoint.LeadPoint is not OuterCloseShapeLeadPoint;
+            bool isInnerLead = selectedLeadPoint.LeadPoint is not OuterCloseShapeLeadPoint;
             LeadPoint thirdLeadPoint = selectedLeadPoint.LeadPoint;
-            if (Method7(closeShapeFromShapes, ref thirdLeadPoint, bool_2, selectedLeadPoint.IsLeadOutSelected))
+            if (FitsShape(wholeShape, ref thirdLeadPoint, isInnerLead, selectedLeadPoint.IsLeadOutSelected))
             {
-                List<CAMShapeTool> thirdCamShapes = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
-                                                    where camshapeTool_0.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
-                                                    select camshapeTool_0];
+                List<CAMShapeTool> thirdCamShapes = [.. from CAMShapeTool other in CurrentCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()
+                                                    where other.UniqueID != selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID
+                                                    select other];
                 return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(selectedLeadPoint.LeadPoint, thirdCamShapes);
             }
             return false;
         }
 
-        private static bool Method7(CloseShapeTool closeShape, ref LeadPoint leadPoint, bool bool_3, bool isLeadOutSelected)
+        private static bool FitsShape(CloseShapeTool closeShape, ref LeadPoint leadPoint, bool isInner, bool isLeadOutSelected)
         {
             _ = Configuration.GetConfiguration().DefaultLeadSettings;
-            bool flag = leadPoint.LeadOutLength > 0.0;
-            bool flag2 = leadPoint.LeadInLength > 0.0;
-            bool flag3 = leadPoint.LeadOutLength > 0.0;
-            bool flag4 = leadPoint.LeadInLength > 0.0;
+            bool hasLeadOut = leadPoint.LeadOutLength > 0.0;
+            bool hasLeadIn = leadPoint.LeadInLength > 0.0;
+            bool hasLeadOutInner = leadPoint.LeadOutLength > 0.0;
+            bool hasLeadInInner = leadPoint.LeadInLength > 0.0;
             bool isLeadPointValid;
-            if (bool_3)
+            if (isInner)
             {
-                if (flag2)
+                if (hasLeadIn)
                 {
                     if (!(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead)))
                     {
@@ -523,14 +523,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     isLeadPointValid = true;
                 }
-                if (isLeadPointValid && flag && !(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead)))
+                if (isLeadPointValid && hasLeadOut && !(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead)))
                 {
                     return false;
                 }
             }
             else
             {
-                if (flag4)
+                if (hasLeadInInner)
                 {
                     if (!(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead)))
                     {
@@ -541,7 +541,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     isLeadPointValid = true;
                 }
-                if (isLeadPointValid && flag3 && !(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead)))
+                if (isLeadPointValid && hasLeadOutInner && !(isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead)))
                 {
                     return false;
                 }
