@@ -514,6 +514,54 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
+        /// <summary>
+        /// Gives the merged shape the connection history of both parts and records the new connection.
+        /// </summary>
+        protected static void AttachConnectionData(CAMShapeTool merged, ConnectionData connection, CAMShapeTool first, CAMShapeTool second, int connectionIndex)
+        {
+            ConnectionDataContainer? firstHistory = first.CAMShapeParam.ConnectionDataContainer;
+            ConnectionDataContainer? secondHistory = second.CAMShapeParam.ConnectionDataContainer;
+            if (!firstHistory.IsNullOrEmpty())
+            {
+                merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. firstHistory.ConnectionsList]);
+            }
+            if (!secondHistory.IsNullOrEmpty())
+            {
+                if (merged.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+                {
+                    merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. secondHistory.ConnectionsList]);
+                }
+                else
+                {
+                    merged.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. secondHistory.ConnectionsList]);
+                }
+            }
+            connection.ConnectionIndex = connectionIndex;
+            AddParticipants(connection, first);
+            AddParticipants(connection, second);
+            if (merged.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+            {
+                merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([connection]);
+            }
+            else
+            {
+                merged.CAMShapeParam.ConnectionDataContainer.ConnectionsList.Add(connection);
+            }
+        }
+
+        private static void AddParticipants(ConnectionData connection, CAMShapeTool part)
+        {
+            ConnectionDataContainer? history = part.CAMShapeParam.ConnectionDataContainer;
+            if (history.IsNullOrEmpty())
+            {
+                connection.ParticipantCamShapes.Add(part);
+            }
+            else if (history.ConnectionsList.LastOrDefault() is { } last)
+            {
+                connection.ParticipantCamShapes.AddRange(last.ParticipantCamShapes);
+            }
+        }
+
         private static bool IsLineIntersecting(IEnumerable<IDrawObject> drawingObjects, LineParameter lineParameter)
         {
             foreach (IDrawObject edge in drawingObjects)

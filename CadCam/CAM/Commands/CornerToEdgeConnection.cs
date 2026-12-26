@@ -213,61 +213,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 cAMShapeTool.DrawingFillColor = camShape.DrawingFillColor;
-                if (!camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. camShape.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-                }
-                if (!camShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                    {
-                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-                    }
-                    else
-                    {
-                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-                    }
-                }
-                if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    otherConnectionData.ConnectionIndex = connectionIndex;
-                    otherConnectionData.ParticipantCamShapes.Add(camShape);
-                    otherConnectionData.ParticipantCamShapes.Add(camShape2);
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer
-                    {
-                        ConnectionsList = [otherConnectionData]
-                    };
-                }
-                else
-                {
-                    otherConnectionData.ConnectionIndex = connectionIndex;
-                    ConnectionData connectionData = otherConnectionData;
-                    if (camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                    {
-                        otherConnectionData.ParticipantCamShapes.Add(camShape);
-                    }
-                    else
-                    {
-                        ConnectionData? connectionData2 = camShape.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
-                        if (connectionData2 != null)
-                        {
-                            connectionData.ParticipantCamShapes.AddRange(connectionData2.ParticipantCamShapes);
-                        }
-                    }
-                    if (camShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                    {
-                        otherConnectionData.ParticipantCamShapes.Add(camShape2);
-                    }
-                    else
-                    {
-                        ConnectionData? connectionData3 = camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
-                        if (connectionData3 != null)
-                        {
-                            connectionData.ParticipantCamShapes.AddRange(connectionData3.ParticipantCamShapes);
-                        }
-                    }
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.Add(otherConnectionData);
-                }
+                AttachConnectionData(cAMShapeTool, otherConnectionData, camShape, camShape2, connectionIndex);
                 return cAMShapeTool;
             }
             return null;

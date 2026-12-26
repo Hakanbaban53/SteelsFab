@@ -224,61 +224,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             merged.UniqueID = IDrawObject.GenerateNewID("UID");
             merged.DrawingFillColor = strategy.CamShape1.DrawingFillColor;
-            if (!strategy.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-            {
-                merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. strategy.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-            }
-            if (!strategy.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-            {
-                if (merged.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. strategy.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-                }
-                else
-                {
-                    merged.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. strategy.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
-                }
-            }
-            if (merged.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-            {
-                connection.ConnectionIndex = strategy.ConnectionIndex;
-                connection.ParticipantCamShapes.Add(strategy.CamShape1);
-                connection.ParticipantCamShapes.Add(strategy.CamShape2);
-                merged.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer
-                {
-                    ConnectionsList = [connection]
-                };
-            }
-            else
-            {
-                connection.ConnectionIndex = strategy.ConnectionIndex;
-                ConnectionData connectionData = connection;
-                if (strategy.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    connection.ParticipantCamShapes.Add(strategy.CamShape1);
-                }
-                else
-                {
-                    ConnectionData? connectionData2 = strategy.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
-                    if (connectionData2 != null)
-                    {
-                        connectionData.ParticipantCamShapes.AddRange(connectionData2.ParticipantCamShapes);
-                    }
-                }
-                if (strategy.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-                {
-                    connection.ParticipantCamShapes.Add(strategy.CamShape2);
-                }
-                else
-                {
-                    ConnectionData? connectionData3 = strategy.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
-                    if (connectionData3 != null)
-                    {
-                        connectionData.ParticipantCamShapes.AddRange(connectionData3.ParticipantCamShapes);
-                    }
-                }
-                merged.CAMShapeParam.ConnectionDataContainer.ConnectionsList.Add(connection);
-            }
+            AttachConnectionData(merged, connection, strategy.CamShape1, strategy.CamShape2, strategy.ConnectionIndex);
             return merged;
         }
 
