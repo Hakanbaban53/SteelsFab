@@ -18,11 +18,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             int num = 360 / samplePoints;
             for (int i = 0; i < 360; i += num)
             {
-                double num2 = i * (Math.PI / 180.0);
+                double angle = i * (Math.PI / 180.0);
                 UnitPoint item = new()
                 {
-                    X = (Math.Cos(num2) * radius) + x,
-                    Y = (Math.Sin(num2) * radius) + y
+                    X = (Math.Cos(angle) * radius) + x,
+                    Y = (Math.Sin(angle) * radius) + y
                 };
                 list.Add(item);
             }

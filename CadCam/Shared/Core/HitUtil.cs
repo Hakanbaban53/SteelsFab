@@ -349,7 +349,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
                 ArgumentNullException.ThrowIfNull(line);
-                ResolveIntersectionStatus resolveIntersectionStatus = LineHelper.LinesIntersect(line.LineParam.StartPoint, line.LineParam.EndPoint, lineParameter.StartPoint, lineParameter.EndPoint, ref firstUnitPoint, bool0: true, bool1: false, bool2: false);
+                ResolveIntersectionStatus resolveIntersectionStatus = LineHelper.LinesIntersect(line.LineParam.StartPoint, line.LineParam.EndPoint, lineParameter.StartPoint, lineParameter.EndPoint, ref firstUnitPoint, includeEndpoints: true, requireOnFirst: false, requireOnSecond: false);
                 switch (resolveIntersectionStatus)
                 {
                     case ResolveIntersectionStatus.IsIntersecting:

@@ -334,12 +334,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public readonly bool IsConnected(UnitPoint unitPoint, double tolerance)
         {
-            return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= tolerance;
+            return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, isRounded: true) <= tolerance;
         }
 
         public readonly bool IsConnected(UnitPoint unitPoint, double arrangeTolerance, ref double distance)
         {
-            distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true);
+            distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, isRounded: true);
             return distance <= arrangeTolerance;
         }
 

@@ -456,7 +456,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     num += tolerance;
                 }
-                UnitPoint unitPoint = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, num, curveBisectorAngle, bool0: true);
+                UnitPoint unitPoint = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, num, curveBisectorAngle, isDegrees: true);
                 return !closeShape.IsPointInside(unitPoint);
             }
             return false;
@@ -482,7 +482,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     num += tolerance;
                 }
-                UnitPoint unitPoint = CircleHelper.PointOnCircle(arcTool0.ArcParam.CenterPoint, num, arcBisectorAngle, bool0: true);
+                UnitPoint unitPoint = CircleHelper.PointOnCircle(arcTool0.ArcParam.CenterPoint, num, arcBisectorAngle, isDegrees: true);
                 return !closeShape.IsPointInside(unitPoint);
             }
             return false;
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             double length = lineLength / 2.0;
             ArgumentNullException.ThrowIfNull(curve);
-            UnitPoint start = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, angle, bool0: true);
+            UnitPoint start = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, angle, isDegrees: true);
             UnitPoint p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle + 90.0), length, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle - 90.0), length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));

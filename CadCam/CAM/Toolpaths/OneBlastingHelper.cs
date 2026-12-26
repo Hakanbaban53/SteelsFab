@@ -180,7 +180,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 return false;
             }
-            UnitPoint corner = LineHelper.LinesIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, bool0: true, bool1: true);
+            UnitPoint corner = LineHelper.LinesIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (corner == UnitPoint.Empty)
             {
                 return false;
@@ -281,7 +281,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 LineTool? lineTool = first as LineTool;
                 LineTool? line = second as LineTool;
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, line.LineParam.EndPoint, bool0: false, bool1: false);
+                UnitPoint unitPoint = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, line.LineParam.EndPoint, isFirstSegmentOnly: false, isSecondSegmentOnly: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
                     return status;
@@ -621,7 +621,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 LineTool? neighbourLine = ShapeHelper.CloneDrawingObjectWithSameId(neighbour) as LineTool;
                 ShapeHelper.OrderShape(original, line);
-                UnitPoint corner = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, (neighbourLine ?? throw new UnreachableException("neighbourLine has no value.")).LineParam.StartPoint, neighbourLine.LineParam.EndPoint, bool0: true, bool1: false);
+                UnitPoint corner = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, (neighbourLine ?? throw new UnreachableException("neighbourLine has no value.")).LineParam.StartPoint, neighbourLine.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: false);
                 if (corner == UnitPoint.Empty)
                 {
                     return false;

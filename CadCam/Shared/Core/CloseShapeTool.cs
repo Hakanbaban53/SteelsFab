@@ -755,7 +755,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             if (LineHelper.IsPointInLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, arrangeTolerance))
                             {
                                 lineAngle = ConversionHelper.RadiansToDegrees(lineTool.LineParam.Angle);
-                                return LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, bool0: false);
+                                return LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, isUnbounded: false);
                             }
                             continue;
                         }
@@ -790,7 +790,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 if (LineHelper.IsPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, arrangeTolerance))
                                 {
                                     lineAngle = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint);
-                                    return LineHelper.NearestPointOnLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, bool0: false);
+                                    return LineHelper.NearestPointOnLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, isUnbounded: false);
                                 }
                             }
                             continue;
@@ -804,7 +804,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (LineHelper.IsPointInLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, arrangeTolerance))
                     {
                         lineAngle = LineHelper.LineAngle(polylinePoints2[k], polylinePoints2[k + 1]);
-                        return LineHelper.NearestPointOnLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, bool0: false);
+                        return LineHelper.NearestPointOnLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, isUnbounded: false);
                     }
                 }
             }
@@ -1501,7 +1501,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             continue;
                         }
-                        double distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, item.PointOfObject.XWhole, item.PointOfObject.YWhole, bool0: true);
+                        double distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, item.PointOfObject.XWhole, item.PointOfObject.YWhole, isRounded: true);
                         if (distance <= connectionTolerance)
                         {
                             if (exactIndex == -1)
@@ -2713,7 +2713,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             closeShape.CloseShapeParam.DrawingObjects.Clear();
             closeShape.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
-            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(bevelCuttingType, closeShape, flag, bool1: true);
+            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(bevelCuttingType, closeShape, flag, skipLoops: true);
             if (isSameDirection)
             {
                 OneBlastingHelper.BuildOneBlastingContour(this, closeShape, bevelCuttingType);

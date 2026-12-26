@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num = ConversionHelper.DegressToRadians(degree);
             double deltaX = firstUnitPoint.XWhole - secondUnitPoint.XWhole;
             double deltaY = firstUnitPoint.YWhole - secondUnitPoint.YWhole;
-            double value6 = (Math.Cos(num) * deltaX) - (Math.Sin(num) * deltaY) + secondUnitPoint.XWhole;
-            double value7 = (Math.Sin(num) * deltaX) + (Math.Cos(num) * deltaY) + secondUnitPoint.YWhole;
-            return new UnitPoint(value6, value7);
+            double rotatedX = (Math.Cos(num) * deltaX) - (Math.Sin(num) * deltaY) + secondUnitPoint.XWhole;
+            double rotatedY = (Math.Sin(num) * deltaX) + (Math.Cos(num) * deltaY) + secondUnitPoint.YWhole;
+            return new UnitPoint(rotatedX, rotatedY);
         }
 
         public static UnitPoint GetScallingOffset(UnitPoint firstUnitPoint, SizeF sizeF0, UnitPoint secondUnitPoint)
@@ -37,9 +37,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint + secondUnitPoint;
         }
 
-        public static UnitPoint GetScaledPoint(UnitPoint unitPoint, double double0, double double1)
+        public static UnitPoint GetScaledPoint(UnitPoint unitPoint, double factorX, double factorY)
         {
-            return new UnitPoint(unitPoint.XWhole * double0, unitPoint.YWhole * double1);
+            return new UnitPoint(unitPoint.XWhole * factorX, unitPoint.YWhole * factorY);
         }
 
         public static UnitPoint GetScaledPoint(UnitPoint origin, UnitPoint point, double scaleX, double scaleY)

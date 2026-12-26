@@ -28,8 +28,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             System.ArgumentNullException.ThrowIfNull(unitPoints);
             for (int i = 0; i < unitPoints.Length - 1; i++)
             {
-                int num2 = i + 1;
-                num += PointHelper.Distance(unitPoints[i], unitPoints[num2], bool0: true).RoundToSmallPrecision();
+                int nextIndex = i + 1;
+                num += PointHelper.Distance(unitPoints[i], unitPoints[nextIndex], isRounded: true).RoundToSmallPrecision();
             }
             return num;
         }

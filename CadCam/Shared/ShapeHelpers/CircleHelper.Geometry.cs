@@ -5,50 +5,50 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static partial class CircleHelper
     {
-        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double double0, double double1)
+        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double radius, double angle)
         {
-            return PointOnCircle(unitPoint.XWhole, unitPoint.YWhole, double0, double1);
+            return PointOnCircle(unitPoint.XWhole, unitPoint.YWhole, radius, angle);
         }
 
-        public static UnitPoint PointOnCircle(double xWhole, double yWhole, double double2, double double3)
+        public static UnitPoint PointOnCircle(double xWhole, double yWhole, double radius, double angle)
         {
-            double value6 = yWhole + (Math.Sin(double3) * double2);
-            double value7 = xWhole + (Math.Cos(double3) * double2);
-            return new UnitPoint(value7, value6);
+            double pointY = yWhole + (Math.Sin(angle) * radius);
+            double pointX = xWhole + (Math.Cos(angle) * radius);
+            return new UnitPoint(pointX, pointY);
         }
 
-        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double double0, double double1, bool bool0)
+        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double radius, double angle, bool isDegrees)
         {
-            if (bool0)
+            if (isDegrees)
             {
-                double1 = ConversionHelper.DegressToRadians(double1);
+                angle = ConversionHelper.DegressToRadians(angle);
             }
-            return PointOnCircle(unitPoint, double0, double1);
+            return PointOnCircle(unitPoint, radius, angle);
         }
 
-        public static int CircleCirlceIntersection(double double0, double double1, double firstRadius, double double3, double double4, double secondRadius, ref double double6, ref double double7, ref double secondX, ref double secondY)
+        public static int CircleCirlceIntersection(double firstX, double firstY, double firstRadius, double double3, double double4, double secondRadius, ref double hitX, ref double hitY, ref double secondX, ref double secondY)
         {
-            double num = double3 - double0;
-            double num2 = double4 - double1;
-            double num3 = Math.Sqrt(Math.Pow(num2, 2.0) + Math.Pow(num, 2.0));
-            if (num3 > firstRadius + secondRadius)
-            {
-                return 0;
-            }
-            if (num3 < Math.Abs(firstRadius - secondRadius))
+            double num = double3 - firstX;
+            double deltaY = double4 - firstY;
+            double centerDistance = Math.Sqrt(Math.Pow(deltaY, 2.0) + Math.Pow(num, 2.0));
+            if (centerDistance > firstRadius + secondRadius)
             {
                 return 0;
             }
-            double num4 = ((firstRadius * firstRadius) - (secondRadius * secondRadius) + (num3 * num3)) / (2.0 * num3);
-            double num5 = double0 + (num * num4 / num3);
-            double num6 = double1 + (num2 * num4 / num3);
-            double num7 = Math.Sqrt(Math.Pow(firstRadius, 2.0) - Math.Pow(num4, 2.0));
-            double num8 = (0.0 - num2) * (num7 / num3);
-            double num9 = num * (num7 / num3);
-            double6 = num5 + num8;
-            secondX = num5 - num8;
-            double7 = num6 + num9;
-            secondY = num6 - num9;
+            if (centerDistance < Math.Abs(firstRadius - secondRadius))
+            {
+                return 0;
+            }
+            double alongDistance = ((firstRadius * firstRadius) - (secondRadius * secondRadius) + (centerDistance * centerDistance)) / (2.0 * centerDistance);
+            double middleX = firstX + (num * alongDistance / centerDistance);
+            double middleY = firstY + (deltaY * alongDistance / centerDistance);
+            double halfChord = Math.Sqrt(Math.Pow(firstRadius, 2.0) - Math.Pow(alongDistance, 2.0));
+            double offsetX = (0.0 - deltaY) * (halfChord / centerDistance);
+            double offsetY = num * (halfChord / centerDistance);
+            hitX = middleX + offsetX;
+            secondX = middleX - offsetX;
+            hitY = middleY + offsetY;
+            secondY = middleY - offsetY;
             return 1;
         }
     }

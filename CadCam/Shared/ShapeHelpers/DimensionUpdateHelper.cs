@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static double AxisForFlip { get; internal set; } = -1.0;
         private static UnitPoint unitPoint;
         private static UnitPoint point;
-        private static UnitPoint point2;
+        private static UnitPoint cachedPoint;
 
         public static UnitPoint OffsetPoint
         {
@@ -40,8 +40,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static UnitPoint OriginPoint
         {
-            get => point2;
-            set => point2 = value;
+            get => cachedPoint;
+            set => cachedPoint = value;
         }
 
         public static double XScaleFactor { get; set; }
@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             foreach (DimensionTool dimension in list)
             {
-                if (!dimension.DimensionParam.AssociatedIDrawObjects.Exists(text6 => text6 == firstDrawObject.Id))
+                if (!dimension.DimensionParam.AssociatedIDrawObjects.Exists(existing => existing == firstDrawObject.Id))
                 {
                     continue;
                 }

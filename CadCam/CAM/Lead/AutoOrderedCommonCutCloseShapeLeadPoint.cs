@@ -350,7 +350,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             drawObject = otherDrawObject;
                             UnitPoint start = otherDrawObject.ShapeParam.Points[0];
                             UnitPoint end = otherDrawObject.ShapeParam.Points[1];
-                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point, bool0: false);
+                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point, isUnbounded: false);
                         }
                         break;
                     default:
@@ -693,7 +693,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             }
                                             UnitPoint start = lineParameter.StartPoint;
                                             UnitPoint end = lineParameter.EndPoint;
-                                            otherUnitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref otherUnitPoint, bool0: false);
+                                            otherUnitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref otherUnitPoint, isUnbounded: false);
                                             break;
                                         }
                                     case CommonEnums.EShape.Circle:

@@ -117,9 +117,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
 
-        private double value2;
+        private double sheetWidthValue;
 
-        private double value3;
+        private double sheetHeightValue;
 
         private bool isNewTorch = true;
 
@@ -164,20 +164,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public double SheetWidth
         {
-            get => value2;
+            get => sheetWidthValue;
             set
             {
-                value2 = value;
+                sheetWidthValue = value;
                 OnPropertyChanged(nameof(SheetWidth));
             }
         }
 
         public double SheetHeight
         {
-            get => value3;
+            get => sheetHeightValue;
             set
             {
-                value3 = value;
+                sheetHeightValue = value;
                 OnPropertyChanged(nameof(SheetHeight));
             }
         }
@@ -1237,9 +1237,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 List<double> incrementAngles2 = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles2 != null && incrementAngles2.Count > 0)
                 {
-                    incrementAngles2.Distinct().ToList().ForEach(value7 =>
+                    incrementAngles2.Distinct().ToList().ForEach(storedAngle =>
                     {
-                        _ = LbIncrementTrackAngles.Items.Add(value7);
+                        _ = LbIncrementTrackAngles.Items.Add(storedAngle);
                     });
                 }
                 TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);

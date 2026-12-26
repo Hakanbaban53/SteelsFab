@@ -44,47 +44,47 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new Point(x + Math.Round(Math.Cos(angle) * distance, 3), y + Math.Round(Math.Sin(angle) * distance, 3));
         }
 
-        private static Point Midpoint(double value6, double value7, double pointX, double pointY)
+        private static Point Midpoint(double startX, double startY, double pointX, double pointY)
         {
-            return new Point((value6 + pointX) / 2.0, (value7 + pointY) / 2.0);
+            return new Point((startX + pointX) / 2.0, (startY + pointY) / 2.0);
         }
 
-        private static double DirectionAngle(double value6, double value7, double pointX, double pointY, double value10)
+        private static double DirectionAngle(double startX, double startY, double pointX, double pointY, double angleStep)
         {
-            if (value6 == pointX)
+            if (startX == pointX)
             {
-                return !(value7 > pointY) ? !(value7 < pointY) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
+                return !(startY > pointY) ? !(startY < pointY) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
-            double num = pointX - value6;
-            double num2 = pointY - value7;
-            double num3 = Math.Atan(num2 / num);
+            double num = pointX - startX;
+            double deltaY = pointY - startY;
+            double angle = Math.Atan(deltaY / num);
             if (num < 0.0)
             {
-                num3 += Math.PI;
+                angle += Math.PI;
             }
-            if (num > 0.0 && num2 < 0.0)
+            if (num > 0.0 && deltaY < 0.0)
             {
-                num3 += Math.PI * 2.0;
+                angle += Math.PI * 2.0;
             }
-            if (value10 != 0.0)
+            if (angleStep != 0.0)
             {
-                double num4 = Math.Round(num3 / value10);
-                num3 = value10 * num4;
+                double stepCount = Math.Round(angle / angleStep);
+                angle = angleStep * stepCount;
             }
-            return num3;
+            return angle;
         }
 
-        private static bool IsInsidePolygon(IReadOnlyList<Point> points, Point point4)
+        private static bool IsInsidePolygon(IReadOnlyList<Point> points, Point testPoint)
         {
             int num = 0;
             Point point = points[0];
             for (int i = 1; i <= points.Count; i++)
             {
                 Point otherPoint = points[i % points.Count];
-                if (point4.Y > Math.Min(point.Y, otherPoint.Y) && point4.Y <= Math.Max(point.Y, otherPoint.Y) && point4.X <= Math.Max(point.X, otherPoint.X) && point.Y != otherPoint.Y)
+                if (testPoint.Y > Math.Min(point.Y, otherPoint.Y) && testPoint.Y <= Math.Max(point.Y, otherPoint.Y) && testPoint.X <= Math.Max(point.X, otherPoint.X) && point.Y != otherPoint.Y)
                 {
-                    double num2 = ((point4.Y - point.Y) * (otherPoint.X - point.X) / (otherPoint.Y - point.Y)) + point.X;
-                    if (point.X == otherPoint.X || point4.X <= num2)
+                    double crossingX = ((testPoint.Y - point.Y) * (otherPoint.X - point.X) / (otherPoint.Y - point.Y)) + point.X;
+                    if (point.X == otherPoint.X || testPoint.X <= crossingX)
                     {
                         num++;
                     }

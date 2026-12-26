@@ -14,18 +14,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 if (drawObject2.ShapeParam.Points.Length == unitPoints.Length)
                 {
-                    int num2 = 0;
+                    int pointIndex = 0;
                     while (true)
                     {
-                        if (num2 >= unitPoints.Length)
+                        if (pointIndex >= unitPoints.Length)
                         {
                             return true;
                         }
-                        if (!unitPoints[num2].IsConnected(drawObject2.ShapeParam.Points[num2], 0.09))
+                        if (!unitPoints[pointIndex].IsConnected(drawObject2.ShapeParam.Points[pointIndex], 0.09))
                         {
                             break;
                         }
-                        num2++;
+                        pointIndex++;
                     }
                     return false;
                 }

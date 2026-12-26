@@ -11,17 +11,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(rectangle.Left + (rectangle.Width / 2.0), rectangle.Top + (rectangle.Height / 2.0));
         }
 
-        public static bool IntersectsWith(RectangleF rectangleF0, RectangleF rectangleF1)
+        public static bool IntersectsWith(RectangleF first, RectangleF second)
         {
-            return IsNotClearlyGreater(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && IsNotClearlyGreater(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && IsNotClearlyGreater(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && IsNotClearlyGreater(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height);
+            return IsNotClearlyGreater(second.X, first.X + first.Width) && IsNotClearlyGreater(first.X, second.X + second.Width) && IsNotClearlyGreater(second.Y, first.Y + first.Height) && IsNotClearlyGreater(first.Y, second.Y + second.Height);
         }
 
-        private static bool IsNotClearlyGreater(double value6, double value7)
+        private static bool IsNotClearlyGreater(double first, double second)
         {
             double num = 0.0001;
-            double num2 = Math.Floor(value6 / num);
-            double num3 = Math.Floor(value7 / num);
-            return !(num2 - num3 > 1.0);
+            double firstSteps = Math.Floor(first / num);
+            double secondSteps = Math.Floor(second / num);
+            return !(firstSteps - secondSteps > 1.0);
         }
     }
 }

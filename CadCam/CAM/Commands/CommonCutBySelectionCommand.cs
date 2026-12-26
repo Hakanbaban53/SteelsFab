@@ -677,7 +677,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     double secondAngle = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
                     double angle = ConversionHelper.DegressToRadians(secondAngle);
                     UnitPoint endPoint = HitUtil.LineEndpointFloating(thirdUnitPoint, angle, (arcParameter ?? throw new UnreachableException("arcParameter has no value.")).Radius, roundToWhole: false);
-                    UnitPoint fourthUnitPoint = LineHelper.LinesIntersectPoint(thirdUnitPoint, endPoint, arcParameter.CenterPoint, arcParameter.ArcCenter, bool0: true, bool1: true);
+                    UnitPoint fourthUnitPoint = LineHelper.LinesIntersectPoint(thirdUnitPoint, endPoint, arcParameter.CenterPoint, arcParameter.ArcCenter, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                     if (((ArcTool)otherDrawObject).GetBoundingRect().ContainsIn4Precision(fourthUnitPoint.XWhole, fourthUnitPoint.YWhole))
                     {
                         endPoint = fourthUnitPoint;
@@ -691,7 +691,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     double firstAngle = LineHelper.LineAngle(firstUnitPoint, otherUnitPoint);
                     double angle2 = ConversionHelper.DegressToRadians(firstAngle);
                     UnitPoint otherEndPoint = HitUtil.LineEndpointFloating(otherUnitPoint, angle2, (arcParameter2 ?? throw new UnreachableException("arcParameter2 has no value.")).Radius, roundToWhole: false);
-                    UnitPoint intersection = LineHelper.LinesIntersectPoint(otherUnitPoint, otherEndPoint, arcParameter2.CenterPoint, arcParameter2.ArcCenter, bool0: true, bool1: true);
+                    UnitPoint intersection = LineHelper.LinesIntersectPoint(otherUnitPoint, otherEndPoint, arcParameter2.CenterPoint, arcParameter2.ArcCenter, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                     if (((ArcTool)drawObject).GetBoundingRect().ContainsIn4Precision(intersection.XWhole, intersection.YWhole))
                     {
                         otherEndPoint = intersection;
@@ -719,7 +719,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double secondHighAngle = LineHelper.LineAngle(otherFirstUnitPoint, secondHighPoint);
                 double angle3 = ConversionHelper.DegressToRadians(secondHighAngle);
                 UnitPoint thirdEndPoint = HitUtil.LineEndpointFloating(secondHighPoint, angle3, (arcParameter3 ?? throw new UnreachableException("arcParameter3 has no value.")).Radius, roundToWhole: false);
-                UnitPoint secondIntersection = LineHelper.LinesIntersectPoint(secondHighPoint, thirdEndPoint, arcParameter3.CenterPoint, arcParameter3.ArcCenter, bool0: true, bool1: true);
+                UnitPoint secondIntersection = LineHelper.LinesIntersectPoint(secondHighPoint, thirdEndPoint, arcParameter3.CenterPoint, arcParameter3.ArcCenter, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                 if (((fourthDrawObject is CurveTool thirdCurve) ? thirdCurve.GetBoundingRect() : ((ArcTool)fourthDrawObject).GetBoundingRect()).ContainsIn4Precision(secondIntersection.XWhole, secondIntersection.YWhole))
                 {
                     thirdEndPoint = secondIntersection;
@@ -733,7 +733,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double firstHighAngle = LineHelper.LineAngle(thirdFirstUnitPoint, firstHighPoint);
                 double angle4 = ConversionHelper.DegressToRadians(firstHighAngle);
                 UnitPoint fourthEndPoint = HitUtil.LineEndpointFloating(firstHighPoint, angle4, (arcParameter4 ?? throw new UnreachableException("arcParameter4 has no value.")).Radius, roundToWhole: false);
-                UnitPoint firstIntersection = LineHelper.LinesIntersectPoint(firstHighPoint, fourthEndPoint, arcParameter4.CenterPoint, arcParameter4.ArcCenter, bool0: true, bool1: true);
+                UnitPoint firstIntersection = LineHelper.LinesIntersectPoint(firstHighPoint, fourthEndPoint, arcParameter4.CenterPoint, arcParameter4.ArcCenter, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                 if (((thirdDrawObject is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : ((ArcTool)thirdDrawObject).GetBoundingRect()).ContainsIn4Precision(firstIntersection.XWhole, firstIntersection.YWhole))
                 {
                     fourthEndPoint = firstIntersection;

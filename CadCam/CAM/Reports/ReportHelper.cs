@@ -1839,7 +1839,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 List<CircleTool> source = [.. camShape.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(closeShape => closeShape.CloseShapeParam.DrawingObjects).OfType<CircleTool>()];
                 List<double> list = [.. (from circle in source
-                                     orderby PointHelper.Distance(unitPoint, circle.CircleParam.CenterPoint, bool0: true) descending
+                                     orderby PointHelper.Distance(unitPoint, circle.CircleParam.CenterPoint, isRounded: true) descending
                                      select (circle.CircleParam.Radius * 2.0).Round(2)).Distinct()];
                 return list.Count > 0
                     ? text + list.Select(diameter => "Ø" + diameter).Aggregate((combined, next) => combined + " " + next)

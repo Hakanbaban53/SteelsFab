@@ -282,7 +282,7 @@ namespace SteelsFab.Tests
             IReadOnlyList<IDrawObject> drawing = [guide, crossing, curve, outside];
 
             Assert.Equal([1, 2], ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, drawing));
-            Assert.Equal(1, Assert.Single(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, drawing, bool0: true)));
+            Assert.Equal(1, Assert.Single(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, drawing, stopAtFirst: true)));
             Assert.Empty(ShapeHelper.GetIndicesRectangleLineCurveIntersectionOnly(rectangle, [guide, outside]));
         }
 

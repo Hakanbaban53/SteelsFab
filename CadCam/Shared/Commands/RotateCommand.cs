@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<CAMShapeTool> selected = [.. (camCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             totalAngle = camCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             UnitPoint rotationReferencePoint = camCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, totalAngle, rotationReferencePoint, bool0: false, bool1: false, bool2: false);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, totalAngle, rotationReferencePoint, isUndoable: false, includeLeads: false, keepSelection: false);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DimensionUpdateHelper.RotationAngle = 0.0;
             DimensionUpdateHelper.ReferencePoint = pivot;
@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 Degree = CurrentCanvas.ConfigurationSettings.RotationAngle
             };
             List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, rotation.Degree, bool0: true);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, rotation.Degree, isUndoable: true);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             CurrentCanvas.SetCommand(new NoneCommand());
         }

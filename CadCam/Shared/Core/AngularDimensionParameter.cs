@@ -747,9 +747,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 CurveTool curve2 = CurveTool.GetCurve(fourthCurveParameter);
                 list.Add(curve);
                 list.Add(curve2);
-                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
+                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: false);
                 IDrawObject arrow = GetArrow(lineSegmentFragmentFromCurve.LineParam.EndPoint, lineSegmentFragmentFromCurve.LineParam.StartPoint);
-                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve2, bool0: true);
+                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve2, atStart: true);
                 IDrawObject arrow2 = GetArrow(lineSegmentFragmentFromCurve2.LineParam.StartPoint, lineSegmentFragmentFromCurve2.LineParam.EndPoint);
                 list.Add(arrow);
                 list.Add(arrow2);
@@ -806,9 +806,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 CurveTool curve4 = CurveTool.GetCurve(curveParameter6);
                 list.Add(curve3);
                 list.Add(curve4);
-                LineTool lineSegmentFragmentFromCurve3 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve3, bool0: true);
+                LineTool lineSegmentFragmentFromCurve3 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve3, atStart: true);
                 IDrawObject arrow3 = GetArrow(lineSegmentFragmentFromCurve3.LineParam.StartPoint, lineSegmentFragmentFromCurve3.LineParam.EndPoint);
-                LineTool lineSegmentFragmentFromCurve4 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve4, bool0: false);
+                LineTool lineSegmentFragmentFromCurve4 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve4, atStart: false);
                 IDrawObject arrow4 = GetArrow(lineSegmentFragmentFromCurve4.LineParam.EndPoint, lineSegmentFragmentFromCurve4.LineParam.StartPoint);
                 list.Add(arrow3);
                 list.Add(arrow4);
@@ -832,7 +832,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 ? endPoint1
                 : endPoint1.EqualsInPrecision4(endPoint2)
                 ? endPoint1
-                : LineHelper.LinesIntersectPoint(startPoint1, endPoint1, startPoint2, endPoint2, bool0: true, bool1: true);
+                : LineHelper.LinesIntersectPoint(startPoint1, endPoint1, startPoint2, endPoint2, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
         }
 
         private static void SwapPointsAccordingToIntersectionPoint(UnitPoint intersectionPoint, ref UnitPoint startPoint, ref UnitPoint endPoint)

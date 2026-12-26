@@ -221,7 +221,7 @@ internal class ArcFitter
         double lineAngle = LineHelper.LineAngle(p1, p3);
         double angle = ConversionHelper.DegressToRadians(lineAngle - 90.0);
         UnitPoint endPoint = HitUtil.LineEndpointFloating(unitPoint, angle, 1.0, roundToWhole: false);
-        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstMidpoint, secondUnitPoint, unitPoint, endPoint, bool0: true, bool1: true);
+        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstMidpoint, secondUnitPoint, unitPoint, endPoint, requireOnFirst: true, requireOnSecond: true);
         ArcParameter? result = null;
         if (apparentIntersectPoint.IsNaN)
         {
@@ -272,10 +272,10 @@ internal class ArcFitter
         UnitPoint arcCenter = arcParameter.ArcCenter;
         UnitPoint centerPoint = arcParameter.CenterPoint;
         double radius = arcParameter.Radius;
-        UnitPoint intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, bool0: true, bool1: true);
+        UnitPoint intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, requireOnFirst: true, requireOnSecond: true);
         if (PointHelper.Distance(intersection, centerPoint).Round(3) > radius.Round(3))
         {
-            intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool0: true, bool1: true);
+            intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, requireOnFirst: true, requireOnSecond: true);
         }
         return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(intersection, arcCenter).GreaterThanInP4(maxDeviation)
             ? arcParameter

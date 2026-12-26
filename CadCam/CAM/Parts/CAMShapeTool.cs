@@ -1153,7 +1153,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 return UnitPoint.Empty;
             }
             lineAngle = LineHelper.LineAngle(unitPoints[i], unitPoints[i + 1]);
-            return LineHelper.NearestPointOnLine(unitPoints[i], unitPoints[i + 1], unitPoint, bool0: false);
+            return LineHelper.NearestPointOnLine(unitPoints[i], unitPoints[i + 1], unitPoint, isUnbounded: false);
         }
 
         private static UnitPoint FindPointOnCloseShape(CloseShapeTool closeShape, UnitPoint unitPoint, ICanvas canvas, ref double lineAngle, bool cuttingShapesOnly = false)

@@ -86,34 +86,34 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
             UnitPoint unitPoint = lineTool.LineParam.StartPoint;
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, text, dimensionTextSize);
-            double num2 = 0.0;
+            double textRotation = 0.0;
             if (lineTool.LineParam.Angle is not 0.0 and not 180.0)
             {
                 if (lineTool.LineParam.Angle is (> 0.0 and < 90.0) or (> 270.0 and < 360.0))
                 {
-                    num2 = 180.0;
+                    textRotation = 180.0;
                 }
                 else if (lineTool.LineParam.Angle is 90.0 or 270.0 or (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                 {
-                    num2 = 0.0;
+                    textRotation = 0.0;
                 }
             }
             else
             {
-                num2 = 90.0;
+                textRotation = 90.0;
             }
-            UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), dimensionTextGuideLineLength, isRounded: false);
+            UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTextGuideLineLength, isRounded: false);
             LineParameter lineParameter = new(lineTool.LineParam.StartPoint, p3);
             LineTool line2 = LineTool.GetLine(lineParameter);
-            if (num2 == 0.0)
+            if (textRotation == 0.0)
             {
                 unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }
-            else if (num2 == 90.0)
+            else if (textRotation == 90.0)
             {
                 unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
             }
-            else if (num2 == 180.0)
+            else if (textRotation == 180.0)
             {
                 unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }

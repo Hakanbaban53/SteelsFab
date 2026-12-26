@@ -604,7 +604,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         LineParameter lineParameter = (LineParameter)drawObject2.ShapeParam;
                         UnitPoint startPoint = lineParameter.StartPoint;
                         UnitPoint endPoint = lineParameter.EndPoint;
-                        unitPoint = LineHelper.NearestPointOnLineShortExtended(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, unitPoint.XWhole, unitPoint.YWhole, bool0: false);
+                        unitPoint = LineHelper.NearestPointOnLineShortExtended(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, unitPoint.XWhole, unitPoint.YWhole, isUnbounded: false);
                         if (!IsAtHit(unitPoint, lineParameter.StartPoint) && !IsAtHit(unitPoint, lineParameter.EndPoint))
                         {
                             drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.StartPoint, unitPoint));

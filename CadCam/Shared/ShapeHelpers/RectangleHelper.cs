@@ -191,21 +191,21 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return rectangleF;
         }
 
-        public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF boundingRect, RectangleF rectangleF1)
+        public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF boundingRect, RectangleF other)
         {
-            bool flag = (!(boundingRect.Width > 0.0)) ? (rectangleF1.X.EqualsInPrecision4(boundingRect.X) || rectangleF1.Right.EqualsInPrecision4(boundingRect.X)) : (IsClearlyLess(rectangleF1.X, boundingRect.X + boundingRect.Width) && rectangleF1.Right.GreaterThanInP4(boundingRect.X));
-            bool flag2 = (!(rectangleF1.Width > 0.0)) ? (boundingRect.X.EqualsInPrecision4(rectangleF1.X) || boundingRect.Right.EqualsInPrecision4(rectangleF1.X)) : (IsClearlyLess(boundingRect.X, rectangleF1.X + rectangleF1.Width) && boundingRect.Right.GreaterThanInP4(rectangleF1.X));
-            bool flag3 = (!(boundingRect.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(boundingRect.Y) || rectangleF1.Bottom.EqualsInPrecision4(boundingRect.Y)) : (IsClearlyLess(rectangleF1.Y, boundingRect.Y + boundingRect.Height) && rectangleF1.Bottom.GreaterThanInP4(boundingRect.Y));
-            bool result = (rectangleF1.Height > 0.0) ? IsClearlyLess(boundingRect.Y, rectangleF1.Y + rectangleF1.Height) : (boundingRect.Y.EqualsInPrecision4(rectangleF1.Y) || boundingRect.Bottom.EqualsInPrecision4(rectangleF1.Y));
-            return flag && flag2 && flag3 && result;
+            bool flag = (!(boundingRect.Width > 0.0)) ? (other.X.EqualsInPrecision4(boundingRect.X) || other.Right.EqualsInPrecision4(boundingRect.X)) : (IsClearlyLess(other.X, boundingRect.X + boundingRect.Width) && other.Right.GreaterThanInP4(boundingRect.X));
+            bool overlapsInWidth = (!(other.Width > 0.0)) ? (boundingRect.X.EqualsInPrecision4(other.X) || boundingRect.Right.EqualsInPrecision4(other.X)) : (IsClearlyLess(boundingRect.X, other.X + other.Width) && boundingRect.Right.GreaterThanInP4(other.X));
+            bool overlapsInHeight = (!(boundingRect.Height > 0.0)) ? (other.Y.EqualsInPrecision4(boundingRect.Y) || other.Bottom.EqualsInPrecision4(boundingRect.Y)) : (IsClearlyLess(other.Y, boundingRect.Y + boundingRect.Height) && other.Bottom.GreaterThanInP4(boundingRect.Y));
+            bool result = (other.Height > 0.0) ? IsClearlyLess(boundingRect.Y, other.Y + other.Height) : (boundingRect.Y.EqualsInPrecision4(other.Y) || boundingRect.Bottom.EqualsInPrecision4(other.Y));
+            return flag && overlapsInWidth && overlapsInHeight && result;
         }
 
-        private static bool IsClearlyLess(double value6, double value7)
+        private static bool IsClearlyLess(double first, double second)
         {
             double num = 0.0001;
-            double num2 = Math.Floor(value6 / num);
-            double num3 = Math.Floor(value7 / num);
-            return num2 - num3 < -1.0;
+            double firstSteps = Math.Floor(first / num);
+            double secondSteps = Math.Floor(second / num);
+            return firstSteps - secondSteps < -1.0;
         }
 
         public static bool IsPointInsideRectangle(RectangleTool rectangleTool0, UnitPoint unitPoint)
@@ -229,9 +229,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return ShapeHelper.IsPointInsidePolygon(unitPoint, points3);
         }
 
-        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint)
+        public static bool IsPointInsideRectangle(RectangleF rectangle, UnitPoint unitPoint)
         {
-            return unitPoint.X >= rectangleF0.Left && unitPoint.X <= rectangleF0.Right && unitPoint.Y >= rectangleF0.Top && unitPoint.Y <= rectangleF0.Bottom;
+            return unitPoint.X >= rectangle.Left && unitPoint.X <= rectangle.Right && unitPoint.Y >= rectangle.Top && unitPoint.Y <= rectangle.Bottom;
         }
 
         public static bool IsPointInsideRectangle(RectangleF quadrant, UnitPoint unitPoint, double num)
@@ -244,14 +244,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return IsPointInsideRectangle(quadrant, unitPoint, num);
         }
 
-        public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
+        public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangle)
         {
             List<UnitPoint> list =
             [
-                new UnitPoint(rectangleF0.Left, rectangleF0.Top),
-                new UnitPoint(rectangleF0.Left, rectangleF0.Bottom),
-                new UnitPoint(rectangleF0.Right, rectangleF0.Top),
-                new UnitPoint(rectangleF0.Right, rectangleF0.Bottom),
+                new UnitPoint(rectangle.Left, rectangle.Top),
+                new UnitPoint(rectangle.Left, rectangle.Bottom),
+                new UnitPoint(rectangle.Right, rectangle.Top),
+                new UnitPoint(rectangle.Right, rectangle.Bottom),
             ];
             return list;
         }

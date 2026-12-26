@@ -940,7 +940,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         LineParameter lineParam3 = line7.LineParam;
                         UnitPoint fourthUnitPoint = UnitPoint.Empty;
-                        return !LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref fourthUnitPoint, bool0: true, bool1: true)
+                        return !LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref fourthUnitPoint, requireOnFirst: true, requireOnSecond: true)
                             ? LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, halfLineWidth)
                                 ? lineParam2.StartPoint
                                 : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, halfLineWidth) ? lineParam2.EndPoint : UnitPoint.Empty

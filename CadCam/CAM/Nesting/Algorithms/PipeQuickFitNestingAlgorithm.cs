@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             double sheetHeight = NestingCanvas.ConfigurationSettings.SheetHeight;
             UnitPoint unitPoint = new(sheetWidth / 2.0, sheetHeight / 2.0);
             List<CAMShapeTool> list = [.. NestingCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()];
-            RotationHelper.RotateParts(NestingCanvas, list, 180.0, unitPoint, bool0: false, bool1: false, bool2: false);
+            RotationHelper.RotateParts(NestingCanvas, list, 180.0, unitPoint, isUndoable: false, includeLeads: false, keepSelection: false);
         }
 
         private List<CAMShapeTool> NestOnPipe(ICanvas canvas, List<NestingShapeGroup> lstNestingShapeGroup, List<CAMShapeTool> lstCloseShapes, NestingTaskContext nestingTaskContext)

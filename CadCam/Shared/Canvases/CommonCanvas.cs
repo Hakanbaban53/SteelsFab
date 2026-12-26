@@ -1518,7 +1518,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, requireOnFirst: true, requireOnSecond: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
@@ -1570,7 +1570,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, requireOnFirst: true, requireOnSecond: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
@@ -1628,7 +1628,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, requireOnFirst: true, requireOnSecond: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;

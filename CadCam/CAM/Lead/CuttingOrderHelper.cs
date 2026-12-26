@@ -613,7 +613,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         otherUnitPoint = RectangleHelper.RectangleCenterPoint(otherCloseShape.BoundingBox);
                         dictionary.Add(otherCloseShape.Id, otherUnitPoint);
                     }
-                    double distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, bool0: true);
+                    double distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, isRounded: true);
                     if (closeShapeTool == null)
                     {
                         num = distance;
@@ -862,7 +862,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LineTool line = tuple.Item2;
             if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
-                return LineHelper.FindApparentIntersectPoint((LineTool)drawObject, line, bool0: false, bool1: false);
+                return LineHelper.FindApparentIntersectPoint((LineTool)drawObject, line, requireOnFirst: false, requireOnSecond: false);
             }
             if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
@@ -980,7 +980,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             if (tuple3.Item1.ObjectType == CommonEnums.EShape.Line)
                             {
-                                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint((LineTool)tuple3.Item1, item, bool0: false, bool1: false);
+                                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint((LineTool)tuple3.Item1, item, requireOnFirst: false, requireOnSecond: false);
                                 if (unitPoint.IsEmpty || unitPoint == UnitPoint.Empty)
                                 {
                                     LineTool lineTool = (LineTool)tuple3.Item1;
@@ -1267,7 +1267,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (lineTool != null && line != null && !lineTool.LineParam.Angle.LessOrEqualsInPrecision(line.LineParam.Angle, 2.0))
                 {
                     UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(lineTool, line);
-                    double lineAngle = (!connectionPoint.IsEmpty) ? LineHelper.GetAngleBetweenLines(useShapeLines, bool1: true, connectionPoint, lineTool, line) : LineHelper.GetAngleBetweenLines(useShapeLines, bool1: true, lineTool, line);
+                    double lineAngle = (!connectionPoint.IsEmpty) ? LineHelper.GetAngleBetweenLines(useShapeLines, isSigned: true, connectionPoint, lineTool, line) : LineHelper.GetAngleBetweenLines(useShapeLines, isSigned: true, lineTool, line);
                     if (!(lineAngle < 0.0) && (num < 0.0 || lineAngle.GreaterThanInPrecision(num, 1)))
                     {
                         num = lineAngle;

@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocCategory("Line")]
         public double Length
         {
-            get => PointHelper.Distance(StartPoint, EndPoint, bool0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, roundToWhole: false);
+            get => PointHelper.Distance(StartPoint, EndPoint, isRounded: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, roundToWhole: false);
         }
 
         [LocalizedDisplayName("Angle")]
@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void ExtendLineToPoint(UnitPoint newpoint)
         {
-            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool0: true);
+            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, isUnbounded: true);
             if (PointHelper.Distance(unitPoint, StartPoint) < PointHelper.Distance(unitPoint, EndPoint))
             {
                 StartPoint = unitPoint;
@@ -139,7 +139,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void ExtendLineToPoint(UnitPoint newpoint, bool extendToStartPoint)
         {
-            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool0: true);
+            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, isUnbounded: true);
             if (extendToStartPoint)
             {
                 StartPoint = unitPoint;

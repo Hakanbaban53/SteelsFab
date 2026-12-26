@@ -327,11 +327,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     .Where(point => ShapeHelper.IsPointOnGeometry(drawObject, point, GetHitWidth()))];
                 if (points.Count > 0)
                 {
-                    UnitPoint closest = points.OrderBy(point => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, point.XWhole, point.YWhole, bool0: false)).First();
+                    UnitPoint closest = points.OrderBy(point => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, point.XWhole, point.YWhole, isRounded: false)).First();
                     candidates.Add(new PossibleConnectionObject(drawObject, closest));
                 }
             }
-            return candidates.OrderBy(candidate => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, candidate.IntersectingPoint.XWhole, candidate.IntersectingPoint.YWhole, bool0: true)).FirstOrDefault();
+            return candidates.OrderBy(candidate => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, candidate.IntersectingPoint.XWhole, candidate.IntersectingPoint.YWhole, isRounded: true)).FirstOrDefault();
         }
     }
 }

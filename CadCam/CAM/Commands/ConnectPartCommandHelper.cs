@@ -122,7 +122,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 case { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter lineParameter }:
                     {
-                        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParam.StartPoint, lineParam.EndPoint, bool0: false, bool1: true);
+                        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParam.StartPoint, lineParam.EndPoint, requireOnFirst: false, requireOnSecond: true);
                         if (!(apparentIntersectPoint == UnitPoint.Empty))
                         {
                             intersections.Add(apparentIntersectPoint);
@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             UnitPoint intersection = UnitPoint.Empty;
                             _ = LineHelper.LinesIntersect(points[i - 1], points[i], lineParam.StartPoint,
-                                lineParam.EndPoint, ref intersection, bool0: false, bool1: true);
+                                lineParam.EndPoint, ref intersection, requireOnFirst: false, requireOnSecond: true);
                             if (!intersection.IsEmpty)
                             {
                                 intersections.Add(intersection);

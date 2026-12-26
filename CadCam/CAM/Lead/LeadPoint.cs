@@ -1565,7 +1565,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     LineParameter lineParam = line.LineParam;
                     LineParameter lineParam2 = lineTool.LineParam;
-                    meetPoint = LineHelper.LinesIntersectPoint(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, bool0: true, bool1: true);
+                    meetPoint = LineHelper.LinesIntersectPoint(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                     if (meetPoint.IsNaN)
                     {
                         if (LineHelper.LineAngle(lineParam.StartPoint, lineParam2.StartPoint).Round() == lineParam.Angle.Round())

@@ -808,7 +808,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint origin = fromStart ? firstLine.LineParam.StartPoint : firstLine.LineParam.EndPoint;
             UnitPoint end = HitUtil.LineEndpointFloating(origin, angle, length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(origin, end));
-            return LineHelper.FindApparentIntersectPoint(line, secondLine, bool0: true, bool1: false);
+            return LineHelper.FindApparentIntersectPoint(line, secondLine, requireOnFirst: true, requireOnSecond: false);
         }
 
         private static UnitPoint GetLineMidpoint(LineParameter line)

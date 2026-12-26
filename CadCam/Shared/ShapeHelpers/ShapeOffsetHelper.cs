@@ -605,7 +605,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return list;
             }
             UnitPoint unitPoint = UnitPoint.Empty;
-            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref unitPoint, bool0: true, bool1: true))
+            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref unitPoint, requireOnFirst: true, requireOnSecond: true))
             {
                 bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, unitPoint, CommonConstants.PointTolerance);
                 bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, unitPoint, CommonConstants.PointTolerance);

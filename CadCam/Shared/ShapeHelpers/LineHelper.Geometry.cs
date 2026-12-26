@@ -15,45 +15,45 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             double num = secondUnitPoint.X - firstUnitPoint.X;
             double deltaY = secondUnitPoint.Y - firstUnitPoint.Y;
-            double num3 = Math.Atan(deltaY / num);
+            double baseAngle = Math.Atan(deltaY / num);
             if (num < 0.0)
             {
-                num3 += Math.PI;
+                baseAngle += Math.PI;
             }
             if (num > 0.0 && deltaY < 0.0)
             {
-                num3 += Math.PI * 2.0;
+                baseAngle += Math.PI * 2.0;
             }
-            return ConversionHelper.RadiansToDegrees(num3);
+            return ConversionHelper.RadiansToDegrees(baseAngle);
         }
 
         public static double FindDistanceToSegment(UnitPoint point, UnitPoint startPoint, UnitPoint endPoint)
         {
             double num = endPoint.X - startPoint.X;
-            double num2 = endPoint.Y - startPoint.Y;
-            if (num == 0.0 && num2 == 0.0)
+            double deltaY = endPoint.Y - startPoint.Y;
+            if (num == 0.0 && deltaY == 0.0)
             {
                 num = point.X - startPoint.X;
-                num2 = point.Y - startPoint.Y;
-                return Math.Sqrt((num * num) + (num2 * num2));
+                deltaY = point.Y - startPoint.Y;
+                return Math.Sqrt((num * num) + (deltaY * deltaY));
             }
-            double num3 = (((point.X - startPoint.X) * num) + ((point.Y - startPoint.Y) * num2)) / ((num * num) + (num2 * num2));
-            if (num3 < 0.0)
+            double projection = (((point.X - startPoint.X) * num) + ((point.Y - startPoint.Y) * deltaY)) / ((num * num) + (deltaY * deltaY));
+            if (projection < 0.0)
             {
                 num = point.X - startPoint.X;
-                num2 = point.Y - startPoint.Y;
+                deltaY = point.Y - startPoint.Y;
             }
-            else if (num3 > 1.0)
+            else if (projection > 1.0)
             {
                 num = point.X - endPoint.X;
-                num2 = point.Y - endPoint.Y;
+                deltaY = point.Y - endPoint.Y;
             }
             else
             {
-                num = point.X - (startPoint.X + (num3 * num));
-                num2 = point.Y - (startPoint.Y + (num3 * num2));
+                num = point.X - (startPoint.X + (projection * num));
+                deltaY = point.Y - (startPoint.Y + (projection * deltaY));
             }
-            return Math.Sqrt((num * num) + (num2 * num2));
+            return Math.Sqrt((num * num) + (deltaY * deltaY));
         }
 
         public static UnitPoint LineMidpoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -71,32 +71,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return LineAngleR(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, num);
         }
 
-        public static double LineAngleR(double double0, double double1, double xWhole, double yWhole, double double4)
+        public static double LineAngleR(double startX, double startY, double xWhole, double yWhole, double angleStep)
         {
-            if (double0 == xWhole)
+            if (startX == xWhole)
             {
-                return !(double1 > yWhole) ? !(double1 < yWhole) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
+                return !(startY > yWhole) ? !(startY < yWhole) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
-            double num = xWhole - double0;
-            double num2 = yWhole - double1;
-            double num3 = Math.Atan(num2 / num);
+            double num = xWhole - startX;
+            double deltaY = yWhole - startY;
+            double angle = Math.Atan(deltaY / num);
             if (num < 0.0)
             {
-                num3 += Math.PI;
+                angle += Math.PI;
             }
-            if (num > 0.0 && num2 < 0.0)
+            if (num > 0.0 && deltaY < 0.0)
             {
-                num3 += Math.PI * 2.0;
+                angle += Math.PI * 2.0;
             }
-            if (double4 != 0.0)
+            if (angleStep != 0.0)
             {
-                double num4 = Math.Round(num3 / double4);
-                num3 = double4 * num4;
+                double stepCount = Math.Round(angle / angleStep);
+                angle = angleStep * stepCount;
             }
-            return num3;
+            return angle;
         }
 
-        public static HitUtil.ResolveIntersectionStatus LinesIntersect(UnitPoint firstUnitPoint, UnitPoint firstEndPoint, UnitPoint secondUnitPoint, UnitPoint secondEndPoint, ref UnitPoint thirdUnitPoint, bool bool0, bool bool1, bool bool2)
+        public static HitUtil.ResolveIntersectionStatus LinesIntersect(UnitPoint firstUnitPoint, UnitPoint firstEndPoint, UnitPoint secondUnitPoint, UnitPoint secondEndPoint, ref UnitPoint thirdUnitPoint, bool includeEndpoints, bool requireOnFirst, bool requireOnSecond)
         {
             double x = firstUnitPoint.X;
             double x2 = firstEndPoint.X;
@@ -111,79 +111,79 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return HitUtil.ResolveIntersectionStatus.Parallel;
             }
-            double num2 = ((x4 - x3) * (y - y3)) - ((y4 - y3) * (x - x3));
-            double num3 = ((x2 - x) * (y - y3)) - ((y2 - y) * (x - x3));
-            double num4 = num2 / num;
-            double num5 = num3 / num;
-            if (!bool1 && (num4 < 0.0 || num4 > 1.0))
+            double firstNumerator = ((x4 - x3) * (y - y3)) - ((y4 - y3) * (x - x3));
+            double secondNumerator = ((x2 - x) * (y - y3)) - ((y2 - y) * (x - x3));
+            double firstRatio = firstNumerator / num;
+            double secondRatio = secondNumerator / num;
+            if (!requireOnFirst && (firstRatio < 0.0 || firstRatio > 1.0))
             {
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
             }
-            if (!bool2 && (num5 < 0.0 || num5 > 1.0))
+            if (!requireOnSecond && (secondRatio < 0.0 || secondRatio > 1.0))
             {
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
             }
-            if (!bool1 && !bool2)
+            if (!requireOnFirst && !requireOnSecond)
             {
-                if (num4 >= 0.0 && num4 <= 1.0 && num5 >= 0.0 && num5 <= 1.0)
+                if (firstRatio >= 0.0 && firstRatio <= 1.0 && secondRatio >= 0.0 && secondRatio <= 1.0)
                 {
-                    if (bool0)
+                    if (includeEndpoints)
                     {
-                        thirdUnitPoint.X = x + (num4 * (x2 - x));
-                        thirdUnitPoint.Y = y + (num4 * (y2 - y));
+                        thirdUnitPoint.X = x + (firstRatio * (x2 - x));
+                        thirdUnitPoint.Y = y + (firstRatio * (y2 - y));
                     }
                     return HitUtil.ResolveIntersectionStatus.IsIntersecting;
                 }
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
             }
-            thirdUnitPoint.X = x + (num4 * (x2 - x));
-            thirdUnitPoint.Y = y + (num4 * (y2 - y));
+            thirdUnitPoint.X = x + (firstRatio * (x2 - x));
+            thirdUnitPoint.Y = y + (firstRatio * (y2 - y));
             return HitUtil.ResolveIntersectionStatus.IsIntersecting;
         }
 
-        public static UnitPoint FindApparentIntersectPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint endPoint, bool bool0, bool bool1)
+        public static UnitPoint FindApparentIntersectPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint endPoint, bool requireOnFirst, bool requireOnSecond)
         {
-            double value6 = 0.0;
-            double value7 = 0.0;
-            return !TryIntersect(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, endPoint.XWhole, endPoint.YWhole, ref value6, ref value7, flag9: true, bool0, bool1)
+            double hitX = 0.0;
+            double hitY = 0.0;
+            return !TryIntersect(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, endPoint.XWhole, endPoint.YWhole, ref hitX, ref hitY, includeEndpoints: true, requireOnFirst, requireOnSecond)
                 ? UnitPoint.Empty
-                : new UnitPoint(value6, value7);
+                : new UnitPoint(hitX, hitY);
         }
 
-        private static bool TryIntersect(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole, ref double value6, ref double value7, bool flag9, bool flag10, bool flag11)
+        private static bool TryIntersect(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole, ref double intersectionX, ref double intersectionY, bool includeEndpoints, bool requireOnFirst, bool requireOnSecond)
         {
             double num = ((fourthYWhole - thirdYWhole) * (secondXWhole - firstXWhole)) - ((fourthXWhole - thirdXWhole) * (secondYWhole - firstYWhole));
             if (num == 0.0)
             {
                 return false;
             }
-            double num2 = ((fourthXWhole - thirdXWhole) * (firstYWhole - thirdYWhole)) - ((fourthYWhole - thirdYWhole) * (firstXWhole - thirdXWhole));
-            double num3 = ((secondXWhole - firstXWhole) * (firstYWhole - thirdYWhole)) - ((secondYWhole - firstYWhole) * (firstXWhole - thirdXWhole));
-            double num4 = num2 / num;
-            double num5 = num3 / num;
-            if (!flag10 && (num4 < 0.0 || num4 > 1.0))
+            double firstNumerator = ((fourthXWhole - thirdXWhole) * (firstYWhole - thirdYWhole)) - ((fourthYWhole - thirdYWhole) * (firstXWhole - thirdXWhole));
+            double secondNumerator = ((secondXWhole - firstXWhole) * (firstYWhole - thirdYWhole)) - ((secondYWhole - firstYWhole) * (firstXWhole - thirdXWhole));
+            double firstRatio = firstNumerator / num;
+            double secondRatio = secondNumerator / num;
+            if (!requireOnFirst && (firstRatio < 0.0 || firstRatio > 1.0))
             {
                 return false;
             }
-            if (!flag11 && (num5 < 0.0 || num5 > 1.0))
+            if (!requireOnSecond && (secondRatio < 0.0 || secondRatio > 1.0))
             {
                 return false;
             }
-            if (!flag10 && !flag11)
+            if (!requireOnFirst && !requireOnSecond)
             {
-                if (num4 >= 0.0 && num4 <= 1.0 && num5 >= 0.0 && num5 <= 1.0)
+                if (firstRatio >= 0.0 && firstRatio <= 1.0 && secondRatio >= 0.0 && secondRatio <= 1.0)
                 {
-                    if (flag9)
+                    if (includeEndpoints)
                     {
-                        value6 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
-                        value7 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
+                        intersectionX = firstXWhole + (firstRatio * (secondXWhole - firstXWhole));
+                        intersectionY = firstYWhole + (firstRatio * (secondYWhole - firstYWhole));
                     }
                     return true;
                 }
                 return false;
             }
-            value6 = firstXWhole + (num4 * (secondXWhole - firstXWhole));
-            value7 = firstYWhole + (num4 * (secondYWhole - firstYWhole));
+            intersectionX = firstXWhole + (firstRatio * (secondXWhole - firstXWhole));
+            intersectionY = firstYWhole + (firstRatio * (secondYWhole - firstYWhole));
             return true;
         }
     }

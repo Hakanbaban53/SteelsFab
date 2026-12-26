@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(lineTool, line, bool0: true, bool1: true);
+                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(lineTool, line, requireOnFirst: true, requireOnSecond: true);
                 return !unitPoint.IsNaN && !unitPoint.IsNull;
             }
             return false;

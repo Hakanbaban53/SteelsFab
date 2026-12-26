@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             for (int i = 0; i < segments.Count; i++)
             {
                 LineTool segment = segments[i];
-                if (!LineHelper.FindApparentIntersectPoint(segment, vertical, bool0: false, bool1: true).IsEmpty)
+                if (!LineHelper.FindApparentIntersectPoint(segment, vertical, requireOnFirst: false, requireOnSecond: true).IsEmpty)
                 {
                     UnitPoint midpoint = LineHelper.LineMidpoint(segment.LineParam.StartPoint, segment.LineParam.EndPoint);
                     turnDegrees = LineHelper.LineAngle(midpoint, sidePoint);
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<UnitPoint> corners = [startPoint];
             for (int index = 0; index < offsetSegments.Count - 1; index++)
             {
-                corners.Add(LineHelper.FindApparentIntersectPoint(offsetSegments[index], offsetSegments[index + 1], bool0: true, bool1: true));
+                corners.Add(LineHelper.FindApparentIntersectPoint(offsetSegments[index], offsetSegments[index + 1], requireOnFirst: true, requireOnSecond: true));
             }
             corners.Add(endPoint);
             IShapeParameter shapeParameter = spline.SplineParam.CloneParameter();

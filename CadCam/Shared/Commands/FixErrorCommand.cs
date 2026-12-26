@@ -269,7 +269,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 UnitPoint point = UnitPoint.Empty;
                 LineParameter a = firstLine.LineParam;
                 LineParameter b = secondLine.LineParam;
-                if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, bool0: true, bool1: true))
+                if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, requireOnFirst: true, requireOnSecond: true))
                 {
                     return point;
                 }

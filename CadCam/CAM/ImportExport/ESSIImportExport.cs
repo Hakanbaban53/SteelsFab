@@ -875,7 +875,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint centerPoint = otherUnitPoints[1];
                                 UnitPoint startPoint = otherUnitPoints[0];
                                 UnitPoint endPoint = unitPoint;
-                                double num = PointHelper.Distance(otherUnitPoints[0], otherUnitPoints[1], bool0: true);
+                                double num = PointHelper.Distance(otherUnitPoints[0], otherUnitPoints[1], isRounded: true);
                                 centerPoint = otherUnitPoints[1];
                                 startPoint = unitPoint;
                                 endPoint = otherUnitPoints[0];
@@ -930,7 +930,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint nextCenterPoint = thirdUnitPoints[1];
                                 UnitPoint otherStartPoint = thirdUnitPoints[0];
                                 UnitPoint nextStartPoint = unitPoint;
-                                double radius = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], bool0: true);
+                                double radius = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], isRounded: true);
                                 nextCenterPoint = thirdUnitPoints[1];
                                 otherStartPoint = unitPoint;
                                 nextStartPoint = thirdUnitPoints[0];
@@ -1133,7 +1133,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             UnitPoint thirdCenterPoint = fourthUnitPoints[1];
                             UnitPoint thirdStartPoint = fourthUnitPoints[0];
                             UnitPoint otherEndPoint = unitPoint;
-                            double circleRadius = PointHelper.Distance(fourthUnitPoints[0], fourthUnitPoints[1], bool0: true);
+                            double circleRadius = PointHelper.Distance(fourthUnitPoints[0], fourthUnitPoints[1], isRounded: true);
                             thirdCenterPoint = fourthUnitPoints[1];
                             thirdStartPoint = unitPoint;
                             otherEndPoint = fourthUnitPoints[0];
@@ -1189,7 +1189,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint arcCenter = move[1];
                                 UnitPoint fourthStartPoint = move[0];
                                 UnitPoint arcNextStartPoint = unitPoint;
-                                double arcRadius = PointHelper.Distance(move[0], move[1], bool0: true);
+                                double arcRadius = PointHelper.Distance(move[0], move[1], isRounded: true);
                                 arcCenter = move[1];
                                 fourthStartPoint = unitPoint;
                                 arcNextStartPoint = move[0];

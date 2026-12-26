@@ -259,7 +259,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             IDrawObject previousClone = drawObjects[previousIndex].CloneDrawingObjectWithSameId();
                             IDrawObject currentClone = drawObject.CloneDrawingObjectWithSameId();
-                            if (previousClone is LineTool previousLine && currentClone is LineTool currentLine && LineHelper.FindApparentIntersectPoint(currentLine, previousLine, bool0: true, bool1: true).IsNaN)
+                            if (previousClone is LineTool previousLine && currentClone is LineTool currentLine && LineHelper.FindApparentIntersectPoint(currentLine, previousLine, requireOnFirst: true, requireOnSecond: true).IsNaN)
                             {
                                 result.IsClickedOnSPorEP = false;
                                 return result;
@@ -280,7 +280,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             IDrawObject nextClone = drawObjects[nextIndex].CloneDrawingObjectWithSameId();
                             IDrawObject currentClone = drawObject.CloneDrawingObjectWithSameId();
-                            if (currentClone is LineTool currentLine && nextClone is LineTool nextLine && LineHelper.FindApparentIntersectPoint(nextLine, currentLine, bool0: true, bool1: true).IsNaN)
+                            if (currentClone is LineTool currentLine && nextClone is LineTool nextLine && LineHelper.FindApparentIntersectPoint(nextLine, currentLine, requireOnFirst: true, requireOnSecond: true).IsNaN)
                             {
                                 result.IsClickedOnSPorEP = false;
                                 return result;
@@ -648,7 +648,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
 
-                    double distance = PointHelper.Distance(near.XWhole, near.YWhole, hit.XWhole, hit.YWhole, bool0: true);
+                    double distance = PointHelper.Distance(near.XWhole, near.YWhole, hit.XWhole, hit.YWhole, isRounded: true);
                     if (closest == null || distance.CompareTo(closestDistance) < 0)
                     {
                         closest = new PossibleConnectionObject(edge, hit);
@@ -767,7 +767,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LineParameter firstParam = firstLine.LineParam;
                 LineParameter secondParam = secondLine.LineParam;
-                UnitPoint otherIntersection = LineHelper.FindApparentIntersectPoint(secondLine, firstLine, bool0: true, bool1: true);
+                UnitPoint otherIntersection = LineHelper.FindApparentIntersectPoint(secondLine, firstLine, requireOnFirst: true, requireOnSecond: true);
                 if (otherIntersection.IsNaN)
                 {
                     return UnitPoint.Null;

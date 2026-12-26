@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         return false;
                     }
-                    corner = LineHelper.LinesIntersectPoint(firstStart, firstEnd, secondStart, secondEnd, bool0: true, bool1: true);
+                    corner = LineHelper.LinesIntersectPoint(firstStart, firstEnd, secondStart, secondEnd, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                 }
                 else
                 {
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     second.EndPoint = HitUtil.LineEndpointFloating(second.StartPoint, ConversionHelper.DegressToRadians(secondAngle), secondRemaining, roundToWhole: false);
                     secondNormal.RotateShape(90.0, second.EndPoint);
                 }
-                UnitPoint crossing = LineHelper.FindApparentIntersectPoint(firstNormal.LineParam.StartPoint, firstNormal.LineParam.EndPoint, secondNormal.LineParam.StartPoint, secondNormal.LineParam.EndPoint, bool0: true, bool1: true);
+                UnitPoint crossing = LineHelper.FindApparentIntersectPoint(firstNormal.LineParam.StartPoint, firstNormal.LineParam.EndPoint, secondNormal.LineParam.StartPoint, secondNormal.LineParam.EndPoint, requireOnFirst: true, requireOnSecond: true);
                 if (crossing == UnitPoint.Empty)
                 {
                     return false;
@@ -428,7 +428,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             double angle = ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0);
             UnitPoint end = HitUtil.LineEndpointFloating(center, angle, length, roundToWhole: false);
             LineTool normal = LineTool.GetLine(new LineParameter(center, end));
-            return LineHelper.FindApparentIntersectPoint(line, normal, bool0: true, bool1: true);
+            return LineHelper.FindApparentIntersectPoint(line, normal, requireOnFirst: true, requireOnSecond: true);
         }
     }
 }

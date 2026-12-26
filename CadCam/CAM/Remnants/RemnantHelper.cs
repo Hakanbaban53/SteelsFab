@@ -1341,7 +1341,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                     IDrawObject drawObject = drawObjects[i];
                     if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line)
                     {
-                        UnitPoint item = LineHelper.FindApparentIntersectPoint(line, drawObject as LineTool, extendLine, bool1: false);
+                        UnitPoint item = LineHelper.FindApparentIntersectPoint(line, drawObject as LineTool, extendLine, requireOnSecond: false);
                         if (!item.IsEmpty && !item.IsNaN && !item.IsNull)
                         {
                             list.Add(item);
@@ -1694,10 +1694,10 @@ namespace SteelsFab.CadCam.CAM.Remnants
                     continue;
                 }
                 LineTool? secondLine = drawObject as LineTool;
-                UnitPoint item = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, bool0: false, bool1: false);
+                UnitPoint item = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, requireOnFirst: false, requireOnSecond: false);
                 if (item.IsEmpty)
                 {
-                    item = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, bool0: true, bool1: false);
+                    item = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, requireOnFirst: true, requireOnSecond: false);
                     if (item.IsEmpty)
                     {
                         continue;
@@ -1720,7 +1720,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
             {
                 return null;
             }
-            if (!PointHelper.Distance(firstLine.LineParam.EndPoint, key, bool0: true).LessOrEqualsInPrecision4(piercingHoleRadius))
+            if (!PointHelper.Distance(firstLine.LineParam.EndPoint, key, isRounded: true).LessOrEqualsInPrecision4(piercingHoleRadius))
             {
                 return null;
             }

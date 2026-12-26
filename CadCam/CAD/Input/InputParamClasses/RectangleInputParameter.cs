@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         public double BrowsableWidth
         {
             get => ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
-                    ? PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision()
+                    ? PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, isRounded: true).RoundToThreePrecision()
                     : _browsableWidth;
             set
             {
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         public double BrowsableHeight
         {
             get => ParameterHelper.IsValidUnitPoint(mSecondPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
-                    ? PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision()
+                    ? PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, isRounded: true).RoundToThreePrecision()
                     : _browsableHeight;
             set
             {
@@ -314,8 +314,8 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         {
             if (ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint) && ParameterHelper.IsValidUnitPoint(mEndPoint))
             {
-                mHeight = PointHelper.Distance(mFirstPoint, mEndPoint, bool0: true);
-                mWidth = PointHelper.Distance(mStartPoint, mFirstPoint, bool0: true);
+                mHeight = PointHelper.Distance(mFirstPoint, mEndPoint, isRounded: true);
+                mWidth = PointHelper.Distance(mStartPoint, mFirstPoint, isRounded: true);
             }
         }
 

@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocCategory("Rectangle")]
         public double BrowsableHeight
         {
-            get => PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision();
+            get => PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, isRounded: true).RoundToThreePrecision();
             set
             {
                 _browsableHeight = Math.Abs(value);
@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDescription("Width")]
         public double BrowsableWidth
         {
-            get => PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision();
+            get => PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, isRounded: true).RoundToThreePrecision();
             set
             {
                 _browsableWidth = Math.Abs(value);
@@ -258,8 +258,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private void SetHeightWidth()
         {
-            mHeight = PointHelper.Distance(FirstPoint, EndPoint, bool0: true);
-            mWidth = PointHelper.Distance(StartPoint, FirstPoint, bool0: true);
+            mHeight = PointHelper.Distance(FirstPoint, EndPoint, isRounded: true);
+            mWidth = PointHelper.Distance(StartPoint, FirstPoint, isRounded: true);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)
@@ -340,8 +340,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 side1 = new UnitPoint(previous1.Point);
             }
-            side1 = LineHelper.NearestPointOnLine(fixedCorner, side1, target, bool0: true);
-            side2 = LineHelper.NearestPointOnLine(fixedCorner, side2, target, bool0: true);
+            side1 = LineHelper.NearestPointOnLine(fixedCorner, side1, target, isUnbounded: true);
+            side2 = LineHelper.NearestPointOnLine(fixedCorner, side2, target, isUnbounded: true);
             dragged = target;
             if (fixedCorner != side2)
             {

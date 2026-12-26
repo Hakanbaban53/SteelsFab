@@ -613,7 +613,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static UnitPoint MeetLines(LineTool previous, LineTool next, bool adjustEndpoints)
         {
-            UnitPoint point = LineHelper.FindApparentIntersectPoint(next, previous, bool0: true, bool1: true);
+            UnitPoint point = LineHelper.FindApparentIntersectPoint(next, previous, requireOnFirst: true, requireOnSecond: true);
             if (point.IsNaN)
             {
                 return UnitPoint.Null;
@@ -848,7 +848,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             IDrawObject thirdDrawObject = drawObjects[previousIndex].CloneDrawingObjectWithSameId();
                             IDrawObject fourthDrawObject = drawObject.CloneDrawingObjectWithSameId();
-                            if (thirdDrawObject is LineTool line2 && fourthDrawObject is LineTool line3 && LineHelper.FindApparentIntersectPoint(line3, line2, bool0: true, bool1: true).IsNaN)
+                            if (thirdDrawObject is LineTool line2 && fourthDrawObject is LineTool line3 && LineHelper.FindApparentIntersectPoint(line3, line2, requireOnFirst: true, requireOnSecond: true).IsNaN)
                             {
                                 connectingResult2.IsClickedOnSPorEP = false;
                                 return connectingResult2;
@@ -869,7 +869,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             IDrawObject drawObject6 = drawObjects[nextIndex].CloneDrawingObjectWithSameId();
                             IDrawObject drawObject7 = drawObject.CloneDrawingObjectWithSameId();
-                            if (drawObject7 is LineTool line4 && drawObject6 is LineTool line5 && LineHelper.FindApparentIntersectPoint(line5, line4, bool0: true, bool1: true).IsNaN)
+                            if (drawObject7 is LineTool line4 && drawObject6 is LineTool line5 && LineHelper.FindApparentIntersectPoint(line5, line4, requireOnFirst: true, requireOnSecond: true).IsNaN)
                             {
                                 connectingResult2.IsClickedOnSPorEP = false;
                                 return connectingResult2;
@@ -1708,11 +1708,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = points.RemoveAll(point => !ShapeHelper.IsPointOnGeometry(edge, point, tolerance));
                 if (points.Count > 0)
                 {
-                    UnitPoint nearest = points.MinBy(point => PointHelper.Distance(target.XWhole, target.YWhole, point.XWhole, point.YWhole, bool0: true));
+                    UnitPoint nearest = points.MinBy(point => PointHelper.Distance(target.XWhole, target.YWhole, point.XWhole, point.YWhole, isRounded: true));
                     contacts.Add(new ConnectionContact(edge, nearest));
                 }
             }
-            return contacts.MinBy(contact => PointHelper.Distance(target.XWhole, target.YWhole, contact.Point.XWhole, contact.Point.YWhole, bool0: true));
+            return contacts.MinBy(contact => PointHelper.Distance(target.XWhole, target.YWhole, contact.Point.XWhole, contact.Point.YWhole, isRounded: true));
         }
 
         private ConnectionContact? FindContactOnEdge(LineTool guide, IReadOnlyList<IDrawObject> contour, UnitPoint origin)
@@ -1725,11 +1725,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = points.RemoveAll(point => !edge.PointInObject(CurrentCanvas, point));
                 if (points.Count > 0)
                 {
-                    UnitPoint nearest = points.MinBy(point => PointHelper.Distance(origin.XWhole, origin.YWhole, point.XWhole, point.YWhole, bool0: false));
+                    UnitPoint nearest = points.MinBy(point => PointHelper.Distance(origin.XWhole, origin.YWhole, point.XWhole, point.YWhole, isRounded: false));
                     contacts.Add(new ConnectionContact(edge, nearest));
                 }
             }
-            return contacts.MinBy(contact => PointHelper.Distance(origin.XWhole, origin.YWhole, contact.Point.XWhole, contact.Point.YWhole, bool0: true));
+            return contacts.MinBy(contact => PointHelper.Distance(origin.XWhole, origin.YWhole, contact.Point.XWhole, contact.Point.YWhole, isRounded: true));
         }
 
         private static Dictionary<string, UndoRedoPartConnectionData>? CaptureCommonCutGroups(CamCanvas canvas, CAMShapeTool first, CAMShapeTool second)
@@ -1769,7 +1769,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 case { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter lineParameter }:
                     {
-                        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParam.StartPoint, lineParam.EndPoint, bool0: false, bool1: true);
+                        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, lineParam.StartPoint, lineParam.EndPoint, requireOnFirst: false, requireOnSecond: true);
                         if (!(apparentIntersectPoint == UnitPoint.Empty))
                         {
                             points.Add(apparentIntersectPoint);
@@ -1817,7 +1817,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         for (int index = 0; index + 1 < unitPoints.Count; index++)
                         {
                             UnitPoint point = UnitPoint.Empty;
-                            _ = LineHelper.LinesIntersect(unitPoints[index], unitPoints[index + 1], lineParam.StartPoint, lineParam.EndPoint, ref point, bool0: false, bool1: true);
+                            _ = LineHelper.LinesIntersect(unitPoints[index], unitPoints[index + 1], lineParam.StartPoint, lineParam.EndPoint, ref point, requireOnFirst: false, requireOnSecond: true);
                             if (!point.IsEmpty)
                             {
                                 points.Add(point);

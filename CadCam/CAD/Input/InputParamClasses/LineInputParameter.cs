@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             {
                 if (ParameterHelper.IsValidStartEndPoint(Xs, Ys, Xe, Ye))
                 {
-                    _length = PointHelper.Distance(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye), bool0: true).RoundToSmallPrecision();
+                    _length = PointHelper.Distance(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye), isRounded: true).RoundToSmallPrecision();
                 }
                 return _length;
             }

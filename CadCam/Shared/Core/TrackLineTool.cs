@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            UnitPoint empty = !LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, bool0: true) : cadCanvas.MousePoint;
+            UnitPoint empty = !LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, isUnbounded: true) : cadCanvas.MousePoint;
             if (empty == UnitPoint.Empty)
             {
                 return;
@@ -345,7 +345,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint cursorPoint = mousePoint;
             if (!LineHelper.IsPointInLine(LineParam, mousePoint, 0.0001))
             {
-                mousePoint = LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, mousePoint, bool0: false);
+                mousePoint = LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, mousePoint, isUnbounded: false);
             }
             if (mousePoint == UnitPoint.Empty || mousePoint == UnitPoint.Null)
             {

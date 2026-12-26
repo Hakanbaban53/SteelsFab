@@ -502,7 +502,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return null;
             }
             List<IDrawObject> list = [];
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, requireOnFirst: true, requireOnSecond: true);
             if (unitPoint.IsNaN)
             {
                 return null;
@@ -560,14 +560,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint secondUnitPoint2 = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint = ShapeHelper.SelectLineAndArcIntersectionPointExtended(line, curve, unitPoint, secondUnitPoint2, bool0: false);
+                    unitPoint = ShapeHelper.SelectLineAndArcIntersectionPointExtended(line, curve, unitPoint, secondUnitPoint2, preferFirst: false);
                 }
             }
             double angle = ConversionHelper.DegressToRadians(line.LineParam.Angle - 180.0);
             UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(unitPoint, angle, loopSetting.Radius, roundToWhole: false);
             if (unitPoint.EqualsInPrecision(curve.CurveParam.EndPoint, tolerance))
             {
-                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
+                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: false);
                 angle = ConversionHelper.DegressToRadians(lineSegmentFragmentFromCurve.LineParam.Angle);
             }
             else
@@ -603,12 +603,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint secondUnitPoint2 = new(secondX, secondY);
             if (num == 2)
             {
-                unitPoint = ShapeHelper.SelectLineAndArcIntersectionPointExtended(line, curve, unitPoint, secondUnitPoint2, bool0: true);
+                unitPoint = ShapeHelper.SelectLineAndArcIntersectionPointExtended(line, curve, unitPoint, secondUnitPoint2, preferFirst: true);
             }
             double angle;
             if (unitPoint.EqualsInPrecision(curve.CurveParam.StartPoint, tolerance))
             {
-                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
+                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: true);
                 angle = ConversionHelper.DegressToRadians(lineSegmentFragmentFromCurve.LineParam.Angle - 180.0);
             }
             else
@@ -643,7 +643,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             firstCurve = outgoing;
             LineTool tangentLineAtGivenAngle = ArcHelper.GetTangentLineAtGivenAngle(secondCurve, secondCurve.CurveParam.EndAngle, 5.0);
             LineTool tangentLineAtGivenAngle2 = ArcHelper.GetTangentLineAtGivenAngle(firstCurve, firstCurve.CurveParam.StartAngle, 5.0);
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(tangentLineAtGivenAngle, tangentLineAtGivenAngle2, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(tangentLineAtGivenAngle, tangentLineAtGivenAngle2, requireOnFirst: true, requireOnSecond: true);
             if (unitPoint.IsNaN)
             {
                 return null;
@@ -657,7 +657,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double angle;
             if (otherUnitPoint.EqualsInPrecision(firstCurve.CurveParam.StartPoint, tolerance))
             {
-                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(firstCurve, bool0: true);
+                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(firstCurve, atStart: true);
                 angle = ConversionHelper.DegressToRadians(lineSegmentFragmentFromCurve.LineParam.Angle - 180.0);
             }
             else
@@ -667,7 +667,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(otherUnitPoint, angle, loopSetting.Radius, roundToWhole: false);
             if (otherUnitPoint.EqualsInPrecision(secondCurve.CurveParam.EndPoint, tolerance))
             {
-                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(secondCurve, bool0: false);
+                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(secondCurve, atStart: false);
                 angle = ConversionHelper.DegressToRadians(lineSegmentFragmentFromCurve2.LineParam.Angle);
             }
             else
@@ -733,7 +733,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static ArcTool CreateCornerArc(LineTool firstLine, LineTool secondLine, LoopSetting loopSetting)
         {
             double radius = loopSetting.Radius;
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(firstLine, secondLine, requireOnFirst: true, requireOnSecond: true);
             double num = firstLine.LineParam.Angle - secondLine.LineParam.Angle;
             num %= 360.0;
             if (num < 0.0)
@@ -761,10 +761,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint fourthUnitPoint = CircleHelper.PointOnCircleAtAngle(otherUnitPoint, radius, lowerAngle);
             UnitPoint p = HitUtil.LineEndpointFloating(thirdUnitPoint, angle, 10.0, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(thirdUnitPoint, p));
-            UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(secondLine, line2, bool0: true, bool1: true);
+            UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(secondLine, line2, requireOnFirst: true, requireOnSecond: true);
             UnitPoint p2 = HitUtil.LineEndpointFloating(fourthUnitPoint, angle, 10.0, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(fourthUnitPoint, p2));
-            UnitPoint otherApparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstLine, line3, bool0: true, bool1: true);
+            UnitPoint otherApparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstLine, line3, requireOnFirst: true, requireOnSecond: true);
             if (startDistance < endDistance)
             {
                 secondLine.LineParam.EndPoint = apparentIntersectPoint;
@@ -1060,7 +1060,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     unitPoint = line6.LineParam.StartPoint;
                 }
                 UnitPoint crossing = UnitPoint.Empty;
-                if (!LineHelper.LinesIntersect(line2.LineParam.StartPoint, line2.LineParam.EndPoint, line5.LineParam.StartPoint, line5.LineParam.EndPoint, ref crossing, bool0: true, bool1: true))
+                if (!LineHelper.LinesIntersect(line2.LineParam.StartPoint, line2.LineParam.EndPoint, line5.LineParam.StartPoint, line5.LineParam.EndPoint, ref crossing, requireOnFirst: true, requireOnSecond: true))
                 {
                     return list;
                 }
@@ -1146,7 +1146,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             switch (first, second)
             {
                 case (LineTool a, LineTool b):
-                    UnitPoint intersection = LineHelper.FindApparentIntersectPoint(b, a, bool0: true, bool1: true);
+                    UnitPoint intersection = LineHelper.FindApparentIntersectPoint(b, a, requireOnFirst: true, requireOnSecond: true);
                     return intersection.IsNaN ? UnitPoint.Null : intersection;
                 case (LineTool line, CurveTool curve):
                     intersections = IntersectionHelper.CurveLineIntersection(curve, line, ref firstPoint, ref secondPoint, nearLineEnd: false);
@@ -1387,20 +1387,20 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool IsSharpCorner(LineTool line, CurveTool curve)
         {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
+            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: true);
             return IsSharpCorner(line, lineSegmentFragmentFromCurve);
         }
 
         private static bool IsSharpCorner(CurveTool curve, LineTool line)
         {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
+            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: false);
             return IsSharpCorner(lineSegmentFragmentFromCurve, line);
         }
 
         private static bool IsSharpCorner(CurveTool firstCurve, CurveTool secondCurve)
         {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(firstCurve, bool0: false);
-            LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(secondCurve, bool0: true);
+            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(firstCurve, atStart: false);
+            LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(secondCurve, atStart: true);
             return IsSharpCorner(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2);
         }
 
@@ -2148,7 +2148,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double sideAngle = (isBelowLimit = lineAngle < limitAngle) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
             UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint2, ConversionHelper.DegressToRadians(sideAngle), CommonConstants.MMScan, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(secondUnitPoint2, p2));
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return false;
@@ -2162,7 +2162,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(rayAngle), CommonConstants.MMScan, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, p3));
             LineTool otherLine = isBelowLimit ? lineTool : secondLine;
-            UnitPoint secondUnitPoint = LineHelper.LinesIntersectPoint(otherLine.LineParam.StartPoint, otherLine.LineParam.EndPoint, line3.LineParam.StartPoint, line3.LineParam.EndPoint, bool0: true, bool1: true);
+            UnitPoint secondUnitPoint = LineHelper.LinesIntersectPoint(otherLine.LineParam.StartPoint, otherLine.LineParam.EndPoint, line3.LineParam.StartPoint, line3.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (secondUnitPoint == UnitPoint.Empty)
             {
                 return false;

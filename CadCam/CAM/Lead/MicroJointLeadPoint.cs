@@ -483,14 +483,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         double transitionBevelOffset = BevelShapeHelper.GetTransitionBevelOffset(drawObject);
                         num += transitionBevelOffset;
-                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
+                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: true);
                         double shapeAngle = lineSegmentFragmentFromCurve.LineParam.Angle;
                         double normalAngle = shapeAngle + 90.0;
                         if ((leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW && !isInner) || (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW && isInner))
                         {
                             normalAngle = shapeAngle - 90.0;
                         }
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, num, normalAngle, bool0: true);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, num, normalAngle, isDegrees: true);
                         leadPoint.LeadInLength = num;
                         leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
                         break;
@@ -524,7 +524,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             bevelNormalAngle = shapeAngle - 90.0;
                         }
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, num, bevelNormalAngle, bool0: true);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, num, bevelNormalAngle, isDegrees: true);
                         leadPoint.LeadInLength = num;
                         leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
                         break;
@@ -563,10 +563,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                             break;
                         }
-                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
+                        LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: false);
                         double angle = lineSegmentFragmentFromCurve.LineParam.Angle;
                         double normalAngle = angle + 180.0 - 90.0;
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, num, normalAngle, bool0: true);
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, num, normalAngle, isDegrees: true);
                         leadPoint.LeadOutLength = num;
                         leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
                         break;
@@ -581,7 +581,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         double shapeAngle = ShapeHelper.GetShapeAngle(drawObject);
                         double lineNormalAngle = shapeAngle + 180.0 - 90.0;
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, num, lineNormalAngle, bool0: true);
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, num, lineNormalAngle, isDegrees: true);
                         leadPoint.LeadOutLength = num;
                         leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
                         break;

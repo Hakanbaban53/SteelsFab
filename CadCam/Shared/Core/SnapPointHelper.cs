@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (GetLineParameter(secondDrawObject) is { } line)
                 {
-                    UnitPoint point = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, unitPoint, bool0: false);
+                    UnitPoint point = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, unitPoint, isUnbounded: false);
                     return !secondDrawObject.PointInObject(canvas, point) ? UnitPoint.Empty : point;
                 }
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
@@ -152,7 +152,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint endPoint = ShapeHelper.GetEndPoint(firstDrawObject);
             if (GetLineParameter(secondDrawObject) is { } line)
             {
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, endPoint, bool0: false);
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, endPoint, isUnbounded: false);
                 return !secondDrawObject.PointInObject(canvas, unitPoint) ? UnitPoint.Empty : unitPoint;
             }
             if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
@@ -650,12 +650,12 @@ namespace SteelsFab.CadCam.Shared.Core
         internal static UnitPoint FindNearestRadialPoint(double angle, double radius, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             List<UnitPoint> list = [];
-            UnitPoint unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, angle, bool0: true);
+            UnitPoint unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, angle, isDegrees: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
             }
-            unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, angle + 180.0, bool0: true);
+            unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, angle + 180.0, isDegrees: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
@@ -679,7 +679,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
                 UnitPoint otherUnitPoint = unitPoints[i];
                 UnitPoint fourthUnitPoint = unitPoints[nextIndex];
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(otherUnitPoint, fourthUnitPoint, thirdUnitPoint, bool0: false);
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(otherUnitPoint, fourthUnitPoint, thirdUnitPoint, isUnbounded: false);
                 if (LineHelper.IsPointInLine(otherUnitPoint, fourthUnitPoint, unitPoint, pointTolerance))
                 {
                     list.Add(unitPoint);

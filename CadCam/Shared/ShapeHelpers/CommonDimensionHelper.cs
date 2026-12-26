@@ -12,11 +12,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public const double ArrowAngle = 30.0;
 
-        private const double value2 = 10.0;
+        private const double textOffsetUnits = 10.0;
 
-        private const double value3 = 10.0;
+        private const double gapUnits = 10.0;
 
-        private const double value4 = 5.0;
+        private const double extensionUnits = 5.0;
 
         public static bool GetMousePointDirection(LineTool line, UnitPoint unitPoint)
         {
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double GetDimensionTextSize()
         {
-            double num = value2 * CommonConstants.MMScan;
+            double num = textOffsetUnits * CommonConstants.MMScan;
             return DipHelper.PtToDip(num);
         }
 
@@ -144,12 +144,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static double GetConnectingLineMinLength()
         {
-            return value3 * CommonConstants.MMScan;
+            return gapUnits * CommonConstants.MMScan;
         }
 
         public static double GetDimensionTextGuideLineLength()
         {
-            return value4 * CommonConstants.MMScan;
+            return extensionUnits * CommonConstants.MMScan;
         }
 
     }

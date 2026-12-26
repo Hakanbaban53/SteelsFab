@@ -574,7 +574,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static int WillLineLineIntersect(LineParameter line1, LineParameter lineToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
         {
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line1.StartPoint, line1.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line1.StartPoint, line1.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, requireOnFirst: true, requireOnSecond: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return 0;

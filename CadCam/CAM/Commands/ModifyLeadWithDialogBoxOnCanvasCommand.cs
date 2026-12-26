@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint c = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle2, dialogInput3.Radius, roundToWhole: false);
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dialogInput3.Radius, dialogInput3.Length);
                 double endAngle = (arcTool.ArcParam.StartAngle + arcSweepAngle) % 360.0;
-                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, endAngle, bool0: true);
+                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, endAngle, isDegrees: true);
                 SelectedLead.ShapeParam = new ArcParameter(c, dialogInput3.Radius, arcTool.ArcParam.StartPoint, a, arcTool.ArcParam.Direction);
             }
             else
@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle, dialogInput4.Radius, roundToWhole: false);
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dialogInput4.Radius, dialogInput4.Length);
                 double startAngle = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
-                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, startAngle, bool0: true);
+                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, startAngle, isDegrees: true);
                 SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
             }
             ApplyIfSelected();

@@ -73,9 +73,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
             public const string FIB3000 = "FIB3000";
 
-            public static bool IsLaserMachine(string? string0)
+            public static bool IsLaserMachine(string? machineType)
             {
-                return !string.IsNullOrEmpty(string0) && string0.ToUpperInvariant() switch
+                return !string.IsNullOrEmpty(machineType) && machineType.ToUpperInvariant() switch
                 {
                     "FIB210" or "FIB3000" => true,
                     _ => false,

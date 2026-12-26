@@ -992,7 +992,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = camShapes2[0].RotationAngle - OriginalCAMShapes[0].RotationAngle;
             if (num.Round(1) != 0.0)
             {
-                RotationHelper.RotateParts(wPFCamCanvas, list, num, unitPoint, bool0: true);
+                RotationHelper.RotateParts(wPFCamCanvas, list, num, unitPoint, isUndoable: true);
             }
             RectangleLight boundingRectangleLightCachedIncludingBevel = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(camShapes2);
             RectangleLight boundingRectangleLightCachedIncludingBevel2 = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list.Select(camShape => camShape).ToList());

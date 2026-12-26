@@ -483,8 +483,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             if (CurrentCanvas is CamCanvas camCanvas)
             {
-                RotationHelper.RotateParts(camCanvas, shadowCopyOfCAMShapes, rotationAngle, shadowRotationCenter, bool0: false);
-                RotationHelper.RotateParts(camCanvas, copyOfCAMShapes, rotationAngle, rotationCenter, bool0: false);
+                RotationHelper.RotateParts(camCanvas, shadowCopyOfCAMShapes, rotationAngle, shadowRotationCenter, isUndoable: false);
+                RotationHelper.RotateParts(camCanvas, copyOfCAMShapes, rotationAngle, rotationCenter, isUndoable: false);
             }
         }
 

@@ -318,7 +318,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (leadInLength2 != 0.0 && leadInRadius != 0.0)
                     {
                         double startAngle = lineAngle - sweepAngle;
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, startAngle, bool0: true);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, startAngle, isDegrees: true);
                         leadPoint.LeadInArcCenterPoint = unitPoint;
                     }
                     else
@@ -348,7 +348,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadAngle = shapeAngle + 180.0 - leadInAngle;
             }
-            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadAngle, bool0: true);
+            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadAngle, isDegrees: true);
             leadPoint.LeadInLength = leadInLength;
             leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
         }
@@ -393,7 +393,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), leadOutRadius, isRounded: false);
                     double lineAngle = LineHelper.LineAngle(unitPoint, leadPoint.LoPointOnShape);
                     double endAngle = lineAngle + sweepAngle;
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadOutRadius, endAngle, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadOutRadius, endAngle, isDegrees: true);
                     leadPoint.LeadOutArcCenterPoint = unitPoint;
                 }
                 else
@@ -417,7 +417,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadOutLength = 0.0;
             }
-            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadAngle, bool0: true);
+            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadAngle, isDegrees: true);
             leadPoint.LeadOutLength = leadOutLength;
             leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
         }
@@ -457,7 +457,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, (!isInnerCloseShape) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint.LeadInRadius, isRounded: false);
                         double startAngle = (!isInnerCloseShape) ? (num - sweepAngle + 180.0) : (num - sweepAngle);
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadInRadius, startAngle, bool0: true);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadInRadius, startAngle, isDegrees: true);
                         leadPoint.LeadInArcCenterPoint = unitPoint;
                     }
                     else if (leadPoint.LeadInLength == 0.0)
@@ -472,7 +472,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                         }
                         double lineLeadAngle = (!isInnerCloseShape) ? (num + 90.0 - leadPoint.LeadInAngle) : (num - 90.0 - leadPoint.LeadInAngle);
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, lineLeadAngle, bool0: true);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, lineLeadAngle, isDegrees: true);
                     }
                     return;
                 }
@@ -507,7 +507,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double smallHoleSweep = leadInLength2 / (Math.PI * 2.0 * leadInRadius) * 360.0;
                 UnitPoint leadInArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(num + 180.0), leadInRadius, isRounded: false);
                 double smallHoleAngle = num - smallHoleSweep;
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadInArcCenterPoint, leadInRadius, smallHoleAngle, bool0: true);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadInArcCenterPoint, leadInRadius, smallHoleAngle, isDegrees: true);
                 leadPoint.LeadInArcCenterPoint = leadInArcCenterPoint;
                 return;
             }
@@ -528,7 +528,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     UnitPoint otherLeadInArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, (!isInnerCloseShape) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint.LeadInRadius, isRounded: false);
                     double arcStartAngle = (!isInnerCloseShape) ? (num - arcSweep + 180.0) : (num - arcSweep);
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(otherLeadInArcCenterPoint, leadPoint.LeadInRadius, arcStartAngle, bool0: true);
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(otherLeadInArcCenterPoint, leadPoint.LeadInRadius, arcStartAngle, isDegrees: true);
                     leadPoint.LeadInArcCenterPoint = otherLeadInArcCenterPoint;
                 }
                 else if (leadPoint.LeadInLength == 0.0)
@@ -543,7 +543,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                     }
                     double arcLineAngle = (!isInnerCloseShape) ? (num + 90.0 - leadPoint.LeadInAngle) : (num - 90.0 - leadPoint.LeadInAngle);
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, arcLineAngle, bool0: true);
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, arcLineAngle, isDegrees: true);
                 }
                 return;
             }
@@ -580,7 +580,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     leadInAngle = num + curveSweep + 180.0;
                 }
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(thirdLeadInArcCenterPoint, leadInRadius, leadInAngle, bool0: true);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(thirdLeadInArcCenterPoint, leadInRadius, leadInAngle, isDegrees: true);
                 leadPoint.LeadInArcCenterPoint = thirdLeadInArcCenterPoint;
                 leadPoint.LeadInLength = leadInLength2;
                 leadPoint.LeadInRadius = leadInRadius;
@@ -634,7 +634,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, (!isInnerCloseShape) ? ConversionHelper.DegressToRadians(lineAngle) : ConversionHelper.DegressToRadians(lineAngle + 180.0), leadPoint.LeadOutRadius, isRounded: false);
                         double endAngle = (!isInnerCloseShape) ? (lineAngle + sweepAngle + 180.0) : (lineAngle + sweepAngle);
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadOutRadius, endAngle, bool0: true);
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadOutRadius, endAngle, isDegrees: true);
                         leadPoint.LeadOutArcCenterPoint = unitPoint;
                     }
                     else if (leadPoint.LeadOutLength == 0.0)
@@ -649,7 +649,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             lineAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                         }
                         double lineLeadAngle = (!isInnerCloseShape) ? (lineAngle - 90.0 + leadPoint.LeadOutAngle) : (lineAngle + 90.0 + leadPoint.LeadOutAngle);
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, lineLeadAngle, bool0: true);
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, lineLeadAngle, isDegrees: true);
                     }
                     return;
                 }
@@ -682,7 +682,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double smallHoleSweep = leadOutLength2 / (Math.PI * 2.0 * leadOutRadius) * 360.0;
                     UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(lineAngle + 180.0), leadOutRadius, isRounded: false);
                     double smallHoleAngle = lineAngle + smallHoleSweep;
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, leadOutRadius, smallHoleAngle, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, leadOutRadius, smallHoleAngle, isDegrees: true);
                     leadPoint.LeadOutArcCenterPoint = leadOutArcCenterPoint;
                 }
                 else
@@ -709,7 +709,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     UnitPoint otherLeadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, (!isInnerCloseShape) ? ConversionHelper.DegressToRadians(lineAngle) : ConversionHelper.DegressToRadians(lineAngle + 180.0), leadPoint.LeadOutRadius, isRounded: false);
                     double arcEndAngle = (!isInnerCloseShape) ? (lineAngle + arcSweep + 180.0) : (lineAngle + arcSweep);
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(otherLeadOutArcCenterPoint, leadPoint.LeadOutRadius, arcEndAngle, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(otherLeadOutArcCenterPoint, leadPoint.LeadOutRadius, arcEndAngle, isDegrees: true);
                     leadPoint.LeadOutArcCenterPoint = otherLeadOutArcCenterPoint;
                 }
                 else if (leadPoint.LeadOutLength == 0.0)
@@ -724,7 +724,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         lineAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
                     double arcLineAngle = (!isInnerCloseShape) ? (lineAngle - 90.0 + leadPoint.LeadOutAngle) : (lineAngle + 90.0 + leadPoint.LeadOutAngle);
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, arcLineAngle, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, arcLineAngle, isDegrees: true);
                 }
                 return;
             }
@@ -761,7 +761,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     leadOutAngle = lineAngle - curveSweep + 180.0;
                 }
-                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(thirdLeadOutArcCenterPoint, leadOutRadius, leadOutAngle, bool0: true);
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(thirdLeadOutArcCenterPoint, leadOutRadius, leadOutAngle, isDegrees: true);
                 leadPoint.LeadOutArcCenterPoint = thirdLeadOutArcCenterPoint;
                 leadPoint.LeadOutLength = leadOutLength2;
                 leadPoint.LeadOutRadius = leadOutRadius;
@@ -826,7 +826,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case { ObjectType: CommonEnums.EShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
-                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
+                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, isDegrees: true);
                         leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
                         leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
                         flag = true;
@@ -878,7 +878,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case { ObjectType: CommonEnums.EShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
-                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
+                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, isDegrees: true);
                         leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
                         leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
                         flag = true;
@@ -961,7 +961,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: true);
+                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, atStart: true);
             }
             double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool, lineTool4);
             double leadInDirection = angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0) ? (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0 : (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (angleBetweenLines / 2.0);
@@ -979,7 +979,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadInLength = 0.0;
                 leadInDirection = 0.0;
             }
-            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, bool0: true);
+            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
             CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
             if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead))
             {
@@ -988,7 +988,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     leadInDirection -= 180.0;
                 }
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, bool0: true);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
             }
             leadPoint.LeadInLength = leadInLength;
             leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
@@ -1010,7 +1010,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool4 = null;
-            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
+            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: true);
             double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool, lineTool4);
             double leadInDirection = angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (angleBetweenLines / 2.0);
             if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
@@ -1032,12 +1032,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (leadInLength2 != 0.0 && leadInRadius != 0.0)
             {
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, bool0: true);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                 CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
                 if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead))
                 {
                     leadInDirection += 180.0;
-                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, bool0: true);
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                 }
                 leadPoint.LeadInLength = leadInLength;
                 leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
@@ -1077,7 +1077,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: false);
+                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, atStart: false);
             }
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool4);
             double leadOutDirection = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
@@ -1097,7 +1097,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadOutRadius = leadOutRadius;
                 leadPoint.LeadOutLength = mmScan3;
             }
-            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadOutDirection, bool0: true);
+            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadOutDirection, isDegrees: true);
             leadPoint.LeadOutLength = leadOutLength;
             leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
         }
@@ -1123,7 +1123,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadOutAsArcSelected = false;
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool4 = null;
-            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
+            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, atStart: false);
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool4);
             double leadOutDirection = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
                 ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - (num / 2.0))
@@ -1147,11 +1147,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     leadOutDirection -= 360.0;
                 }
-                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadOutDirection, bool0: true);
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, leadOutDirection, isDegrees: true);
                 CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
                 if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead))
                 {
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(double1: (leadPoint.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? (leadOutDirection + 180.0) : (leadOutDirection - 180.0), unitPoint: leadPoint.LoPointOnShape, double0: leadOutLength, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(angle: (leadPoint.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? (leadOutDirection + 180.0) : (leadOutDirection - 180.0), unitPoint: leadPoint.LoPointOnShape, radius: leadOutLength, isDegrees: true);
                 }
                 leadPoint.LeadOutLength = leadOutLength;
                 leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);

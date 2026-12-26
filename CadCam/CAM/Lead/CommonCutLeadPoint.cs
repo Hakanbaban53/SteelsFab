@@ -53,13 +53,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double sweepAngle = LeadInLength / (Math.PI * 2.0 * LeadInRadius) * 360.0;
                 UnitPoint unitPoint = HitUtil.LineEndpoint(LiPointOnShape, ConversionHelper.DegressToRadians(num), LeadInRadius, isRounded: false);
                 double startAngle = num - sweepAngle + 180.0;
-                LeadInPoint = CircleHelper.PointOnCircle(unitPoint, LeadInRadius, startAngle, bool0: true);
+                LeadInPoint = CircleHelper.PointOnCircle(unitPoint, LeadInRadius, startAngle, isDegrees: true);
                 LeadInArcCenterPoint = unitPoint;
             }
             else
             {
                 double lineAngle = LineHelper.LineAngle(LoPointOnShape, LiPointOnShape);
-                LeadInPoint = CircleHelper.PointOnCircle(LiPointOnShape, LeadInLength, lineAngle, bool0: true);
+                LeadInPoint = CircleHelper.PointOnCircle(LiPointOnShape, LeadInLength, lineAngle, isDegrees: true);
             }
             if (isLeadOutAsArcSelected)
             {
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double outSweepAngle = LeadOutLength / (Math.PI * 2.0 * LeadOutRadius) * 360.0;
                     UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(LoPointOnShape, ConversionHelper.DegressToRadians(outLineAngle), LeadOutRadius, isRounded: false);
                     double endAngle = outLineAngle + outSweepAngle + 180.0;
-                    LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, LeadOutRadius, endAngle, bool0: true);
+                    LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, LeadOutRadius, endAngle, isDegrees: true);
                     LeadOutArcCenterPoint = leadOutArcCenterPoint;
                 }
                 else
@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             else
             {
                 double outDirectionAngle = LineHelper.LineAngle(LiPointOnShape, LoPointOnShape);
-                LeadOutPoint = CircleHelper.PointOnCircle(LoPointOnShape, LeadInLength, outDirectionAngle, bool0: true);
+                LeadOutPoint = CircleHelper.PointOnCircle(LoPointOnShape, LeadInLength, outDirectionAngle, isDegrees: true);
             }
             base.SetLeadObject();
         }

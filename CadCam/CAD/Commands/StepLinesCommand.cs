@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else if (start1.EqualsInPrecision(start2, 0.001) || end1.EqualsInPrecision(start2, 0.001) || end2.EqualsInPrecision(start1, 0.001) || end2.EqualsInPrecision(end1, 0.001))
             {
-                corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, bool0: true, bool1: true);
+                corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             }
             else
             {
@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             turned1.RotateShape(90.0, cut1);
             UnitPoint cut2 = Shorten(copy2, !(PointHelper.Distance(start2, corner) > PointHelper.Distance(end2, corner)), length2);
             turned2.RotateShape(90.0, cut2);
-            UnitPoint step = LineHelper.FindApparentIntersectPoint(turned1.LineParam.StartPoint, turned1.LineParam.EndPoint, turned2.LineParam.StartPoint, turned2.LineParam.EndPoint, bool0: true, bool1: true);
+            UnitPoint step = LineHelper.FindApparentIntersectPoint(turned1.LineParam.StartPoint, turned1.LineParam.EndPoint, turned2.LineParam.StartPoint, turned2.LineParam.EndPoint, requireOnFirst: true, requireOnSecond: true);
             if (step == UnitPoint.Empty)
             {
                 return null;

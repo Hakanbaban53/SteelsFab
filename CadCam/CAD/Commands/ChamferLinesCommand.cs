@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return null;
             }
-            UnitPoint corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, bool0: true, bool1: true);
+            UnitPoint corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (corner == UnitPoint.Empty || await AskDistances().ConfigureAwait(true) is not { } cut)
             {
                 return null;

@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint);
                 if (intersectionPoint == UnitPoint.Empty)
                 {
-                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: false);
+                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, endPoint, otherUnitPoint, thirdUnitPoint, requireOnFirst: true, requireOnSecond: false);
                     if (!(apparentIntersectPoint == UnitPoint.Empty))
                     {
                         otherLineParameter.ExtendLineToPoint(apparentIntersectPoint);

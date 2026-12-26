@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return list;
             }
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
+            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (unitPoint.IsEmpty)
             {
                 return list;

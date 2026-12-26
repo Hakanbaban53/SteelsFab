@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     ArrangeStartToEnd(previousLine, transitionProbe, nextLine);
                     intersection = LineHelper.LinesIntersectPoint(previousLine.LineParam.StartPoint, previousLine.LineParam.EndPoint,
-                        nextLine.LineParam.StartPoint, nextLine.LineParam.EndPoint, bool0: true, bool1: true);
+                        nextLine.LineParam.StartPoint, nextLine.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                     if (!intersection.IsEmpty &&
                         (IsPastLineExtension(previousLine.LineParam, intersection) || IsPastLineExtension(nextLine.LineParam, intersection)))
                     {
@@ -444,13 +444,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShape, Func<IDrawObject, bool>? func2 = null, bool bool0 = false)
+        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShape, Func<IDrawObject, bool>? func2 = null, bool skipLoops = false)
         {
             if (closeShape == null)
             {
                 return;
             }
-            if (bool0)
+            if (skipLoops)
             {
                 CommonEnums.EArc3PDirection eArc3PDirection = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, bool0: true);
@@ -464,15 +464,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 closeShape.InvalidateContourRegion();
             }
-            if (bool0)
+            if (skipLoops)
             {
                 ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
         }
 
-        public static void RemoveReplaceGeneratedCurves(CloseShapeTool? closeShape, bool bool0 = false)
+        public static void RemoveReplaceGeneratedCurves(CloseShapeTool? closeShape, bool skipLoops = false)
         {
-            RemoveReplaceGeneratedCurvesWithFunc(closeShape, bool0: bool0);
+            RemoveReplaceGeneratedCurvesWithFunc(closeShape, skipLoops: skipLoops);
         }
 
         private static bool ReplaceGeneratedTransitions(List<IDrawObject> contour, Func<IDrawObject, bool>? filter = null)
@@ -505,16 +505,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 && (shape.ShapeParam.Bevel.TopHeight == 0.0 ? shape.ShapeParam.Bevel.BottomHeight != 0.0 : shape.ShapeParam.Bevel.BottomHeight == 0.0);
         }
 
-        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShape, bool bool0, bool bool1 = false)
+        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShape, bool applyToBothSides, bool skipLoops = false)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             if (!ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShape.IsOuterShape))
             {
                 return;
             }
-            if (!bool0)
+            if (!applyToBothSides)
             {
-                RemoveReplaceGeneratedCurves(closeShape, bool1);
+                RemoveReplaceGeneratedCurves(closeShape, skipLoops);
             }
             else if (closeShape.CloseShapeParam.DrawingObjects.RemoveAll(shape => shape.ShapeParam.IsGeneratedObject()
                 && shape.ObjectType is CommonEnums.EShape.Curve or CommonEnums.EShape.Arc) > 0)
@@ -553,8 +553,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         private static bool TurnsSharply(IDrawObject incoming, IDrawObject outgoing)
         {
-            LineTool first = incoming as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)incoming, bool0: false);
-            LineTool second = outgoing as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)outgoing, bool0: true);
+            LineTool first = incoming as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)incoming, atStart: false);
+            LineTool second = outgoing as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)outgoing, atStart: true);
             return LineHelper.GetAngleBetweenLines((LineTool)first.Clone(), (LineTool)second.Clone()) >= 45.0;
         }
 
@@ -567,7 +567,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 case (LineTool a, LineTool b):
                     UnitPoint corner = LineHelper.LinesIntersectPoint(a.LineParam.StartPoint, a.LineParam.EndPoint,
-                        b.LineParam.StartPoint, b.LineParam.EndPoint, bool0: true, bool1: true);
+                        b.LineParam.StartPoint, b.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
                     return corner.IsEmpty ? null : corner;
                 case (CurveTool curve, LineTool line):
                     return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, nearLineEnd: false) == 0 || first.IsEmpty
@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 LineParameter first = neighborIsNext ? tangent.LineParam : line.LineParam;
                 LineParameter second = neighborIsNext ? line.LineParam : tangent.LineParam;
-                return LineHelper.LinesIntersectPoint(first.StartPoint, first.EndPoint, second.StartPoint, second.EndPoint, bool0: true, bool1: true);
+                return LineHelper.LinesIntersectPoint(first.StartPoint, first.EndPoint, second.StartPoint, second.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             }
             if (AsIntersectionCurve(neighbor) is not { } curve)
             {
@@ -688,7 +688,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             LineTool first = ArcHelper.GetTangentLineAtBisectorAngle(pieces[0]);
             LineTool second = ArcHelper.GetTangentLineAtBisectorAngle(pieces[^1]);
             UnitPoint intersection = LineHelper.LinesIntersectPoint(first.LineParam.StartPoint, first.LineParam.EndPoint,
-                second.LineParam.StartPoint, second.LineParam.EndPoint, bool0: true, bool1: true);
+                second.LineParam.StartPoint, second.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (intersection.IsEmpty)
             {
                 return null;
@@ -710,7 +710,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return;
             }
             UnitPoint intersection = LineHelper.LinesIntersectPoint(previous.LineParam.StartPoint, previous.LineParam.EndPoint,
-                next.LineParam.StartPoint, next.LineParam.EndPoint, bool0: true, bool1: true);
+                next.LineParam.StartPoint, next.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (!intersection.IsEmpty)
             {
                 previous.LineParam.EndPoint = intersection;
