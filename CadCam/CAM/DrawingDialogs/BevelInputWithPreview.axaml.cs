@@ -28,15 +28,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
     {
         private readonly Configuration configuration;
 
-        private bool bool_0;
+        private bool isInitialized;
 
-        private bool bool_1;
+        private bool warnOnEdgeDistortion;
 
-        private bool bool_2;
+        private bool continueWithDistortion;
 
-        private bool bool_3;
+        private bool previewOutdated;
 
-        private readonly CamCanvas wpfcommonCanvas_0;
+        private readonly CamCanvas partCanvas;
 
         private Task? task;
 
@@ -44,19 +44,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private bool closePending;
         private bool applying;
 
-        private readonly double double_0;
+        private readonly double sheetThickness;
 
-        private double double_1;
+        private double topAngle;
 
-        private double double_2;
+        private double topHeight;
 
-        private double double_3;
+        private double sideHeight;
 
-        private double double_4;
+        private double bottomAngle;
 
-        private double double_5;
+        private double bottomHeight;
 
-        private int int_0;
+        private int bevelMode;
 
 
 
@@ -72,10 +72,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         internal BevelInputWithPreview(CamCanvas canvas, BevelOffsetInput input, CAMShapeTool part,
             double thickness, List<string> edgeIds, BevelCuttingSequence? cuttingSequence)
         {
-            wpfcommonCanvas_0 = canvas;
+            partCanvas = canvas;
             configuration = canvas.ConfigurationSettings;
             BevelOffsetInput = input;
-            double_0 = thickness;
+            sheetThickness = thickness;
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmbevelinputdialogwithpriview");
@@ -98,9 +98,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 InitializeCuttingSequence(cuttingSequence);
                 Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(ex);
             }
         }
 
@@ -126,8 +126,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Loaded -= LoadInput;
             try
             {
-                Method5(bool_7: false);
-                Method17();
+                SetApplyEnabled(enabled: false);
+                CreatePreviewMaterial();
                 UpdatePreviewTheme();
                 if (BevelOffsetInput != null)
                 {
@@ -142,9 +142,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 txtTopHeight.TextChanging += OnBevelTextChanging;
                 txtBottomAngle.TextChanging += OnBevelTextChanging;
                 txtBottomHeight.TextChanging += OnBevelTextChanging;
-                if (wpfcommonCanvas_0 != null)
+                if (partCanvas != null)
                 {
-                    Configuration configurationSettings = wpfcommonCanvas_0.ConfigurationSettings;
+                    Configuration configurationSettings = partCanvas.ConfigurationSettings;
                     MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
                     string materialName = MaterialMasterDataProvider.GetMaterialName(configurationSettings.MaterialId);
                     MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.Instance;
@@ -177,13 +177,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     empty3 = (configurationSettings.MeasurementUnit != CommonEnums.EMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.EMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.EMeasurementUnit.INCH}";
                     txtSheetThicness.Text = $"{num} {configurationSettings.MeasurementUnit} ({empty3})";
                 }
-                _ = Method10();
-                Method11(bool_7: true);
+                _ = ValidateInputs();
+                StartPreviewRefresh(isInitialLoad: true);
                 dispatcherTimer.Start();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(ex);
             }
         }
 
@@ -208,9 +208,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnPreviewClick(object sender, RoutedEventArgs e)
         {
-            if (bool_0)
+            if (isInitialized)
             {
-                Method11();
+                StartPreviewRefresh();
             }
         }
 
@@ -317,10 +317,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnDdlModeSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (bool_0 && ddlMode != null && ddlMode.SelectedIndex >= 0)
+            if (isInitialized && ddlMode != null && ddlMode.SelectedIndex >= 0)
             {
-                Method5(bool_7: false);
-                _ = Method10();
+                SetApplyEnabled(enabled: false);
+                _ = ValidateInputs();
             }
         }
 
@@ -333,34 +333,34 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             string text = field.Text ?? string.Empty;
             int start = Math.Min(field.SelectionStart, field.SelectionEnd);
             int length = Math.Abs(field.SelectionEnd - field.SelectionStart);
-            e.Handled = !Method2(text.Remove(start, length).Insert(start, e.Text ?? string.Empty));
+            e.Handled = !IsNumber(text.Remove(start, length).Insert(start, e.Text ?? string.Empty));
         }
 
-        private static bool Method2(string string_0)
+        private static bool IsNumber(string text)
         {
-            return double.TryParse(string_0, out _);
+            return double.TryParse(text, out _);
         }
 
         private void InitializeCuttingSequence(BevelCuttingSequence? cuttingSequence)
         {
-            bool_0 = true;
-            bool_1 = true;
-            bool_2 = true;
+            isInitialized = true;
+            warnOnEdgeDistortion = true;
+            continueWithDistortion = true;
             ucBevelCuttingSequence.Configuration = configuration;
-            BevelCuttingSequence? sequence = cuttingSequence ?? wpfcommonCanvas_0.CuttingSequence;
+            BevelCuttingSequence? sequence = cuttingSequence ?? partCanvas.CuttingSequence;
             if (sequence != null)
             {
                 ucBevelCuttingSequence.CuttingSequence = new BevelCuttingSequence(sequence.First, sequence.Second, sequence.Third);
             }
 
-            Method21();
+            SubscribePreviewTimer();
         }
 
-        private void Method5(bool bool_7)
+        private void SetApplyEnabled(bool enabled)
         {
             if (btnApply != null)
             {
-                btnApply.IsEnabled = bool_7;
+                btnApply.IsEnabled = enabled;
             }
         }
 
@@ -374,14 +374,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             applying = true;
             try
             {
-                if (!Method15())
+                if (!IsBevelPossible())
                 {
                     await ShowInvalidBevel().ConfigureAwait(true);
                     return;
                 }
 
                 BevelScopePreview.Operation preview = ddlMode.SelectedIndex == 2 ? BevelScopePreview.Operation.AllEdges : BevelScopePreview.Operation.InnerEdge;
-                CommonEnums.ApplyOperationMode scope = await wpfcommonCanvas_0.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, preview,
+                CommonEnums.ApplyOperationMode scope = await partCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, preview,
                     TopLevel.GetTopLevel(this) as Window).ConfigureAwait(true);
                 if (scope == CommonEnums.ApplyOperationMode.Cancel || closePending)
                 {
@@ -395,7 +395,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 BevelOffsetInput.BottomHeight = txtBottomHeight.Text.ConvertToDoubleSafe();
                 BevelOffsetInput.Mode = ddlMode.SelectedIndex;
                 ucBevelCuttingSequence.SaveBevelCuttingSequesnce();
-                wpfcommonCanvas_0.CuttingSequence = ucBevelCuttingSequence.CuttingSequence;
+                partCanvas.CuttingSequence = ucBevelCuttingSequence.CuttingSequence;
                 ApplyOperationMode = scope;
                 Finished?.Invoke();
             }
@@ -423,94 +423,94 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnBevelTextChanging(object? sender, TextChangingEventArgs e)
         {
-            Method5(bool_7: false);
-            if (Method10())
+            SetApplyEnabled(enabled: false);
+            if (ValidateInputs())
             {
-                bool_3 = true;
-                Method22();
+                previewOutdated = true;
+                RestartPreviewTimer();
             }
         }
 
-        private bool Method10()
+        private bool ValidateInputs()
         {
-            if (!bool_0)
+            if (!isInitialized)
             {
                 return false;
             }
             if (txtTopAngle != null && txtTopHeight != null && txtSideHeight != null && txtBottomAngle != null && txtBottomHeight != null && ddlMode != null)
             {
-                int_0 = ddlMode.SelectedIndex;
+                bevelMode = ddlMode.SelectedIndex;
                 double num = txtTopAngle.Text.ConvertToDoubleSafe();
                 double num2 = txtBottomAngle.Text.ConvertToDoubleSafe();
                 if (num is >= 0.0 and <= 45.0)
                 {
                     if (num2 is >= 0.0 and <= 45.0)
                     {
-                        double_1 = num % 360.0;
-                        double_4 = num2 % 360.0;
+                        topAngle = num % 360.0;
+                        bottomAngle = num2 % 360.0;
                         double num3 = txtTopHeight.Text.ConvertToDoubleSafe();
                         double num4 = txtBottomHeight.Text.ConvertToDoubleSafe();
-                        double num5 = (double_0 - (num3 + num4)).RoundToSystemPrecision();
+                        double num5 = (sheetThickness - (num3 + num4)).RoundToSystemPrecision();
                         if (num5 < 0.0)
                         {
-                            txtTopHeight.Text = double_2.ToString(CultureInfo.CurrentCulture);
-                            txtBottomHeight.Text = double_5.ToString(CultureInfo.CurrentCulture);
+                            txtTopHeight.Text = topHeight.ToString(CultureInfo.CurrentCulture);
+                            txtBottomHeight.Text = bottomHeight.ToString(CultureInfo.CurrentCulture);
                             return false;
                         }
-                        double_2 = num3;
-                        double_5 = num4;
-                        double_3 = double_0 - (double_2 + double_5);
-                        txtSideHeight.Text = double_3.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
+                        topHeight = num3;
+                        bottomHeight = num4;
+                        sideHeight = sheetThickness - (topHeight + bottomHeight);
+                        txtSideHeight.Text = sideHeight.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
                         return true;
                     }
-                    txtBottomAngle.Text = double_4.ToString(CultureInfo.CurrentCulture);
+                    txtBottomAngle.Text = bottomAngle.ToString(CultureInfo.CurrentCulture);
                     return false;
                 }
-                txtTopAngle.Text = double_1.ToString(CultureInfo.CurrentCulture);
+                txtTopAngle.Text = topAngle.ToString(CultureInfo.CurrentCulture);
                 return false;
             }
             return false;
         }
 
-        private void Method11(bool bool_7 = false)
+        private void StartPreviewRefresh(bool isInitialLoad = false)
         {
             if (!closePending && (task == null || task.IsCompleted))
             {
-                task = RefreshPreview(bool_7);
+                task = RefreshPreview(isInitialLoad);
             }
         }
 
-        private async Task RefreshPreview(bool bool_7)
+        private async Task RefreshPreview(bool isInitialLoad)
         {
-            bool_3 = false;
-            if (bool_7 && !Classes.Contains("touch"))
+            previewOutdated = false;
+            if (isInitialLoad && !Classes.Contains("touch"))
             {
                 _ = txtTopAngle.Focus();
             }
 
-            BevelVGroove? input = bool_7 ? null : new BevelVGroove
+            BevelVGroove? input = isInitialLoad ? null : new BevelVGroove
             {
-                TopAngle = double_1,
-                TopHeight = double_2,
-                SideHeight = double_3,
-                BottomAngle = double_4,
-                BottomHeight = double_5,
-                AppliedOn = int_0
+                TopAngle = topAngle,
+                TopHeight = topHeight,
+                SideHeight = sideHeight,
+                BottomAngle = bottomAngle,
+                BottomHeight = bottomHeight,
+                AppliedOn = bevelMode
             };
             try
             {
-                await Task.Run(() => Method13(input)).ConfigureAwait(true);
-                if (closePending || bool_3)
+                await Task.Run(() => GeneratePreview(input)).ConfigureAwait(true);
+                if (closePending || previewOutdated)
                 {
                     return;
                 }
 
-                if (!Method15())
+                if (!IsBevelPossible())
                 {
                     await ShowInvalidBevel().ConfigureAwait(true);
                     return;
                 }
-                if (!await Method16().ConfigureAwait(true) || closePending)
+                if (!await AcceptEdgeDistortion().ConfigureAwait(true) || closePending)
                 {
                     return;
                 }
@@ -520,7 +520,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     return;
                 }
 
-                Method18();
+                ClearPreviewMeshes();
                 foreach (SceneMesh item in meshes)
                 {
                     viewPort.AddMesh(item, CurrentMaterial);
@@ -528,11 +528,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
                 viewPort.ZoomExtents();
                 viewPort.UpdateFrame();
-                Method5(bool_7: true);
+                SetApplyEnabled(enabled: true);
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(ex);
             }
             finally
             {
@@ -544,16 +544,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method13(BevelVGroove? input)
+        private void GeneratePreview(BevelVGroove? input)
         {
             if (input != null)
             {
                 Preview3DBevelHelper.GeneratePreviewDataOnDemand(input);
             }
 
-            if (Method15())
+            if (IsBevelPossible())
             {
-                Method19();
+                LoadPreviewMeshes();
             }
         }
 
@@ -561,22 +561,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             bool topFailed = !Preview3DBevelHelper.IsTopBevelProper;
             string? message = topFailed
-                ? BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, double_2, double_1)
-                : BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, double_5, double_4);
+                ? BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, topHeight, topAngle)
+                : BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, bottomHeight, bottomAngle);
             message ??= CommonFunction.GetUIMessage(topFailed
                 ? "TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"
                 : "BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS");
             return ShowMessage(new DialogMessage(message, MessageBoxButtons.Ok, MessageBoxIcon.Warning));
         }
 
-        private static bool Method15()
+        private static bool IsBevelPossible()
         {
             return Preview3DBevelHelper.IsTopBevelProper && Preview3DBevelHelper.IsBottomBevelProper;
         }
 
-        private async Task<bool> Method16()
+        private async Task<bool> AcceptEdgeDistortion()
         {
-            return !bool_1 ? bool_2 : Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(true);
+            return !warnOnEdgeDistortion ? continueWithDistortion : Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(true);
         }
 
         private async Task<bool> ConfirmBevelDistortion()
@@ -586,9 +586,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             DialogMessage confirmation = new(message, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                 CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
             await ShowMessage(confirmation).ConfigureAwait(true);
-            bool_2 = confirmation.Outcome == CommonEnums.MessageBoxResult.Yes;
-            bool_1 = !confirmation.IsDoNotShowChecked;
-            return bool_2;
+            continueWithDistortion = confirmation.Outcome == CommonEnums.MessageBoxResult.Yes;
+            warnOnEdgeDistortion = !confirmation.IsDoNotShowChecked;
+            return continueWithDistortion;
         }
 
         private async Task ShowMessage(DialogMessage message)
@@ -607,37 +607,37 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method17()
+        private void CreatePreviewMaterial()
         {
             CurrentMaterial = new SceneMaterial(SceneMaterial.LinearRgb(Colors.LightPink), default, default, 0);
         }
 
-        private void Method18()
+        private void ClearPreviewMeshes()
         {
             viewPort.Meshes.Clear();
         }
 
-        private void Method19()
+        private void LoadPreviewMeshes()
         {
             previewMeshes = Preview3DBevelHelper.Get3DMeshGeometries();
         }
 
-        private void Method21()
+        private void SubscribePreviewTimer()
         {
-            dispatcherTimer.Tick += Timer0Tick;
+            dispatcherTimer.Tick += OnPreviewTimerTick;
         }
 
-        private void Method22()
+        private void RestartPreviewTimer()
         {
             dispatcherTimer.Stop();
             dispatcherTimer.Start();
         }
 
-        private void Timer0Tick(object? sender, EventArgs e)
+        private void OnPreviewTimerTick(object? sender, EventArgs e)
         {
-            if (bool_3)
+            if (previewOutdated)
             {
-                Method11();
+                StartPreviewRefresh();
             }
         }
     }
