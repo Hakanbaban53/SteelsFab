@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -52,8 +51,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private double double_6;
 
         private double double_7;
-
-        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
         internal Func<string, Task>? PresentRequiredMessage { get; set; }
@@ -145,33 +142,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public bool IsContinuous { get; set; }
 
-        public new event PropertyChangedEventHandler? PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-            remove
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-        }
+        public new event PropertyChangedEventHandler? PropertyChanged;
 
         public event EventHandler? SettingsChanged;
 
@@ -235,7 +206,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
         public void LoadTabs(IReadOnlyList<CommonEnums.PipeOptionDialogTabs>? optionDialogTabs)
