@@ -4,41 +4,17 @@ namespace SteelsFab.CadCam.CAM.Parts
 {
     internal class MovingCamShapeData
     {
-        private UnitPoint unitPoint_0;
+        public UnitPoint MovingStartPoint { get; set; }
 
-        private UnitPoint unitPoint_1;
+        public UnitPoint ShadowOffset { get; set; }
 
-        private UnitPoint unitPoint_2;
-        private UnitPoint unitPoint_3;
-
-        private UnitPoint unitPoint_4;
-
-        public UnitPoint MovingStartPoint
-        {
-            get => unitPoint_0; set => unitPoint_0 = value;
-        }
-
-        public UnitPoint ShadowOffset
-        {
-            get => unitPoint_1; set => unitPoint_1 = value;
-        }
-
-        public UnitPoint Offset
-        {
-            get => unitPoint_2; set => unitPoint_2 = value;
-        }
+        public UnitPoint Offset { get; set; }
 
         public double RotationAngle { get; set; }
 
-        public UnitPoint ShadowRotationReferencePoint
-        {
-            get => unitPoint_3; set => unitPoint_3 = value;
-        }
+        public UnitPoint ShadowRotationReferencePoint { get; set; }
 
-        public UnitPoint RotationReferencePoint
-        {
-            get => unitPoint_4; set => unitPoint_4 = value;
-        }
+        public UnitPoint RotationReferencePoint { get; set; }
 
         public MovingCamShapeData()
         {
@@ -47,21 +23,25 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         internal void Reset()
         {
-            UnitPoint unitPoint = unitPoint_2 = unitPoint_1 = unitPoint_0 = new UnitPoint(0.0, 0.0);
-            RotationAngle = 0.0;
-            unitPoint_3 = unitPoint;
-            unitPoint_4 = unitPoint;
+            MovingStartPoint = new UnitPoint(0.0, 0.0);
+            ClearMovement();
         }
 
+        /// <summary>Moves the start point by the current offset and clears the rest.</summary>
         internal void CommitOffset()
         {
-            UnitPoint unitPoint = new(0.0, 0.0);
-            unitPoint_0 += unitPoint_2;
-            unitPoint_1 = unitPoint;
-            unitPoint_2 = unitPoint;
+            MovingStartPoint += Offset;
+            ClearMovement();
+        }
+
+        private void ClearMovement()
+        {
+            UnitPoint zero = new(0.0, 0.0);
+            ShadowOffset = zero;
+            Offset = zero;
             RotationAngle = 0.0;
-            unitPoint_3 = unitPoint;
-            unitPoint_4 = unitPoint;
+            ShadowRotationReferencePoint = zero;
+            RotationReferencePoint = zero;
         }
     }
 }

@@ -85,7 +85,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> _layerGeometries = [];
 
-
         public CamCanvasControl()
         {
             InitializeComponent();
@@ -93,7 +92,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
             AttachDrawingSurface(host, camDxBusyIndicator);
             cursorImage.IsCam = true;
             AttachCursorOverlay(cursorImage);
-            Loaded -= CamCanvasControl_Loaded;
             Loaded += CamCanvasControl_Loaded;
             DataContext = this;
         }
@@ -159,28 +157,27 @@ namespace SteelsFab.CadCam.CAM.Canvases
             UpdateViewPort();
         }
 
-        private void RenderScene(CanvasRenderTarget surface, DrawingCanvasSurface.Bitmaps bitmaps)
+        private void RenderScene(CanvasRenderTarget renderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
         {
-            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null || surface?.IsReady != true || bitmaps == null)
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null || renderTarget?.IsReady != true || bitmaps == null)
             {
                 return;
             }
             try
             {
-                CanvasRenderTarget renderTarget = surface;
                 CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                 float pixelSize = 1f / renderTarget.Transform.M11;
-                Avalonia.Media.Color background = surface.DisplayBrush.DisplayColor.BackgroundColor;
+                Avalonia.Media.Color background = renderTarget.DisplayBrush.DisplayColor.BackgroundColor;
                 if (CanvasD2D.IsPanning && CanvasD2D.PanImage is Bitmap panImage)
                 {
                     renderTarget.Clear(background);
-                    Display.DrawImage(surface, panImage, CanvasD2D.PanRect, 1f);
+                    Display.DrawImage(renderTarget, panImage, CanvasD2D.PanRect, 1f);
                     if (CurrentCanvas.CanDrawNewDrawingObject())
                     {
                         (CurrentCanvas.NewDrawingObject ?? throw new UnreachableException("NewDrawingObject has no value.")).DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     }
                     Display.DrawSnapPoint(CanvasD2D.CanvasRenderTarget, new OriginSnapPoint(SheetOriginPointOffset));
-                    DrawRulers(surface, pixelSize, camCanvas);
+                    DrawRulers(renderTarget, pixelSize, camCanvas);
                     return;
                 }
                 if (CanvasD2D.IsPanning)
@@ -270,116 +267,22 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                     {
                                         RectangleF rectangleF = _previewRect;
                                         rectangleF.Offset(key.X, key.Y);
-                                        Display.DrawImage(surface, bitmaps.TemporaryLayerBitmap, rectangleF, _previewOpacity);
+                                        Display.DrawImage(renderTarget, bitmaps.TemporaryLayerBitmap, rectangleF, _previewOpacity);
                                     }
                                 }
                             }
                             else if (currentCommand is RotateCommand)
                             {
-                                if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)(CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value."))).StopGeometryEditing)
-                                {
-                                    CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
-                                }
-                                MovingCamShapeData manualNestingMovingCamShapeData = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
-                                UnitPoint movingStartPoint = manualNestingMovingCamShapeData.MovingStartPoint;
-                                AvPoint point = PointToScreen(new AvPoint(movingStartPoint.XWhole, movingStartPoint.YWhole));
-                                double num = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData.RotationAngle);
-                                UnitPoint rotationReferencePoint = manualNestingMovingCamShapeData.RotationReferencePoint;
-                                AvPoint otherPoint = PointToScreen(new AvPoint(rotationReferencePoint.XWhole, rotationReferencePoint.YWhole));
-                                Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, new Vector2((float)otherPoint.X, (float)otherPoint.Y));
-                                UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.Offset;
-                                AvPoint thirdPoint = PointToScreen(new AvPoint(unitPoint.XWhole, unitPoint.YWhole));
-                                AvPoint vector = thirdPoint - point;
-                                Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation((float)vector.X, (float)vector.Y);
-                                Matrix3x2 transform3 = transform2 * matrix3x2 * matrix3x;
-                                renderTarget.Transform = transform3;
-                                Display.DrawImage(surface, bitmaps.TemporaryLayerBitmap, _previewRect, _previewOpacity);
-                                renderTarget.Transform = transform2;
-                                (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
+                                DrawRotationPreview(renderTarget, bitmaps.TemporaryLayerBitmap);
                             }
                             else
                             {
-                                Display.DrawImage(surface, bitmaps.TemporaryLayerBitmap, _previewRect, _previewOpacity);
+                                Display.DrawImage(renderTarget, bitmaps.TemporaryLayerBitmap, _previewRect, _previewOpacity);
                             }
                         }
                         else if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry != null)
                         {
-                            if (CurrentCanvas.DataModel.TemporaryLayer.IsDirty && !((TempCamLayerGeometry)CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry).StopGeometryEditing)
-                            {
-                                CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.CommitOffset();
-                            }
-                            MovingCamShapeData manualNestingMovingCamShapeData2 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
-                            UnitPoint movingStartPoint2 = manualNestingMovingCamShapeData2.MovingStartPoint;
-                            AvPoint fourthPoint = PointToScreen(new AvPoint(movingStartPoint2.XWhole, movingStartPoint2.YWhole));
-                            double num2 = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData2.RotationAngle);
-                            if (_previewFitsInViewport)
-                            {
-                                UnitPoint shadowRotationReferencePoint = manualNestingMovingCamShapeData2.ShadowRotationReferencePoint;
-                                AvPoint point5 = PointToScreen(new AvPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole));
-                                Matrix3x2 matrix3x3 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point5.X, (float)point5.Y));
-                                UnitPoint otherUnitPoint = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
-                                Vector2 vector2;
-                                if (_shadowPreviewRect != RectangleF.Empty)
-                                {
-                                    UnitPoint thirdUnitPoint = new((double)_shadowPreviewRect.Left - movingStartPoint2.XWhole, (double)(0f - _shadowPreviewRect.Bottom) - movingStartPoint2.YWhole);
-                                    vector2 = new Vector2((float)(otherUnitPoint.XWhole + thirdUnitPoint.XWhole), 0f - (float)(otherUnitPoint.YWhole + (double)_shadowPreviewRect.Height + thirdUnitPoint.YWhole));
-                                }
-                                else
-                                {
-                                    vector2 = new Vector2((float)otherUnitPoint.XWhole, 0f - (float)(otherUnitPoint.YWhole + (double)_shadowPreviewRect.Height));
-                                }
-                                RectangleF rectangleF2 = new(vector2.X, vector2.Y, _shadowPreviewRect.Width, _shadowPreviewRect.Height);
-                                Matrix3x2 transform4 = transform2 * matrix3x3;
-                                UnitPoint rotationReferencePoint2 = manualNestingMovingCamShapeData2.RotationReferencePoint;
-                                AvPoint point6 = PointToScreen(new AvPoint(rotationReferencePoint2.XWhole, rotationReferencePoint2.YWhole));
-                                Matrix3x2 matrix3x4 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point6.X, (float)point6.Y));
-                                UnitPoint fourthUnitPoint = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
-                                Vector2 vector3;
-                                if (_movingPreviewRect != RectangleF.Empty)
-                                {
-                                    UnitPoint unitPoint5 = new((double)_movingPreviewRect.Left - movingStartPoint2.XWhole, (double)(0f - _movingPreviewRect.Bottom) - movingStartPoint2.YWhole);
-                                    vector3 = new Vector2((float)(fourthUnitPoint.XWhole + unitPoint5.XWhole), 0f - (float)(fourthUnitPoint.YWhole + (double)_movingPreviewRect.Height + unitPoint5.YWhole));
-                                }
-                                else
-                                {
-                                    vector3 = new Vector2((float)fourthUnitPoint.XWhole, 0f - (float)(fourthUnitPoint.YWhole + (double)_movingPreviewRect.Height));
-                                }
-                                RectangleF rectangleF3 = new(vector3.X, vector3.Y, _movingPreviewRect.Width, _movingPreviewRect.Height);
-                                Matrix3x2 transform5 = transform2 * matrix3x4;
-                                renderTarget.Transform = transform5;
-                                Display.DrawImage(surface, bitmaps.TemporaryLayerBitmap, rectangleF3, _previewOpacity);
-                                renderTarget.Transform = transform4;
-                                bitmaps.TemporaryLayerBitmapShadow ??= CreateShadowBitmap();
-                                if (bitmaps.TemporaryLayerBitmapShadow != null)
-                                {
-                                    Display.DrawImage(surface, bitmaps.TemporaryLayerBitmapShadow, rectangleF2, _previewOpacity);
-                                }
-                            }
-                            else
-                            {
-                                UnitPoint shadowRotationReferencePoint2 = manualNestingMovingCamShapeData2.ShadowRotationReferencePoint;
-                                AvPoint point7 = PointToScreen(new AvPoint(shadowRotationReferencePoint2.XWhole, shadowRotationReferencePoint2.YWhole));
-                                Matrix3x2 matrix3x5 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point7.X, (float)point7.Y));
-                                UnitPoint unitPoint6 = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
-                                AvPoint point8 = PointToScreen(new AvPoint(unitPoint6.XWhole, unitPoint6.YWhole));
-                                AvPoint vector4 = point8 - fourthPoint;
-                                Matrix3x2 matrix3x6 = Matrix3x2.CreateTranslation((float)vector4.X, (float)vector4.Y);
-                                Matrix3x2 transform6 = transform2 * matrix3x6 * matrix3x5;
-                                UnitPoint rotationReferencePoint3 = manualNestingMovingCamShapeData2.RotationReferencePoint;
-                                AvPoint point9 = PointToScreen(new AvPoint(rotationReferencePoint3.XWhole, rotationReferencePoint3.YWhole));
-                                Matrix3x2 matrix3x7 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point9.X, (float)point9.Y));
-                                UnitPoint unitPoint7 = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
-                                AvPoint point10 = PointToScreen(new AvPoint(unitPoint7.XWhole, unitPoint7.YWhole));
-                                AvPoint vector5 = point10 - fourthPoint;
-                                Matrix3x2 matrix3x8 = Matrix3x2.CreateTranslation((float)vector5.X, (float)vector5.Y);
-                                Matrix3x2 transform7 = transform2 * matrix3x8 * matrix3x7;
-                                renderTarget.Transform = transform7;
-                                Display.DrawImage(surface, bitmaps.TemporaryLayerBitmap, _previewRect, _previewOpacity);
-                                renderTarget.Transform = transform6;
-                                Display.DrawImage(surface, bitmaps.TemporaryLayerBitmapShadow, _previewRect, _previewOpacity);
-                            }
-                            renderTarget.Transform = transform2;
-                            (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
+                            DrawMovingPreview(renderTarget, bitmaps);
                         }
                     }
                     else if (CurrentCanvas.DataModel.TemporaryLayer.Objects.Any() || CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.Count != 0)
@@ -406,19 +309,109 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     DrawingGroup drawing = new();
                     using (Avalonia.Media.DrawingContext context = drawing.Open())
                     {
-                        remnant.DrawOverview(context, surface.DisplayBrush.DisplayColor, pixelSize, renderTarget.Transform.M11);
+                        remnant.DrawOverview(context, renderTarget.DisplayBrush.DisplayColor, pixelSize, renderTarget.Transform.M11);
                     }
 
-                    surface.DrawAvaloniaLayer(drawing, pixelSize);
+                    renderTarget.DrawAvaloniaLayer(drawing, pixelSize);
                 }
-                DrawSelectionRectangle(surface, pixelSize);
+                DrawSelectionRectangle(renderTarget, pixelSize);
                 Display.DrawSnapPoint(CanvasD2D.CanvasRenderTarget, new OriginSnapPoint(SheetOriginPointOffset));
-                DrawRulers(surface, pixelSize, camCanvas);
+                DrawRulers(renderTarget, pixelSize, camCanvas);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                DrawFallbackFrame(surface, exception);
+                DrawFallbackFrame(renderTarget, exception);
             }
+        }
+
+        private void DrawRotationPreview(CanvasRenderTarget target, Bitmap preview)
+        {
+            MovingCamShapeData moving = CommitDirtyPreview();
+            Matrix3x2 transform = target.Transform;
+            UnitPoint start = moving.MovingStartPoint;
+            target.Transform = transform * TranslationBetween(start, start + moving.Offset)
+                * RotationAbout(moving.RotationReferencePoint, moving.RotationAngle);
+            Display.DrawImage(target, preview, _previewRect, _previewOpacity);
+            target.Transform = transform;
+            DrawTemporaryGuides();
+        }
+
+        private void DrawMovingPreview(CanvasRenderTarget target, DrawingCanvasSurface.Bitmaps bitmaps)
+        {
+            MovingCamShapeData moving = CommitDirtyPreview();
+            Matrix3x2 transform = target.Transform;
+            UnitPoint start = moving.MovingStartPoint;
+            Matrix3x2 rotation = RotationAbout(moving.RotationReferencePoint, moving.RotationAngle);
+            Matrix3x2 shadowRotation = RotationAbout(moving.ShadowRotationReferencePoint, moving.RotationAngle);
+            Bitmap preview = bitmaps.TemporaryLayerBitmap ?? throw new UnreachableException("TemporaryLayerBitmap has no value.");
+            if (_previewFitsInViewport)
+            {
+                // Each preview has its own small bitmap, so it is placed where the shapes now are.
+                RectangleF shadowRect = PlacePreview(_shadowPreviewRect, start, moving.ShadowOffset);
+                RectangleF movingRect = PlacePreview(_movingPreviewRect, start, moving.Offset);
+                target.Transform = transform * rotation;
+                Display.DrawImage(target, preview, movingRect, _previewOpacity);
+                target.Transform = transform * shadowRotation;
+                bitmaps.TemporaryLayerBitmapShadow ??= CreateShadowBitmap();
+                if (bitmaps.TemporaryLayerBitmapShadow != null)
+                {
+                    Display.DrawImage(target, bitmaps.TemporaryLayerBitmapShadow, shadowRect, _previewOpacity);
+                }
+            }
+            else
+            {
+                Matrix3x2 shadowTransform = transform * TranslationBetween(start, start + moving.ShadowOffset) * shadowRotation;
+                target.Transform = transform * TranslationBetween(start, start + moving.Offset) * rotation;
+                Display.DrawImage(target, preview, _previewRect, _previewOpacity);
+                target.Transform = shadowTransform;
+                Display.DrawImage(target, bitmaps.TemporaryLayerBitmapShadow, _previewRect, _previewOpacity);
+            }
+            target.Transform = transform;
+            DrawTemporaryGuides();
+        }
+
+        private MovingCamShapeData CommitDirtyPreview()
+        {
+            ICanvasLayer layer = CurrentCanvas.DataModel.TemporaryLayer;
+            MovingCamShapeData moving = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
+            if (layer.IsDirty && !((TempCamLayerGeometry)(layer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value."))).StopGeometryEditing)
+            {
+                moving.CommitOffset();
+            }
+            return moving;
+        }
+
+        private void DrawTemporaryGuides()
+        {
+            (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
+        }
+
+        private Matrix3x2 RotationAbout(UnitPoint pivot, double degrees)
+        {
+            AvPoint screenPivot = PointToScreen(new AvPoint(pivot.XWhole, pivot.YWhole));
+            return Matrix3x2.CreateRotation((float)ConversionHelper.DegressToRadians(0.0 - degrees), new Vector2((float)screenPivot.X, (float)screenPivot.Y));
+        }
+
+        private Matrix3x2 TranslationBetween(UnitPoint from, UnitPoint to)
+        {
+            AvPoint delta = PointToScreen(new AvPoint(to.XWhole, to.YWhole)) - PointToScreen(new AvPoint(from.XWhole, from.YWhole));
+            return Matrix3x2.CreateTranslation((float)delta.X, (float)delta.Y);
+        }
+
+        private static RectangleF PlacePreview(RectangleF preview, UnitPoint start, UnitPoint offset)
+        {
+            UnitPoint moved = start + offset;
+            Vector2 location;
+            if (preview != RectangleF.Empty)
+            {
+                UnitPoint corner = new((double)preview.Left - start.XWhole, (double)(0f - preview.Bottom) - start.YWhole);
+                location = new Vector2((float)(moved.XWhole + corner.XWhole), 0f - (float)(moved.YWhole + (double)preview.Height + corner.YWhole));
+            }
+            else
+            {
+                location = new Vector2((float)moved.XWhole, 0f - (float)(moved.YWhole + (double)preview.Height));
+            }
+            return new RectangleF(location.X, location.Y, preview.Width, preview.Height);
         }
 
         private void DrawSelectedBevelEdges(CamCanvas canvas, float strokeWidth)
@@ -533,7 +526,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
         private RenderTargetBitmap? CreateMovingPreview()
         {
             SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
-            _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             TempCamLayerGeometry? tempCamLayerGeometry = CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry;
             return tempCamLayerGeometry?.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out _movingPreviewRect);
         }
@@ -555,7 +547,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
         private RenderTargetBitmap? CreateShadowPreview(TempCamLayerGeometry geometry)
         {
             SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: true)]);
-            _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             return geometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out _shadowPreviewRect, shadow: true);
         }
 
