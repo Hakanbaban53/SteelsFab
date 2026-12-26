@@ -8,16 +8,12 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsFab.CadCam.CAM.Lead;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ManualLoopCommand : BaseCommand
     {
-        private readonly bool isManualPlacement = true;
-
         public ManualLoopCommand()
         {
             CaptureSnapPoint = true;
@@ -60,14 +56,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             MousePoint = mousePoint;
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                if (isManualPlacement)
-                {
-                    LoopAtClick();
-                }
-                else
-                {
-                    LoopContourCorner();
-                }
+                LoopAtClick();
             }
             if (CaptureSnapPoint)
             {
@@ -98,17 +87,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (contourHit == null || contourHit.Boolean_0)
             {
                 return;
-            }
-            if (!isManualPlacement)
-            {
-                List<CAMShapeTool> clickedShapes = [contourHit.CAMShapeTool_0];
-                if (LoopHelper.IsToolPathExist(clickedShapes, camCanvas.ToolPath))
-                {
-                    _ = CurrentCanvas.ShowCommandDialog(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    camCanvas.DataModel.RemoveSelectedObjects();
-                    camCanvas.DoInvalidate();
-                    return;
-                }
             }
             double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
             if (hitWidth > 3.0)
@@ -182,7 +160,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                bool isEnabled = true;
                 bool isSegmentHit = false;
                 CloseShapeTool? contour = null;
                 ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(contourHit, MousePoint, camCanvas, null, hitWidth);
@@ -209,10 +186,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CAMShapeTool> otherShapes = [.. from cAMShapeTool in camCanvas.GetCamShapes()
                                             where cAMShapeTool.UniqueID != (camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID
                                             select cAMShapeTool];
-                if (isEnabled && isSegmentHit)
+                if (isSegmentHit)
                 {
-                    bool isLeadLooped;
-                    if (!(isLeadLooped = TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes)))
+                    if (!TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes))
                     {
                         return;
                     }
@@ -229,10 +205,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool isContourLooped = LoopHelper.CreateLoopsManually(contourHit.BevelCuttingType_0, contour, loopSetting, segment, otherShapes);
                     ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    if (isLeadLooped)
-                    {
-                        LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
-                    }
+                    LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
                     if (isContourLooped)
                     {
                         if (contourHit.BevelCuttingType_0 == BevelCuttingType.Side)
@@ -247,18 +220,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
-                else if (isEnabled)
+                else
                 {
-                    bool isLeadLooped;
-                    if (!(isLeadLooped = TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes)))
+                    if (!TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes))
                     {
                         return;
                     }
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    if (isLeadLooped)
-                    {
-                        LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
-                    }
+                    LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
                     camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
                 camCanvas.DoInvalidate();
@@ -335,8 +304,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             double endDistance = PointHelper.Distance(endPoint, unitPoint);
             if (startDistance < endDistance)
             {
-                IDrawObject previous = drawingObjects[previousIndex];
-                _ = IsGeneratedCurve(previous);
                 return previousIndex;
             }
             int nextIndex = ShapeHelper.GetNextIndex(segment, drawingObjects.Count);
