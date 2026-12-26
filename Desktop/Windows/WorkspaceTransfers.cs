@@ -30,7 +30,7 @@ namespace SteelsFab.Desktop.Windows
         private IReadOnlyList<string> lastGCodeOutputs = [];
         private (IStorageFile? File, string? Name) cadSaveDestination;
 
-        private async Task SaveCamWithStorage()
+        private async Task SaveCamWithStorage(bool gCodeOnly = false, bool currentSheetOnly = false)
         {
             if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanPickFolder: true } storage || !workspace.IsEnabled ||
                 IsCamBusy || cadBeforeCorrection != null || CamSheetsCount == 0)
@@ -45,7 +45,9 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            CommonEnums.FileExtension? format = await PickSaveFormat(title).ConfigureAwait(true);
+            CommonEnums.FileExtension? format = await PickSaveFormat(title, gCodeOnly
+                ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
+                : SaveCamFileCommand.GetSaveFormats(camCanvas.ToolPath.Count > 1, SaveCamFileCommand.IsBlankSheet(camCanvas))).ConfigureAwait(true);
             if (format is not { } chosen)
             {
                 return;
@@ -55,7 +57,11 @@ namespace SteelsFab.Desktop.Windows
             if (chosen == CommonEnums.FileExtension.CCA)
             {
                 // Nestings are kept in the application's own sheet stock, so no folder is needed.
-                SaveCam(name + FileManager.GetFileExtension(chosen), chosen);
+                SaveCam(new SaveCamFileCommand(CurrentAppMode)
+                {
+                    Destination = (name + FileManager.GetFileExtension(chosen), chosen),
+                    SaveNesting = nesting => SaveCamNesting(nesting, showSuccess: true)
+                });
                 return;
             }
 
@@ -77,7 +83,12 @@ namespace SteelsFab.Desktop.Windows
                 using IStorageFolder folder = folders[0];
                 // The export writes to a temporary folder first; its messages wait until the files reach the chosen one.
                 DialogHelper.PresentInline = (text, caption, icon) => messages.Add((text, caption, icon));
-                SaveCam(Path.Combine(output.FullName, name + FileManager.GetFileExtension(chosen)), chosen);
+                SaveCam(new SaveCamFileCommand(CurrentAppMode)
+                {
+                    Destination = (Path.Combine(output.FullName, name + FileManager.GetFileExtension(chosen)), chosen),
+                    GCodeOnly = gCodeOnly,
+                    ExportCurrentSheetOnly = currentSheetOnly
+                });
                 DialogHelper.PresentInline = present;
                 if (!await CopyToFolder(output, folder).ConfigureAwait(true))
                 {
@@ -105,13 +116,8 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void SaveCam(string path, CommonEnums.FileExtension format)
+        private void SaveCam(SaveCamFileCommand command)
         {
-            SaveCamFileCommand command = new(CurrentAppMode)
-            {
-                Destination = (path, format),
-                SaveNesting = name => SaveCamNesting(name, showSuccess: true)
-            };
             camCanvas.SetCommand(command);
             command.Execute();
             if (command.WorkspaceSaved)
@@ -123,13 +129,11 @@ namespace SteelsFab.Desktop.Windows
             UpdateDocumentTitle();
         }
 
-        private async Task<CommonEnums.FileExtension?> PickSaveFormat(string title)
+        private async Task<CommonEnums.FileExtension?> PickSaveFormat(string title, List<CommonEnums.FileExtension> formats)
         {
             StackPanel choices = new() { Margin = new Thickness(14, 4, 14, 14), Spacing = 8 };
             CommonEnums.FileExtension? picked = null;
             Action? finish = null;
-            List<CommonEnums.FileExtension> formats = SaveCamFileCommand.GetSaveFormats(
-                camCanvas.ToolPath.Count > 1, SaveCamFileCommand.IsBlankSheet(camCanvas));
             foreach ((CommonEnums.FileExtension format, string label) in FileManager.GetFilters([.. formats])!)
             {
                 Button choice = new()
@@ -197,6 +201,12 @@ namespace SteelsFab.Desktop.Windows
                 ? await SelectToolPathScope().ConfigureAwait(true) : CommonEnums.SheetOperationMode.Selected;
             if (scope == CommonEnums.SheetOperationMode.Cancel)
             {
+                return;
+            }
+
+            if (OwnerWindow == null)
+            {
+                await SaveCamWithStorage(gCodeOnly: true, currentSheetOnly: scope == CommonEnums.SheetOperationMode.Selected).ConfigureAwait(true);
                 return;
             }
 
