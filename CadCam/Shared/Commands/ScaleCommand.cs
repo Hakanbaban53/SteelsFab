@@ -12,13 +12,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class ScaleCommand : BaseCommand
     {
-        private UnitPoint unitPoint_1;
-
-        public UnitPoint OriginPoint
-        {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
-        }
+        public UnitPoint OriginPoint { get; set; }
 
         public ScaleCommand()
         {
@@ -38,19 +32,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                switch (commandSenderType)
+                if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        _ = EditScaleAsync();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        CurrentCanvas.DoInvalidate();
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseUp:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
+                    _ = EditScaleAsync();
+                }
+                else if (commandSenderType == CommandEnums.CommandSenderType.MouseMove)
+                {
+                    CurrentCanvas.DoInvalidate();
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -126,7 +114,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
             if (!accepted)
             {
-                Method_1();
+                Finish();
                 return;
             }
 
@@ -137,15 +125,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<IDrawObject> list = ScaleShapes(canvas.DataModel.SelectedObjects, OriginPoint, draft.ScalingFactor, draft.ScalingFactor);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteSelectedObjects();
-            list.ForEach(idrawObject_0 =>
+            list.ForEach(shape =>
             {
-                idrawObject_0.IsSelected = false;
+                shape.IsSelected = false;
             });
-            List<IDrawObject> drawObjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image)];
-            if (!drawObjects.IsNullOrEmpty())
+            List<IDrawObject> images = [.. list.Where(shape => shape.ObjectType == CommonEnums.EShape.Image)];
+            if (!images.IsNullOrEmpty())
             {
-                list = [.. list.Except(drawObjects)];
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ImageLayer, drawObjects);
+                list = [.. list.Except(images)];
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ImageLayer, images);
             }
             if (!list.IsNullOrEmpty())
             {
@@ -153,33 +141,32 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DoInvalidate();
-            Method_1();
+            Finish();
         }
 
-        private void Method_1()
+        private void Finish()
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
         }
 
-        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable0, UnitPoint unitPoint, double scaleX, double scaleY)
+        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> drawObjects, UnitPoint origin, double scaleX, double scaleY)
         {
-            return [.. ienumerable0.Select(drawObject => Smethod0(drawObject, unitPoint, scaleX, scaleY))];
+            return [.. drawObjects.Select(drawObject => ScaleShape(drawObject, origin, scaleX, scaleY))];
         }
 
-        private static IDrawObject Smethod0(IDrawObject idrawObject_0, UnitPoint unitPoint, double scaleX, double scaleY)
+        private static IDrawObject ScaleShape(IDrawObject source, UnitPoint origin, double scaleX, double scaleY)
         {
-            UnitPoint firstUnitPoint = unitPoint;
-            if (idrawObject_0 is InsertTool insert)
+            if (source is InsertTool insert)
             {
-                List<IDrawObject> scaledChildren = ScaleShapes(insert.InsertParam.InsertObjects, unitPoint, scaleX, scaleY);
+                List<IDrawObject> scaledChildren = ScaleShapes(insert.InsertParam.InsertObjects, origin, scaleX, scaleY);
                 InsertTool scaled = InsertTool.GetInsert(new InsertParameter(0, 0, scaledChildren, moveObjects: false));
                 scaled.SetProperties(insert);
                 return scaled;
             }
-            if (idrawObject_0 is JoinTool joinTool)
+            if (source is JoinTool joinTool)
             {
-                List<IDrawObject> drawingObjects = [.. joinTool.JointToolParameter.DrawingObjects.Select(idrawObject_1 => Smethod0(idrawObject_1, unitPoint, scaleX, scaleY))];
+                List<IDrawObject> drawingObjects = [.. joinTool.JointToolParameter.DrawingObjects.Select(child => ScaleShape(child, origin, scaleX, scaleY))];
                 JointToolParameter jointToolParameter = new()
                 {
                     DrawingObjects = drawingObjects
@@ -188,43 +175,43 @@ namespace SteelsFab.CadCam.Shared.Commands
                 scaled.SetProperties(joinTool);
                 return scaled;
             }
-            if (idrawObject_0 is LineTool)
+            if (source is LineTool)
             {
-                LineTool lineTool = (LineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                lineTool.LineParam.StartPoint = Smethod1(firstUnitPoint, lineTool.LineParam.StartPoint, scaleX, scaleY);
-                lineTool.LineParam.EndPoint = Smethod1(firstUnitPoint, lineTool.LineParam.EndPoint, scaleX, scaleY);
+                LineTool lineTool = (LineTool)source.CloneDrawingObjectWithSameId();
+                lineTool.LineParam.StartPoint = PointHelper.GetScaledPoint(origin, lineTool.LineParam.StartPoint, scaleX, scaleY);
+                lineTool.LineParam.EndPoint = PointHelper.GetScaledPoint(origin, lineTool.LineParam.EndPoint, scaleX, scaleY);
                 return lineTool;
             }
-            if (idrawObject_0 is ArcTool arc)
+            if (source is ArcTool arc)
             {
-                return ScaleArc(arc, firstUnitPoint, scaleX, scaleY);
+                return ScaleArc(arc, origin, scaleX, scaleY);
             }
 
-            if (idrawObject_0 is Arc3Tool)
+            if (source is Arc3Tool)
             {
-                Arc3Tool arc3Tool = (Arc3Tool)idrawObject_0.CloneDrawingObjectWithSameId();
+                Arc3Tool arc3Tool = (Arc3Tool)source.CloneDrawingObjectWithSameId();
                 Arc3Parameter arc3Param = arc3Tool.Arc3Param;
-                UnitPoint p3 = Smethod1(firstUnitPoint, arc3Param.P1, scaleX, scaleY);
-                UnitPoint p4 = Smethod1(firstUnitPoint, arc3Param.P2, scaleX, scaleY);
-                UnitPoint p5 = Smethod1(firstUnitPoint, arc3Param.P3, scaleX, scaleY);
-                arc3Param.P1 = p3;
-                arc3Param.P2 = p4;
-                arc3Param.P3 = p5;
+                UnitPoint first = PointHelper.GetScaledPoint(origin, arc3Param.P1, scaleX, scaleY);
+                UnitPoint second = PointHelper.GetScaledPoint(origin, arc3Param.P2, scaleX, scaleY);
+                UnitPoint third = PointHelper.GetScaledPoint(origin, arc3Param.P3, scaleX, scaleY);
+                arc3Param.P1 = first;
+                arc3Param.P2 = second;
+                arc3Param.P3 = third;
                 return arc3Tool;
             }
-            if (idrawObject_0 is CurveTool)
+            if (source is CurveTool)
             {
-                CurveTool curveTool = (CurveTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                CurveTool curveTool = (CurveTool)source.CloneDrawingObjectWithSameId();
                 CurveParameter curveParam = curveTool.CurveParam;
-                curveParam.CenterPoint = Smethod1(firstUnitPoint, curveParam.CenterPoint, scaleX, scaleY);
+                curveParam.CenterPoint = PointHelper.GetScaledPoint(origin, curveParam.CenterPoint, scaleX, scaleY);
                 curveParam.Radius *= Math.Max(scaleX, scaleY);
                 return curveTool;
             }
-            if (idrawObject_0 is CircleTool)
+            if (source is CircleTool)
             {
-                CircleTool circleTool = (CircleTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                CircleTool circleTool = (CircleTool)source.CloneDrawingObjectWithSameId();
                 CircleParameter circleParam = circleTool.CircleParam;
-                UnitPoint center = Smethod1(firstUnitPoint, circleParam.CenterPoint, scaleX, scaleY);
+                UnitPoint center = PointHelper.GetScaledPoint(origin, circleParam.CenterPoint, scaleX, scaleY);
                 double radiusX = circleParam.Radius * Math.Abs(scaleX);
                 double radiusY = circleParam.Radius * Math.Abs(scaleY);
                 if (radiusX != radiusY)
@@ -238,74 +225,74 @@ namespace SteelsFab.CadCam.Shared.Commands
                 circleParam.Radius = radiusX;
                 return circleTool;
             }
-            if (idrawObject_0 is RectangleTool)
+            if (source is RectangleTool)
             {
-                RectangleTool rectangleTool = (RectangleTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                RectangleTool rectangleTool = (RectangleTool)source.CloneDrawingObjectWithSameId();
                 RectangleParameter rectangleParam = rectangleTool.RectangleParam;
-                rectangleParam.Points = [.. rectangleParam.Points.Select(unitPoint_4 => Smethod1(firstUnitPoint, unitPoint_4, scaleX, scaleY))];
+                rectangleParam.Points = [.. rectangleParam.Points.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
                 return rectangleTool;
             }
-            if (idrawObject_0 is PolyLineTool)
+            if (source is PolyLineTool)
             {
-                PolyLineTool polyLineTool = (PolyLineTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                PolyLineTool polyLineTool = (PolyLineTool)source.CloneDrawingObjectWithSameId();
                 PolyLineParameter polyLineParam = polyLineTool.PolyLineParam;
-                polyLineParam.PolylinePoints = [.. polyLineParam.PolylinePoints.Select(unitPoint_4 => Smethod1(firstUnitPoint, unitPoint_4, scaleX, scaleY))];
+                polyLineParam.PolylinePoints = [.. polyLineParam.PolylinePoints.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
                 return polyLineTool;
             }
-            if (idrawObject_0 is PolygonTool)
+            if (source is PolygonTool)
             {
-                PolygonTool polygonTool = (PolygonTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                PolygonTool polygonTool = (PolygonTool)source.CloneDrawingObjectWithSameId();
                 PolygonParameter polygonParam = polygonTool.PolygonParam;
-                polygonParam.PolygonPoints = [.. polygonParam.PolygonPoints.Select(unitPoint_4 => Smethod1(firstUnitPoint, unitPoint_4, scaleX, scaleY))];
-                polygonParam.CenterPoint = Smethod1(firstUnitPoint, polygonParam.CenterPoint, scaleX, scaleY);
+                polygonParam.PolygonPoints = [.. polygonParam.PolygonPoints.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
+                polygonParam.CenterPoint = PointHelper.GetScaledPoint(origin, polygonParam.CenterPoint, scaleX, scaleY);
                 polygonParam.Radius *= Math.Max(scaleX, scaleY);
                 return polygonTool;
             }
-            if (idrawObject_0 is PointTool)
+            if (source is PointTool)
             {
-                PointTool pointTool = (PointTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                PointTool pointTool = (PointTool)source.CloneDrawingObjectWithSameId();
                 PointParameter pointParam = pointTool.PointParam;
-                pointParam.Point = Smethod1(firstUnitPoint, pointParam.Point, scaleX, scaleY);
+                pointParam.Point = PointHelper.GetScaledPoint(origin, pointParam.Point, scaleX, scaleY);
                 return pointTool;
             }
-            if (idrawObject_0 is EllipseTool)
+            if (source is EllipseTool)
             {
-                EllipseTool ellipseTool = (EllipseTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                EllipseHelper.Scale(ellipseTool.EllipseParam, firstUnitPoint, scaleX, scaleY);
+                EllipseTool ellipseTool = (EllipseTool)source.CloneDrawingObjectWithSameId();
+                EllipseHelper.Scale(ellipseTool.EllipseParam, origin, scaleX, scaleY);
                 return ellipseTool;
             }
-            if (idrawObject_0 is TextTool)
+            if (source is TextTool)
             {
-                TextTool textTool = (TextTool)idrawObject_0.CloneDrawingObjectWithSameId();
+                TextTool textTool = (TextTool)source.CloneDrawingObjectWithSameId();
                 TextParameter textParam = textTool.TextParam;
                 textParam.FontSize *= Math.Max(scaleX, scaleY);
-                textParam.Points = [.. textParam.Points.Select(unitPoint_4 => Smethod1(firstUnitPoint, unitPoint_4, scaleX, scaleY))];
+                textParam.Points = [.. textParam.Points.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
                 textParam.TextWidth *= Math.Max(scaleX, scaleY);
                 textParam.CalculatePoints();
                 return textTool;
             }
-            if (idrawObject_0 is SplineTool)
+            if (source is SplineTool)
             {
-                SplineTool splineTool = (SplineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                UnitPoint[] points = [.. splineTool.SplineParam.Points.Select(unitPoint_4 => Smethod1(firstUnitPoint, unitPoint_4, scaleX, scaleY))];
+                SplineTool splineTool = (SplineTool)source.CloneDrawingObjectWithSameId();
+                UnitPoint[] points = [.. splineTool.SplineParam.Points.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
                 splineTool.ShapeParam.Points = points;
                 return splineTool;
             }
-            if (idrawObject_0 is MTextTool text && scaleX == scaleY && scaleX > 0)
+            if (source is MTextTool text && scaleX == scaleY && scaleX > 0)
             {
                 MTextTool scaled = (MTextTool)text.CloneDrawingObjectWithSameId();
                 MTextParameter parameter = scaled.MTextParam;
-                parameter.Points = [.. parameter.Points.Select(point => Smethod1(firstUnitPoint, point, scaleX, scaleY))];
+                parameter.Points = [.. parameter.Points.Select(point => PointHelper.GetScaledPoint(origin, point, scaleX, scaleY))];
                 parameter.FontSize *= scaleX;
                 return scaled;
             }
-            if (idrawObject_0 is ImageTool)
+            if (source is ImageTool)
             {
-                ImageTool imageTool = (ImageTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                imageTool.Scale(firstUnitPoint, scaleX, scaleY);
+                ImageTool imageTool = (ImageTool)source.CloneDrawingObjectWithSameId();
+                imageTool.Scale(origin, scaleX, scaleY);
                 return imageTool;
             }
-            return idrawObject_0;
+            return source;
         }
 
         private static IDrawObject ScaleArc(ArcTool source, UnitPoint origin, double scaleX, double scaleY)
@@ -347,11 +334,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 double transformed = Math.Atan2(scaleY * sin, scaleX * cos) * (180 / Math.PI);
                 return netDxf.MathHelper.NormalizeAngle(transformed);
             }
-        }
-
-        private static UnitPoint Smethod1(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double scaleX, double scaleY)
-        {
-            return PointHelper.GetScaledPoint(firstUnitPoint, secondUnitPoint, scaleX, scaleY);
         }
 
     }
