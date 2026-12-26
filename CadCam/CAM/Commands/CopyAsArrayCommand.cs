@@ -55,10 +55,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                if (originals.IsNullOrEmpty())
-                {
-                    originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
-                }
+                FillOriginalsFromSelection();
                 if (!ValidateSelectedParts())
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -72,85 +69,70 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!CanExecute())
+            if (TryStartMouseStep(mousePoint))
             {
-                return;
+                HandleMouse(commandSenderType);
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
-            if (originals.IsNullOrEmpty())
-            {
-                originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
-            }
-            if (!ValidateSelectedParts())
-            {
-                return;
-            }
-            MousePoint = mousePoint;
-            switch (commandSenderType)
-            {
-                case CommandEnums.CommandSenderType.MouseDown:
-                    CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
-                    break;
-                case CommandEnums.CommandSenderType.MouseMove:
-                    if (!isPreviewing)
-                    {
-                        StartPreview();
-                    }
-                    else
-                    {
-                        UpdatePreview();
-                    }
-                    break;
-                case CommandEnums.CommandSenderType.MouseUp:
-                    PlaceCopies();
-                    break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDownRight:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
         }
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!CanExecute())
+            if (TryStartMouseStep(mousePoint))
             {
-                return;
+                HandleMouse(commandSenderType);
+                if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
+                {
+                    CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayEnd;
+                }
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
+        }
+
+        private void FillOriginalsFromSelection()
+        {
             if (originals.IsNullOrEmpty())
             {
                 originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
             }
+        }
+
+        private bool TryStartMouseStep(UnitPoint mousePoint)
+        {
+            if (!CanExecute())
+            {
+                return false;
+            }
+            FillOriginalsFromSelection();
             if (!ValidateSelectedParts())
             {
-                return;
+                return false;
             }
             MousePoint = mousePoint;
-            switch (commandSenderType)
+            return true;
+        }
+
+        private void HandleMouse(CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                case CommandEnums.CommandSenderType.MouseDown:
-                    CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
-                    break;
-                case CommandEnums.CommandSenderType.MouseMove:
-                    if (!isPreviewing)
-                    {
-                        StartPreview();
-                    }
-                    else
-                    {
-                        UpdatePreview();
-                    }
-                    break;
-                case CommandEnums.CommandSenderType.MouseUp:
-                    PlaceCopies();
-                    CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayEnd;
-                    break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDownRight:
-                default:
-                    break;
+                CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
             }
-            CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            else if (commandSenderType == CommandEnums.CommandSenderType.MouseMove)
+            {
+                if (!isPreviewing)
+                {
+                    StartPreview();
+                }
+                else
+                {
+                    UpdatePreview();
+                }
+            }
+            else if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
+            {
+                PlaceCopies();
+            }
         }
 
         public override void Cancel()
@@ -222,17 +204,11 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void MeasureCells(IEnumerable<CAMShapeTool> camShapes)
         {
             cellWidths = [];
-            Stopwatch stopwatch = new();
-            stopwatch.Start();
-            SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(camShapes);
-            SizeF sizeForCopyAsArraySingleRow = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(camShapes);
-            stopwatch.Stop();
-            string value = $"Time elapsed: {stopwatch.Elapsed:hh\\:mm\\:ss\\:fffff}";
-            Console.WriteLine(value);
-            cellHeight = sizeForCopyAsArrayCommand.Height;
-            cellWidth = sizeForCopyAsArrayCommand.Width;
-            singleRowCellWidth = sizeForCopyAsArraySingleRow.Width;
-            cellWidths.Clear();
+            SizeF arraySize = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(camShapes);
+            SizeF singleRowSize = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(camShapes);
+            cellHeight = arraySize.Height;
+            cellWidth = arraySize.Width;
+            singleRowCellWidth = singleRowSize.Width;
             cellWidths.Add(singleRowCellWidth);
             cellWidths.Add(cellWidth);
             foreach (CAMShapeTool item in camShapes)
@@ -363,39 +339,29 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (List<Tuple<string, UnitPoint>> groupOffsets in shapeOffsetsByGroup)
             {
                 List<CAMShapeTool> camShapes = [];
-                using (List<Tuple<string, UnitPoint>>.Enumerator enumerator = groupOffsets.GetEnumerator())
+                foreach ((string originalId, UnitPoint offset) in groupOffsets)
                 {
-                    while (enumerator.MoveNext())
+                    CAMShapeTool? original = originals.SingleOrDefault(shape => shape.UniqueID == originalId);
+                    if (original != null)
                     {
-                        Func<CAMShapeTool, bool>? func = null;
-                        Tuple<string, UnitPoint> current = enumerator.Current;
-                        List<CAMShapeTool> source = originals;
-                        func = original => original.UniqueID == current.Item1;
-                        CAMShapeTool? original = source.SingleOrDefault(func);
-                        if (original != null)
+                        CAMShapeTool copy = (CAMShapeTool)original.Clone();
+                        copy.Move(offset);
+                        copy.OffsettedPart = original.OffsettedPart?.CloneWithSameId(bool0: true);
+                        if (copy.OffsettedPart != null)
                         {
-                            CAMShapeTool copy = (CAMShapeTool)original.Clone();
-                            UnitPoint item = current.Item2;
-                            copy.Move(item);
-                            copy.OffsettedPart = original.OffsettedPart?.CloneWithSameId(bool0: true);
-                            if (copy.OffsettedPart != null)
-                            {
-                                copy.OffsettedPart.Move(item);
-                                copy.OffsettedPart.MoveBevelCloseShape(item);
-                            }
-                            copy.IsCopyAsArrayObject = true;
-                            copy.UpdateMeasurementsAndLocation();
-                            CurrentCanvas.DataModel.AddObject(TemporaryLayer, copy);
-                            camShapes.Add(copy);
+                            copy.OffsettedPart.Move(offset);
+                            copy.OffsettedPart.MoveBevelCloseShape(offset);
                         }
+                        copy.IsCopyAsArrayObject = true;
+                        copy.UpdateMeasurementsAndLocation();
+                        CurrentCanvas.DataModel.AddObject(TemporaryLayer, copy);
+                        camShapes.Add(copy);
                     }
                 }
                 CommonCutBySelectionCommand.UpdateCommonCutGroupID(camShapes);
                 copies.AddRange(camShapes);
             }
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            _ = TemporaryLayer.Objects.ToList();
-            List<CAMShapeTool> candidates = copies;
             camCanvas.DataModel.RemoveSelectedObjects();
             double halfSpacing = camCanvas.ObjConfiguration.DistanceBetweenShapes / 2.0;
             double offsetBy = halfSpacing;
@@ -406,7 +372,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> existingShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Where(drawObject => !drawObject.IsCopyAsArrayObject && !drawObject.IsCopyAsArrayOriginal)];
             List<UsedPortionTool> usedPortions = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             List<IDrawObject> accepted = [];
-            foreach (CAMShapeTool candidate in candidates)
+            foreach (CAMShapeTool candidate in copies)
             {
                 CAMShapeTool placed = candidate;
                 if (placed.OffsettedPart == null)
