@@ -30,45 +30,8 @@ internal class ShapeJoiner
 
     private static bool Smethod1(IDrawObject drawObject)
     {
-        return drawObject != null && !drawObject.IsDxfHatch && drawObject.ObjectType switch
-        {
-            CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.Spline or CommonEnums.EShape.JoinTool => true,
-            CommonEnums.EShape.Circle => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Rectangle => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Ellipse => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Polygon => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Text => throw new System.NotImplementedException(),
-            CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
-            CommonEnums.EShape.LeadInLeadOut => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CAMShape => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CuttingTool => throw new System.NotImplementedException(),
-            CommonEnums.EShape.BezierCurve => throw new System.NotImplementedException(),
-            CommonEnums.EShape.PolyBezierCurve => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Remnant => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Dimension => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Insert => throw new System.NotImplementedException(),
-            CommonEnums.EShape.MText => throw new System.NotImplementedException(),
-            CommonEnums.EShape.RectangleUsingHeightWidth => throw new System.NotImplementedException(),
-            CommonEnums.EShape.RectangleUsingStartPointEndPoint => throw new System.NotImplementedException(),
-            CommonEnums.EShape.LineUsingInputDialog => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CircleUsingInputDialog => throw new System.NotImplementedException(),
-            CommonEnums.EShape.PolygonUsingInputDialog => throw new System.NotImplementedException(),
-            CommonEnums.EShape.EllipseUsingInputDialog => throw new System.NotImplementedException(),
-            CommonEnums.EShape.ErrorTool => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Point => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Oval => throw new System.NotImplementedException(),
-            CommonEnums.EShape.RadiusSlot => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CommonCutGuide => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CommonCutLeadGuide => throw new System.NotImplementedException(),
-            CommonEnums.EShape.CommonCutLeadDirectionGuide => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Square => throw new System.NotImplementedException(),
-            CommonEnums.EShape.EquilateralTriangle => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Triangle => throw new System.NotImplementedException(),
-            CommonEnums.EShape.IrregularShape => throw new System.NotImplementedException(),
-            CommonEnums.EShape.Image => throw new System.NotImplementedException(),
-            CommonEnums.EShape.TextMark => throw new System.NotImplementedException(),
-            _ => false,
-        };
+        return drawObject != null && !drawObject.IsDxfHatch && drawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.PolyLine
+            or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.Spline or CommonEnums.EShape.JoinTool;
     }
 
     private static List<List<IDrawObject>>? Smethod2(List<IDrawObject> drawObjects)

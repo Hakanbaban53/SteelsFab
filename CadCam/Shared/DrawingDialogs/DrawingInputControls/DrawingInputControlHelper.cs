@@ -6,59 +6,56 @@ using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using SteelsFab.CadCam.Shared.Commands;
+using System;
+using System.Collections.Generic;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal static class DrawingInputControlHelper
     {
+        private static readonly Dictionary<CommonEnums.EShape, Func<CommandEnums.CommandStatusExtended, UcDrawingInputControlBase>> DrawControls = new()
+        {
+            [CommonEnums.EShape.Point] = status => new UcDrawPointInputControl(status),
+            [CommonEnums.EShape.Oval] = status => new UcDrawSlotInputControl(status),
+            [CommonEnums.EShape.RadiusSlot] = status => new UcDrawRadiusSlotInputControl(status),
+            [CommonEnums.EShape.Spline] = status => new UcDrawSplineInputControl(status),
+            [CommonEnums.EShape.Line] = _ => new UcDrawLineInputControl(),
+            [CommonEnums.EShape.Circle] = status => new UcDrawCircleInputControl(status),
+            [CommonEnums.EShape.Arc] = status => new UcDrawArcInputControl(status),
+            [CommonEnums.EShape.Rectangle] = status => new UcDrawRectangleInputControl(status),
+            [CommonEnums.EShape.Ellipse] = status => new UcDrawEllipseInputControl(status),
+            [CommonEnums.EShape.Polygon] = status => new UcDrawPolygonInputControl(status),
+            [CommonEnums.EShape.Arc2] = status => new UcDrawArc2InputControl(status),
+            [CommonEnums.EShape.Arc3] = status => new UcDrawArc3InputControl(status),
+        };
+
+        private static readonly Dictionary<CommonEnums.EShape, Func<CommandEnums.CommandStatusExtended, UcDrawingInputControlBase>> EditControls = new()
+        {
+            [CommonEnums.EShape.Spline] = status => new UcEditSplineInputControl(status),
+            [CommonEnums.EShape.Circle] = status => new UcEditCircleInputControl(status),
+            [CommonEnums.EShape.Arc] = status => new UcEditArcInputControl(status),
+            [CommonEnums.EShape.Rectangle] = status => new UcEditRectangleInputControl(status),
+            [CommonEnums.EShape.Ellipse] = status => new UcEditEllipseInputControl(status),
+            [CommonEnums.EShape.Line] = status => new UcEditLineInputControl(status),
+            [CommonEnums.EShape.PolyLine] = status => new UcEditLineInputControl(status),
+            [CommonEnums.EShape.Polygon] = status => new UcEditPolygonInputControl(status),
+            [CommonEnums.EShape.Arc3] = status => new UcEditArc2InputControl(status),
+            [CommonEnums.EShape.JoinTool] = status => new UcEditMultipleDrawingObjectInputControl(status),
+            [CommonEnums.EShape.Point] = status => new UcEditPointInputControl(status),
+        };
+
         public static UcDrawingInputControlBase? GetDrawingInputControl(CommonEnums.EShape eShape0, CommonEnums.ECommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
-            return eCommandType0 switch
-            {
-                CommonEnums.ECommandType.EditNode => Smethod1(eShape0, commandStatusExtended0),
-                CommonEnums.ECommandType.Draw => Smethod0(eShape0, commandStatusExtended0),
-                CommonEnums.ECommandType.None => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Select => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Pan => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Move => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Edit => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Copy => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Rotate => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Scale => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Trim => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Offset => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.MeetLines => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.LineToArc => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ZoomWindow => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.OffsetShape => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.CorrectContours => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DrawRemnant => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DeleteLeadAndAutoGenerate => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualCuttingOrder => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.RotateWithMouse => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualNesting => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.CopyAsArray => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.GroupObjects => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.HorizontalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.VerticalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DiagonalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualCuttingRepeatOnIdenticalParts => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Undo => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Redo => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ConnectObjects => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.AngularDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DiameterDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Delete => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Mirror => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Bevel => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DeleteBevel => throw new System.NotImplementedException(),
-                _ => null,
-            };
+            return eCommandType0 == CommonEnums.ECommandType.EditNode ? CreateEditControl(eShape0, commandStatusExtended0)
+                : eCommandType0 == CommonEnums.ECommandType.Draw ? CreateDrawControl(eShape0, commandStatusExtended0)
+                : null;
         }
 
         public static UcDrawingInputControlBase? GetOtherInputControl(CommonEnums.ECommandType eCommandType0)
         {
-            return Smethod2(eCommandType0);
+            return eCommandType0 == CommonEnums.ECommandType.Rotate ? new UcRotateInputControl()
+                : eCommandType0 is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy ? new UcMoveCopyInputControl()
+                : null;
         }
 
         public static UcDrawingPropertyInputControlBase GetPropertyInputControlV2(CommonEnums.EShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
@@ -72,147 +69,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             return icommand0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
-        private static UcDrawingInputControlBase? Smethod0(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
+        private static UcDrawingInputControlBase? CreateDrawControl(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            return eShape switch
-            {
-                CommonEnums.EShape.Point => new UcDrawPointInputControl(commandStatusExtended),
-                CommonEnums.EShape.Oval => new UcDrawSlotInputControl(commandStatusExtended),
-                CommonEnums.EShape.RadiusSlot => new UcDrawRadiusSlotInputControl(commandStatusExtended),
-                CommonEnums.EShape.Spline => new UcDrawSplineInputControl(commandStatusExtended),
-                CommonEnums.EShape.Line => new UcDrawLineInputControl(),
-                CommonEnums.EShape.Circle => new UcDrawCircleInputControl(commandStatusExtended),
-                CommonEnums.EShape.Arc => new UcDrawArcInputControl(commandStatusExtended),
-                CommonEnums.EShape.Rectangle => new UcDrawRectangleInputControl(commandStatusExtended),
-                CommonEnums.EShape.Ellipse => new UcDrawEllipseInputControl(commandStatusExtended),
-                CommonEnums.EShape.Polygon => new UcDrawPolygonInputControl(commandStatusExtended),
-                CommonEnums.EShape.Arc2 => new UcDrawArc2InputControl(commandStatusExtended),
-                CommonEnums.EShape.Arc3 => new UcDrawArc3InputControl(commandStatusExtended),
-                CommonEnums.EShape.PolyLine => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Text => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LeadInLeadOut => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CAMShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CuttingTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.BezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolyBezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Remnant => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Curve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Dimension => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Insert => throw new System.NotImplementedException(),
-                CommonEnums.EShape.MText => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingHeightWidth => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingStartPointEndPoint => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LineUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CircleUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolygonUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EllipseUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ErrorTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadDirectionGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.JoinTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Square => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EquilateralTriangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Triangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.IrregularShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Image => throw new System.NotImplementedException(),
-                CommonEnums.EShape.TextMark => throw new System.NotImplementedException(),
-                _ => null,
-            };
+            return DrawControls.TryGetValue(eShape, out Func<CommandEnums.CommandStatusExtended, UcDrawingInputControlBase>? create) ? create(commandStatusExtended) : null;
         }
 
-        private static UcDrawingInputControlBase? Smethod1(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
+        private static UcDrawingInputControlBase? CreateEditControl(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            return eShape switch
-            {
-                CommonEnums.EShape.Spline => new UcEditSplineInputControl(commandStatusExtended),
-                CommonEnums.EShape.Circle => new UcEditCircleInputControl(commandStatusExtended),
-                CommonEnums.EShape.Arc => new UcEditArcInputControl(commandStatusExtended),
-                CommonEnums.EShape.Rectangle => new UcEditRectangleInputControl(commandStatusExtended),
-                CommonEnums.EShape.Ellipse => new UcEditEllipseInputControl(commandStatusExtended),
-                CommonEnums.EShape.Line or CommonEnums.EShape.PolyLine => new UcEditLineInputControl(commandStatusExtended),
-                CommonEnums.EShape.Polygon => new UcEditPolygonInputControl(commandStatusExtended),
-                CommonEnums.EShape.Arc3 => new UcEditArc2InputControl(commandStatusExtended),
-                CommonEnums.EShape.JoinTool => new UcEditMultipleDrawingObjectInputControl(commandStatusExtended),
-                CommonEnums.EShape.Point => new UcEditPointInputControl(commandStatusExtended),
-                CommonEnums.EShape.Text => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LeadInLeadOut => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CAMShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CuttingTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Arc2 => throw new System.NotImplementedException(),
-                CommonEnums.EShape.BezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolyBezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Remnant => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Curve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Dimension => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Insert => throw new System.NotImplementedException(),
-                CommonEnums.EShape.MText => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingHeightWidth => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingStartPointEndPoint => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LineUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CircleUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolygonUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EllipseUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ErrorTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Oval => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RadiusSlot => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadDirectionGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Square => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EquilateralTriangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Triangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.IrregularShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Image => throw new System.NotImplementedException(),
-                CommonEnums.EShape.TextMark => throw new System.NotImplementedException(),
-                _ => null,
-            };
-        }
-
-        private static UcDrawingInputControlBase? Smethod2(CommonEnums.ECommandType eCommandType)
-        {
-            return eCommandType switch
-            {
-                CommonEnums.ECommandType.Rotate => new UcRotateInputControl(),
-                CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy => new UcMoveCopyInputControl(),
-                CommonEnums.ECommandType.None => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Select => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Pan => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Draw => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Edit => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.EditNode => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Scale => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Trim => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Offset => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.MeetLines => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.LineToArc => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ZoomWindow => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.OffsetShape => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.CorrectContours => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DrawRemnant => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DeleteLeadAndAutoGenerate => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualCuttingOrder => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.RotateWithMouse => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualNesting => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.CopyAsArray => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.GroupObjects => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.HorizontalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.VerticalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DiagonalDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ManualCuttingRepeatOnIdenticalParts => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Undo => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Redo => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.ConnectObjects => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.AngularDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DiameterDimension => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Delete => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Mirror => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.Bevel => throw new System.NotImplementedException(),
-                CommonEnums.ECommandType.DeleteBevel => throw new System.NotImplementedException(),
-                _ => null,
-            };
+            return EditControls.TryGetValue(eShape, out Func<CommandEnums.CommandStatusExtended, UcDrawingInputControlBase>? create) ? create(commandStatusExtended) : null;
         }
 
         private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.EShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
