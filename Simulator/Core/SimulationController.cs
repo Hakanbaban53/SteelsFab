@@ -48,7 +48,7 @@ namespace SteelsFab.Simulator.Core
 
         private UnitPoint start2;
 
-        private double num4;
+        private double lastSmoothnessFactor;
 
         private readonly SimulationDocument document;
         private EssiHeaderDetail? essiHeaderDetail;
@@ -320,7 +320,7 @@ namespace SteelsFab.Simulator.Core
             Inspector.cmbSmoothnessFactor.ItemsSource = dictionary.Select(option =>
                 new ComboBoxItem { Content = option.Value, Tag = option.Key }).ToArray();
             Inspector.cmbSmoothnessFactor.SelectedIndex = 1;
-            num4 = 1.0;
+            lastSmoothnessFactor = 1.0;
         }
 
         private void TogglePlayPause()
@@ -556,13 +556,13 @@ namespace SteelsFab.Simulator.Core
 
                 double piercingSeconds = dataRow["PeircingTime"].ToString().ConvertToDoubleSafe();
                 pierceSeconds = piercingSeconds > 0 ? piercingSeconds : DefaultPierceSeconds(text);
-                double num2 = dataRow["Thickness"].ToString().ConvertToDoubleSafe();
+                double thickness = dataRow["Thickness"].ToString().ConvertToDoubleSafe();
                 travelHeight = dataRow["TorchPiercingHeight"].ToString().ConvertToDoubleSafe();
                 cutHeight = dataRow["TorchCuttingHeight"].ToString().ConvertToDoubleSafe();
-                double num3 = 3.0 * UnitScale;
-                if (cutHeight > num3)
+                double maximumCutHeight = 3.0 * UnitScale;
+                if (cutHeight > maximumCutHeight)
                 {
-                    cutHeight = num3 + (num2 / 2.0);
+                    cutHeight = maximumCutHeight + (thickness / 2.0);
                 }
                 torchRig.CutHeight = cutHeight;
                 torchRig.TravelHeight = travelHeight;
@@ -629,30 +629,30 @@ namespace SteelsFab.Simulator.Core
             bool flag = false;
             if (Inspector.cmbSmoothnessFactor.SelectedItem is ComboBoxItem { Tag: double num })
             {
-                if (num != num4)
+                if (num != lastSmoothnessFactor)
                 {
-                    num4 = num;
+                    lastSmoothnessFactor = num;
                     flag = true;
                 }
             }
 
-            double num2 = simulationProfile.SimulationCuttingOffset;
+            double cuttingOffset = simulationProfile.SimulationCuttingOffset;
             if (Inspector.cmbSimulationKurf.SelectedItem is not string kerfOption)
             {
                 return;
             }
-            bool flag2 = double.TryParse(kerfOption, out double result);
-            simulationProfile.SimulationKerf = flag2 ? result : num2;
-            simulationProfile.SimulationKerfIsReal = !flag2;
+            bool hasCustomKerf = double.TryParse(kerfOption, out double result);
+            simulationProfile.SimulationKerf = hasCustomKerf ? result : cuttingOffset;
+            simulationProfile.SimulationKerfIsReal = !hasCustomKerf;
             if (flag || !simulationKerf.EqualsInPrecision4(simulationProfile.SimulationKerf) || simulationKerfIsReal != simulationProfile.SimulationKerfIsReal)
             {
-                if (num2 == 0.0)
+                if (cuttingOffset == 0.0)
                 {
-                    num2 = UnitScale;
+                    cuttingOffset = UnitScale;
                 }
-                unitScale2 = num2;
+                unitScale2 = cuttingOffset;
                 StopPlayback();
-                width2 = num2;
+                width2 = cuttingOffset;
                 UpdateDefaultKerf(simulationProfile);
                 BuildPlaybackGeometry();
                 RebuildPlannedTrace();

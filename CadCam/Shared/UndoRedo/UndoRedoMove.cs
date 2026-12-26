@@ -10,13 +10,13 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoMove(UnitPoint unitPoint0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
+    internal class UndoRedoMove(UnitPoint moveOffset, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _drawObjects = [.. ienumerable0];
 
         [ProtoMember(2)]
-        private UnitPoint _offset = unitPoint0;
+        private UnitPoint _offset = moveOffset;
 
         internal void Apply(bool undo)
         {

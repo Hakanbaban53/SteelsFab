@@ -196,7 +196,7 @@ namespace SteelsFab.Simulator.Core
 
         private void BuildPlaybackGeometry()
         {
-            double spacing = UnitScale * num4;
+            double spacing = UnitScale * lastSmoothnessFactor;
             DrawingMotion[][] motions = document.Motions;
             tracePoints = [.. motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray())];
             torchPaths = [.. tracePoints.Select(contour => new StreamGeometry[contour.Length])];

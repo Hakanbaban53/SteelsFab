@@ -89,7 +89,7 @@ namespace SteelsFab.Desktop.Windows
     {
         private readonly List<UcSheetInfo> ucSheetInfos;
 
-        private bool flag4;
+        private bool isMultiSheetSelected;
 
         private BusyIndicatorManager? busyIndicatorManager;
         private ConvertToArcsCommand? convertToArcs;
@@ -102,7 +102,7 @@ namespace SteelsFab.Desktop.Windows
 
         private AddPart? addPart2;
 
-        private bool flag5 = true;
+        private bool canEditToolPath = true;
 
         private NestingTaskContext? nestingTaskContext;
 
@@ -116,7 +116,7 @@ namespace SteelsFab.Desktop.Windows
 
         private CommonEnums.EMeasurementUnit measurementUnit2 = Configuration.GetConfiguration().MeasurementUnit;
 
-        private string text5 = null!;
+        private string sheetInfoToolTip = null!;
 
         public static readonly StyledProperty<string> DistanceBwShapesProperty = AvaloniaProperty.Register<MainWorkspace, string>(nameof(DistanceBwShapes), "0");
 
@@ -136,10 +136,10 @@ namespace SteelsFab.Desktop.Windows
 
         public string SheetInfoToopTip
         {
-            get => text5;
+            get => sheetInfoToolTip;
             set
             {
-                text5 = value;
+                sheetInfoToolTip = value;
                 NotifyPropertyChanged(nameof(SheetInfoToopTip));
             }
         }
@@ -649,7 +649,7 @@ namespace SteelsFab.Desktop.Windows
                 {
                     return;
                 }
-                string? text3 = dataSet2.Tables[0].Rows[0]["Thickness"].ToString();
+                string? thicknessText = dataSet2.Tables[0].Rows[0]["Thickness"].ToString();
                 DataSet dataSet3 = MaterialType.FetchByMaterialTypeID(camCanvas.ConfigurationSettings.MaterialTypeId);
                 if (dataSet3.Tables[0].Rows.Count != 0)
                 {
@@ -657,8 +657,8 @@ namespace SteelsFab.Desktop.Windows
                     DataSet dataSet4 = MachineMaster.FetchByMachineID(camCanvas.ConfigurationSettings.MachineId);
                     if (dataSet4.Tables[0].Rows.Count != 0)
                     {
-                        string? text4 = dataSet4.Tables[0].Rows[0]["MachineType"].ToString();
-                        ShowSheetStockSummary(text4!, text, materialTypeName, text3!);
+                        string? machineTypeName = dataSet4.Tables[0].Rows[0]["MachineType"].ToString();
+                        ShowSheetStockSummary(machineTypeName!, text, materialTypeName, thicknessText!);
                     }
                 }
             }
@@ -1332,15 +1332,15 @@ namespace SteelsFab.Desktop.Windows
             TaskScheduler taskScheduler = TaskScheduler.FromCurrentSynchronizationContext();
             ReleaseNestingResult();
             nestingTaskContext = new NestingTaskContext();
-            nestingTaskContext.NestingProgressChanged += (value, text, text3) =>
+            nestingTaskContext.NestingProgressChanged += (value, text, progressTitle) =>
             {
                 if (!string.IsNullOrEmpty(text))
                 {
                     busyIndicatorManager!.SetMessage(text);
                 }
-                if (!string.IsNullOrEmpty(text3))
+                if (!string.IsNullOrEmpty(progressTitle))
                 {
-                    busyIndicatorManager!.SetTitle(text3);
+                    busyIndicatorManager!.SetTitle(progressTitle);
                 }
             };
             nestingTaskContext.NestingCompleted += nestingCompletedEventArgument =>
@@ -1451,16 +1451,16 @@ namespace SteelsFab.Desktop.Windows
                         TaskScheduler taskScheduler = TaskScheduler.FromCurrentSynchronizationContext();
                         ReleaseNestingResult();
                         nestingTaskContext = new NestingTaskContext();
-                        nestingTaskContext.NestingProgressChanged += (value, text3, text4) =>
+                        nestingTaskContext.NestingProgressChanged += (value, progressMessage, progressTitle) =>
                         {
                             busyIndicatorManager!.SetProgress((int)value);
-                            if (!string.IsNullOrEmpty(text3))
+                            if (!string.IsNullOrEmpty(progressMessage))
                             {
-                                busyIndicatorManager.SetMessage(text3);
+                                busyIndicatorManager.SetMessage(progressMessage);
                             }
-                            if (!string.IsNullOrEmpty(text4))
+                            if (!string.IsNullOrEmpty(progressTitle))
                             {
-                                busyIndicatorManager.SetTitle(text4);
+                                busyIndicatorManager.SetTitle(progressTitle);
                             }
                         };
                         nestingTaskContext.NestingCompleted += nestingCompletedEventArgument =>
@@ -1503,9 +1503,9 @@ namespace SteelsFab.Desktop.Windows
                         TaskScheduler taskScheduler2 = TaskScheduler.FromCurrentSynchronizationContext();
                         ReleaseNestingResult();
                         nestingTaskContext = new NestingTaskContext();
-                        nestingTaskContext.NestingProgressChanged += (value2, text6, text7) =>
+                        nestingTaskContext.NestingProgressChanged += (progressValue, text6, text7) =>
                         {
-                            busyIndicatorManager!.SetProgress((int)value2);
+                            busyIndicatorManager!.SetProgress((int)progressValue);
                             if (!string.IsNullOrEmpty(text6))
                             {
                                 busyIndicatorManager.SetMessage(text6);
@@ -2223,12 +2223,12 @@ namespace SteelsFab.Desktop.Windows
                     {
                         groupedPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
                         ManualNesting.ClearAll();
-                        List<CAMShapeTool>? list2 = sender as List<CAMShapeTool>;
-                        list2!.ForEach(camShape2 =>
+                        List<CAMShapeTool>? groupedShapes = sender as List<CAMShapeTool>;
+                        groupedShapes!.ForEach(camShape2 =>
                         {
                             camShape2.UpdateMeasurementsAndLocation();
                         });
-                        NestGroupedPartManually(groupedPartInfo, camCanvas, list2);
+                        NestGroupedPartManually(groupedPartInfo, camCanvas, groupedShapes);
                     }
                     else
                     {
@@ -2398,7 +2398,7 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void AddSelectedParts(AddPart addPart, bool flag2)
+        private void AddSelectedParts(AddPart addPart, bool isAutoNesting)
         {
             List<SinglePartInfo> added = [];
             List<AddPartDataGrid> selectedShapes = addPart.SelectedShapes;
@@ -2421,7 +2421,7 @@ namespace SteelsFab.Desktop.Windows
                     if ((item != null || item is SinglePartInfo) && item.Data!.Equals(filePath, StringComparison.OrdinalIgnoreCase))
                     {
                         item.TotalParts += addPartDataGrid.Quantity;
-                        if (flag2 && !camCanvas.IsCancelNesting)
+                        if (isAutoNesting && !camCanvas.IsCancelNesting)
                         {
                             item.NestedParts += addPartDataGrid.Quantity;
                         }
@@ -2442,7 +2442,7 @@ namespace SteelsFab.Desktop.Windows
                 {
                     continue;
                 }
-                if (flag2 && !camCanvas.IsCancelNesting)
+                if (isAutoNesting && !camCanvas.IsCancelNesting)
                 {
                     int num = Enumerable.Count(addPart.LstCAMShapes, camShape => string.Equals(camShape.Data!.ToString(), filePath, StringComparison.Ordinal));
                     singlePartInfo.NestedParts = singlePartInfo.TotalParts - num;
@@ -2450,7 +2450,7 @@ namespace SteelsFab.Desktop.Windows
                 camCanvas.PartsCollection.Add(singlePartInfo);
                 added.Add(singlePartInfo);
             }
-            if (!flag2 && addPart.HasTransferredParts && added.Count > 0)
+            if (!isAutoNesting && addPart.HasTransferredParts && added.Count > 0)
             {
                 camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddParts(added));
             }
@@ -2482,8 +2482,8 @@ namespace SteelsFab.Desktop.Windows
                     CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy,
                     CommonEnums.PipeOptionDialogTabs.PipeSimulation,
                 ];
-                List<CommonEnums.PipeOptionDialogTabs> list4 = pipeOptionDialogTabsList;
-                FrmPipeOptionDialog frmPipeOptionDialog = new(list4)
+                List<CommonEnums.PipeOptionDialogTabs> pipeOptionTabs = pipeOptionDialogTabsList;
+                FrmPipeOptionDialog frmPipeOptionDialog = new(pipeOptionTabs)
                 {
                     CamCanvas = camCanvas,
                     DialogMode = Mode.NewPipeJobDialog
@@ -2551,17 +2551,17 @@ namespace SteelsFab.Desktop.Windows
             {
                 if (camCanvas.PartsCollection.Count > 0)
                 {
-                    foreach (IPartInfo item2 in camCanvas.PartsCollection)
+                    foreach (IPartInfo partInfo in camCanvas.PartsCollection)
                     {
-                        if (item2 is not SinglePartInfo)
+                        if (partInfo is not SinglePartInfo)
                         {
                             continue;
                         }
-                        SinglePartInfo singlePartInfo = (SinglePartInfo)item2;
-                        string text3 = singlePartInfo.Data!;
+                        SinglePartInfo singlePartInfo = (SinglePartInfo)partInfo;
+                        string partData = singlePartInfo.Data!;
                         addPart.LstCAMShapes.ForEach(camShape =>
                         {
-                            if (camShape.Data!.ToString()!.Equals(text3, StringComparison.OrdinalIgnoreCase))
+                            if (camShape.Data!.ToString()!.Equals(partData, StringComparison.OrdinalIgnoreCase))
                             {
                                 camShape.DrawingFillColor = singlePartInfo.DrawingFillColor;
                             }
@@ -2752,12 +2752,12 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void NestingProgressed(double value, string? text, string? text3)
+        private void NestingProgressed(double value, string? text, string? progressTitle)
         {
-            ShowNestingProgress(value, text, text3);
+            ShowNestingProgress(value, text, progressTitle);
         }
 
-        private void ShowNestingProgress(double value, string? text, string? text3)
+        private void ShowNestingProgress(double value, string? text, string? progressTitle)
         {
             int num = Convert.ToInt32(value);
             if (num <= 100)
@@ -2768,9 +2768,9 @@ namespace SteelsFab.Desktop.Windows
             {
                 busyIndicatorManager2.SetMessage(text);
             }
-            if (!string.IsNullOrEmpty(text3))
+            if (!string.IsNullOrEmpty(progressTitle))
             {
-                busyIndicatorManager2.SetTitle(text3);
+                busyIndicatorManager2.SetTitle(progressTitle);
             }
         }
 
@@ -2822,7 +2822,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void ShowNestedSheets(AddPart addPart, TimeSpan timeSpan, bool outOfSheet = false)
         {
-            flag5 = false;
+            canEditToolPath = false;
             UpdateToolPathButtons(isEnabled: true);
             CancelActiveCommand();
             camCanvas.EnableMouseMove();
@@ -2943,18 +2943,18 @@ namespace SteelsFab.Desktop.Windows
             }
             _ = Task.Factory.StartNew(() =>
             {
-                foreach (IPartInfo item2 in camCanvas.PartsCollection)
+                foreach (IPartInfo partInfo in camCanvas.PartsCollection)
                 {
-                    if (item2 is SinglePartInfo)
+                    if (partInfo is SinglePartInfo)
                     {
-                        SinglePartInfo? singlePartInfo = item2 as SinglePartInfo;
+                        SinglePartInfo? singlePartInfo = partInfo as SinglePartInfo;
                         if (!singlePartInfo!.Exclude && singlePartInfo.RemainingParts != 0)
                         {
                             CAMShapeTool cAMShapeTool = (CAMShapeTool)singlePartInfo.Part!.Clone();
                             cAMShapeTool.Data = singlePartInfo.Data;
                             Configuration configurationSettings = camCanvas.ConfigurationSettings;
                             double num = configurationSettings.SheetHeight - configurationSettings.SheetTopMargin - configurationSettings.SheetBottomMargin - configurationSettings.CuttingOffset;
-                            double num2 = configurationSettings.SheetWidth - configurationSettings.SheetLeftMargin - configurationSettings.SheetRightMargin - configurationSettings.CuttingOffset;
+                            double usableWidth = configurationSettings.SheetWidth - configurationSettings.SheetLeftMargin - configurationSettings.SheetRightMargin - configurationSettings.CuttingOffset;
                             cAMShapeTool = NestingHelper.GetBestRotation(cAMShapeTool);
                             NestingShapeGroup item = new(cAMShapeTool, singlePartInfo.RemainingParts);
                             lstNestingShapeGroup.Add(item);
@@ -3008,7 +3008,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void ShowRemainingNestedSheets(Dictionary<SinglePartInfo, int> lookup, NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument)
         {
-            flag5 = false;
+            canEditToolPath = false;
             UpdateToolPathButtons(isEnabled: true);
             CancelActiveCommand();
             camCanvas.EnableMouseMove();
@@ -3187,7 +3187,7 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void LoadStockSheet(StockSheetInfo? stockSheetInfo, double value, double value2)
+        private void LoadStockSheet(StockSheetInfo? stockSheetInfo, double value, double sheetHeight)
         {
             SaveActiveSheet();
             StockManager.RemoveSelection();
@@ -3197,7 +3197,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 StockManager.SelectedSheetInfo = stockSheetInfo;
             }
-            SheetDimensions size = stockSheetInfo == null ? new SheetDimensions(value, value2)
+            SheetDimensions size = stockSheetInfo == null ? new SheetDimensions(value, sheetHeight)
                 : new SheetDimensions(stockSheetInfo.Width, stockSheetInfo.Height);
             camCanvas.SetSizeOfCanvas(size);
             Configuration.ReadAndUpdateLastJobConfig();
@@ -3220,7 +3220,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             CommonEnums.EApplicationMode mode = CurrentAppMode;
-            UcSheetInfo[] otherSheets = flag4 ? [.. ucSheetInfos.Where(sheet => sheet != selectedSheet).Distinct()] : [];
+            UcSheetInfo[] otherSheets = isMultiSheetSelected ? [.. ucSheetInfos.Where(sheet => sheet != selectedSheet).Distinct()] : [];
             int count = otherSheets.Length + 1;
             bool multiple = count > 1;
             string target = string.Format(CultureInfo.CurrentUICulture.NumberFormat,
@@ -3275,7 +3275,7 @@ namespace SteelsFab.Desktop.Windows
             CamCanvas_OnManualNestingPartRemoved(camCanvas.GetCurrentCamShapes(), null!);
             camCanvas.ClearAll();
             ucSheetInfos.Clear();
-            flag4 = false;
+            isMultiSheetSelected = false;
 
             if (pnlMultiSheet.Children.Count == 0)
             {
@@ -3431,7 +3431,7 @@ namespace SteelsFab.Desktop.Windows
             camCanvas.CrossSheetCommandHelper = null;
             if ((modifiers & DrawingModifiers.Control) == 0)
             {
-                flag4 = false;
+                isMultiSheetSelected = false;
                 ucSheetInfos.Clear();
                 ActivateSheet(ucSheetInfo3);
             }
@@ -3468,7 +3468,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 ucSheetInfos.Add(ucSheetInfo3);
                 ucSheetInfo3.IsSelected = true;
-                flag4 = true;
+                isMultiSheetSelected = true;
             }
         }
 
@@ -3593,7 +3593,7 @@ namespace SteelsFab.Desktop.Windows
             if (SheetHelper.LoadSheetToCanvas(SelectedPanel.Name, camCanvas))
             {
                 ManualNesting.SetSheetRectange(camCanvas);
-                flag5 = false;
+                canEditToolPath = false;
                 UpdateToolPathButtons(isEnabled: true);
                 camCanvas.DoInvalidate();
                 SelectedPanel.SetDynamicSheetImage();
@@ -3738,7 +3738,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 RunCommand(new AutoToolPathCommand(selectedSheetOperationMode));
                 CurrentCommand.Execute();
-                flag5 = true;
+                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -3750,7 +3750,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManualCuttingOrder
             }, CommonEnums.EShape.LeadInLeadOut);
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
@@ -3761,7 +3761,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManuallyAutotoolpathForPart
             }, CommonEnums.EShape.LeadInLeadOut);
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
@@ -3769,7 +3769,7 @@ namespace SteelsFab.Desktop.Windows
         private void ManualCommonCutPartCutOrerButton_Click(object? sender, RoutedEventArgs e)
         {
             RunDrawingCommand(new ManualCommonCutCuttingOrderCommand(), CommonEnums.EShape.LeadInLeadOut);
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3777,7 +3777,7 @@ namespace SteelsFab.Desktop.Windows
         {
             RunCommand(new AutoCommonCutPartCuttingCommand());
             CurrentCommand.Execute();
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3798,7 +3798,7 @@ namespace SteelsFab.Desktop.Windows
         {
             RunCommand(new ManualLoopCommand());
             CurrentCommand.Execute();
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3807,7 +3807,7 @@ namespace SteelsFab.Desktop.Windows
             camCanvas.ClearStatusBarMessage();
             RunCommand(new AutoLoopCommand());
             CurrentCommand.Execute();
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3833,7 +3833,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 RunCommand(new ClearToolPathCommand(selectedSheetOperationMode));
                 CurrentCommand.Execute();
-                flag5 = false;
+                canEditToolPath = false;
                 UpdateToolPathButtons(isEnabled: true);
                 LeadHelper.InitializeLeadValidationParameters(camCanvas);
             }
@@ -3857,7 +3857,7 @@ namespace SteelsFab.Desktop.Windows
                     : CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut;
                 RunCommand(new CuttingPathStrategyCommand(markingOrder));
                 CurrentCommand.Execute();
-                flag5 = true;
+                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -4100,7 +4100,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void EnableToolPathTools()
         {
-            flag5 = true;
+            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -4138,18 +4138,18 @@ namespace SteelsFab.Desktop.Windows
             CommonEnums.CommonCutType selectedCommonCutType = commonCutInput.SelectedCommonCutType;
             List<CAMShapeTool> lstCloseShapes = [];
             List<IPartInfo> partInfos = [];
-            foreach (SinglePartInfo item3 in camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList())
+            foreach (SinglePartInfo singlePart in camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList())
             {
-                if (((IPartInfo)item3).RemainingParts < 2 || ((IPartInfo)item3).Exclude)
+                if (((IPartInfo)singlePart).RemainingParts < 2 || ((IPartInfo)singlePart).Exclude)
                 {
                     continue;
                 }
-                CAMShapeTool? cAMShapeTool = ((IPartInfo)item3).Part as CAMShapeTool;
-                if (((IPartInfo)item3).Data == null)
+                CAMShapeTool? cAMShapeTool = ((IPartInfo)singlePart).Part as CAMShapeTool;
+                if (((IPartInfo)singlePart).Data == null)
                 {
                     continue;
                 }
-                cAMShapeTool!.Data = ((IPartInfo)item3).Data;
+                cAMShapeTool!.Data = ((IPartInfo)singlePart).Data;
                 AutomaticCommonCut automaticCommonCut = new()
                 {
                     CurrentCanvas = camCanvas,
@@ -4162,7 +4162,7 @@ namespace SteelsFab.Desktop.Windows
                 {
                     continue;
                 }
-                int num = ((IPartInfo)item3).RemainingParts / 2;
+                int num = ((IPartInfo)singlePart).RemainingParts / 2;
                 CAMShapeTool commonCutShape = automaticCommonCut2.CommonCutShape;
                 NestingHelper.AddRotationsToRealShapes(commonCutShape);
                 NestingShapeGroup item = new(commonCutShape, num);
@@ -4173,21 +4173,21 @@ namespace SteelsFab.Desktop.Windows
                 }
                 if (num != 0)
                 {
-                    int num2 = 1;
-                    List<object> list4 = [];
-                    int num3 = 2;
-                    string? item2 = cAMShapeTool.Data as string;
+                    int parentPartCount = 1;
+                    List<object> commonCutParts = [];
+                    int partsPerGroup = 2;
+                    string? partData = cAMShapeTool.Data as string;
                     if (cAMShapeTool.CAMShapeParam.CommonCutObjects.Count > 0)
                     {
                         CommonCutPartInfo? commonCutPartInfo = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data as string, camCanvas) as CommonCutPartInfo;
-                        num2 = commonCutPartInfo!.ParentParts!.Values.ElementAt(0);
-                        item2 = commonCutPartInfo.ParentParts.Keys.Last().Data!;
+                        parentPartCount = commonCutPartInfo!.ParentParts!.Values.ElementAt(0);
+                        partData = commonCutPartInfo.ParentParts.Keys.Last().Data!;
                     }
-                    for (int j = 0; j < num3 * num2; j++)
+                    for (int j = 0; j < partsPerGroup * parentPartCount; j++)
                     {
-                        list4.Add(item2!);
+                        commonCutParts.Add(partData!);
                     }
-                    CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(automaticCommonCut2.CommonCutShape, list4, automaticCommonCut2.CommonCutTypes, camCanvas);
+                    CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(automaticCommonCut2.CommonCutShape, commonCutParts, automaticCommonCut2.CommonCutTypes, camCanvas);
                     commonCutPartInfo2.NestedParts = num;
                     partInfos.Add(commonCutPartInfo2);
                 }
@@ -4311,7 +4311,7 @@ namespace SteelsFab.Desktop.Windows
                 camCanvas.ClearStatusBarMessage();
                 RunCommand(new RemnantCommand(CommandEnums.CommandType.RemnantAuto));
                 CurrentCommand.Execute();
-                flag5 = true;
+                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -4608,7 +4608,7 @@ namespace SteelsFab.Desktop.Windows
                 FitCanvasToWindow();
                 if (((CamCanvas)openFileCommand.CurrentCanvas).ToolPath.Count > 0)
                 {
-                    flag5 = true;
+                    canEditToolPath = true;
                 }
                 UpdateToolPathButtons(isEnabled: true);
             }
@@ -4619,7 +4619,7 @@ namespace SteelsFab.Desktop.Windows
             string? fileName = e.FileName;
             bool isNewSheet = e.IsNewSheet;
             bool isAllowAddPartsToPanel = e.IsAllowAddPartsToPanel;
-            flag5 = true;
+            canEditToolPath = true;
             UpdateSimulationAvailability();
             fileName = isNewSheet ? SheetHelper.GetFileName() : SelectedPanel.Name;
             camCanvas.CurrentSheetName = fileName;
@@ -4871,24 +4871,24 @@ namespace SteelsFab.Desktop.Windows
                                 List<RemnantTool> list = [.. camCanvas.RemnantShapes.Where(remnantTool => remnantTool.IsValidRemnant)];
                                 if (list != null && list.Count > 0)
                                 {
-                                    bool flag2 = false;
+                                    bool isToolPathMissing = false;
                                     if (!Enumerable.Any(camCanvas.ToolPath, leadPoint => leadPoint is RemnantLeadPoint))
                                     {
-                                        flag2 = true;
+                                        isToolPathMissing = true;
                                     }
-                                    if (!flag2)
+                                    if (!isToolPathMissing)
                                     {
                                         foreach (RemnantTool item in list)
                                         {
                                             int num = camCanvas.ToolPath.FindLeadPointIndex(item);
                                             if (num == -1)
                                             {
-                                                flag2 = true;
+                                                isToolPathMissing = true;
                                                 break;
                                             }
                                         }
                                     }
-                                    if (flag2)
+                                    if (isToolPathMissing)
                                     {
                                         MessageBoxResult dialogResult = DialogHelper.ShowMessage(OwnerWindow, string.Format(CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("REMNANT_HAS_NO_TOOLPATH"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_IT")), CommonFunction.GetUIMessage("SAVE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                                         if (dialogResult != MessageBoxResult.Yes)
@@ -5075,7 +5075,7 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateToolPathButtons(bool isEnabled)
         {
             UpdateSimulationAvailability();
-            if (flag5)
+            if (canEditToolPath)
             {
                 topTools.btnAutoToolPah.IsEnabled = true;
                 topTools.btnRepeatOnIdenicalParts.IsEnabled = true;
@@ -5531,19 +5531,19 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private static string UniqueStockName(string name, string text3, string directory, int number2)
+        private static string UniqueStockName(string name, string extension, string directory, int sheetNumber)
         {
             int num = 0;
-            string text = (number2 < 0) ? name : (name + "-" + number2);
-            string text2 = text;
-            string path = Path.Combine(directory, text2 + text3);
+            string text = (sheetNumber < 0) ? name : (name + "-" + sheetNumber);
+            string candidateName = text;
+            string path = Path.Combine(directory, candidateName + extension);
             while (File.Exists(path))
             {
                 num++;
-                text2 = text + "-" + num;
-                path = Path.Combine(directory, text2 + text3);
+                candidateName = text + "-" + num;
+                path = Path.Combine(directory, candidateName + extension);
             }
-            return text2;
+            return candidateName;
         }
 
         private static bool SaveStockDetails(string stockName, string metadataPath, CamCanvas canvas)
@@ -5614,7 +5614,7 @@ namespace SteelsFab.Desktop.Windows
         {
             bool hasToolPathOrRemnants = sheets.Any(sheet =>
                 sheet.ToolPath?.Count > 1 || sheet.RemnantTool != null || !sheet.RemnantTools.IsNullOrEmpty());
-            bool flag2 = false;
+            bool keepRemnants = false;
             if (hasToolPathOrRemnants && !VerifyStartup)
             {
                 string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_LOAD_REMANT_TOOLPATH");
@@ -5629,13 +5629,13 @@ namespace SteelsFab.Desktop.Windows
 
                 if (dialogResult == MessageBoxResult.Yes)
                 {
-                    flag2 = true;
+                    keepRemnants = true;
                 }
             }
             foreach (SheetInfo item in sheets)
             {
                 item.ApplyStoredContourOffsets();
-                if (!flag2)
+                if (!keepRemnants)
                 {
                     item.RemnantTool = null;
                     item.RemnantTools = null;
@@ -5643,7 +5643,7 @@ namespace SteelsFab.Desktop.Windows
                 }
                 if (!string.IsNullOrEmpty(item.NestingGroupId))
                 {
-                    bool flag3 = false;
+                    bool isSheetFound = false;
                     if (camCanvas.PartsCollection.Count == 0)
                     {
                         ShowStockDetails(selectedStock);
@@ -5655,24 +5655,24 @@ namespace SteelsFab.Desktop.Windows
                         {
                             continue;
                         }
-                        foreach (IPartInfo item2 in item.PartsColletion!)
+                        foreach (IPartInfo nestedPartInfo in item.PartsColletion!)
                         {
-                            if (item2 is GroupedPartInfo)
+                            if (nestedPartInfo is GroupedPartInfo)
                             {
                                 continue;
                             }
-                            foreach (IPartInfo item3 in camCanvas.PartsCollection)
+                            foreach (IPartInfo canvasPartInfo in camCanvas.PartsCollection)
                             {
-                                if (item3 is not GroupedPartInfo && item3.Part!.Id.Equals(item2.Part!.Id, StringComparison.Ordinal))
+                                if (canvasPartInfo is not GroupedPartInfo && canvasPartInfo.Part!.Id.Equals(nestedPartInfo.Part!.Id, StringComparison.Ordinal))
                                 {
-                                    item3.NestedParts += item2.NestedParts * item.ReplicationCount;
+                                    canvasPartInfo.NestedParts += nestedPartInfo.NestedParts * item.ReplicationCount;
                                 }
                             }
                         }
-                        flag3 = true;
+                        isSheetFound = true;
                         break;
                     }
-                    if (flag3)
+                    if (isSheetFound)
                     {
                         LoadSheetInfoToCanvas(camCanvas, item);
                     }
@@ -5739,19 +5739,19 @@ namespace SteelsFab.Desktop.Windows
             CancelActiveCommand();
         }
 
-        private void ShowSheetStockSummary(string machineType, string? materialName, string? materialTypeName, string text7)
+        private void ShowSheetStockSummary(string machineType, string? materialName, string? materialTypeName, string thicknessText)
         {
             string text = FindText("Machine");
-            string text2 = FindText("Material");
-            string text3 = FindText("MaterialType");
-            string text4 = FindText("Thickness");
-            if (double.TryParse(text7, NumberStyles.Float, CultureInfo.InvariantCulture, out double thickness))
+            string materialLabel = FindText("Material");
+            string materialTypeLabel = FindText("MaterialType");
+            string thicknessLabel = FindText("Thickness");
+            if (double.TryParse(thicknessText, NumberStyles.Float, CultureInfo.InvariantCulture, out double thickness))
             {
-                text7 = thickness.ToString(CultureInfo.CurrentUICulture.NumberFormat) + " " + CamPanelUnit;
+                thicknessText = thickness.ToString(CultureInfo.CurrentUICulture.NumberFormat) + " " + CamPanelUnit;
             }
-            CamJobSummary = string.Join(" · ", new[] { machineType, materialName, materialTypeName, text7 }
+            CamJobSummary = string.Join(" · ", new[] { machineType, materialName, materialTypeName, thicknessText }
                 .Where(value => !string.IsNullOrWhiteSpace(value)));
-            SheetInfoToopTip = "  " + text + ": " + machineType + Environment.NewLine + "  " + text2 + ": " + materialName + Environment.NewLine + "  " + text3 + ": " + materialTypeName + Environment.NewLine + "  " + text4 + ": " + text7;
+            SheetInfoToopTip = "  " + text + ": " + machineType + Environment.NewLine + "  " + materialLabel + ": " + materialName + Environment.NewLine + "  " + materialTypeLabel + ": " + materialTypeName + Environment.NewLine + "  " + thicknessLabel + ": " + thicknessText;
         }
 
         private void ShowStockDetails(List<SheetStockDetails> selectedStock)
@@ -6587,7 +6587,7 @@ namespace SteelsFab.Desktop.Windows
             RunCommand(new ManualBevelEdgeCutCommand());
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             camCanvas.CurrentCommand.Execute();
-            flag5 = true;
+            canEditToolPath = true;
         }
 
         private void CutEdgeButton_Click(object? sender, RoutedEventArgs e)

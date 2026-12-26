@@ -6,10 +6,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoRotateDimensionSingle(string shapeId, double double0, UnitPoint pivot) : IUndoRedoBase
+    internal class UndoRedoRotateDimensionSingle(string shapeId, double rotationDegrees, UnitPoint pivot) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly double _degree = double0;
+        private readonly double _degree = rotationDegrees;
 
         [ProtoMember(2)]
         private readonly UnitPoint _referencePoint = pivot;

@@ -1184,158 +1184,158 @@ namespace SteelsFab.Pipe.Geometry
                 }
             }
             AddMainOutline(num, mainLength, branchPosition, lines[0], indices[0]);
-            double num3 = diameter1 / 2.0;
-            double num12;
-            double num19 = 90.0 - (angle2 - angle1);
-            double num20 = 90.0 - (angle2 - angle1);
-            double num21 = 90.0 - (angle3 - angle2);
+            double branchRadius = diameter1 / 2.0;
+            double secondCutLength;
+            double secondSectionComplement = 90.0 - (angle2 - angle1);
+            double secondSectionDifference = 90.0 - (angle2 - angle1);
+            double thirdSectionDifference = 90.0 - (angle3 - angle2);
             double endY;
-            double num31;
+            double firstCutLength;
             double startX;
             double startY;
             double toRadians = ToRadians;
-            double num37;
-            double num38;
-            double num39;
-            double num40;
-            double num41;
+            double outerChord;
+            double innerChord;
+            double sectionDepth;
+            double arcStep;
+            double arcLimit;
             int ix;
             startY = 0.0;
             startX = 0.0;
-            num31 = 0.0;
-            double num51;
-            double num71 = mainDiameter / 2.0;
-            double num72 = diameter1 / 2.0;
-            double num73 = 0.0;
-            double num53 = 2.0 * num72 * Math.PI;
-            double num74 = diameter2;
-            double num75 = diameter1;
+            firstCutLength = 0.0;
+            double shiftedOffset;
+            double mainRadius = mainDiameter / 2.0;
+            double innerRadius = diameter1 / 2.0;
+            double obliqueCutAngle = 0.0;
+            double innerCircumference = 2.0 * innerRadius * Math.PI;
+            double firstSectionRadius = diameter2;
+            double secondSectionRadius = diameter1;
             if (diameter1 > diameter2)
             {
-                num75 = diameter2;
-                num74 = diameter1;
+                secondSectionRadius = diameter2;
+                firstSectionRadius = diameter1;
             }
-            num75 /= 2.0;
-            num74 /= 2.0;
-            double num76 = num19;
-            _ = 2.0 * num75 * Math.PI;
-            double num78 = diameter1;
-            double num79 = diameter3;
+            secondSectionRadius /= 2.0;
+            firstSectionRadius /= 2.0;
+            double activeCutAngle = secondSectionComplement;
+            _ = 2.0 * secondSectionRadius * Math.PI;
+            double thirdSectionRadius = diameter1;
+            double fourthSectionRadius = diameter3;
             if (diameter3 > diameter1)
             {
-                num79 = diameter1;
-                num78 = diameter3;
+                fourthSectionRadius = diameter1;
+                thirdSectionRadius = diameter3;
             }
-            num79 /= 2.0;
-            num78 /= 2.0;
-            double num80 = 90.0 - (angle3 - angle1);
-            _ = 2.0 * num79 * Math.PI;
-            num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
+            fourthSectionRadius /= 2.0;
+            thirdSectionRadius /= 2.0;
+            double outerCutAngle = 90.0 - (angle3 - angle1);
+            _ = 2.0 * fourthSectionRadius * Math.PI;
+            arcLimit = num * Math.Atan(branchRadius / num / Math.Sqrt(1.0 - (branchRadius / num * (branchRadius / num))));
             double[] array = new double[722];
-            double[] array2 = new double[722];
-            double[] array3 = new double[722];
-            double[] array4 = new double[722];
-            double[] array5 = new double[722];
+            double[] firstCurveLengths = new double[722];
+            double[] secondCurveLengths = new double[722];
+            double[] thirdCurveLengths = new double[722];
+            double[] fourthCurveLengths = new double[722];
             _ = new double[722];
-            int num84 = 0;
-            double num85;
+            int pointIndex = 0;
+            double arcPosition;
             endY = 0.0;
             if (diameter1 > 0.0)
             {
-                num40 = num41 / 180.0;
-                for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                arcStep = arcLimit / 180.0;
+                for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                 {
-                    num37 = num * Math.Sin(endY / num);
-                    num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                    if (num85 <= num41 || num85 > num41 * 3.0)
+                    outerChord = num * Math.Sin(endY / num);
+                    sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                    if (arcPosition <= arcLimit || arcPosition > arcLimit * 3.0)
                     {
-                        num31 = (num * Math.Cos(endY / num) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                        firstCutLength = (num * Math.Cos(endY / num) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                     }
-                    else if (num85 > num41 && num85 <= num41 * 3.0)
+                    else if (arcPosition > arcLimit && arcPosition <= arcLimit * 3.0)
                     {
-                        num31 = (num * Math.Cos(endY / num) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                        firstCutLength = (num * Math.Cos(endY / num) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                     }
-                    array[num84] = num31 - branchPosition;
-                    num84++;
-                    startX = num31;
-                    startY = endY + (Math.PI * 2.0 * num74 / 2.0) + (Math.PI * mainDiameter / 360.0 * (90.0 - angle2));
-                    if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
+                    array[pointIndex] = firstCutLength - branchPosition;
+                    pointIndex++;
+                    startX = firstCutLength;
+                    startY = endY + (Math.PI * 2.0 * firstSectionRadius / 2.0) + (Math.PI * mainDiameter / 360.0 * (90.0 - angle2));
+                    if (arcPosition + arcStep <= arcLimit || arcPosition + arcStep > arcLimit * 3.0)
                     {
-                        endY += num40;
+                        endY += arcStep;
                     }
-                    else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
+                    else if (arcPosition + arcStep > arcLimit && arcPosition + arcStep <= arcLimit * 3.0)
                     {
-                        endY -= num40;
+                        endY -= arcStep;
                     }
                 }
-                num84 = 0;
-                num40 = num53 / 720.0;
-                for (endY = 0.0; endY <= num53; endY += num40)
+                pointIndex = 0;
+                arcStep = innerCircumference / 720.0;
+                for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                 {
-                    num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
-                    num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
-                    num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                    num12 = (num38 * Math.Tan(num73 * toRadians)) + (1.0 / Math.Cos(num73 * toRadians) * num39);
-                    array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
-                    num84++;
+                    shiftedOffset = innerRadius * Math.Cos((endY + (innerCircumference / 4.0)) / innerRadius);
+                    innerChord = innerRadius * Math.Sin((endY + (innerCircumference / 4.0)) / innerRadius);
+                    sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
+                    secondCutLength = (innerChord * Math.Tan(obliqueCutAngle * toRadians)) + (1.0 / Math.Cos(obliqueCutAngle * toRadians) * sectionDepth);
+                    thirdCurveLengths[pointIndex] = array[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                    pointIndex++;
                 }
                 if (diameter2 > 0.0)
                 {
-                    num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                    num84 = 0;
-                    num40 = num41 / 180.0;
-                    endY = 0.0 - num41;
-                    for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                    arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                    pointIndex = 0;
+                    arcStep = arcLimit / 180.0;
+                    endY = 0.0 - arcLimit;
+                    for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                     {
-                        num37 = num74 * Math.Sin(endY / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        if (num85 <= num41 * 2.0)
+                        outerChord = firstSectionRadius * Math.Sin(endY / firstSectionRadius);
+                        sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                        if (arcPosition <= arcLimit * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
+                            firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
                         }
-                        else if (num85 > num41 * 2.0)
+                        else if (arcPosition > arcLimit * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * toRadians)) - (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
+                            firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan((0.0 - activeCutAngle) * toRadians)) - (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
                         }
-                        array2[num84] = num31;
-                        num84++;
-                        if (num85 + num40 < num41 * 2.0)
+                        firstCurveLengths[pointIndex] = firstCutLength;
+                        pointIndex++;
+                        if (arcPosition + arcStep < arcLimit * 2.0)
                         {
-                            endY += num40;
+                            endY += arcStep;
                         }
-                        else if (num85 + num40 > num41 * 2.0)
+                        else if (arcPosition + arcStep > arcLimit * 2.0)
                         {
-                            endY -= num40;
+                            endY -= arcStep;
                         }
                     }
                 }
                 if (diameter3 > 0.0)
                 {
-                    num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                    num40 = num41 / 180.0;
-                    endY = 0.0 - num41;
-                    num84 = 0;
-                    for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                    arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                    arcStep = arcLimit / 180.0;
+                    endY = 0.0 - arcLimit;
+                    pointIndex = 0;
+                    for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                     {
-                        num37 = num78 * Math.Sin(endY / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        if (num85 <= num41 * 2.0)
+                        outerChord = thirdSectionRadius * Math.Sin(endY / thirdSectionRadius);
+                        sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                        if (arcPosition <= arcLimit * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan((0.0 - num80) * toRadians)) + (1.0 / Math.Cos((0.0 - num80) * toRadians) * num39);
+                            firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan((0.0 - outerCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - outerCutAngle) * toRadians) * sectionDepth);
                         }
-                        else if (num85 > num41 * 2.0)
+                        else if (arcPosition > arcLimit * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan((0.0 - num80) * toRadians)) - (1.0 / Math.Cos((0.0 - num80) * toRadians) * num39);
+                            firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan((0.0 - outerCutAngle) * toRadians)) - (1.0 / Math.Cos((0.0 - outerCutAngle) * toRadians) * sectionDepth);
                         }
-                        array3[num84] = num31;
-                        num84++;
-                        if (num85 + num40 < num41 * 2.0)
+                        secondCurveLengths[pointIndex] = firstCutLength;
+                        pointIndex++;
+                        if (arcPosition + arcStep < arcLimit * 2.0)
                         {
-                            endY += num40;
+                            endY += arcStep;
                         }
-                        else if (num85 + num40 > num41 * 2.0)
+                        else if (arcPosition + arcStep > arcLimit * 2.0)
                         {
-                            endY -= num40;
+                            endY -= arcStep;
                         }
                     }
                 }
@@ -1343,55 +1343,55 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     if (diameter2 < diameter1)
                     {
-                        num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                        num84 = 0;
-                        num85 = 0.0 - num41;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                        pointIndex = 0;
+                        arcPosition = 0.0 - arcLimit;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (innerCircumference / 4.0 * 3.0) - arcLimit && endY <= (innerCircumference / 4.0 * 3.0) + arcLimit)
                             {
-                                num37 = num74 * Math.Sin(num85 / num74);
-                                num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                                num31 = (num74 * Math.Cos(num85 / num74) * Math.Tan(num76 * toRadians)) + (1.0 / Math.Cos(num76 * toRadians) * num39);
-                                num85 += num40;
-                                if (num31 > array4[num84])
+                                outerChord = firstSectionRadius * Math.Sin(arcPosition / firstSectionRadius);
+                                sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                                firstCutLength = (firstSectionRadius * Math.Cos(arcPosition / firstSectionRadius) * Math.Tan(activeCutAngle * toRadians)) + (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
+                                arcPosition += arcStep;
+                                if (firstCutLength > thirdCurveLengths[pointIndex])
                                 {
-                                    array4[num84] = num31;
+                                    thirdCurveLengths[pointIndex] = firstCutLength;
                                 }
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                     if (diameter2 >= diameter1)
                     {
-                        num84 = 0;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            num51 = num75 * Math.Cos(endY / num75);
-                            num38 = num75 * Math.Sin(endY / num75);
-                            num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                            num12 = (num38 * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
-                            if (array2[num84] <= 0.0)
+                            shiftedOffset = secondSectionRadius * Math.Cos(endY / secondSectionRadius);
+                            innerChord = secondSectionRadius * Math.Sin(endY / secondSectionRadius);
+                            sectionDepth = Math.Sqrt((firstSectionRadius * firstSectionRadius) - (shiftedOffset * shiftedOffset));
+                            secondCutLength = (innerChord * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
+                            if (firstCurveLengths[pointIndex] <= 0.0)
                             {
-                                array5[num84] = num12;
-                                startY = 0.0 - num12;
+                                fourthCurveLengths[pointIndex] = secondCutLength;
+                                startY = 0.0 - secondCutLength;
                             }
                             else
                             {
-                                array5[num84] = -1.0;
+                                fourthCurveLengths[pointIndex] = -1.0;
                             }
-                            num84++;
+                            pointIndex++;
                         }
-                        num84 = 0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (array5[num84] > array4[num84])
+                            if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = array5[num84];
+                                thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                 }
@@ -1399,250 +1399,250 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     if (diameter3 < diameter1)
                     {
-                        num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                        num84 = 0;
-                        num85 = 0.0 - num41;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                        pointIndex = 0;
+                        arcPosition = 0.0 - arcLimit;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (innerCircumference / 4.0 * 3.0) - arcLimit && endY <= (innerCircumference / 4.0 * 3.0) + arcLimit)
                             {
-                                num37 = num78 * Math.Sin(num85 / num78);
-                                num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                                num31 = (num78 * Math.Cos(num85 / num78) * Math.Tan(num80 * toRadians)) + (1.0 / Math.Cos(num80 * toRadians) * num39);
-                                num85 += num40;
-                                if (num31 > array4[num84])
+                                outerChord = thirdSectionRadius * Math.Sin(arcPosition / thirdSectionRadius);
+                                sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                                firstCutLength = (thirdSectionRadius * Math.Cos(arcPosition / thirdSectionRadius) * Math.Tan(outerCutAngle * toRadians)) + (1.0 / Math.Cos(outerCutAngle * toRadians) * sectionDepth);
+                                arcPosition += arcStep;
+                                if (firstCutLength > thirdCurveLengths[pointIndex])
                                 {
-                                    array4[num84] = num31;
+                                    thirdCurveLengths[pointIndex] = firstCutLength;
                                 }
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                     if (diameter3 >= diameter1)
                     {
-                        num84 = 0;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            num51 = num79 * Math.Cos(endY / num79);
-                            num38 = num79 * Math.Sin(endY / num79);
-                            num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                            num12 = (num38 * Math.Tan(num80 * toRadians)) + (1.0 / Math.Cos(num80 * toRadians) * num39);
-                            array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
-                            num84++;
+                            shiftedOffset = fourthSectionRadius * Math.Cos(endY / fourthSectionRadius);
+                            innerChord = fourthSectionRadius * Math.Sin(endY / fourthSectionRadius);
+                            sectionDepth = Math.Sqrt((thirdSectionRadius * thirdSectionRadius) - (shiftedOffset * shiftedOffset));
+                            secondCutLength = (innerChord * Math.Tan(outerCutAngle * toRadians)) + (1.0 / Math.Cos(outerCutAngle * toRadians) * sectionDepth);
+                            fourthCurveLengths[pointIndex] = secondCurveLengths[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                            pointIndex++;
                         }
-                        num84 = 0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (array5[num84] > array4[num84])
+                            if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = array5[num84];
+                                thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                 }
-                num84 = 0;
-                num40 = num53 / 720.0;
-                for (endY = 0.0; endY <= num53; endY += num40)
+                pointIndex = 0;
+                arcStep = innerCircumference / 720.0;
+                for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                 {
-                    if (array5[num84] > array4[num84])
+                    if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                     {
-                        array4[num84] = array5[num84];
+                        thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                     }
-                    if (endY != 0.0 && array4[num84] > -1.0)
+                    if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                     {
-                        ix = lines[1].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 2));
+                        ix = lines[1].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 2));
                         _ = indices[1].Add(new DrawingObject(2, ix));
                     }
                     startX = endY;
-                    startY = 0.0 - array4[num84];
-                    num84++;
+                    startY = 0.0 - thirdCurveLengths[pointIndex];
+                    pointIndex++;
                 }
-                ix = lines[1].Add(new Line(0.0 - array4[719], diameter1 * Math.PI, 0.0 - length1, diameter1 * Math.PI, 1));
+                ix = lines[1].Add(new Line(0.0 - thirdCurveLengths[719], diameter1 * Math.PI, 0.0 - length1, diameter1 * Math.PI, 1));
                 _ = indices[1].Add(new DrawingObject(2, ix));
                 ix = lines[1].Add(new Line(0.0 - length1, diameter1 * Math.PI, 0.0 - length1, 0.0, 2));
                 _ = indices[1].Add(new DrawingObject(2, ix));
-                ix = lines[1].Add(new Line(0.0 - length1, 0.0, 0.0 - array4[0], 0.0, 1));
+                ix = lines[1].Add(new Line(0.0 - length1, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
                 _ = indices[1].Add(new DrawingObject(2, ix));
             }
             if (diameter3 > 0.0)
             {
-                num71 = mainDiameter / 2.0;
-                num72 = diameter3 / 2.0;
-                num73 = 0.0;
-                num53 = 2.0 * num72 * Math.PI;
-                num74 = diameter3;
-                num75 = diameter2;
+                mainRadius = mainDiameter / 2.0;
+                innerRadius = diameter3 / 2.0;
+                obliqueCutAngle = 0.0;
+                innerCircumference = 2.0 * innerRadius * Math.PI;
+                firstSectionRadius = diameter3;
+                secondSectionRadius = diameter2;
                 if (diameter2 > diameter3)
                 {
-                    num75 = diameter3;
-                    num74 = diameter2;
+                    secondSectionRadius = diameter3;
+                    firstSectionRadius = diameter2;
                 }
-                num75 /= 2.0;
-                num74 /= 2.0;
-                num76 = num21;
-                _ = 2.0 * num75 * Math.PI;
-                num78 = diameter3;
-                num79 = diameter1;
+                secondSectionRadius /= 2.0;
+                firstSectionRadius /= 2.0;
+                activeCutAngle = thirdSectionDifference;
+                _ = 2.0 * secondSectionRadius * Math.PI;
+                thirdSectionRadius = diameter3;
+                fourthSectionRadius = diameter1;
                 if (diameter1 > diameter3)
                 {
-                    num79 = diameter3;
-                    num78 = diameter1;
+                    fourthSectionRadius = diameter3;
+                    thirdSectionRadius = diameter1;
                 }
-                num79 /= 2.0;
-                num78 /= 2.0;
-                num80 = 90.0 - (angle3 - angle1);
-                _ = 2.0 * num79 * Math.PI;
-                num84 = 0;
+                fourthSectionRadius /= 2.0;
+                thirdSectionRadius /= 2.0;
+                outerCutAngle = 90.0 - (angle3 - angle1);
+                _ = 2.0 * fourthSectionRadius * Math.PI;
+                pointIndex = 0;
                 for (endY = 0.0; endY < array.Length; endY++)
                 {
-                    array[num84] = array2[num84] = array3[num84] = 0.0;
-                    num84++;
+                    array[pointIndex] = firstCurveLengths[pointIndex] = secondCurveLengths[pointIndex] = 0.0;
+                    pointIndex++;
                 }
-                num41 = num71 * Math.Atan(num72 / num71 / Math.Sqrt(1.0 - (num72 / num71 * (num72 / num71))));
-                num40 = num41 / 180.0;
-                num84 = 0;
-                for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                arcLimit = mainRadius * Math.Atan(innerRadius / mainRadius / Math.Sqrt(1.0 - (innerRadius / mainRadius * (innerRadius / mainRadius))));
+                arcStep = arcLimit / 180.0;
+                pointIndex = 0;
+                for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                 {
-                    num37 = num71 * Math.Sin(endY / num71);
-                    num39 = Math.Sqrt(Math.Abs((num72 * num72) - (num37 * num37)));
-                    if (num85 <= num41 || num85 > num41 * 3.0)
+                    outerChord = mainRadius * Math.Sin(endY / mainRadius);
+                    sectionDepth = Math.Sqrt(Math.Abs((innerRadius * innerRadius) - (outerChord * outerChord)));
+                    if (arcPosition <= arcLimit || arcPosition > arcLimit * 3.0)
                     {
-                        num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                        firstCutLength = (mainRadius * Math.Cos(endY / mainRadius) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                     }
-                    else if (num85 > num41 && num85 <= num41 * 3.0)
+                    else if (arcPosition > arcLimit && arcPosition <= arcLimit * 3.0)
                     {
-                        num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                        firstCutLength = (mainRadius * Math.Cos(endY / mainRadius) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                     }
-                    array[num84] = num31 - branchPosition;
-                    num84++;
-                    if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
+                    array[pointIndex] = firstCutLength - branchPosition;
+                    pointIndex++;
+                    if (arcPosition + arcStep <= arcLimit || arcPosition + arcStep > arcLimit * 3.0)
                     {
-                        endY += num40;
+                        endY += arcStep;
                     }
-                    else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
+                    else if (arcPosition + arcStep > arcLimit && arcPosition + arcStep <= arcLimit * 3.0)
                     {
-                        endY -= num40;
+                        endY -= arcStep;
                     }
                 }
                 if (diameter2 > 0.0)
                 {
-                    num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                    num40 = num41 / 180.0;
-                    num84 = 0;
-                    endY = 0.0 - num41;
-                    for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                    arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                    arcStep = arcLimit / 180.0;
+                    pointIndex = 0;
+                    endY = 0.0 - arcLimit;
+                    for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                     {
-                        num37 = num74 * Math.Sin(endY / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        if (num85 <= num41 * 2.0)
+                        outerChord = firstSectionRadius * Math.Sin(endY / firstSectionRadius);
+                        sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                        if (arcPosition <= arcLimit * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
+                            firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
                         }
-                        else if (num85 > num41 * 2.0)
+                        else if (arcPosition > arcLimit * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * toRadians)) - (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
+                            firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan((0.0 - activeCutAngle) * toRadians)) - (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
                         }
-                        array2[num84] = num31;
-                        num84++;
-                        if (num85 + num40 < num41 * 2.0)
+                        firstCurveLengths[pointIndex] = firstCutLength;
+                        pointIndex++;
+                        if (arcPosition + arcStep < arcLimit * 2.0)
                         {
-                            endY += num40;
+                            endY += arcStep;
                         }
-                        else if (num85 + num40 > num41 * 2.0)
+                        else if (arcPosition + arcStep > arcLimit * 2.0)
                         {
-                            endY -= num40;
+                            endY -= arcStep;
                         }
                     }
                 }
                 if (diameter1 > 0.0)
                 {
-                    num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                    num40 = num41 / 180.0;
-                    num84 = 0;
-                    endY = 0.0 - num41;
-                    for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                    arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                    arcStep = arcLimit / 180.0;
+                    pointIndex = 0;
+                    endY = 0.0 - arcLimit;
+                    for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                     {
-                        num37 = num78 * Math.Sin(endY / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        if (num85 <= num41 * 2.0)
+                        outerChord = thirdSectionRadius * Math.Sin(endY / thirdSectionRadius);
+                        sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                        if (arcPosition <= arcLimit * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * toRadians)) + (1.0 / Math.Cos(num76 * toRadians) * num39);
+                            firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan(activeCutAngle * toRadians)) + (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                         }
-                        else if (num85 > num41 * 2.0)
+                        else if (arcPosition > arcLimit * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * toRadians)) - (1.0 / Math.Cos(num76 * toRadians) * num39);
+                            firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan(activeCutAngle * toRadians)) - (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                         }
-                        array3[num84] = num31;
-                        num84++;
-                        if (num85 + num40 < num41 * 2.0)
+                        secondCurveLengths[pointIndex] = firstCutLength;
+                        pointIndex++;
+                        if (arcPosition + arcStep < arcLimit * 2.0)
                         {
-                            endY += num40;
+                            endY += arcStep;
                         }
-                        else if (num85 + num40 > num41 * 2.0)
+                        else if (arcPosition + arcStep > arcLimit * 2.0)
                         {
-                            endY -= num40;
+                            endY -= arcStep;
                         }
                     }
                 }
-                num84 = 0;
-                num40 = num53 / 720.0;
-                for (endY = 0.0; endY <= num53; endY += num40)
+                pointIndex = 0;
+                arcStep = innerCircumference / 720.0;
+                for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                 {
-                    num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
-                    num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
-                    num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                    num12 = (num38 * Math.Tan(num73 * toRadians)) + (1.0 / Math.Cos(num73 * toRadians) * num39);
-                    array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
-                    num84++;
+                    shiftedOffset = innerRadius * Math.Cos((endY + (innerCircumference / 4.0)) / innerRadius);
+                    innerChord = innerRadius * Math.Sin((endY + (innerCircumference / 4.0)) / innerRadius);
+                    sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
+                    secondCutLength = (innerChord * Math.Tan(obliqueCutAngle * toRadians)) + (1.0 / Math.Cos(obliqueCutAngle * toRadians) * sectionDepth);
+                    thirdCurveLengths[pointIndex] = array[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                    pointIndex++;
                 }
                 if (diameter2 > 0.0)
                 {
                     if (diameter2 < diameter3)
                     {
-                        num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                        num84 = 0;
-                        num85 = 0.0 - num41;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                        pointIndex = 0;
+                        arcPosition = 0.0 - arcLimit;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (innerCircumference / 4.0 * 3.0) - arcLimit && endY <= (innerCircumference / 4.0 * 3.0) + arcLimit)
                             {
-                                num37 = num74 * Math.Sin(num85 / num74);
-                                num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                                num31 = (num74 * Math.Cos(num85 / num74) * Math.Tan(num76 * toRadians)) + (1.0 / Math.Cos(num76 * toRadians) * num39);
-                                num85 += num40;
-                                if (num31 > array4[num84])
+                                outerChord = firstSectionRadius * Math.Sin(arcPosition / firstSectionRadius);
+                                sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                                firstCutLength = (firstSectionRadius * Math.Cos(arcPosition / firstSectionRadius) * Math.Tan(activeCutAngle * toRadians)) + (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
+                                arcPosition += arcStep;
+                                if (firstCutLength > thirdCurveLengths[pointIndex])
                                 {
-                                    array4[num84] = num31;
+                                    thirdCurveLengths[pointIndex] = firstCutLength;
                                 }
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                     if (diameter2 >= diameter3)
                     {
-                        num84 = 0;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            num51 = num75 * Math.Cos(endY / num75);
-                            num38 = num75 * Math.Sin(endY / num75);
-                            num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                            num12 = (num38 * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
-                            array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
-                            num84++;
+                            shiftedOffset = secondSectionRadius * Math.Cos(endY / secondSectionRadius);
+                            innerChord = secondSectionRadius * Math.Sin(endY / secondSectionRadius);
+                            sectionDepth = Math.Sqrt((firstSectionRadius * firstSectionRadius) - (shiftedOffset * shiftedOffset));
+                            secondCutLength = (innerChord * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
+                            fourthCurveLengths[pointIndex] = firstCurveLengths[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                            pointIndex++;
                         }
-                        num84 = 0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (array5[num84] > array4[num84])
+                            if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = array5[num84];
+                                thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                 }
@@ -1650,248 +1650,248 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     if (diameter1 < diameter3)
                     {
-                        num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                        num84 = 0;
-                        num85 = 0.0 - num41;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                        pointIndex = 0;
+                        arcPosition = 0.0 - arcLimit;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (innerCircumference / 4.0 * 3.0) - arcLimit && endY <= (innerCircumference / 4.0 * 3.0) + arcLimit)
                             {
-                                num37 = num78 * Math.Sin(num85 / num78);
-                                num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                                num31 = (num78 * Math.Cos(num85 / num78) * Math.Tan(num80 * toRadians)) + (1.0 / Math.Cos(num80 * toRadians) * num39);
-                                num85 += num40;
-                                if (num31 > array4[num84])
+                                outerChord = thirdSectionRadius * Math.Sin(arcPosition / thirdSectionRadius);
+                                sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                                firstCutLength = (thirdSectionRadius * Math.Cos(arcPosition / thirdSectionRadius) * Math.Tan(outerCutAngle * toRadians)) + (1.0 / Math.Cos(outerCutAngle * toRadians) * sectionDepth);
+                                arcPosition += arcStep;
+                                if (firstCutLength > thirdCurveLengths[pointIndex])
                                 {
-                                    array4[num84] = num31;
+                                    thirdCurveLengths[pointIndex] = firstCutLength;
                                 }
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                     if (diameter1 >= diameter3)
                     {
-                        num84 = 0;
-                        num40 = num53 / 720.0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        arcStep = innerCircumference / 720.0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            num51 = num79 * Math.Cos(endY / num79);
-                            num38 = num79 * Math.Sin(endY / num79);
-                            num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                            num12 = (num38 * Math.Tan(num80 * toRadians)) + (1.0 / Math.Cos(num80 * toRadians) * num39);
-                            array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
-                            num84++;
+                            shiftedOffset = fourthSectionRadius * Math.Cos(endY / fourthSectionRadius);
+                            innerChord = fourthSectionRadius * Math.Sin(endY / fourthSectionRadius);
+                            sectionDepth = Math.Sqrt((thirdSectionRadius * thirdSectionRadius) - (shiftedOffset * shiftedOffset));
+                            secondCutLength = (innerChord * Math.Tan(outerCutAngle * toRadians)) + (1.0 / Math.Cos(outerCutAngle * toRadians) * sectionDepth);
+                            fourthCurveLengths[pointIndex] = secondCurveLengths[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                            pointIndex++;
                         }
-                        num84 = 0;
-                        for (endY = 0.0; endY <= num53; endY += num40)
+                        pointIndex = 0;
+                        for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                         {
-                            if (array5[num84] > array4[num84])
+                            if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = array5[num84];
+                                thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                             }
-                            num84++;
+                            pointIndex++;
                         }
                     }
                 }
-                num84 = 0;
-                num40 = num53 / 720.0;
-                for (endY = 0.0; endY <= num53; endY += num40)
+                pointIndex = 0;
+                arcStep = innerCircumference / 720.0;
+                for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                 {
-                    if (endY != 0.0 && array4[num84] > -1.0)
+                    if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                     {
-                        ix = lines[3].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 4));
+                        ix = lines[3].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 4));
                         _ = indices[3].Add(new DrawingObject(2, ix));
                     }
                     startX = endY;
-                    startY = 0.0 - array4[num84];
-                    num84++;
+                    startY = 0.0 - thirdCurveLengths[pointIndex];
+                    pointIndex++;
                 }
-                ix = lines[3].Add(new Line(0.0 - array4[719], diameter3 * Math.PI, 0.0 - length3, diameter3 * Math.PI, 1));
+                ix = lines[3].Add(new Line(0.0 - thirdCurveLengths[719], diameter3 * Math.PI, 0.0 - length3, diameter3 * Math.PI, 1));
                 _ = indices[3].Add(new DrawingObject(2, ix));
                 ix = lines[3].Add(new Line(0.0 - length3, diameter3 * Math.PI, 0.0 - length3, 0.0, 4));
                 _ = indices[3].Add(new DrawingObject(2, ix));
-                ix = lines[3].Add(new Line(0.0 - length3, 0.0, 0.0 - array4[0], 0.0, 1));
+                ix = lines[3].Add(new Line(0.0 - length3, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
                 _ = indices[3].Add(new DrawingObject(2, ix));
             }
             if (!(diameter2 > 0.0))
             {
                 return;
             }
-            num71 = mainDiameter / 2.0;
-            num72 = diameter2 / 2.0;
-            num73 = 0.0;
-            num53 = 2.0 * num72 * Math.PI;
-            num74 = diameter1;
-            num75 = diameter2;
+            mainRadius = mainDiameter / 2.0;
+            innerRadius = diameter2 / 2.0;
+            obliqueCutAngle = 0.0;
+            innerCircumference = 2.0 * innerRadius * Math.PI;
+            firstSectionRadius = diameter1;
+            secondSectionRadius = diameter2;
             if (diameter2 > diameter1)
             {
-                num75 = diameter1;
-                num74 = diameter2;
+                secondSectionRadius = diameter1;
+                firstSectionRadius = diameter2;
             }
-            num75 /= 2.0;
-            num74 /= 2.0;
-            num76 = 0.0 - num20;
-            _ = 2.0 * num75 * Math.PI;
-            num78 = diameter2;
-            num79 = diameter3;
+            secondSectionRadius /= 2.0;
+            firstSectionRadius /= 2.0;
+            activeCutAngle = 0.0 - secondSectionDifference;
+            _ = 2.0 * secondSectionRadius * Math.PI;
+            thirdSectionRadius = diameter2;
+            fourthSectionRadius = diameter3;
             if (diameter3 > diameter2)
             {
-                num79 = diameter2;
-                num78 = diameter3;
+                fourthSectionRadius = diameter2;
+                thirdSectionRadius = diameter3;
             }
-            num79 /= 2.0;
-            num78 /= 2.0;
-            num80 = 0.0 - num21;
-            _ = 2.0 * num79 * Math.PI;
-            num84 = 0;
+            fourthSectionRadius /= 2.0;
+            thirdSectionRadius /= 2.0;
+            outerCutAngle = 0.0 - thirdSectionDifference;
+            _ = 2.0 * fourthSectionRadius * Math.PI;
+            pointIndex = 0;
             for (endY = 0.0; endY < array.Length; endY++)
             {
-                array[num84] = array2[num84] = array3[num84] = 0.0;
-                num84++;
+                array[pointIndex] = firstCurveLengths[pointIndex] = secondCurveLengths[pointIndex] = 0.0;
+                pointIndex++;
             }
-            num41 = num71 * Math.Atan(num72 / num71 / Math.Sqrt(1.0 - (num72 / num71 * (num72 / num71))));
-            num40 = num41 / 180.0;
-            num84 = 0;
-            for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+            arcLimit = mainRadius * Math.Atan(innerRadius / mainRadius / Math.Sqrt(1.0 - (innerRadius / mainRadius * (innerRadius / mainRadius))));
+            arcStep = arcLimit / 180.0;
+            pointIndex = 0;
+            for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
             {
-                num37 = num71 * Math.Sin(endY / num71);
-                num39 = Math.Sqrt(Math.Abs((num72 * num72) - (num37 * num37)));
-                if (num85 <= num41 || num85 > num41 * 3.0)
+                outerChord = mainRadius * Math.Sin(endY / mainRadius);
+                sectionDepth = Math.Sqrt(Math.Abs((innerRadius * innerRadius) - (outerChord * outerChord)));
+                if (arcPosition <= arcLimit || arcPosition > arcLimit * 3.0)
                 {
-                    num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                    firstCutLength = (mainRadius * Math.Cos(endY / mainRadius) * Math.Tan(0.0 * toRadians)) + (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                 }
-                else if (num85 > num41 && num85 <= num41 * 3.0)
+                else if (arcPosition > arcLimit && arcPosition <= arcLimit * 3.0)
                 {
-                    num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * num39);
+                    firstCutLength = (mainRadius * Math.Cos(endY / mainRadius) * Math.Tan(0.0 * toRadians)) - (1.0 / Math.Cos(0.0 * toRadians) * sectionDepth);
                 }
-                array[num84] = num31 - branchPosition;
-                num84++;
-                if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
+                array[pointIndex] = firstCutLength - branchPosition;
+                pointIndex++;
+                if (arcPosition + arcStep <= arcLimit || arcPosition + arcStep > arcLimit * 3.0)
                 {
-                    endY += num40;
+                    endY += arcStep;
                 }
-                else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
+                else if (arcPosition + arcStep > arcLimit && arcPosition + arcStep <= arcLimit * 3.0)
                 {
-                    endY -= num40;
+                    endY -= arcStep;
                 }
             }
             if (diameter1 > 0.0)
             {
-                num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                num40 = num41 / 180.0;
-                num84 = 0;
-                endY = 0.0 - num41;
-                for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                arcStep = arcLimit / 180.0;
+                pointIndex = 0;
+                endY = 0.0 - arcLimit;
+                for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                 {
-                    num37 = num74 * Math.Sin(endY / num74);
-                    num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                    if (num85 <= num41 * 2.0)
+                    outerChord = firstSectionRadius * Math.Sin(endY / firstSectionRadius);
+                    sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                    if (arcPosition <= arcLimit * 2.0)
                     {
-                        num31 = (num74 * Math.Cos(endY / num74) * Math.Tan(num76 * toRadians)) - (1.0 / Math.Cos(num76 * toRadians) * num39);
+                        firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan(activeCutAngle * toRadians)) - (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                     }
-                    else if (num85 > num41 * 2.0)
+                    else if (arcPosition > arcLimit * 2.0)
                     {
-                        num31 = (num74 * Math.Cos(endY / num74) * Math.Tan(num76 * toRadians)) + (1.0 / Math.Cos(num76 * toRadians) * num39);
+                        firstCutLength = (firstSectionRadius * Math.Cos(endY / firstSectionRadius) * Math.Tan(activeCutAngle * toRadians)) + (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                     }
-                    array2[num84] = num31;
-                    num84++;
-                    if (num85 + num40 < num41 * 2.0)
+                    firstCurveLengths[pointIndex] = firstCutLength;
+                    pointIndex++;
+                    if (arcPosition + arcStep < arcLimit * 2.0)
                     {
-                        endY += num40;
+                        endY += arcStep;
                     }
-                    else if (num85 + num40 > num41 * 2.0)
+                    else if (arcPosition + arcStep > arcLimit * 2.0)
                     {
-                        endY -= num40;
+                        endY -= arcStep;
                     }
                 }
             }
             if (diameter3 > 0.0)
             {
-                num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                num40 = num41 / 180.0;
-                num84 = 0;
-                endY = 0.0 - num41;
-                for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
+                arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                arcStep = arcLimit / 180.0;
+                pointIndex = 0;
+                endY = 0.0 - arcLimit;
+                for (arcPosition = 0.0; arcPosition <= arcLimit * 4.0; arcPosition += arcStep)
                 {
-                    num37 = num78 * Math.Sin(endY / num78);
-                    num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                    if (num85 <= num41 * 2.0)
+                    outerChord = thirdSectionRadius * Math.Sin(endY / thirdSectionRadius);
+                    sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                    if (arcPosition <= arcLimit * 2.0)
                     {
-                        num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * toRadians)) + (1.0 / Math.Cos(num76 * toRadians) * num39);
+                        firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan(activeCutAngle * toRadians)) + (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                     }
-                    else if (num85 > num41 * 2.0)
+                    else if (arcPosition > arcLimit * 2.0)
                     {
-                        num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * toRadians)) - (1.0 / Math.Cos(num76 * toRadians) * num39);
+                        firstCutLength = (thirdSectionRadius * Math.Cos(endY / thirdSectionRadius) * Math.Tan(activeCutAngle * toRadians)) - (1.0 / Math.Cos(activeCutAngle * toRadians) * sectionDepth);
                     }
-                    array3[num84] = num31;
-                    num84++;
-                    if (num85 + num40 < num41 * 2.0)
+                    secondCurveLengths[pointIndex] = firstCutLength;
+                    pointIndex++;
+                    if (arcPosition + arcStep < arcLimit * 2.0)
                     {
-                        endY += num40;
+                        endY += arcStep;
                     }
-                    else if (num85 + num40 > num41 * 2.0)
+                    else if (arcPosition + arcStep > arcLimit * 2.0)
                     {
-                        endY -= num40;
+                        endY -= arcStep;
                     }
                 }
             }
-            num84 = 0;
-            num40 = num53 / 720.0;
-            for (endY = 0.0; endY <= num53; endY += num40)
+            pointIndex = 0;
+            arcStep = innerCircumference / 720.0;
+            for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
             {
-                num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
-                num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * toRadians)) + (1.0 / Math.Cos(num73 * toRadians) * num39);
-                array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
-                num84++;
+                shiftedOffset = innerRadius * Math.Cos((endY + (innerCircumference / 4.0)) / innerRadius);
+                innerChord = innerRadius * Math.Sin((endY + (innerCircumference / 4.0)) / innerRadius);
+                sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
+                secondCutLength = (innerChord * Math.Tan(obliqueCutAngle * toRadians)) + (1.0 / Math.Cos(obliqueCutAngle * toRadians) * sectionDepth);
+                thirdCurveLengths[pointIndex] = array[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                pointIndex++;
             }
             if (diameter1 > 0.0)
             {
                 if (diameter1 < diameter2)
                 {
-                    num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
-                    num84 = 0;
-                    num85 = 0.0 - num41;
-                    num40 = num53 / 720.0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    arcLimit = firstSectionRadius * Math.Atan(secondSectionRadius / firstSectionRadius / Math.Sqrt(1.0 - (secondSectionRadius / firstSectionRadius * (secondSectionRadius / firstSectionRadius))));
+                    pointIndex = 0;
+                    arcPosition = 0.0 - arcLimit;
+                    arcStep = innerCircumference / 720.0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        if (endY >= (num53 / 4.0) - num41 && endY <= (num53 / 4.0) + num41)
+                        if (endY >= (innerCircumference / 4.0) - arcLimit && endY <= (innerCircumference / 4.0) + arcLimit)
                         {
-                            num37 = num74 * Math.Sin(num85 / num74);
-                            num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                            num31 = (num74 * Math.Cos(num85 / num74) * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
-                            num85 += num40;
-                            if (num31 > array4[num84])
+                            outerChord = firstSectionRadius * Math.Sin(arcPosition / firstSectionRadius);
+                            sectionDepth = Math.Sqrt(Math.Abs((secondSectionRadius * secondSectionRadius) - (outerChord * outerChord)));
+                            firstCutLength = (firstSectionRadius * Math.Cos(arcPosition / firstSectionRadius) * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
+                            arcPosition += arcStep;
+                            if (firstCutLength > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = num31;
+                                thirdCurveLengths[pointIndex] = firstCutLength;
                             }
                         }
-                        num84++;
+                        pointIndex++;
                     }
                 }
                 if (diameter1 >= diameter2)
                 {
-                    num84 = 0;
-                    num40 = num53 / 720.0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    pointIndex = 0;
+                    arcStep = innerCircumference / 720.0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        num51 = num75 * Math.Cos(endY / num75);
-                        num38 = num75 * Math.Sin(endY / num75);
-                        num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                        num12 = (num38 * Math.Tan((0.0 - num76) * toRadians)) + (1.0 / Math.Cos((0.0 - num76) * toRadians) * num39);
-                        array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
-                        num84++;
+                        shiftedOffset = secondSectionRadius * Math.Cos(endY / secondSectionRadius);
+                        innerChord = secondSectionRadius * Math.Sin(endY / secondSectionRadius);
+                        sectionDepth = Math.Sqrt((firstSectionRadius * firstSectionRadius) - (shiftedOffset * shiftedOffset));
+                        secondCutLength = (innerChord * Math.Tan((0.0 - activeCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - activeCutAngle) * toRadians) * sectionDepth);
+                        fourthCurveLengths[pointIndex] = firstCurveLengths[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                        pointIndex++;
                     }
-                    num84 = 0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    pointIndex = 0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        if (array5[num84] > array4[num84])
+                        if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                         {
-                            array4[num84] = array5[num84];
+                            thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                         }
-                        num84++;
+                        pointIndex++;
                     }
                 }
             }
@@ -1899,68 +1899,68 @@ namespace SteelsFab.Pipe.Geometry
             {
                 if (diameter3 < diameter2)
                 {
-                    num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
-                    num84 = 0;
-                    num85 = 0.0 - num41;
-                    num40 = num53 / 720.0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    arcLimit = thirdSectionRadius * Math.Atan(fourthSectionRadius / thirdSectionRadius / Math.Sqrt(1.0 - (fourthSectionRadius / thirdSectionRadius * (fourthSectionRadius / thirdSectionRadius))));
+                    pointIndex = 0;
+                    arcPosition = 0.0 - arcLimit;
+                    arcStep = innerCircumference / 720.0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
+                        if (endY >= (innerCircumference / 4.0 * 3.0) - arcLimit && endY <= (innerCircumference / 4.0 * 3.0) + arcLimit)
                         {
-                            num37 = num78 * Math.Sin(num85 / num78);
-                            num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                            num31 = (num78 * Math.Cos(num85 / num78) * Math.Tan((0.0 - num80) * toRadians)) + (1.0 / Math.Cos((0.0 - num80) * toRadians) * num39);
-                            num85 += num40;
-                            if (num31 > array4[num84])
+                            outerChord = thirdSectionRadius * Math.Sin(arcPosition / thirdSectionRadius);
+                            sectionDepth = Math.Sqrt(Math.Abs((fourthSectionRadius * fourthSectionRadius) - (outerChord * outerChord)));
+                            firstCutLength = (thirdSectionRadius * Math.Cos(arcPosition / thirdSectionRadius) * Math.Tan((0.0 - outerCutAngle) * toRadians)) + (1.0 / Math.Cos((0.0 - outerCutAngle) * toRadians) * sectionDepth);
+                            arcPosition += arcStep;
+                            if (firstCutLength > thirdCurveLengths[pointIndex])
                             {
-                                array4[num84] = num31;
+                                thirdCurveLengths[pointIndex] = firstCutLength;
                             }
                         }
-                        num84++;
+                        pointIndex++;
                     }
                 }
                 if (diameter3 >= diameter2)
                 {
-                    num84 = 0;
-                    num40 = num53 / 720.0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    pointIndex = 0;
+                    arcStep = innerCircumference / 720.0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        num51 = num79 * Math.Cos(endY / num79);
-                        num38 = num79 * Math.Sin(endY / num79);
-                        num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                        num12 = (num38 * Math.Tan(num80 * toRadians)) + (1.0 / Math.Cos(num80 * toRadians) * num39);
-                        array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
-                        num84++;
+                        shiftedOffset = fourthSectionRadius * Math.Cos(endY / fourthSectionRadius);
+                        innerChord = fourthSectionRadius * Math.Sin(endY / fourthSectionRadius);
+                        sectionDepth = Math.Sqrt((thirdSectionRadius * thirdSectionRadius) - (shiftedOffset * shiftedOffset));
+                        secondCutLength = (innerChord * Math.Tan(outerCutAngle * toRadians)) + (1.0 / Math.Cos(outerCutAngle * toRadians) * sectionDepth);
+                        fourthCurveLengths[pointIndex] = secondCurveLengths[pointIndex] <= 0.0 ? secondCutLength : -1.0;
+                        pointIndex++;
                     }
-                    num84 = 0;
-                    for (endY = 0.0; endY <= num53; endY += num40)
+                    pointIndex = 0;
+                    for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
                     {
-                        if (array5[num84] > array4[num84])
+                        if (fourthCurveLengths[pointIndex] > thirdCurveLengths[pointIndex])
                         {
-                            array4[num84] = array5[num84];
+                            thirdCurveLengths[pointIndex] = fourthCurveLengths[pointIndex];
                         }
-                        num84++;
+                        pointIndex++;
                     }
                 }
             }
-            num84 = 0;
-            num40 = num53 / 720.0;
-            for (endY = 0.0; endY <= num53; endY += num40)
+            pointIndex = 0;
+            arcStep = innerCircumference / 720.0;
+            for (endY = 0.0; endY <= innerCircumference; endY += arcStep)
             {
-                if (endY != 0.0 && array4[num84] > -1.0)
+                if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                 {
-                    ix = lines[2].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 3));
+                    ix = lines[2].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 3));
                     _ = indices[2].Add(new DrawingObject(2, ix));
                 }
                 startX = endY;
-                startY = 0.0 - array4[num84];
-                num84++;
+                startY = 0.0 - thirdCurveLengths[pointIndex];
+                pointIndex++;
             }
-            ix = lines[2].Add(new Line(0.0 - array4[719], diameter2 * Math.PI, 0.0 - length2, diameter2 * Math.PI, 1));
+            ix = lines[2].Add(new Line(0.0 - thirdCurveLengths[719], diameter2 * Math.PI, 0.0 - length2, diameter2 * Math.PI, 1));
             _ = indices[2].Add(new DrawingObject(2, ix));
             ix = lines[2].Add(new Line(0.0 - length2, diameter2 * Math.PI, 0.0 - length2, 0.0, 3));
             _ = indices[2].Add(new DrawingObject(2, ix));
-            ix = lines[2].Add(new Line(0.0 - length2, 0.0, 0.0 - array4[0], 0.0, 1));
+            ix = lines[2].Add(new Line(0.0 - length2, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
             _ = indices[2].Add(new DrawingObject(2, ix));
         }
 
