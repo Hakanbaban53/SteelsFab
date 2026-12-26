@@ -42,11 +42,11 @@
   <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto" KeyboardNavigation.TabNavigation="Cycle">
     <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,6">
       <RadioButton x:Name="radioAsRectangularArray" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     GroupName="ArrayStyle" IsChecked="True" Click="OnRadioAsPolarArrayClick">
+                     IsChecked="True" Click="OnRadioAsPolarArrayClick">
         <TextBlock Text="{DynamicResource RectangularArray}" TextWrapping="Wrap" />
       </RadioButton>
       <RadioButton Grid.Column="1" x:Name="radioAsPolarArray" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     GroupName="ArrayStyle" Click="OnRadioAsPolarArrayClick">
+                     Click="OnRadioAsPolarArrayClick">
         <TextBlock Text="{DynamicResource PolarArray}" TextWrapping="Wrap" />
       </RadioButton>
     </Grid>
