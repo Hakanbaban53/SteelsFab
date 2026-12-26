@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             populating = true;
             try
             {
-                Method6();
+                BuildSelectionGroups();
                 if (UpdateDrawingItems.Count > 0)
                 {
                     cmbSelectedObjects.SelectedIndex = 0;
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 return;
             }
-            KeyValuePair<string, DrawingItem> keyValuePair_ = (KeyValuePair<string, DrawingItem>)cmbSelectedObjects.SelectedItem;
+            KeyValuePair<string, DrawingItem> selected = (KeyValuePair<string, DrawingItem>)cmbSelectedObjects.SelectedItem;
             if (CurrentControl != null)
             {
                 if (CurrentControl is UcDimensionInputControl)
@@ -152,22 +152,22 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         canvas.NewDrawingObject = existing;
                     }
-                    UcDimensionInputControl ucDimensionInputControl = (UcDimensionInputControl)CurrentControl;
-                    CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
-                    string string_0 = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
-                    UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
-                    Method7(keyValuePair_);
+                    UcDimensionInputControl dimensionControl = (UcDimensionInputControl)CurrentControl;
+                    CommonEnums.DimensionType dimensionType = dimensionControl.DimensionType;
+                    string groupType = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
+                    UpdateDrawingItems.First(pair => pair.Key.StartsWith(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal) && pair.Value.ShapeType == groupType).Value.MatchedObjectParameter = null;
+                    ShowPropertiesFor(selected);
                 }
                 else
                 {
-                    UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
-                    Method7(keyValuePair_);
+                    UpdateDrawingItems.FirstOrDefault(pair => pair.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
+                    ShowPropertiesFor(selected);
                 }
             }
             if (ucPropertyGridControlBase != null)
             {
-                UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
-                Method7(keyValuePair_);
+                UpdateDrawingItems.FirstOrDefault(pair => pair.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
+                ShowPropertiesFor(selected);
             }
         }
 
@@ -175,34 +175,34 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (!populating && sender is ComboBox { SelectedItem: not null } comboBox)
             {
-                KeyValuePair<string, DrawingItem> keyValuePair_ = (KeyValuePair<string, DrawingItem>)comboBox.SelectedItem;
-                if (keyValuePair_.Key.Equals("All", StringComparison.Ordinal))
+                KeyValuePair<string, DrawingItem> selected = (KeyValuePair<string, DrawingItem>)comboBox.SelectedItem;
+                if (selected.Key.Equals("All", StringComparison.Ordinal))
                 {
                     gridContainer.Children.Clear();
-                    Method_1(bool_2: false);
+                    SetResetEnabled(enabled: false);
                 }
                 else
                 {
-                    Method_1(bool_2: true);
-                    Method14();
-                    Method7(keyValuePair_);
+                    SetResetEnabled(enabled: true);
+                    StoreEditedValues();
+                    ShowPropertiesFor(selected);
                 }
             }
         }
 
-        private void Method_1(bool bool_2)
+        private void SetResetEnabled(bool enabled)
         {
-            BtnReset.IsEnabled = bool_2;
+            BtnReset.IsEnabled = enabled;
         }
 
-        public void SetButtonEvents(UcButtonsControl? ucButtonsControl0)
+        public void SetButtonEvents(UcButtonsControl? buttons)
         {
-            if (ucButtonsControl0 != null)
+            if (buttons != null)
             {
-                ucButtonsControl0.OnOkButtonClcik -= OnOkClicked;
-                ucButtonsControl0.OnCancelButtonClcik -= OnCancelClicked;
-                ucButtonsControl0.OnOkButtonClcik += OnOkClicked;
-                ucButtonsControl0.OnCancelButtonClcik += OnCancelClicked;
+                buttons.OnOkButtonClcik -= OnOkClicked;
+                buttons.OnCancelButtonClcik -= OnCancelClicked;
+                buttons.OnOkButtonClcik += OnOkClicked;
+                buttons.OnCancelButtonClcik += OnCancelClicked;
             }
         }
 
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
 
-            Method14();
+            StoreEditedValues();
             Accepted = true;
             Close();
         }
@@ -240,7 +240,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return false;
         }
 
-        private string Method5(string key)
+        private string GetLocalizedShapeName(string key)
         {
             if (key.StartsWith("Dimension-", StringComparison.Ordinal))
             {
@@ -249,7 +249,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             return Resources.TryGetResource(key, ActualThemeVariant, out object? value) ? value?.ToString() ?? string.Empty : string.Empty;
         }
-        private void Method6()
+        private void BuildSelectionGroups()
         {
             try
             {
@@ -260,48 +260,48 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 DrawingItem drawingItem = new()
                 {
                     ObjectList = [],
-                    ShapeTypeAsPerCulture = Method5("All"),
+                    ShapeTypeAsPerCulture = GetLocalizedShapeName("All"),
                     ShapeType = "All",
-                    Count = UpdateDrawingItems.Sum(keyValuePair_0 => keyValuePair_0.Value.ObjectList.Count)
+                    Count = UpdateDrawingItems.Sum(pair => pair.Value.ObjectList.Count)
                 };
                 DrawingItem value = drawingItem;
                 KeyValuePair<string, DrawingItem> allShapes = new("All", value);
                 UpdateDrawingItems.Add(allShapes);
-                foreach (IDrawObject selectedIDrawObject in selectedIDrawObjects)
+                foreach (IDrawObject drawObject in selectedIDrawObjects)
                 {
-                    string text = Smethod2(selectedIDrawObject);
-                    DrawingItem group = UpdateDrawingItems.FirstOrDefault(item => item.Key == text).Value;
+                    string key = GetGroupKey(drawObject);
+                    DrawingItem group = UpdateDrawingItems.FirstOrDefault(item => item.Key == key).Value;
                     if (group == null)
                     {
                         DrawingItem drawingItem2 = new()
                         {
-                            ObjectList = [selectedIDrawObject],
-                            ShapeType = Smethod2(selectedIDrawObject),
+                            ObjectList = [drawObject],
+                            ShapeType = GetGroupKey(drawObject),
                             Count = 1,
-                            ShapeTypeAsPerCulture = Method5(text)
+                            ShapeTypeAsPerCulture = GetLocalizedShapeName(key)
                         };
                         DrawingItem drawingItem3 = drawingItem2;
-                        if (selectedIDrawObject is CompositeDimensionTool compositeDimension)
+                        if (drawObject is CompositeDimensionTool compositeDimension)
                         {
                             CommonEnums.DimensionType dimensionType = compositeDimension.DimensionType;
                             try
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.EShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{GetLocalizedShapeName(dimensionType.ToString())}";
                             }
-                            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
+                            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.EShape.Dimension.ToString())}-{dimensionType}";
+                                drawingItem3.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{dimensionType}";
                             }
                         }
-                        UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(text, drawingItem3));
+                        UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(key, drawingItem3));
                     }
                     else
                     {
-                        group.ObjectList.Add(selectedIDrawObject);
+                        group.ObjectList.Add(drawObject);
                         group.Count = group.ObjectList.Count;
                     }
                 }
-                Method15();
+                RemoveMultiDimensionGroups();
                 if (UpdateDrawingItems.Count < 3)
                 {
                     _ = UpdateDrawingItems.Remove(allShapes);
@@ -313,27 +313,27 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 else
                 {
-                    allShapes.Value.Count = UpdateDrawingItems.Sum(keyValuePair_0 => keyValuePair_0.Value.ObjectList.Count);
+                    allShapes.Value.Count = UpdateDrawingItems.Sum(pair => pair.Value.ObjectList.Count);
                 }
                 foreach (KeyValuePair<string, DrawingItem> item in UpdateDrawingItems)
                 {
                     item.Value.ShapeTypeAsPerCulture = FormatTextAsPerCulture(item.Value.ShapeTypeAsPerCulture, item.Value.Count);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
-        private static string Smethod2(IDrawObject drawObject)
+        private static string GetGroupKey(IDrawObject drawObject)
         {
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Dimension:
-                    if (drawObject is CompositeDimensionTool compositeDimension2)
+                    if (drawObject is CompositeDimensionTool dimension)
                     {
-                        CommonEnums.DimensionType dimensionType = compositeDimension2.DimensionType;
+                        CommonEnums.DimensionType dimensionType = dimension.DimensionType;
                         return $"{CommonEnums.EShape.Dimension}-{dimensionType}";
                     }
                     return drawObject.ObjectType.ToString();
@@ -362,35 +362,35 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public static string FormatTextAsPerCulture(string? shapeTypeAsPerCulture, int int0)
+        public static string FormatTextAsPerCulture(string? shapeTypeAsPerCulture, int count)
         {
-            string arg = $"({int0})";
+            string suffix = $"({count})";
             CommonEnums.ELanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
             if (currentLanguage == CommonEnums.ELanguare.Arabic)
             {
-                string arg2 = '\u200f'.ToString(CultureInfo.InvariantCulture);
-                return $"{shapeTypeAsPerCulture} {arg}{arg2}";
+                string rightToLeftMark = '\u200f'.ToString(CultureInfo.InvariantCulture);
+                return $"{shapeTypeAsPerCulture} {suffix}{rightToLeftMark}";
             }
-            return $"{shapeTypeAsPerCulture} {arg}";
+            return $"{shapeTypeAsPerCulture} {suffix}";
         }
 
-        private void Method7(KeyValuePair<string, DrawingItem> keyValuePair_0)
+        private void ShowPropertiesFor(KeyValuePair<string, DrawingItem> selected)
         {
-            List<IShapeParameter> list = [.. keyValuePair_0.Value.ObjectList.Select(dObj => dObj.ShapeParam)];
+            List<IShapeParameter> parameters = [.. selected.Value.ObjectList.Select(dObj => dObj.ShapeParam)];
             DetachDimensionControls();
             ucPropertyGridControlBase = null;
             CurrentControl = null;
             try
             {
-                if (list.Count == 0)
+                if (parameters.Count == 0)
                 {
                     return;
                 }
-                DrawingItem value = keyValuePair_0.Value;
-                if (value.ShapeType.Equals(CommonEnums.EShape.Text.ToString(), StringComparison.Ordinal))
+                DrawingItem item = selected.Value;
+                if (item.ShapeType.Equals(CommonEnums.EShape.Text.ToString(), StringComparison.Ordinal))
                 {
-                    List<TextParameter> selectedObjectShapeParamList = [.. list.Cast<TextParameter>()];
-                    ucPropertyGridControlBase = GetTextPropertyControlWithMatchedValues(selectedObjectShapeParamList, value.MatchedObjectParameter);
+                    List<TextParameter> texts = [.. parameters.Cast<TextParameter>()];
+                    ucPropertyGridControlBase = GetTextPropertyControlWithMatchedValues(texts, item.MatchedObjectParameter);
                     if (ucPropertyGridControlBase != null)
                     {
                         gridContainer.Children.Clear();
@@ -398,43 +398,43 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     return;
                 }
-                if (Method13(value))
+                if (IsEditingUnsupported(item))
                 {
-                    Method_1(bool_2: false);
+                    SetResetEnabled(enabled: false);
                     TextBlock textBlock = new()
                     {
                         Text = CommonFunction.GetUIMessage("PROPERTY_NOT_SUPPORTED")
                     };
-                    TextBlock element = textBlock;
+                    TextBlock message = textBlock;
                     gridContainer.Children.Clear();
-                    gridContainer.Children.Add(element);
+                    gridContainer.Children.Add(message);
                     return;
                 }
-                CurrentControl = GetInputControl(value, list, value.MatchedObjectParameter);
+                CurrentControl = GetInputControl(item, parameters, item.MatchedObjectParameter);
                 if (CurrentControl != null)
                 {
-                    if (CurrentControl is UcDimensionInputControl ucDimensionInputControl)
+                    if (CurrentControl is UcDimensionInputControl dimensionControl)
                     {
-                        ucDimensionInputControl.OnFirstPointButton += OnFirstPointButton;
-                        ucDimensionInputControl.OnSecondPointButton += OnSecondPointButton;
-                        ucDimensionInputControl.OnThirdPointButton += OnThirdPointButton;
+                        dimensionControl.OnFirstPointButton += OnFirstPointButton;
+                        dimensionControl.OnSecondPointButton += OnSecondPointButton;
+                        dimensionControl.OnThirdPointButton += OnThirdPointButton;
                     }
                     gridContainer.Children.Clear();
                     gridContainer.Children.Add(CurrentControl);
                     if (CurrentControl is UcDimensionInputControl)
                     {
                         CommonEnums.DimensionType dimensionType = ((UcDimensionInputControl)CurrentControl).DimensionType;
-                        Method8(dimensionType, value);
+                        StartDimensionEdit(dimensionType, item);
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
-        private void Method8(CommonEnums.DimensionType dimensionType, DrawingItem drawingItem)
+        private void StartDimensionEdit(CommonEnums.DimensionType dimensionType, DrawingItem drawingItem)
         {
             switch (dimensionType)
             {
@@ -447,16 +447,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject otherDrawObject = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, otherDrawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject drawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Diameter:
                 case CommonEnums.DimensionType.Radius:
                     {
-                        IDrawObject thirdDrawObject = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, thirdDrawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject drawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
@@ -518,17 +518,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             SelectPoint?.Invoke();
         }
 
-        private static bool Method13(DrawingItem drawingItem)
+        private static bool IsEditingUnsupported(DrawingItem drawingItem)
         {
             return drawingItem.ShapeType.Equals(CommonEnums.EShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem.ShapeType.Equals(CommonEnums.EShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem.ShapeType.Equals(CommonEnums.EShape.MText.ToString(), StringComparison.Ordinal);
         }
 
-        private void Method14()
+        private void StoreEditedValues()
         {
             if (ucPropertyGridControlBase != null)
             {
                 TextToolInputDataParameter textToolInputData = ((UcTextToolsInputShapeDialog)ucPropertyGridControlBase).TextToolInputData;
-                UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = textToolInputData;
+                UpdateDrawingItems.First(pair => pair.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = textToolInputData;
             }
             else
             {
@@ -539,14 +539,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (control is UcDimensionInputControl dimensionControl)
                 {
                     CommonEnums.DimensionType dimensionType = dimensionControl.DimensionType;
-                    string string_0 = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
-                    KeyValuePair<string, DrawingItem> keyValuePair = UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.StartsWith(control.ShapeType.ToString(), StringComparison.Ordinal) && keyValuePair_0.Value.ShapeType == string_0);
-                    Method16(dimensionType);
-                    keyValuePair.Value.MatchedObjectParameter = matchedObjectParameter;
+                    string groupType = $"{CommonEnums.EShape.Dimension}-{dimensionType}";
+                    KeyValuePair<string, DrawingItem> group = UpdateDrawingItems.First(pair => pair.Key.StartsWith(control.ShapeType.ToString(), StringComparison.Ordinal) && pair.Value.ShapeType == groupType);
+                    UpdateDimensionFromEditor(dimensionType);
+                    group.Value.MatchedObjectParameter = matchedObjectParameter;
                 }
                 else
                 {
-                    UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(control.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = matchedObjectParameter;
+                    UpdateDrawingItems.First(pair => pair.Key.Equals(control.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = matchedObjectParameter;
                 }
             }
         }
@@ -1046,20 +1046,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             wPFCadCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void Method15()
+        private void RemoveMultiDimensionGroups()
         {
             if (UpdateDrawingItems.Count <= 0)
             {
                 return;
             }
-            List<KeyValuePair<string, DrawingItem>> list = [.. UpdateDrawingItems.Where(keyValuePair_0 => keyValuePair_0.Key.StartsWith("Dimension", StringComparison.Ordinal) && keyValuePair_0.Value.Count > 1)];
-            foreach (KeyValuePair<string, DrawingItem> item in list)
+            List<KeyValuePair<string, DrawingItem>> groups = [.. UpdateDrawingItems.Where(pair => pair.Key.StartsWith("Dimension", StringComparison.Ordinal) && pair.Value.Count > 1)];
+            foreach (KeyValuePair<string, DrawingItem> group in groups)
             {
-                _ = UpdateDrawingItems.Remove(item);
+                _ = UpdateDrawingItems.Remove(group);
             }
         }
 
-        private void Method16(CommonEnums.DimensionType dimensionType)
+        private void UpdateDimensionFromEditor(CommonEnums.DimensionType dimensionType)
         {
             if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
             {
