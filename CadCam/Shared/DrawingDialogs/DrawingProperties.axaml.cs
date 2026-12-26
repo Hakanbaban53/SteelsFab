@@ -257,15 +257,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     return;
                 }
-                DrawingItem drawingItem = new()
+                KeyValuePair<string, DrawingItem> allShapes = new("All", new DrawingItem
                 {
                     ObjectList = [],
                     ShapeTypeAsPerCulture = GetLocalizedShapeName("All"),
                     ShapeType = "All",
-                    Count = UpdateDrawingItems.Sum(pair => pair.Value.ObjectList.Count)
-                };
-                DrawingItem value = drawingItem;
-                KeyValuePair<string, DrawingItem> allShapes = new("All", value);
+                    Count = 0
+                });
                 UpdateDrawingItems.Add(allShapes);
                 foreach (IDrawObject drawObject in selectedIDrawObjects)
                 {
@@ -273,27 +271,26 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     DrawingItem group = UpdateDrawingItems.FirstOrDefault(item => item.Key == key).Value;
                     if (group == null)
                     {
-                        DrawingItem drawingItem2 = new()
+                        DrawingItem added = new()
                         {
                             ObjectList = [drawObject],
-                            ShapeType = GetGroupKey(drawObject),
+                            ShapeType = key,
                             Count = 1,
                             ShapeTypeAsPerCulture = GetLocalizedShapeName(key)
                         };
-                        DrawingItem drawingItem3 = drawingItem2;
                         if (drawObject is CompositeDimensionTool compositeDimension)
                         {
                             CommonEnums.DimensionType dimensionType = compositeDimension.DimensionType;
                             try
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{GetLocalizedShapeName(dimensionType.ToString())}";
+                                added.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{GetLocalizedShapeName(dimensionType.ToString())}";
                             }
                             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                             {
-                                drawingItem3.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{dimensionType}";
+                                added.ShapeTypeAsPerCulture = $"{GetLocalizedShapeName(CommonEnums.EShape.Dimension.ToString())}-{dimensionType}";
                             }
                         }
-                        UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(key, drawingItem3));
+                        UpdateDrawingItems.Add(new KeyValuePair<string, DrawingItem>(key, added));
                     }
                     else
                     {
@@ -401,11 +398,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (IsEditingUnsupported(item))
                 {
                     SetResetEnabled(enabled: false);
-                    TextBlock textBlock = new()
+                    TextBlock message = new()
                     {
                         Text = CommonFunction.GetUIMessage("PROPERTY_NOT_SUPPORTED")
                     };
-                    TextBlock message = textBlock;
                     gridContainer.Children.Clear();
                     gridContainer.Children.Add(message);
                     return;
@@ -560,40 +556,33 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Line.ToString(), StringComparison.Ordinal))
             {
-                List<LineParameter> selectedObjectShapeParamList2 = [.. selectedObjectShapeParamList.Cast<LineParameter>()];
-                return GetLinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList2, existingParam);
+                return GetLinePropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<LineParameter>()], existingParam);
             }
             if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Circle.ToString(), StringComparison.Ordinal))
             {
-                List<CircleParameter> selectedObjectShapeParamList3 = [.. selectedObjectShapeParamList.Cast<CircleParameter>()];
-                return GetCirclePropertyInputControlWithMatchedValue(selectedObjectShapeParamList3, existingParam);
+                return GetCirclePropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<CircleParameter>()], existingParam);
             }
             if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Rectangle.ToString(), StringComparison.Ordinal))
             {
-                List<RectangleParameter> selectedObjectShapeParamList4 = [.. selectedObjectShapeParamList.Cast<RectangleParameter>()];
-                return GetRectanglePropertyInputControlWithMatchedValue(selectedObjectShapeParamList4, existingParam);
+                return GetRectanglePropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<RectangleParameter>()], existingParam);
             }
             if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Polygon.ToString(), StringComparison.Ordinal))
             {
-                List<PolygonParameter> selectedObjectShapeParamList5 = [.. selectedObjectShapeParamList.Cast<PolygonParameter>()];
-                return GetPolygonPropertyInputControlWithMatchedValue(selectedObjectShapeParamList5, existingParam);
+                return GetPolygonPropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<PolygonParameter>()], existingParam);
             }
             if (!selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc3.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.EShape.Arc2.ToString(), StringComparison.Ordinal))
             {
                 if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Ellipse.ToString(), StringComparison.Ordinal))
                 {
-                    List<EllipseParameter> selectedObjectShapeParamList6 = [.. selectedObjectShapeParamList.Cast<EllipseParameter>()];
-                    return GetEllipsePropertyInputControlWithMatchedValue(selectedObjectShapeParamList6, existingParam);
+                    return GetEllipsePropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<EllipseParameter>()], existingParam);
                 }
                 if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Spline.ToString(), StringComparison.Ordinal))
                 {
-                    List<SplineParameter> selectedObjectShapeParamList7 = [.. selectedObjectShapeParamList.Cast<SplineParameter>()];
-                    return GetSplinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList7, existingParam);
+                    return GetSplinePropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<SplineParameter>()], existingParam);
                 }
                 if (selectedObject.ShapeType.Equals(CommonEnums.EShape.Point.ToString(), StringComparison.Ordinal))
                 {
-                    List<PointParameter> selectedObjectShapeParamList8 = [.. selectedObjectShapeParamList.Cast<PointParameter>()];
-                    return GetPointPropertyInputControlWithMatchedValue(selectedObjectShapeParamList8, existingParam);
+                    return GetPointPropertyInputControlWithMatchedValue([.. selectedObjectShapeParamList.Cast<PointParameter>()], existingParam);
                 }
                 if (selectedObject.ShapeType.StartsWith(CommonEnums.EShape.Dimension.ToString(), StringComparison.Ordinal))
                 {
