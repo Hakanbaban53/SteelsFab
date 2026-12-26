@@ -31,9 +31,9 @@
     </Rectangle>
     <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="4" CornerRadius="22">
       <StackPanel Orientation="Horizontal">
-        <RadioButton Name="TopView" GroupName="Projection" Content="{DynamicResource Sim2D}" Classes="simulation-choice"
+        <RadioButton Name="TopView" Content="{DynamicResource Sim2D}" Classes="simulation-choice"
                      ToolTip.Tip="{DynamicResource SimTopView}" AutomationProperties.AutomationId="TopView" />
-        <RadioButton Name="OrbitView" GroupName="Projection" Content="{DynamicResource Sim3D}" Classes="simulation-choice"
+        <RadioButton Name="OrbitView" Content="{DynamicResource Sim3D}" Classes="simulation-choice"
                      ToolTip.Tip="{DynamicResource SimOrbitView}" IsChecked="True" AutomationProperties.AutomationId="OrbitView" />
       </StackPanel>
     </Border>
