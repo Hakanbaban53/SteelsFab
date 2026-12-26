@@ -229,137 +229,90 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
-            int num = 0;
-            while (true)
+            foreach (IDrawObject drawObject in JointToolParameter.DrawingObjects)
             {
-                if (num < drawingObjects.Count)
+                bool pointInShape = drawObject.GetPointInShape(canvas, point);
+                if (!pointInShape && drawObject.ObjectType == CommonEnums.EShape.Spline)
                 {
-                    IDrawObject drawObject = drawingObjects[num];
-                    bool pointInShape;
-                    if (!(pointInShape = drawObject.GetPointInShape(canvas, point)) && drawObject.ObjectType == CommonEnums.EShape.Spline)
-                    {
-                        bool isSelected = drawObject.IsSelected;
-                        drawObject.IsSelected = true;
-                        pointInShape = drawObject.GetPointInShape(canvas, point);
-                        drawObject.IsSelected = isSelected;
-                    }
-                    if (pointInShape)
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
+                    bool isSelected = drawObject.IsSelected;
+                    drawObject.IsSelected = true;
+                    pointInShape = drawObject.GetPointInShape(canvas, point);
+                    drawObject.IsSelected = isSelected;
                 }
-                return false;
+                if (pointInShape)
+                {
+                    return true;
+                }
             }
-            return true;
+            return false;
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             ArgumentNullException.ThrowIfNull(canvas);
             PointToEdit = -1;
-            int num = 0;
-            while (true)
+            foreach (IDrawObject drawObject in JointToolParameter.DrawingObjects)
             {
-                if (num < JointToolParameter.DrawingObjects.Count)
+                PointToEdit = drawObject.IsHitPoint(canvas, pointToCheck);
+                if (PointToEdit >= 0)
                 {
-                    PointToEdit = JointToolParameter.DrawingObjects[num].IsHitPoint(canvas, pointToCheck);
-                    if (PointToEdit >= 0)
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
+                    break;
                 }
-                return PointToEdit;
             }
             return PointToEdit;
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            List<UnitPoint> list = [];
-            for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
-            {
-                List<UnitPoint> unitPoints = [.. JointToolParameter.DrawingObjects[i].GetPolylinePoints(isAllPoints)];
-                if (i == 0)
-                {
-                    list.AddRange(unitPoints);
-                    continue;
-                }
-                bool flag = false;
-                if (IsSameWholePoint(list[^1], unitPoints[0]))
-                {
-                    flag = true;
-                }
-                else if (IsSameWholePoint(list[^1], unitPoints[^1]))
-                {
-                    unitPoints.Reverse();
-                    flag = true;
-                }
-                else if (IsSameWholePoint(list[0], unitPoints[0]))
-                {
-                    list.Reverse();
-                    flag = true;
-                }
-                else if (IsSameWholePoint(list[0], unitPoints[^1]))
-                {
-                    list.Reverse();
-                    unitPoints.Reverse();
-                    flag = true;
-                }
-                if (flag)
-                {
-                    unitPoints.RemoveAt(0);
-                }
-                list.AddRange(unitPoints);
-            }
-            list.Reverse();
-            return [.. list];
+            return ChainPoints(drawObject => drawObject.GetPolylinePoints(isAllPoints));
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
         {
-            List<UnitPoint> list = [];
+            return ChainPoints(drawObject => drawObject.GetPolyLinePointsForDirection() ?? throw new UnreachableException("GetPolyLinePointsForDirection has no value."));
+        }
+
+        /// <summary>Joins the points of the objects end to end, turning either side round where needed.</summary>
+        private UnitPoint[] ChainPoints(Func<IDrawObject, UnitPoint[]> getPoints)
+        {
+            List<UnitPoint> chain = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> unitPoints = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection() ?? throw new UnreachableException("GetPolyLinePointsForDirection has no value.")];
+                List<UnitPoint> points = [.. getPoints(JointToolParameter.DrawingObjects[i])];
                 if (i == 0)
                 {
-                    list.AddRange(unitPoints);
+                    chain.AddRange(points);
                     continue;
                 }
-                bool flag = false;
-                if (IsSameWholePoint(list[^1], unitPoints[0]))
+                bool connected = true;
+                if (IsSameWholePoint(chain[^1], points[0]))
                 {
-                    flag = true;
                 }
-                else if (IsSameWholePoint(list[^1], unitPoints[^1]))
+                else if (IsSameWholePoint(chain[^1], points[^1]))
                 {
-                    unitPoints.Reverse();
-                    flag = true;
+                    points.Reverse();
                 }
-                else if (IsSameWholePoint(list[0], unitPoints[0]))
+                else if (IsSameWholePoint(chain[0], points[0]))
                 {
-                    list.Reverse();
-                    flag = true;
+                    chain.Reverse();
                 }
-                else if (IsSameWholePoint(list[0], unitPoints[^1]))
+                else if (IsSameWholePoint(chain[0], points[^1]))
                 {
-                    list.Reverse();
-                    unitPoints.Reverse();
-                    flag = true;
+                    chain.Reverse();
+                    points.Reverse();
                 }
-                if (flag)
+                else
                 {
-                    unitPoints.RemoveAt(0);
+                    connected = false;
                 }
-                list.AddRange(unitPoints);
+                if (connected)
+                {
+                    points.RemoveAt(0);
+                }
+                chain.AddRange(points);
             }
-            list.Reverse();
-            return [.. list];
+            chain.Reverse();
+            return [.. chain];
         }
 
         private static bool IsSameWholePoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -488,58 +441,34 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
-            List<ISnapPoint> list = [];
-            List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
-            for (int i = 0; i < drawingObjects.Count; i++)
-            {
-                IDrawObject drawObject = drawingObjects[i];
-                if (drawObject == null)
-                {
-                    continue;
-                }
-                List<ISnapPoint> snapPoints = drawObject.GetSnapPoints(snapPointMode, canvas, snapPointSettings, mousePoint, newDrawingObject);
-                if (snapPoints.IsNullOrEmpty())
-                {
-                    continue;
-                }
-                for (int j = 0; j < snapPoints.Count; j++)
-                {
-                    ISnapPoint otherSnapPoint = snapPoints[j];
-                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
-                    {
-                        list.Add(otherSnapPoint);
-                    }
-                }
-            }
-            return list;
+            return CollectSnapPoints(snapPointMode, canvas, snapPointSettings, mousePoint, newDrawingObject);
         }
 
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
+            List<ISnapPoint> snapPoints = CollectSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, snapPointSettings, mousePoint, newDrawingObject);
+            ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, snapPoints);
+        }
+
+        private List<ISnapPoint> CollectSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
+        {
             List<ISnapPoint> list = [];
-            List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
-            for (int i = 0; i < drawingObjects.Count; i++)
+            foreach (IDrawObject drawObject in JointToolParameter.DrawingObjects)
             {
-                IDrawObject drawObject = drawingObjects[i];
-                if (drawObject == null)
-                {
-                    continue;
-                }
-                List<ISnapPoint> snapPoints = drawObject.GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, snapPointSettings, mousePoint, newDrawingObject);
+                List<ISnapPoint>? snapPoints = drawObject?.GetSnapPoints(snapPointMode, canvas, snapPointSettings, mousePoint, newDrawingObject);
                 if (snapPoints.IsNullOrEmpty())
                 {
                     continue;
                 }
-                for (int j = 0; j < snapPoints.Count; j++)
+                foreach (ISnapPoint candidate in snapPoints)
                 {
-                    ISnapPoint otherSnapPoint = snapPoints[j];
-                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(candidate.SnapPoint)))
                     {
-                        list.Add(otherSnapPoint);
+                        list.Add(candidate);
                     }
                 }
             }
-            ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
+            return list;
         }
 
         public void SetBoundingBox()
@@ -623,39 +552,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 return new Polyline2DVertex(endPoint.XWhole, endPoint.YWhole);
             }
             UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject);
-            switch (drawObject.ObjectType)
-            {
-                case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
-                    CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
-                    CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or
-                    CommonEnums.EShape.MText or CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
-                default:
-                    return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole);
-                case CommonEnums.EShape.Curve:
-                    {
-                        double sweep = GetSweepAngle(drawObject);
-                        return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, GetBulge(sweep));
-                    }
-                case CommonEnums.EShape.Arc:
-                case CommonEnums.EShape.Arc2:
-                case CommonEnums.EShape.Arc3:
-                    {
-                        double sweep = GetSweepAngle(drawObject);
-                        return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, GetBulge(sweep));
-                    }
-            }
+            return drawObject.ObjectType is CommonEnums.EShape.Curve or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3
+                ? new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, GetBulge(GetSweepAngle(drawObject)))
+                : new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole);
         }
 
         private static double GetBulge(double sweepAngle)
@@ -684,53 +583,22 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private LWPolyLine CreateLwPolyline(List<IDrawObject> drawObjects)
         {
-            string text = "0";
-            LWPolyLine lWPolyLine = new(text, OperationMode.ToColorCode());
-            List<IDrawObject> list = ConvertToBasicShapes(drawObjects);
-            foreach (IDrawObject item in list)
+            string layer = "0";
+            LWPolyLine polyline = new(layer, OperationMode.ToColorCode());
+            List<IDrawObject> shapes = ConvertToBasicShapes(drawObjects);
+            foreach (IDrawObject shape in shapes)
             {
-                lWPolyLine.AddVertex(CreateVertex(text, item, atStart: true));
+                polyline.AddVertex(CreateStartVertex(layer, shape));
             }
-            lWPolyLine.AddVertex(CreateVertex(text, list.Last(), atStart: true));
-            return lWPolyLine;
+            // Only start points and no bulges: arcs come out as chords and the end of the last shape is missing.
+            polyline.AddVertex(CreateStartVertex(layer, shapes.Last()));
+            return polyline;
         }
 
-        private static Vertex CreateVertex(string layer, IDrawObject drawObject, bool atStart)
+        private static Vertex CreateStartVertex(string layer, IDrawObject drawObject)
         {
-            if (atStart)
-            {
-                UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
-                return new Vertex(unitPoint.X, unitPoint.Y, layer);
-            }
-            UnitPoint otherUnitPoint = drawObject.ShapeParam.Points.Last();
-            switch (drawObject.ObjectType)
-            {
-                case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
-                    CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
-                    CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or
-                    CommonEnums.EShape.MText or CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
-                default:
-                    return new Vertex(otherUnitPoint.X, otherUnitPoint.Y, layer);
-                case CommonEnums.EShape.Arc:
-                case CommonEnums.EShape.Arc2:
-                case CommonEnums.EShape.Arc3:
-                    {
-                        double sweep = GetSweepAngle(drawObject);
-                        return new Vertex(otherUnitPoint.X, otherUnitPoint.Y, layer, GetBulge(sweep));
-                    }
-            }
+            UnitPoint start = drawObject.ShapeParam.Points.First();
+            return new Vertex(start.X, start.Y, layer);
         }
 
     }
