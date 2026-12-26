@@ -94,117 +94,66 @@ namespace SteelsFab.CadCam.CAM.Sheets
             if (drawObjects != null && closeShape != null)
             {
                 List<IDrawObject> list = [];
+                foreach (IDrawObject item in drawObjects.ToList())
                 {
-                    foreach (IDrawObject item in drawObjects.ToList())
+                    UnitPoint point = item.ShapeParam.Points[0];
+                    if (closeShape.IsPointInside(point))
                     {
-                        UnitPoint point = item.ShapeParam.Points[0];
-                        if (closeShape.IsPointInside(point))
-                        {
-                            list.Add(item.Clone());
-                            _ = drawObjects.Remove(item);
-                        }
+                        list.Add(item.Clone());
+                        _ = drawObjects.Remove(item);
                     }
-                    return list;
                 }
+                return list;
             }
             return null;
         }
 
-        private static bool AddRemnantToStock(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput)
+        private static void AddRemnantToStock(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput, int machineId, int materialId,
+            int materialThicknessId, List<RemnantTextMarkInfo>? markingTexts)
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput.UsedPortionInfo
                 ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput));
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
-            StockUsedSheetInfo stockUsedSheetInfo = new()
+            StockUsedSheetInfo remnant = new()
             {
                 MeasurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit
             };
-            StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-            Configuration configurationSettings = camCanvas.ConfigurationSettings;
-            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-            int machineId = configurationSettings.MachineId;
             if (machineId <= 0)
             {
-                machineId = stockUsedSheetInfo2.MachineId;
+                machineId = remnant.MachineId;
             }
-            if (machineMastersMachineNames.TryGetValue(machineId, out string? value))
+            if (MachineMasterDataProvider.GetMachineMastersMachineNames().TryGetValue(machineId, out string? machineName))
             {
-                stockUsedSheetInfo2.MachineName = value;
+                remnant.MachineName = machineName;
             }
-            stockUsedSheetInfo2.MachineId = machineId;
-            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
-            Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(machineId);
-            if (materialMasterByMachineId.TryGetValue(configurationSettings.MaterialId, out string? materialName))
+            remnant.MachineId = machineId;
+            if (MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(machineId).TryGetValue(materialId, out string? materialName))
             {
-                stockUsedSheetInfo2.MaterialName = materialName;
+                remnant.MaterialName = materialName;
             }
-            stockUsedSheetInfo2.MaterialId = configurationSettings.MaterialId;
-            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
-            Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(configurationSettings.MaterialThicknessId);
-            if (materialThicknessValue.Count > 0)
+            remnant.MaterialId = materialId;
+            Dictionary<int, double> thicknesses = MaterialThicknessDataProvider.Instance.GetMaterialThicknessValue(materialThicknessId);
+            if (thicknesses.Count > 0)
             {
-                stockUsedSheetInfo2.MaterialThickness = materialThicknessValue.Values.First();
+                remnant.MaterialThickness = thicknesses.Values.First();
             }
-            stockUsedSheetInfo2.MaterialThicknessId = configurationSettings.MaterialThicknessId;
-            stockUsedSheetInfo2.Code = saveRemnantInput.Code;
-            stockUsedSheetInfo2.Date = DateTime.Now;
-            stockUsedSheetInfo2.Quantity = camCanvas.CurrentSheetReplicateCount;
-            stockUsedSheetInfo2.UserData = saveRemnantInput.UserData;
-            stockUsedSheetInfo2.Height = saveRemnantInput.Height;
-            stockUsedSheetInfo2.Width = saveRemnantInput.Width;
+            remnant.MaterialThicknessId = materialThicknessId;
+            remnant.Code = saveRemnantInput.Code;
+            remnant.Date = DateTime.Now;
+            remnant.Quantity = camCanvas.CurrentSheetReplicateCount;
+            remnant.UserData = saveRemnantInput.UserData;
+            remnant.Height = saveRemnantInput.Height;
+            remnant.Width = saveRemnantInput.Width;
             StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
             _ = StockUsedPortionInfo.Save();
-            stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
-            stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
-            stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
-            stockUsedSheetInfo2.RemnantMarkingTexts = saveRemnantInput.RemnantMarkTextInfos;
-            StockManager.Current.AddStockSheet(stockUsedSheetInfo2);
-            return true;
-        }
-
-        private static bool AddSheetRemnantToStock(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput, StockSheetInfo stockSheetInfo)
-        {
-            StockUsedPortionInfo usedPortionInfo = saveRemnantInput.UsedPortionInfo
-                ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput));
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
-            StockUsedSheetInfo stockUsedSheetInfo = new()
+            remnant.UsedPortionInfo = stockUsedPortionInfo;
+            remnant.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
+            remnant.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
+            if (markingTexts != null)
             {
-                MeasurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit
-            };
-            StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-            if (machineMastersMachineNames.TryGetValue(stockSheetInfo.MachineId, out string? value))
-            {
-                stockUsedSheetInfo2.MachineName = value;
+                remnant.RemnantMarkingTexts = markingTexts;
             }
-            stockUsedSheetInfo2.MachineId = stockSheetInfo.MachineId;
-            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
-            Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(stockSheetInfo.MachineId);
-            if (materialMasterByMachineId.TryGetValue(stockSheetInfo.MaterialId, out string? materialName))
-            {
-                stockUsedSheetInfo2.MaterialName = materialName;
-            }
-            stockUsedSheetInfo2.MaterialId = stockSheetInfo.MaterialId;
-            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
-            Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(stockSheetInfo.MaterialThicknessId);
-            if (materialThicknessValue.Count > 0)
-            {
-                stockUsedSheetInfo2.MaterialThickness = materialThicknessValue.Values.First();
-            }
-            stockUsedSheetInfo2.MaterialThicknessId = stockSheetInfo.MaterialThicknessId;
-            stockUsedSheetInfo2.Code = saveRemnantInput.Code;
-            stockUsedSheetInfo2.Date = DateTime.Now;
-            stockUsedSheetInfo2.Quantity = camCanvas.CurrentSheetReplicateCount;
-            stockUsedSheetInfo2.UserData = saveRemnantInput.UserData;
-            stockUsedSheetInfo2.Height = saveRemnantInput.Height;
-            stockUsedSheetInfo2.Width = saveRemnantInput.Width;
-            StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
-            _ = StockUsedPortionInfo.Save();
-            stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
-            stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
-            stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
-            StockManager.Current.AddStockSheet(stockUsedSheetInfo2);
-            return true;
+            StockManager.Current.AddStockSheet(remnant);
         }
 
         public static bool SaveStockUsedSheet(CamCanvas canvas, SaveRemnantInput input)
@@ -212,10 +161,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(input);
             ArgumentNullException.ThrowIfNull(input.UsedPortionInfo);
-            if (!AddRemnantToStock(canvas, input))
-            {
-                return false;
-            }
+            Configuration settings = canvas.ConfigurationSettings;
+            AddRemnantToStock(canvas, input, settings.MachineId, settings.MaterialId, settings.MaterialThicknessId, input.RemnantMarkTextInfos);
             StockManager.Current.Save();
             return true;
         }
@@ -226,10 +173,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             ArgumentNullException.ThrowIfNull(input);
             ArgumentNullException.ThrowIfNull(stockSheetInfo);
             ArgumentNullException.ThrowIfNull(input.UsedPortionInfo);
-            if (!AddSheetRemnantToStock(canvas, input, stockSheetInfo))
-            {
-                return false;
-            }
+            AddRemnantToStock(canvas, input, stockSheetInfo.MachineId, stockSheetInfo.MaterialId, stockSheetInfo.MaterialThicknessId, markingTexts: null);
             StockManager.Current.Save();
             return true;
         }
@@ -360,8 +304,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         Width = boundingBox.Width.Round(2),
                         RemainingSheetBoundingBox = boundingBox
                     };
-                    StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-                    latestStockUsedSheetInfos.Add(stockUsedSheetInfo2);
+                    latestStockUsedSheetInfos.Add(stockUsedSheetInfo);
                     reusableCloseShapes.Add(contour);
                     if (overlapping != null && overlapping.Count > 0)
                     {
@@ -374,16 +317,15 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     {
                         continue;
                     }
-                    stockUsedSheetInfo2.RemnantMarkingTexts = [];
+                    stockUsedSheetInfo.RemnantMarkingTexts = [];
                     foreach (TextMarkTool remanantMarkingText in camCanvas.RemanantMarkingTexts)
                     {
-                        RemnantTextMarkInfo remnantTextMarkInfo = new()
+                        RemnantTextMarkInfo item = new()
                         {
                             TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no point."),
                             Location = remanantMarkingText.TextMarkToolParam.Location
                         };
-                        RemnantTextMarkInfo item = remnantTextMarkInfo;
-                        stockUsedSheetInfo2.RemnantMarkingTexts.Add(item);
+                        stockUsedSheetInfo.RemnantMarkingTexts.Add(item);
                     }
                 }
                 StockUsedSheetInfo? oldStockUsedSheetInfo = null;
@@ -465,10 +407,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     };
                     oldStockUsedSheetInfo = previous;
                 }
-                if (!camCanvas.RemanantMarkingTexts.IsNullOrEmpty())
-                {
-                    _ = new RemnantTextMarkInfo();
-                }
                 RemnantPreview dummyUsedSheetInfo = new()
                 {
                     SheetRectangle = new RectangleF(0.0, 0.0, camCanvas.Width, camCanvas.Height),
@@ -487,20 +425,18 @@ namespace SteelsFab.CadCam.CAM.Sheets
             if (candidate != null && remnantCandidates != null && remnantCandidates.Count != 0 && remnantCandidates.Count != 1)
             {
                 List<RemnantHelper.RemnantCandidate> list = [];
+                foreach (RemnantHelper.RemnantCandidate item in remnantCandidates)
                 {
-                    foreach (RemnantHelper.RemnantCandidate item in remnantCandidates)
+                    if (item != candidate)
                     {
-                        if (item != candidate)
+                        ContourRelation intersectionDetail = candidate.Contour.CompareContour(item.Contour, 0.0);
+                        if (intersectionDetail == ContourRelation.Overlaps)
                         {
-                            ContourRelation intersectionDetail = candidate.Contour.CompareContour(item.Contour, 0.0);
-                            if (intersectionDetail == ContourRelation.Overlaps)
-                            {
-                                list.Add(item);
-                            }
+                            list.Add(item);
                         }
                     }
-                    return list;
                 }
+                return list;
             }
             return null;
         }
