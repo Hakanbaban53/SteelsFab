@@ -815,8 +815,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<IDrawObject> otherOuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(otherOuterCloseShapeDrawObjects);
-                    int num3 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);
-                    segmentIndex = num3;
+                    int cornerSegmentIndex = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);
+                    segmentIndex = cornerSegmentIndex;
                     connectingResult2.OuterCloseShapeDrawObjects = otherOuterCloseShapeDrawObjects;
                 }
                 segmentIndex = ResolveGeneratedCornerIndex(closeShapeTool, segmentIndex, unitPoint, num);

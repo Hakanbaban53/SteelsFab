@@ -609,9 +609,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 {
                     int holeIndex = index;
                     CloseShapeTool closeShapeTool = closedShapeInnerObjects[index];
-                    for (int num3 = 0; num3 < drawObjects.Count; num3++)
+                    for (int objectIndex = 0; objectIndex < drawObjects.Count; objectIndex++)
                     {
-                        IDrawObject otherDrawObject = drawObjects[num3];
+                        IDrawObject otherDrawObject = drawObjects[objectIndex];
                         if (otherDrawObject.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)otherDrawObject).CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)otherDrawObject).CenterOfGravityPoint))
                         {
                             ((CAMShapeTool)otherDrawObject).ShapeIndex = shapeIndex;

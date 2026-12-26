@@ -601,8 +601,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath.RemoveAll(leadPoint4 => leadPoint4.CamShape != null && leadPoint4.RequireCamShape().UniqueID == ((CAMShapeTool)drawObjects.First()).UniqueID);
                 BaseShape = CommonCutGeometry.RoundOutline((CAMShapeTool)BaseShape.Clone(), 3);
                 CAMShapeTool? cAMShapeTool5 = drawObjects.First() as CAMShapeTool;
-                string? text7 = Convert.ToString((cAMShapeTool5 ?? throw new UnreachableException("cAMShapeTool5 has no value.")).Data, CultureInfo.CurrentCulture);
-                IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(text7, wPFCamCanvas);
+                string? pairPartData = Convert.ToString((cAMShapeTool5 ?? throw new UnreachableException("cAMShapeTool5 has no value.")).Data, CultureInfo.CurrentCulture);
+                IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(pairPartData, wPFCamCanvas);
                 if (partInfoFromData2 != null)
                 {
                     partInfoFromData2.UpdateNestedPartQuantity(-1, wPFCamCanvas.CurrentSheetReplicateCount);
@@ -611,10 +611,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CurrentCanvas.DataModel.DeleteSelectedObjects();
                     Configuration configuration2 = Configuration.GetConfiguration();
                     double usableWidth = configuration2.SheetWidth - configuration2.SheetLeftMargin - configuration2.SheetRightMargin;
-                    double num5 = configuration2.SheetHeight - configuration2.SheetTopMargin - configuration2.SheetBottomMargin;
+                    double pairUsableHeight = configuration2.SheetHeight - configuration2.SheetTopMargin - configuration2.SheetBottomMargin;
                     double sheetLeftMargin2 = configuration2.SheetLeftMargin;
                     double sheetTopMargin2 = configuration2.SheetTopMargin;
-                    bounds = new RectangleF(sheetLeftMargin2, sheetTopMargin2, usableWidth, num5);
+                    bounds = new RectangleF(sheetLeftMargin2, sheetTopMargin2, usableWidth, pairUsableHeight);
                     previousBounds = RectangleF.Empty;
                     hasPreview = true;
                     if (ManualCommonCutType == CommonEnums.ManualCommonCutType.MovementFirst)

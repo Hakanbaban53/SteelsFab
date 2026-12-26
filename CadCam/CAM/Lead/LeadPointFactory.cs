@@ -389,7 +389,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return RecreateWithIntersectionWarning(updateLeadPointInput =>
                 {
-                    LeadPoint? leadPoint = (!isInner) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, hitWidth, true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
+                    LeadPoint? leadPoint = (!isInner) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, hitWidth, true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, isInner: true));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();

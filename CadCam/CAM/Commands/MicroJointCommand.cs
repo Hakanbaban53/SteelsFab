@@ -764,9 +764,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         secondUnitPoint = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, roundToWhole: false);
                         if (!ArcHelper.IsPointOnArc(arcParameter, secondUnitPoint, 0.0))
                         {
-                            double value8 = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.StartPoint) - num);
-                            double value9 = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.EndPoint) - num);
-                            secondUnitPoint = (!value8.LessThanInP4(value9)) ? arcParameter.EndPoint : arcParameter.StartPoint;
+                            double startAngleGap = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.StartPoint) - num);
+                            double endAngleGap = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.EndPoint) - num);
+                            secondUnitPoint = (!startAngleGap.LessThanInP4(endAngleGap)) ? arcParameter.EndPoint : arcParameter.StartPoint;
                         }
                         break;
                     }

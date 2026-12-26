@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<int> handledGroups = [];
 
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             selectedShapes.ForEach(camShape =>
             {

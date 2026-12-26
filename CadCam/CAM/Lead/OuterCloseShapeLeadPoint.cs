@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         public OuterCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: false)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: false)
         {
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         public OuterCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, int shapeIndexAtPoint, UnitPoint meetPoint)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: false)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: false)
         {
             _ = newLeadPointInput0.TargetShape;
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
@@ -125,17 +125,17 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         public OuterCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, double hitWidth)
-            : base(newLeadPointManuallyInput0, bool0: false, hitWidth)
+            : base(newLeadPointManuallyInput0, isInner: false, hitWidth)
         {
         }
 
         public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth)
-            : base(updateLeadPointInput0, bool0: false, hitWidth)
+            : base(updateLeadPointInput0, isInner: false, hitWidth)
         {
         }
 
         public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth, bool _)
-            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool0: false)
+            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, isInner: false)
         {
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
             CloseShapeTool closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool

@@ -926,12 +926,12 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             {
                                 leadPoint.LeadOutPoint = thirdUnitPoints[0];
                                 leadPoint.LeadOutArcCenterPoint = thirdUnitPoints[1];
-                                UnitPoint unitPoint8 = thirdUnitPoints[0];
-                                UnitPoint unitPoint9 = thirdUnitPoints[1];
+                                UnitPoint nextFirstPoint = thirdUnitPoints[0];
+                                UnitPoint nextCenterPoint = thirdUnitPoints[1];
                                 UnitPoint otherStartPoint = thirdUnitPoints[0];
                                 UnitPoint nextStartPoint = unitPoint;
                                 double radius = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], bool0: true);
-                                unitPoint9 = thirdUnitPoints[1];
+                                nextCenterPoint = thirdUnitPoints[1];
                                 otherStartPoint = unitPoint;
                                 nextStartPoint = thirdUnitPoints[0];
                                 firstUnitPoint = nextStartPoint;
@@ -945,34 +945,34 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 CommonEnums.EArc3PDirection eArc3PDirection3 = (text[index2] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection3 == CommonEnums.EArc3PDirection.kCCW)
                                 {
-                                    unitPoint9 = thirdUnitPoints[1];
+                                    nextCenterPoint = thirdUnitPoints[1];
                                     otherStartPoint = unitPoint;
                                     nextStartPoint = thirdUnitPoints[0];
                                 }
                                 if (otherStartPoint.IsEqual(nextStartPoint))
                                 {
-                                    CircleParameter shapeParam3 = new(unitPoint9, radius);
+                                    CircleParameter shapeParam3 = new(nextCenterPoint, radius);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam3));
                                     eArc3PDirection = eArc3PDirection3;
                                 }
                                 else
                                 {
-                                    CurveParameter shapeParam4 = new(unitPoint9, radius, otherStartPoint, nextStartPoint, eArc3PDirection3);
+                                    CurveParameter shapeParam4 = new(nextCenterPoint, radius, otherStartPoint, nextStartPoint, eArc3PDirection3);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam4));
                                 }
-                                otherSecondUnitPoint = unitPoint8;
+                                otherSecondUnitPoint = nextFirstPoint;
                                 thirdSecondUnitPoint = unitPoint;
-                                unitPoint = unitPoint8;
+                                unitPoint = nextFirstPoint;
                             }
                             else if (thirdUnitPoints.Count > 0)
                             {
                                 leadPoint.LeadOutPoint = thirdUnitPoints[0];
                                 leadPoint.LeadOutArcCenterPoint = new UnitPoint(0.0, 0.0);
-                                UnitPoint unitPoint12 = thirdUnitPoints[0];
-                                drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, unitPoint12)));
-                                otherSecondUnitPoint = unitPoint12;
+                                UnitPoint nextEndPoint = thirdUnitPoints[0];
+                                drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, nextEndPoint)));
+                                otherSecondUnitPoint = nextEndPoint;
                                 thirdSecondUnitPoint = unitPoint;
-                                unitPoint = unitPoint12;
+                                unitPoint = nextEndPoint;
                             }
                             text = streamReader.ReadLine();
                         }
@@ -1129,32 +1129,32 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             }
                             leadPoint.LiloPointOnShape = fourthUnitPoints[0];
                             leadPoint.LeadInArcCenterPoint = fourthUnitPoints[1];
-                            UnitPoint unitPoint3 = fourthUnitPoints[0];
-                            UnitPoint unitPoint14 = fourthUnitPoints[1];
+                            UnitPoint thirdFirstPoint = fourthUnitPoints[0];
+                            UnitPoint thirdCenterPoint = fourthUnitPoints[1];
                             UnitPoint thirdStartPoint = fourthUnitPoints[0];
                             UnitPoint otherEndPoint = unitPoint;
                             double circleRadius = PointHelper.Distance(fourthUnitPoints[0], fourthUnitPoints[1], bool0: true);
-                            unitPoint14 = fourthUnitPoints[1];
+                            thirdCenterPoint = fourthUnitPoints[1];
                             thirdStartPoint = unitPoint;
                             otherEndPoint = fourthUnitPoints[0];
                             firstUnitPoint = otherEndPoint;
                             int index3 = text.Length - 1;
-                            string[] array3 = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
-                            if (array3.Length == 2)
+                            string[] arcMoveParts = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
+                            if (arcMoveParts.Length == 2)
                             {
-                                string text4 = array3[0];
-                                index3 = text4.Length - 1;
+                                string arcXyPart = arcMoveParts[0];
+                                index3 = arcXyPart.Length - 1;
                             }
                             CommonEnums.EArc3PDirection eArc3PDirection4 = (text[index3] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                             if (eArc3PDirection4 == CommonEnums.EArc3PDirection.kCCW)
                             {
-                                unitPoint14 = fourthUnitPoints[1];
+                                thirdCenterPoint = fourthUnitPoints[1];
                                 thirdStartPoint = unitPoint;
                                 otherEndPoint = fourthUnitPoints[0];
                             }
-                            if (unitPoint.IsEqual(unitPoint3))
+                            if (unitPoint.IsEqual(thirdFirstPoint))
                             {
-                                CircleParameter shapeParam5 = new(unitPoint14, circleRadius);
+                                CircleParameter shapeParam5 = new(thirdCenterPoint, circleRadius);
                                 IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam5);
                                 otherShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(otherShape);
@@ -1162,7 +1162,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             }
                             else
                             {
-                                CurveParameter thirdCurveParameter = new(unitPoint14, circleRadius, thirdStartPoint, otherEndPoint, eArc3PDirection4);
+                                CurveParameter thirdCurveParameter = new(thirdCenterPoint, circleRadius, thirdStartPoint, otherEndPoint, eArc3PDirection4);
                                 IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, CurveParameter.GetArcParameter(thirdCurveParameter.CenterPoint, thirdCurveParameter.Radius, thirdCurveParameter.StartAngle, thirdCurveParameter.EndAngle, thirdCurveParameter.Direction));
                                 thirdShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(thirdShape);
@@ -1185,54 +1185,54 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             {
                                 leadPoint.LeadOutPoint = move[0];
                                 leadPoint.LeadOutArcCenterPoint = move[1];
-                                UnitPoint unitPoint17 = move[0];
-                                UnitPoint unitPoint18 = move[1];
+                                UnitPoint arcEndPoint = move[0];
+                                UnitPoint arcCenter = move[1];
                                 UnitPoint fourthStartPoint = move[0];
-                                UnitPoint unitPoint20 = unitPoint;
+                                UnitPoint arcNextStartPoint = unitPoint;
                                 double arcRadius = PointHelper.Distance(move[0], move[1], bool0: true);
-                                unitPoint18 = move[1];
+                                arcCenter = move[1];
                                 fourthStartPoint = unitPoint;
-                                unitPoint20 = move[0];
-                                firstUnitPoint = unitPoint20;
+                                arcNextStartPoint = move[0];
+                                firstUnitPoint = arcNextStartPoint;
                                 int index4 = text.Length - 1;
-                                string[] array4 = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
-                                if (array4.Length == 2)
+                                string[] circleMoveParts = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
+                                if (circleMoveParts.Length == 2)
                                 {
-                                    string text5 = array4[0];
-                                    index4 = text5.Length - 1;
+                                    string circleXyPart = circleMoveParts[0];
+                                    index4 = circleXyPart.Length - 1;
                                 }
                                 CommonEnums.EArc3PDirection eArc3PDirection5 = (text[index4] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection5 == CommonEnums.EArc3PDirection.kCCW)
                                 {
-                                    unitPoint18 = move[1];
+                                    arcCenter = move[1];
                                     fourthStartPoint = unitPoint;
-                                    unitPoint20 = move[0];
+                                    arcNextStartPoint = move[0];
                                 }
-                                if (fourthStartPoint.IsEqual(unitPoint20))
+                                if (fourthStartPoint.IsEqual(arcNextStartPoint))
                                 {
-                                    CircleParameter shapeParam6 = new(unitPoint18, arcRadius);
+                                    CircleParameter shapeParam6 = new(arcCenter, arcRadius);
                                     IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam6);
                                     fourthShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                     drawObjects.Add(fourthShape);
                                 }
                                 else
                                 {
-                                    CurveParameter fourthCurveParameter = new(unitPoint18, arcRadius, fourthStartPoint, unitPoint20, eArc3PDirection5);
+                                    CurveParameter fourthCurveParameter = new(arcCenter, arcRadius, fourthStartPoint, arcNextStartPoint, eArc3PDirection5);
                                     IDrawObject drawObject7 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, CurveParameter.GetArcParameter(fourthCurveParameter.CenterPoint, fourthCurveParameter.Radius, fourthCurveParameter.StartAngle, fourthCurveParameter.EndAngle, fourthCurveParameter.Direction));
                                     drawObject7.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                     drawObjects.Add(drawObject7);
                                 }
-                                unitPoint = unitPoint17;
+                                unitPoint = arcEndPoint;
                             }
                             else if (move.Count > 0)
                             {
                                 leadPoint.LeadOutPoint = move[0];
                                 leadPoint.LeadOutArcCenterPoint = new UnitPoint(0.0, 0.0);
-                                UnitPoint unitPoint21 = move[0];
-                                IDrawObject drawObject8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, unitPoint21));
+                                UnitPoint circleEndPoint = move[0];
+                                IDrawObject drawObject8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, circleEndPoint));
                                 drawObject8.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(drawObject8);
-                                unitPoint = unitPoint21;
+                                unitPoint = circleEndPoint;
                             }
                             text = streamReader.ReadLine();
                         }

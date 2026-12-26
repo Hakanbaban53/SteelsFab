@@ -154,9 +154,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             }
             else if (cAngleDatas[index].IsArc)
             {
-                double num4 = cAngleDatas[index].EndAngle - cAngleDatas[index].StartAngle;
+                double reverseSweep = cAngleDatas[index].EndAngle - cAngleDatas[index].StartAngle;
                 cAngleDatas[index].StartAngle = startAngle - 360.0;
-                cAngleDatas[index].EndAngle = startAngle - 360.0 + num4;
+                cAngleDatas[index].EndAngle = startAngle - 360.0 + reverseSweep;
             }
             else
             {
@@ -189,9 +189,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             }
             else if (cAngleDatas[index].IsArc)
             {
-                double num4 = cAngleDatas[index].StartAngle - cAngleDatas[index].EndAngle;
+                double reverseSweep = cAngleDatas[index].StartAngle - cAngleDatas[index].EndAngle;
                 cAngleDatas[index].EndAngle = endAngle - 360.0;
-                cAngleDatas[index].StartAngle = endAngle - 360.0 + num4;
+                cAngleDatas[index].StartAngle = endAngle - 360.0 + reverseSweep;
             }
             else
             {

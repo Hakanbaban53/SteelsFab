@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
 
-                    LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+                    LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
                     LeadHelper.InitializeLeadValidationParameters(camCanvas);
                     await ChangeCuttingDirection(selectedLeadPoint, drawObject, camShape, camCanvas, isInner, unitPoint, hit.BevelType).ConfigureAwait(true);
                 }
@@ -111,7 +111,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
 
-                    LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+                    LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
                     LeadHelper.InitializeLeadValidationParameters(camCanvas);
                     ToggleRemnantLead(remnantLead, remnantTool, camCanvas, unitPoint);
                 }

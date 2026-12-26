@@ -1383,12 +1383,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                 }
-                double num4 = leadInLength / (Math.PI * 2.0 * leadInRadius) * 360.0;
+                double curveSweepAngle = leadInLength / (Math.PI * 2.0 * leadInRadius) * 360.0;
                 UnitPoint leadInArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(num), leadInRadius, bool0: false);
-                double leadInAngle = num - num4 + 180.0;
+                double leadInAngle = num - curveSweepAngle + 180.0;
                 if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    leadInAngle = num + num4 + 180.0;
+                    leadInAngle = num + curveSweepAngle + 180.0;
                 }
                 leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadInArcCenterPoint, leadInRadius, leadInAngle, bool0: true);
                 leadPoint.LeadInArcCenterPoint = leadInArcCenterPoint;
@@ -1508,12 +1508,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     lineAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                 }
-                double num4 = leadOutLength / (Math.PI * 2.0 * leadOutRadius) * 360.0;
+                double curveSweepAngle = leadOutLength / (Math.PI * 2.0 * leadOutRadius) * 360.0;
                 UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, ConversionHelper.DegressToRadians(lineAngle), leadOutRadius, bool0: false);
-                double leadOutAngle = lineAngle + num4 + 180.0;
+                double leadOutAngle = lineAngle + curveSweepAngle + 180.0;
                 if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    leadOutAngle = lineAngle - num4 + 180.0;
+                    leadOutAngle = lineAngle - curveSweepAngle + 180.0;
                 }
                 leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, leadOutRadius, leadOutAngle, bool0: true);
                 leadPoint.LeadOutArcCenterPoint = leadOutArcCenterPoint;

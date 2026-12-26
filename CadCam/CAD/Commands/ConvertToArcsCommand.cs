@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private int convertedCount;
 
-        private int number6;
+        private int totalContourCount;
 
         private static readonly object data = new();
 
@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             drawObjects2 = [];
-            number6 = CountConvertedContours();
+            totalContourCount = CountConvertedContours();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DateTime now = DateTime.Now;
             _ = Task.Factory.StartNew(() =>
@@ -352,7 +352,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     if (HasElapsed(now, progressIntervalMs))
                     {
-                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / number6, uiMessage3, uiMessage);
+                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / totalContourCount, uiMessage3, uiMessage);
                         now = DateTime.Now;
                     }
                     Thread.Sleep(100);

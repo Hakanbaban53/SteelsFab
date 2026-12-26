@@ -701,9 +701,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else
                 {
                     double wrapAngle = lineAngle + 360.0;
-                    for (double num5 = 5.0 - (num % 5.0) + num; num5 < wrapAngle; num5 += 5.0)
+                    for (double ellipseAngleB = 5.0 - (num % 5.0) + num; ellipseAngleB < wrapAngle; ellipseAngleB += 5.0)
                     {
-                        UnitPoint pointOnEllipse2 = EllipseHelper.GetPointOnEllipse(ellipse, num5);
+                        UnitPoint pointOnEllipse2 = EllipseHelper.GetPointOnEllipse(ellipse, ellipseAngleB);
                         list.Add(pointOnEllipse2);
                     }
                     unitPoints.AddRange(list);
@@ -713,9 +713,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else if (lineAngle - num > 90.0)
             {
-                for (double num6 = 5.0 - (num % 5.0) + num; num6 < lineAngle; num6 += 5.0)
+                for (double ellipseAngleC = 5.0 - (num % 5.0) + num; ellipseAngleC < lineAngle; ellipseAngleC += 5.0)
                 {
-                    UnitPoint pointOnEllipse3 = EllipseHelper.GetPointOnEllipse(ellipse, num6);
+                    UnitPoint pointOnEllipse3 = EllipseHelper.GetPointOnEllipse(ellipse, ellipseAngleC);
                     list.Add(pointOnEllipse3);
                 }
                 unitPoints.AddRange(list);
@@ -725,9 +725,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 double wrapEndAngle = num + 360.0;
-                for (double num8 = 5.0 - (lineAngle % 5.0) + lineAngle; num8 < wrapEndAngle; num8 += 5.0)
+                for (double ellipseAngleD = 5.0 - (lineAngle % 5.0) + lineAngle; ellipseAngleD < wrapEndAngle; ellipseAngleD += 5.0)
                 {
-                    UnitPoint pointOnEllipse4 = EllipseHelper.GetPointOnEllipse(ellipse, num8);
+                    UnitPoint pointOnEllipse4 = EllipseHelper.GetPointOnEllipse(ellipse, ellipseAngleD);
                     list.Add(pointOnEllipse4);
                 }
                 unitPoints.AddRange(list);

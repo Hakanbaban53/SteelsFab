@@ -1209,9 +1209,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool IsSameDirection(double value6, double angle)
+        private static bool IsSameDirection(double angleToCompare, double angle)
         {
-            return value6.Round() % 360.0 == angle.Round() % 360.0;
+            return angleToCompare.Round() % 360.0 == angle.Round() % 360.0;
         }
 
         private static List<List<LineTool>> ChainConnectedLines(List<LineTool> firstLines)

@@ -11,8 +11,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the exception with a message.</summary>
-        public LeadException(string string0)
-            : base(string0)
+        public LeadException(string message)
+            : base(message)
         {
         }
 

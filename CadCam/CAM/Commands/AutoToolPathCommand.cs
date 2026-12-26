@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             LeadHelper.SetLeadValidationParameters();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas0, (wPFCamCanvas, sheetInfo, sheetNumber, isLastSheet) =>
             {

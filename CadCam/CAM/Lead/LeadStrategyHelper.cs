@@ -6057,7 +6057,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> otherDrawObjects = [];
             otherDrawObjects = drawingObjectCollectionType switch
             {
-                CommonEnums.DrawingObjectCollectionType.OnlyLines => CuttingOrderHelper.ArrangeLineObjectsAccordingToWiderAngle(bool0: false, drawObjects),
+                CommonEnums.DrawingObjectCollectionType.OnlyLines => CuttingOrderHelper.ArrangeLineObjectsAccordingToWiderAngle(useShapeLines: false, drawObjects),
                 CommonEnums.DrawingObjectCollectionType.OnlyArcs or CommonEnums.DrawingObjectCollectionType.LinesAndArcs => ShapeHelper.HasConvexArc(closeShapeTool, drawObjects)
                                         ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, drawObjects)
                                         : drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs

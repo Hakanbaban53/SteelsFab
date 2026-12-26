@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void ApplyCuttingStrategy(CamCanvas camCanvas)
         {
 
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, sheetNumber, isLastSheet) =>
             {

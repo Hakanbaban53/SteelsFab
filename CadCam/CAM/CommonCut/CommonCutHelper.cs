@@ -68,10 +68,10 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                             {
                                 LineTool lineTool = (LineTool)drawObject;
                                 double num = Utils.CalculatePerimeter(lineTool);
-                                double num2 = num - length;
-                                if (num2 < 0.0)
+                                double remainingExcess = num - length;
+                                if (remainingExcess < 0.0)
                                 {
-                                    length = Math.Abs(num2);
+                                    length = Math.Abs(remainingExcess);
                                     _ = drawObjects.Remove(lineTool);
                                     break;
                                 }
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                 }
                                 else
                                 {
-                                    lineTool.LineParam.EndPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, num2, roundToWhole: false);
+                                    lineTool.LineParam.EndPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, remainingExcess, roundToWhole: false);
                                 }
                                 length = 0.0;
                                 break;

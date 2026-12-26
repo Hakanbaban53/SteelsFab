@@ -126,7 +126,7 @@ namespace SteelsFab.Tests
             BevelLeadPoint source = new() { OriginalSideCloseShape = originalSideShape };
 
             Assert.Same(originalSideShape, new BevelLeadPoint(source).OriginalSideCloseShape);
-            Assert.Same(originalSideShape, new BevelLeadPoint(source, bool0: true).OriginalSideCloseShape);
+            Assert.Same(originalSideShape, new BevelLeadPoint(source, isCopy: true).OriginalSideCloseShape);
         }
 
         /// <summary>Rejects missing drawing objects when checking for microjoints.</summary>

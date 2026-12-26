@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void ClearToolPathOnSheets()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, sheetNumber, isLastSheet) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void ClearToolPath()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
