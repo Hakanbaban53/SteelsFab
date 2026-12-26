@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -15,35 +14,7 @@ namespace SteelsFab.CadCam.Shared.Commands
     internal class DeleteCommand : BaseCommand
     {
 
-        private EventHandler? eventHandler_0;
-
-        public event EventHandler OnManualNestingPartRemoved
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnManualNestingPartRemoved;
 
         public DeleteCommand()
         {
@@ -95,15 +66,11 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            // With an image in the selection nothing is left in the list, so no associated dimension or error is removed.
             if (list.Exists(shape => shape.ObjectType == CommonEnums.EShape.Image))
             {
-                int num;
-                for (num = 0; num < list.Count; num++)
-                {
-                    CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.ImageLayer, list[num]);
-                    list.RemoveAt(num);
-                    num--;
-                }
+                list.ForEach(shape => CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.ImageLayer, shape));
+                list.Clear();
             }
             for (int index = 0; index < list.Count; index++)
             {
@@ -135,32 +102,24 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void DeleteCamSelection()
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas camCanvas = CurrentCanvas as CamCanvas ?? throw new UnreachableException("The current canvas is not a CAM canvas.");
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             List<CompositeDimensionTool> compositeDimensions = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CompositeDimensionTool>()];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             list.ForEach(camShape =>
-            {
-                (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).ToolPath.RemoveAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camShape.UniqueID);
-            });
-            if ((camCanvas ?? throw new UnreachableException("camCanvas has no value.")).ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
+                camCanvas.ToolPath.RemoveAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camShape.UniqueID));
+            if (camCanvas.ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
             {
                 camCanvas.ToolPath.Clear();
             }
-            for (int num = 0; num < compositeDimensions.Count; num++)
-            {
-                CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, compositeDimensions[num]);
-            }
-            for (int index = 0; index < list.Count; index++)
-            {
-                DeleteDimensions(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, list[index]));
-            }
+            compositeDimensions.ForEach(dimension => CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, dimension));
+            list.ForEach(camShape => DeleteDimensions(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, camShape)));
             CurrentCanvas.DataModel.DeleteSelectedObjects();
             if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
             {
                 DeleteDimensions(CurrentCanvas.GetAllDimensionShapes());
             }
-            eventHandler_0?.Invoke(list, EventArgs.Empty);
+            OnManualNestingPartRemoved?.Invoke(list, EventArgs.Empty);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
@@ -172,56 +131,33 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void DeleteErrorsOf(IDrawObject? shape)
+        private void DeleteErrorsOf(IDrawObject shape)
         {
-            if (shape == null)
-            {
-                return;
-            }
-            List<ErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
-            if (list.IsNullOrEmpty())
-            {
-                return;
-            }
-            List<ErrorTool> errors = [.. list.Where(error => error.ErrorParam.ShapesToCheckError.Exists(drawObject => drawObject == shape))];
-            if (!errors.IsNullOrEmpty())
-            {
-                CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, errors);
-            }
+            DeleteFromBackground<ErrorTool>(error => error.ErrorParam.ShapesToCheckError.Exists(drawObject => drawObject == shape));
         }
 
-        private void DeleteContourErrorsOf(IDrawObject? shape)
+        private void DeleteContourErrorsOf(IDrawObject shape)
         {
-            if (shape == null)
-            {
-                return;
-            }
-            List<ContourErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()];
-            if (list.IsNullOrEmpty())
-            {
-                return;
-            }
-            List<ContourErrorTool> contourErrors = [.. list.Where(error => error.ErrorParameter.ErrorDrawingObjects.Exists(drawObject => drawObject == shape || drawObject.ShapeParam.OriginalDrawing == shape))];
-            if (!contourErrors.IsNullOrEmpty())
-            {
-                CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, contourErrors);
-            }
+            DeleteFromBackground<ContourErrorTool>(error => error.ErrorParameter.ErrorDrawingObjects.Exists(
+                drawObject => drawObject == shape || drawObject.ShapeParam.OriginalDrawing == shape));
         }
 
         private void DeleteAllErrorsIfEmpty()
         {
             if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
             {
-                List<ErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
-                if (!list.IsNullOrEmpty())
-                {
-                    CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
-                }
-                List<ContourErrorTool> contourErrors = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()];
-                if (!contourErrors.IsNullOrEmpty())
-                {
-                    CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, contourErrors);
-                }
+                DeleteFromBackground<ErrorTool>(_ => true);
+                DeleteFromBackground<ContourErrorTool>(_ => true);
+            }
+        }
+
+        private void DeleteFromBackground<T>(Func<T, bool> matches)
+            where T : IDrawObject
+        {
+            List<T> found = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<T>().Where(matches)];
+            if (!found.IsNullOrEmpty())
+            {
+                CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, found);
             }
         }
 
