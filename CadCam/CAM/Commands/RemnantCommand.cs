@@ -225,7 +225,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             sheetCanvas.ToolPath = sheet.ToolPath;
             RemoveCanvasRemnants();
             sheet.DeleteAllRemnant();
-            mainCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+            mainCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
         }
 
         private void RemoveCanvasRemnants()

@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             set
             {
                 _canUndo = value;
-                Method3("CanUndo");
+                OnPropertyChanged(nameof(CanUndo));
             }
         }
 
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             set
             {
                 _canRedo = value;
-                Method3("CanRedo");
+                OnPropertyChanged(nameof(CanRedo));
             }
         }
 
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public UndoRedoBuffer()
         {
-            Method2();
+            UpdateAvailability();
         }
 
         public void Clear()
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _undoBuffer = [];
             _redoBuffer = [];
             GeometryRevision++;
-            Method2();
+            UpdateAvailability();
         }
 
         public void EnableCapture()
@@ -85,58 +85,58 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             CanCapture = true;
         }
 
-        public void AddCommand(IUndoRedoBase? iundoRedoBase0)
+        public void AddCommand(IUndoRedoBase? command)
         {
-            if (CanCapture && iundoRedoBase0 != null)
+            if (CanCapture && command != null)
             {
                 if (IsCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase0);
+                    _commandBunchBuffer.Add(command);
                 }
                 else
                 {
-                    _undoBuffer.Add(iundoRedoBase0);
+                    _undoBuffer.Add(command);
                     _redoBuffer = [];
-                    Method2();
+                    UpdateAvailability();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase0);
+                RecordGeometryChange(command);
             }
         }
 
-        public void AddRedoCommand(IUndoRedoBase iundoRedoBase0)
+        public void AddRedoCommand(IUndoRedoBase command)
         {
-            if (CanCapture && iundoRedoBase0 != null)
+            if (CanCapture && command != null)
             {
                 if (IsCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase0);
+                    _commandBunchBuffer.Add(command);
                 }
                 else
                 {
-                    _redoBuffer.Add(iundoRedoBase0);
-                    Method2();
+                    _redoBuffer.Add(command);
+                    UpdateAvailability();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase0);
+                RecordGeometryChange(command);
             }
         }
 
-        public void AddUndoCommand(IUndoRedoBase iundoRedoBase0)
+        public void AddUndoCommand(IUndoRedoBase command)
         {
-            if (CanCapture && iundoRedoBase0 != null)
+            if (CanCapture && command != null)
             {
                 if (IsCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase0);
+                    _commandBunchBuffer.Add(command);
                 }
                 else
                 {
-                    _undoBuffer.Add(iundoRedoBase0);
-                    Method2();
+                    _undoBuffer.Add(command);
+                    UpdateAvailability();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase0);
+                RecordGeometryChange(command);
             }
         }
 
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
             destination.Add(command);
             source.RemoveAt(source.Count - 1);
-            Method2();
+            UpdateAvailability();
             Dirty = true;
             RecordGeometryChange(command);
             return true;
@@ -188,56 +188,56 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return undoRedoBases;
         }
 
-        public bool DoUndo(ICanvas icanvas0)
+        public bool DoUndo(ICanvas canvas)
         {
             if (_undoBuffer.Count == 0)
             {
                 return false;
             }
-            bool bool_0 = false;
+            bool isApplied = false;
             IUndoRedoBase command = _undoBuffer[^1];
-            Method0(() =>
+            Replay(() =>
             {
-                bool_0 = command.DoUndo(icanvas0);
+                isApplied = command.DoUndo(canvas);
                 _undoBuffer.RemoveAt(_undoBuffer.Count - 1);
                 _redoBuffer.Add(command);
             });
-            if (bool_0)
+            if (isApplied)
             {
                 RecordGeometryChange(command);
             }
 
-            return bool_0;
+            return isApplied;
         }
 
-        public bool DoRedo(ICanvas icanvas0)
+        public bool DoRedo(ICanvas canvas)
         {
             if (_redoBuffer.Count == 0)
             {
                 return false;
             }
-            bool bool_0 = false;
+            bool isApplied = false;
             IUndoRedoBase command = _redoBuffer[^1];
-            Method0(() =>
+            Replay(() =>
             {
-                bool_0 = command.DoRedo(icanvas0);
+                isApplied = command.DoRedo(canvas);
                 _redoBuffer.RemoveAt(_redoBuffer.Count - 1);
                 _undoBuffer.Add(command);
             });
-            if (bool_0)
+            if (isApplied)
             {
                 RecordGeometryChange(command);
             }
 
-            return bool_0;
+            return isApplied;
         }
 
-        private void Method0(Action action_0)
+        private void Replay(Action replay)
         {
             CanCapture = false;
-            action_0();
+            replay();
             CanCapture = true;
-            Method2();
+            UpdateAvailability();
             Dirty = true;
         }
 
@@ -255,11 +255,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             if (CanCapture && IsCommandBunchStarted)
             {
                 IsCommandBunchStarted = false;
-                Method_1();
+                ResetCommandBunch();
             }
         }
 
-        public void CompleteCommandBunch(bool bool0 = false)
+        public void CompleteCommandBunch(bool reverse = false)
         {
             if (!CanCapture)
             {
@@ -268,40 +268,40 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             IsCommandBunchStarted = false;
             if (_commandBunchBuffer.Count > 0)
             {
-                if (bool0)
+                if (reverse)
                 {
                     _commandBunchBuffer.Reverse();
                 }
                 AddCommand(new UndoRedoBunch(_commandBunchBuffer));
-                Method_1();
+                ResetCommandBunch();
             }
         }
 
-        private void Method_1()
+        private void ResetCommandBunch()
         {
             _commandBunchBuffer = [];
         }
 
-        public void ExecuteUnnotifiable(Action action0)
+        public void ExecuteUnnotifiable(Action action)
         {
-            ArgumentNullException.ThrowIfNull(action0);
+            ArgumentNullException.ThrowIfNull(action);
             lock (syncObj)
             {
                 CanCapture = false;
-                action0();
+                action();
                 CanCapture = true;
             }
         }
 
-        private void Method2()
+        private void UpdateAvailability()
         {
             CanUndo = _undoBuffer.Count > 0;
             CanRedo = _redoBuffer.Count > 0;
         }
 
-        private void Method3(string string_0)
+        private void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         private void RecordGeometryChange(IUndoRedoBase command)

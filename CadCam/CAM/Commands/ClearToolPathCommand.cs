@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     });
                 }
                 wPFCamCanvas.ToolPath.Clear();
-                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -67,7 +67,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
                 });
                 wPFCamCanvas.ToolPath.Clear();
-                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
             });
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
     }
