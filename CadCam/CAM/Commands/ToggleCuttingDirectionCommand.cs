@@ -424,7 +424,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             int childLeadPointIndex = selectedLeadPoint.ChildLeadPointIndex;
             LeadPoint childLeadPoint = selectedLeadPoint.ChildLeadPoint ?? throw new LeadPointFailedException();
-            CloseShapeTool originalSide = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, bool0: true) ?? throw new UnreachableException("OriginalSideCloseShape has no value.");
+            CloseShapeTool originalSide = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, includeBevels: true) ?? throw new UnreachableException("OriginalSideCloseShape has no value.");
             bool hasMicroJoint = MicroJointHelper.HasMicroJoint(originalSide);
             bool hasCommonCut = CommonCutHelper.HasCommonCut(originalSide);
             List<IDrawObject> shapes = [];

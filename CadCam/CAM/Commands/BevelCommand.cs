@@ -336,7 +336,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void ApplyBevelToContour(CAMShapeTool camShape, IBevel bevel)
         {
             _ = Configuration.GetConfiguration();
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), includeBevels: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -351,7 +351,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             changed = false;
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject, bool0: true);
+                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject, includeBevels: true);
                 drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -377,7 +377,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (CloseShapeTool closedShapeInnerObject2 in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject2, bool0: true);
+                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject2, includeBevels: true);
                 drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;

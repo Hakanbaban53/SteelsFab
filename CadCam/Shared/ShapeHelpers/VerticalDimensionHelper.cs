@@ -20,10 +20,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint p2 = new(dimensionReferencePoint.X, secondUnitPoint.Y);
             LineTool lineTool = LineTool.GetLine(new LineParameter(p, p2));
             double offsetBy = Math.Abs(dimensionLocationPoint.X - dimensionLocationPoint.X);
-            double value6 = CommonDimensionHelper.GetMousePointDirection((LineTool)lineTool.Clone(), dimensionLocationPoint) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0);
-            double num3 = ConversionHelper.DegressToRadians(value6);
-            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(dimensionReferencePoint, dimensionLocationPoint, num3, offsetBy, dimensionType0);
-            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(secondUnitPoint, dimensionLocationPoint, num3, offsetBy, dimensionType0);
+            double directionDegrees = CommonDimensionHelper.GetMousePointDirection((LineTool)lineTool.Clone(), dimensionLocationPoint) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0);
+            double directionRadians = ConversionHelper.DegressToRadians(directionDegrees);
+            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(dimensionReferencePoint, dimensionLocationPoint, directionRadians, offsetBy, dimensionType0);
+            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(secondUnitPoint, dimensionLocationPoint, directionRadians, offsetBy, dimensionType0);
             ConnectingLineDetails connectingLine = CommonDimensionHelper.GetConnectingLine(dimensionLine.LineParam.EndPoint, dimensionLine2.LineParam.EndPoint);
             double angle2 = (lineTool.LineParam.Angle + 180.0) % 360.0;
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(dimensionLine.LineParam.EndPoint, angle2, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
@@ -51,37 +51,37 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 brokenConnectingLine2.LineParam.Length = connectingLineMinLength;
                 arrowLine3.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
                 arrowLine4.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
-                double num2 = 0.0;
+                double textRotation = 0.0;
                 if (brokenConnectingLine.LineParam.Angle is not 0.0 and not 180.0)
                 {
                     if (brokenConnectingLine.LineParam.Angle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
                         if (brokenConnectingLine.LineParam.Angle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
-                            num2 = 180.0;
+                            textRotation = 180.0;
                         }
                     }
                     else
                     {
-                        num2 = 0.0;
+                        textRotation = 0.0;
                     }
                 }
                 else
                 {
-                    num2 = 90.0;
+                    textRotation = 90.0;
                 }
-                UnitPoint p3 = HitUtil.LineEndpoint(brokenConnectingLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(num2), dimensionTextGuideLineLength, isRounded: false);
+                UnitPoint p3 = HitUtil.LineEndpoint(brokenConnectingLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTextGuideLineLength, isRounded: false);
                 LineParameter lineParameter = new(brokenConnectingLine.LineParam.EndPoint, p3);
                 LineTool line = LineTool.GetLine(lineParameter);
-                if (num2 == 0.0)
+                if (textRotation == 0.0)
                 {
                     unitPoint = new UnitPoint(line.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
-                else if (num2 == 180.0)
+                else if (textRotation == 180.0)
                 {
                     unitPoint = new UnitPoint(line.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
-                else if (num2 == 90.0)
+                else if (textRotation == 90.0)
                 {
                     unitPoint = new UnitPoint(line.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
                 }

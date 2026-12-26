@@ -30,13 +30,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _lstUndoRedoCommands.Add(iundoRedoBase0);
         }
 
-        public void InsertUndoRedoCommand(int int0, IUndoRedoBase iundoRedoBase0)
+        public void InsertUndoRedoCommand(int index, IUndoRedoBase iundoRedoBase0)
         {
-            if (int0 >= 0)
+            if (index >= 0)
             {
-                if (_lstUndoRedoCommands.Count > int0)
+                if (_lstUndoRedoCommands.Count > index)
                 {
-                    _lstUndoRedoCommands.Insert(int0, iundoRedoBase0);
+                    _lstUndoRedoCommands.Insert(index, iundoRedoBase0);
                 }
                 else
                 {
@@ -50,29 +50,29 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _lstUndoRedoCommands.Reverse();
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
-            bool flag9 = true;
+            bool isSuccessful = true;
             _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                flag9 = undoRedoBase.DoUndo(canvas) && flag9;
+                isSuccessful = undoRedoBase.DoUndo(canvas) && isSuccessful;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
             _lstUndoRedoCommands.Reverse();
-            return flag9;
+            return isSuccessful;
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            bool flag9 = true;
+            bool isSuccessful = true;
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                flag9 = undoRedoBase.DoRedo(canvas) && flag9;
+                isSuccessful = undoRedoBase.DoRedo(canvas) && isSuccessful;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
-            return flag9;
+            return isSuccessful;
         }
 
         public List<IUndoRedoBase> GetMarkingCommands()

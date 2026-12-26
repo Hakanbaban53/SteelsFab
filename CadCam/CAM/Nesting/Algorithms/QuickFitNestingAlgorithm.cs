@@ -1093,7 +1093,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             offsetRotations.Clear();
             foreach (CAMShapeTool item in camShapes)
             {
-                CAMShapeTool camShape5 = ShapeOffsetHelper.OffsetCamShape((CAMShapeTool)item.Clone(), offsetBy, out bool _, bool1: true);
+                CAMShapeTool camShape5 = ShapeOffsetHelper.OffsetCamShape((CAMShapeTool)item.Clone(), offsetBy, out bool _, allowInnerCountChange: true);
                 List<CAMShapeTool> list = NestingHelper.CreateRotations(camShape5);
                 list.ForEach(camShape6 =>
                 {

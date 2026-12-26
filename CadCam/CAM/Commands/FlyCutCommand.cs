@@ -176,7 +176,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     int nextIndex = ShapeHelper.GetNextIndex(i, edges.Count);
                     LineTool current = (LineTool)edges[i];
                     LineTool next = (LineTool)edges[nextIndex];
-                    bool isConnected = ShapeHelper.IsObjectsConnected(current, next, bool0: false, bool1: true);
+                    bool isConnected = ShapeHelper.IsObjectsConnected(current, next, useFirstStart: false, useSecondStart: true);
                     int following = i + 1;
                     List<IDrawObject> run = [];
                     while (isConnected && current.LineParam.Angle.EqualsInPrecision(next.LineParam.Angle, 0.1))
@@ -187,7 +187,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (following < edges.Count)
                         {
                             next = (LineTool)edges[following];
-                            if (!(isConnected = ShapeHelper.IsObjectsConnected(current, next, bool0: false, bool1: true)))
+                            if (!(isConnected = ShapeHelper.IsObjectsConnected(current, next, useFirstStart: false, useSecondStart: true)))
                             {
                                 run.Add(current);
                                 i = following - 1;

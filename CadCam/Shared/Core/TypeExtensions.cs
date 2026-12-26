@@ -466,7 +466,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                ShapeHelper.ConvertCurveToArc(drawObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(drawObjects, keepIds: true);
                 ArgumentNullException.ThrowIfNull(drawObjects);
                 for (int i = 0; i < drawObjects.Count; i++)
                 {

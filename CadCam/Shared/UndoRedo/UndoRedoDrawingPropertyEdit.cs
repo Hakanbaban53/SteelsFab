@@ -20,10 +20,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(3)]
         private readonly List<string> _shapeIdList;
 
-        public UndoRedoDrawingPropertyEdit(List<string> shapeIdList, List<IShapeParameter> list1, List<IShapeParameter> list2)
+        public UndoRedoDrawingPropertyEdit(List<string> shapeIdList, List<IShapeParameter> oldParameters, List<IShapeParameter> newParameters)
         {
-            _oldShapeParam = list1;
-            _newShapeParam = list2;
+            _oldShapeParam = oldParameters;
+            _newShapeParam = newParameters;
             _shapeIdList = shapeIdList;
             ParameterPairs = [];
             for (int i = 0; i < _shapeIdList.Count; i++)

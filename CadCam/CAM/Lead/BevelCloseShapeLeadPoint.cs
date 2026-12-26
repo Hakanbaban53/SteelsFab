@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 OriginalDrawObject = closeShapeTool;
                 if (!flag)
                 {
-                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 }
                 else
                 {
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (DrawObjects != null && DrawObjects.Count != 0)
             {
                 OriginalDrawObject = closeShapeTool;
-                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 DrawObjects = StartShapesAtPoint(hitWidth, ref mousePoint, ref needsCAxisSplit);
                 updateLeadPointInput0.MousePoint = mousePoint;
                 updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, nestedShapes, needsCAxisSplit);
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (DrawObjects != null && DrawObjects.Count != 0)
             {
                 OriginalDrawObject = closeShapeTool;
-                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+                DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 DrawObjects = StartShapesAtPoint(0.0, ref mousePoint, ref needsCAxisSplit);
                 updateLeadPointInput0.MousePoint = mousePoint;
                 updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, nestedShapes, needsCAxisSplit);

@@ -93,8 +93,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                             CamCanvas? wPFCamCanvas3 = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> item in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text6 = item.Key;
-                                CAMShapeTool? camShape = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(text6, StringComparison.Ordinal));
+                                string camShapeId = item.Key;
+                                CAMShapeTool? camShape = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(camShapeId, StringComparison.Ordinal));
                                 if (camShape == null)
                                 {
                                     continue;
@@ -149,15 +149,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas2 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item2 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> markedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text7 = item2.Key;
-                                CAMShapeTool? otherCamShape = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(text7, StringComparison.Ordinal));
+                                string markedShapeId = markedEntry.Key;
+                                CAMShapeTool? otherCamShape = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(markedShapeId, StringComparison.Ordinal));
                                 if (otherCamShape == null)
                                 {
                                     continue;
                                 }
-                                List<MappedData> otherMappedDatas = item2.Value;
+                                List<MappedData> otherMappedDatas = markedEntry.Value;
                                 if (otherMappedDatas == null)
                                 {
                                     continue;
@@ -184,11 +184,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                         if (((CommonCanvas)canvas).CurrentApplicationMode == CommonEnums.EApplicationMode.CAM)
                         {
                             CamCanvas? wPFCamCanvas4 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item3 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> otherMarkedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text8 = item3.Key;
-                                List<MappedData> thirdMappedDatas = item3.Value;
-                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(text8, StringComparison.Ordinal));
+                                string otherShapeId = otherMarkedEntry.Key;
+                                List<MappedData> thirdMappedDatas = otherMarkedEntry.Value;
+                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(otherShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool2 == null)
                                 {
                                     continue;
@@ -246,11 +246,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item5 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> thirdMarkedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text9 = item5.Key;
-                                List<MappedData> value = item5.Value;
-                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(text9, StringComparison.Ordinal));
+                                string thirdShapeId = thirdMarkedEntry.Key;
+                                List<MappedData> value = thirdMarkedEntry.Value;
+                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(thirdShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool == null)
                                 {
                                     continue;
@@ -312,8 +312,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                             CamCanvas? wPFCamCanvas3 = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> item in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text6 = item.Key;
-                                CAMShapeTool? cAMShapeTool3 = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(camShape => camShape.UniqueID.Equals(text6, StringComparison.Ordinal));
+                                string camShapeId = item.Key;
+                                CAMShapeTool? cAMShapeTool3 = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(camShape => camShape.UniqueID.Equals(camShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool3 == null)
                                 {
                                     continue;
@@ -350,17 +350,17 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas2 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item3 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> markedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text7 = item3.Key;
-                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(camShape5 => camShape5.UniqueID.Equals(text7, StringComparison.Ordinal));
+                                string markedShapeId = markedEntry.Key;
+                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(camShape5 => camShape5.UniqueID.Equals(markedShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool2 == null)
                                 {
                                     continue;
                                 }
-                                IEnumerable<CloseShapeTool> collection = item3.Value.Select(mappedData => mappedData.MarkedCloseShape);
+                                IEnumerable<CloseShapeTool> collection = markedEntry.Value.Select(mappedData => mappedData.MarkedCloseShape);
                                 cAMShapeTool2.CAMShapeParam.OpenShapes.AddRange(collection);
-                                foreach (MappedData thirdMappedData in item3.Value)
+                                foreach (MappedData thirdMappedData in markedEntry.Value)
                                 {
                                     foreach (CloseShapeTool closedShapeInnerObject2 in cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects)
                                     {
@@ -394,11 +394,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas4 = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item6 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> otherMarkedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text8 = item6.Key;
-                                List<MappedData> mappedDatas = item6.Value;
-                                CAMShapeTool? cAMShapeTool4 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(camShape6 => camShape6.UniqueID.Equals(text8, StringComparison.Ordinal));
+                                string otherShapeId = otherMarkedEntry.Key;
+                                List<MappedData> mappedDatas = otherMarkedEntry.Value;
+                                CAMShapeTool? cAMShapeTool4 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(camShape6 => camShape6.UniqueID.Equals(otherShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool4 == null)
                                 {
                                     continue;
@@ -444,23 +444,23 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                                 break;
                             }
                             CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-                            foreach (KeyValuePair<string, List<MappedData>> item7 in RequireCamShapeAndMarkedShapesMapping())
+                            foreach (KeyValuePair<string, List<MappedData>> thirdMarkedEntry in RequireCamShapeAndMarkedShapesMapping())
                             {
-                                string text9 = item7.Key;
-                                List<MappedData> value = item7.Value;
-                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(camShape7 => camShape7.UniqueID.Equals(text9, StringComparison.Ordinal));
+                                string thirdShapeId = thirdMarkedEntry.Key;
+                                List<MappedData> value = thirdMarkedEntry.Value;
+                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(camShape7 => camShape7.UniqueID.Equals(thirdShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool == null)
                                 {
                                     continue;
                                 }
-                                foreach (MappedData item8 in value)
+                                foreach (MappedData markedData in value)
                                 {
-                                    cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(item8.CrossMarkedCloseShape);
+                                    cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(markedData.CrossMarkedCloseShape);
                                     foreach (CloseShapeTool closedShapeInnerObject3 in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                                     {
-                                        if (closedShapeInnerObject3.Id.Equals(item8.ParentCloseShapeId, StringComparison.Ordinal))
+                                        if (closedShapeInnerObject3.Id.Equals(markedData.ParentCloseShapeId, StringComparison.Ordinal))
                                         {
-                                            closedShapeInnerObject3.CloseShapeParam.RequireMarkingMappingShapes().AddRange(item8.CrossMarkedCloseShape);
+                                            closedShapeInnerObject3.CloseShapeParam.RequireMarkingMappingShapes().AddRange(markedData.CrossMarkedCloseShape);
                                             _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closedShapeInnerObject3);
                                             break;
                                         }

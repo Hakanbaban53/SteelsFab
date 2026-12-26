@@ -10,7 +10,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double double0, double double1) : IUndoRedoBase
+    internal class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double oldValue, double newValue) : IUndoRedoBase
     {
         [ProtoMember(1)]
         [LegacyName("_marginType")]
@@ -18,11 +18,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         [ProtoMember(2)]
         [LegacyName("_oldMarginValue")]
-        private double OldMarginValue { get; set; } = double0;
+        private double OldMarginValue { get; set; } = oldValue;
 
         [ProtoMember(3)]
         [LegacyName("_newMarginValue")]
-        private double NewMarginValue { get; set; } = double1;
+        private double NewMarginValue { get; set; } = newValue;
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)
         {

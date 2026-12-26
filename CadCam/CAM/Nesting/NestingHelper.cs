@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
                 return list;
             }
             CloseShapeTool fixedOutline = offsetShape.CAMShapeParam.RequireClosedShapeOuterLayer();
-            CloseShapeTool? moving = ShapeOffsetHelper.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)second.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), canResolveLoop: false) as CloseShapeTool;
+            CloseShapeTool? moving = ShapeOffsetHelper.CloseShapeOffsetTestAlgo(num, offsetInside: false, (CloseShapeTool)second.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), canResolveLoop: false) as CloseShapeTool;
             UnitPoint unitPoint = new(0.0 - (moving ?? throw new UnreachableException("moving has no value.")).CurrentLocation.Left, 0.0 - moving.CurrentLocation.Height);
             moving.Move(unitPoint);
             moving.DistanceOffset = distanceOffset;

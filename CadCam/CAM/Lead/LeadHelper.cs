@@ -5003,7 +5003,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     drawObjects.Add(drawObjects7.CloneWithSameId());
                 });
-                secondDrawObjects = ShapeHelper.ChainSegmentGroups(firstDrawObjects, secondDrawObjects, flag9: false, flag10: true, CommonConstants.MeetTolerance);
+                secondDrawObjects = ShapeHelper.ChainSegmentGroups(firstDrawObjects, secondDrawObjects, useFirstStart: false, useSecondStart: true, CommonConstants.MeetTolerance);
                 if (secondDrawObjects != null && secondDrawObjects.Count != 0)
                 {
                     if (secondDrawObjects.Count == drawObjects.Count)

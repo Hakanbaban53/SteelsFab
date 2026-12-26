@@ -698,8 +698,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item, firstDrawObjects, flag9: false);
-                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(item, firstDrawObjects, flag9: false);
+                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item, firstDrawObjects, skipLoops: false);
+                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(item, firstDrawObjects, skipLoops: false);
                 if (drawObject != null && nextNonLoopShape != null && drawObject.ShapeParam.Bevel != null && nextNonLoopShape.ShapeParam.Bevel != null)
                 {
                     if (item.ObjectType == CommonEnums.EShape.Line)
@@ -1586,7 +1586,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 return null;
             }
             List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
             if (startAtFirstEdge)
             {
                 int num = otherDrawObjects.FindIndex(drawObject3 => drawObject3.FamilyId == drawObjects.First().FamilyId);
@@ -1673,7 +1673,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     if (firstDrawObject != null)
                     {
                         int matchIndex = -1;
-                        matchIndex = (!ShapeHelper.IsObjectsConnected(firstDrawObject, otherDrawObject, bool0: true)) ? ShapeHelper.GetNextIndex(connectedIndex, otherDrawObjects.Count) : connectedIndex;
+                        matchIndex = (!ShapeHelper.IsObjectsConnected(firstDrawObject, otherDrawObject, fromStart: true)) ? ShapeHelper.GetNextIndex(connectedIndex, otherDrawObjects.Count) : connectedIndex;
                         if (matchIndex >= 0)
                         {
                             otherDrawObjects.Insert(matchIndex, otherDrawObject);
@@ -1724,7 +1724,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 return null;
             }
             List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
             if (startAtFirstEdge)
             {
                 IDrawObject? otherDrawObject = null;
@@ -1878,7 +1878,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 List<CloseShapeTool> list = [item];
                 return list;
             }
-            ShapeHelper.ConvertArcToCurve(drawObjects, bool0: true);
+            ShapeHelper.ConvertArcToCurve(drawObjects, keepIds: true);
             ShapeHelper.ArrangeShapesInStartEndFormat(ref drawObjects);
             List<CloseShapeTool> closeShapes = [];
             List<List<IDrawObject>> otherDrawObjects = [];
@@ -1912,7 +1912,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     }
                     IDrawObject drawObject2 = fourthDrawObjects[j];
                     IDrawObject secondDrawObject = fourthDrawObjects[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, bool0: false, bool1: true))
+                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, useFirstStart: false, useSecondStart: true))
                     {
                         List<IDrawObject> tailEdges = [.. fourthDrawObjects.Skip(nextIndex)];
                         tailEdges.ForEach(tailEdge =>
@@ -2019,7 +2019,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     }
                     IDrawObject firstDrawObject = thirdDrawObjects[index];
                     IDrawObject secondDrawObject = thirdDrawObjects[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))
+                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: false, useSecondStart: true))
                     {
                         List<IDrawObject> fourthDrawObjects = [.. thirdDrawObjects.Skip(nextIndex)];
                         fourthDrawObjects.ForEach(matchedEdge =>

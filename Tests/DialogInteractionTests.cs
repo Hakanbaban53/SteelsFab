@@ -705,7 +705,7 @@ namespace SteelsFab.Tests
                 List<IDrawObject>? geometry = PartTransferGeometry.ExpandMarkingText(drawing.ExpandInsertsForTransfer(), out int annotations);
                 Assert.Equal(2, annotations);
                 Assert.Equal(textPoints, label.TextParam.lstShapePolyLines.SelectMany(outline => outline.ShapeParam.Points));
-                List<IDrawObject> vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry!, bool0: false);
+                List<IDrawObject> vectorGeometry = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry!, convertFullEllipses: false);
                 PartTransferGeometry? validation = PartTransferGeometry.Check(vectorGeometry);
                 CAMShapeTool part = new(vectorGeometry);
                 Assert.NotNull(validation);

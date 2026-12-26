@@ -611,8 +611,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<NodeEdit> nodes = [];
             foreach (IDrawObject drawing in drawingObjects)
             {
-                if (drawing != null && (ShapeHelper.IsObjectConnected(point, drawing, bool0: false)
-                    || ShapeHelper.IsObjectConnected(point, drawing, bool0: true))
+                if (drawing != null && (ShapeHelper.IsObjectConnected(point, drawing, atStart: false)
+                    || ShapeHelper.IsObjectConnected(point, drawing, atStart: true))
                     && drawing.GetEditPoint(CurrentCanvas, point) >= 0)
                 {
                     nodes.Add(CaptureNode(drawing));

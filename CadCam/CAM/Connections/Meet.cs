@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Connections
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
             List<IDrawObject> drawObjects7 = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(drawObjects7, bool0: true);
+            ShapeHelper.ConvertArcToCurve(drawObjects7, keepIds: true);
             drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
             UnitPoint midpoint = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             List<IDrawObject>? thirdDrawObjects = MeetLines(drawObjects, connectionLine1, connectionLine2, shapeData);
                             if (thirdDrawObjects != null)
                             {
-                                ShapeHelper.ConvertCurveToArc(thirdDrawObjects, bool0: true);
+                                ShapeHelper.ConvertCurveToArc(thirdDrawObjects, keepIds: true);
                                 return CloseShapeTool.CreateCloseShapeFromShapes(thirdDrawObjects, isSilent: false)
                                     ?? throw new InvalidOperationException("A met contour must contain drawing objects.");
                             }
@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             List<IDrawObject>? fourthDrawObjects = MeetLines(otherDrawObjects, connectionLine1, connectionLine2, shapeData);
                             if (fourthDrawObjects != null)
                             {
-                                ShapeHelper.ConvertCurveToArc(fourthDrawObjects, bool0: true);
+                                ShapeHelper.ConvertCurveToArc(fourthDrawObjects, keepIds: true);
                                 return CloseShapeTool.CreateCloseShapeFromShapes(fourthDrawObjects, isSilent: false)
                                     ?? throw new InvalidOperationException("A met contour must contain drawing objects.");
                             }

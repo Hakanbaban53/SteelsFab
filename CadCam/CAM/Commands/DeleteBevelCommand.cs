@@ -271,7 +271,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (useCopy)
             {
-                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
+                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (useCopy)
             {
-                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
+                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -764,7 +764,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag;
                 if (flag = LoopHelper.HasLoops(camShape.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
-                    ShapeHelper.ConvertArcToCurve(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
+                    ShapeHelper.ConvertArcToCurve(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, keepIds: true);
                     _ = LoopHelper.DeleteLoopsAutomatic(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 }
                 GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), CurrentCanvas.ConfigurationSettings.CuttingOffset);
@@ -776,11 +776,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                 where cAMShapeTool.UniqueID != camShape.UniqueID
                                                 select cAMShapeTool];
                     CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(collection);
                     _ = LoopHelper.CreateLoopsAutomatic(closedShapeOuterLayer, loopSetting, ids);
-                    ShapeHelper.ConvertCurveToArc(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, bool0: true);
+                    ShapeHelper.ConvertCurveToArc(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, keepIds: true);
                 }
             }
             camShape.UpdateMeasurementsAndLocation();

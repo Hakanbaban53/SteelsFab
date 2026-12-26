@@ -119,10 +119,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CloseShapeTool> closeShapes = [];
             mLastCutCloseShapes.ForEach(closeShape =>
             {
-                closeShapes.Add(ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true));
+                closeShapes.Add(ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true));
             });
             List<CloseShapeTool> otherMLastCutCloseShapes = [];
-            otherMLastCutCloseShapes = ShapeHelper.ChainContours(closeShapes, otherMLastCutCloseShapes, flag9: false, flag10: true, CommonConstants.MeetTolerance);
+            otherMLastCutCloseShapes = ShapeHelper.ChainContours(closeShapes, otherMLastCutCloseShapes, useFirstStart: false, useSecondStart: true, CommonConstants.MeetTolerance);
             if (otherMLastCutCloseShapes != null && otherMLastCutCloseShapes.Count != 0)
             {
                 if (otherMLastCutCloseShapes.Count == mLastCutCloseShapes.Count)

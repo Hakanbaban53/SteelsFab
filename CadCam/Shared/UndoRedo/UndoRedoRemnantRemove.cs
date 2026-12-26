@@ -6,13 +6,13 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoRemnantRemove(RemnantTool remnantTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
+    internal class UndoRedoRemnantRemove(RemnantTool remnantTool0, int remnantIndex) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly RemnantTool _RemnantTool = remnantTool0;
 
         [ProtoMember(2)]
-        private readonly int _RemnantIndex = int0;
+        private readonly int _RemnantIndex = remnantIndex;
 
         public bool DoUndo(ICanvas canvas)
         {

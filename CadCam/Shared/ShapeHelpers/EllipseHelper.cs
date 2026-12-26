@@ -56,10 +56,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> drawObjects, double length, UnitPoint unitPoint, double double1)
+        public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> drawObjects, double length, UnitPoint unitPoint, double polylineAngle)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(double1), length, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(polylineAngle), length, roundToWhole: false);
             LineParameter radialSegment = new(unitPoint, p);
             foreach (IDrawObject segment in drawObjects)
             {

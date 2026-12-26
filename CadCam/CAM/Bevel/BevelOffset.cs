@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             IsBottomBevelProper = false;
             if (closeShape.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.ShapeParam.Bevel != null))
             {
-                CloseShapeTool original = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
+                CloseShapeTool original = ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true);
                 List<IDrawObject> originalEdges = original.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? originalTop = original.TopBevelCloseShape;
                 CloseShapeTool? originalBottom = original.BottomBevelCloseShape;
@@ -574,20 +574,20 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static void PrepareForOffset(CloseShapeTool closeShape)
         {
             CommonEnums.EArc3PDirection direction = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, direction, bool0: true);
+            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, direction, keepIds: true);
             if (ordered != null)
             {
                 closeShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShape.CloseShapeParam.DrawingObjects.AddRange([.. ordered]);
             }
             _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(closeShape);
-            ordered = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, direction, bool0: true);
+            ordered = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, direction, keepIds: true);
             if (ordered != null)
             {
                 closeShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShape.CloseShapeParam.DrawingObjects.AddRange([.. ordered]);
             }
-            ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, bool0: true);
+            ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, keepIds: true);
         }
 
         public static bool ValidateBevelOffset(CommonCanvas? canvas, CAMShapeTool camShape, BevelCuttingType bevelCuttingType, bool resolveLoops)

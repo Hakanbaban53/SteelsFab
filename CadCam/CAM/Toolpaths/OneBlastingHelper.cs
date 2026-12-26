@@ -18,15 +18,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 return;
             }
             List<IDrawObject>? merged = bevelContour.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            ShapeHelper.ConvertArcToCurve(merged, bool0: true);
+            ShapeHelper.ConvertArcToCurve(merged, keepIds: true);
             bool isOuterShape;
             CommonEnums.EArc3PDirection direction = (!(isOuterShape = contour.IsOuterShape)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             List<IDrawObject> contourEdges = [];
             if (LoopHelper.HasLoops(contour))
             {
-                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, direction, bool0: true);
+                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, direction, keepIds: true);
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
                 _ = LoopHelper.DeleteLoopsAutomatic(closeShapeTool);
@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 contourEdges = contour.CloseShapeParam.DrawingObjects.CloneWithSameId();
             }
-            contourEdges = ShapeHelper.ArrangeShapesInContinuousOrder(contourEdges, direction, bool0: true);
+            contourEdges = ShapeHelper.ArrangeShapesInContinuousOrder(contourEdges, direction, keepIds: true);
             for (int i = 0; i < merged.Count; i++)
             {
                 IDrawObject secondDrawObject = merged[i];
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 if (merged != null && merged.Count > 0)
                 {
-                    ShapeHelper.ConvertCurveToArc(merged, bool0: true);
+                    ShapeHelper.ConvertCurveToArc(merged, keepIds: true);
                 }
                 bevelContour.CloseShapeParam.DrawingObjects.Clear();
                 bevelContour.CloseShapeParam.DrawingObjects.AddRange(merged ?? throw new UnreachableException("merged has no value."));
@@ -121,8 +121,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             IDrawObject first = firstDrawObject.Clone();
             IDrawObject second = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(first, corner, flag9: false);
-            ShapeHelper.SetShapeEndPoint(second, corner, flag9: true);
+            ShapeHelper.SetShapeEndPoint(first, corner, setStart: false);
+            ShapeHelper.SetShapeEndPoint(second, corner, setStart: true);
             List<IDrawObject> pair = [first, second];
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(pair);
             if (direction == turn)
@@ -131,8 +131,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             first = firstDrawObject.Clone();
             second = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(first, corner, flag9: true);
-            ShapeHelper.SetShapeEndPoint(second, corner, flag9: false);
+            ShapeHelper.SetShapeEndPoint(first, corner, setStart: true);
+            ShapeHelper.SetShapeEndPoint(second, corner, setStart: false);
             List<IDrawObject> reversedPair = [first, second];
             direction = ShapeHelper.GetDirection(reversedPair);
             return direction == turn
@@ -407,7 +407,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     if (neighbourEdge != null)
                     {
                         int insertAt = -1;
-                        insertAt = (!ShapeHelper.IsObjectsConnected(neighbourEdge, generatedEdge, bool0: true)) ? ShapeHelper.GetNextIndex(neighbour, bevelEdges.Count) : neighbour;
+                        insertAt = (!ShapeHelper.IsObjectsConnected(neighbourEdge, generatedEdge, fromStart: true)) ? ShapeHelper.GetNextIndex(neighbour, bevelEdges.Count) : neighbour;
                         if (insertAt >= 0)
                         {
                             bevelEdges.Insert(insertAt, generatedEdge);
@@ -452,7 +452,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int i = 0; i < drawObjects.Count; i++)
             {
                 IDrawObject drawObject = drawObjects[i];
-                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, flag9: false);
+                IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, skipLoops: false);
                 if (drawObject == null || nextNonLoopShape == null || ShapeHelper.IsObjectsConnected(drawObject, nextNonLoopShape))
                 {
                     continue;
@@ -463,14 +463,14 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     if (nextNonLoopShape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.SetShapeEndPoint(nextNonLoopShape, endPoint, flag9: true);
+                        ShapeHelper.SetShapeEndPoint(nextNonLoopShape, endPoint, setStart: true);
                     }
                 }
                 else if (IntersectionHelper.ContainsPointOnEdge(drawObject, startPoint))
                 {
                     if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.SetShapeEndPoint(drawObject, startPoint, flag9: false);
+                        ShapeHelper.SetShapeEndPoint(drawObject, startPoint, setStart: false);
                     }
                 }
                 else
@@ -538,8 +538,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
                             if (ShapeHelper.IsInnerPathShorter(drawObjects, i, j))
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, flag9: false);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, flag9: true);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, setStart: false);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, setStart: true);
                                 for (int k = i + 1; k < j; k++)
                                 {
                                     drawObjects.RemoveAt(i + 1);
@@ -547,8 +547,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             else
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, flag9: true);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, flag9: false);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, setStart: true);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, setStart: false);
                                 if (i == 0 && j == drawObjects.Count - 1)
                                 {
                                     break;

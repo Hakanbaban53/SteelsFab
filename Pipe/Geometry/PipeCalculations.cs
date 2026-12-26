@@ -46,36 +46,36 @@ namespace SteelsFab.Pipe.Geometry
             }
             double num = Diameter / 2.0;
             double angleRadians = Angle * ToRadian;
-            double num2;
+            double stepDegrees;
             double startY = 0.0;
-            double num4 = 0.0;
-            double num5;
-            double num6;
-            double num7;
-            double num9 = Angle == 0.0 ? 0.0 : Diameter * Math.Tan(angleRadians);
-            double num10 = 0.0;
+            double previousX = 0.0;
+            double currentOffset;
+            double arcX;
+            double stepRadians;
+            double endOffset = Angle == 0.0 ? 0.0 : Diameter * Math.Tan(angleRadians);
+            double previousOffset = 0.0;
             int ix;
-            for (num2 = 0.0; num2 <= 360.0; num2++)
+            for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
-                num7 = num2 * 0.0174532925;
-                num5 = num * Math.Cos(num7) / Math.Cos(Angle * 0.0174532925);
-                num6 = num * Math.Sin(num7);
-                if (num2 == 0.0)
+                stepRadians = stepDegrees * 0.0174532925;
+                currentOffset = num * Math.Cos(stepRadians) / Math.Cos(Angle * 0.0174532925);
+                arcX = num * Math.Sin(stepRadians);
+                if (stepDegrees == 0.0)
                 {
-                    num10 = num5;
+                    previousOffset = currentOffset;
                 }
-                if (num2 != 0.0)
+                if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(num4 - num, startY + num10, num6 - num, num5 + num10, 0));
+                    ix = drwList.Add(new Line(previousX - num, startY + previousOffset, arcX - num, currentOffset + previousOffset, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
-                num4 = num6;
-                startY = num5;
+                previousX = arcX;
+                startY = currentOffset;
             }
             startY = 0.0;
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - clength + num9, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - clength + endOffset, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
             double curveScale = num * Math.Abs(Math.Tan(angleRadians));
             // Chord error for R*cos(theta)*tan(angle) is bounded by R*|tan(angle)|*h^2/8.
@@ -83,18 +83,18 @@ namespace SteelsFab.Pipe.Geometry
             int sampleCount = curveScale == 0.0
                 ? 1
                 : Math.Max(1, (int)Math.Ceiling(2.0 * Math.PI / Math.Sqrt(8.0 * 0.05 / curveScale)));
-            num4 = -num * Math.Tan(angleRadians);
+            previousX = -num * Math.Tan(angleRadians);
             for (int sample = 1; sample <= sampleCount; sample++)
             {
-                num7 = 2.0 * Math.PI * sample / sampleCount;
-                num5 = -num * Math.Cos(num7) * Math.Tan(angleRadians);
-                ix = drwList2.Add(new Line(0.0 - num4 - (clength - (num9 / 2.0)), startY,
-                    0.0 - num5 - (clength - (num9 / 2.0)), num7 * num, 0));
+                stepRadians = 2.0 * Math.PI * sample / sampleCount;
+                currentOffset = -num * Math.Cos(stepRadians) * Math.Tan(angleRadians);
+                ix = drwList2.Add(new Line(0.0 - previousX - (clength - (endOffset / 2.0)), startY,
+                    0.0 - currentOffset - (clength - (endOffset / 2.0)), stepRadians * num, 0));
                 _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                num4 = num5;
-                startY = num7 * num;
+                previousX = currentOffset;
+                startY = stepRadians * num;
             }
-            ix = drwList2.Add(new Line(0.0 - clength + num9, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList2.Add(new Line(0.0 - clength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
@@ -134,362 +134,362 @@ namespace SteelsFab.Pipe.Geometry
         public void CalculateTwoPieceElbow(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
         {
             double num = Diameter / 2.0;
-            double num2;
+            double stepDegrees;
             double startY;
-            double num4;
-            double num5;
-            double num6;
-            double num7 = Math.PI * 2.0 * num / 360.0;
+            double previousX;
+            double currentOffset;
+            double stepRadians;
+            double arcStepLength = Math.PI * 2.0 * num / 360.0;
             Circumference = Math.PI * 2.0 * num;
             PipeLength = alength;
             Angle = 90.0 - (Angle / 2.0);
-            double num8 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
+            double endOffset = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
             startY = 0.0;
-            num4 = 0.0;
+            previousX = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - alength + num8, 0.0, 1));
+            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - alength + endOffset, 0.0, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - blength + num8, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - blength + endOffset, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            for (num2 = 0.0; num2 <= 360.0; num2++)
+            for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
-                num6 = num2 * 0.0174532925;
-                num5 = -1.0 * (num * Math.Cos(num6)) * Math.Tan(Angle * 0.0174532925);
-                if (num2 != 0.0)
+                stepRadians = stepDegrees * 0.0174532925;
+                currentOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(Angle * 0.0174532925);
+                if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - num4 - (alength - (num8 / 2.0)), startY, 0.0 - num5 - (alength - (num8 / 2.0)), num2 * num7, 0));
+                    ix = drwList.Add(new Line(0.0 - previousX - (alength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (alength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num4 - (blength - (num8 / 2.0)), startY, 0.0 - num5 - (blength - (num8 / 2.0)), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - previousX - (blength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (blength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
-                num4 = num5;
-                startY = num2 * num7;
+                previousX = currentOffset;
+                startY = stepDegrees * arcStepLength;
             }
-            ix = drwList.Add(new Line(0.0 - alength + num8, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList.Add(new Line(0.0 - alength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - blength + num8, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList2.Add(new Line(0.0 - blength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public static void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
         {
             double num = Diameter / 2.0;
-            double num2;
+            double stepDegrees;
             double startY;
-            double num4;
-            double num5;
-            double num6;
-            double num7 = Math.PI * 2.0 * num / 360.0;
+            double previousX;
+            double currentOffset;
+            double stepRadians;
+            double arcStepLength = Math.PI * 2.0 * num / 360.0;
             Angle /= (ParcaSayisi * 2.0) + 2.0;
-            double num8 = dlength;
-            double num9 = elength;
+            double endSegmentLength = dlength;
+            double middleSegmentLength = elength;
             rlength = (rlength + num) * Math.Sin(Angle * 0.0174532925);
-            double num10 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
+            double cutOffset = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
             startY = 0.0;
-            num4 = 0.0;
+            previousX = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - num8 + num10, 0.0, 0));
+            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - endSegmentLength + cutOffset, 0.0, 0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - num9 + num10, 0.0, 0));
+            ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - middleSegmentLength + cutOffset, 0.0, 0));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            for (num2 = 0.0; num2 <= 360.0; num2++)
+            for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
-                num6 = num2 * 0.0174532925;
-                num5 = num * Math.Cos(num6) * Math.Tan(Angle * 0.0174532925);
-                if (num2 != 0.0)
+                stepRadians = stepDegrees * 0.0174532925;
+                currentOffset = num * Math.Cos(stepRadians) * Math.Tan(Angle * 0.0174532925);
+                if (stepDegrees != 0.0)
                 {
-                    ix = drwList2.Add(new Line(0.0 - num4 - (num10 / 2.0), startY, 0.0 - num5 - (num10 / 2.0), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - previousX - (cutOffset / 2.0), startY, 0.0 - currentOffset - (cutOffset / 2.0), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
-                num4 = num5;
-                startY = num2 * num7;
+                previousX = currentOffset;
+                startY = stepDegrees * arcStepLength;
             }
-            ix = drwList2.Add(new Line(0.0 - num10, Math.PI * 2.0 * num, ((0.0 - rlength) * 2.0) + num10, Math.PI * 2.0 * num, 0));
+            ix = drwList2.Add(new Line(0.0 - cutOffset, Math.PI * 2.0 * num, ((0.0 - rlength) * 2.0) + cutOffset, Math.PI * 2.0 * num, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
             startY = 0.0;
-            num4 = 0.0;
-            for (num2 = 0.0; num2 <= 360.0; num2++)
+            previousX = 0.0;
+            for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
-                num6 = num2 * 0.0174532925;
-                num5 = -1.0 * (num * Math.Cos(num6)) * Math.Tan(Angle * 0.0174532925);
-                if (num2 != 0.0)
+                stepRadians = stepDegrees * 0.0174532925;
+                currentOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(Angle * 0.0174532925);
+                if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - num4 - (num8 - (num10 / 2.0)), startY, 0.0 - num5 - (num8 - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList.Add(new Line(0.0 - previousX - (endSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (endSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num4 - ((rlength * 2.0) - (num10 / 2.0)), startY, 0.0 - num5 - ((rlength * 2.0) - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - previousX - ((rlength * 2.0) - (cutOffset / 2.0)), startY, 0.0 - currentOffset - ((rlength * 2.0) - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(0.0 - num4 - (num9 - (num10 / 2.0)), startY, 0.0 - num5 - (num9 - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList3.Add(new Line(0.0 - previousX - (middleSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (middleSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
-                num4 = num5;
-                startY = num2 * num7;
+                previousX = currentOffset;
+                startY = stepDegrees * arcStepLength;
             }
-            ix = drwList.Add(new Line(0.0 - num8 + num10, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
+            ix = drwList.Add(new Line(0.0 - endSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(((0.0 - rlength) * 2.0) + num10, 0.0, 0.0 - num10, 0.0, 0));
+            ix = drwList2.Add(new Line(((0.0 - rlength) * 2.0) + cutOffset, 0.0, 0.0 - cutOffset, 0.0, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - num9 + num10, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
+            ix = drwList3.Add(new Line(0.0 - middleSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
         public static void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
         {
             double num = Diameter / 2.0;
-            double num2;
+            double stepDegrees;
             double startY;
-            double num4;
-            double num5 = 0.0;
-            double num6 = 0.0;
-            double num7;
-            double num8;
-            double num9;
-            double num10;
-            double num11 = Math.PI * 2.0 * num / 360.0;
-            double num12;
-            double num13;
-            double num14;
-            num12 = 90.0 - (FAngle / 2.0);
-            num13 = 90.0 - (EAngle / 2.0);
-            num14 = 90.0 - ((360.0 - (EAngle + FAngle)) / 2.0);
-            double num15 = Diameter / Math.Tan((90.0 - num12) * 0.0174532925);
-            double num16 = Diameter / Math.Tan((90.0 - num13) * 0.0174532925);
-            double num17 = Diameter / Math.Tan((90.0 - num14) * 0.0174532925);
+            double previousX;
+            double secondPreviousX = 0.0;
+            double thirdPreviousX = 0.0;
+            double firstOffset;
+            double secondOffset;
+            double thirdOffset;
+            double stepRadians;
+            double arcStepLength = Math.PI * 2.0 * num / 360.0;
+            double firstCutAngle;
+            double secondCutAngle;
+            double thirdCutAngle;
+            firstCutAngle = 90.0 - (FAngle / 2.0);
+            secondCutAngle = 90.0 - (EAngle / 2.0);
+            thirdCutAngle = 90.0 - ((360.0 - (EAngle + FAngle)) / 2.0);
+            double firstCutDepth = Diameter / Math.Tan((90.0 - firstCutAngle) * 0.0174532925);
+            double secondCutDepth = Diameter / Math.Tan((90.0 - secondCutAngle) * 0.0174532925);
+            double thirdCutDepth = Diameter / Math.Tan((90.0 - thirdCutAngle) * 0.0174532925);
             startY = 0.0;
-            num4 = 0.0;
+            previousX = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - Blength + (num15 / 2.0), 0.0, 1));
+            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - Blength + (firstCutDepth / 2.0), 0.0, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - Dlength + (num17 / 2.0), 0.0, 1));
+            ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - Dlength + (thirdCutDepth / 2.0), 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - Clength + (num16 / 2.0), 0.0, 1));
+            ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - Clength + (secondCutDepth / 2.0), 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            for (num2 = 0.0; num2 <= 360.0; num2++)
+            for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
-                num10 = num2 * 0.0174532925;
-                if (num2 is < 90.0 or > 270.0)
+                stepRadians = stepDegrees * 0.0174532925;
+                if (stepDegrees is < 90.0 or > 270.0)
                 {
-                    num7 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num12 * 0.0174532925);
-                    num8 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num13 * 0.0174532925);
-                    num9 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num14 * 0.0174532925);
-                    if (num2 != 0.0)
+                    firstOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(firstCutAngle * 0.0174532925);
+                    secondOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(secondCutAngle * 0.0174532925);
+                    thirdOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(thirdCutAngle * 0.0174532925);
+                    if (stepDegrees != 0.0)
                     {
-                        ix = drwList.Add(new Line(0.0 - num4 - Blength, startY, 0.0 - num7 - Blength, num2 * num11, 0));
+                        ix = drwList.Add(new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
-                        ix = drwList2.Add(new Line(0.0 - num6 - Dlength, startY, 0.0 - num9 - Dlength, num2 * num11, 0));
+                        ix = drwList2.Add(new Line(0.0 - thirdPreviousX - Dlength, startY, 0.0 - thirdOffset - Dlength, stepDegrees * arcStepLength, 0));
                         _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                        ix = drwList3.Add(new Line(0.0 - num5 - Clength, startY, 0.0 - num8 - Clength, num2 * num11, 0));
+                        ix = drwList3.Add(new Line(0.0 - secondPreviousX - Clength, startY, 0.0 - secondOffset - Clength, stepDegrees * arcStepLength, 0));
                         _ = objIdentifier3.Add(new DrawingObject(2, ix));
                     }
                 }
                 else
                 {
-                    num7 = num * Math.Cos(num10) * Math.Tan(num13 * 0.0174532925);
-                    num8 = num * Math.Cos(num10) * Math.Tan(num12 * 0.0174532925);
-                    num9 = num * Math.Cos(num10) * Math.Tan(num14 * 0.0174532925);
-                    ix = drwList.Add(new Line(0.0 - num4 - Blength, startY, 0.0 - num7 - Blength, num2 * num11, 0));
+                    firstOffset = num * Math.Cos(stepRadians) * Math.Tan(secondCutAngle * 0.0174532925);
+                    secondOffset = num * Math.Cos(stepRadians) * Math.Tan(firstCutAngle * 0.0174532925);
+                    thirdOffset = num * Math.Cos(stepRadians) * Math.Tan(thirdCutAngle * 0.0174532925);
+                    ix = drwList.Add(new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num5 - Dlength, startY, 0.0 - num8 - Dlength, num2 * num11, 0));
+                    ix = drwList2.Add(new Line(0.0 - secondPreviousX - Dlength, startY, 0.0 - secondOffset - Dlength, stepDegrees * arcStepLength, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(0.0 - num6 - Clength, startY, 0.0 - num9 - Clength, num2 * num11, 0));
+                    ix = drwList3.Add(new Line(0.0 - thirdPreviousX - Clength, startY, 0.0 - thirdOffset - Clength, stepDegrees * arcStepLength, 0));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
-                num4 = num7;
-                startY = num2 * num11;
-                num5 = num8;
-                num6 = num9;
+                previousX = firstOffset;
+                startY = stepDegrees * arcStepLength;
+                secondPreviousX = secondOffset;
+                thirdPreviousX = thirdOffset;
             }
-            ix = drwList.Add(new Line(0.0 - Blength + (num15 / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList.Add(new Line(0.0 - Blength + (firstCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - Dlength + (num17 / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList2.Add(new Line(0.0 - Dlength + (thirdCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - Clength + (num16 / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            ix = drwList3.Add(new Line(0.0 - Clength + (secondCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
         {
             double num = 0.0;
-            double num2 = 90.0;
-            double num3 = diameterA / 2.0;
-            double num4 = diameterB / 2.0;
-            double num5;
+            double complementAngle = 90.0;
+            double mainRadius = diameterA / 2.0;
+            double branchRadius = diameterB / 2.0;
+            double arcPosition;
             double pipeLength;
             double startX = 0.0;
             double startY = 0.0;
-            double num7 = 0.0174532925;
-            num2 = 90.0 - num2;
-            double num8;
-            _ = Math.Asin(num / num3);
-            double angleRadians = Math.Asin((num + num4) / num3);
-            double num13 = Math.PI * 2.0 * num3 / 360.0 * (angleRadians * 180.0 / Math.PI);
-            double num14 = Math.Asin((num4 - num) / num3);
-            double num15 = Math.PI * 2.0 * num3 / 360.0 * (num14 * 180.0 / Math.PI);
-            double num16;
-            double num17;
-            double num18 = Math.PI * num3;
-            double num19;
-            num19 = (!(num4 < 100.0)) ? 1.0 : ((num15 + num13) / (hassasiyet / 2.0));
+            double degreesToRadians = 0.0174532925;
+            complementAngle = 90.0 - complementAngle;
+            double lateralOffset;
+            _ = Math.Asin(num / mainRadius);
+            double angleRadians = Math.Asin((num + branchRadius) / mainRadius);
+            double arcEnd = Math.PI * 2.0 * mainRadius / 360.0 * (angleRadians * 180.0 / Math.PI);
+            double startRadians = Math.Asin((branchRadius - num) / mainRadius);
+            double arcStart = Math.PI * 2.0 * mainRadius / 360.0 * (startRadians * 180.0 / Math.PI);
+            double chordOffset;
+            double sectionDepth;
+            double halfCircumference = Math.PI * mainRadius;
+            double arcStep;
+            arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((arcStart + arcEnd) / (hassasiyet / 2.0));
             int ix;
-            for (num5 = -1.0 * num15; num5 <= num13; num5 += num19)
+            for (arcPosition = -1.0 * arcStart; arcPosition <= arcEnd; arcPosition += arcStep)
             {
-                num8 = (num3 * Math.Sin(num5 / num3)) - num;
-                num17 = Math.Sqrt(Math.Abs((num4 * num4) - (num8 * num8)));
-                pipeLength = (num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7)) + (num17 * (1.0 / Math.Cos(num2 * num7)));
-                if (num5 is > 0.0 and < 1.0)
+                lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+                pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) + (sectionDepth * (1.0 / Math.Cos(complementAngle * degreesToRadians)));
+                if (arcPosition is > 0.0 and < 1.0)
                 {
                     PipeLength = pipeLength;
                     Circumference = pipeLength;
                 }
-                if (num5 != -1.0 * num15)
+                if (arcPosition != -1.0 * arcStart)
                 {
-                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num5 + num18));
+                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = pipeLength - dlength;
-                startY = num5 + num18;
+                startY = arcPosition + halfCircumference;
             }
-            for (num5 = 1.0 * num13; num5 >= -1.0 * num15; num5 -= num19)
+            for (arcPosition = 1.0 * arcEnd; arcPosition >= -1.0 * arcStart; arcPosition -= arcStep)
             {
-                num8 = (num3 * Math.Sin(num5 / num3)) - num;
-                num17 = Math.Sqrt(Math.Abs((num4 * num4) - (num8 * num8)));
-                pipeLength = (num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7)) - (1.0 / Math.Cos(num2 * num7) * num17);
-                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num5 + num18));
+                lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+                pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) - (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
+                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = pipeLength - dlength;
-                startY = num5 + num18;
+                startY = arcPosition + halfCircumference;
             }
-            num5 = -1.0 * num15;
-            num8 = (num3 * Math.Sin(num5 / num3)) - num;
-            num17 = Math.Sqrt(Math.Abs((num4 * num4) - (num8 * num8)));
-            pipeLength = (num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7)) - (1.0 / Math.Cos(num2 * num7) * num17);
-            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num5 + num18));
+            arcPosition = -1.0 * arcStart;
+            lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
+            sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+            pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) - (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
+            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num3, 1));
+            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * mainRadius, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num3, 0.0 - hlength - dlength, Math.PI * 2.0 * num3, 1));
+            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num3, 0.0 - hlength - dlength, 0.0, 0));
+            ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, 0.0, 0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             pipeLength = 0.0;
-            double num21 = Math.PI * 2.0 * num4;
-            int num22 = (int)num21;
-            double num23;
-            double num24 = 0.0;
-            double num25 = 0.0;
-            double num26;
-            num19 = (!(num4 < 100.0)) ? 1.0 : ((0.0 + (Math.PI * num) + num21 + (Math.PI * num)) / hassasiyet);
-            for (num5 = 0.0 + (Math.PI * num); num5 <= num21 + (Math.PI * num); num5 += num19)
+            double branchCircumference = Math.PI * 2.0 * branchRadius;
+            int roundedCircumference = (int)branchCircumference;
+            double shiftedOffset;
+            double minimumLength = 0.0;
+            double initialLength = 0.0;
+            double finalLength;
+            arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((0.0 + (Math.PI * num) + branchCircumference + (Math.PI * num)) / hassasiyet);
+            for (arcPosition = 0.0 + (Math.PI * num); arcPosition <= branchCircumference + (Math.PI * num); arcPosition += arcStep)
             {
-                num23 = (num4 * Math.Cos((num5 + ((num21 + (Math.PI * num)) / 4.0)) / num4)) - num;
-                num16 = num4 * Math.Sin((num5 + ((num21 + (Math.PI * num)) / 4.0)) / num4);
-                num17 = Math.Sqrt((num3 * num3) - (num23 * num23));
-                pipeLength = (num16 * Math.Tan(num2 * num7)) + (1.0 / Math.Cos(num2 * num7) * num17);
-                if (num5 == 0.0 + (Math.PI * num))
+                shiftedOffset = (branchRadius * Math.Cos((arcPosition + ((branchCircumference + (Math.PI * num)) / 4.0)) / branchRadius)) - num;
+                chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * num)) / 4.0)) / branchRadius);
+                sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
+                pipeLength = (chordOffset * Math.Tan(complementAngle * degreesToRadians)) + (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
+                if (arcPosition == 0.0 + (Math.PI * num))
                 {
-                    num25 = num24 = pipeLength;
+                    initialLength = minimumLength = pipeLength;
                 }
-                else if (pipeLength < num24)
+                else if (pipeLength < minimumLength)
                 {
-                    num24 = pipeLength;
+                    minimumLength = pipeLength;
                 }
             }
-            num26 = pipeLength;
+            finalLength = pipeLength;
             startY = 0.0;
             startX = 0.0;
-            for (num5 = 0.0 + (Math.PI * num); num5 <= num21 + (Math.PI * num); num5 += num19)
+            for (arcPosition = 0.0 + (Math.PI * num); arcPosition <= branchCircumference + (Math.PI * num); arcPosition += arcStep)
             {
-                num23 = (num4 * Math.Cos((num5 + ((num21 + (Math.PI * num)) / 4.0)) / num4)) - num;
-                num16 = num4 * Math.Sin((num5 + ((num21 + (Math.PI * num)) / 4.0)) / num4);
-                num17 = Math.Sqrt((num3 * num3) - (num23 * num23));
-                pipeLength = (num16 * Math.Tan(num2 * num7)) + (1.0 / Math.Cos(num2 * num7) * num17);
-                if (num5 == num22 / 4 * 3)
+                shiftedOffset = (branchRadius * Math.Cos((arcPosition + ((branchCircumference + (Math.PI * num)) / 4.0)) / branchRadius)) - num;
+                chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * num)) / 4.0)) / branchRadius);
+                sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
+                pipeLength = (chordOffset * Math.Tan(complementAngle * degreesToRadians)) + (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
+                if (arcPosition == roundedCircumference / 4 * 3)
                 {
                     Circumference = pipeLength;
                 }
-                if (num5 != 0.0 + (Math.PI * num))
+                if (arcPosition != 0.0 + (Math.PI * num))
                 {
-                    ix = drwList2.Add(new Line(startX, startY, 0.0 - pipeLength + num24, num5 - (Math.PI * num)));
+                    ix = drwList2.Add(new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * num)));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
-                startY = num5 - (Math.PI * num);
-                startX = 0.0 - pipeLength + num24;
+                startY = arcPosition - (Math.PI * num);
+                startX = 0.0 - pipeLength + minimumLength;
             }
-            ix = drwList2.Add(new Line(0.0 - num26 + num24, Math.PI * 2.0 * num4, 0.0 - clength + num24, Math.PI * 2.0 * num4, 1));
+            ix = drwList2.Add(new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - clength + num24, Math.PI * 2.0 * num4, 0.0 - clength + num24, 0.0, 0));
+            ix = drwList2.Add(new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - clength + num24, 0.0, 0.0 - num25 + num24, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
         {
             double num = diameterA / 2.0;
-            double num2 = diameterB / 2.0;
-            double num3;
+            double branchRadius = diameterB / 2.0;
+            double arcPosition;
             double pipeLength;
             double startX = 0.0;
             double startY = 0.0;
-            double num5 = 0.0174532925;
+            double degreesToRadians = 0.0174532925;
             angle = 90.0 - angle;
-            double num6;
+            double lateralOffset;
             _ = Math.Asin(offset / num);
-            double angleRadians = Math.Asin((offset + num2) / num);
-            double num11 = Math.PI * 2.0 * num / 360.0 * (angleRadians * 180.0 / Math.PI);
-            double num12 = Math.Asin((num2 - offset) / num);
-            double num13 = Math.PI * 2.0 * num / 360.0 * (num12 * 180.0 / Math.PI);
-            double num14;
-            double num15;
-            double num16 = Math.PI * num;
-            double num17;
-            num17 = (!(num2 < 100.0)) ? 1.0 : ((num13 + num11) / hassasiyet);
+            double angleRadians = Math.Asin((offset + branchRadius) / num);
+            double arcEnd = Math.PI * 2.0 * num / 360.0 * (angleRadians * 180.0 / Math.PI);
+            double startRadians = Math.Asin((branchRadius - offset) / num);
+            double arcStart = Math.PI * 2.0 * num / 360.0 * (startRadians * 180.0 / Math.PI);
+            double chordOffset;
+            double sectionDepth;
+            double halfCircumference = Math.PI * num;
+            double arcStep;
+            arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((arcStart + arcEnd) / hassasiyet);
             int ix;
-            for (num3 = -1.0 * num13; num3 <= num11; num3 += num17)
+            for (arcPosition = -1.0 * arcStart; arcPosition <= arcEnd; arcPosition += arcStep)
             {
-                num6 = (num * Math.Sin(num3 / num)) - offset;
-                num15 = Math.Sqrt(Math.Abs((num2 * num2) - (num6 * num6)));
-                pipeLength = (num * Math.Cos(num3 / num) * Math.Tan(angle * num5)) + (num15 * (1.0 / Math.Cos(angle * num5)));
-                if (num3 is > 0.0 and < 1.0)
+                lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+                pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) + (sectionDepth * (1.0 / Math.Cos(angle * degreesToRadians)));
+                if (arcPosition is > 0.0 and < 1.0)
                 {
                     PipeLength = pipeLength;
                     Circumference = pipeLength;
                 }
-                if (num3 != -1.0 * num13)
+                if (arcPosition != -1.0 * arcStart)
                 {
-                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num3 + num16));
+                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = pipeLength - dlength;
-                startY = num3 + num16;
+                startY = arcPosition + halfCircumference;
             }
-            for (num3 = 1.0 * num11; num3 >= -1.0 * num13; num3 -= num17)
+            for (arcPosition = 1.0 * arcEnd; arcPosition >= -1.0 * arcStart; arcPosition -= arcStep)
             {
-                num6 = (num * Math.Sin(num3 / num)) - offset;
-                num15 = Math.Sqrt(Math.Abs((num2 * num2) - (num6 * num6)));
-                pipeLength = (num * Math.Cos(num3 / num) * Math.Tan(angle * num5)) - (1.0 / Math.Cos(angle * num5) * num15);
-                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num3 + num16));
+                lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+                pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) - (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
+                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = pipeLength - dlength;
-                startY = num3 + num16;
+                startY = arcPosition + halfCircumference;
             }
-            num3 = -1.0 * num13;
-            num6 = (num * Math.Sin(num3 / num)) - offset;
-            num15 = Math.Sqrt(Math.Abs((num2 * num2) - (num6 * num6)));
-            pipeLength = (num * Math.Cos(num3 / num) * Math.Tan(angle * num5)) - (1.0 / Math.Cos(angle * num5) * num15);
-            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, num3 + num16));
+            arcPosition = -1.0 * arcStart;
+            lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
+            sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
+            pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) - (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
+            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -500,54 +500,54 @@ namespace SteelsFab.Pipe.Geometry
             ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             pipeLength = 0.0;
-            double num19 = Math.PI * 2.0 * num2;
-            int num20 = (int)num19;
-            double num21;
-            double num22 = 0.0;
-            double num23 = 0.0;
-            double num24;
-            num17 = (!(num2 < 100.0)) ? 1.0 : ((0.0 + (Math.PI * offset) + num19 + (Math.PI * offset)) / hassasiyet);
-            for (num3 = 0.0 + (Math.PI * offset); num3 <= num19 + (Math.PI * offset); num3 += num17)
+            double branchCircumference = Math.PI * 2.0 * branchRadius;
+            int roundedCircumference = (int)branchCircumference;
+            double shiftedOffset;
+            double minimumLength = 0.0;
+            double initialLength = 0.0;
+            double finalLength;
+            arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((0.0 + (Math.PI * offset) + branchCircumference + (Math.PI * offset)) / hassasiyet);
+            for (arcPosition = 0.0 + (Math.PI * offset); arcPosition <= branchCircumference + (Math.PI * offset); arcPosition += arcStep)
             {
-                num21 = (num2 * Math.Cos((num3 + ((num19 + (Math.PI * offset)) / 4.0)) / num2)) - offset;
-                num14 = num2 * Math.Sin((num3 + ((num19 + (Math.PI * offset)) / 4.0)) / num2);
-                num15 = Math.Sqrt((num * num) - (num21 * num21));
-                pipeLength = (num14 * Math.Tan(angle * num5)) + (1.0 / Math.Cos(angle * num5) * num15);
-                if (num3 == 0.0 + (Math.PI * offset))
+                shiftedOffset = (branchRadius * Math.Cos((arcPosition + ((branchCircumference + (Math.PI * offset)) / 4.0)) / branchRadius)) - offset;
+                chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * offset)) / 4.0)) / branchRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                pipeLength = (chordOffset * Math.Tan(angle * degreesToRadians)) + (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
+                if (arcPosition == 0.0 + (Math.PI * offset))
                 {
-                    num23 = num22 = pipeLength;
+                    initialLength = minimumLength = pipeLength;
                 }
-                else if (pipeLength < num22)
+                else if (pipeLength < minimumLength)
                 {
-                    num22 = pipeLength;
+                    minimumLength = pipeLength;
                 }
             }
-            num24 = pipeLength;
+            finalLength = pipeLength;
             startY = 0.0;
             startX = 0.0;
-            for (num3 = 0.0 + (Math.PI * offset); num3 <= num19 + (Math.PI * offset); num3 += num17)
+            for (arcPosition = 0.0 + (Math.PI * offset); arcPosition <= branchCircumference + (Math.PI * offset); arcPosition += arcStep)
             {
-                num21 = (num2 * Math.Cos((num3 + ((num19 + (Math.PI * offset)) / 4.0)) / num2)) - offset;
-                num14 = num2 * Math.Sin((num3 + ((num19 + (Math.PI * offset)) / 4.0)) / num2);
-                num15 = Math.Sqrt((num * num) - (num21 * num21));
-                pipeLength = (num14 * Math.Tan(angle * num5)) + (1.0 / Math.Cos(angle * num5) * num15);
-                if (num3 == num20 / 4 * 3)
+                shiftedOffset = (branchRadius * Math.Cos((arcPosition + ((branchCircumference + (Math.PI * offset)) / 4.0)) / branchRadius)) - offset;
+                chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * offset)) / 4.0)) / branchRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                pipeLength = (chordOffset * Math.Tan(angle * degreesToRadians)) + (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
+                if (arcPosition == roundedCircumference / 4 * 3)
                 {
                     Circumference = pipeLength;
                 }
-                if (num3 != 0.0 + (Math.PI * offset))
+                if (arcPosition != 0.0 + (Math.PI * offset))
                 {
-                    ix = drwList2.Add(new Line(startX, startY, 0.0 - pipeLength + num22, num3 - (Math.PI * offset)));
+                    ix = drwList2.Add(new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * offset)));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
-                startY = num3 - (Math.PI * offset);
-                startX = 0.0 - pipeLength + num22;
+                startY = arcPosition - (Math.PI * offset);
+                startX = 0.0 - pipeLength + minimumLength;
             }
-            ix = drwList2.Add(new Line(0.0 - num24 + num22, Math.PI * 2.0 * num2, 0.0 - clength + num22, Math.PI * 2.0 * num2, 1));
+            ix = drwList2.Add(new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - clength + num22, Math.PI * 2.0 * num2, 0.0 - clength + num22, 0.0, 0));
+            ix = drwList2.Add(new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - clength + num22, 0.0, 0.0 - num23 + num22, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
@@ -577,120 +577,120 @@ namespace SteelsFab.Pipe.Geometry
         public void CalculateThreeBranchConnection(double diameterA, double diameterB, double thickness, double w1, double w2, double w3, double l1, double l2, double l3, double k1, double k2, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
         {
             double num = diameterA / 2.0;
-            double num2 = (diameterB / 2.0) - thickness;
-            double num3 = diameterB / 2.0;
+            double innerRadius = (diameterB / 2.0) - thickness;
+            double branchRadius = diameterB / 2.0;
             w3 = 180.0 - w3;
-            double num4 = 90.0 - w1;
-            double num5 = 90.0 - w2;
-            double num6 = 90.0 - w3;
-            double num7 = 0.0;
-            double num8;
-            double num9 = 0.0;
-            double num10;
-            double num11 = 0.0;
-            double num13 = 90.0 - w1;
-            double num14 = 90.0 - (w2 - w1);
-            double num16 = 90.0 - (w3 - w2);
-            double num19;
+            double firstComplement = 90.0 - w1;
+            double secondComplement = 90.0 - w2;
+            double thirdComplement = 90.0 - w3;
+            double firstLength = 0.0;
+            double firstOverlapLength;
+            double secondLength = 0.0;
+            double secondOverlapLength;
+            double thirdLength = 0.0;
+            double firstCutAngle = 90.0 - w1;
+            double secondCutAngle = 90.0 - (w2 - w1);
+            double thirdCutAngle = 90.0 - (w3 - w2);
+            double arcStep;
             double endY;
             double circumference;
             double startX = 0.0;
             double startY = 0.0;
-            double num24;
-            double num25;
-            double num26 = 0.0174532925;
-            double num27;
-            double num28;
-            double num29;
-            double num30 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
-            num19 = (!(num2 < 100.0)) ? 1.0 : (num30 / 360.0);
+            double secondStartX;
+            double thirdStartX;
+            double degreesToRadians = 0.0174532925;
+            double outerChord;
+            double innerChord;
+            double sectionDepth;
+            double arcLimit = num * Math.Atan(branchRadius / num / Math.Sqrt(1.0 - (branchRadius / num * (branchRadius / num))));
+            arcStep = (!(innerRadius < 100.0)) ? 1.0 : (arcLimit / 360.0);
             int ix;
-            for (endY = -1.0 * num30; endY <= num30; endY += num19)
+            for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
-                if (endY != -1.0 * num30)
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
+            for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY -= arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            endY = -1.0 * num30;
-            num27 = num * Math.Sin(endY / num);
-            num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
+            endY = -1.0 * arcLimit;
+            outerChord = num * Math.Sin(endY / num);
+            sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            for (endY = -1.0 * num30; endY <= num30; endY += num19)
+            for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                if (endY != -1.0 * num30)
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
+            for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY -= arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            endY = -1.0 * num30;
-            num27 = num * Math.Sin(endY / num);
-            num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
+            endY = -1.0 * arcLimit;
+            outerChord = num * Math.Sin(endY / num);
+            sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            for (endY = -1.0 * num30; endY <= num30; endY += num19)
+            for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                if (endY != -1.0 * num30)
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
+            for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY -= arcStep)
             {
-                num27 = num * Math.Sin(endY / num);
-                num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) - (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = endY + num30;
+                startY = endY + arcLimit;
             }
-            endY = -1.0 * num30;
-            num27 = num * Math.Sin(endY / num);
-            num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
+            endY = -1.0 * arcLimit;
+            outerChord = num * Math.Sin(endY / num);
+            sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) - (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -701,203 +701,203 @@ namespace SteelsFab.Pipe.Geometry
             ix = drwList.Add(new Line(0.0 - k1 - k2, 0.0, 0.0, 0.0, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
-            num24 = 0.0;
-            num25 = 0.0;
+            secondStartX = 0.0;
+            thirdStartX = 0.0;
             startX = 0.0;
             circumference = 0.0;
-            double num31 = 0.0;
-            double num32 = 0.0;
-            double num33 = 0.0;
-            double num34 = 0.0;
-            double num35 = 0.0;
-            double num36 = 0.0;
-            double num37;
-            double num38;
-            double num39;
-            double num40 = Math.PI * 2.0 * num2;
-            int num41 = (int)num40;
-            double num42;
-            double num43;
-            num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
-            for (endY = 0.0; endY <= num40 / 2.0; endY += num19)
+            double firstMinimum = 0.0;
+            double secondMinimum = 0.0;
+            double thirdMinimum = 0.0;
+            double firstInitial = 0.0;
+            double secondInitial = 0.0;
+            double thirdInitial = 0.0;
+            double firstFinal;
+            double secondFinal;
+            double thirdFinal;
+            double innerCircumference = Math.PI * 2.0 * innerRadius;
+            int roundedCircumference = (int)innerCircumference;
+            double shiftedOffset;
+            double lengthDifference;
+            arcStep = (!(innerRadius < 100.0)) ? 1.0 : (innerCircumference / 360.0);
+            for (endY = 0.0; endY <= innerCircumference / 2.0; endY += arcStep)
             {
-                num42 = num2 * Math.Cos(endY / num2);
-                num28 = num2 * Math.Sin(endY / num2);
-                num29 = Math.Sqrt((num * num) - (num42 * num42));
-                num7 = (num28 * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
-                num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num2 * Math.Sin((endY + (Math.PI / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2)))));
-                num10 = (num2 * Math.Sin((endY + (Math.PI / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2)))));
-                num43 = num9 - num8;
-                if (num43 <= 0.0)
+                shiftedOffset = innerRadius * Math.Cos(endY / innerRadius);
+                innerChord = innerRadius * Math.Sin(endY / innerRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                firstLength = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                thirdLength = (innerChord * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                firstOverlapLength = (innerRadius * Math.Sin((endY + (Math.PI / 2.0)) / innerRadius) * Math.Tan(secondCutAngle * degreesToRadians)) + (1.0 / Math.Cos(secondCutAngle * degreesToRadians) * Math.Sqrt((innerRadius * innerRadius) - (innerRadius * Math.Cos((endY + (Math.PI / 2.0)) / innerRadius) * (innerRadius * Math.Cos((endY + (Math.PI / 2.0)) / innerRadius)))));
+                secondOverlapLength = (innerRadius * Math.Sin((endY + (Math.PI / 2.0)) / innerRadius) * Math.Tan(thirdCutAngle * degreesToRadians)) + (1.0 / Math.Cos(thirdCutAngle * degreesToRadians) * Math.Sqrt((innerRadius * innerRadius) - (innerRadius * Math.Cos((endY + (Math.PI / 2.0)) / innerRadius) * (innerRadius * Math.Cos((endY + (Math.PI / 2.0)) / innerRadius)))));
+                lengthDifference = secondLength - firstOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num9 -= num43;
+                    secondLength -= lengthDifference;
                 }
-                num43 = num11 - num10;
-                if (num43 <= 0.0)
+                lengthDifference = thirdLength - secondOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num11 -= num43;
+                    thirdLength -= lengthDifference;
                 }
                 if (endY == 0.0)
                 {
-                    num34 = num31 = num7;
-                    num35 = num32 = num9;
-                    num36 = num33 = num11;
+                    firstInitial = firstMinimum = firstLength;
+                    secondInitial = secondMinimum = secondLength;
+                    thirdInitial = thirdMinimum = thirdLength;
                     continue;
                 }
-                if (num7 < num31)
+                if (firstLength < firstMinimum)
                 {
-                    num31 = num7;
+                    firstMinimum = firstLength;
                 }
-                if (num9 < num32)
+                if (secondLength < secondMinimum)
                 {
-                    num32 = num9;
+                    secondMinimum = secondLength;
                 }
-                if (num11 < num33)
+                if (thirdLength < thirdMinimum)
                 {
-                    num33 = num11;
+                    thirdMinimum = thirdLength;
                 }
             }
-            for (endY = num40 / 2.0; endY <= num40; endY += num19)
+            for (endY = innerCircumference / 2.0; endY <= innerCircumference; endY += arcStep)
             {
-                num42 = num2 * Math.Cos(endY / num2);
-                num28 = num2 * Math.Sin(endY / num2);
-                num29 = Math.Sqrt((num * num) - (num42 * num42));
-                num7 = (num28 * Math.Tan(num13 * num26)) + (1.0 / Math.Cos(num13 * num26) * num29);
-                num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num2 * Math.Sin((endY - (num40 / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY - (num40 / 2.0)) / num2) * (num2 * Math.Cos((endY - (num40 / 2.0)) / num2)))));
-                num10 = (num2 * Math.Sin((endY - (num40 / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY - (num40 / 2.0)) / num2) * (num2 * Math.Cos((endY - (num40 / 2.0)) / num2)))));
-                num43 = num7 - num8;
-                if (num43 <= 0.0)
+                shiftedOffset = innerRadius * Math.Cos(endY / innerRadius);
+                innerChord = innerRadius * Math.Sin(endY / innerRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                firstLength = (innerChord * Math.Tan(firstCutAngle * degreesToRadians)) + (1.0 / Math.Cos(firstCutAngle * degreesToRadians) * sectionDepth);
+                secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                thirdLength = (innerChord * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                firstOverlapLength = (innerRadius * Math.Sin((endY - (innerCircumference / 2.0)) / innerRadius) * Math.Tan(secondCutAngle * degreesToRadians)) + (1.0 / Math.Cos(secondCutAngle * degreesToRadians) * Math.Sqrt((innerRadius * innerRadius) - (innerRadius * Math.Cos((endY - (innerCircumference / 2.0)) / innerRadius) * (innerRadius * Math.Cos((endY - (innerCircumference / 2.0)) / innerRadius)))));
+                secondOverlapLength = (innerRadius * Math.Sin((endY - (innerCircumference / 2.0)) / innerRadius) * Math.Tan(thirdCutAngle * degreesToRadians)) + (1.0 / Math.Cos(thirdCutAngle * degreesToRadians) * Math.Sqrt((innerRadius * innerRadius) - (innerRadius * Math.Cos((endY - (innerCircumference / 2.0)) / innerRadius) * (innerRadius * Math.Cos((endY - (innerCircumference / 2.0)) / innerRadius)))));
+                lengthDifference = firstLength - firstOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num7 -= num43;
+                    firstLength -= lengthDifference;
                 }
-                num43 = num9 - num10;
-                if (num43 <= 0.0)
+                lengthDifference = secondLength - secondOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num9 -= num43;
+                    secondLength -= lengthDifference;
                 }
                 if (endY == 0.0)
                 {
-                    num34 = num31 = num7;
-                    num35 = num32 = num9;
-                    num36 = num33 = num11;
+                    firstInitial = firstMinimum = firstLength;
+                    secondInitial = secondMinimum = secondLength;
+                    thirdInitial = thirdMinimum = thirdLength;
                     continue;
                 }
-                if (num7 < num31)
+                if (firstLength < firstMinimum)
                 {
-                    num31 = num7;
+                    firstMinimum = firstLength;
                 }
-                if (num9 < num32)
+                if (secondLength < secondMinimum)
                 {
-                    num32 = num9;
+                    secondMinimum = secondLength;
                 }
-                if (num11 < num33)
+                if (thirdLength < thirdMinimum)
                 {
-                    num33 = num11;
+                    thirdMinimum = thirdLength;
                 }
             }
-            num37 = num7;
-            num38 = num9;
-            num39 = num11;
-            double num44 = Math.PI * 2.0 * num3 / num40;
-            double num46 = Math.PI * 2.0 * num3;
-            num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
-            for (endY = 0.0; endY <= num40 / 2.0; endY += num19)
+            firstFinal = firstLength;
+            secondFinal = secondLength;
+            thirdFinal = thirdLength;
+            double radiusRatio = Math.PI * 2.0 * branchRadius / innerCircumference;
+            double outerCircumference = Math.PI * 2.0 * branchRadius;
+            arcStep = (!(innerRadius < 100.0)) ? 1.0 : (innerCircumference / 360.0);
+            for (endY = 0.0; endY <= innerCircumference / 2.0; endY += arcStep)
             {
-                num42 = num2 * Math.Cos(endY / num2);
-                num28 = num2 * Math.Sin(endY / num2);
-                num29 = Math.Sqrt((num * num) - (num42 * num42));
-                num7 = (num28 * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
-                num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num3 * Math.Sin(endY * num44 / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(endY * num44 / num3) * (num3 * Math.Cos(endY * num44 / num3)))));
-                num10 = (num3 * Math.Sin(endY * num44 / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(endY * num44 / num3) * (num3 * Math.Cos(endY * num44 / num3)))));
-                num43 = num9 - num8;
-                if (num43 <= 0.0)
+                shiftedOffset = innerRadius * Math.Cos(endY / innerRadius);
+                innerChord = innerRadius * Math.Sin(endY / innerRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                firstLength = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                thirdLength = (innerChord * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                firstOverlapLength = (branchRadius * Math.Sin(endY * radiusRatio / branchRadius) * Math.Tan(secondCutAngle * degreesToRadians)) + (1.0 / Math.Cos(secondCutAngle * degreesToRadians) * Math.Sqrt((branchRadius * branchRadius) - (branchRadius * Math.Cos(endY * radiusRatio / branchRadius) * (branchRadius * Math.Cos(endY * radiusRatio / branchRadius)))));
+                secondOverlapLength = (branchRadius * Math.Sin(endY * radiusRatio / branchRadius) * Math.Tan(thirdCutAngle * degreesToRadians)) + (1.0 / Math.Cos(thirdCutAngle * degreesToRadians) * Math.Sqrt((branchRadius * branchRadius) - (branchRadius * Math.Cos(endY * radiusRatio / branchRadius) * (branchRadius * Math.Cos(endY * radiusRatio / branchRadius)))));
+                lengthDifference = secondLength - firstOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num9 -= num43;
+                    secondLength -= lengthDifference;
                 }
-                num43 = num11 - num10;
-                if (num43 <= 0.0)
+                lengthDifference = thirdLength - secondOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num11 -= num43;
+                    thirdLength -= lengthDifference;
                 }
-                if (endY == num41 / 4 * 3)
+                if (endY == roundedCircumference / 4 * 3)
                 {
                     Circumference = circumference;
                 }
                 if (endY != 0.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, endY, 2));
+                    ix = drwList2.Add(new Line(startY, startX, 0.0 - firstLength + firstMinimum, endY, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, endY, 3));
+                    ix = drwList3.Add(new Line(secondStartX, startX, 0.0 - secondLength + secondMinimum, endY, 3));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, endY, 4));
+                    ix = drwList4.Add(new Line(thirdStartX, startX, 0.0 - thirdLength + thirdMinimum, endY, 4));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = endY;
-                startY = 0.0 - num7 + num31;
-                num24 = 0.0 - num9 + num32;
-                num25 = 0.0 - num11 + num33;
+                startY = 0.0 - firstLength + firstMinimum;
+                secondStartX = 0.0 - secondLength + secondMinimum;
+                thirdStartX = 0.0 - thirdLength + thirdMinimum;
             }
-            for (endY = num40 / 2.0; endY <= num40; endY += num19)
+            for (endY = innerCircumference / 2.0; endY <= innerCircumference; endY += arcStep)
             {
-                num42 = num2 * Math.Cos(endY / num2);
-                num28 = num2 * Math.Sin(endY / num2);
-                num29 = Math.Sqrt((num * num) - (num42 * num42));
-                num7 = (num28 * Math.Tan(num13 * num26)) + (1.0 / Math.Cos(num13 * num26) * num29);
-                num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num3 * Math.Sin(((endY * num44) - (num46 / 2.0)) / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3)))));
-                num10 = (num3 * Math.Sin(((endY * num44) - (num46 / 2.0)) / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3)))));
-                num43 = num7 - num8;
-                if (num43 <= 0.0)
+                shiftedOffset = innerRadius * Math.Cos(endY / innerRadius);
+                innerChord = innerRadius * Math.Sin(endY / innerRadius);
+                sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                firstLength = (innerChord * Math.Tan(firstCutAngle * degreesToRadians)) + (1.0 / Math.Cos(firstCutAngle * degreesToRadians) * sectionDepth);
+                secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                thirdLength = (innerChord * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
+                firstOverlapLength = (branchRadius * Math.Sin(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius) * Math.Tan(secondCutAngle * degreesToRadians)) + (1.0 / Math.Cos(secondCutAngle * degreesToRadians) * Math.Sqrt((branchRadius * branchRadius) - (branchRadius * Math.Cos(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius) * (branchRadius * Math.Cos(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius)))));
+                secondOverlapLength = (branchRadius * Math.Sin(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius) * Math.Tan(thirdCutAngle * degreesToRadians)) + (1.0 / Math.Cos(thirdCutAngle * degreesToRadians) * Math.Sqrt((branchRadius * branchRadius) - (branchRadius * Math.Cos(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius) * (branchRadius * Math.Cos(((endY * radiusRatio) - (outerCircumference / 2.0)) / branchRadius)))));
+                lengthDifference = firstLength - firstOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num7 -= num43;
+                    firstLength -= lengthDifference;
                 }
-                num43 = num9 - num10;
-                if (num43 <= 0.0)
+                lengthDifference = secondLength - secondOverlapLength;
+                if (lengthDifference <= 0.0)
                 {
-                    num9 -= num43;
+                    secondLength -= lengthDifference;
                 }
-                if (endY == num41 / 4 * 3)
+                if (endY == roundedCircumference / 4 * 3)
                 {
                     Circumference = circumference;
                 }
                 if (endY != 0.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, endY, 2));
+                    ix = drwList2.Add(new Line(startY, startX, 0.0 - firstLength + firstMinimum, endY, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, endY, 3));
+                    ix = drwList3.Add(new Line(secondStartX, startX, 0.0 - secondLength + secondMinimum, endY, 3));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, endY, 4));
+                    ix = drwList4.Add(new Line(thirdStartX, startX, 0.0 - thirdLength + thirdMinimum, endY, 4));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = endY;
-                startY = 0.0 - num7 + num31;
-                num24 = 0.0 - num9 + num32;
-                num25 = 0.0 - num11 + num33;
+                startY = 0.0 - firstLength + firstMinimum;
+                secondStartX = 0.0 - secondLength + secondMinimum;
+                thirdStartX = 0.0 - thirdLength + thirdMinimum;
             }
-            ix = drwList2.Add(new Line(0.0 - num37 + num31, Math.PI * 2.0 * num2, 0.0 - l1 + num31, Math.PI * 2.0 * num2, 1));
+            ix = drwList2.Add(new Line(0.0 - firstFinal + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - l1 + num31, Math.PI * 2.0 * num2, 0.0 - l1 + num31, 0.0, 0));
+            ix = drwList2.Add(new Line(0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, 0.0, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - l1 + num31, 0.0, 0.0 - num34 + num31, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - l1 + firstMinimum, 0.0, 0.0 - firstInitial + firstMinimum, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - num38 + num32, Math.PI * 2.0 * num2, 0.0 - l2 + num32, Math.PI * 2.0 * num2, 1));
+            ix = drwList3.Add(new Line(0.0 - secondFinal + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - l2 + num32, Math.PI * 2.0 * num2, 0.0 - l2 + num32, 0.0, 0));
+            ix = drwList3.Add(new Line(0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, 0.0, 0));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - l2 + num32, 0.0, 0.0 - num35 + num32, 0.0, 1));
+            ix = drwList3.Add(new Line(0.0 - l2 + secondMinimum, 0.0, 0.0 - secondInitial + secondMinimum, 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - num39 + num33, Math.PI * 2.0 * num2, 0.0 - l3 + num33, Math.PI * 2.0 * num2, 1));
+            ix = drwList4.Add(new Line(0.0 - thirdFinal + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - l3 + num33, Math.PI * 2.0 * num2, 0.0 - l3 + num33, 0.0, 0));
+            ix = drwList4.Add(new Line(0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, 0.0, 0));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - l3 + num33, 0.0, 0.0 - num36 + num33, 0.0, 1));
+            ix = drwList4.Add(new Line(0.0 - l3 + thirdMinimum, 0.0, 0.0 - thirdInitial + thirdMinimum, 0.0, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
@@ -919,26 +919,26 @@ namespace SteelsFab.Pipe.Geometry
         public void CalculateExpertPipeConnection(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
         {
             double num = diameterA / 2.0;
-            double num2;
-            double num3;
-            double num4;
+            double branchRadius;
+            double firstComplement;
+            double secondComplement;
             double endY;
             double circumference;
-            double num7;
-            double num8;
+            double secondLength;
+            double lengthDifference;
             double startX = 0.0;
             double startY = 0.0;
-            double num9 = 0.0;
-            int num10;
-            int num11 = 0;
-            int num12 = 0;
-            double num13 = 0.0174532925;
-            double num14;
-            double num15 = Math.PI * num;
-            double num16;
-            double num17;
-            double num18;
-            double num20;
+            double wrappedPosition = 0.0;
+            int firstLineIndex;
+            int hasWrapped = 0;
+            int crossingState = 0;
+            double degreesToRadians = 0.0174532925;
+            double radialOffset;
+            double halfCircumference = Math.PI * num;
+            double outerChord;
+            double innerChord;
+            double sectionDepth;
+            double arcLimit;
             for (int i = 0; i <= 0; i++)
             {
                 ExpertPipes expertPipes = (ExpertPipes)PipesArray[i]!;
@@ -950,218 +950,218 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 drwList[i + 1] = [];
                 objIdentifier[i + 1] = [];
-                num2 = expertPipes.pipediameter / 2.0;
-                double num21 = expertPipes2.pipediameter / 2.0;
-                num3 = 90.0 - expertPipes.zaxisangleW;
-                num4 = 90.0 - expertPipes2.zaxisangleW;
-                num14 = Math.PI * 2.0 * num / 360.0 * expertPipes.radialangleVz;
-                num20 = num * Math.Atan(num2 / num / Math.Sqrt(1.0 - (num2 / num * (num2 / num))));
-                for (endY = -1.0 * num20; endY <= num20; endY++)
+                branchRadius = expertPipes.pipediameter / 2.0;
+                double secondBranchRadius = expertPipes2.pipediameter / 2.0;
+                firstComplement = 90.0 - expertPipes.zaxisangleW;
+                secondComplement = 90.0 - expertPipes2.zaxisangleW;
+                radialOffset = Math.PI * 2.0 * num / 360.0 * expertPipes.radialangleVz;
+                arcLimit = num * Math.Atan(branchRadius / num / Math.Sqrt(1.0 - (branchRadius / num * (branchRadius / num))));
+                for (endY = -1.0 * arcLimit; endY <= arcLimit; endY++)
                 {
-                    num16 = num * Math.Sin(endY / num);
-                    num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
+                    outerChord = num * Math.Sin(endY / num);
+                    sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                    circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 1;
-                        num11 = 1;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 1;
+                        hasWrapped = 1;
                     }
-                    else if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 1;
-                        num11 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 1;
+                        hasWrapped = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 0)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 0;
                     }
-                    if (endY != -1.0 * num20 && num12 == 0)
+                    if (endY != -1.0 * arcLimit && crossingState == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
+                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
-                    startY = num9;
+                    startY = wrappedPosition;
                 }
-                num11 = 0;
-                for (endY = 1.0 * num20; endY >= -1.0 * num20; endY--)
+                hasWrapped = 0;
+                for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY--)
                 {
-                    num16 = num * Math.Sin(endY / num);
-                    num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
+                    outerChord = num * Math.Sin(endY / num);
+                    sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                    circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 1;
-                        num11 = 1;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 1;
+                        hasWrapped = 1;
                     }
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 1)
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 1;
-                        num11 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 1;
+                        hasWrapped = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 0)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 0;
                     }
-                    if (num12 == 0)
+                    if (crossingState == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
+                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
-                    startY = num9;
+                    startY = wrappedPosition;
                 }
-                endY = -1.0 * num20;
-                num16 = num * Math.Sin(endY / num);
-                num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
-                num9 = (!(endY + num15 + num14 > Math.PI * 2.0 * num)) ? (endY + num15 + num14) : (endY + num15 + num14 - (Math.PI * 2.0 * num));
-                num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                num20 = num * Math.Atan(num21 / num / Math.Sqrt(1.0 - (num21 / num * (num21 / num))));
-                for (endY = -1.0 * num20; endY <= num20; endY++)
+                endY = -1.0 * arcLimit;
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
+                firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                arcLimit = num * Math.Atan(secondBranchRadius / num / Math.Sqrt(1.0 - (secondBranchRadius / num * (secondBranchRadius / num))));
+                for (endY = -1.0 * arcLimit; endY <= arcLimit; endY++)
                 {
-                    num16 = num * Math.Sin(endY / num);
-                    num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num13)) + (1.0 / Math.Cos(num4 * num13) * num18);
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
+                    outerChord = num * Math.Sin(endY / num);
+                    sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
+                    circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 1;
-                        num11 = 1;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 1;
+                        hasWrapped = 1;
                     }
-                    else if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 1;
-                        num11 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 1;
+                        hasWrapped = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 0)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 0;
                     }
-                    if (endY != -1.0 * num20 && num12 == 0)
+                    if (endY != -1.0 * arcLimit && crossingState == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
+                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
-                    startY = num9;
+                    startY = wrappedPosition;
                 }
-                num11 = 0;
-                for (endY = 1.0 * num20; endY >= -1.0 * num20; endY--)
+                hasWrapped = 0;
+                for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY--)
                 {
-                    num16 = num * Math.Sin(endY / num);
-                    num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
+                    outerChord = num * Math.Sin(endY / num);
+                    sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
+                    circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 1;
-                        num11 = 1;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 1;
+                        hasWrapped = 1;
                     }
-                    if (endY + num15 + num14 > Math.PI * 2.0 * num && num11 == 1)
+                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14 - (Math.PI * 2.0 * num);
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
+                        crossingState = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 1)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 1;
-                        num11 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 1;
+                        hasWrapped = 0;
                     }
-                    else if (endY + num15 + num14 < Math.PI * 2.0 * num && num11 == 0)
+                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
                     {
-                        num9 = endY + num15 + num14;
-                        num12 = 0;
+                        wrappedPosition = endY + halfCircumference + radialOffset;
+                        crossingState = 0;
                     }
-                    if (num12 == 0)
+                    if (crossingState == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
+                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
-                    startY = num9;
+                    startY = wrappedPosition;
                 }
-                endY = -1.0 * num20;
-                num16 = num * Math.Sin(endY / num);
-                num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
-                num9 = (!(endY + num15 + num14 > Math.PI * 2.0 * num)) ? (endY + num15 + num14) : (endY + num15 + num14 - (Math.PI * 2.0 * num));
-                num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                num10 = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                num10 = drwList[0].Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                num10 = drwList[0].Add(new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                num10 = drwList[0].Add(new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
-                double num22 = (int)(Math.PI * 2.0 * num2);
-                int num23 = (int)num22;
-                double num24;
-                double num25 = 0.0;
-                for (endY = 0.0; endY <= num22; endY++)
+                endY = -1.0 * arcLimit;
+                outerChord = num * Math.Sin(endY / num);
+                sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
+                firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                firstLineIndex = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                firstLineIndex = drwList[0].Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                firstLineIndex = drwList[0].Add(new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                firstLineIndex = drwList[0].Add(new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
+                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                double roundedCircumference = (int)(Math.PI * 2.0 * branchRadius);
+                int wholeCircumference = (int)roundedCircumference;
+                double shiftedOffset;
+                double minimumLength = 0.0;
+                for (endY = 0.0; endY <= roundedCircumference; endY++)
                 {
-                    num24 = num2 * Math.Cos(endY / num2);
-                    num17 = num2 * Math.Sin(endY / num2);
-                    num18 = Math.Sqrt((num * num) - (num24 * num24));
-                    circumference = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
+                    shiftedOffset = branchRadius * Math.Cos(endY / branchRadius);
+                    innerChord = branchRadius * Math.Sin(endY / branchRadius);
+                    sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                    circumference = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
                     if (endY == 0.0)
                     {
-                        num25 = circumference;
+                        minimumLength = circumference;
                     }
-                    else if (circumference < num25)
+                    else if (circumference < minimumLength)
                     {
-                        num25 = circumference;
+                        minimumLength = circumference;
                     }
                 }
                 startY = 0.0;
                 startX = 0.0;
-                for (endY = 0.0; endY <= num22; endY++)
+                for (endY = 0.0; endY <= roundedCircumference; endY++)
                 {
-                    num24 = num2 * Math.Cos(endY / num2);
-                    num17 = num2 * Math.Sin(endY / num2);
-                    num18 = Math.Sqrt((num * num) - (num24 * num24));
-                    circumference = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
-                    num7 = (num17 * Math.Tan(num4 * num13)) + (1.0 / Math.Cos(num4 * num13) * num18);
-                    num8 = num7 - circumference;
-                    if (num8 <= 0.0)
+                    shiftedOffset = branchRadius * Math.Cos(endY / branchRadius);
+                    innerChord = branchRadius * Math.Sin(endY / branchRadius);
+                    sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
+                    circumference = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
+                    secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
+                    lengthDifference = secondLength - circumference;
+                    if (lengthDifference <= 0.0)
                     {
-                        circumference -= num8;
+                        circumference -= lengthDifference;
                     }
-                    if (endY == num23 / 4 * 3)
+                    if (endY == wholeCircumference / 4 * 3)
                     {
                         Circumference = circumference;
                     }
                     if (endY != 0.0)
                     {
-                        num10 = drwList[i + 1].Add(new Line(startX, startY, circumference, endY));
-                        _ = objIdentifier[i + 1].Add(new DrawingObject(2, num10));
+                        firstLineIndex = drwList[i + 1].Add(new Line(startX, startY, circumference, endY));
+                        _ = objIdentifier[i + 1].Add(new DrawingObject(2, firstLineIndex));
                     }
                     startY = endY;
                     startX = circumference;

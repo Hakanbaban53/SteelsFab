@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return;
             }
-            CloseShapeTool before = ShapeHelper.CloneCloseShapeWithSameId(outer, bool0: true);
+            CloseShapeTool before = ShapeHelper.CloneCloseShapeWithSameId(outer, includeBevels: true);
             CloseShapeTool? top = CanGenerateLoopsOnBevel(outer, BevelCuttingType.Top) ? outer.TopBevelCloseShape : null;
             CloseShapeTool? bottom = CanGenerateLoopsOnBevel(outer, BevelCuttingType.Bottom) ? outer.BottomBevelCloseShape : null;
             if (top == null && bottom == null)
@@ -232,14 +232,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool changedBottom = bottom != null && CreateLoopsAutomatic(bottom, settings, otherParts);
             if (changedTop || changedBottom)
             {
-                ShapeHelper.ConvertCurveToArc(outer.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(outer.CloseShapeParam.DrawingObjects, keepIds: true);
                 if (changedTop && top != null)
                 {
-                    ShapeHelper.ConvertCurveToArc(top.CloseShapeParam.DrawingObjects, bool0: true);
+                    ShapeHelper.ConvertCurveToArc(top.CloseShapeParam.DrawingObjects, keepIds: true);
                 }
                 if (changedBottom && bottom != null)
                 {
-                    ShapeHelper.ConvertCurveToArc(bottom.CloseShapeParam.DrawingObjects, bool0: true);
+                    ShapeHelper.ConvertCurveToArc(bottom.CloseShapeParam.DrawingObjects, keepIds: true);
                 }
                 canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camshapeTool0.UniqueID, outer.Id,
                     before.TopBevelCloseShape, before.BottomBevelCloseShape, before.CloseShapeParam.DrawingObjects));
@@ -254,7 +254,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return;
             }
             List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW, keepIds: true);
             edges.Clear();
             edges.AddRange(ordered);
         }
@@ -391,7 +391,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            ShapeHelper.ConvertCurveToArc(list, bool0: true);
+            ShapeHelper.ConvertCurveToArc(list, keepIds: true);
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             CloseShapeTool? item = CloseShapeTool.CreateCloseShapeFromShapes(drawingObjects.CloneWithSameId());
             if (item is null)
@@ -2129,8 +2129,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static bool IsPointOnOuterSideOfCorner(List<IDrawObject> drawObjects, IDrawObject drawObject, UnitPoint secondUnitPoint2)
         {
             if (drawObject is not (LineTool or CurveTool or ArcTool)
-                || ShapeHelper.GetPreviousNonLoopShape(drawObject, drawObjects, flag9: false) is not LineTool lineTool
-                || ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, flag9: false) is not LineTool secondLine)
+                || ShapeHelper.GetPreviousNonLoopShape(drawObject, drawObjects, skipLoops: false) is not LineTool lineTool
+                || ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects, skipLoops: false) is not LineTool secondLine)
             {
                 return false;
             }
@@ -2231,14 +2231,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return;
             }
-            IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, firstDrawObjects, flag9: false);
-            IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(middleLoopObject, firstDrawObjects, flag9: false);
+            IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, firstDrawObjects, skipLoops: false);
+            IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(middleLoopObject, firstDrawObjects, skipLoops: false);
             if (drawObject == null || nextNonLoopShape == null)
             {
                 return;
             }
-            IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject2, secondDrawObjects, flag9: false);
-            IDrawObject? otherNextNonLoopShape = ShapeHelper.GetNextNonLoopShape(middleLoopObject2, secondDrawObjects, flag9: false);
+            IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject2, secondDrawObjects, skipLoops: false);
+            IDrawObject? otherNextNonLoopShape = ShapeHelper.GetNextNonLoopShape(middleLoopObject2, secondDrawObjects, skipLoops: false);
             if (previousNonLoopShape != null && otherNextNonLoopShape != null)
             {
                 if (middleLoopObject.ObjectType == middleLoopObject2.ObjectType)

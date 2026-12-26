@@ -274,7 +274,7 @@ namespace SteelsFab.Desktop.Windows
                     list[num] = drawObject.GetPolyLine();
                 }
             }
-            list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, bool0: false);
+            list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, convertFullEllipses: false);
             return new CAMShapeTool(list);
         }
 

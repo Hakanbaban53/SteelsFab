@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static List<IDrawObject>? Offset(OffsetShape offsetShape, CloseShapeTool closeShape)
         {
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> drawObjects7 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, bool0: false);
+            List<IDrawObject> drawObjects7 = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, convertFullEllipses: false);
             List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(drawObjects7);
             if (closedShapes.Count == 0)
             {

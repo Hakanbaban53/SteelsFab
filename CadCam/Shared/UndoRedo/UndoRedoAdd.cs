@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     if (!camShapes.IsNullOrEmpty())
                     {
                         RemoveLeadPoints(camCanvas2, camShapes);
-                        NotifyPartsQuantity(flag9: true, camCanvas2, camShapes);
+                        NotifyPartsQuantity(isAdded: true, camCanvas2, camShapes);
                     }
                 }
                 return true;
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     if (!camShapes.IsNullOrEmpty())
                     {
                         RestoreLeadPoints(camCanvas2);
-                        NotifyPartsQuantity(flag9: false, camCanvas2, camShapes);
+                        NotifyPartsQuantity(isAdded: false, camCanvas2, camShapes);
                     }
                 }
                 return true;
@@ -147,9 +147,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _leadObjs.Clear();
         }
 
-        private static void NotifyPartsQuantity(bool flag9, CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
+        private static void NotifyPartsQuantity(bool isAdded, CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
         {
-            camCanvas.RaiseUndoRedoPartsQuantityChanged(camShapes, !flag9);
+            camCanvas.RaiseUndoRedoPartsQuantityChanged(camShapes, !isAdded);
         }
 
     }

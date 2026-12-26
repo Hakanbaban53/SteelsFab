@@ -45,7 +45,7 @@ internal class ShapeJoiner
             {
                 continue;
             }
-            List<List<IDrawObject>> ordered = ShapeHelper.ArrangeShapesInContinuousOrder([.. groups[i]], tolerance, bool0: true);
+            List<List<IDrawObject>> ordered = ShapeHelper.ArrangeShapesInContinuousOrder([.. groups[i]], tolerance, keepIds: true);
             if (ordered.IsNullOrEmpty())
             {
                 continue;

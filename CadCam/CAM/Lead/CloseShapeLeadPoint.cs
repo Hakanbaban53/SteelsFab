@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (isInner && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(shapesToLinesAndCurves, flag9: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (isInner && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(shapesToLinesAndCurves, ignoreGenerated: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint fourthUnitPoint = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, liloPointOnShape, hitWidth, ref fourthUnitPoint))

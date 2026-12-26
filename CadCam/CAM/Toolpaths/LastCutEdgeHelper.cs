@@ -298,7 +298,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                     IDrawObject secondDrawObject = fourthDrawObjects[index];
                                     if (secondDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                                     {
-                                        if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))
+                                        if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: false, useSecondStart: true))
                                         {
                                             break;
                                         }
@@ -349,7 +349,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                 {
                                     IDrawObject otherFirstDrawObject = currentRun.Last();
                                     IDrawObject otherSecondDrawObject = otherRun.First();
-                                    if (!ShapeHelper.IsObjectsConnected(otherFirstDrawObject, otherSecondDrawObject, bool0: false, bool1: true))
+                                    if (!ShapeHelper.IsObjectsConnected(otherFirstDrawObject, otherSecondDrawObject, useFirstStart: false, useSecondStart: true))
                                     {
                                         break;
                                     }
@@ -375,7 +375,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             List<IDrawObject> lastRun = pendingRuns.Last();
                             IDrawObject thirdFirstDrawObject = lastRun.Last();
                             IDrawObject thirdSecondDrawObject = firstRun.First();
-                            if (ShapeHelper.IsObjectsConnected(thirdFirstDrawObject, thirdSecondDrawObject, bool0: false, bool1: true))
+                            if (ShapeHelper.IsObjectsConnected(thirdFirstDrawObject, thirdSecondDrawObject, useFirstStart: false, useSecondStart: true))
                             {
                                 lastRun.AddRange([.. firstRun]);
                                 _ = pendingRuns.Remove(firstRun);

@@ -768,7 +768,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list = [.. EllipseHelper.ConvertEllipseToLines(ellipse)];
                 if (list.Count != 0)
                 {
-                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     connectingResult2.OuterCloseShapeDrawObjects = outerCloseShapeDrawObjects;
                 }
             }
@@ -782,7 +782,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, MousePoint);
                 if (@class == null || @class.IsInnerContour)
                 {
-                    connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(connectingResult2.OuterCloseShapeDrawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(connectingResult2.OuterCloseShapeDrawObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     return connectingResult2;
                 }
                 double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
@@ -803,7 +803,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     drawObjects = [.. EllipseHelper.ConvertEllipseToLines(selectedEllipse)];
                     if (drawObjects.Count != 0)
                     {
-                        drawObjects = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                        drawObjects = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
                         int foundIndex = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);
@@ -812,7 +812,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    List<IDrawObject> otherOuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> otherOuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(otherOuterCloseShapeDrawObjects);
                     int cornerSegmentIndex = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);

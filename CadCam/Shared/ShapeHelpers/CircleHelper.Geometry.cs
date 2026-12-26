@@ -26,10 +26,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return PointOnCircle(unitPoint, radius, angle);
         }
 
-        public static int CircleCirlceIntersection(double firstX, double firstY, double firstRadius, double double3, double double4, double secondRadius, ref double hitX, ref double hitY, ref double secondX, ref double secondY)
+        public static int CircleCirlceIntersection(double firstX, double firstY, double firstRadius, double secondCenterX, double secondCenterY, double secondRadius, ref double hitX, ref double hitY, ref double secondX, ref double secondY)
         {
-            double num = double3 - firstX;
-            double deltaY = double4 - firstY;
+            double num = secondCenterX - firstX;
+            double deltaY = secondCenterY - firstY;
             double centerDistance = Math.Sqrt(Math.Pow(deltaY, 2.0) + Math.Pow(num, 2.0));
             if (centerDistance > firstRadius + secondRadius)
             {

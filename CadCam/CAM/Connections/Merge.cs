@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Connections
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
             List<IDrawObject> drawObjects7 = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(drawObjects7, bool0: true);
+            ShapeHelper.ConvertArcToCurve(drawObjects7, keepIds: true);
             drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
             UnitPoint midpoint = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);

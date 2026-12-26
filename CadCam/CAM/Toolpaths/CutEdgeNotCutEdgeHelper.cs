@@ -275,7 +275,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         private static List<List<IDrawObject>>? MergeConnected(List<List<IDrawObject>> chains)
         {
-            return ShapeHelper.MergeShapesAccordingToConnection(chains, bool0: false, bool1: true, CommonConstants.MeetTolerance);
+            return ShapeHelper.MergeShapesAccordingToConnection(chains, useFirstStart: false, useSecondStart: true, CommonConstants.MeetTolerance);
         }
 
         internal static CloseShapeTool? ToCloseShape(CutEdgeNotCutEdgeCloseShapeLeadPoint? leadPoint)

@@ -48,9 +48,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             if (!_ImageToolIds.IsNullOrEmpty())
             {
                 _ImageTools.Clear();
-                _ImageToolIds.ForEach(text6 =>
+                _ImageToolIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = _CanvasLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id.Equals(text6, StringComparison.Ordinal));
+                    IDrawObject? drawObject = _CanvasLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id.Equals(objectId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         _ImageTools.Add(drawObject);

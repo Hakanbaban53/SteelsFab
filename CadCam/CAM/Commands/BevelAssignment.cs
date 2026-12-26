@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CloseShapeTool outer = shape.CAMShapeParam.RequireClosedShapeOuterLayer();
             foreach (CloseShapeTool contour in new[] { outer }.Concat(shape.CAMShapeParam.ClosedShapeInnerObjects))
             {
-                CloseShapeTool before = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+                CloseShapeTool before = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
                 foreach (IDrawObject drawingObject in contour.CloseShapeParam.DrawingObjects)
                 {
                     Assign(drawingObject, bevel, ref changed);

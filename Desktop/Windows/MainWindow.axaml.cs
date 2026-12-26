@@ -6782,7 +6782,7 @@ namespace SteelsFab.Desktop.Windows
 
             foreach (CAMShapeTool part in parts)
             {
-                CloseShapeTool? outer = ShapeHelper.CloneCloseShapeWithSameId(part.CAMShapeParam.ClosedShapeOuterLayer, bool0: true);
+                CloseShapeTool? outer = ShapeHelper.CloneCloseShapeWithSameId(part.CAMShapeParam.ClosedShapeOuterLayer, includeBevels: true);
                 bool hasBottomBevel = BevelShapeHelper.HasBevelCloseShape(outer, BevelCuttingType.Bottom);
                 CloseShapeTool? bottom = hasBottomBevel ? outer!.BottomBevelCloseShape : null;
                 bool bevelsIntersect = hasBottomBevel && ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(outer!);

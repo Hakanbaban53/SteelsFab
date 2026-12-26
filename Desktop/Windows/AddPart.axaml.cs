@@ -1183,7 +1183,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             List<IDrawObject> flattened = RemoveTinyObjects(ShapeHelper.ConvertSplinesToPolylines(reference, CurrentConfiguration.MeasurementUnit));
-            List<IDrawObject> processed = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(flattened, bool0: false);
+            List<IDrawObject> processed = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(flattened, convertFullEllipses: false);
             PartTransferGeometry? validation = PartTransferGeometry.Check(processed);
             if (validation == null)
             {
@@ -1784,7 +1784,7 @@ namespace SteelsFab.Desktop.Windows
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
             drawing = RemoveTinyObjects(ShapeHelper.ConvertSplinesToPolylines(drawing, CurrentConfiguration.MeasurementUnit));
             drawing = CorrectContourCommand.CorrectShapesForCam(drawing);
-            drawing = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing, bool0: false);
+            drawing = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing, convertFullEllipses: false);
             drawObjects = drawing;
             CAMShapeTool cAMShapeTool = new(drawing, keepExisting2)
             {
@@ -1839,7 +1839,7 @@ namespace SteelsFab.Desktop.Windows
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
             drawing = RemoveTinyObjects(ShapeHelper.ConvertSplinesToPolylines(drawing, CurrentConfiguration.MeasurementUnit));
             drawing = CorrectContourCommand.CorrectShapesForCam(drawing);
-            drawing = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing, bool0: false);
+            drawing = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing, convertFullEllipses: false);
             drawObjects = drawing;
             CAMShapeTool cAMShapeTool = new(drawing, keepExisting, camShapeToolOptions)
             {

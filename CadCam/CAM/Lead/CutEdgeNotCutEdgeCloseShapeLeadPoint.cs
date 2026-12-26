@@ -77,12 +77,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryBuildNew(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint, NewLeadPointInput newLeadPointInput, bool isInner)
         {
             _ = new List<CutEdgeNotCutEdgeLeadPoint>();
-            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput.RequireTargetCloseShape(), bool0: true);
+            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput.RequireTargetCloseShape(), includeBevels: true);
             bool hasMicroJoint = MicroJointHelper.HasMicroJoint(closeShapeTool);
             bool flag = CommonCutHelper.HasCommonCut(closeShapeTool);
             CommonEnums.EArc3PDirection eArc3PDirection = isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             ArrangeInDirection(closeShapeTool, eArc3PDirection);
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, keepIds: true);
             CloseShapeTool closeShape = newLeadPointInput.RequireTargetCloseShape();
             if (closeShape.IsOuterShape)
             {
@@ -298,7 +298,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (closeShape != null)
             {
-                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, bool0: true);
+                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, keepIds: true);
                 if (list != null && list.Count != 0)
                 {
                     closeShape.CloseShapeParam.DrawingObjects.Clear();
@@ -483,7 +483,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (list != null && list.Count != 0)
             {
                 CommonEnums.EArc3PDirection eArc3PDirection = (!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection, bool0: true);
+                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection, keepIds: true);
                 list = CutEdgeNotCutEdgeHelper.FillMissingModes([.. list]);
                 if (CutEdgeNotCutEdgeHelper.SplitByMode(list, MicroJointHelper.HasMicroJoint(list)) is not { } split)
                 {
@@ -528,7 +528,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     chains.AddRange(drawObjects);
                 }
-                chains = ShapeHelper.MergeShapesAccordingToConnection(chains, bool0: false, bool1: true, CommonConstants.MeetTolerance);
+                chains = ShapeHelper.MergeShapesAccordingToConnection(chains, useFirstStart: false, useSecondStart: true, CommonConstants.MeetTolerance);
                 if (chains != null && chains.Count != 0)
                 {
                     List<IDrawObject> thirdDrawObjects = [];

@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (isInner && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(shapesToLinesAndCurves, flag9: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (isInner && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(shapesToLinesAndCurves, ignoreGenerated: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint thirdUnitPoint = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, meetPoint, hitWidth, ref thirdUnitPoint))
@@ -6052,7 +6052,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             CommonEnums.EShape eShape = ShapeHelper.DetectShapeType(drawObjects);
-            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(drawObjects, flag9: true);
+            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(drawObjects, ignoreGenerated: true);
             UnitPoint shapeReferencePoint = ShapeHelper.GetShapeReferencePoint(eShape, drawObjects);
             List<IDrawObject> otherDrawObjects = [];
             otherDrawObjects = drawingObjectCollectionType switch
@@ -6164,7 +6164,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 _ = drawObjects.FirstOrDefault(drawObject => drawObject.Id.Equals(updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.First().Id, StringComparison.Ordinal));
             }
             CommonEnums.EShape eShape = ShapeHelper.DetectShapeType(drawObjects);
-            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(drawObjects, flag9: true);
+            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(drawObjects, ignoreGenerated: true);
             UnitPoint shapeReferencePoint = ShapeHelper.GetShapeReferencePoint(eShape, drawObjects);
             CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
             closeShape.Id = id;

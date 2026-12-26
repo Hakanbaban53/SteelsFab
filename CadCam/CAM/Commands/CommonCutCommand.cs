@@ -1262,7 +1262,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             camShape.UpdateMeasurementsAndLocation();
             Configuration configuration = Configuration.GetConfiguration();
             camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            CAMShapeTool cAMShapeTool = (camShape.CAMShapeParam.CommonCutObjects == null || camShape.CAMShapeParam.CommonCutObjects.Count <= 0) ? ShapeOffsetHelper.OffsetCamShapeSharpCorner(camShape, configuration.CuttingOffset / 2.0, bool0: false, out bool flag) : camShape;
+            CAMShapeTool cAMShapeTool = (camShape.CAMShapeParam.CommonCutObjects == null || camShape.CAMShapeParam.CommonCutObjects.Count <= 0) ? ShapeOffsetHelper.OffsetCamShapeSharpCorner(camShape, configuration.CuttingOffset / 2.0, offsetInside: false, out bool flag) : camShape;
             if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCCW);

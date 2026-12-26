@@ -1479,7 +1479,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     list = thirdDrawObjects;
                 }
-                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 GenerateTranistLoop(transitLoopDetails, ref list);
                 if (this is MicroJointLeadPoint or MicroJointCloseShapeLeadPoint)
                 {
@@ -1499,7 +1499,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         LeadHelper.AddLoop(otherLoopDetails, list);
                     }
                 }
-                return ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                return ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.EArc3PDirection.kCW, keepIds: true);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
@@ -1727,25 +1727,25 @@ namespace SteelsFab.CadCam.CAM.Lead
             switch (meetingPoint)
             {
                 case MeetingPoint.StartStart:
-                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: true, bool1: true))
+                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: true, useSecondStart: true))
                     {
                         return ShapeHelper.GetStartPoint(firstDrawObject);
                     }
                     return UnitPoint.Empty;
                 case MeetingPoint.StartEnd:
-                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: true, bool1: false))
+                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: true, useSecondStart: false))
                     {
                         return ShapeHelper.GetStartPoint(firstDrawObject);
                     }
                     return UnitPoint.Empty;
                 case MeetingPoint.EndStart:
-                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))
+                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: false, useSecondStart: true))
                     {
                         return ShapeHelper.GetEndPoint(firstDrawObject);
                     }
                     return UnitPoint.Empty;
                 case MeetingPoint.EndEnd:
-                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: false))
+                    if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, useFirstStart: false, useSecondStart: false))
                     {
                         return ShapeHelper.GetEndPoint(firstDrawObject);
                     }
@@ -2128,7 +2128,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LoopSetting loopSetting = LoopSetting.DefaultSetting();
             if (middleLoopObject.ObjectType == CommonEnums.EShape.Line)
             {
-                IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, list, flag9: false);
+                IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, list, skipLoops: false);
                 if (previousNonLoopShape == null || previousNonLoopShape.ObjectType != CommonEnums.EShape.Line)
                 {
                     return;

@@ -382,12 +382,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     useBevelContours = true;
                 }
             }
-            CloseShapeTool originalContour = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            CloseShapeTool originalContour = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
             List<IDrawObject> drawingObjects = originalContour.CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = originalContour.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = originalContour.BottomBevelCloseShape;
             CAMShapeTool camShape = segmentHit.CamShape;
-            CloseShapeTool editedContour = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            CloseShapeTool editedContour = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
             bool topApplied = false;
             bool bottomApplied = false;
             bool useLastCutLead = true;
@@ -484,14 +484,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            ShapeHelper.ConvertCurveToArc(editedContour.CloseShapeParam.DrawingObjects, bool0: true);
+            ShapeHelper.ConvertCurveToArc(editedContour.CloseShapeParam.DrawingObjects, keepIds: true);
             if (cutTop)
             {
-                ShapeHelper.ConvertCurveToArc((editedContour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((editedContour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, keepIds: true);
             }
             if (cutBottom)
             {
-                ShapeHelper.ConvertCurveToArc((editedContour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((editedContour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, keepIds: true);
             }
             foreach (KeyValuePair<int, LeadPoint> item in orderedLeads)
             {

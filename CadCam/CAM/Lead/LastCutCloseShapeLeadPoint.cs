@@ -374,7 +374,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryBuildLastCutLeads(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint, NewLeadPointInput newLeadPointInput, bool isInner)
         {
             List<BevelCuttingType> bevelCuttingSequence = newLeadPointInput.Configuration.BevelSetting.BevelCuttingSequence;
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput.RequireTargetCloseShape(), bool0: true)
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput.RequireTargetCloseShape(), includeBevels: true)
                 ?? throw new LeadPointFailedException();
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -406,7 +406,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool hasMissingBevel = false;
             if (!isBevelAppliedOnEdges && !isInner && hasMissingBevel && !BevelShapeHelper.HasBevelCloseShape(newLeadPointInput.OriginalSideCloseShape, BevelCuttingType.Bottom) && !LeadHelper.HasVaryingBevelSideHeight(newLeadPointInput.OriginalSideCloseShape))
             {
-                otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(topBevelCloseShape, bool0: true);
+                otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(topBevelCloseShape, includeBevels: true);
                 if (!LoopHelper.CreateLoopsAutomatic(otherCloseShape, newLeadPointInput.Configuration.LoopSetting, newLeadPointInput.NestedShapesOrEmpty))
                 {
                     otherCloseShape = null;
@@ -414,7 +414,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                closeShape = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
+                closeShape = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, includeBevels: true);
                 List<IDrawObject> drawObjects = MergeBevelToSideWhileSideIsZero(closeShape);
                 if (drawObjects != null && drawObjects.Count > 0)
                 {
@@ -1695,7 +1695,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static List<IDrawObject>? GetLastCutObjectsWithLoops(BevelCuttingType bevelCuttingType, CloseShapeTool closeShape)
         {
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true);
             if (closeShapeTool == null)
             {
                 return null;
@@ -2015,7 +2015,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     reverseForBevel = !BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(OriginalSideCloseShape, bevelCuttingType);
                 }
-                List<IDrawObject> list = reverseForBevel ? ShapeHelper.ArrangeShapesInOrderAsPerReference(OriginalSideCloseShape, closeShape.CloseShapeParam.DrawingObjects) : ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, bool0: true);
+                List<IDrawObject> list = reverseForBevel ? ShapeHelper.ArrangeShapesInOrderAsPerReference(OriginalSideCloseShape, closeShape.CloseShapeParam.DrawingObjects) : ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, keepIds: true);
                 closeShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShape.CloseShapeParam.DrawingObjects.AddRange(list);
             }

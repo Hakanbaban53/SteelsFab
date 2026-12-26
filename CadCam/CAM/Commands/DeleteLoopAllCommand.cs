@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static void DeleteLoopsFromContour(bool hasSideLoops, bool hasTopLoops, bool hasBottomLoops, CloseShapeTool contour, CAMShapeTool camShape, CamCanvas camCanvas)
         {
-            CloseShapeTool originalContour = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            CloseShapeTool originalContour = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
             List<IDrawObject> originalObjects = originalContour.CloseShapeParam.DrawingObjects;
             CloseShapeTool? originalTop = originalContour.TopBevelCloseShape;
             CloseShapeTool? originalBottom = originalContour.BottomBevelCloseShape;
@@ -83,14 +83,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 bottomDeleted = TryDeleteLoops(contour.BottomBevelCloseShape, BevelCuttingType.Bottom, contour);
             }
-            ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
+            ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, keepIds: true);
             if (hasTopLoops)
             {
-                ShapeHelper.ConvertCurveToArc((contour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((contour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, keepIds: true);
             }
             if (hasBottomLoops)
             {
-                ShapeHelper.ConvertCurveToArc((contour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc((contour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, keepIds: true);
             }
             if (topDeleted || bottomDeleted)
             {
@@ -328,7 +328,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static void ArrangeInOrder(CloseShapeTool contour)
         {
-            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(contour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(contour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
             contour.CloseShapeParam.DrawingObjects.Clear();
             contour.CloseShapeParam.DrawingObjects.AddRange(ordered);
         }

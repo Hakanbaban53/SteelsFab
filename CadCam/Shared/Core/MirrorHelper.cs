@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (leadPoint is not null and LastCutCloseShapeLeadPoint)
                 {
                     LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint2 = leadPoint as LastCutCloseShapeLeadPoint;
-                    LeadPoint? transformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, allowIntersection: false, camShapes, lastCutCloseShapeLeadPoint2);
+                    LeadPoint? transformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), includeBevels: true), configurationSettings, allowIntersection: false, camShapes, lastCutCloseShapeLeadPoint2);
                     if (transformedLastCutLead == null)
                     {
                         return result;
@@ -471,7 +471,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 else if (leadPoint is not null and CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
                     CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-                    LeadPoint? otherLeadPoint = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, ignoreIntersection: false, camShapes, cutEdgeNotCutEdgeCloseShapeLeadPoint);
+                    LeadPoint? otherLeadPoint = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), includeBevels: true), configurationSettings, ignoreIntersection: false, camShapes, cutEdgeNotCutEdgeCloseShapeLeadPoint);
                     if (otherLeadPoint == null)
                     {
                         return result;
@@ -581,7 +581,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (firstLeadPoint is not null and LastCutCloseShapeLeadPoint)
                     {
                         LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint = firstLeadPoint as LastCutCloseShapeLeadPoint;
-                        LeadPoint? otherTransformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true), configurationSettings, allowIntersection: true, [], lastCutCloseShapeLeadPoint);
+                        LeadPoint? otherTransformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true), configurationSettings, allowIntersection: true, [], lastCutCloseShapeLeadPoint);
                         if (otherTransformedLastCutLead == null)
                         {
                             return result;
@@ -605,7 +605,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         LeadPoint? fourthLeadPoint = null;
                         if (!flag)
                         {
-                            fourthLeadPoint = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true), configurationSettings, ignoreIntersection: true, camShapes, cutEdgeLeadPoint);
+                            fourthLeadPoint = CutEdgeNotCutEdgeCloseShapeLeadPoint.MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true), configurationSettings, ignoreIntersection: true, camShapes, cutEdgeLeadPoint);
                         }
                         else
                         {

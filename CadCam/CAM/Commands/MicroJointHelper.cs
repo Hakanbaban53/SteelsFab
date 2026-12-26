@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
             {
                 CloseShapeTool? original = microJointCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
-                CloseShapeTool? copy = ShapeHelper.CloneCloseShapeWithSameId(original, bool0: true);
+                CloseShapeTool? copy = ShapeHelper.CloneCloseShapeWithSameId(original, includeBevels: true);
                 List<List<IDrawObject>>? segments = SplitByLeadPoints(microJointCloseShapeLeadPoint, copy, keepMicroJoints);
                 if (segments != null && segments.Count != 0)
                 {
@@ -355,7 +355,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<List<IDrawObject>> segments = [];
                 List<IDrawObject> ordered = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 CommonEnums.EArc3PDirection direction = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                ordered = ShapeHelper.ArrangeShapesInContinuousOrder(ordered, direction, bool0: true);
+                ordered = ShapeHelper.ArrangeShapesInContinuousOrder(ordered, direction, keepIds: true);
                 List<List<IDrawObject>> pieces = SplitAtMicroJoints(ordered, keepMicroJoints);
                 if (pieces != null && pieces.Count != 0)
                 {
@@ -579,7 +579,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     IDrawObject? firstEdge = firstPiece.FirstOrDefault();
                     IDrawObject? lastEdge = lastPiece.LastOrDefault();
-                    if (firstEdge != null && lastEdge != null && ShapeHelper.IsObjectsConnected(firstEdge, lastEdge, bool0: true, bool1: false))
+                    if (firstEdge != null && lastEdge != null && ShapeHelper.IsObjectsConnected(firstEdge, lastEdge, useFirstStart: true, useSecondStart: false))
                     {
                         lastPiece.AddRange([.. firstPiece]);
                         _ = pieces.Remove(firstPiece);

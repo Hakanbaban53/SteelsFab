@@ -440,7 +440,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        List<IDrawObject> contourShapes = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, bool0: false);
+                        List<IDrawObject> contourShapes = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, convertFullEllipses: false);
                         CAMShapeTool? camShape = CommonCanvas.CreateCAMShape(contourShapes);
                         if (camShape == null)
                         {

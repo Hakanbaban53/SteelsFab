@@ -33,9 +33,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             if (_drawObjectsIds.Count > 0)
             {
                 List<IDrawObject> drawObjects = [];
-                _drawObjectsIds.ForEach(text6 =>
+                _drawObjectsIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(text6, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(text6, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         drawObjects.Add(drawObject);
@@ -67,9 +67,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             if (_drawObjectsIds.Count > 0)
             {
                 List<IDrawObject> drawObjects = [];
-                _drawObjectsIds.ForEach(text6 =>
+                _drawObjectsIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(text6, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(text6, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         drawObjects.Add(drawObject);

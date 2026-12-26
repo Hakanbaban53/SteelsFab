@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 if (isUndoable)
                 {
-                    wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(cAMShapeTool.UniqueID, rotationAngle, referencePoint, bool0: false));
+                    wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(cAMShapeTool.UniqueID, rotationAngle, referencePoint, rotateLeadPoint: false));
                 }
                 cAMShapeTool.UpdateMeasurementsAndLocation();
                 if (!wpfcamCanvas0.ToolPath.RotateLeadPoints(wpfcamCanvas0, cAMShapeTool, rotationAngle, referencePoint, isUndoable, keepSelection))
@@ -390,7 +390,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint leadPoint = item;
                 if (leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint2)
                 {
-                    LeadPoint? transformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configuration0, allowIntersection: false, camShapes, lastCutCloseShapeLeadPoint2);
+                    LeadPoint? transformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), includeBevels: true), configuration0, allowIntersection: false, camShapes, lastCutCloseShapeLeadPoint2);
                     if (transformedLastCutLead == null)
                     {
                         return result;
@@ -473,7 +473,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     LeadPoint fourthLeadPoint = thirdLeadPoint;
                     if (fourthLeadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
                     {
-                        LeadPoint? otherTransformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true), configuration0, allowIntersection: true, [], lastCutCloseShapeLeadPoint);
+                        LeadPoint? otherTransformedLastCutLead = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, closeShape, ShapeHelper.CloneCloseShapeWithSameId(closeShape, includeBevels: true), configuration0, allowIntersection: true, [], lastCutCloseShapeLeadPoint);
                         if (otherTransformedLastCutLead == null)
                         {
                             return result;

@@ -83,20 +83,20 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (drawObject is CAMShapeTool cAMShape)
                 {
                     List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, keepArcIds: true);
                     if (includeInner)
                     {
                         List<CloseShapeTool> closedShapeInnerObjects = cAMShape.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool inner in closedShapeInnerObjects)
                         {
-                            outline.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(inner.CloseShapeParam.DrawingObjects, bool0: true));
+                            outline.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(inner.CloseShapeParam.DrawingObjects, keepArcIds: true));
                         }
                     }
                 }
                 else
                 {
                     List<IDrawObject> single = [drawObject];
-                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(single, bool0: true);
+                    outline = ShapeHelper.ConvertShapesToLinesAndCurves(single, keepArcIds: true);
                 }
                 foreach (IDrawObject edge in edges)
                 {

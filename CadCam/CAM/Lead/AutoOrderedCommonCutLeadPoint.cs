@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = drawObject2;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput.OriginalSideCloseShape);
-            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId(), bool0: true);
+            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId(), keepArcIds: true);
             ShapeHelper.ConnectShapes(ref drawObjects);
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(drawObjects, [CommonEnums.EOperationMode.Loop]);
             if (closeShapeTool.IsOuterShape)
@@ -532,7 +532,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryPlaceSliceLeads(bool isSliceCut, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, keepArcIds: true);
             ShapeHelper.ConnectShapes(ref otherDrawObjects);
             IDrawObject drawObject2 = otherDrawObjects.First();
             IDrawObject otherDrawObject = otherDrawObjects.Last();
@@ -558,7 +558,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryRestoreSliceLeads(bool isSliceCut, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects = null)
         {
             List<IDrawObject> otherDrawObjects = leadPoint.DrawObjects.CloneWithSameId();
-            List<IDrawObject> thirdDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects, bool0: true);
+            List<IDrawObject> thirdDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects, keepArcIds: true);
             ShapeHelper.ConnectShapes(ref thirdDrawObjects);
             if (leadPoint.LeadCuttingDirection.ManualCuttingDirection != leadPoint.CuttingDirection)
             {
@@ -587,7 +587,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryMoveSliceLeads(bool isSliceCut, bool isAtEndpoint, LeadPoint leadPoint, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, keepArcIds: true);
             ShapeHelper.ConnectShapes(ref otherDrawObjects);
             _ = ShapeHelper.GetDirection(otherDrawObjects, [CommonEnums.EOperationMode.Loop]);
             if (leadPoint.LeadCuttingDirection.ManualCuttingDirection != leadPoint.CuttingDirection)
@@ -641,7 +641,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryReverseSliceLeads(bool isSliceCut, bool isAtEndpoint, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, keepArcIds: true);
             ShapeHelper.ConnectShapes(ref otherDrawObjects);
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(otherDrawObjects, [CommonEnums.EOperationMode.Loop]);
             if (direction == CommonEnums.EArc3PDirection.kCCW)

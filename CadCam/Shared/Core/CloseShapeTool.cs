@@ -2709,7 +2709,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 flag = false;
                 CommonEnums.EArc3PDirection eArc3PDirection = (!IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                 drawObjects = ShapeHelper.ArrangeShapesInContinuousOrderExtended(drawObjects, eArc3PDirection);
-                ShapeHelper.ConvertCurveToArc(drawObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(drawObjects, keepIds: true);
             }
             closeShape.CloseShapeParam.DrawingObjects.Clear();
             closeShape.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
@@ -2746,13 +2746,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    list = ShapeHelper.ConvertShapesToLinesAndCurves(list, bool0: true);
+                    list = ShapeHelper.ConvertShapesToLinesAndCurves(list, keepArcIds: true);
                     ShapeHelper.ArrangeShapesInStartEndFormat(ref list);
                     for (int num = 0; num < list.Count; num++)
                     {
                         IDrawObject drawObject = list[num];
-                        IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(drawObject, list, flag9: false);
-                        IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, list, flag9: false);
+                        IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(drawObject, list, skipLoops: false);
+                        IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, list, skipLoops: false);
                         if (drawObject.ShapeParam.IsGeneratedObject() && (!ShapeHelper.IsObjectsConnected(drawObject, nextNonLoopShape) || !ShapeHelper.IsObjectsConnected(drawObject, previousNonLoopShape)))
                         {
                             texts2.Add(drawObject.Id);

@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
             if (OrientClockwise(closeShape.CloseShapeParam.DrawingObjects) is not var (source, direction))
             {
                 return;
@@ -453,7 +453,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (skipLoops)
             {
                 CommonEnums.EArc3PDirection eArc3PDirection = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, bool0: true);
+                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection, keepIds: true);
                 if (list != null)
                 {
                     closeShape.CloseShapeParam.DrawingObjects.Clear();
@@ -466,7 +466,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             if (skipLoops)
             {
-                ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, keepIds: true);
             }
         }
 

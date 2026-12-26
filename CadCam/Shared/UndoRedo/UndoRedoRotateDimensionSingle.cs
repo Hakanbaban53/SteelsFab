@@ -6,7 +6,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoRotateDimensionSingle(string string0, double double0, UnitPoint pivot) : IUndoRedoBase
+    internal class UndoRedoRotateDimensionSingle(string shapeId, double double0, UnitPoint pivot) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly double _degree = double0;
@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private readonly UnitPoint _referencePoint = pivot;
 
         [ProtoMember(3)]
-        private readonly string _shapeId = string0;
+        private readonly string _shapeId = shapeId;
 
         public bool DoUndo(ICanvas canvas)
         {

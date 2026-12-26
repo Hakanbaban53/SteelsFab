@@ -9,11 +9,11 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoWholeSheet(string string0) : IUndoRedoBase
+    internal class UndoRedoWholeSheet(string oldSheetInfoPath) : IUndoRedoBase
     {
         [ProtoMember(1)]
         [LegacyName("_OldSheetInfoPath")]
-        public string OldSheetInfoPath { get; private set; } = string0;
+        public string OldSheetInfoPath { get; private set; } = oldSheetInfoPath;
 
         public bool DoUndo(ICanvas canvas)
         {

@@ -190,7 +190,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 edges = [.. EllipseHelper.ConvertEllipseToLines(ellipse).Cast<IDrawObject>()];
                 if (edges.Count != 0)
                 {
-                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> outerCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     result.OuterCloseShapeDrawObjects = outerCloseShapeDrawObjects;
                 }
             }
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     drawObjects = [.. EllipseHelper.ConvertEllipseToLines(pickedEllipse).Cast<IDrawObject>()];
                     if (drawObjects.Count != 0)
                     {
-                        drawObjects = result.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                        drawObjects = result.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
                         int index = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, hitWidth);
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(arranged);
                     int index = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, hitWidth);

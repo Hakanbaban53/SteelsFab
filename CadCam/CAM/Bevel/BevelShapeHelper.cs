@@ -351,12 +351,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            list = ShapeHelper.ConvertShapesToLinesAndCurves(list, bool0: true);
+            list = ShapeHelper.ConvertShapesToLinesAndCurves(list, keepArcIds: true);
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list);
             foreach (IDrawObject item in list)
             {
-                IDrawObject? drawObject = ShapeHelper.GetNextNonLoopShape(item, list, flag9: false);
-                if (drawObject != null && ShapeHelper.IsObjectsConnected(item, drawObject, bool0: false, bool1: true))
+                IDrawObject? drawObject = ShapeHelper.GetNextNonLoopShape(item, list, skipLoops: false);
+                if (drawObject != null && ShapeHelper.IsObjectsConnected(item, drawObject, useFirstStart: false, useSecondStart: true))
                 {
                     if (item.ShapeParam.Bevel is not { } firstBevel || drawObject.ShapeParam.Bevel is not { } nextBevel)
                     {

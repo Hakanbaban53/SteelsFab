@@ -410,9 +410,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 IDrawObject secondDrawObject = possibleCloseShape0.SheetObjects[index];
                 if (isReversed)
                 {
-                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, bool0: false, bool1: true))
+                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, useFirstStart: false, useSecondStart: true))
                     {
-                        IDrawObject? drawObject = ShapeHelper.FindConnectedShape(drawObject2, flag9: false, flag10: true, drawObjects);
+                        IDrawObject? drawObject = ShapeHelper.FindConnectedShape(drawObject2, useFirstStart: false, useSecondStart: true, drawObjects);
                         if (drawObject != null)
                         {
                             possibleCloseShape0.SheetObjects.Insert(index, drawObject);
@@ -422,9 +422,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         }
                     }
                 }
-                else if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, bool0: true, bool1: false))
+                else if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, useFirstStart: true, useSecondStart: false))
                 {
-                    IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(drawObject2, flag9: true, flag10: false, drawObjects);
+                    IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(drawObject2, useFirstStart: true, useSecondStart: false, drawObjects);
                     if (connectedShape != null)
                     {
                         possibleCloseShape0.SheetObjects.Insert(index, connectedShape);
@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             foreach (IDrawObject outerObject in secondDrawObjects)
             {
                 bool flag = false;
-                IDrawObject? drawObject = ShapeHelper.FindConnectedShape(outerObject, flag9: true, flag10: true, firstDrawObjects);
+                IDrawObject? drawObject = ShapeHelper.FindConnectedShape(outerObject, useFirstStart: true, useSecondStart: true, firstDrawObjects);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -513,7 +513,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     closeShapeObjects.Add(item);
                     _ = firstDrawObjects.Remove(drawObject);
                 }
-                drawObject = ShapeHelper.FindConnectedShape(outerObject, flag9: false, flag10: false, firstDrawObjects);
+                drawObject = ShapeHelper.FindConnectedShape(outerObject, useFirstStart: false, useSecondStart: false, firstDrawObjects);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -559,14 +559,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     bool shouldContinue = true;
                     while (shouldContinue)
                     {
-                        IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(outerObject2, flag9: false, flag10: true, otherDrawObjects);
+                        IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(outerObject2, useFirstStart: false, useSecondStart: true, otherDrawObjects);
                         if (connectedShape != null)
                         {
                             possibleCloseShape2.OuterObjects.Add(connectedShape);
                             possibleCloseShape2.AllObjects.Add(connectedShape);
                             outerObject2 = connectedShape;
                             IDrawObject secondDrawObject = possibleCloseShape2.SheetObjects.Last();
-                            if (!ShapeHelper.IsObjectsConnected(connectedShape, secondDrawObject, bool0: false, bool1: false))
+                            if (!ShapeHelper.IsObjectsConnected(connectedShape, secondDrawObject, useFirstStart: false, useSecondStart: false))
                             {
                                 _ = otherDrawObjects.Remove(connectedShape);
                                 continue;
@@ -585,14 +585,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     bool shouldRepeat = true;
                     while (shouldRepeat)
                     {
-                        IDrawObject? otherConnectedShape = ShapeHelper.FindConnectedShape(otherFirstDrawObject, flag9: true, flag10: false, otherDrawObjects);
+                        IDrawObject? otherConnectedShape = ShapeHelper.FindConnectedShape(otherFirstDrawObject, useFirstStart: true, useSecondStart: false, otherDrawObjects);
                         if (otherConnectedShape != null)
                         {
                             possibleCloseShape2.OuterObjects.Add(otherConnectedShape);
                             possibleCloseShape2.AllObjects.Add(otherConnectedShape);
                             otherFirstDrawObject = otherConnectedShape;
                             IDrawObject otherSecondDrawObject = possibleCloseShape2.SheetObjects.Last();
-                            if (!ShapeHelper.IsObjectsConnected(otherConnectedShape, otherSecondDrawObject, bool0: true, bool1: true))
+                            if (!ShapeHelper.IsObjectsConnected(otherConnectedShape, otherSecondDrawObject, useFirstStart: true, useSecondStart: true))
                             {
                                 _ = otherDrawObjects.Remove(otherConnectedShape);
                                 continue;
@@ -622,7 +622,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     if (!(thirdCloseShapeObject.Id == closeShapeObject3.Id))
                     {
                         bool isNextConnected = false;
-                        isNextConnected = (!closeShapeObject3.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, bool0: true, bool1: false) : ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, bool0: false, bool1: true);
+                        isNextConnected = (!closeShapeObject3.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: true, useSecondStart: false) : ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: false, useSecondStart: true);
                         if (!isNextConnected)
                         {
                             isNextConnected = firstDrawObject.Id == thirdCloseShapeObject.OuterObject.Id;

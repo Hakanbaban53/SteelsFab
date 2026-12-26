@@ -26,21 +26,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(5)]
         private readonly bool _rotateDimension;
 
-        public UndoRedoRotateSingle(string shapeId, double degree, UnitPoint referencePoint, bool bool0)
+        public UndoRedoRotateSingle(string shapeId, double degree, UnitPoint referencePoint, bool rotateLeadPoint)
         {
             _shapeId = shapeId;
             _degree = degree;
             _referencePoint = referencePoint;
-            _rotateLeadPoint = bool0;
+            _rotateLeadPoint = rotateLeadPoint;
         }
 
-        public UndoRedoRotateSingle(string shapeId, double degree, UnitPoint referencePoint, bool bool0, bool bool1 = false)
+        public UndoRedoRotateSingle(string shapeId, double degree, UnitPoint referencePoint, bool rotateLeadPoint, bool rotateDimension = false)
         {
             _shapeId = shapeId;
             _degree = degree;
             _referencePoint = referencePoint;
-            _rotateLeadPoint = bool0;
-            _rotateDimension = bool1;
+            _rotateLeadPoint = rotateLeadPoint;
+            _rotateDimension = rotateDimension;
         }
 
         public bool DoUndo(ICanvas canvas)
