@@ -725,13 +725,13 @@ namespace SteelsFab.CadCam.Shared.Core
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint2 = new(textCenter.X - (dimensionTextBoundingBox.Width / 2.0), textCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
             double offsetBy = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), offsetBy, bool0: false);
-            UnitPoint anotherPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle), offsetBy, bool0: false);
+            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), offsetBy, isRounded: false);
+            UnitPoint anotherPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle), offsetBy, isRounded: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if (PointHelper.Distance(unitPoint, otherUnitPoint) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
             {
-                thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), minBirdgeLineLength, bool0: false);
-                anotherPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(dimensionAngle), minBirdgeLineLength, bool0: false);
+                thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), minBirdgeLineLength, isRounded: false);
+                anotherPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(dimensionAngle), minBirdgeLineLength, isRounded: false);
                 double textRotation = 0.0;
                 double extensionAngle = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
                 if (extensionAngle is not 0.0 and not 180.0)
@@ -753,7 +753,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     textRotation = 90.0;
                 }
                 double dimensionTailLineLength = GetDimensionTailLineLength();
-                UnitPoint p = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTailLineLength, bool0: false);
+                UnitPoint p = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTailLineLength, isRounded: false);
                 list.Add(LineTool.GetLine(new LineParameter(thirdUnitPoint, p)));
                 if (textRotation == 0.0)
                 {

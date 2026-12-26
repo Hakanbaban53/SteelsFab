@@ -108,8 +108,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)secondDrawObject;
-                    UnitPoint secondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
-                    UnitPoint otherSecondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: true);
+                    UnitPoint secondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, isClockwise: false);
+                    UnitPoint otherSecondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, isClockwise: true);
                     return PointHelper.Distance(mousePoint, secondUnitPoint).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, otherSecondUnitPoint))
                         ? secondUnitPoint
                         : otherSecondUnitPoint;
@@ -119,8 +119,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Circle)
                     {
                         CircleTool circleTool = (CircleTool)secondDrawObject;
-                        UnitPoint thirdSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
-                        UnitPoint fourthSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: true);
+                        UnitPoint thirdSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, isClockwise: false);
+                        UnitPoint fourthSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, isClockwise: true);
                         return PointHelper.Distance(mousePoint, thirdSecondUnitPoint).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, fourthSecondUnitPoint))
                             ? thirdSecondUnitPoint
                             : fourthSecondUnitPoint;
@@ -133,8 +133,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     return UnitPoint.Empty;
                 }
-                UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: false);
-                UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: true);
+                UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: false);
+                UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: true);
                 return PointHelper.Distance(mousePoint, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint7))
                     ? unitPoint6
                     : unitPoint7;

@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        activeLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true);
+                        activeLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, isSelectable: true);
                         CanvasLayers.Add(activeLayer);
                         AllCanvasLayers.Add(activeLayer);
                     }
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        informerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false);
+                        informerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, isSelectable: false);
                         _ = ActiveLayer;
                         CanvasLayers.Insert(1, informerLayer);
                         AllCanvasLayers.Add(informerLayer);
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (backgroundLayer == null)
                 {
-                    backgroundLayer = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool0: false);
+                    backgroundLayer = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, isSelectable: false);
                     AllCanvasLayers.Add(backgroundLayer);
                 }
                 return backgroundLayer;
@@ -127,7 +127,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (inactiveLayer == null)
                 {
-                    inactiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool0: false);
+                    inactiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, isSelectable: false);
                     AllCanvasLayers.Add(inactiveLayer);
                 }
                 return inactiveLayer;
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (dimensionLayer == null)
                 {
-                    dimensionLayer = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool0: true);
+                    dimensionLayer = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, isSelectable: true);
                     AllCanvasLayers.Add(dimensionLayer);
                 }
                 return dimensionLayer;
@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (imageLayer == null)
                 {
-                    imageLayer = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool0: false);
+                    imageLayer = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, isSelectable: false);
                     AllCanvasLayers.Add(imageLayer);
                 }
                 return imageLayer;
@@ -172,7 +172,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (snapPointLayer == null)
                 {
-                    snapPointLayer = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool0: true);
+                    snapPointLayer = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, isSelectable: true);
                     AllCanvasLayers.Add(snapPointLayer);
                 }
                 return snapPointLayer;
@@ -187,7 +187,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (crossHairLinesLayer == null)
                 {
-                    crossHairLinesLayer = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, bool0: false)
+                    crossHairLinesLayer = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, isSelectable: false)
                     {
                         Visible = false
                     };
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (temporaryLayer == null)
                 {
-                    temporaryLayer = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool0: false);
+                    temporaryLayer = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, isSelectable: false);
                     AllCanvasLayers.Add(temporaryLayer);
                 }
                 return temporaryLayer;

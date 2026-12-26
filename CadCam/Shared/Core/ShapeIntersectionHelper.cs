@@ -239,7 +239,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             double value8 = 0.0;
             double value9 = 0.0;
-            HitUtil.LineEndpoint(ref value6, ref value7, num + (Math.PI / 2.0), 1.0, bool0: false, ref value8, ref value9);
+            HitUtil.LineEndpoint(ref value6, ref value7, num + (Math.PI / 2.0), 1.0, isRounded: false, ref value8, ref value9);
             double value10 = 0.0;
             double value11 = 0.0;
             double secondX = 0.0;
@@ -383,7 +383,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpoint(p1, p2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, isRounded: false);
             double value6 = 0.0;
             double value7 = 0.0;
             double secondX = 0.0;
@@ -904,7 +904,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpoint(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, isRounded: false);
             double value6 = 0.0;
             double value7 = 0.0;
             double secondX = 0.0;
@@ -1274,7 +1274,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             double value8 = 0.0;
             double value9 = 0.0;
-            HitUtil.LineEndpoint(ref value6, ref value7, num + (Math.PI / 2.0), 1.0, bool0: false, ref value8, ref value9);
+            HitUtil.LineEndpoint(ref value6, ref value7, num + (Math.PI / 2.0), 1.0, isRounded: false, ref value8, ref value9);
             double thirdXWhole = 0.0;
             double thirdYWhole = 0.0;
             double thirdXWhole2 = 0.0;
@@ -1396,7 +1396,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p2);
             double num = LineHelper.LineAngleR(p1, p2, 0.0);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, isRounded: false);
             double value6 = 0.0;
             double value7 = 0.0;
             double secondX = 0.0;
@@ -1989,7 +1989,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         UnitPoint unitPoint = LineHelper.LineMidpointWhole(ciP, ciP2);
                         double num3 = LineHelper.LineAngleR(ciP, ciP2, 0.0);
-                        UnitPoint p = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num3 + (Math.PI / 2.0), 1.0, bool0: false);
+                        UnitPoint p = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num3 + (Math.PI / 2.0), 1.0, isRounded: false);
                         LightLineParameter line = new(unitPoint, p);
                         UnitPoint iP3 = UnitPoint.Empty;
                         UnitPoint iP4 = UnitPoint.Empty;
@@ -2265,7 +2265,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, isRounded: false);
             double value6 = 0.0;
             double value7 = 0.0;
             double secondX = 0.0;
@@ -2400,7 +2400,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, isRounded: false);
             double value6 = 0.0;
             double value7 = 0.0;
             double secondX = 0.0;
@@ -3004,7 +3004,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ciP, ciP2);
             double num2 = LineHelper.LineAngleR(ciP, ciP2, 0.0);
-            UnitPoint p = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num2 + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint p = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num2 + (Math.PI / 2.0), 1.0, isRounded: false);
             LineParameter line = new(unitPoint, p);
             UnitPoint iP3 = UnitPoint.Empty;
             UnitPoint iP4 = UnitPoint.Empty;

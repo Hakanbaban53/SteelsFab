@@ -156,12 +156,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(ImageParameter.Points.Min(point4 => point4.XWhole), ImageParameter.Points.Min(point5 => point5.YWhole));
+            return new UnitPoint(ImageParameter.Points.Min(point => point.XWhole), ImageParameter.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(ImageParameter.Points.Max(point4 => point4.XWhole), ImageParameter.Points.Max(point5 => point5.YWhole));
+            return new UnitPoint(ImageParameter.Points.Max(point => point.XWhole), ImageParameter.Points.Max(vertex => vertex.YWhole));
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)

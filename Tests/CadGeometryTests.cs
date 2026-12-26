@@ -56,7 +56,7 @@ namespace SteelsFab.Tests
             UnitPoint second = new(40, 20);
             DimensionOwnerDetail detail = new(null, [first, second]);
 
-            DimensionOwnerDetail cloned = detail.Clone(bool0: true);
+            DimensionOwnerDetail cloned = detail.Clone(cloneOwner: true);
             Assert.Null(cloned.OwnerObject);
             Assert.NotSame(detail.Points, cloned.Points);
             Assert.Equal(new[] { first, second }, cloned.Points);

@@ -288,7 +288,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     num21 = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), dimensionTextGuideLineLength, bool0: false);
+                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), dimensionTextGuideLineLength, isRounded: false);
                 LineParameter lineParameter = new(curve2.CurveParam.StartPoint, p);
                 LineTool line11 = LineTool.GetLine(lineParameter);
                 if (num21 == 0.0)

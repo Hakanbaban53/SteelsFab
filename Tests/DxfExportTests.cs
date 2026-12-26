@@ -1521,7 +1521,7 @@ namespace SteelsFab.Tests
             blocks.AddBlock(block);
 
             DXFLibrary.Insert insert = new("ROTATED", 0, 0, 0, 0, 0, 1, 1, 1, -90);
-            InsertTool insertTool = Assert.IsType<InsertTool>(DxfImportExport.DrawInsertDXF(insert, blocks, bool0: false));
+            InsertTool insertTool = Assert.IsType<InsertTool>(DxfImportExport.DrawInsertDXF(insert, blocks, legacyTextPlacement: false));
             LineTool line = Assert.IsType<LineTool>(Assert.Single(insertTool.InsertParam.InsertObjects));
 
             Assert.Equal(0, line.LineParam.StartPoint.XWhole, 8);

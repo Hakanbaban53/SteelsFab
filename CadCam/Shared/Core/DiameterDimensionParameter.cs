@@ -233,24 +233,24 @@ namespace SteelsFab.CadCam.Shared.Core
             List<IDrawObject> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
             double lineAngle = LineHelper.LineAngle(MousePoint, unitPoint);
-            double num3 = 0.0;
+            double textRotation = 0.0;
             if (lineAngle is not 0.0 and not 180.0)
             {
                 if (lineAngle is (> 0.0 and < 90.0) or (> 270.0 and < 360.0))
                 {
-                    num3 = 180.0;
+                    textRotation = 180.0;
                 }
                 else if (lineAngle is 90.0 or 270.0 or (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                 {
-                    num3 = 0.0;
+                    textRotation = 0.0;
                 }
             }
             else
             {
-                num3 = 90.0;
+                textRotation = 90.0;
             }
             double dimensionTailLineLength = GetDimensionTailLineLength();
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(textRotation), dimensionTailLineLength, isRounded: false);
             List<UnitPoint> unitPoints = [otherUnitPoint, MousePoint, unitPoint];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
             list.Add(polyLine);
@@ -315,8 +315,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (!flag)
                 {
-                    double num6 = Math.Abs(startAngle - endAngle) % 360.0;
-                    if (num6 != 0.0)
+                    double angleDifference = Math.Abs(startAngle - endAngle) % 360.0;
+                    if (angleDifference != 0.0)
                     {
                         CurveParameter otherCurveParameter = new(centerPoint, num, startAngle, endAngle)
                         {
@@ -330,15 +330,15 @@ namespace SteelsFab.CadCam.Shared.Core
             string dimensionText = $"{'Ø'} {Math.Round(num.RoundToSmallPrecision() * 2.0, 4)}";
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint = otherUnitPoint;
-            if (num3 == 0.0)
+            if (textRotation == 0.0)
             {
                 startPoint = new UnitPoint(otherUnitPoint.X + (dimensionTextBoundingBox.Height / 2.0), otherUnitPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
-            else if (num3 == 90.0)
+            else if (textRotation == 90.0)
             {
                 startPoint = new UnitPoint(otherUnitPoint.X - (dimensionTextBoundingBox.Width / 2.0), otherUnitPoint.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
             }
-            else if (num3 == 180.0)
+            else if (textRotation == 180.0)
             {
                 startPoint = new UnitPoint(otherUnitPoint.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), otherUnitPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
             }

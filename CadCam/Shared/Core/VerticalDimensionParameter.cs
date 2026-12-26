@@ -62,13 +62,13 @@ namespace SteelsFab.CadCam.Shared.Core
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint textPosition = new(middle.X - (dimensionTextBoundingBox.Width / 2.0), middle.Y + (dimensionTextBoundingBox.Height / 2.0));
             double gap = (dimensionTextBoundingBox.Height / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint firstTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle + 180.0), gap, bool0: false);
-            UnitPoint secondTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle), gap, bool0: false);
+            UnitPoint firstTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle + 180.0), gap, isRounded: false);
+            UnitPoint secondTip = HitUtil.LineEndpoint(middle, ConversionHelper.DegressToRadians(angle), gap, isRounded: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if (PointHelper.Distance(lineStart, lineEnd) < dimensionTextBoundingBox.Height + (2.0 * minBirdgeLineLength))
             {
-                firstTip = HitUtil.LineEndpoint(lineStart, ConversionHelper.DegressToRadians(angle + 180.0), minBirdgeLineLength, bool0: false);
-                secondTip = HitUtil.LineEndpoint(lineEnd, ConversionHelper.DegressToRadians(angle), minBirdgeLineLength, bool0: false);
+                firstTip = HitUtil.LineEndpoint(lineStart, ConversionHelper.DegressToRadians(angle + 180.0), minBirdgeLineLength, isRounded: false);
+                secondTip = HitUtil.LineEndpoint(lineEnd, ConversionHelper.DegressToRadians(angle), minBirdgeLineLength, isRounded: false);
                 double direction = LineHelper.LineAngle(lineStart, firstTip) % 360.0;
                 if (direction.EqualsInPrecision4(90.0))
                 {

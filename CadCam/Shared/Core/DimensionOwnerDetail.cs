@@ -18,9 +18,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new DimensionOwnerDetail(OwnerObject, list);
         }
 
-        public DimensionOwnerDetail Clone(bool bool0)
+        public DimensionOwnerDetail Clone(bool cloneOwner)
         {
-            if (!bool0)
+            if (!cloneOwner)
             {
                 return Clone();
             }

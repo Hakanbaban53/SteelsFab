@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 if (shapeParameter is LineParameter lineParameter)
                 {
                     double num = ConversionHelper.DegressToRadians(Angle);
-                    lineParameter.EndPoint = HitUtil.LineEndpoint(lineParameter.StartPoint, num, Length, bool0: false);
+                    lineParameter.EndPoint = HitUtil.LineEndpoint(lineParameter.StartPoint, num, Length, isRounded: false);
                 }
             }
         }

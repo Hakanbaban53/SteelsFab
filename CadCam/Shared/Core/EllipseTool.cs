@@ -187,23 +187,23 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint[] GetPolyLinePointsForDirection()
         {
             double num = 0.0;
-            double num3 = 360.0;
-            double num4 = 90.0;
-            double num5 = num4;
+            double endLimit = 360.0;
+            double quadrantStep = 90.0;
+            double firstQuadrant = quadrantStep;
             if (!EllipseParam.IsFullEllipse)
             {
-                num4 *= 180.0 / Math.PI;
+                quadrantStep *= 180.0 / Math.PI;
                 num = EllipseParam.StartAngleR * (180.0 / Math.PI);
-                double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
-                num3 = num + num2;
-                num5 = Convert.ToInt32(num + (num4 - (num % num4)));
+                double sweepDegrees = EllipseParam.SweepAngleR * (180.0 / Math.PI);
+                endLimit = num + sweepDegrees;
+                firstQuadrant = Convert.ToInt32(num + (quadrantStep - (num % quadrantStep)));
             }
             List<UnitPoint> list = [EllipseHelper.GetPointOnEllipse(this, num)];
-            for (double num6 = num5; num6 < num3; num6 += num4)
+            for (double angle = firstQuadrant; angle < endLimit; angle += quadrantStep)
             {
-                list.Add(EllipseHelper.GetPointOnEllipse(this, num6));
+                list.Add(EllipseHelper.GetPointOnEllipse(this, angle));
             }
-            list.Add(EllipseHelper.GetPointOnEllipse(this, num3));
+            list.Add(EllipseHelper.GetPointOnEllipse(this, endLimit));
             return [.. list];
         }
 
@@ -304,39 +304,39 @@ namespace SteelsFab.CadCam.Shared.Core
             List<ISnapPoint> list = [];
             UnitPoint secondUnitPoint = EllipseParam.Points[1];
             double num = LineHelper.LineAngle(EllipseParam.CenterPoint, secondUnitPoint);
-            double num2 = num + 359.0;
+            double endLimit = num + 359.0;
             if (!EllipseParam.IsFullEllipse)
             {
                 num *= 180.0 / Math.PI;
-                num2 *= 180.0 / Math.PI;
-                if (num2 < num)
+                endLimit *= 180.0 / Math.PI;
+                if (endLimit < num)
                 {
-                    num2 += 360.0;
+                    endLimit += 360.0;
                 }
             }
-            int num3 = 0;
+            int quadrantStep = 0;
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.QuadrantSnapPointEnable)
             {
-                num3 = 90;
+                quadrantStep = 90;
             }
             if (snapPointSettings.DivisionSnapPointEnable)
             {
-                num3 = 45;
+                quadrantStep = 45;
             }
-            if (num3 > 0)
+            if (quadrantStep > 0)
             {
-                int num4 = 0;
-                while (num < num2)
+                int quadrantAngle = 0;
+                while (num < endLimit)
                 {
-                    UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num4));
+                    UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(quadrantAngle));
                     if (EllipseHelper.IsPointOnEllipse(EllipseParam, pointOnEllipseUsingLinearEqn))
                     {
                         ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn) : ((SnapPointBase)new QuadrantSnapPoint(this, pointOnEllipseUsingLinearEqn));
                         list.Add(snapPoint);
                     }
-                    num += num3;
-                    num4 += num3;
+                    num += quadrantStep;
+                    quadrantAngle += quadrantStep;
                 }
             }
             if (!EllipseParam.IsFullEllipse && (snapPointSettings.QuadrantSnapPointEnable || snapPointSettings.DivisionSnapPointEnable))
@@ -344,7 +344,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
                 VertexSnapPoint item = new(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item);
-                pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num2));
+                pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(endLimit));
                 item = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item);
             }
@@ -392,28 +392,28 @@ namespace SteelsFab.CadCam.Shared.Core
             List<ISnapPoint> list = [];
             UnitPoint secondUnitPoint = EllipseParam.Points[1];
             double num = LineHelper.LineAngle(EllipseParam.CenterPoint, secondUnitPoint);
-            double num2 = num + 359.0;
+            double endLimit = num + 359.0;
             if (!EllipseParam.IsFullEllipse)
             {
                 num *= 180.0 / Math.PI;
-                num2 *= 180.0 / Math.PI;
-                if (num2 < num)
+                endLimit *= 180.0 / Math.PI;
+                if (endLimit < num)
                 {
-                    num2 += 360.0;
+                    endLimit += 360.0;
                 }
             }
-            int num3 = 45;
-            int num4 = 0;
-            while (num < num2)
+            int quadrantStep = 45;
+            int quadrantAngle = 0;
+            while (num < endLimit)
             {
-                UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num4));
+                UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(quadrantAngle));
                 if (EllipseHelper.IsPointOnEllipse(EllipseParam, pointOnEllipseUsingLinearEqn))
                 {
                     VertexSnapPoint item = new(this, pointOnEllipseUsingLinearEqn);
                     list.Add(item);
                 }
-                num += num3;
-                num4 += num3;
+                num += quadrantStep;
+                quadrantAngle += quadrantStep;
             }
             if (!EllipseParam.IsFullEllipse)
             {
@@ -421,7 +421,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
                 VertexSnapPoint vertexSnapPoint = new(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(vertexSnapPoint);
-                pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num2));
+                pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(endLimit));
                 vertexSnapPoint = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(vertexSnapPoint);
             }

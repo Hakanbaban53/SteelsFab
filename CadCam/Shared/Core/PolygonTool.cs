@@ -69,19 +69,19 @@ namespace SteelsFab.CadCam.Shared.Core
         private void UpdatePolygonPoints(UnitPoint unitPoint)
         {
             double[] array = new double[PolygonParam.Sides];
-            double[] array2 = new double[PolygonParam.Sides];
+            double[] yCoordinates = new double[PolygonParam.Sides];
             double num = Math.PI * 2.0 / PolygonParam.Sides;
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[^1], unitPoint, 0.0)) * Math.PI / 180.0;
+            double angleRadians = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[^1], unitPoint, 0.0)) * Math.PI / 180.0;
             PolygonParam.PolygonPoints.Clear();
             for (int i = 0; i < PolygonParam.Sides; i++)
             {
-                array[i] = PolygonParam.CenterPoint.X + (PolygonParam.Radius * Math.Cos(num2));
-                array2[i] = PolygonParam.CenterPoint.Y + (PolygonParam.Radius * Math.Sin(num2));
-                num2 += num;
+                array[i] = PolygonParam.CenterPoint.X + (PolygonParam.Radius * Math.Cos(angleRadians));
+                yCoordinates[i] = PolygonParam.CenterPoint.Y + (PolygonParam.Radius * Math.Sin(angleRadians));
+                angleRadians += num;
                 UnitPoint item = new()
                 {
                     X = array[i],
-                    Y = array2[i]
+                    Y = yCoordinates[i]
                 };
                 PolygonParam.PolygonPoints.Add(item);
             }
@@ -122,16 +122,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 return true;
             }
             int num = ShapeParam.Points.Length - 1;
-            int num2 = 0;
+            int segmentIndex = 0;
             while (true)
             {
-                if (num2 < num)
+                if (segmentIndex < num)
                 {
-                    if (LineHelper.IsPointInLine(ShapeParam.Points[num2], ShapeParam.Points[num2 + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
+                    if (LineHelper.IsPointInLine(ShapeParam.Points[segmentIndex], ShapeParam.Points[segmentIndex + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         break;
                     }
-                    num2++;
+                    segmentIndex++;
                     continue;
                 }
                 return LineHelper.IsPointInLine(ShapeParam.Points[^2], ShapeParam.Points[0], point, canvas.CoOrdinateSys.GetHitWidth());
@@ -277,12 +277,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(PolygonParam.Points.Min(point4 => point4.XWhole), PolygonParam.Points.Min(point5 => point5.YWhole));
+            return new UnitPoint(PolygonParam.Points.Min(point => point.XWhole), PolygonParam.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(PolygonParam.Points.Max(point4 => point4.XWhole), PolygonParam.Points.Max(point5 => point5.YWhole));
+            return new UnitPoint(PolygonParam.Points.Max(point => point.XWhole), PolygonParam.Points.Max(vertex => vertex.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()

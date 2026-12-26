@@ -19,19 +19,19 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static FileInfo[] GetFiles(string string0, string string1)
+        public static FileInfo[] GetFiles(string folderPath, string searchPattern)
         {
-            DirectoryInfo directoryInfo = new(string0);
-            return directoryInfo.GetFiles(string1);
+            DirectoryInfo directoryInfo = new(folderPath);
+            return directoryInfo.GetFiles(searchPattern);
         }
 
-        public static void DeleteFile(string string0)
+        public static void DeleteFile(string filePath)
         {
             try
             {
-                if (File.Exists(string0))
+                if (File.Exists(filePath))
                 {
-                    File.Delete(string0);
+                    File.Delete(filePath);
                 }
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
@@ -40,15 +40,15 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static void DeleteFiles(string string0)
+        public static void DeleteFiles(string folderPath)
         {
             try
             {
-                if (!Directory.Exists(string0))
+                if (!Directory.Exists(folderPath))
                 {
                     return;
                 }
-                FileInfo[] files = GetFiles(string0, "*.*");
+                FileInfo[] files = GetFiles(folderPath, "*.*");
                 FileInfo[] array = files;
                 foreach (FileInfo fileInfo in array)
                 {
@@ -165,43 +165,43 @@ namespace SteelsFab.CadCam.Shared.Core
             };
         }
 
-        public static string GetFileExtension(string string0)
+        public static string GetFileExtension(string fileName)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(fileName))
             {
                 return string.Empty;
             }
-            int num = string0.LastIndexOf('.', StringComparison.Ordinal);
-            return num < 0 ? string.Empty : string0[num..];
+            int num = fileName.LastIndexOf('.', StringComparison.Ordinal);
+            return num < 0 ? string.Empty : fileName[num..];
         }
 
-        public static string GetFileNameWithoutExtension(string string0)
+        public static string GetFileNameWithoutExtension(string filePath)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(filePath))
             {
                 return string.Empty;
             }
-            int separator = string0.LastIndexOfAny(['/', '\\']);
-            return RemoveKnownExtension(string0[(separator + 1)..]);
+            int separator = filePath.LastIndexOfAny(['/', '\\']);
+            return RemoveKnownExtension(filePath[(separator + 1)..]);
         }
 
-        private static string RemoveKnownExtension(string text6)
+        private static string RemoveKnownExtension(string fileName)
         {
-            if (string.IsNullOrEmpty(text6))
+            if (string.IsNullOrEmpty(fileName))
             {
-                return text6;
+                return fileName;
             }
-            string fileExtension = GetFileExtension(text6);
+            string fileExtension = GetFileExtension(fileName);
             if (string.IsNullOrEmpty(fileExtension))
             {
-                return text6;
+                return fileName;
             }
             IReadOnlyList<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             return allExtensions != null && allExtensions.Count != 0
                 ? allExtensions.Any(text => string.Equals(text.Trim(), fileExtension.Trim(), StringComparison.OrdinalIgnoreCase))
-                    ? Path.GetFileNameWithoutExtension(text6)
-                    : text6
-                : text6;
+                    ? Path.GetFileNameWithoutExtension(fileName)
+                    : fileName
+                : fileName;
         }
 
         public static string GetSearchPattern(CommonEnums.FileExtension fileExtension0)

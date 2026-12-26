@@ -89,8 +89,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             foreach (ArcTool arc in OvalParam.DrawingObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
-                int num2 = arc.IsHitPoint(canvas, pointToCheck);
-                if (num2 > 0)
+                int hitIndex = arc.IsHitPoint(canvas, pointToCheck);
+                if (hitIndex > 0)
                 {
                     PointToEdit = 2;
                     return PointToEdit;

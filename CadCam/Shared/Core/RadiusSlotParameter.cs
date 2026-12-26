@@ -112,9 +112,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double num = (OuterRadius - InnerRadius) / 2.0;
             double x = InnerRadius + num;
-            double num2 = ConversionHelper.RadiansToDegrees(Math.Atan2(num, x));
-            double sAngle = StartAngle + num2;
-            double eAngle = EndAngle - num2;
+            double cornerAngle = ConversionHelper.RadiansToDegrees(Math.Atan2(num, x));
+            double sAngle = StartAngle + cornerAngle;
+            double eAngle = EndAngle - cornerAngle;
             ArcTool arc = ArcTool.GetArc(new ArcParameter(CenterPoint, OuterRadius, sAngle, eAngle));
             ArcTool arc2 = ArcTool.GetArc(new ArcParameter(CenterPoint, InnerRadius, sAngle, eAngle));
             UnitPoint unitPoint = LineHelper.LineMidpoint(arc.ArcParam.StartPoint, arc2.ArcParam.StartPoint);

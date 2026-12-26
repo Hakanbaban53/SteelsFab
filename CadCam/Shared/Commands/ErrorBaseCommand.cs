@@ -350,7 +350,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case CommonEnums.EShape.Rectangle:
                         {
                             UnitPoint[] polylinePoints = sourceDrawingObject.GetPolylinePoints(isAllPoints: true);
-                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
+                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, skipDuplicates: true);
                             lines.ForEach(drawObject2 =>
                             {
                                 drawObject2.SetProperties(sourceDrawingObject);

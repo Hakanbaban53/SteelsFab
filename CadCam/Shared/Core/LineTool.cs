@@ -105,8 +105,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, ShapeParam.Bevel.CAxisStartAngle, bevelCutting);
             }
-            string text6 = ("G01 X" + Math.Round(ShapeParam.Points[1].X, 1) + " Y" + Math.Round(ShapeParam.Points[1].Y, 1) + text).Trim();
-            sr.WriteGcodeLine(text6);
+            string line = ("G01 X" + Math.Round(ShapeParam.Points[1].X, 1) + " Y" + Math.Round(ShapeParam.Points[1].Y, 1) + text).Trim();
+            sr.WriteGcodeLine(line);
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)

@@ -184,12 +184,12 @@ namespace SteelsFab.CadCam.CAM.Remnants
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RemnantParam.Points.Min(point => point.XWhole), RemnantParam.Points.Min(point5 => point5.YWhole));
+            return new UnitPoint(RemnantParam.Points.Min(point => point.XWhole), RemnantParam.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RemnantParam.Points.Max(point => point.XWhole), RemnantParam.Points.Max(point5 => point5.YWhole));
+            return new UnitPoint(RemnantParam.Points.Max(point => point.XWhole), RemnantParam.Points.Max(vertex => vertex.YWhole));
         }
 
         public override EntityObject? GetNetDXFEntity()

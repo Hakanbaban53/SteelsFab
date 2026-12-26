@@ -27,8 +27,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             _ = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
             double num2 = num + (Math.PI / 2.0);
             double num3 = num + 4.71238898038469;
-            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint, num2, CommonConstants.InsideTestDistance, bool0: false);
-            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, num3, CommonConstants.InsideTestDistance, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint, num2, CommonConstants.InsideTestDistance, isRounded: false);
+            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, num3, CommonConstants.InsideTestDistance, isRounded: false);
             UnitPoint p;
             UnitPoint p2;
             if (isInsideOffset)
@@ -36,13 +36,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 ArgumentNullException.ThrowIfNull(closeShape);
                 if (closeShape.IsPointInside(otherUnitPoint))
                 {
-                    p = HitUtil.LineEndpoint(firstUnitPoint, num2, offsetBy, bool0: false);
-                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num2, offsetBy, bool0: false);
+                    p = HitUtil.LineEndpoint(firstUnitPoint, num2, offsetBy, isRounded: false);
+                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num2, offsetBy, isRounded: false);
                 }
                 else
                 {
-                    p = HitUtil.LineEndpoint(firstUnitPoint, num3, offsetBy, bool0: false);
-                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num3, offsetBy, bool0: false);
+                    p = HitUtil.LineEndpoint(firstUnitPoint, num3, offsetBy, isRounded: false);
+                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num3, offsetBy, isRounded: false);
                 }
             }
             else
@@ -52,18 +52,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 bool isPointInside = closeShape.IsPointInside(thirdUnitPoint);
                 if (flag && isPointInside)
                 {
-                    otherUnitPoint = HitUtil.LineEndpoint(unitPoint, num2, CommonConstants.InsideTestDistancePointFive, bool0: false);
-                    _ = HitUtil.LineEndpoint(unitPoint, num3, CommonConstants.InsideTestDistancePointFive, bool0: false);
+                    otherUnitPoint = HitUtil.LineEndpoint(unitPoint, num2, CommonConstants.InsideTestDistancePointFive, isRounded: false);
+                    _ = HitUtil.LineEndpoint(unitPoint, num3, CommonConstants.InsideTestDistancePointFive, isRounded: false);
                 }
                 if (!closeShape.IsPointInside(otherUnitPoint))
                 {
-                    p = HitUtil.LineEndpoint(firstUnitPoint, num2, offsetBy, bool0: false);
-                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num2, offsetBy, bool0: false);
+                    p = HitUtil.LineEndpoint(firstUnitPoint, num2, offsetBy, isRounded: false);
+                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num2, offsetBy, isRounded: false);
                 }
                 else
                 {
-                    p = HitUtil.LineEndpoint(firstUnitPoint, num3, offsetBy, bool0: false);
-                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num3, offsetBy, bool0: false);
+                    p = HitUtil.LineEndpoint(firstUnitPoint, num3, offsetBy, isRounded: false);
+                    p2 = HitUtil.LineEndpoint(secondUnitPoint, num3, offsetBy, isRounded: false);
                 }
             }
             return new LineParameter(p, p2);

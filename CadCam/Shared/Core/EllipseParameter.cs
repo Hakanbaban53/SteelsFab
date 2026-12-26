@@ -97,12 +97,12 @@ namespace SteelsFab.CadCam.Shared.Core
             get
             {
                 double num = mStartAngleR * (180.0 / Math.PI);
-                double num2 = mEndAngleR * (180.0 / Math.PI);
-                if (num2 < num)
+                double endDegrees = mEndAngleR * (180.0 / Math.PI);
+                if (endDegrees < num)
                 {
-                    num2 += 360.0;
+                    endDegrees += 360.0;
                 }
-                return (num2 - num) * (Math.PI / 180.0);
+                return (endDegrees - num) * (Math.PI / 180.0);
             }
         }
 

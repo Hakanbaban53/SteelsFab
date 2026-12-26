@@ -1287,7 +1287,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                 else if (unitPoints.Count == 2)
                 {
                     bool hasStartPoint = unitPoints.Any(existing => existing.EqualsInPrecision4(line.LineParam.StartPoint));
-                    bool hasEndPoint = unitPoints.Any(point6 => point6.EqualsInPrecision4(line.LineParam.EndPoint));
+                    bool hasEndPoint = unitPoints.Any(candidate => candidate.EqualsInPrecision4(line.LineParam.EndPoint));
                     if (hasStartPoint && hasEndPoint)
                     {
                         if (!isEndInside)

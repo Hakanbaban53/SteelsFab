@@ -411,8 +411,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
             SheetInfo sheetInfo = new()
             {
                 FileName = fileName,
-                ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true),
-                InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false),
+                ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, isSelectable: true),
+                InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, isSelectable: false),
                 ToolPath = [],
                 SheetSize = nullable0 ?? new SizeF((float)configuration.SheetWidth, (float)configuration.SheetHeight),
                 ReplicationCount = 1

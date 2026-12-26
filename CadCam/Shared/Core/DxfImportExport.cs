@@ -893,7 +893,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject? DrawTextDxf(Entity entity0, bool bool0)
+        internal static IDrawObject? DrawTextDxf(Entity entity0, bool legacyTextPlacement)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             Text text = (Text)entity0;
@@ -919,7 +919,7 @@ namespace SteelsFab.CadCam.Shared.Core
             };
             TextParameter textParameter2 = textParameter;
             textParameter2.Text = Common.DecodeEncodedNonAsciiCharacters(textString);
-            if (!bool0)
+            if (!legacyTextPlacement)
             {
                 textParameter2.ShiftFirstPointToFourthPoint();
             }
@@ -953,7 +953,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return ShapeFactory.CreateShape(CommonEnums.EShape.MText, parameter, text.Color);
         }
 
-        internal static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool bool0)
+        internal static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool legacyTextPlacement)
         {
             if (entity0 is not Dimension dimension)
             {
@@ -980,24 +980,24 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         continue;
                     }
-                    foreach (object item2 in item.GetChildren())
+                    foreach (object child in item.GetChildren())
                     {
-                        if (item2 is SolidHatch hatch)
+                        if (child is SolidHatch hatch)
                         {
                             list.Add(ImportHatch(hatch));
                             continue;
                         }
-                        if (item2 is UnsupportedEntity { EntityType: "SOLID" })
+                        if (child is UnsupportedEntity { EntityType: "SOLID" })
                         {
                             continue;
                         }
 
-                        if (item2 is UnsupportedEntity unsupported)
+                        if (child is UnsupportedEntity unsupported)
                         {
                             throw unsupported.ImportError();
                         }
 
-                        switch (item2)
+                        switch (child)
                         {
                             case PolyLine polyline:
                                 list.AddRange(DrawPolyLineDxf(polyline));
@@ -1016,13 +1016,13 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                                 break;
                             case Insert insert:
-                                if (DrawInsertDXF(insert, blocks0, bool0) is { } shape)
+                                if (DrawInsertDXF(insert, blocks0, legacyTextPlacement) is { } shape)
                                 {
                                     list.Add(shape);
                                 }
                                 break;
                             case Text text:
-                                if (DrawDimensionTextDxf(text, tables0, bool0) is { } drawingText)
+                                if (DrawDimensionTextDxf(text, tables0, legacyTextPlacement) is { } drawingText)
                                 {
                                     list.Add(drawingText);
                                 }
@@ -1115,11 +1115,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool bool0)
+        internal static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool legacyTextPlacement)
         {
             ArgumentNullException.ThrowIfNull(entity0);
             ArgumentNullException.ThrowIfNull(blocks0);
-            return new BlockExpansion(blocks0, new LayerVisibility(null), bool0, CancellationToken.None).Expand((Insert)entity0);
+            return new BlockExpansion(blocks0, new LayerVisibility(null), legacyTextPlacement, CancellationToken.None).Expand((Insert)entity0);
         }
 
         private sealed class LayerVisibility(Tables? tables, double globalLinetypeScale = 1)
@@ -1631,7 +1631,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return ShapeFactory.CreateShape(CommonEnums.EShape.Text, parameter, text.Color);
         }
 
-        internal static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool bool0)
+        internal static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool legacyTextPlacement)
         {
             if (entity0 is not Text text || string.IsNullOrEmpty(text.TextString))
             {
@@ -1639,7 +1639,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             string textString = text.TextString;
             double num = text.Height;
-            if (bool0)
+            if (legacyTextPlacement)
             {
                 num *= 0.75;
             }
@@ -1665,7 +1665,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     textParameter2.TextFont = new CadFont(styleFontName.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);
                 }
             }
-            if (!bool0)
+            if (!legacyTextPlacement)
             {
                 textParameter2.ShiftFirstPointToFourthPoint();
             }

@@ -65,9 +65,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             public static readonly PointDistance Instance = new();
 
-            public double Distance(IBoundable<NtsEnvelope, PointOfShape> item1, IBoundable<NtsEnvelope, PointOfShape> item2)
+            public double Distance(IBoundable<NtsEnvelope, PointOfShape> first, IBoundable<NtsEnvelope, PointOfShape> second)
             {
-                return item1.Bounds.Distance(item2.Bounds);
+                return first.Bounds.Distance(second.Bounds);
             }
         }
     }

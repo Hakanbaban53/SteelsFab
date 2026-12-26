@@ -345,13 +345,13 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = 0.0;
             double y = 0.0;
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
-            int num3 = polylinePoints.Length - 1;
-            for (int i = 0; i < num3; i++)
+            int pointCount = polylinePoints.Length - 1;
+            for (int i = 0; i < pointCount; i++)
             {
                 num += polylinePoints[i].X;
                 y += polylinePoints[i].Y;
             }
-            return new UnitPoint(num / num3, y / num3);
+            return new UnitPoint(num / pointCount, y / pointCount);
         }
 
         internal override Entity GetDXFEntity()

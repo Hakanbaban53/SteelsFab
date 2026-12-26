@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 num2 = 90.0;
             }
-            UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), dimensionTextGuideLineLength, bool0: false);
+            UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), dimensionTextGuideLineLength, isRounded: false);
             LineParameter lineParameter = new(lineTool.LineParam.StartPoint, p3);
             LineTool line2 = LineTool.GetLine(lineParameter);
             if (num2 == 0.0)

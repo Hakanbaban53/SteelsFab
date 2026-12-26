@@ -662,7 +662,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         break;
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints);
-                List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
+                List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, skipDuplicates: true);
                 if (lines.Cast<LineTool>().Any(line => LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, unitPoint, pointTolerance)))
                 {
                     return true;
@@ -718,7 +718,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         break;
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints);
-                List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
+                List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, skipDuplicates: true);
                 if (lines.Cast<LineTool>().Any(line => LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, unitPoint, hitWidth)))
                 {
                     return true;

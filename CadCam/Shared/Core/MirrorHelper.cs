@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (!wpfcamCanvas0.RemanantMarkingTexts.IsNullOrEmpty())
                 {
                     List<TextMarkTool> textMarks = [.. wpfcamCanvas0.RemanantMarkingTexts];
-                    UnitPoint point4 = RectangleHelper.RectangleCenterPoint(rectangle);
+                    UnitPoint center = RectangleHelper.RectangleCenterPoint(rectangle);
                     MirrorRemnantMarkText(axisForFlip, eFlipType0, textMarks);
                 }
             });

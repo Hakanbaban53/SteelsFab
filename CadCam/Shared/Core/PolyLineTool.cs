@@ -278,33 +278,33 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return PolyLineParam.Points.Length == 0
                 ? UnitPoint.Empty
-                : new UnitPoint(PolyLineParam.Points.Min(point4 => point4.XWhole), PolyLineParam.Points.Min(point5 => point5.YWhole));
+                : new UnitPoint(PolyLineParam.Points.Min(point => point.XWhole), PolyLineParam.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
             return PolyLineParam.Points.Length == 0
                 ? UnitPoint.Empty
-                : new UnitPoint(PolyLineParam.Points.Max(point4 => point4.XWhole), PolyLineParam.Points.Max(point5 => point5.YWhole));
+                : new UnitPoint(PolyLineParam.Points.Max(point => point.XWhole), PolyLineParam.Points.Max(vertex => vertex.YWhole));
         }
 
         public override UnitPoint CenterOfGravity()
         {
             double num = 0.0;
-            double num2 = 0.0;
+            double centroidY = 0.0;
             int count = PolyLineParam.PolylinePoints.Count;
             if (count == 0)
             {
                 return UnitPoint.Empty;
             }
 
-            double num3;
+            double crossProduct;
             for (int i = 0; i < count; i++)
             {
                 int index = (i + 1) % count;
-                num3 = (PolyLineParam.PolylinePoints[i].X * PolyLineParam.PolylinePoints[index].Y) - (PolyLineParam.PolylinePoints[index].X * PolyLineParam.PolylinePoints[i].Y);
-                num += (PolyLineParam.PolylinePoints[i].X + PolyLineParam.PolylinePoints[index].X) * num3;
-                num2 += (PolyLineParam.PolylinePoints[i].Y + PolyLineParam.PolylinePoints[index].Y) * num3;
+                crossProduct = (PolyLineParam.PolylinePoints[i].X * PolyLineParam.PolylinePoints[index].Y) - (PolyLineParam.PolylinePoints[index].X * PolyLineParam.PolylinePoints[i].Y);
+                num += (PolyLineParam.PolylinePoints[i].X + PolyLineParam.PolylinePoints[index].X) * crossProduct;
+                centroidY += (PolyLineParam.PolylinePoints[i].Y + PolyLineParam.PolylinePoints[index].Y) * crossProduct;
             }
             double area = Area();
             if (!double.IsFinite(area) || area <= double.Epsilon)
@@ -313,12 +313,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             area *= 6.0;
-            num3 = 1.0 / area;
-            num *= num3;
-            num2 *= num3;
+            crossProduct = 1.0 / area;
+            num *= crossProduct;
+            centroidY *= crossProduct;
             num = Math.Abs(num);
-            num2 = Math.Abs(num2);
-            return new UnitPoint(num, num2);
+            centroidY = Math.Abs(centroidY);
+            return new UnitPoint(num, centroidY);
         }
 
         public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
@@ -374,12 +374,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static List<IDrawObject> GetLines(UnitPoint[] unitPoints, bool bool0)
+        public static List<IDrawObject> GetLines(UnitPoint[] unitPoints, bool skipDuplicates)
         {
             List<IDrawObject> lines = GetLines(unitPoints);
             UnitPoint p = unitPoints.Last();
             UnitPoint unitPoint = unitPoints.First();
-            if (bool0 && !p.IsEqual(unitPoint))
+            if (skipDuplicates && !p.IsEqual(unitPoint))
             {
                 lines.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, unitPoint)));
             }

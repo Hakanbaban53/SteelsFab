@@ -5,7 +5,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract]
-    internal struct Location(double minValue, double double1) : IEquatable<Location>
+    internal struct Location(double minValue, double initialY) : IEquatable<Location>
     {
         [field: ProtoMember(1)]
         [LegacyName("dblX")]
@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [field: ProtoMember(2)]
         [LegacyName("dblY")]
-        public double Y { readonly get; set; } = double1;
+        public double Y { readonly get; set; } = initialY;
 
         public readonly bool IsEmpty => X == double.MinValue && Y == double.MaxValue;
 

@@ -101,9 +101,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            int number7 = -1;
-            _ = InsertParam.InsertObjects.Any(drawObject => (number7 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
-            return number7;
+            int hitIndex = -1;
+            _ = InsertParam.InsertObjects.Any(drawObject => (hitIndex = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
+            return hitIndex;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -195,9 +195,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                double value6 = InsertParam.InsertObjects.Min(drawObject => drawObject.Minimum().XWhole);
-                double value7 = InsertParam.InsertObjects.Min(drawObject2 => drawObject2.Minimum().YWhole);
-                return new UnitPoint(value6, value7);
+                double minimumX = InsertParam.InsertObjects.Min(drawObject => drawObject.Minimum().XWhole);
+                double minimumY = InsertParam.InsertObjects.Min(drawObject2 => drawObject2.Minimum().YWhole);
+                return new UnitPoint(minimumX, minimumY);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
@@ -209,9 +209,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                double value6 = InsertParam.InsertObjects.Max(drawObject => drawObject.Maximum().XWhole);
-                double value7 = InsertParam.InsertObjects.Max(drawObject2 => drawObject2.Maximum().YWhole);
-                return new UnitPoint(value6, value7);
+                double maximumX = InsertParam.InsertObjects.Max(drawObject => drawObject.Maximum().XWhole);
+                double maximumY = InsertParam.InsertObjects.Max(drawObject2 => drawObject2.Maximum().YWhole);
+                return new UnitPoint(maximumX, maximumY);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {

@@ -772,7 +772,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     num = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num), GetDimensionTailLineLength(), bool0: false);
+                UnitPoint p = HitUtil.LineEndpoint(curve.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num), GetDimensionTailLineLength(), isRounded: false);
                 LineTool line = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, p));
                 list.Add(line);
                 if (num == 0.0)

@@ -175,9 +175,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 : QuadrantDrawingObjects.Count;
         }
 
-        public void SetSmallestQuadrantSize(double double1)
+        public void SetSmallestQuadrantSize(double size)
         {
-            smallestSize = double1;
+            smallestSize = size;
         }
     }
 }

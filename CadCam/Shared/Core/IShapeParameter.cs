@@ -107,9 +107,9 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 list.AddRange(fourthSnapPoints);
             }
-            if (snapPointSettings.NodeSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.NodeSnapPoint, out List<ISnapPoint>? value5))
+            if (snapPointSettings.NodeSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.NodeSnapPoint, out List<ISnapPoint>? cachedPoints))
             {
-                list.AddRange(value5);
+                list.AddRange(cachedPoints);
             }
             return list;
         }

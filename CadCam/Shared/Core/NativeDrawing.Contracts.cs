@@ -372,15 +372,15 @@ namespace SteelsFab.CadCam.Shared.Core
     }
 
     [ProtoContract(SkipConstructor = true)]
-    internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool bool0) : ICanvasLayer
+    internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool isSelectable) : ICanvasLayer
     {
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> mlstIdrawObjects = [];
         [ProtoMember(8)]
-        private readonly bool _CanSuspendResumeRTreeUpdate = bool0;
+        private readonly bool _CanSuspendResumeRTreeUpdate = isSelectable;
 
         [ProtoMember(9)]
-        private bool _CanUpdate = bool0;
+        private bool _CanUpdate = isSelectable;
 
         [field: ProtoMember(1)]
         [LegacyName("mstrId")]

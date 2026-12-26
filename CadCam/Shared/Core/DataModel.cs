@@ -747,9 +747,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                foreach (IDrawObject object3 in ImageLayer.Objects)
+                foreach (IDrawObject imageObject in ImageLayer.Objects)
                 {
-                    AddObjectToSelectedList(object3);
+                    AddObjectToSelectedList(imageObject);
                 }
             }
         }

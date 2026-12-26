@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return twopi;
         }
 
-        public static UnitPoint TangentPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, bool bool0)
+        public static UnitPoint TangentPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, bool isClockwise)
         {
             double deltaX = firstUnitPoint.X - secondUnitPoint.X;
             double deltaY = firstUnitPoint.Y - secondUnitPoint.Y;
@@ -52,14 +52,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 return UnitPoint.Empty;
             }
 
-            double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
+            double baseAngle = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
             double ratio = Math.Clamp(radius / num, -1.0, 1.0);
             double angleRadians = Math.Asin(ratio);
-            double num4 = Math.Acos(ratio);
-            double angle = (Math.PI / 2.0) + (num2 - angleRadians);
-            if (bool0)
+            double tangentOffset = Math.Acos(ratio);
+            double angle = (Math.PI / 2.0) + (baseAngle - angleRadians);
+            if (isClockwise)
             {
-                angle = num2 - num4;
+                angle = baseAngle - tangentOffset;
             }
             return LineEndpointFloating(firstUnitPoint, angle, radius, roundToWhole: false);
         }
@@ -67,8 +67,8 @@ namespace SteelsFab.CadCam.Shared.Core
         public static UnitPoint LineEndpointFloatingNoRoundOff(double xWhole, double yWhole, double angle, double segmentLength)
         {
             double num = Math.Cos(angle) * segmentLength;
-            double num2 = Math.Sin(angle) * segmentLength;
-            return new UnitPoint(xWhole + num, yWhole + num2);
+            double offsetY = Math.Sin(angle) * segmentLength;
+            return new UnitPoint(xWhole + num, yWhole + offsetY);
         }
 
         public static UnitPoint LineEndpoint(UnitPoint unitPoint, double direction, double offsetBy)
@@ -76,46 +76,46 @@ namespace SteelsFab.CadCam.Shared.Core
             return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, direction, offsetBy);
         }
 
-        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double num, double offsetBy, bool bool0)
+        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double num, double offsetBy, bool isRounded)
         {
-            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num, offsetBy, bool0);
+            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num, offsetBy, isRounded);
         }
 
         public static UnitPoint LineEndpoint(double xWhole, double yWhole, double direction, double offsetBy)
         {
-            return LineEndpoint(xWhole, yWhole, direction, offsetBy, bool0: true);
+            return LineEndpoint(xWhole, yWhole, direction, offsetBy, isRounded: true);
         }
 
-        public static void LineEndpoint(ref double double0, ref double double1, double double2, double double3, bool bool0, ref double double4, ref double double5)
+        public static void LineEndpoint(ref double startX, ref double startY, double direction, double distance, bool isRounded, ref double endX, ref double endY)
         {
-            if (bool0)
+            if (isRounded)
             {
-                double num = Math.Round(Math.Cos(double2) * double3);
-                double num2 = Math.Round(Math.Sin(double2) * double3);
-                double4 = double0 + num;
-                double5 = double1 + num2;
+                double num = Math.Round(Math.Cos(direction) * distance);
+                double offsetY = Math.Round(Math.Sin(direction) * distance);
+                endX = startX + num;
+                endY = startY + offsetY;
             }
             else
             {
-                double num3 = Math.Round(Math.Cos(double2) * double3, 6);
-                double num4 = Math.Round(Math.Sin(double2) * double3, 6);
-                double4 = double0 + num3;
-                double5 = double1 + num4;
+                double roundedOffsetX = Math.Round(Math.Cos(direction) * distance, 6);
+                double roundedOffsetY = Math.Round(Math.Sin(direction) * distance, 6);
+                endX = startX + roundedOffsetX;
+                endY = startY + roundedOffsetY;
             }
         }
 
-        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double direction, double offsetBy, bool bool0)
+        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double direction, double offsetBy, bool isRounded)
         {
             direction %= Math.PI * 2.0;
-            if (bool0)
+            if (isRounded)
             {
                 double num = Math.Round(Math.Cos(direction) * offsetBy);
-                double num2 = Math.Round(Math.Sin(direction) * offsetBy);
-                return new UnitPoint(xWhole + num, yWhole + num2);
+                double offsetY = Math.Round(Math.Sin(direction) * offsetBy);
+                return new UnitPoint(xWhole + num, yWhole + offsetY);
             }
-            double num3 = Math.Round(Math.Cos(direction) * offsetBy, 6);
-            double num4 = Math.Round(Math.Sin(direction) * offsetBy, 6);
-            return new UnitPoint(xWhole + num3, yWhole + num4);
+            double roundedOffsetX = Math.Round(Math.Cos(direction) * offsetBy, 6);
+            double roundedOffsetY = Math.Round(Math.Sin(direction) * offsetBy, 6);
+            return new UnitPoint(xWhole + roundedOffsetX, yWhole + roundedOffsetY);
         }
 
         public static bool IsPointOnBezierCurve(UnitPoint startPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint endPoint, UnitPoint point, double hitWidth)
@@ -128,22 +128,22 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = 0.0 - secondUnitPoint.Y;
             double x4 = endPoint.X;
             double y3 = endPoint.Y;
-            double num2 = 1.0;
-            double num3 = 0.0;
-            double num4 = 0.0;
+            double startWeight = 1.0;
+            double parameter = 0.0;
+            double step = 0.0;
             while (true)
             {
-                if (num4 <= 30.0)
+                if (step <= 30.0)
                 {
-                    double value6 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
-                    double value7 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
-                    if (CircleHelper.PointInPoint(new UnitPoint(value6, value7), point, hitWidth))
+                    double curveX = (x * startWeight * startWeight * startWeight) + (x2 * 3.0 * startWeight * startWeight * parameter) + (x3 * 3.0 * startWeight * parameter * parameter) + (x4 * parameter * parameter * parameter);
+                    double curveY = (y * startWeight * startWeight * startWeight) + (y2 * 3.0 * startWeight * startWeight * parameter) + (num * 3.0 * startWeight * parameter * parameter) + (y3 * parameter * parameter * parameter);
+                    if (CircleHelper.PointInPoint(new UnitPoint(curveX, curveY), point, hitWidth))
                     {
                         break;
                     }
-                    num2 -= 0.0333;
-                    num3 = 1.0 - num2;
-                    num4++;
+                    startWeight -= 0.0333;
+                    parameter = 1.0 - startWeight;
+                    step++;
                     continue;
                 }
                 return false;

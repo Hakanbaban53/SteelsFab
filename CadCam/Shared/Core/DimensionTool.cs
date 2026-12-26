@@ -119,9 +119,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            int number7 = -1;
-            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => (number7 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
-            return number7;
+            int hitIndex = -1;
+            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => (hitIndex = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
+            return hitIndex;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -167,16 +167,16 @@ namespace SteelsFab.CadCam.Shared.Core
             System.Drawing.PointF pointF = new((float)DimensionParam.DimensionReferencePoint2.XWhole, (float)DimensionParam.DimensionReferencePoint2.YWhole);
             System.Drawing.PointF otherPointF = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF thirdPointF = new(0f, 0f);
-            string text6 = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", text6, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
+            string blockName = "*D" + blockID;
+            DXFLibrary.Dimension dimension = new("Dimensions", blockName, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
                 {
                     LineTool? @object = DimensionParam.Object1 as LineTool;
-                    LineTool? object2 = DimensionParam.Object2 as LineTool;
+                    LineTool? secondLine = DimensionParam.Object2 as LineTool;
                     dimension.Object1 = @object;
-                    dimension.Object2 = object2;
+                    dimension.Object2 = secondLine;
                     dimension.ArcDefinitionPoint = new Graphics.Geometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
                     dimension.SetData(DimensionParam.DimensionType);
                 }

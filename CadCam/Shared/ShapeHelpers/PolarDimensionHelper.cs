@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     num4 = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(brokenConnectingLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(num4), dimensionTextGuideLineLength, bool0: false);
+                UnitPoint p = HitUtil.LineEndpoint(brokenConnectingLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(num4), dimensionTextGuideLineLength, isRounded: false);
                 LineParameter lineParameter = new(brokenConnectingLine.LineParam.EndPoint, p);
                 LineTool line2 = LineTool.GetLine(lineParameter);
                 if (num4 == 0.0)

@@ -523,8 +523,8 @@ namespace SteelsFab.CadCam.CAM.Rendering
                             vertices.Add(ToContourPoint(pointsData.Points[0]));
                             vertices.Add(ToContourPoint(pointsData2.Points[0]));
                         }
-                        List<Point> points = [.. from point2 in pointsData2.Points.Skip(count).Take(count2)
-                                             select ToContourPoint(point2)];
+                        List<Point> points = [.. from vertex in pointsData2.Points.Skip(count).Take(count2)
+                                             select ToContourPoint(vertex)];
                         points.Reverse();
                         vertices.AddRange(points);
                         vertices.Add(vertices[0]);
@@ -590,8 +590,8 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 }
                 if (nextIndex < firstPointsDatas.Count && secondPointsDatas[nextIndex].ObjectType == CommonEnums.EShape.Point)
                 {
-                    list.AddRange([.. from point2 in firstPointsDatas[nextIndex].Points.Skip(1)
-                                   select ToContourPoint(point2)]);
+                    list.AddRange([.. from vertex in firstPointsDatas[nextIndex].Points.Skip(1)
+                                   select ToContourPoint(vertex)]);
                     list.Add(ToContourPoint(secondPointsDatas[nextIndex].Points[0]));
                     num++;
                 }

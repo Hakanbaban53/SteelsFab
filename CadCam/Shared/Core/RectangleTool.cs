@@ -227,12 +227,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RectangleParam.Points.Min(point4 => point4.XWhole), RectangleParam.Points.Min(point5 => point5.YWhole));
+            return new UnitPoint(RectangleParam.Points.Min(point => point.XWhole), RectangleParam.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RectangleParam.Points.Max(point4 => point4.XWhole), RectangleParam.Points.Max(point5 => point5.YWhole));
+            return new UnitPoint(RectangleParam.Points.Max(point => point.XWhole), RectangleParam.Points.Max(vertex => vertex.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()

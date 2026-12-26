@@ -235,8 +235,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double offsetDirection = (!(testAngle >= halfStart) || testAngle > halfEnd) ? 4.71238898038469 : (Math.PI / 2.0);
                 offsetDirection += baseAngle;
                 double alongAngle = baseAngle;
-                UnitPoint offsetStart = HitUtil.LineEndpoint(anchor, offsetDirection, offsetBy, bool0: false);
-                UnitPoint offsetEnd = HitUtil.LineEndpoint(offsetStart, alongAngle, distance, bool0: false);
+                UnitPoint offsetStart = HitUtil.LineEndpoint(anchor, offsetDirection, offsetBy, isRounded: false);
+                UnitPoint offsetEnd = HitUtil.LineEndpoint(offsetStart, alongAngle, distance, isRounded: false);
                 LineParameter shapeParam = reversed ? new LineParameter(offsetEnd, offsetStart) : new LineParameter(offsetStart, offsetEnd);
                 return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
             }

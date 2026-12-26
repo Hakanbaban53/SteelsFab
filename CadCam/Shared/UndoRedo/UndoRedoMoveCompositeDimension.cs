@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
                 {
-                    list.Add(dimensionOwnerDetail.Clone(bool0: true));
+                    list.Add(dimensionOwnerDetail.Clone(cloneOwner: true));
                 }
                 else
                 {

@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     result = new UnitPoint(secondUnitPoint.X, firstUnitPoint.Y);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    result = HitUtil.LineEndpoint(firstUnitPoint, num, offsetBy, bool0: false);
+                    result = HitUtil.LineEndpoint(firstUnitPoint, num, offsetBy, isRounded: false);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Angular:
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static LineTool GetArrowLine(UnitPoint unitPoint, double angle, double arrowAngle, double num)
         {
-            UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(angle + arrowAngle), num, bool0: false);
+            UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(angle + arrowAngle), num, isRounded: false);
             LineParameter lineParameter = new(unitPoint, p);
             return LineTool.GetLine(lineParameter);
         }
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static LineTool GetBrokenConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double offsetBy)
         {
             double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
-            UnitPoint p = HitUtil.LineEndpoint(firstUnitPoint, ConversionHelper.DegressToRadians(num), offsetBy, bool0: false);
+            UnitPoint p = HitUtil.LineEndpoint(firstUnitPoint, ConversionHelper.DegressToRadians(num), offsetBy, isRounded: false);
             return LineTool.GetLine(new LineParameter(secondUnitPoint, p));
         }
 

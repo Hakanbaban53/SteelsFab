@@ -270,7 +270,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
             UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
             IDrawObject? @object = Object1;
-            IDrawObject? object2 = Object2;
+            IDrawObject? secondObject = Object2;
             UnitPoint dimensionLocationPoint = DimensionLocationPoint;
             switch (DimensionType)
             {
@@ -284,7 +284,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     result = PolarDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
                     break;
                 case CommonEnums.DimensionType.Angular:
-                    result = AngularDimensionHelper.GetDimensionObjects(@object, object2, dimensionLocationPoint, this);
+                    result = AngularDimensionHelper.GetDimensionObjects(@object, secondObject, dimensionLocationPoint, this);
                     break;
                 case CommonEnums.DimensionType.Diameter:
                     result = DiameterDimensionHelper.GetDimensionObjects(@object, dimensionLocationPoint, DimensionType);

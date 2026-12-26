@@ -2904,7 +2904,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     case CommonEnums.EShape.Rectangle:
                         {
                             UnitPoint[] polylinePoints = otherDrawObject.GetPolylinePoints(isAllPoints: true);
-                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
+                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, skipDuplicates: true);
                             lines.ForEach(drawObject =>
                             {
                                 drawObject.ShapeParam.IsGenerated = otherDrawObject.ShapeParam.IsGenerated;
@@ -3040,7 +3040,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     case CommonEnums.EShape.Rectangle:
                         {
                             UnitPoint[] polylinePoints = sourceDrawingObject.GetPolylinePoints(isAllPoints: true);
-                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
+                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, skipDuplicates: true);
                             lines.ForEach(drawObject =>
                             {
                                 drawObject.SetProperties(sourceDrawingObject);
@@ -3398,7 +3398,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     case { ObjectType: CommonEnums.EShape.Rectangle }:
                         {
                             UnitPoint[] polylinePoints = item.GetPolylinePoints(isAllPoints: true);
-                            list.AddRange(PolyLineTool.GetLines(polylinePoints, bool0: true));
+                            list.AddRange(PolyLineTool.GetLines(polylinePoints, skipDuplicates: true));
                             continue;
                         }
                     case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.EShape.PolyLine:
