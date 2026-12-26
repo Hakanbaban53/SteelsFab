@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using SteelsFab.CadCam.CAM.Commands;
 using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
@@ -107,6 +109,71 @@ namespace SteelsFab.Tests
                 canvas.DataModel.UndoRedoBuffer.Dirty = false;
                 window.Close();
                 return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task RectangularCommonCutReplacesOnlyThePickedPart()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                ProtoBufInitializer.Init();
+                MainWindow window = new();
+                MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
+                // The startup tip is modal and would hold the test.
+                typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
+                window.Show();
+                CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
+                canvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAM);
+                canvas.ConfigurationSettings.SheetWidth = 500;
+                canvas.ConfigurationSettings.SheetHeight = 300;
+
+                CAMShapeTool part = new([.. Square(100)]) { Data = Path.Combine(Path.GetTempPath(), "part.dxf") };
+                AddPart parts = new(canvas, [])
+                {
+                    NestingType = CommonEnums.NestingAlgorithm.QuickFitAutoNesting,
+                    LstCAMShapes = [.. Enumerable.Range(0, 3).Select(_ => (CAMShapeTool)part.Clone())]
+                };
+                parts.NestingShapeGroupList.Add(new(part, 3));
+                _ = typeof(MainWorkspace).GetMethod("NestAddedParts", Hidden)!.Invoke(workspace, [parts]);
+                for (int attempt = 0; attempt < 200 && canvas.GetCurrentCamShapes().Count < 3; attempt++)
+                {
+                    await Task.Delay(50, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                    Dispatcher.UIThread.RunJobs();
+                }
+
+                foreach (CAMShapeTool shape in canvas.GetCurrentCamShapes())
+                {
+                    canvas.DataModel.AddObjectToSelectedList(shape);
+                }
+
+                canvas.PartsCollection.Add(new SinglePartInfo { Data = (string)part.Data!, TotalParts = 3, NestedParts = 3, RealPart = part });
+                CAMShapeTool picked = (CAMShapeTool)canvas.DataModel.SelectedObjects.First();
+                LineTool edge = picked.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>().First();
+                LineParameter line = (LineParameter)edge.ShapeParam;
+                UnitPoint middle = new((line.StartPoint.XWhole + line.EndPoint.XWhole) / 2, (line.StartPoint.YWhole + line.EndPoint.YWhole) / 2);
+                RectangularCommonCutCommand command = new() { CurrentCanvas = canvas };
+                command.Execute();
+                command.Execute(middle, CommandEnums.CommandSenderType.MouseUp);
+
+                List<CAMShapeTool> remaining = canvas.GetCurrentCamShapes();
+                Assert.Equal(2, remaining.Count);
+                Assert.DoesNotContain(remaining, shape => shape.UniqueID == picked.UniqueID);
+                Assert.Equal(2, canvas.PartsCollection.Single().NestedParts);
+
+                foreach (Window dialog in window.OwnedWindows.ToArray())
+                {
+                    dialog.Close();
+                }
+
+                // Closing with unsaved work would ask whether to save it.
+                typeof(MainWorkspace).GetField("camWorkspaceChanged", Hidden)!.SetValue(workspace, false);
+                canvas.DataModel.UndoRedoBuffer.Dirty = false;
+                window.Close();
+                Dispatcher.UIThread.RunJobs();
+                return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 

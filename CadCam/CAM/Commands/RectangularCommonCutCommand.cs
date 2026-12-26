@@ -608,6 +608,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     otherPartInfoFromData.UpdateNestedPartQuantity(-1, wPFCamCanvas.CurrentSheetReplicateCount);
                     number = PartPanelHelper.GetRemainingShapeCount(otherPartInfoFromData, wPFCamCanvas.CurrentSheetReplicateCount);
                     CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
+                    // The grid replaces the picked shape only, so the rest of the selection stays on the sheet.
+                    CurrentCanvas.DataModel.RemoveFromSelectedObjectList(drawObjects.Skip(1));
                     CurrentCanvas.DataModel.DeleteSelectedObjects();
                     Configuration otherConfiguration = Configuration.GetConfiguration();
                     double usableWidth = otherConfiguration.SheetWidth - otherConfiguration.SheetLeftMargin - otherConfiguration.SheetRightMargin;
