@@ -40,6 +40,43 @@ namespace SteelsFab.Pipe.Geometry
             return true;
         }
 
+        /// <summary>Whether this opening and another one cut into each other on the vessel surface.</summary>
+        internal bool Overlaps(RadialVesselCut other)
+        {
+            (double X, double Y)[] first = Opening(Azimuth, 0);
+            double offset = Turn(other.Azimuth - Azimuth) * Radius;
+            (double X, double Y)[] second = other.Opening(other.Azimuth, offset);
+            return first.Any(point => Contains(second, point)) || second.Any(point => Contains(first, point));
+
+            static bool Contains((double X, double Y)[] outline, (double X, double Y) point)
+            {
+                bool inside = false;
+                for (int i = 0, j = outline.Length - 1; i < outline.Length; j = i++)
+                {
+                    (double X, double Y) a = outline[i], b = outline[j];
+                    if ((a.Y > point.Y) != (b.Y > point.Y) && point.X < a.X + ((point.Y - a.Y) * (b.X - a.X) / (b.Y - a.Y)))
+                    {
+                        inside = !inside;
+                    }
+                }
+                return inside;
+            }
+        }
+
+        // The opening unrolled around its own centre, so that it never splits at the seam.
+        private (double X, double Y)[] Opening(double centre, double offset)
+        {
+            return [.. Enumerable.Range(0, 90).Select(i => Sample(Revolution * i / 90))
+                .Select(point => (point.Station, offset + (Turn(point.Azimuth - centre) * Radius)))];
+        }
+
+        // The shortest signed angle.
+        private static double Turn(double angle)
+        {
+            double normalized = Normalize(angle);
+            return normalized > Math.PI ? normalized - Revolution : normalized;
+        }
+
         internal static double Normalize(double angle)
         {
             double remainder = angle % Revolution;

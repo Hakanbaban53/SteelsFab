@@ -62,12 +62,26 @@ namespace SteelsFab.Pipe.Editors
             InvalidateVisual();
         }
 
+        private static double Padding(Size size)
+        {
+            // Leaves room for the dimension lines below and beside the pattern.
+            return Math.Min(48, Math.Min(size.Width, size.Height) * 0.2);
+        }
+
+        // The pattern also stays below the zoom buttons, which float over the top edge.
+        private static double TopInset(Size size)
+        {
+            return Math.Clamp(52 - Padding(size), 0, size.Height * 0.1);
+        }
+
+        private Point Center => new(Bounds.Width / 2, (Bounds.Height + TopInset(Bounds.Size)) / 2);
+
         private double DrawingScale(Size size)
         {
             PipeDevelopment shown = drawing ?? throw new InvalidOperationException("There is no development to scale.");
-            double padding = Math.Min(32, Math.Min(size.Width, size.Height) * 0.2);
+            double padding = Padding(size);
             double scaleX = shown.Width > 0 ? Math.Max(1, size.Width - (padding * 2)) / shown.Width : double.PositiveInfinity;
-            double scaleY = shown.Height > 0 ? Math.Max(1, size.Height - (padding * 2)) / shown.Height : double.PositiveInfinity;
+            double scaleY = shown.Height > 0 ? Math.Max(1, size.Height - (padding * 2) - TopInset(size)) / shown.Height : double.PositiveInfinity;
             return Math.Min(scaleX, scaleY) * zoom;
         }
 
@@ -79,7 +93,7 @@ namespace SteelsFab.Pipe.Editors
             context.FillRectangle(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas)), bounds);
             if (drawing == null)
             {
-                using TextLayout text = new(PipeEditorText.PipeText("SelectCalculateToPreviewTheDevelopment"),
+                using TextLayout text = new(PipeEditorText.PipeText("NoDevelopmentYet"),
                     Typeface.Default, 12, new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted)),
                     TextAlignment.Center, TextWrapping.Wrap, maxWidth: bounds.Width);
                 text.Draw(context, new Point(0, (bounds.Height - text.Height) / 2));
@@ -105,7 +119,7 @@ namespace SteelsFab.Pipe.Editors
             }
 
             double scale = DrawingScale(bounds.Size);
-            Point translation = bounds.Center + pan;
+            Point translation = Center + pan;
             Point origin = translation + new Vector(-(drawing.MinX + (drawing.Width * 0.5)) * scale,
                 (drawing.MinY + (drawing.Height * 0.5)) * scale);
             Pen axis = new(new SolidColorBrush(gridColor), dashStyle: DashStyle.Dash);
@@ -119,6 +133,8 @@ namespace SteelsFab.Pipe.Editors
                 context.DrawLine(axis, new Point(0, origin.Y), new Point(bounds.Width, origin.Y));
             }
 
+            DrawDimensions(context, colors, new Rect(translation.X - (drawing.Width * scale / 2),
+                translation.Y - (drawing.Height * scale / 2), drawing.Width * scale, drawing.Height * scale));
             using DrawingContext.PushedState transform = context.PushTransform(Matrix.CreateScale(scale, scale) *
                 Matrix.CreateTranslation(translation.X, translation.Y));
             if (strokes.Length != paths.Length || strokeScale != scale || strokeDark != dark)
@@ -146,6 +162,43 @@ namespace SteelsFab.Pipe.Editors
                 {
                     context.DrawGeometry(null, strokes[color], path);
                 }
+            }
+        }
+
+        // The overall width below the pattern and the height to its right.
+        private void DrawDimensions(DrawingContext context, ThemeColors colors, Rect pattern)
+        {
+            const double offset = 18, tick = 5;
+            SolidColorBrush ink = new(PipeCatalogCard.ColorFromRgb(colors.Muted));
+            SolidColorBrush paper = new(PipeCatalogCard.ColorFromRgb(colors.Canvas));
+            Pen pen = new(ink);
+            if (pattern.Width > 0)
+            {
+                double y = pattern.Bottom + offset;
+                context.DrawLine(pen, new Point(pattern.Left, y), new Point(pattern.Right, y));
+                context.DrawLine(pen, new Point(pattern.Left, y - tick), new Point(pattern.Left, y + tick));
+                context.DrawLine(pen, new Point(pattern.Right, y - tick), new Point(pattern.Right, y + tick));
+                Label(drawing!.Width, new Point(pattern.Center.X, y));
+            }
+
+            if (pattern.Height > 0)
+            {
+                double x = pattern.Right + offset;
+                context.DrawLine(pen, new Point(x, pattern.Top), new Point(x, pattern.Bottom));
+                context.DrawLine(pen, new Point(x - tick, pattern.Top), new Point(x + tick, pattern.Top));
+                context.DrawLine(pen, new Point(x - tick, pattern.Bottom), new Point(x + tick, pattern.Bottom));
+                Point middle = new(x, pattern.Center.Y);
+                using DrawingContext.PushedState turned = context.PushTransform(Matrix.CreateTranslation(-middle.X, -middle.Y) *
+                    Matrix.CreateRotation(Math.PI / 2) * Matrix.CreateTranslation(middle.X, middle.Y));
+                Label(drawing!.Height, middle);
+            }
+
+            void Label(double length, Point centre)
+            {
+                using TextLayout text = new($"{PipeEditorText.Format(length)} mm", Typeface.Default, 11, ink);
+                Rect box = new(centre.X - (text.Width / 2) - 4, centre.Y - (text.Height / 2), text.Width + 8, text.Height);
+                context.FillRectangle(paper, box);
+                text.Draw(context, new Point(box.X + 4, box.Y));
             }
         }
 
@@ -309,7 +362,7 @@ namespace SteelsFab.Pipe.Editors
 
             double nextZoom = Math.Clamp(zoom * factor, 0.1, 80);
             double ratio = nextZoom / zoom;
-            Vector offset = point - new Rect(Bounds.Size).Center;
+            Vector offset = point - Center;
             pan = offset - ((offset - pan) * ratio);
             zoom = nextZoom;
             InvalidateVisual();
@@ -317,7 +370,7 @@ namespace SteelsFab.Pipe.Editors
 
         internal void ZoomBy(double factor)
         {
-            ZoomAt(new Rect(Bounds.Size).Center, factor);
+            ZoomAt(Center, factor);
         }
 
         protected override void OnKeyDown(KeyEventArgs e)

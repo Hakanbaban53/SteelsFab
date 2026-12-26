@@ -1718,6 +1718,12 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Platte</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>diese Öffnungen überschneiden sich. Die Abwicklung schneidet die Stutzen nicht gegeneinander.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>der Stutzen ist breiter als der Grundkörper. Verkleinern Sie seinen Durchmesser.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Zweites Rohr</value>
   </data>
@@ -1751,9 +1757,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Anzahl</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Berechnen</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Prüfen Sie Bogenwinkel, Längen, Biegeradius und die Anzahl der 1–64 Mittelstücke.</value>
   </data>
@@ -1784,6 +1787,15 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Kopieren</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Eigenes Rohr erstellen</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Eigenes Rohr</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Grundkörper bemaßen und beliebig viele Stutzen hinzufügen</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Ausschneiden</value>
   </data>
@@ -1798,6 +1810,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2 muss größer als D1 und die Höhe muss positiv sein.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>Die Abwicklung ist nicht aktuell.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Abwicklungsteil</value>
@@ -1817,11 +1832,11 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Maßskizze</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Maße</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Ziehen zum Drehen · Umschalt + Ziehen zum Verschieben</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Stutzen duplizieren</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Jede Öffnung muss innerhalb der Behälterlänge liegen. Prüfen Sie L1, L2 und den Abzweigwinkel.</value>
@@ -1873,6 +1888,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Vorne</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Allgemein</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Höhe (mm)</value>
@@ -1976,6 +1994,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Für dieses Teil gibt es keine Abwicklung.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Noch keine Abwicklung.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Keine Vorlagen entsprechen der Suche.</value>
   </data>
@@ -1994,23 +2015,17 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Orientierungshilfen</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Parameter geändert. Wählen Sie „Berechnen“, um die Abwicklung zu aktualisieren.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Teil</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Teilmaße</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Teile</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Einfügen</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Rohrdurchmesser (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Rohrmaße</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Rohrlänge (mm)</value>
@@ -2033,20 +2048,23 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Hinten</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Stutzen entfernen</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Ausgewählten Abzweig entfernen</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Rechtwinkliger Anschluss</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Dieses Teil wird durch Drehen des Rohrs geschnitten. Eine Rotationsschnittbahn gibt es noch nicht; als DXF exportieren.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Stützpunkte pro Umdrehung</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Vorlagen suchen</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Wählen Sie „Berechnen“, um die Abwicklung anzuzeigen.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Gemeinsamer Durchmesser (mm)</value>

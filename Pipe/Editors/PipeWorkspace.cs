@@ -181,7 +181,7 @@ namespace SteelsFab.Pipe.Editors
 
         private void OpenTemplate(PipeCatalogTemplate template)
         {
-            UserControl editor = CreateEditor(template.ConnectionTemplate, template.Drawing);
+            UserControl editor = CreateEditor(template.ConnectionTemplate, template.Drawing, template == PipeCatalogTemplate.Custom);
             string title = template.Title;
             int number = drawingNumbers.TryGetValue(title, out int previous) ? previous + 1 : 1;
             Page page = new(editor, number == 1 ? title : $"{title} · {number}");
@@ -191,9 +191,9 @@ namespace SteelsFab.Pipe.Editors
             SelectedPage = page;
         }
 
-        private UserControl CreateEditor(PipeConnection.Template? connection, int drawing)
+        private UserControl CreateEditor(PipeConnection.Template? connection, int drawing, bool custom = false)
         {
-            return connection is { } template ? new PipeConnectionEditor(template) : new DrawingEditor(drawing, EditBranches);
+            return connection is { } template ? new PipeConnectionEditor(template) : new DrawingEditor(drawing, EditBranches, custom);
         }
 
         private Task EditBranches(PipeBranchEditor editor)

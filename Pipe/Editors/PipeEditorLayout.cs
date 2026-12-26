@@ -1,5 +1,5 @@
-using SteelsFab.Pipe.Geometry;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
@@ -12,6 +12,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using SteelsFab.Appearance;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
@@ -19,11 +20,6 @@ namespace SteelsFab.Pipe.Editors
 {
     internal static class PipeEditorLayout
     {
-        internal static bool ShouldUsePreviewSideTools(Size size)
-        {
-            return size.Width >= 460 && size.Height < 230;
-        }
-
         internal static void Add(Grid grid, Control control, int column, int row)
         {
             Grid.SetColumn(control, column);
@@ -31,31 +27,63 @@ namespace SteelsFab.Pipe.Editors
             grid.Children.Add(control);
         }
 
-        internal static Control SectionHeader(string title, Func<Task>? showDiagram)
+        /// <summary>The title row of the dimensions panel, with the diagram of the template when it has one.</summary>
+        internal static Control PanelHeader(Func<Task>? showDiagram)
         {
-            Grid header = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 0, 0, 5) };
-            TextBlock heading = new()
+            DockPanel header = new();
+            if (showDiagram != null)
             {
-                Text = title,
+                Button button = new() { Content = PipeText("Diagram"), Classes = { "pill" }, MinHeight = 32, FontSize = 12 };
+                button.Click += async (_, _) => await showDiagram().ConfigureAwait(true);
+                AutomationProperties.SetName(button, PipeText("DimensionDiagram"));
+                DockPanel.SetDock(button, Dock.Right);
+                header.Children.Add(button);
+            }
+
+            header.Children.Add(new TextBlock
+            {
+                Text = PipeText("Parts"),
                 FontSize = 15,
                 FontWeight = FontWeight.Bold,
                 TextWrapping = TextWrapping.Wrap,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 2, 6, 7)
-            };
-            Add(header, heading, 0, 0);
-            if (showDiagram != null)
-            {
-                Button button = Button(PipeText("Diagram"), async (_, _) => await showDiagram().ConfigureAwait(true));
-                AutomationProperties.SetName(button, PipeText("DimensionDiagram"));
-                Add(header, button, 1, 0);
-            }
+                VerticalAlignment = VerticalAlignment.Center
+            });
             return header;
+        }
+
+        /// <summary>A two-column grid of captioned dimension inputs.</summary>
+        internal static Grid Fields(IEnumerable<(string Caption, Control Input)> fields)
+        {
+            Grid grid = new() { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, RowSpacing = 6 };
+            foreach ((string caption, Control input) in fields)
+            {
+                int index = grid.Children.Count;
+                if (index % 2 == 0)
+                {
+                    grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                }
+
+                StackPanel field = new() { Spacing = 3, VerticalAlignment = VerticalAlignment.Bottom };
+                field.Children.Add(new TextBlock { Text = caption, Classes = { "caption" }, TextWrapping = TextWrapping.Wrap });
+                field.Children.Add(input);
+                Add(grid, field, index % 2, index / 2);
+            }
+
+            return grid;
         }
 
         internal static TextBlock Note(string text = "", bool error = false)
         {
-            TextBlock note = new() { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 7, 0, 0) };
+            TextBlock note = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false };
+            // An empty note takes no room in the parts panel.
+            note.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == TextBlock.TextProperty)
+                {
+                    note.IsVisible = !string.IsNullOrEmpty(note.Text);
+                }
+            };
+            note.Text = text;
             if (error)
             {
                 void ApplyTheme()
@@ -67,23 +95,6 @@ namespace SteelsFab.Pipe.Editors
                 ApplyTheme();
             }
             return note;
-        }
-
-        internal static Control PartLabel(string text, int material)
-        {
-            Border stripe = new() { Width = 4, Margin = new Thickness(0, 2, 6, 2) };
-            Grid label = new() { ColumnDefinitions = new ColumnDefinitions("Auto,*"), VerticalAlignment = VerticalAlignment.Center };
-            Add(label, stripe, 0, 0);
-            Add(label, new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, 1, 0);
-            AutomationProperties.SetName(label, text);
-            void ApplyTheme()
-            {
-                System.Drawing.Color color = PipeCatalogArt.Metal(material, label.ActualThemeVariant == ThemeVariant.Dark);
-                stripe.Background = new SolidColorBrush(Color.FromRgb(color.R, color.G, color.B));
-            }
-            label.ActualThemeVariantChanged += (_, _) => ApplyTheme();
-            ApplyTheme();
-            return label;
         }
 
         internal static Button Button(string text, EventHandler<RoutedEventArgs> click, bool primary = false)
@@ -113,20 +124,24 @@ namespace SteelsFab.Pipe.Editors
             {
                 Name = name,
                 Text = value,
-                TextAlignment = TextAlignment.Right,
                 MaxLength = 16,
-                MinHeight = 36,
-                Padding = new Thickness(4, 3),
-                Margin = new Thickness(2, 3, 4, 3),
                 FlowDirection = FlowDirection.LeftToRight,
-                VerticalContentAlignment = VerticalAlignment.Center,
-                CornerRadius = new CornerRadius(5)
+                Classes = { "dimension" }
             };
             TextInputOptions.SetContentType(input, TextInputContentType.Number);
             AutomationProperties.SetName(input, caption);
             AutomationProperties.SetAutomationId(input, name);
             input.GotFocus += (_, _) => input.SelectAll();
             return input;
+        }
+
+        /// <summary>Marks the input that holds a rejected value, or clears the mark from all inputs.</summary>
+        internal static void MarkInvalid(IEnumerable<TextBox> inputs, TextBox? invalid)
+        {
+            foreach (TextBox input in inputs)
+            {
+                input.Classes.Set("invalid", input == invalid);
+            }
         }
 
         internal static async Task ShowDiagram(Control owner, params string[] diagrams)
@@ -216,6 +231,37 @@ namespace SteelsFab.Pipe.Editors
             Arrange(dialog.Width);
             SteelsFab.CadCam.Shared.Core.DialogHelper.FitToWorkingArea(window, dialog);
             await dialog.ShowDialog(window).ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>Runs a calculation shortly after the last change, so that typing updates the views.</summary>
+    internal sealed class PipeRecalculation
+    {
+        private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(400) };
+        private readonly Action calculate;
+
+        internal PipeRecalculation(Action calculate)
+        {
+            this.calculate = calculate;
+            timer.Tick += (_, _) => Run();
+        }
+
+        internal void Request()
+        {
+            timer.Stop();
+            timer.Start();
+        }
+
+        /// <summary>Calculates now and drops any pending request.</summary>
+        internal void Run()
+        {
+            timer.Stop();
+            calculate();
+        }
+
+        internal void Cancel()
+        {
+            timer.Stop();
         }
     }
 }

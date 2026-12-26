@@ -3,17 +3,6 @@
              FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">
   <UserControl.Styles>
     <StyleInclude Source="SimulationStyles.axaml" />
-    <Style Selector="Border.floating">
-      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
-      <!-- The border keeps the overlays apart from the canvas in the dark theme, where the shadow does not show. -->
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="BoxShadow" Value="0 2 10 0 #30000000" />
-    </Style>
-    <Style Selector="Border.chip">
-      <Setter Property="Padding" Value="10,6" />
-      <Setter Property="CornerRadius" Value="13" />
-    </Style>
   </UserControl.Styles>
   <Grid Name="SceneLayout" ClipToBounds="True" Background="{DynamicResource ThemeCanvas}">
     <Rectangle IsHitTestVisible="False" Opacity="0.58">
@@ -29,31 +18,31 @@
         </DrawingBrush>
       </Rectangle.Fill>
     </Rectangle>
-    <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="4" CornerRadius="22">
+    <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="4">
       <StackPanel Orientation="Horizontal">
-        <RadioButton Name="TopView" Content="{DynamicResource Sim2D}" Classes="simulation-choice"
+        <RadioButton Name="TopView" Content="{DynamicResource Sim2D}" Classes="segment"
                      ToolTip.Tip="{DynamicResource SimTopView}" AutomationProperties.AutomationId="TopView" />
-        <RadioButton Name="OrbitView" Content="{DynamicResource Sim3D}" Classes="simulation-choice"
+        <RadioButton Name="OrbitView" Content="{DynamicResource Sim3D}" Classes="segment"
                      ToolTip.Tip="{DynamicResource SimOrbitView}" IsChecked="True" AutomationProperties.AutomationId="OrbitView" />
       </StackPanel>
     </Border>
-    <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" CornerRadius="22">
-      <Button Name="btnFitToScreen" Classes="simulation-icon" ToolTip.Tip="{DynamicResource SimFit}"
+    <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
+      <Button Name="btnFitToScreen" Classes="round" ToolTip.Tip="{DynamicResource SimFit}"
               AutomationProperties.Name="{DynamicResource SimFit}" AutomationProperties.AutomationId="btnFitToScreen">
-        <PathIcon Data="{StaticResource SimIconFit}" Width="18" Height="18" />
+        <PathIcon Data="{StaticResource IconFit}" Width="18" Height="18" />
       </Button>
     </Border>
     <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="72,0,0,12" Classes="floating chip" IsHitTestVisible="False">
-      <TextBlock Name="TorchPosition" Classes="simulation-caption" FontFamily="Consolas,monospace"
+      <TextBlock Name="TorchPosition" Classes="caption" FontFamily="Consolas,monospace"
                  AutomationProperties.AutomationId="TorchPosition" />
     </Border>
     <Border Name="PlannedTraceLegend" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,76,12" Classes="floating chip" IsHitTestVisible="False">
       <StackPanel Orientation="Horizontal">
         <Rectangle Name="PlannedTraceSwatch" Width="12" Height="2" Margin="0,0,5,0" />
-        <TextBlock Classes="simulation-caption" Text="{DynamicResource SimToolpath}" />
+        <TextBlock Classes="caption" Text="{DynamicResource SimToolpath}" />
         <Line Name="PlannedTravelSwatch" StartPoint="0,1" EndPoint="14,1" StrokeThickness="1.4" StrokeDashArray="2,2"
               VerticalAlignment="Center" Margin="9,0,4,0" />
-        <TextBlock Classes="simulation-caption" Text="{DynamicResource SimTravel}" />
+        <TextBlock Classes="caption" Text="{DynamicResource SimTravel}" />
       </StackPanel>
     </Border>
   </Grid>

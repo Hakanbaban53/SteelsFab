@@ -1710,6 +1710,12 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Płyta</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>te otwory nachodzą na siebie. Rozwinięcie nie przycina króćców względem siebie.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>króciec jest szerszy niż korpus. Zmniejsz jego średnicę.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Druga rura</value>
   </data>
@@ -1743,9 +1749,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Liczba</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Oblicz</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Sprawdź kąt kolana, długości, promień gięcia i liczbę odcinków pośrednich od 1 do 64.</value>
   </data>
@@ -1776,6 +1779,15 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Kopiuj</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Utwórz rurę niestandardową</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Rura niestandardowa</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Zwymiaruj korpus główny i dodaj dowolną liczbę króćców</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Wytnij</value>
   </data>
@@ -1790,6 +1802,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2 musi być większe od D1, a wysokość musi być dodatnia.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>Rozwinięcie jest nieaktualne.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Część rozwinięcia</value>
@@ -1809,11 +1824,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Schemat wymiarów</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Wymiary</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Przeciągnij, aby obrócić · Shift + przeciągnij, aby przesunąć</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Powiel króciec</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Każdy otwór musi mieścić się na długości zbiornika. Sprawdź L1, L2 i kąt odgałęzienia.</value>
@@ -1865,6 +1880,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Przód</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Ogólne</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Wysokość (mm)</value>
@@ -1968,6 +1986,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Brak rozwinięcia dla tej części.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Brak rozwinięcia.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Żaden szablon nie pasuje do wyszukiwania.</value>
   </data>
@@ -1986,23 +2007,17 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Linie orientacyjne</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Parametry się zmieniły. Wybierz „Oblicz”, aby zaktualizować rozwinięcie.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Część</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Wymiary części</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Części</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Wklej</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Średnica rury (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Wymiary rury</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Długość rury (mm)</value>
@@ -2025,20 +2040,23 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Tył</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Usuń króciec</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Usuń wybrane odgałęzienie</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Połączenie pod kątem prostym</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Ta część jest cięta przez obracanie rury. Ścieżka cięcia obrotowego nie jest jeszcze dostępna; wyeksportuj jako DXF.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Próbki na obrót</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Szukaj szablonów</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Wybierz „Oblicz”, aby wyświetlić podgląd rozwinięcia.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Wspólna średnica (mm)</value>

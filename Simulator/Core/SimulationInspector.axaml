@@ -88,12 +88,12 @@
             <Border Background="{DynamicResource ThemeRaised}" CornerRadius="21" Padding="3" HorizontalAlignment="Left">
               <StackPanel Orientation="Horizontal">
                 <RadioButton Name="ContourCommandView" Content="{DynamicResource SimContours}"
-                             Classes="simulation-choice" Padding="14,3" IsChecked="True" AutomationProperties.AutomationId="ContourCommandView" />
+                             Classes="segment" Padding="14,3" IsChecked="True" AutomationProperties.AutomationId="ContourCommandView" />
                 <RadioButton Name="RawCommandView" Content="{DynamicResource SimLines}"
-                             Classes="simulation-choice" Padding="14,3" AutomationProperties.AutomationId="RawCommandView" />
+                             Classes="segment" Padding="14,3" AutomationProperties.AutomationId="RawCommandView" />
               </StackPanel>
             </Border>
-            <TextBlock Name="CommandCount" HorizontalAlignment="Right" IsVisible="False" Classes="simulation-caption" />
+            <TextBlock Name="CommandCount" HorizontalAlignment="Right" IsVisible="False" Classes="caption" />
           </Grid>
           <Grid>
             <forms:UcSimulationMachineCodePreview Name="machineCodePreview" IsVisible="False" />
@@ -104,10 +104,10 @@
                 <DataTemplate x:DataType="sim:SimulationContour">
                   <Grid MinHeight="36" ColumnDefinitions="Auto,*,Auto">
                     <Border Width="30" Height="30" CornerRadius="15" Margin="0,0,10,0" Background="{DynamicResource ThemeSurface}">
-                      <TextBlock Text="{Binding Number}" Classes="simulation-caption" HorizontalAlignment="Center" />
+                      <TextBlock Text="{Binding Number}" Classes="caption" HorizontalAlignment="Center" />
                     </Border>
                     <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Grid.Column="2" Text="{Binding Lines}" Margin="7,0,0,0" Classes="simulation-caption" FontFamily="Consolas,monospace"
+                    <TextBlock Grid.Column="2" Text="{Binding Lines}" Margin="7,0,0,0" Classes="caption" FontFamily="Consolas,monospace"
                                FlowDirection="LeftToRight" />
                   </Grid>
                 </DataTemplate>
@@ -120,7 +120,7 @@
         <TabItem.Header><TextBlock FontSize="13" Text="{DynamicResource SimSettings}" /></TabItem.Header>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <StackPanel Margin="14,12">
-            <TextBlock Classes="simulation-caption" Text="{DynamicResource CuttingSpeed}" />
+            <TextBlock Classes="caption" Text="{DynamicResource CuttingSpeed}" />
             <DockPanel Margin="0,4,0,13">
               <Label Name="lblUnit" DockPanel.Dock="Right" VerticalAlignment="Center" />
               <TextBox Name="txtCurrentCuttingSpeed" Classes="application-dialog" MinHeight="35" Padding="6,2"
@@ -128,15 +128,15 @@
                        VerticalContentAlignment="Center" TextAlignment="Right" AutomationProperties.AutomationId="txtCurrentCuttingSpeed"
                        AutomationProperties.Name="{DynamicResource CuttingSpeed}" />
             </DockPanel>
-            <TextBlock Classes="simulation-caption" Text="{DynamicResource KerfWidth}" />
+            <TextBlock Classes="caption" Text="{DynamicResource KerfWidth}" />
             <ComboBox Name="cmbSimulationKurf" MinHeight="34" Margin="0,4,0,13" AutomationProperties.AutomationId="cmbSimulationKurf"
                       AutomationProperties.Name="{DynamicResource KerfWidth}" />
-            <TextBlock Classes="simulation-caption" Text="{DynamicResource SmoothnessFactor}" />
+            <TextBlock Classes="caption" Text="{DynamicResource SmoothnessFactor}" />
             <ComboBox Name="cmbSmoothnessFactor" MinHeight="34" Margin="0,4,0,12" AutomationProperties.AutomationId="cmbSmoothnessFactor"
                       AutomationProperties.Name="{DynamicResource SmoothnessFactor}" />
             <Button Name="btnApplyKerf" HorizontalAlignment="Left" Classes="application-dialog simulation-action" Content="{DynamicResource Apply}"
                     AutomationProperties.AutomationId="btnApplyKerf" />
-            <TextBlock Classes="simulation-caption" Margin="0,16,0,2" Text="{DynamicResource Sound}" />
+            <TextBlock Classes="caption" Margin="0,16,0,2" Text="{DynamicResource Sound}" />
             <Slider Name="sliderVolume" Classes="simulation-slider" Minimum="0" Maximum="100" MinHeight="24"
                     SmallChange="1" LargeChange="10" Value="50" AutomationProperties.AutomationId="sliderVolume"
                     AutomationProperties.Name="{DynamicResource Sound}" />

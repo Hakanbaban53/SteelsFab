@@ -1704,6 +1704,12 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Lemez</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>ezek a nyílások átfedik egymást. A kiterítés nem vágja egymáshoz a csonkokat.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>a csonk szélesebb a fő testnél. Csökkentse az átmérőjét.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Második cső</value>
   </data>
@@ -1737,9 +1743,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Darabszám</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Számítás</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Ellenőrizze a könyök szögét, a hosszokat, a sugarat és az 1–64 közbenső szakaszt.</value>
   </data>
@@ -1770,6 +1773,15 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Másolás</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Egyedi cső létrehozása</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Egyedi cső</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Méretezze a fő testet, és adjon hozzá tetszőleges számú csonkot</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Kivágás</value>
   </data>
@@ -1784,6 +1796,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>A D2 legyen nagyobb a D1-nél, a magasság pedig legyen pozitív.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>A kiterítés elavult.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Kiterített darab</value>
@@ -1803,11 +1818,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Méretezett vázlat</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Méretek</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Húzás: forgatás · Shift + húzás: eltolás</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Csonk kettőzése</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Minden nyílásnak a tartály hosszán belül kell lennie. Ellenőrizze az L1, L2 és ágszög értékét.</value>
@@ -1859,6 +1874,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Elöl</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Általános</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Magasság (mm)</value>
@@ -1962,6 +1980,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Ehhez a darabhoz nincs kiterítés.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Még nincs kiterítés.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Nincs a keresésnek megfelelő sablon.</value>
   </data>
@@ -1980,23 +2001,17 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Tájolási segédvonalak</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>A paraméterek megváltoztak. A kiterítés frissítéséhez válassza a „Számítás” lehetőséget.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Darab</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Darabméretek</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Alkatrészek</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Beillesztés</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Csőátmérő (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Csőméretek</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Csőhossz (mm)</value>
@@ -2019,20 +2034,23 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Hátul</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Csonk törlése</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Kijelölt ág eltávolítása</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Derékszögű csatlakozás</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Ezt az elemet a cső forgatásával vágják. Forgó vágópálya még nincs; exportálja DXF-ként.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Minták fordulatonként</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Sablonok keresése</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>A kiterítés előnézetéhez válassza a „Számítás” lehetőséget.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Közös átmérő (mm)</value>

@@ -6,11 +6,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Styling;
 using Avalonia.VisualTree;
 using SteelsFab.Localization;
-using SteelsFab.Appearance;
 
 namespace SteelsFab.Pipe.Editors
 {
@@ -28,13 +25,14 @@ namespace SteelsFab.Pipe.Editors
             heading.Text = PipeEditorText.PipeText("2DDevelopment");
             AutomationProperties.SetName(pieces, PipeEditorText.PipeText("DevelopmentPart"));
             pieces.SelectionChanged += (_, _) => SelectDrawing();
-            fit.Content = PipeEditorText.PipeText("Fit");
+            Describe(fit, PipeEditorText.PipeText("Fit"));
             fit.Click += (_, _) => View.Fit();
-            AutomationProperties.SetName(zoomOut, PipeEditorText.PipeText("ZoomOut"));
-            AutomationProperties.SetName(zoomIn, PipeEditorText.PipeText("ZoomIn"));
+            Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
+            Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
             zoomOut.Click += (_, _) => View.ZoomBy(1 / 1.18);
             zoomIn.Click += (_, _) => View.ZoomBy(1.18);
-            export.Content = PipeEditorText.PipeText("ExportDXF");
+            Describe(export, PipeEditorText.PipeText("ExportDXF"));
+            rotaryNote.Text = PipeEditorText.PipeText("RotaryCutNote");
             export.Click += (_, _) =>
             {
                 if (exporting || IsOutdated || View.Drawing is not { IsValid: true } drawing)
@@ -57,26 +55,19 @@ namespace SteelsFab.Pipe.Editors
                     UpdateActions();
                 }
             };
-            copyToCad.Content = LocalizedText.Get("Workspace.CopyToCad");
+            Describe(copyToCad, LocalizedText.GetRequired("Workspace.CopyToCad"));
             sendToCam.Content = LocalizedText.Get("Workspace.SendToCam");
             copyToCad.Click += async (_, _) => await Transfer(false).ConfigureAwait(true);
             sendToCam.Click += async (_, _) => await Transfer(true).ConfigureAwait(true);
-            SizeChanged += (_, e) => Classes.Set("short", PipeEditorLayout.ShouldUsePreviewSideTools(e.NewSize));
+            SizeChanged += (_, e) => Classes.Set("short", e.NewSize is { Height: < 260, Width: >= 480 });
             Loaded += (_, _) => UpdateActions();
-            ActualThemeVariantChanged += (_, _) => ApplyPalette();
-            ApplyPalette();
             SetDrawings([]);
         }
 
-        private void ApplyPalette()
+        private static void Describe(Control control, string name)
         {
-            ThemeColors colors = new(ActualThemeVariant == ThemeVariant.Dark);
-            Resources["PipePaneSurface"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Surface));
-            Resources["PipePaneCanvas"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas));
-            Resources["PipePaneBorder"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Border));
-            Resources["PipePaneInput"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Input));
-            Resources["PipePaneText"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Text));
-            Resources["PipePaneMuted"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
+            ToolTip.SetTip(control, name);
+            AutomationProperties.SetName(control, name);
         }
 
         internal event Action<int>? SelectedPartChanged;
@@ -129,7 +120,7 @@ namespace SteelsFab.Pipe.Editors
         private void MarkOutdated()
         {
             UpdateActions();
-            status.Text = PipeEditorText.PipeText("ParametersChangedSelectCalculateToUpdate");
+            status.Text = PipeEditorText.PipeText("DevelopmentOutOfDate");
         }
 
         private void SelectDrawing()
@@ -163,9 +154,12 @@ namespace SteelsFab.Pipe.Editors
         {
             copyToCad.IsVisible = sendToCam.IsVisible =
                 this.FindAncestorOfType<PipeWorkspace>()?.TransferDevelopment != null;
-            export.IsEnabled = copyToCad.IsEnabled = sendToCam.IsEnabled =
+            export.IsEnabled = copyToCad.IsEnabled =
                 !IsOutdated && !exporting && View.Drawing is { IsValid: true } drawing &&
                 drawing.Lines.Any(PipeCalculations.IsCutLine);
+            // Flat CAM needs closed outlines, which a pipe end cut by rotation does not have.
+            sendToCam.IsEnabled = export.IsEnabled && View.Drawing!.IsClosed;
+            rotaryNote.IsVisible = sendToCam.IsVisible && View.Drawing is { IsClosed: false };
         }
 
         private async System.Threading.Tasks.Task Transfer(bool toCam)

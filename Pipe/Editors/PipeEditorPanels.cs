@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.Controls;
 using System;
 using System.Globalization;
 using Avalonia;
@@ -7,85 +8,87 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
-using Avalonia.Styling;
-using SteelsFab.Appearance;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
 namespace SteelsFab.Pipe.Editors
 {
+    /// <summary>
+    /// Arranges the dimensions, the 3D assembly and the development: three columns on wide screens, a side panel next to one
+    /// view in between, and one view over a bottom drawer on narrow screens.
+    /// </summary>
     internal sealed class PipeEditorPanels : Grid
     {
-        private const int TabletWidth = 730;
-        private const int DesktopWidth = 1240;
+        private const int SidePanelWidth = 900;
+        private const int ThreeColumnWidth = 1240;
         private readonly ScrollViewer dimensions;
         private readonly PipeModelPane model;
         private readonly PipeDevelopmentPane development;
-        private readonly Grid previews;
-        private readonly WrapPanel navigation;
-        private readonly ToggleButton dimensionsButton;
-        private readonly ToggleButton modelButton;
-        private readonly ToggleButton developmentButton;
+        private readonly Border switcher;
+        private readonly Border handle;
         private DockPanel? diagramPage;
-        private bool showDimensions = true;
         private bool showModel = true;
+        private int drawerStop = 1;
 
         internal PipeEditorPanels(Control parameters, PipeModelPane model, PipeDevelopmentPane development)
         {
             this.model = model;
             this.development = development;
             Name = "PipeEditorPanels";
-            ColumnDefinitions = new ColumnDefinitions("0,*");
-            RowDefinitions = new RowDefinitions("Auto,*");
+            Uri styles = new("avares://SteelsFab.Pipe/Editors/PipeStyles.axaml");
+            Styles.Add(new StyleInclude(styles) { Source = styles });
+            _ = Bind(BackgroundProperty, this.GetResourceObservable("ThemeCanvas"));
+            ColumnDefinitions = new ColumnDefinitions("0,*,0");
+            RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto");
             dimensions = new ScrollViewer
             {
                 Name = "PipeDimensions",
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Content = parameters,
-                Padding = new Thickness(0, 0, 0, 3),
                 TabIndex = 1
             };
-            navigation = new WrapPanel { Name = "PipeViewSelector", MinHeight = 44 };
-            dimensionsButton = ModeButton("ShowPipeDimensions", PipeText("Dimensions"), () => showDimensions = true);
-            modelButton = ModeButton("ShowPipeAssembly", PipeText("3DAssembly"), () => { showDimensions = false; showModel = true; });
-            developmentButton = ModeButton("ShowPipeDevelopment", PipeText("2DPattern"), () => { showDimensions = false; showModel = false; });
-            navigation.Children.Add(dimensionsButton);
-            navigation.Children.Add(modelButton);
-            navigation.Children.Add(developmentButton);
 
-            previews = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
+            RadioButton modelButton = ViewButton("ShowPipeAssembly", PipeText("3DAssembly"), assembly: true);
+            RadioButton developmentButton = ViewButton("ShowPipeDevelopment", PipeText("2DPattern"), assembly: false);
+            modelButton.IsChecked = true;
+            switcher = new Border
+            {
+                Name = "PipeViewSelector",
+                Classes = { "floating" },
+                Padding = new Thickness(3),
+                Margin = new Thickness(8, 8, 8, 2),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { modelButton, developmentButton } }
+            };
+
+            Border grabber = new() { Width = 44, Height = 5, CornerRadius = new CornerRadius(3), Opacity = 0.5 };
+            _ = grabber.Bind(Border.BackgroundProperty, grabber.GetResourceObservable("ThemeMuted"));
+            handle = new Border { Height = 24, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.SizeNorthSouth), Child = grabber };
+            AutomationProperties.SetAutomationId(handle, "PipeDrawerHandle");
+            _ = new DrawerDrag(handle, () => dimensions.IsVisible ? dimensions.Height : 0, ResizeDrawer, DrawerStops, SettleDrawer);
+
             AutomationProperties.SetAutomationId(model, "PipeModelHost");
             AutomationProperties.SetAutomationId(development, "PipeDevelopmentHost");
-            PipeEditorLayout.Add(previews, model, 0, 0);
-            PipeEditorLayout.Add(previews, development, 1, 0);
-            PipeEditorLayout.Add(this, navigation, 1, 0);
-            PipeEditorLayout.Add(this, dimensions, 0, 1);
-            PipeEditorLayout.Add(this, previews, 1, 1);
+            PipeEditorLayout.Add(this, switcher, 1, 0);
+            PipeEditorLayout.Add(this, model, 1, 1);
+            PipeEditorLayout.Add(this, development, 1, 1);
+            PipeEditorLayout.Add(this, handle, 0, 2);
+            PipeEditorLayout.Add(this, dimensions, 0, 3);
+            SetColumnSpan(handle, 3);
 
-            SizeChanged += (_, args) => { if (args.WidthChanged) { Reflow(); } };
-            ActualThemeVariantChanged += (_, _) => ApplyPalette();
+            SizeChanged += (_, _) => Reflow();
             development.DraftStateChanged += model.SetOutdated;
-            ApplyPalette();
             Reflow();
         }
 
-        private ToggleButton ModeButton(string name, string title, Action select)
+        private RadioButton ViewButton(string name, string title, bool assembly)
         {
-            ToggleButton button = new()
-            {
-                Name = name,
-                Content = title,
-                MinHeight = 32,
-                Padding = new Thickness(8, 3),
-                HorizontalContentAlignment = HorizontalAlignment.Center,
-                VerticalContentAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 3, 4, 3),
-                CornerRadius = new CornerRadius(6)
-            };
+            RadioButton button = new() { Name = name, Content = title, Classes = { "segment" }, Padding = new Thickness(14, 3) };
             AutomationProperties.SetAutomationId(button, name);
             button.Click += (_, _) =>
             {
-                select();
+                showModel = assembly;
                 Reflow();
             };
             return button;
@@ -185,42 +188,65 @@ namespace SteelsFab.Pipe.Editors
             remove => development.DraftStateChanged -= value;
         }
 
-        private void ApplyPalette()
+        private double[] DrawerStops()
         {
-            ThemeColors colors = new(ActualThemeVariant == ThemeVariant.Dark);
-            Background = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas));
+            double half = Math.Clamp(Bounds.Height * 0.42, 180, 560);
+            return [0, half, Math.Max(half, Bounds.Height - handle.Height)];
+        }
+
+        private void ResizeDrawer(double height)
+        {
+            dimensions.Height = height;
+            dimensions.IsVisible = height > 0;
+        }
+
+        private void SettleDrawer(double height)
+        {
+            drawerStop = Array.IndexOf(DrawerStops(), height);
+            Reflow();
         }
 
         private void Reflow()
         {
-            double width = Bounds.Width + Margin.Left + Margin.Right;
-            bool narrow = width < TabletWidth;
-            bool wide = width >= DesktopWidth;
-            int gutter = narrow ? 8 : 12;
-            double sidebarWidth = narrow ? 0 : Math.Clamp((width - (2 * gutter)) * 0.28, 310, 368);
-
-            Margin = new Thickness(gutter);
-            ColumnDefinitions[0].Width = new GridLength(narrow ? 0 : sidebarWidth + gutter);
-            SetColumn(dimensions, narrow ? 1 : 0);
-            SetRow(dimensions, narrow ? 1 : 0);
-            SetRowSpan(dimensions, narrow ? 1 : 2);
-            dimensions.Margin = narrow ? default : new Thickness(0, 0, gutter, 0);
+            double width = Bounds.Width;
+            bool wide = width >= ThreeColumnWidth;
+            // A short landscape screen has no height for a drawer, so it keeps the side panel.
+            bool stacked = width < SidePanelWidth && !(Bounds.Height < 480 && width >= 600);
             bool showingDiagram = diagramPage != null;
-            navigation.IsVisible = !showingDiagram && !wide;
-            previews.IsVisible = !showingDiagram;
-            dimensionsButton.MinHeight = modelButton.MinHeight = developmentButton.MinHeight = narrow ? 44 : 32;
-            dimensionsButton.IsVisible = narrow;
-            dimensions.IsVisible = !showingDiagram && (!narrow || showDimensions);
-            model.IsVisible = wide || ((!narrow || !showDimensions) && showModel);
-            development.IsVisible = wide || ((!narrow || !showDimensions) && !showModel);
-            SetColumn(development, wide ? 1 : 0);
-            SetColumnSpan(model, wide ? 1 : 2);
-            SetColumnSpan(development, wide ? 1 : 2);
-            model.Margin = wide ? new Thickness(0, 0, gutter / 2.0, 0) : default;
-            development.Margin = wide ? new Thickness(gutter / 2.0, 0, 0, 0) : default;
-            dimensionsButton.IsChecked = narrow && showDimensions;
-            modelButton.IsChecked = (!narrow || !showDimensions) && showModel;
-            developmentButton.IsChecked = (!narrow || !showDimensions) && !showModel;
+
+            ColumnDefinitions[0].Width = new GridLength(stacked ? 0 : wide ? 340 : Math.Min(310, width / 2));
+            ColumnDefinitions[2].Width = new GridLength(wide ? Math.Clamp(width * 0.3, 360, 460) : 0);
+            Place(dimensions, column: 0, columns: stacked ? 3 : 1, row: stacked ? 3 : 0, rows: stacked ? 1 : 4);
+            dimensions.Height = stacked ? DrawerStops()[drawerStop] : double.NaN;
+            dimensions.IsVisible = !showingDiagram && (!stacked || drawerStop > 0);
+            handle.IsVisible = stacked && !showingDiagram;
+
+            int previewColumn = stacked ? 0 : 1;
+            int previewColumns = stacked ? 3 : 1;
+            int previewRows = stacked ? 1 : 3;
+            switcher.IsVisible = !wide && !showingDiagram;
+            development.Classes.Set("switched", !wide);
+            Place(switcher, previewColumn, previewColumns, row: 0, rows: 1);
+            Place(model, previewColumn, previewColumns, row: 1, previewRows);
+            if (wide)
+            {
+                Place(development, column: 2, columns: 1, row: 0, rows: 4);
+            }
+            else
+            {
+                Place(development, previewColumn, previewColumns, row: 1, previewRows);
+            }
+
+            model.IsVisible = !showingDiagram && (wide || showModel);
+            development.IsVisible = !showingDiagram && (wide || !showModel);
+        }
+
+        private static void Place(Control control, int column, int columns, int row, int rows)
+        {
+            SetColumn(control, column);
+            SetColumnSpan(control, columns);
+            SetRow(control, row);
+            SetRowSpan(control, rows);
         }
     }
 }

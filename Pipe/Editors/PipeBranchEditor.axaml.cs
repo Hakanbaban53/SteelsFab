@@ -25,8 +25,8 @@ namespace SteelsFab.Pipe.Editors
 {
     internal sealed partial class PipeBranchEditor : UserControl
     {
-        private const int MaxBranches = 99;
-        private static readonly string[] Captions = ["BDiameterMm", "L1ExtensionMm", "L2PositionMm", "VzRotation", "BranchAngle"];
+        internal const int MaxBranches = 99;
+        internal static readonly string[] Captions = ["BDiameterMm", "L1ExtensionMm", "L2PositionMm", "VzRotation", "BranchAngle"];
         private readonly ObservableCollection<ObservableCollection<string>> rows;
 
         internal VesselRadialPipes[]? Branches { get; private set; }

@@ -1,0 +1,139 @@
+<!-- Floating controls, pills and icons shared by the simulator and the pipe workspace. -->
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <StreamGeometry x:Key="IconFit">M 3,3 H 9 V 5 H 5 V 9 H 3 Z M 15,3 H 21 V 9 H 19 V 5 H 15 Z M 3,15 H 5 V 19 H 9 V 21 H 3 Z M 19,15 H 21 V 21 H 15 V 19 H 19 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconPlus">M 11,5 H 13 V 11 H 19 V 13 H 13 V 19 H 11 V 13 H 5 V 11 H 11 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconMinus">M 5,11 H 19 V 13 H 5 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconClose">M 6.4,5 L 12,10.6 17.6,5 19,6.4 13.4,12 19,17.6 17.6,19 12,13.4 6.4,19 5,17.6 10.6,12 5,6.4 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconGrid">M 4,4 H 11 V 11 H 4 Z M 13,4 H 20 V 11 H 13 Z M 4,13 H 11 V 20 H 4 Z M 13,13 H 20 V 20 H 13 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconOpen">M 3,5 H 9 L 11,7 H 19 V 9 H 5.5 L 3,16 Z M 6.5,10.5 H 22 L 19,19 H 3.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconSave">M 4,4 H 16.5 L 20,7.500 V 20 H 4 Z M 7,5.500 V 9.500 H 15 V 5.500 Z M 7,13 V 20 H 17 V 13 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconCopy">M 8,8 H 20 V 20 H 8 Z M 10,10 V 18 H 18 V 10 Z M 4,4 H 16 V 6 H 6 V 16 H 4 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconDelete">M 9,3 H 15 V 5 H 20 V 7 H 4 V 5 H 9 Z M 6,9 H 18 L 17,21 H 7 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconWireframe">M 12,2 L 21,7 V 17 L 12,22 3,17 V 7 Z M 12,4.3 L 6,7.6 12,11 18,7.6 Z M 5,9.3 V 15.8 L 11,19.2 V 12.7 Z M 19,9.3 L 13,12.7 V 19.2 L 19,15.8 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconGuides">M 3,11 H 7 V 13 H 3 Z M 10,11 H 14 V 13 H 10 Z M 17,11 H 21 V 13 H 17 Z M 11,3 H 13 V 8 H 11 Z M 11,16 H 13 V 21 H 11 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconExport">M 12,3 L 17,8 15.600,9.400 13,6.800 V 15 H 11 V 6.800 L 8.400,9.400 7,8 Z M 4,15 H 6 V 19 H 18 V 15 H 20 V 21 H 4 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconSend">M 3,11 L 21,3 14,21 11,13.500 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconExpand">M 6,9 L 12,15 18,9 16.600,7.600 12,12.200 7.400,7.600 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconCollapse">M 6,15 L 12,9 18,15 16.600,16.400 12,11.800 7.400,16.400 Z</StreamGeometry>
+  </Styles.Resources>
+
+  <Style Selector="PathIcon">
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+  </Style>
+
+  <Style Selector="Border.floating">
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <!-- The border keeps the overlays apart from the canvas in the dark theme, where the shadow does not show. -->
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="0 2 10 0 #30000000" />
+    <Setter Property="CornerRadius" Value="22" />
+  </Style>
+  <Style Selector="Border.chip">
+    <Setter Property="Padding" Value="10,6" />
+    <Setter Property="CornerRadius" Value="13" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Round icon buttons. -->
+  <Style Selector=":is(Button).round">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Round" CornerRadius="22" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).round:pointerover /template/ Border#Round">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector=":is(Button).round:pressed /template/ Border#Round">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+  </Style>
+  <Style Selector=":is(Button).round:focus-visible /template/ Border#Round">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+  <Style Selector=":is(Button).round:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeDisabled}" />
+  </Style>
+  <Style Selector="ToggleButton.round:checked">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+
+  <!-- Text pills; the primary one is the main action of its group. -->
+  <Style Selector="Button.pill">
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="14,4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Fill" CornerRadius="20" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.pill.primary">
+    <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.pill:pointerover /template/ Border#Fill">
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="Button.pill:focus-visible /template/ Border#Fill">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+  <Style Selector="Button.pill:disabled /template/ Border#Fill">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- Segments of a single-choice switch. -->
+  <Style Selector="RadioButton.segment">
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="7,3" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Segment" Background="Transparent" CornerRadius="18" Padding="{TemplateBinding Padding}"
+                BorderThickness="1" BorderBrush="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.segment:pointerover /template/ Border#Segment">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="RadioButton.segment:checked /template/ Border#Segment">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
+    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="RadioButton.segment:focus-visible /template/ Border#Segment">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+</Styles>

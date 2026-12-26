@@ -1,12 +1,11 @@
 using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Controls;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
-using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Media;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
@@ -16,7 +15,6 @@ namespace SteelsFab.Simulator.Core
     {
         private bool? inspectorOpen;
         private bool drawerExpanded;
-        private (double Pointer, double Height)? drawerDrag;
 
         public SimulationWorkspace()
         {
@@ -26,9 +24,8 @@ namespace SteelsFab.Simulator.Core
             Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument().ConfigureAwait(true);
             SizeChanged += (_, _) => UpdateLayoutForSize();
             PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
-            PlaybackControls.DrawerHandle.PointerPressed += DrawerHandle_PointerPressed;
-            PlaybackControls.DrawerHandle.PointerMoved += DrawerHandle_PointerMoved;
-            PlaybackControls.DrawerHandle.PointerCaptureLost += (_, _) => FinishDrawerDrag();
+            _ = new DrawerDrag(PlaybackControls.DrawerHandle, () => DrawerHeight, ResizeDrawer,
+                () => [0, HalfDrawerHeight, FullDrawerHeight], SettleDrawer);
         }
 
         internal bool IsCompact { get; private set; }
@@ -146,47 +143,16 @@ namespace SteelsFab.Simulator.Core
 
         private double DrawerHeight => Inspector.IsVisible ? Inspector.Height : 0;
 
-        private void DrawerHandle_PointerPressed(object? sender, PointerPressedEventArgs e)
+        private void ResizeDrawer(double height)
         {
-            if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-            {
-                return;
-            }
-
-            drawerDrag = (e.GetPosition(this).Y, DrawerHeight);
-            e.Pointer.Capture(PlaybackControls.DrawerHandle);
-            e.Handled = true;
-        }
-
-        private void DrawerHandle_PointerMoved(object? sender, PointerEventArgs e)
-        {
-            if (drawerDrag is not { } drag)
-            {
-                return;
-            }
-
-            double height = Math.Clamp(drag.Height + drag.Pointer - e.GetPosition(this).Y, 0, FullDrawerHeight);
             Inspector.Height = height;
             Inspector.IsVisible = height > 0;
         }
 
-        // Releasing the handle settles the drawer closed, half open or covering the view. A tap opens or closes it.
-        private void FinishDrawerDrag()
+        private void SettleDrawer(double target)
         {
-            if (drawerDrag is not { } drag)
-            {
-                return;
-            }
-
-            drawerDrag = null;
-            const double tap = 8, slack = 40;
-            double current = DrawerHeight;
-            double[] stops = [0, HalfDrawerHeight, FullDrawerHeight];
-            double target = Math.Abs(current - drag.Height) < tap ? (drag.Height > 0 ? 0 : stops[1])
-                : current > drag.Height ? stops.First(stop => stop >= current - slack)
-                : stops.Last(stop => stop <= current + slack);
             inspectorOpen = target > 0;
-            drawerExpanded = target > stops[1];
+            drawerExpanded = target > HalfDrawerHeight;
             UpdateLayoutForSize();
         }
     }

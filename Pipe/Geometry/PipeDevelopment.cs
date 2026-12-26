@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SteelsFab.Pipe.Geometry
 {
@@ -56,6 +58,30 @@ namespace SteelsFab.Pipe.Geometry
         internal int ModelPartIndex { get; }
         internal Line[] Lines { get; }
         internal bool IsValid { get; }
+
+        /// <summary>
+        /// Whether the cut lines form closed outlines on the flat pattern, as a sheet part must. A pipe end that is cut by
+        /// turning the pipe leaves the outline open.
+        /// </summary>
+        internal bool IsClosed
+        {
+            get
+            {
+                Dictionary<(long, long), int> ends = [];
+                foreach (Line line in Lines.Where(PipeCalculations.IsCutLine))
+                {
+                    Count(line.GetStartPointX, line.GetStartPointY);
+                    Count(line.GetEndPointX, line.GetEndPointY);
+                }
+                return ends.Count > 0 && ends.Values.All(count => count % 2 == 0);
+
+                void Count(double x, double y)
+                {
+                    (long, long) key = ((long)Math.Round(x * 100), (long)Math.Round(y * 100));
+                    ends[key] = ends.GetValueOrDefault(key) + 1;
+                }
+            }
+        }
         internal double MinX { get; }
         internal double MaxX { get; }
         internal double MinY { get; }
