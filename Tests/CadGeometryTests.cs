@@ -1814,13 +1814,13 @@ namespace SteelsFab.Tests
                     CamCanvas = new CadCam.CAM.Canvases.CamCanvas()
                 });
 
-                Assert.Null(strategy.GetConnectingLinesFromPointsV3(from, to, 0,
+                Assert.Null(strategy.GetCornerConnectingLines(from, to, 0,
                     firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
                     firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out _));
                 Assert.Same(firstPrevious, firstCorner[0]);
                 Assert.Same(secondNext, secondCorner[1]);
 
-                IReadOnlyList<LineTool>? lines = strategy.GetConnectingLinesFromPointsV3(from, to, 2,
+                IReadOnlyList<LineTool>? lines = strategy.GetCornerConnectingLines(from, to, 2,
                     firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
                     firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstContact], [secondContact], out bool keepFirstEdge);
 
