@@ -25,18 +25,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            _ = CommandStatus switch
-            {
-                CommandEnums.CommandStatusExtended.Step2 => txtRadius.Focus(),
-                CommandEnums.CommandStatusExtended.Step3 => txtStartAngle.Focus(),
-                CommandEnums.CommandStatusExtended.Step4 => txtEndAngle.Focus(),
-                CommandEnums.CommandStatusExtended.None => throw new System.NotImplementedException(),
-                CommandEnums.CommandStatusExtended.Select => throw new System.NotImplementedException(),
-                CommandEnums.CommandStatusExtended.OperationFailed => throw new System.NotImplementedException(),
-                CommandEnums.CommandStatusExtended.EditProperty => throw new System.NotImplementedException(),
-                CommandEnums.CommandStatusExtended.Step1 => throw new System.NotImplementedException(),
-                _ => txtCenterPointX.Focus(),
-            };
+            TextBox field = CommandStatus == CommandEnums.CommandStatusExtended.Step2 ? txtRadius
+                : CommandStatus == CommandEnums.CommandStatusExtended.Step3 ? txtStartAngle
+                : CommandStatus == CommandEnums.CommandStatusExtended.Step4 ? txtEndAngle
+                : txtCenterPointX;
+            _ = field.Focus();
         }
 
         private void TxtCenterPointXLostFocus(object sender, RoutedEventArgs e)
