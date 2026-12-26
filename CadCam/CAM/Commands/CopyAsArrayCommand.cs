@@ -21,19 +21,19 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class CopyAsArrayCommand : BaseCommand
     {
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint arrayOrigin;
 
-        private double double_0;
+        private double cellHeight;
 
-        private double double_1;
+        private double cellWidth;
 
-        private double double_2;
+        private double singleRowCellWidth;
 
-        private bool bool_3;
+        private bool isPreviewing;
 
-        private List<double> list_0 = [];
+        private List<double> cellWidths = [];
 
-        private List<CAMShapeTool> list_1 = [];
+        private List<CAMShapeTool> originals = [];
 
         private ICanvasLayer? canvasLayer;
 
@@ -55,16 +55,16 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                if (list_1.IsNullOrEmpty())
+                if (originals.IsNullOrEmpty())
                 {
-                    list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
+                    originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
                 }
                 if (!ValidateSelectedParts())
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
                 }
-                Method0();
+                StartPreview();
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -76,9 +76,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            if (list_1.IsNullOrEmpty())
+            if (originals.IsNullOrEmpty())
             {
-                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
+                originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
             }
             if (!ValidateSelectedParts())
             {
@@ -91,17 +91,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    if (!bool_3)
+                    if (!isPreviewing)
                     {
-                        Method0();
+                        StartPreview();
                     }
                     else
                     {
-                        Method3();
+                        UpdatePreview();
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    Method4();
+                    PlaceCopies();
                     break;
                 case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseDownRight:
@@ -117,9 +117,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            if (list_1.IsNullOrEmpty())
+            if (originals.IsNullOrEmpty())
             {
-                list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method_12()).Cast<CAMShapeTool>()];
+                originals = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes()).Cast<CAMShapeTool>()];
             }
             if (!ValidateSelectedParts())
             {
@@ -132,17 +132,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayMove;
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    if (!bool_3)
+                    if (!isPreviewing)
                     {
-                        Method0();
+                        StartPreview();
                     }
                     else
                     {
-                        Method3();
+                        UpdatePreview();
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    Method4();
+                    PlaceCopies();
                     CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayEnd;
                     break;
                 case CommandEnums.CommandSenderType.None:
@@ -157,15 +157,15 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             TemporaryLayer.DeleteAll();
             CurrentCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
-            list_1.ForEach(camshapeTool_0 =>
+            originals.ForEach(original =>
             {
-                camshapeTool_0.IsCopyAsArrayOriginal = false;
+                original.IsCopyAsArrayOriginal = false;
             });
-            list_1.ForEach(camshapeTool_0 =>
+            originals.ForEach(original =>
             {
-                camshapeTool_0.ShapeParam.Layer = CurrentCanvas.DataModel.ActiveLayer;
+                original.ShapeParam.Layer = CurrentCanvas.DataModel.ActiveLayer;
             });
-            list_1.Clear();
+            originals.Clear();
         }
 
         public override bool CanExecute()
@@ -188,40 +188,40 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayStart;
         }
 
-        private void Method0()
+        private void StartPreview()
         {
-            List<CAMShapeTool> list = [.. list_1];
+            List<CAMShapeTool> list = [.. originals];
             if (list.Count == 0)
             {
                 return;
             }
             CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData = new CopyArrayCommandData();
             CurrentCanvas.DataModel.TemporaryLayer.DeleteAll();
-            foreach (CAMShapeTool item in list_1)
+            foreach (CAMShapeTool item in originals)
             {
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.TemporaryLayer, item.Clone());
             }
-            Method2(list);
-            bool_3 = true;
+            MeasureCells(list);
+            isPreviewing = true;
         }
 
         private bool ValidateSelectedParts()
         {
-            if (CurrentCanvas is CamCanvas canvas && HasAvailableParts(canvas, list_1))
+            if (CurrentCanvas is CamCanvas canvas && HasAvailableParts(canvas, originals))
             {
                 return true;
             }
 
-            if (bool_3)
+            if (isPreviewing)
             {
                 ClearPreview();
             }
             return false;
         }
 
-        private void Method2(IEnumerable<CAMShapeTool> camShapes)
+        private void MeasureCells(IEnumerable<CAMShapeTool> camShapes)
         {
-            list_0 = [];
+            cellWidths = [];
             Stopwatch stopwatch = new();
             stopwatch.Start();
             SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(camShapes);
@@ -229,118 +229,118 @@ namespace SteelsFab.CadCam.CAM.Commands
             stopwatch.Stop();
             string value = $"Time elapsed: {stopwatch.Elapsed:hh\\:mm\\:ss\\:fffff}";
             Console.WriteLine(value);
-            double_0 = sizeForCopyAsArrayCommand.Height;
-            double_1 = sizeForCopyAsArrayCommand.Width;
-            double_2 = sizeForCopyAsArraySingleRow.Width;
-            list_0.Clear();
-            list_0.Add(double_2);
-            list_0.Add(double_1);
+            cellHeight = sizeForCopyAsArrayCommand.Height;
+            cellWidth = sizeForCopyAsArrayCommand.Width;
+            singleRowCellWidth = sizeForCopyAsArraySingleRow.Width;
+            cellWidths.Clear();
+            cellWidths.Add(singleRowCellWidth);
+            cellWidths.Add(cellWidth);
             foreach (CAMShapeTool item in camShapes)
             {
                 item.IsCopyAsArrayOriginal = true;
             }
         }
 
-        private void Method3()
+        private void UpdatePreview()
         {
-            if (list_1.IsNullOrEmpty())
+            if (originals.IsNullOrEmpty())
             {
                 return;
             }
-            List<CAMShapeTool> list = [.. list_1];
+            List<CAMShapeTool> list = [.. originals];
             RectangleLight boundingRectangleLightIncludingBevel = RectangleHelper.GetBoundingRectangleLightIncludingBevel(list);
-            Dictionary<string, int>? dictionary = GetArrayPartLimits(list, out Dictionary<IPartInfo, int> dictionary_);
-            if (dictionary is not { Count: > 0 })
+            Dictionary<string, int>? limits = GetArrayPartLimits(list, out Dictionary<IPartInfo, int> partCounts);
+            if (limits is not { Count: > 0 })
             {
                 ClearPreview();
                 return;
             }
-            Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(item => item.Key.RequireData(), item => item.Value, StringComparer.OrdinalIgnoreCase);
-            int num = dictionary.Min(keyValuePair_0 => keyValuePair_0.Value);
-            for (int num2 = 0; num2 < dictionary.Count; num2++)
+            Dictionary<string, int> countByPart = partCounts.ToDictionary(offset => offset.Key.RequireData(), offset => offset.Value, StringComparer.OrdinalIgnoreCase);
+            int copies = limits.Min(limit => limit.Value);
+            for (int i = 0; i < limits.Count; i++)
             {
-                string key = dictionary.Keys.ElementAt(num2);
-                dictionary[key] = num * dictionary2[key];
+                string key = limits.Keys.ElementAt(i);
+                limits[key] = copies * countByPart[key];
             }
             double left = boundingRectangleLightIncludingBevel.Left;
             double top = boundingRectangleLightIncludingBevel.Top;
             double right = boundingRectangleLightIncludingBevel.Right;
             double bottom = boundingRectangleLightIncludingBevel.Bottom;
-            unitPoint_1 = new UnitPoint(left, top);
-            double num3 = double_0;
-            double num4 = double_1;
-            UnitPoint unitPoint = new(0.0, 0.0);
-            if (MousePoint.XWhole < unitPoint.X)
+            arrayOrigin = new UnitPoint(left, top);
+            double stepY = cellHeight;
+            double stepX = cellWidth;
+            UnitPoint sheetOrigin = new(0.0, 0.0);
+            if (MousePoint.XWhole < sheetOrigin.X)
             {
-                MousePoint = new UnitPoint(unitPoint.X, MousePoint.YWhole);
+                MousePoint = new UnitPoint(sheetOrigin.X, MousePoint.YWhole);
             }
-            if (MousePoint.YWhole < unitPoint.Y)
+            if (MousePoint.YWhole < sheetOrigin.Y)
             {
-                MousePoint = new UnitPoint(MousePoint.XWhole, unitPoint.Y);
+                MousePoint = new UnitPoint(MousePoint.XWhole, sheetOrigin.Y);
             }
-            int num5 = (!(MousePoint.YWhole < unitPoint_1.YWhole)) ? 1 : (-1);
-            int num6 = (!(MousePoint.XWhole < unitPoint_1.XWhole)) ? 1 : (-1);
-            double num7 = Math.Abs(MousePoint.YWhole - unitPoint_1.YWhole);
-            double num8 = Math.Abs(MousePoint.XWhole - unitPoint_1.XWhole);
-            int num9 = Convert.ToInt32(Math.Ceiling(num7 / num3));
-            if (num9 == 0)
+            int directionY = (!(MousePoint.YWhole < arrayOrigin.YWhole)) ? 1 : (-1);
+            int directionX = (!(MousePoint.XWhole < arrayOrigin.XWhole)) ? 1 : (-1);
+            double distanceY = Math.Abs(MousePoint.YWhole - arrayOrigin.YWhole);
+            double distanceX = Math.Abs(MousePoint.XWhole - arrayOrigin.XWhole);
+            int rows = Convert.ToInt32(Math.Ceiling(distanceY / stepY));
+            if (rows == 0)
             {
                 return;
             }
             if (CurrentCanvas is CamCanvas wPFCamCanvas)
             {
-                double num10 = wPFCamCanvas.ConfigurationSettings.SheetHeight - wPFCamCanvas.ConfigurationSettings.SheetTopMargin - wPFCamCanvas.ConfigurationSettings.SheetBottomMargin;
-                if (num9 * num3 > num10)
+                double usableHeight = wPFCamCanvas.ConfigurationSettings.SheetHeight - wPFCamCanvas.ConfigurationSettings.SheetTopMargin - wPFCamCanvas.ConfigurationSettings.SheetBottomMargin;
+                if (rows * stepY > usableHeight)
                 {
-                    num9--;
+                    rows--;
                 }
-                if (num9 == 0)
+                if (rows == 0)
                 {
                     return;
                 }
             }
-            num4 = list_0[Math.Min(num9, list_0.Count) - 1];
-            int num11 = Convert.ToInt32(Math.Ceiling(num8 / num4));
-            if (num11 == 0)
+            stepX = cellWidths[Math.Min(rows, cellWidths.Count) - 1];
+            int columns = Convert.ToInt32(Math.Ceiling(distanceX / stepX));
+            if (columns == 0)
             {
                 return;
             }
-            UnitPoint otherUnitPoint = new(num6 * num4, num5 * num3);
+            UnitPoint step = new(directionX * stepX, directionY * stepY);
             Dictionary<Vector2, int> bitmapOffsets = [];
             List<List<Tuple<string, UnitPoint>>> shapeOffsetsByGroup = [];
-            for (int num12 = 0; num12 < num11; num12++)
+            for (int column = 0; column < columns; column++)
             {
-                double num13 = unitPoint_1.XWhole + (otherUnitPoint.XWhole * num12);
-                if ((num13 + (right - left)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetWidth - CurrentCanvas.ObjConfiguration.SheetRightMargin) || num13.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetLeftMargin / 2.0))
+                double x = arrayOrigin.XWhole + (step.XWhole * column);
+                if ((x + (right - left)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetWidth - CurrentCanvas.ObjConfiguration.SheetRightMargin) || x.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetLeftMargin / 2.0))
                 {
                     break;
                 }
-                for (int num14 = 0; num14 < num9; num14++)
+                for (int row = 0; row < rows; row++)
                 {
-                    if (num14 == 0 && num12 == 0)
+                    if (row == 0 && column == 0)
                     {
                         continue;
                     }
-                    double num15 = unitPoint_1.YWhole + (otherUnitPoint.YWhole * num14);
-                    if ((num15 + (bottom - top)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetHeight - CurrentCanvas.ObjConfiguration.SheetTopMargin) || num15.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetBottomMargin / 2.0))
+                    double y = arrayOrigin.YWhole + (step.YWhole * row);
+                    if ((y + (bottom - top)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetHeight - CurrentCanvas.ObjConfiguration.SheetTopMargin) || y.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetBottomMargin / 2.0))
                     {
                         break;
                     }
-                    List<Tuple<string, UnitPoint>> list3 = [];
-                    UnitPoint item = new(num13 - left, num15 - top);
-                    for (int num16 = 0; num16 < list.Count; num16++)
+                    List<Tuple<string, UnitPoint>> groupOffsets = [];
+                    UnitPoint offset = new(x - left, y - top);
+                    for (int i = 0; i < list.Count; i++)
                     {
-                        CAMShapeTool cAMShapeTool = list[num16];
-                        if (cAMShapeTool.Data is not string partKey || !dictionary.TryGetValue(partKey, out int remaining) || remaining <= 0)
+                        CAMShapeTool original = list[i];
+                        if (original.Data is not string partKey || !limits.TryGetValue(partKey, out int remaining) || remaining <= 0)
                         {
                             break;
                         }
-                        Vector2 key2 = new((float)item.XWhole, 0f - (float)item.YWhole);
-                        _ = bitmapOffsets.TryAdd(key2, num14);
-                        list3.Add(new Tuple<string, UnitPoint>(cAMShapeTool.UniqueID, item));
-                        dictionary[partKey] = remaining - 1;
+                        Vector2 bitmapKey = new((float)offset.XWhole, 0f - (float)offset.YWhole);
+                        _ = bitmapOffsets.TryAdd(bitmapKey, row);
+                        groupOffsets.Add(new Tuple<string, UnitPoint>(original.UniqueID, offset));
+                        limits[partKey] = remaining - 1;
                     }
-                    shapeOffsetsByGroup.Add(list3);
+                    shapeOffsetsByGroup.Add(groupOffsets);
                 }
             }
             if (CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData == null)
@@ -352,182 +352,182 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method4()
+        private void PlaceCopies()
         {
             List<List<Tuple<string, UnitPoint>>>? shapeOffsetsByGroup = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData?.ShapeOffsetsByGroup;
             if (shapeOffsetsByGroup == null || shapeOffsetsByGroup.Count == 0)
             {
                 return;
             }
-            List<CAMShapeTool> list = [];
-            foreach (List<Tuple<string, UnitPoint>> item2 in shapeOffsetsByGroup)
+            List<CAMShapeTool> copies = [];
+            foreach (List<Tuple<string, UnitPoint>> groupOffsets in shapeOffsetsByGroup)
             {
                 List<CAMShapeTool> camShapes = [];
-                using (List<Tuple<string, UnitPoint>>.Enumerator enumerator = item2.GetEnumerator())
+                using (List<Tuple<string, UnitPoint>>.Enumerator enumerator = groupOffsets.GetEnumerator())
                 {
                     while (enumerator.MoveNext())
                     {
                         Func<CAMShapeTool, bool>? func = null;
                         Tuple<string, UnitPoint> current = enumerator.Current;
-                        List<CAMShapeTool> source = list_1;
-                        func = camshapeTool_0 => camshapeTool_0.UniqueID == current.Item1;
-                        CAMShapeTool? cAMShapeTool = source.SingleOrDefault(func);
-                        if (cAMShapeTool != null)
+                        List<CAMShapeTool> source = originals;
+                        func = original => original.UniqueID == current.Item1;
+                        CAMShapeTool? original = source.SingleOrDefault(func);
+                        if (original != null)
                         {
-                            CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
+                            CAMShapeTool copy = (CAMShapeTool)original.Clone();
                             UnitPoint item = current.Item2;
-                            cAMShapeTool2.Move(item);
-                            cAMShapeTool2.OffsettedPart = cAMShapeTool.OffsettedPart?.CloneWithSameId(bool0: true);
-                            if (cAMShapeTool2.OffsettedPart != null)
+                            copy.Move(item);
+                            copy.OffsettedPart = original.OffsettedPart?.CloneWithSameId(bool0: true);
+                            if (copy.OffsettedPart != null)
                             {
-                                cAMShapeTool2.OffsettedPart.Move(item);
-                                cAMShapeTool2.OffsettedPart.MoveBevelCloseShape(item);
+                                copy.OffsettedPart.Move(item);
+                                copy.OffsettedPart.MoveBevelCloseShape(item);
                             }
-                            cAMShapeTool2.IsCopyAsArrayObject = true;
-                            cAMShapeTool2.UpdateMeasurementsAndLocation();
-                            CurrentCanvas.DataModel.AddObject(TemporaryLayer, cAMShapeTool2);
-                            camShapes.Add(cAMShapeTool2);
+                            copy.IsCopyAsArrayObject = true;
+                            copy.UpdateMeasurementsAndLocation();
+                            CurrentCanvas.DataModel.AddObject(TemporaryLayer, copy);
+                            camShapes.Add(copy);
                         }
                     }
                 }
                 CommonCutBySelectionCommand.UpdateCommonCutGroupID(camShapes);
-                list.AddRange(camShapes);
+                copies.AddRange(camShapes);
             }
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             _ = TemporaryLayer.Objects.ToList();
-            List<CAMShapeTool> otherCamShapes = list;
+            List<CAMShapeTool> candidates = copies;
             camCanvas.DataModel.RemoveSelectedObjects();
-            double num = camCanvas.ObjConfiguration.DistanceBetweenShapes / 2.0;
-            double offsetBy = num;
+            double halfSpacing = camCanvas.ObjConfiguration.DistanceBetweenShapes / 2.0;
+            double offsetBy = halfSpacing;
             if (offsetBy > CommonConstants.LineIntersectionTestTolerance)
             {
-                offsetBy = num - CommonConstants.LineIntersectionTestTolerance;
+                offsetBy = halfSpacing - CommonConstants.LineIntersectionTestTolerance;
             }
-            List<IDrawObject> drawObjects = [.. camCanvas.DataModel.ActiveDrawingObjects.Where(drawObject => !drawObject.IsCopyAsArrayObject && !drawObject.IsCopyAsArrayOriginal)];
+            List<IDrawObject> existingShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Where(drawObject => !drawObject.IsCopyAsArrayObject && !drawObject.IsCopyAsArrayOriginal)];
             List<UsedPortionTool> usedPortions = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
-            List<IDrawObject> drawobjects = [];
-            foreach (CAMShapeTool objShape in otherCamShapes)
+            List<IDrawObject> accepted = [];
+            foreach (CAMShapeTool candidate in candidates)
             {
-                CAMShapeTool cAMShapeTool3 = objShape;
-                if (cAMShapeTool3.OffsettedPart == null)
+                CAMShapeTool placed = candidate;
+                if (placed.OffsettedPart == null)
                 {
-                    cAMShapeTool3.OffsettedPart = cAMShapeTool3.OffsetPart(num, bool0: true);
-                    BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, isInsideOffset: false);
+                    placed.OffsettedPart = placed.OffsetPart(halfSpacing, bool0: true);
+                    BevelOffset.OffsetBevelCloseShape(placed.OffsettedPart, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: false);
                 }
-                (cAMShapeTool3.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
-                bool flag = false;
-                for (int num3 = 0; num3 < drawObjects.Count; num3++)
+                (placed.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
+                bool isRejected = false;
+                for (int i = 0; i < existingShapes.Count; i++)
                 {
-                    CAMShapeTool cAMShapeTool4 = (CAMShapeTool)drawObjects[num3];
-                    if (cAMShapeTool4.OffsettedPart == null)
+                    CAMShapeTool existing = (CAMShapeTool)existingShapes[i];
+                    if (existing.OffsettedPart == null)
                     {
-                        cAMShapeTool4.OffsettedPart = cAMShapeTool4.OffsetPart(offsetBy, bool0: true);
-                        BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, isInsideOffset: false);
+                        existing.OffsettedPart = existing.OffsetPart(offsetBy, bool0: true);
+                        BevelOffset.OffsetBevelCloseShape(existing.OffsettedPart, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: false);
                     }
-                    (cAMShapeTool4.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
-                    CAMShapeTool cAMShapeTool5 = cAMShapeTool3;
-                    CAMShapeTool cAMShapeTool6 = cAMShapeTool4;
-                    if (cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea < cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea)
+                    (existing.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
+                    CAMShapeTool smaller = placed;
+                    CAMShapeTool larger = existing;
+                    if (existing.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea < placed.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea)
                     {
-                        cAMShapeTool5 = cAMShapeTool4;
-                        cAMShapeTool6 = cAMShapeTool3;
+                        smaller = existing;
+                        larger = placed;
                     }
-                    ManualNestingCollisionResult manualNestingCollisionResult = Method6(cAMShapeTool5.CAMShapeParam.RequireClosedShapeOuterLayer(), cAMShapeTool5.OffsettedPart, cAMShapeTool6.CAMShapeParam.RequireClosedShapeOuterLayer(), cAMShapeTool6.OffsettedPart);
-                    if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                    ManualNestingCollisionResult collision = CheckCopyCollision(smaller.CAMShapeParam.RequireClosedShapeOuterLayer(), smaller.OffsettedPart, larger.CAMShapeParam.RequireClosedShapeOuterLayer(), larger.OffsettedPart);
+                    if (collision.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         continue;
                     }
-                    if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
+                    if (collision.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
                     {
-                        int count = cAMShapeTool6.CAMShapeParam.ClosedShapeInnerObjects.Count;
-                        int num4;
-                        for (num4 = 0; num4 < count; num4++)
+                        int count = larger.CAMShapeParam.ClosedShapeInnerObjects.Count;
+                        int holeIndex;
+                        for (holeIndex = 0; holeIndex < count; holeIndex++)
                         {
-                            CloseShapeTool closeShapeTool = cAMShapeTool6.CAMShapeParam.ClosedShapeInnerObjects[num4];
+                            CloseShapeTool closeShapeTool = larger.CAMShapeParam.ClosedShapeInnerObjects[holeIndex];
                             if (closeShapeTool.OffsettedInner == null)
                             {
-                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(num, bool0: true);
-                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, isInsideOffset: true);
+                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(halfSpacing, bool0: true);
+                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: true);
                             }
                             (closeShapeTool.OffsettedInner ?? throw new UnreachableException("OffsettedInner has no value.")).UpdateMeasurementsAndLocation();
-                            CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;
+                            CloseShapeTool offsettedPart = smaller.OffsettedPart;
                             CloseShapeTool offsettedInner = closeShapeTool.OffsettedInner;
-                            ManualNestingCollisionResult manualNestingCollisionResult2 = Method6(cAMShapeTool5.CAMShapeParam.RequireClosedShapeOuterLayer(), offsettedPart, closeShapeTool, offsettedInner);
-                            if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
+                            ManualNestingCollisionResult holeCollision = CheckCopyCollision(smaller.CAMShapeParam.RequireClosedShapeOuterLayer(), offsettedPart, closeShapeTool, offsettedInner);
+                            if (holeCollision.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.Intersection)
                             {
-                                if (manualNestingCollisionResult2.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
+                                if (holeCollision.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
                                 {
                                     if (offsettedInner.BoundingArea < offsettedPart.BoundingArea)
                                     {
-                                        flag = true;
-                                        camCanvas.DataModel.DeleteObject(objShape);
+                                        isRejected = true;
+                                        camCanvas.DataModel.DeleteObject(candidate);
                                     }
                                     break;
                                 }
                                 continue;
                             }
-                            flag = true;
-                            camCanvas.DataModel.DeleteObject(objShape);
+                            isRejected = true;
+                            camCanvas.DataModel.DeleteObject(candidate);
                             break;
                         }
-                        if (flag)
+                        if (isRejected)
                         {
                             break;
                         }
-                        if (num4 == count)
+                        if (holeIndex == count)
                         {
-                            flag = true;
-                            camCanvas.DataModel.DeleteObject(objShape);
+                            isRejected = true;
+                            camCanvas.DataModel.DeleteObject(candidate);
                             break;
                         }
                         continue;
                     }
-                    flag = true;
-                    camCanvas.DataModel.DeleteObject(objShape);
+                    isRejected = true;
+                    camCanvas.DataModel.DeleteObject(candidate);
                     break;
                 }
-                if (!flag && !usedPortions.IsNullOrEmpty())
+                if (!isRejected && !usedPortions.IsNullOrEmpty())
                 {
-                    for (int num5 = 0; num5 < usedPortions.Count; num5++)
+                    for (int i = 0; i < usedPortions.Count; i++)
                     {
-                        UsedPortionTool usedPortionTool = usedPortions[num5];
-                        cAMShapeTool3.UpdateMeasurementsAndLocation();
-                        ContourRelation intersectionDetail = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()
+                        UsedPortionTool usedPortionTool = usedPortions[i];
+                        placed.UpdateMeasurementsAndLocation();
+                        ContourRelation intersectionDetail = placed.CAMShapeParam.RequireClosedShapeOuterLayer()
                             .CompareContour(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer());
                         if (intersectionDetail is ContourRelation.Within or ContourRelation.Contains or ContourRelation.Overlaps)
                         {
-                            flag = true;
-                            camCanvas.DataModel.DeleteObject(objShape);
+                            isRejected = true;
+                            camCanvas.DataModel.DeleteObject(candidate);
                             break;
                         }
                     }
                 }
-                if (!flag)
+                if (!isRejected)
                 {
-                    camCanvas.DataModel.DeleteObject(objShape);
-                    objShape.UpdateMeasurementsAndLocation();
-                    objShape.OffsettedPart = null;
-                    drawobjects.Add(objShape);
-                    camCanvas.DataModel.AddObjectToSelectedList(objShape);
+                    camCanvas.DataModel.DeleteObject(candidate);
+                    candidate.UpdateMeasurementsAndLocation();
+                    candidate.OffsettedPart = null;
+                    accepted.Add(candidate);
+                    camCanvas.DataModel.AddObjectToSelectedList(candidate);
                 }
             }
-            camCanvas.DataModel.AddObjects(camCanvas.DataModel.ActiveLayer, drawobjects);
+            camCanvas.DataModel.AddObjects(camCanvas.DataModel.ActiveLayer, accepted);
             TemporaryLayer.DeleteAll();
-            list_1.ForEach(camshapeTool_0 =>
+            originals.ForEach(original =>
             {
-                camshapeTool_0.ShapeParam.Layer = camCanvas.DataModel.ActiveLayer;
+                original.ShapeParam.Layer = camCanvas.DataModel.ActiveLayer;
             });
             camCanvas.SetShapeAndHoleIndex();
-            foreach (IDrawObject otherDrawObject in CurrentCanvas.DataModel.ActiveDrawingObjects.ToList())
+            foreach (IDrawObject shape in CurrentCanvas.DataModel.ActiveDrawingObjects.ToList())
             {
-                otherDrawObject.IsCopyAsArrayObject = false;
-                otherDrawObject.IsCopyAsArrayOriginal = false;
-                if (otherDrawObject is CAMShapeTool cAMShape)
+                shape.IsCopyAsArrayObject = false;
+                shape.IsCopyAsArrayOriginal = false;
+                if (shape is CAMShapeTool camShape)
                 {
-                    cAMShape.OffsettedPart = null;
+                    camShape.OffsettedPart = null;
                 }
-                otherDrawObject.UpdateInRTree();
-                otherDrawObject.UpdateInRTreeDirect();
+                shape.UpdateInRTree();
+                shape.UpdateInRTreeDirect();
             }
             camCanvas.SaveShapesToMultiSheetDirectory();
             (OnManualNestingPartCopyAsArray ?? throw new UnreachableException("OnManualNestingPartCopyAsArray has no value."))(null, EventArgs.Empty);
@@ -535,110 +535,110 @@ namespace SteelsFab.CadCam.CAM.Commands
             camCanvas.SetCommand(new NoneCommand());
             camCanvas.DataModel.UpdateRTree();
             camCanvas.DoInvalidate();
-            list_1.Clear();
+            originals.Clear();
         }
 
-        private static ManualNestingCollisionResult Method6(CloseShapeTool firstCloseShape, CloseShapeTool offsettedPart, CloseShapeTool closeShapeTool, CloseShapeTool secondCloseShape)
+        private static ManualNestingCollisionResult CheckCopyCollision(CloseShapeTool fixedOutline, CloseShapeTool fixedOffset, CloseShapeTool movingOutline, CloseShapeTool movingOffset)
         {
-            CloseShapeTool? otherOffsettedPart = null;
-            bool flag = false;
-            bool flag2;
-            if (flag2 = BevelShapeHelper.HasBevelCloseShape(offsettedPart, BevelCuttingType.Bottom))
+            CloseShapeTool? fixedBevel = null;
+            bool checkFixedBevel = false;
+            bool fixedHasBevel;
+            if (fixedHasBevel = BevelShapeHelper.HasBevelCloseShape(fixedOffset, BevelCuttingType.Bottom))
             {
-                otherOffsettedPart = offsettedPart.BottomBevelCloseShape;
-                flag = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(firstCloseShape);
+                fixedBevel = fixedOffset.BottomBevelCloseShape;
+                checkFixedBevel = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(fixedOutline);
             }
-            CloseShapeTool? closeShape = null;
-            bool flag3 = false;
-            bool flag4;
-            if (flag4 = BevelShapeHelper.HasBevelCloseShape(secondCloseShape, BevelCuttingType.Bottom))
+            CloseShapeTool? movingBevel = null;
+            bool checkMovingBevel = false;
+            bool movingHasBevel;
+            if (movingHasBevel = BevelShapeHelper.HasBevelCloseShape(movingOffset, BevelCuttingType.Bottom))
             {
-                closeShape = secondCloseShape.BottomBevelCloseShape;
-                flag3 = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool);
+                movingBevel = movingOffset.BottomBevelCloseShape;
+                checkMovingBevel = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(movingOutline);
             }
 
-            ManualNestingCollisionResult manualNestingCollisionResult;
-            bool flag5;
-            bool flag6;
-            if (flag)
+            ManualNestingCollisionResult result;
+            bool fixedCheck;
+            bool movingCheck;
+            if (checkFixedBevel)
             {
-                if (flag3)
+                if (checkMovingBevel)
                 {
-                    flag5 = true;
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, closeShape, checkFixedOuter: true, checkMovingOuter: true);
-                    if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                    fixedCheck = true;
+                    result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingBevel, checkFixedOuter: true, checkMovingOuter: true);
+                    if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, secondCloseShape, flag5, checkMovingOuter: false);
+                        result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingOffset, fixedCheck, checkMovingOuter: false);
                     }
-                    if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                    if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, closeShape, checkFixedOuter: false, checkMovingOuter: true);
-                        if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                        result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingBevel, checkFixedOuter: false, checkMovingOuter: true);
+                        if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, secondCloseShape, checkFixedOuter: false, checkMovingOuter: false);
+                            result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingOffset, checkFixedOuter: false, checkMovingOuter: false);
                         }
                     }
                 }
                 else
                 {
-                    flag6 = false;
-                    if (flag4)
+                    movingCheck = false;
+                    if (movingHasBevel)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, closeShape, checkFixedOuter: true, flag6);
-                        if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                        result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingBevel, checkFixedOuter: true, movingCheck);
+                        if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, closeShape, checkFixedOuter: false, flag6);
+                            result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingBevel, checkFixedOuter: false, movingCheck);
                         }
                     }
                     else
                     {
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, secondCloseShape, checkFixedOuter: true, flag6).IntersectionResult;
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, secondCloseShape, checkFixedOuter: false, flag6).IntersectionResult;
-                        manualNestingCollisionResult = intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection && intersectionResult2 == IntersectionDetectionHelper.IntersectionResult.NoIntersection
+                        IntersectionDetectionHelper.IntersectionResult bevelResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingOffset, checkFixedOuter: true, movingCheck).IntersectionResult;
+                        IntersectionDetectionHelper.IntersectionResult offsetResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingOffset, checkFixedOuter: false, movingCheck).IntersectionResult;
+                        result = bevelResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection && offsetResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection
                             ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                            : (intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection) : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
+                            : (bevelResult != IntersectionDetectionHelper.IntersectionResult.IsInside || offsetResult != IntersectionDetectionHelper.IntersectionResult.IsInside) ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection) : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                     }
                 }
             }
             else
             {
-                flag5 = false;
-                if (flag2)
+                fixedCheck = false;
+                if (fixedHasBevel)
                 {
-                    if (flag3)
+                    if (checkMovingBevel)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, closeShape, flag5, checkMovingOuter: true);
-                        if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                        result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingBevel, fixedCheck, checkMovingOuter: true);
+                        if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, closeShape, flag5, checkMovingOuter: false);
+                            result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingBevel, fixedCheck, checkMovingOuter: false);
                         }
                     }
                     else
                     {
-                        flag6 = false;
-                        manualNestingCollisionResult = (!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, secondCloseShape, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(otherOffsettedPart, closeShape, flag5, flag6);
+                        movingCheck = false;
+                        result = (!movingHasBevel) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingOffset, fixedCheck, movingCheck) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedBevel, movingBevel, fixedCheck, movingCheck);
                     }
                 }
-                else if (flag3)
+                else if (checkMovingBevel)
                 {
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, closeShape, flag5, checkMovingOuter: true);
-                    if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                    result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingBevel, fixedCheck, checkMovingOuter: true);
+                    if (result.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, secondCloseShape, flag5, checkMovingOuter: false);
+                        result = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingOffset, fixedCheck, checkMovingOuter: false);
                     }
                 }
                 else
                 {
-                    flag6 = false;
-                    manualNestingCollisionResult = (!flag4) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, secondCloseShape, flag5, flag6) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(offsettedPart, closeShape, flag5, flag6);
+                    movingCheck = false;
+                    result = (!movingHasBevel) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingOffset, fixedCheck, movingCheck) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedOffset, movingBevel, fixedCheck, movingCheck);
                 }
             }
-            return manualNestingCollisionResult;
+            return result;
         }
 
-        private Dictionary<string, int>? GetArrayPartLimits(List<CAMShapeTool> shapes, out Dictionary<IPartInfo, int> dictionary_0)
+        private Dictionary<string, int>? GetArrayPartLimits(List<CAMShapeTool> shapes, out Dictionary<IPartInfo, int> partCounts)
         {
-            dictionary_0 = [];
+            partCounts = [];
             if (CurrentCanvas is not CamCanvas { CurrentSheetReplicateCount: > 0 } camCanvas)
             {
                 return null;
@@ -650,71 +650,71 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                dictionary_0.Add(part, group.Count());
+                partCounts.Add(part, group.Count());
             }
 
             int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
-            Dictionary<string, int> dictionary_1 = new(StringComparer.OrdinalIgnoreCase);
-            Dictionary<IPartInfo, int> dictionary = [];
-            foreach (KeyValuePair<IPartInfo, int> item in dictionary_0)
+            Dictionary<string, int> limits = new(StringComparer.OrdinalIgnoreCase);
+            Dictionary<IPartInfo, int> required = [];
+            foreach (KeyValuePair<IPartInfo, int> item in partCounts)
             {
                 if (item.Key is SinglePartInfo)
                 {
-                    if (dictionary.ContainsKey(item.Key))
+                    if (required.ContainsKey(item.Key))
                     {
-                        dictionary[item.Key] += item.Value * currentSheetReplicateCount;
+                        required[item.Key] += item.Value * currentSheetReplicateCount;
                     }
                     else
                     {
-                        dictionary.Add(item.Key, item.Value * currentSheetReplicateCount);
+                        required.Add(item.Key, item.Value * currentSheetReplicateCount);
                     }
                     continue;
                 }
                 Dictionary<SinglePartInfo, int> singleParts = PartPanelHelper.GetSingleParts(item.Key, 1);
-                foreach (KeyValuePair<SinglePartInfo, int> item2 in singleParts)
+                foreach (KeyValuePair<SinglePartInfo, int> single in singleParts)
                 {
-                    SinglePartInfo key = item2.Key;
+                    SinglePartInfo key = single.Key;
                     if (key != null)
                     {
-                        if (dictionary.ContainsKey(item2.Key))
+                        if (required.ContainsKey(single.Key))
                         {
-                            dictionary[key] += item2.Value * item.Value * currentSheetReplicateCount;
+                            required[key] += single.Value * item.Value * currentSheetReplicateCount;
                         }
                         else
                         {
-                            dictionary.Add(key, item2.Value * item.Value * currentSheetReplicateCount);
+                            required.Add(key, single.Value * item.Value * currentSheetReplicateCount);
                         }
                     }
                 }
-                dictionary.Add(item.Key, item.Value);
+                required.Add(item.Key, item.Value);
             }
-            foreach (KeyValuePair<IPartInfo, int> item3 in dictionary.Where(keyValuePair_0 => keyValuePair_0.Key is SinglePartInfo))
+            foreach (KeyValuePair<IPartInfo, int> entry in required.Where(pair => pair.Key is SinglePartInfo))
             {
-                if (dictionary_1.ContainsKey(item3.Key.RequireData()))
+                if (limits.ContainsKey(entry.Key.RequireData()))
                 {
-                    dictionary_1[item3.Key.RequireData()] /= item3.Value;
+                    limits[entry.Key.RequireData()] /= entry.Value;
                 }
                 else
                 {
-                    dictionary_1.Add(item3.Key.RequireData(), item3.Key.RemainingParts / item3.Value);
+                    limits.Add(entry.Key.RequireData(), entry.Key.RemainingParts / entry.Value);
                 }
             }
-            foreach (KeyValuePair<IPartInfo, int> item4 in dictionary.Where(keyValuePair_0 => keyValuePair_0.Key is not SinglePartInfo))
+            foreach (KeyValuePair<IPartInfo, int> entry in required.Where(pair => pair.Key is not SinglePartInfo))
             {
-                Dictionary<SinglePartInfo, int> singleParts2 = PartPanelHelper.GetSingleParts(item4.Key, 1);
-                int num = singleParts2.Where(keyValuePair_0 => dictionary_1.ContainsKey(keyValuePair_0.Key.RequireData())).Aggregate(int.MaxValue, (int_0, keyValuePair_0) => Math.Min(int_0, dictionary_1[keyValuePair_0.Key.RequireData()]));
-                dictionary_1.Add(item4.Key.RequireData(), (num != int.MaxValue) ? num : 0);
+                Dictionary<SinglePartInfo, int> singles = PartPanelHelper.GetSingleParts(entry.Key, 1);
+                int num = singles.Where(pair => limits.ContainsKey(pair.Key.RequireData())).Aggregate(int.MaxValue, (lowest, pair) => Math.Min(lowest, limits[pair.Key.RequireData()]));
+                limits.Add(entry.Key.RequireData(), (num != int.MaxValue) ? num : 0);
             }
-            Dictionary<IPartInfo, int> dictionary_2 = dictionary_0;
-            List<string> list = [.. from keyValuePair_0 in dictionary_1
-                                 select keyValuePair_0.Key into string_0
-                                 where !dictionary_2.Any(pair => string.Equals(pair.Key.Data, string_0, StringComparison.OrdinalIgnoreCase))
-                                 select string_0];
-            list.ForEach(string_0 =>
+            Dictionary<IPartInfo, int> requestedParts = partCounts;
+            List<string> extra = [.. from pair in limits
+                                 select pair.Key into data
+                                 where !requestedParts.Any(pair => string.Equals(pair.Key.Data, data, StringComparison.OrdinalIgnoreCase))
+                                 select data];
+            extra.ForEach(data =>
             {
-                _ = dictionary_1.Remove(string_0);
+                _ = limits.Remove(data);
             });
-            return dictionary_1;
+            return limits;
         }
 
         private void ClearPreview()
@@ -747,7 +747,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return required.All(entry => PartPanelHelper.GetPartInfoFromData(entry.Key, canvas) is { } part && part.RemainingParts >= entry.Value);
         }
 
-        private static CommonEnums.EShape[] Method_12()
+        private static CommonEnums.EShape[] ExcludedShapeTypes()
         {
             List<CommonEnums.EShape> list = [CommonEnums.EShape.Dimension, CommonEnums.EShape.Image];
             return [.. list];
