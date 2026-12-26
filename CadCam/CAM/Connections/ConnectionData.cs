@@ -51,18 +51,18 @@ namespace SteelsFab.CadCam.CAM.Connections
             return ConnectionLine2 ?? throw new InvalidOperationException("The connection has no second line.");
         }
 
-        internal IReadOnlyList<CloseShapeTool>? RemoveConnection(CAMShapeTool camshapeTool0)
+        internal IReadOnlyList<CloseShapeTool>? RemoveConnection(CAMShapeTool part)
         {
-            ArgumentNullException.ThrowIfNull(camshapeTool0);
-            if (camshapeTool0.CAMShapeParam.ConnectionDataContainer?.ParticipantCamShapes is not { } participantCamShapes ||
+            ArgumentNullException.ThrowIfNull(part);
+            if (part.CAMShapeParam.ConnectionDataContainer?.ParticipantCamShapes is not { } participantCamShapes ||
                 ConnectionLine1 == null || ConnectionLine2 == null ||
                 ShapeData1?.RevertConnectionType == null || ShapeData2?.RevertConnectionType == null)
             {
                 return null;
             }
-            IDrawObject? firstOutline = ShapeData1.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2);
+            IDrawObject? firstOutline = ShapeData1.PerformRevertFor(part, participantCamShapes, ConnectionLine1, ConnectionLine2);
             return firstOutline is CloseShapeTool first &&
-                ShapeData2.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool second
+                ShapeData2.PerformRevertFor(part, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool second
                 ? [first, second] : null;
         }
 
@@ -99,8 +99,8 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 ConnectionLine1 = (LineTool)RequireConnectionLine1().Clone(),
                 ConnectionLine2 = (LineTool)RequireConnectionLine2().Clone(),
-                ShapeData1 = ShapeData1.Method_0(),
-                ShapeData2 = ShapeData2.Method_0()
+                ShapeData1 = ShapeData1.Clone(),
+                ShapeData2 = ShapeData2.Clone()
             };
             return connectionData;
         }

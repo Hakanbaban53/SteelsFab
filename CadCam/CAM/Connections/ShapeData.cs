@@ -41,9 +41,9 @@ namespace SteelsFab.CadCam.CAM.Connections
             return EffectiveObject2 ?? throw new InvalidOperationException("The connection side has no second connected object.");
         }
 
-        public IDrawObject? PeformRevertFor(CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, LineTool firstLine, LineTool secondLine)
+        public IDrawObject? PerformRevertFor(CAMShapeTool part, List<CAMShapeTool> camShapes, LineTool firstLine, LineTool secondLine)
         {
-            return (RevertConnectionType ?? throw new InvalidOperationException("The connection side cannot be reverted.")).PerformRevert(camshapeTool0, this, camShapes, firstLine, secondLine);
+            return (RevertConnectionType ?? throw new InvalidOperationException("The connection side cannot be reverted.")).PerformRevert(part, this, camShapes, firstLine, secondLine);
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             RevertConnectionType?.Mirror(axisForFlip, flipType);
         }
 
-        internal ShapeData Method_0()
+        internal ShapeData Clone()
         {
             ShapeData shapeData = new()
             {
