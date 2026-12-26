@@ -120,6 +120,9 @@ namespace SteelsFab.Desktop.Windows
             Dispatcher.UIThread.UnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
             desktop.Exit += OnExit;
             AppTheme.Initialize(this);
+            // Set outside the async method below, which would drop the culture at its first await.
+            InitializeWorkspaceRuntime();
+            SetStartupCulture();
             Dispatcher.UIThread.Post(() => OpenMainWindow(desktop), DispatcherPriority.Background);
         }
 
@@ -128,9 +131,6 @@ namespace SteelsFab.Desktop.Windows
             StartupSplash? splash = null;
             try
             {
-                InitializeWorkspaceRuntime();
-                SetStartupCulture();
-                // Created after the culture is set so that it opens in the chosen language.
                 splash = new StartupSplash();
                 splash.Show();
                 // Let the splash paint before the main window blocks the UI thread.
