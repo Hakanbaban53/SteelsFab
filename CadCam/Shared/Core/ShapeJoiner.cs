@@ -12,20 +12,7 @@ internal class ShapeJoiner
 
     internal static List<IDrawObject> FilterJoinableShapes(List<IDrawObject> drawObjects)
     {
-        if (drawObjects.IsNullOrEmpty())
-        {
-            return drawObjects;
-        }
-        List<IDrawObject> list = [];
-        for (int i = 0; i < drawObjects.Count; i++)
-        {
-            IDrawObject drawObject = drawObjects[i];
-            if (IsJoinable(drawObject))
-            {
-                list.Add(drawObject);
-            }
-        }
-        return list;
+        return drawObjects.IsNullOrEmpty() ? drawObjects : [.. drawObjects.Where(IsJoinable)];
     }
 
     private static bool IsJoinable(IDrawObject drawObject)
@@ -67,14 +54,7 @@ internal class ShapeJoiner
             if (!ordered.IsNullOrEmpty())
             {
                 groups.RemoveAt(i);
-                if (i < groups.Count)
-                {
-                    groups.InsertRange(i, ordered);
-                }
-                else
-                {
-                    groups.AddRange(ordered);
-                }
+                groups.InsertRange(i, ordered);
             }
         }
         return groups;
@@ -114,75 +94,44 @@ internal class ShapeJoiner
 
     private static List<List<IDrawObject>> MergeTouchingGroups(double tolerance, List<List<IDrawObject>> groups)
     {
-        bool connected;
         for (int i = 0; i < groups.Count; i++)
         {
             int nextIndex = ShapeHelper.GetNextIndex(i, groups.Count);
-            if (i != nextIndex)
+            if (i == nextIndex)
             {
-                List<IDrawObject> current = groups[i];
-                List<IDrawObject> next = groups[nextIndex];
-                IDrawObject? end = current.LastOrDefault();
-                IDrawObject? other = next.FirstOrDefault();
-                if (!(connected = ShapeHelper.IsObjectsConnected(end, other, tolerance)))
-                {
-                    end = current.LastOrDefault();
-                    other = next.LastOrDefault();
-                    connected = ShapeHelper.IsObjectsConnected(end, other, tolerance);
-                }
-                if (!connected)
-                {
-                    end = current.FirstOrDefault();
-                    other = next.LastOrDefault();
-                    connected = ShapeHelper.IsObjectsConnected(end, other, tolerance);
-                }
-                if (!connected)
-                {
-                    end = current.FirstOrDefault();
-                    other = next.FirstOrDefault();
-                    connected = ShapeHelper.IsObjectsConnected(end, other, tolerance);
-                }
-                if (connected)
-                {
-                    i = -1;
-                    current.AddRange(next);
-                    _ = groups.Remove(next);
-                }
+                continue;
+            }
+            List<IDrawObject> current = groups[i];
+            List<IDrawObject> next = groups[nextIndex];
+            bool endsTouch = ShapeHelper.IsObjectsConnected(current.LastOrDefault(), next.FirstOrDefault(), tolerance)
+                || ShapeHelper.IsObjectsConnected(current.LastOrDefault(), next.LastOrDefault(), tolerance)
+                || ShapeHelper.IsObjectsConnected(current.FirstOrDefault(), next.LastOrDefault(), tolerance)
+                || ShapeHelper.IsObjectsConnected(current.FirstOrDefault(), next.FirstOrDefault(), tolerance);
+            if (endsTouch)
+            {
+                i = -1;
+                current.AddRange(next);
+                _ = groups.Remove(next);
             }
         }
-        if (groups.Count > 1)
+        if (groups.Count <= 1)
         {
-            connected = false;
-            for (int j = 0; j < groups.Count; j++)
+            return groups;
+        }
+        for (int i = 0; i < groups.Count; i++)
+        {
+            int nextIndex = ShapeHelper.GetNextIndex(i, groups.Count);
+            if (i == nextIndex)
             {
-                int nextIndex = ShapeHelper.GetNextIndex(j, groups.Count);
-                if (j == nextIndex)
-                {
-                    continue;
-                }
-                List<IDrawObject> current = groups[j];
-                List<IDrawObject> next = groups[nextIndex];
-                for (int k = 0; k < current.Count; k++)
-                {
-                    for (int l = 0; l < next.Count; l++)
-                    {
-                        if (connected = ShapeHelper.IsObjectsConnected(current[k], next[l], tolerance))
-                        {
-                            break;
-                        }
-                    }
-                    if (connected)
-                    {
-                        break;
-                    }
-                }
-                if (connected)
-                {
-                    j = -1;
-                    connected = false;
-                    current.AddRange(next);
-                    _ = groups.Remove(next);
-                }
+                continue;
+            }
+            List<IDrawObject> current = groups[i];
+            List<IDrawObject> next = groups[nextIndex];
+            if (current.Any(first => next.Any(second => ShapeHelper.IsObjectsConnected(first, second, tolerance))))
+            {
+                i = -1;
+                current.AddRange(next);
+                _ = groups.Remove(next);
             }
         }
         return groups;
