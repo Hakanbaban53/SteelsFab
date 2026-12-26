@@ -103,23 +103,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                bool flag = false;
-                if (LeadPointLoop != null && CloseShapeLoop != null)
-                {
-                    if (flag = LoopHelper.IsValidLoop(canvas, TargetCamShape, FoundLeadPoint, LeadPointLoop))
-                    {
-                        flag = LoopHelper.IsValidLoop(canvas, TargetCamShape, TargetCloseShape, CloseShapeLoop);
-                    }
-                }
-                else if (LeadPointLoop == null && CloseShapeLoop != null)
-                {
-                    flag = LoopHelper.IsValidLoop(canvas, TargetCamShape, TargetCloseShape, CloseShapeLoop);
-                }
-                else if (LeadPointLoop != null && CloseShapeLoop == null)
-                {
-                    flag = LoopHelper.IsValidLoop(canvas, TargetCamShape, FoundLeadPoint, LeadPointLoop);
-                }
-                if (flag)
+                // In step 2 at least one of the two loops was found; each one that was has to stay valid.
+                bool isValid = (LeadPointLoop == null || LoopHelper.IsValidLoop(canvas, TargetCamShape, FoundLeadPoint, LeadPointLoop))
+                    && (CloseShapeLoop == null || LoopHelper.IsValidLoop(canvas, TargetCamShape, TargetCloseShape, CloseShapeLoop));
+                if (isValid)
                 {
                     CommitChange(canvas);
                 }
@@ -133,50 +120,48 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void PreviewLoopSize()
         {
-            if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2 || (CloseShapeLoop == null && LeadPointLoop == null))
+            if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {
                 return;
             }
-            bool flag = false;
-            if (LeadPointLoop != null && CloseShapeLoop != null)
+            bool changed = false;
+            if (LeadPointLoop != null)
             {
-                if (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint))
+                changed = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint);
+                if (changed && CloseShapeLoop != null)
                 {
                     if (FoundLeadPoint != null && LeadPoint.IsOuterLeadWithSideBevelTransition(FoundLeadPoint.LeadPoint))
                     {
-                        flag = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
+                        changed = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
                     }
                     else
                     {
                         LoopHelper.ModifyLoopBasedOnAnotherLoop(LeadPointLoop, CloseShapeLoop);
                     }
-                    if (flag)
-                    {
-                        CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-                        camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                        {
-                            camCanvas.ToolPath[(FoundLeadPoint ?? throw new UnreachableException("FoundLeadPoint has no value.")).LeadPointIndex] = FoundLeadPoint.LeadPoint;
-                        });
-                    }
+                }
+                if (changed)
+                {
+                    ShowModifiedLead();
                 }
             }
-            else if (LeadPointLoop == null && CloseShapeLoop != null)
+            else if (CloseShapeLoop != null)
             {
-                flag = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
+                changed = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
             }
-            else if (LeadPointLoop != null && CloseShapeLoop == null && (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint)))
-            {
-                CamCanvas camCanvas2 = (CamCanvas)CurrentCanvas;
-                camCanvas2.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                {
-                    camCanvas2.ToolPath[(FoundLeadPoint ?? throw new UnreachableException("FoundLeadPoint has no value.")).LeadPointIndex] = FoundLeadPoint.LeadPoint;
-                });
-            }
-            if (flag && TargetCamShape != null)
+            if (changed && TargetCamShape != null)
             {
                 TargetCamShape.InvalidateOverlayGeometry();
                 TargetCamShape.SetDirtyFlagOn();
             }
+        }
+
+        private void ShowModifiedLead()
+        {
+            CamCanvas canvas = (CamCanvas)CurrentCanvas;
+            canvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+            {
+                canvas.ToolPath[(FoundLeadPoint ?? throw new UnreachableException("FoundLeadPoint has no value.")).LeadPointIndex] = FoundLeadPoint.LeadPoint;
+            });
         }
 
         private List<IDrawObject>? FindContourLoop(CamCanvas camCanvas)
@@ -227,10 +212,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private List<IDrawObject>? FindLeadLoop(CamCanvas camCanvas)
         {
-            double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
-            if (hitWidth > 3.0)
-            {
-            }
             FoundLeadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(camCanvas, MousePoint);
             if (FoundLeadPoint == null)
             {
@@ -245,18 +226,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (FoundLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
-            {
-                _ = FoundLeadPoint.LeadPoint.Type;
-                closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(FoundLeadPoint.LeadPoint.DrawObjects);
-            }
-            else
-            {
-                _ = (FoundLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
-                closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(FoundLeadPoint.ChildLeadPoint.DrawObjects);
-            }
+            // These lead types keep the drawing objects of a loop on a child lead point.
+            LeadPoint owner = FoundLeadPoint.LeadPoint is BevelCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint or AutoOrderedCommonCutCloseShapeLeadPoint
+                ? FoundLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")
+                : FoundLeadPoint.LeadPoint;
+            closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
+            closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(owner.DrawObjects);
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
             return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(camCanvas, loops, MousePoint) : null;
         }
