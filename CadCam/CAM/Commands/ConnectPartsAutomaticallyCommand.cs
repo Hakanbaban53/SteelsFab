@@ -119,15 +119,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 RectangleF area = RectangleF.Union(RectangleHelper.GetBoundingRectangle(collectedEdges), secondContour.GetBoundingRect());
                 foreach (IDrawObject edge in firstContour.CloseShapeParam.DrawingObjects)
                 {
-                    RectangleF edgeBounds = edge.GetBoundingRect();
-                    if (edgeBounds.Width == 0.0)
-                    {
-                        edgeBounds.Width = 0.1;
-                    }
-                    if (edgeBounds.Height == 0.0)
-                    {
-                        edgeBounds.Height = 0.1;
-                    }
+                    RectangleF edgeBounds = GetNonEmptyBounds(edge);
                     if ((area.IntersectsWith(edgeBounds) || area.Contains(edgeBounds)) && !collectedEdges.Contains(edge))
                     {
                         collectedEdges.Add(edge);
@@ -156,16 +148,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     CAMShapeTool candidate = camShapes[i];
                     UnitPoint to = candidate.CenterOfGravityPoint;
-                    IDrawObject centerLine = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(from, to));
-                    RectangleF boundingRect = centerLine.GetBoundingRect();
-                    if (boundingRect.Width == 0.0)
-                    {
-                        boundingRect.Width = 0.1;
-                    }
-                    if (boundingRect.Height == 0.0)
-                    {
-                        boundingRect.Height = 0.1;
-                    }
                     bool blocked = false;
                     IReadOnlyList<LineTool> guideLines = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(from, to, lineOffset);
                     double distanceBetweenShapes = CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes;
@@ -181,15 +163,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         for (int k = 0; k < edges.Count; k++)
                         {
                             IDrawObject edge = edges[k];
-                            RectangleF edgeBounds = edge.GetBoundingRect();
-                            if (edgeBounds.Width == 0.0)
-                            {
-                                edgeBounds.Width = 0.1;
-                            }
-                            if (edgeBounds.Height == 0.0)
-                            {
-                                edgeBounds.Height = 0.1;
-                            }
                             if (IntersectionHelper.CheckIntersection(edge, guideLines[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
                                 || IntersectionHelper.CheckIntersection(edge, guideLines[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
                                 || IntersectionHelper.CheckIntersection(edge, clearanceLines[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
@@ -315,10 +288,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         markingShapes.Clear();
                         commonCutObjects.Clear();
                         collectedEdges = null;
-                        innerContours.AddRange(first.CAMShapeParam.ClosedShapeInnerObjects.Select(contour => (CloseShapeTool)contour.Clone()));
-                        openShapes.AddRange(first.CAMShapeParam.OpenShapes.Select(contour => (CloseShapeTool)contour.Clone()));
-                        markingShapes.AddRange(first.CAMShapeParam.MarkingShapes.Select(contour => (CloseShapeTool)contour.Clone()));
-                        commonCutObjects.AddRange(first.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
+                        AddContentCopies(first, innerContours, openShapes, markingShapes, commonCutObjects);
                     }
                     CloseShapeTool firstContour = first.CAMShapeParam.RequireClosedShapeOuterLayer();
                     CloseShapeTool secondContour = second.CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -330,32 +300,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                         : null;
                     if (candidate is { } connection && merged != null)
                     {
-                        innerContours.AddRange(second.CAMShapeParam.ClosedShapeInnerObjects.Select(shape => (CloseShapeTool)shape.Clone()));
-                        openShapes.AddRange(second.CAMShapeParam.OpenShapes.Select(shape => (CloseShapeTool)shape.Clone()));
-                        markingShapes.AddRange(second.CAMShapeParam.MarkingShapes.Select(shape => (CloseShapeTool)shape.Clone()));
-                        commonCutObjects.AddRange(second.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
+                        AddContentCopies(second, innerContours, openShapes, markingShapes, commonCutObjects);
 
                         ConnectPartCommandHelper.SetOuterCloseShapeDirection(ref merged);
                         connectedShape = merged;
                         List<LineTool> connectionLines = [connection.First, connection.Second];
                         guides.AddRange(connectionLines);
-                        if (first.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                        foreach (CAMShapeTool part in new[] { first, second })
                         {
-                            _ = usedGroupIds.Add(first.CommoncutGroupId);
-                        }
-                        if (second.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
-                        {
-                            _ = usedGroupIds.Add(second.CommoncutGroupId);
-                        }
-                        if (first.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
-                        {
-                            snapshot ??= [];
-                            CaptureCommonCutGroup(canvas, first, snapshot);
-                        }
-                        if (second.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
-                        {
-                            snapshot ??= [];
-                            CaptureCommonCutGroup(canvas, second, snapshot);
+                            if (part.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                            {
+                                _ = usedGroupIds.Add(part.CommoncutGroupId);
+                                snapshot ??= [];
+                                CaptureCommonCutGroup(canvas, part, snapshot);
+                            }
                         }
                         merged.CommoncutGroupId = (first.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? first.CommoncutGroupId : second.CommoncutGroupId;
                         if (merged.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && usedGroupIds.Contains(merged.CommoncutGroupId))
@@ -465,6 +423,29 @@ namespace SteelsFab.CadCam.CAM.Commands
             return FindConnectionPoints(first, second, projectionLength) is (var start, var end)
                 ? PointHelper.Distance(start, end)
                 : double.PositiveInfinity;
+        }
+
+        private static void AddContentCopies(CAMShapeTool part, List<CloseShapeTool> innerContours, List<CloseShapeTool> openShapes,
+            List<CloseShapeTool> markingShapes, List<IDrawObject> commonCutObjects)
+        {
+            innerContours.AddRange(part.CAMShapeParam.ClosedShapeInnerObjects.Select(contour => (CloseShapeTool)contour.Clone()));
+            openShapes.AddRange(part.CAMShapeParam.OpenShapes.Select(contour => (CloseShapeTool)contour.Clone()));
+            markingShapes.AddRange(part.CAMShapeParam.MarkingShapes.Select(contour => (CloseShapeTool)contour.Clone()));
+            commonCutObjects.AddRange(part.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
+        }
+
+        private static RectangleF GetNonEmptyBounds(IDrawObject drawObject)
+        {
+            RectangleF bounds = drawObject.GetBoundingRect();
+            if (bounds.Width == 0.0)
+            {
+                bounds.Width = 0.1;
+            }
+            if (bounds.Height == 0.0)
+            {
+                bounds.Height = 0.1;
+            }
+            return bounds;
         }
 
         private static void CaptureCommonCutGroup(CamCanvas camCanvas, CAMShapeTool camShape, Dictionary<string, UndoRedoPartConnectionData> snapshot)
