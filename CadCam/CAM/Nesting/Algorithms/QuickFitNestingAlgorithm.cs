@@ -2634,7 +2634,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     }
                     List<CAMShapeTool> collection = [.. @class.Shapes.Where(cAMShapeTool2 => !string.Equals(cAMShapeTool2.Id, id, StringComparison.Ordinal))];
                     List<CAMShapeTool> fourthCamShapes = [.. list];
-                    List<CAMShapeTool> list5 = [.. otherCamShapes ?? throw new UnreachableException("list_11 has no value.")];
+                    List<CAMShapeTool> list5 = [.. otherCamShapes ?? throw new UnreachableException("otherCamShapes has no value.")];
                     int num2 = -1;
                     List<CAMShapeTool> list6 = [.. fourthCamShapes.Distinct(new CAMShapeIDComparer())];
                     using (List<CAMShapeTool>.Enumerator enumerator = list6.GetEnumerator())

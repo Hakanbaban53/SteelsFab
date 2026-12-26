@@ -496,7 +496,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             lock (data)
             {
-                (drawObjects2 ?? throw new UnreachableException("list_0 has no value.")).AddRange(otherDrawObjects);
+                (drawObjects2 ?? throw new UnreachableException("drawObjects2 has no value.")).AddRange(otherDrawObjects);
             }
         }
 
@@ -530,7 +530,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         private int CountConvertedContours()
         {
             int num = 0;
-            foreach (KeyValuePair<CommonEnums.EOperationMode, List<List<IDrawObject>>> item in lookup ?? throw new UnreachableException("dictionary_0 has no value."))
+            foreach (KeyValuePair<CommonEnums.EOperationMode, List<List<IDrawObject>>> item in lookup ?? throw new UnreachableException("lookup has no value."))
             {
                 num += item.Value.Count;
             }
@@ -822,7 +822,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void FillShapeCounts(ConvertToArcsInputParam convertToArcsInputParam)
         {
-            Dictionary<CommonEnums.EShape, int> shapeCounts = lookup2 ?? throw new UnreachableException("dictionary_1 has no value.");
+            Dictionary<CommonEnums.EShape, int> shapeCounts = lookup2 ?? throw new UnreachableException("lookup2 has no value.");
             convertToArcsInputParam.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
             convertToArcsInputParam.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int value1) ? value1 : 0;
             convertToArcsInputParam.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int value2) ? value2 : 0;

@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }
@@ -393,7 +393,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }
@@ -1027,7 +1027,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (leadRejected && num == list.Count - 1 && warnIntersectionAction != null)
                         {
                             _ = warnIntersectionAction();
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 num = -1;
                                 checkIntersections = false;
@@ -1047,7 +1047,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (leadRejected && num2 == list.Count - 1 && warnIntersectionAction != null)
                         {
                             _ = warnIntersectionAction();
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 num2 = -1;
                                 checkIntersections = false;
@@ -1065,7 +1065,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     IDrawObject drawObject = list[num3];
                     int drawObjectIndex = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(drawObject);
                     bool bevelOuterCloseShapeLeadPoint;
-                    if (!(bevelOuterCloseShapeLeadPoint = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(newLeadPointInput.BevelType, otherDrawObjects, drawObjectIndex, contourWithShapes, closeShapeTool, camShapes, ref leadPoint, ref checkIntersections, ref leadRejected, canUseAlternativeLeadSettings, flag)) && !LeadPartCheckState.bool_3)
+                    if (!(bevelOuterCloseShapeLeadPoint = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(newLeadPointInput.BevelType, otherDrawObjects, drawObjectIndex, contourWithShapes, closeShapeTool, camShapes, ref leadPoint, ref checkIntersections, ref leadRejected, canUseAlternativeLeadSettings, flag)) && !LeadPartCheckState.AllowPiercingOverlap)
                     {
                         if (drawObject.ObjectType == CommonEnums.EShape.Curve && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop && !drawObject.ShapeParam.IsGeneratedObject())
                         {
@@ -1080,7 +1080,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (leadRejected && num3 == list.Count - 1 && warnIntersectionAction != null)
                         {
                             _ = warnIntersectionAction();
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 num3 = -1;
                                 checkIntersections = false;

@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(drawObject4, drawObject, closeShape, leadPoint, startPoint, endPoint, flag9, configuration, canUseAlternativeLeadSettings)) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     flag = true;
                 }
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (isAllowedToValidate && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
                 {
                     _ = warnIntersectionAction();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         return false;
                     }
@@ -214,7 +214,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(drawObject3, drawObject, closeShape, firstLeadPoint, startPoint, endPoint, flag9, configuration, isModified)) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     flag = true;
                 }
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (isAllowedToValidate && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(firstLeadPoint, camShapes) && warnIntersectionAction != null)
                 {
                     _ = warnIntersectionAction();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         return false;
                     }
@@ -282,7 +282,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(drawObject4, drawObject, closeShape, leadPoint, startPoint, endPoint, flag9, configuration, canUseAlternativeLeadSettings)) && callback2 != null)
             {
                 _ = callback2();
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     flag = true;
                 }
@@ -315,7 +315,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (allowValidation && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         throw new NotImplementedException();
                     }
@@ -349,7 +349,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!(flag = GetLeadInOut(drawObject3, drawObject, closeShape, leadPoint, startPoint, endPoint, bool1, configuration0, canUseAlternativeLeadSettings)) && func0 != null)
             {
                 _ = func0();
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     flag = true;
                 }
@@ -383,7 +383,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (isAllowedToValidate && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
                 {
                     _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         throw new NotImplementedException();
                     }

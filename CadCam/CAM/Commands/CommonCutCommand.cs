@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = HasCuttableLines(BaseShape, wPFCamCanvas);
             BaseShape = CommonCutGeometry.RoundOutline((CAMShapeTool)BaseShape.Clone(), 3);
             CAMShapeTool? camShape = list.First() as CAMShapeTool;
-            string? text6 = Convert.ToString((camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).Data, CultureInfo.CurrentCulture);
+            string? text6 = Convert.ToString((camShape ?? throw new UnreachableException("camShape has no value.")).Data, CultureInfo.CurrentCulture);
             IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(text6, wPFCamCanvas);
             if (partInfoFromData != null)
             {

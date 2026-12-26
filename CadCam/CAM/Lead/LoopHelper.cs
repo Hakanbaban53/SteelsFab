@@ -20,12 +20,12 @@ namespace SteelsFab.CadCam.CAM.Lead
     {
         private class LoopLineInfo
         {
-            public bool bool_0;
+            public bool IsReversed;
             private UnitPoint unitPoint;
 
             private UnitPoint point;
 
-            public bool Boolean_0 { get; set; }
+            public bool IsConnected { get; set; }
 
             public UnitPoint Point
             {
@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             public required CloseShapeTool? CloseShape { get; set; }
 
-            public bool Boolean_0 { get; set; }
+            public bool IsOuter { get; set; }
         }
 
         private class LoopShapeGroup
@@ -1020,21 +1020,21 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (drawObjects.FirstOrDefault() is LineTool lineTool && drawObjects.LastOrDefault() is LineTool otherLineTool)
             {
                 LoopLineInfo @class = GetLoopLineInfo(lineTool, firstDrawObject);
-                if (!@class.Boolean_0)
+                if (!@class.IsConnected)
                 {
-                    @class.bool_0 = true;
+                    @class.IsReversed = true;
                     @class = GetLoopLineInfo(lineTool, secondDrawObject);
                 }
                 LoopLineInfo class2 = GetLoopLineInfo(otherLineTool, secondDrawObject);
-                if (!class2.Boolean_0)
+                if (!class2.IsConnected)
                 {
-                    class2.bool_0 = true;
+                    class2.IsReversed = true;
                     class2 = GetLoopLineInfo(otherLineTool, firstDrawObject);
                 }
                 UnitPoint unitPoint = UnitPoint.Empty;
                 UnitPoint endPoint = UnitPoint.Empty;
                 LineTool line2;
-                if (!@class.bool_0)
+                if (!@class.IsReversed)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(@class.Point, @class.Point2));
                     line2 = LineTool.GetLine(new LineParameter(line.LineParam.StartPoint, HitUtil.LineEndpointFloating(line.LineParam.StartPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), 1.0, roundToWhole: false)));
@@ -1047,7 +1047,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     endPoint = line3.LineParam.StartPoint;
                 }
                 LineTool line5;
-                if (!class2.bool_0)
+                if (!class2.IsReversed)
                 {
                     LineTool line4 = LineTool.GetLine(new LineParameter(class2.Point, class2.Point2));
                     line5 = LineTool.GetLine(new LineParameter(line4.LineParam.StartPoint, HitUtil.LineEndpointFloating(line4.LineParam.StartPoint, ConversionHelper.DegressToRadians(line4.LineParam.Angle + 90.0), 1.0, roundToWhole: false)));
@@ -1169,7 +1169,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             LoopLineInfo @class = new()
             {
-                Boolean_0 = false
+                IsConnected = false
             };
             (UnitPoint Start, UnitPoint End)? ends = drawObject switch
             {
@@ -1187,13 +1187,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint end = lineTool.LineParam.EndPoint;
             if (start.IsEqual(other.End) || start.IsEqual(other.Start))
             {
-                @class.Boolean_0 = true;
+                @class.IsConnected = true;
                 @class.Point = start;
                 @class.Point2 = end;
             }
             else if (end.IsEqual(other.End) || end.IsEqual(other.Start))
             {
-                @class.Boolean_0 = true;
+                @class.IsConnected = true;
                 @class.Point = end;
                 @class.Point2 = start;
             }
@@ -1261,7 +1261,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     LoopShapeState class2 = @class.LoopShapeStates[j];
                     if (class2 != null)
                     {
-                        manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(class2.CloseShape, closeShape, class2.Boolean_0, checkMovingOuter: false);
+                        manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(class2.CloseShape, closeShape, class2.IsOuter, checkMovingOuter: false);
                         if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
                             flag = true;
@@ -1280,7 +1280,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         continue;
                     }
-                    manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(class3.CloseShape, closeShape, class3.Boolean_0, checkMovingOuter: false);
+                    manualNestingCollisionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(class3.CloseShape, closeShape, class3.IsOuter, checkMovingOuter: false);
                     if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         if (manualNestingCollisionResult2.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
@@ -1540,12 +1540,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list.Add(new LoopShapeState
                     {
                         CloseShape = closeShape.BottomBevelCloseShape,
-                        Boolean_0 = true
+                        IsOuter = true
                     });
                     list.Add(new LoopShapeState
                     {
                         CloseShape = closeShape,
-                        Boolean_0 = false
+                        IsOuter = false
                     });
                 }
                 else
@@ -1553,7 +1553,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list.Add(new LoopShapeState
                     {
                         CloseShape = closeShape.BottomBevelCloseShape,
-                        Boolean_0 = false
+                        IsOuter = false
                     });
                 }
             }
@@ -1562,7 +1562,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 list.Add(new LoopShapeState
                 {
                     CloseShape = closeShape,
-                    Boolean_0 = false
+                    IsOuter = false
                 });
             }
             return list;

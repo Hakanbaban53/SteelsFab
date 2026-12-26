@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CloseShapeTool? topContour = null;
                         bool topCleaned;
-                        if ((topCleaned = TryGetLoopFreeContour(topEdgeLead, ref topContour)) && (topContour ?? throw new UnreachableException("closeShapeTool_10 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((topCleaned = TryGetLoopFreeContour(topEdgeLead, ref topContour)) && (topContour ?? throw new UnreachableException("topContour has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = topBevelLead.BevelLeadPoints.Remove(topEdgeLead);
                             topChanged = true;
@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (topCleaned)
                         {
                             topChanged = true;
-                            LoopHelper.UpdateLeadDrawing(topEdgeLead, topContour ?? throw new UnreachableException("closeShapeTool_10 has no value."), topEdgeLead.Type);
+                            LoopHelper.UpdateLeadDrawing(topEdgeLead, topContour ?? throw new UnreachableException("topContour has no value."), topEdgeLead.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(topBevelLead);
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CloseShapeTool? bottomContour = null;
                         bool bottomCleaned;
-                        if ((bottomCleaned = TryGetLoopFreeContour(bottomEdgeLead, ref bottomContour, bottomEdgeLead.Type, outerContour)) && (bottomContour ?? throw new UnreachableException("closeShapeTool_11 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((bottomCleaned = TryGetLoopFreeContour(bottomEdgeLead, ref bottomContour, bottomEdgeLead.Type, outerContour)) && (bottomContour ?? throw new UnreachableException("bottomContour has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = bottomBevelLead.BevelLeadPoints.Remove(bottomEdgeLead);
                             bottomChanged = true;
@@ -255,7 +255,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (bottomCleaned)
                         {
                             bottomChanged = true;
-                            LoopHelper.UpdateLeadDrawing(bottomEdgeLead, bottomContour ?? throw new UnreachableException("closeShapeTool_11 has no value."), bottomEdgeLead.Type);
+                            LoopHelper.UpdateLeadDrawing(bottomEdgeLead, bottomContour ?? throw new UnreachableException("bottomContour has no value."), bottomEdgeLead.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bottomBevelLead);

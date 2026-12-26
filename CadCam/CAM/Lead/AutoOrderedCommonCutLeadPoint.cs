@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     throw new LeadPointFailedException();
                 }
                 _ = newLeadPointInput.WarnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new LeadPointFailedException();
                 }
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     throw new LeadPointFailedException();
                 }
                 _ = newLeadPointInput.WarnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new LeadPointFailedException();
                 }
@@ -308,7 +308,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         throw new LeadPointFailedException();
                     }
                     _ = newLeadPointInput.WarnIntersectionAction();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         throw new LeadPointFailedException();
                     }
@@ -363,7 +363,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IDrawObject firstDrawObject = DrawObjects.First();
             IDrawObject secondDrawObject = DrawObjects.Last();
             bool flag = IsAttachedToOriginalLeadInPoint(firstDrawObject, secondDrawObject, autoOrderedCommonCutLeadPoint ?? throw new UnreachableException("autoOrderedCommonCutLeadPoint has no value."));
-            if ((leadPoint ?? throw new UnreachableException("leadPoint_0 has no value.")).IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.EOperationMode.OpenShape) && !flag)
+            if ((leadPoint ?? throw new UnreachableException("leadPoint has no value.")).IsModified && closeShapeTool.OperationMode.Mode.Equals(CommonEnums.EOperationMode.OpenShape) && !flag)
             {
                 GetMovedSlicedCommonCutLeadPoint(newLeadPointInput, autoOrderedCommonCutLeadPoint, drawObjects);
             }
@@ -389,7 +389,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     throw new LeadPointFailedException();
                 }
                 _ = newLeadPointInput.WarnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new LeadPointFailedException();
                 }

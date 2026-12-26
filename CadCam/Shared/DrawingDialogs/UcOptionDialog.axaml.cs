@@ -1558,7 +1558,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (flag2 && CmbMaterilType.SelectedValue != null)
             {
                 LoadDefaultThickness();
-                CmbThickness.SelectedValue = (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialThicknessId;
+                CmbThickness.SelectedValue = (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo has no value.")).MaterialThicknessId;
                 OnThicknessSelectionChanged(CmbThickness, e);
                 if (CmbThickness.SelectedValue == null)
                 {
@@ -1880,7 +1880,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
             int selectedValue = (int)CmbMaterilType.SelectedValue;
-            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses((stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialId, selectedValue);
+            DataView materialThicknesses = materialThicknessDataProvider.GetMaterialThicknesses((stockSheetInfo ?? throw new UnreachableException("stockSheetInfo has no value.")).MaterialId, selectedValue);
             int materialThicknessId = stockSheetInfo.MaterialThicknessId;
             foreach (DataRowView item in materialThicknesses)
             {

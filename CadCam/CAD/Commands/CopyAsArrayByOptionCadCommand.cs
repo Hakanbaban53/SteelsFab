@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private CopyArrayInput? options;
 
-        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam_0 has no value.");
+        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam has no value.");
 
         private CopyArrayInput Options => options ?? throw new UnreachableException("options has no value.");
 

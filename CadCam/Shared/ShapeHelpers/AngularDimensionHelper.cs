@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
             public LineTool? OtherLine { get; set; }
 
-            public bool Boolean_0 { get; set; }
+            public bool HasOppositeLine { get; set; }
         }
 
         public static List<IDrawObject> GetDimensionObjects(IDrawObject? Object1, IDrawObject? Object2, UnitPoint MousePoint, DimensionParameter dimensionParameter)
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             AngleLineInfo @class = new()
             {
                 Line = line,
-                Boolean_0 = false
+                HasOppositeLine = false
             };
             AngleLineInfo item = @class;
             angleLineInfos.Add(item);
@@ -94,14 +94,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 Line = lineTool,
                 OtherLine = otherLine,
-                Boolean_0 = true
+                HasOppositeLine = true
             };
             item = class2;
             angleLineInfos.Add(item);
             AngleLineInfo class3 = new()
             {
                 Line = line2,
-                Boolean_0 = false
+                HasOppositeLine = false
             };
             item = class3;
             angleLineInfos.Add(item);
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 Line = fourthLine,
                 OtherLine = thirdLine,
-                Boolean_0 = true
+                HasOppositeLine = true
             };
             item = class4;
             angleLineInfos.Add(item);
@@ -145,9 +145,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CurveParameter curveParameter2 = curveParameter;
             CurveTool curve = CurveTool.GetCurve(curveParameter2);
             dimensionParameter.ArcCenterPoint = curve.CurveParam.ArcCenter;
-            if (!angleLineInfos[num8].Boolean_0)
+            if (!angleLineInfos[num8].HasOppositeLine)
             {
-                if (!LineHelper.IsPointInLine(angleLineInfos[num8].Line.LineParam, curve.CurveParam.StartPoint, 0.0) && !angleLineInfos[num8].Boolean_0)
+                if (!LineHelper.IsPointInLine(angleLineInfos[num8].Line.LineParam, curve.CurveParam.StartPoint, 0.0) && !angleLineInfos[num8].HasOppositeLine)
                 {
                     double num14 = PointHelper.Distance(unitPoint, angleLineInfos[num8].Line.LineParam.StartPoint);
                     double num15 = PointHelper.Distance(unitPoint, angleLineInfos[num8].Line.LineParam.EndPoint);
@@ -180,9 +180,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(line6);
                 AddReferencedLine(dimensionParameter, line6);
             }
-            if (!angleLineInfos[num9].Boolean_0)
+            if (!angleLineInfos[num9].HasOppositeLine)
             {
-                if (!LineHelper.IsPointInLine(angleLineInfos[num9].Line.LineParam, curve.CurveParam.EndPoint, 0.0) && !angleLineInfos[num9].Boolean_0)
+                if (!LineHelper.IsPointInLine(angleLineInfos[num9].Line.LineParam, curve.CurveParam.EndPoint, 0.0) && !angleLineInfos[num9].HasOppositeLine)
                 {
                     double num16 = PointHelper.Distance(unitPoint, angleLineInfos[num9].Line.LineParam.StartPoint);
                     double num17 = PointHelper.Distance(unitPoint, angleLineInfos[num9].Line.LineParam.EndPoint);

@@ -211,7 +211,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     txtRepeatCount.Text = lastRepeatCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                     if (exceedsStock)
                     {
-                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).Quantity));
+                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo has no value.")).Quantity));
                     }
                 });
                 return;

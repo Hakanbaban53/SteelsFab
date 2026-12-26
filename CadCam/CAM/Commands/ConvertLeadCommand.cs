@@ -427,7 +427,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return true;
             }
             _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-            return LeadPartCheckState.bool_3;
+            return LeadPartCheckState.AllowPiercingOverlap;
         }
 
         private bool IntersectsOtherParts(LeadPoint checkedLead, SelectedLeadPoint selectedLeadPoint)

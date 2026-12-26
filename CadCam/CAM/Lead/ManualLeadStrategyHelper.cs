@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (flag9 && num == count - 1 && canUseAlternativeLeadSettings && func4 != null)
                     {
                         _ = func4();
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             num = -1;
                             bool0 = false;
@@ -889,7 +889,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (flag9 && index3 == count - 1 && canUseAlternativeLeadSettings && func4 != null)
                     {
                         _ = func4();
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             index3 = -1;
                             isAllowedToValidate = false;

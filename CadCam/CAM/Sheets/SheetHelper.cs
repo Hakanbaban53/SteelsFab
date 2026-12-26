@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         private class SheetNestingEntry
         {
-            public required string String_0 { get; set; }
+            public required string PartId { get; set; }
 
             public int NestedParts { get; set; }
         }
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 {
                     SheetNestingEntry @class = new()
                     {
-                        String_0 = partInfo.RequirePart().Id,
+                        PartId = partInfo.RequirePart().Id,
                         NestedParts = partInfo.NestedParts
                     };
                     SheetNestingEntry item = @class;
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 if (part is not GroupedPartInfo)
                 {
-                    SheetNestingEntry? class2 = list.FirstOrDefault(sheetNestingEntry => sheetNestingEntry.String_0.Equals(part.RequirePart().Id, StringComparison.Ordinal));
+                    SheetNestingEntry? class2 = list.FirstOrDefault(sheetNestingEntry => sheetNestingEntry.PartId.Equals(part.RequirePart().Id, StringComparison.Ordinal));
                     if (class2 != null)
                     {
                         part.NestedParts = class2.NestedParts;

@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             list.Add(new CommonCutLine
                             {
                                 Line = line,
-                                Boolean_0 = flag9
+                                IsShared = flag9
                             });
                         }
                         if (flag2)
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             commonCutLines.Add(new CommonCutLine
                             {
                                 Line = line,
-                                Boolean_0 = flag9
+                                IsShared = flag9
                             });
                         }
                         otherUnitPoints[0] = otherUnitPoint;
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = shape.CloseShapeParam.DrawingObjects.RemoveAll(drawObject6 => texts3.Contains(drawObject6.Id));
                     shape.CloseShapeParam.DrawingObjects.AddRange(commonCutLines.Select(commonCutLine => commonCutLine.Line));
                     foreach (string item4 in from commonCutLine4 in commonCutLines
-                                             where commonCutLine4.Boolean_0
+                                             where commonCutLine4.IsShared
                                              select commonCutLine4.Line.Id)
                     {
                         _ = commonIds.Add(item4);
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     shapesMatrixEntry.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
                     shapesMatrixEntry.AllEdges.AddRange(list.Select(commonCutLine3 => new Edge(commonCutLine3.Line)));
                     foreach (string item5 in from commonCutLine5 in list
-                                             where commonCutLine5.Boolean_0
+                                             where commonCutLine5.IsShared
                                              select commonCutLine5.Line.Id)
                     {
                         shapesMatrixEntry.AddCommonDrawObjId(item5);

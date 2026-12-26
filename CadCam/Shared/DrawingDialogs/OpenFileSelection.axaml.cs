@@ -180,7 +180,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return;
                 }
 
-                SelectedSSHFilesStockInfo = (ucSheetStockHolding ?? throw new UnreachableException("ucSheetStockHolding_0 has no value.")).SelectedSheetStockList;
+                SelectedSSHFilesStockInfo = (ucSheetStockHolding ?? throw new UnreachableException("ucSheetStockHolding has no value.")).SelectedSheetStockList;
                 MaterialThicknessId = ucSheetStockHolding.GetMaterialThicknessId();
             }
             else

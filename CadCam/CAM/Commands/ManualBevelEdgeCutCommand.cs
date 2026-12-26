@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         warnOnExistingLead = false;
                         CAMShapeTool referenceShape = ReferenceCamShapeDetail.CamShape;
-                        ApplyToInnerContours(referenceShape, ReferenceCamShapeDetail.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelType);
+                        ApplyToInnerContours(referenceShape, ReferenceCamShapeDetail.HitObject as CloseShapeTool ?? throw new UnreachableException("HitObject has no value."), ReferenceCamShapeDetail.BevelType);
                         List<CAMShapeTool> otherShapes = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.UniqueID != referenceShape.UniqueID)];
                         ApplyToOtherParts(otherShapes, referenceShape, samePositionOnly: ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts);
                     }

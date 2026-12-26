@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = (callback ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, ParseFileExtension(currentFileExtension), sheetInfo0);
+                empty = (callback ?? throw new UnreachableException("callback has no value."))(wpfcamCanvas0, ParseFileExtension(currentFileExtension), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;

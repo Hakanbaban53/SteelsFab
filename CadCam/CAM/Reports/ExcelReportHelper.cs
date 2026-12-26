@@ -1226,12 +1226,12 @@ namespace SteelsFab.CadCam.CAM.Reports
             excelImageAnchors.Add(new ExcelImageAnchor
             {
                 ShapesImgFilePath = nestingReportSheet.Nesting,
-                Int32_1 = excelCellCursor.Row,
-                Int32_0 = 1,
-                Int32_2 = 300,
-                Int32_3 = 718,
-                Int32_4 = 1,
-                Int32_5 = 1
+                Row = excelCellCursor.Row,
+                Column = 1,
+                MaxHeight = 300,
+                MaxWidth = 718,
+                OffsetX = 1,
+                OffsetY = 1
             });
             sheetData.Append(row2);
             double value = nestingReportSheet.TotalCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
@@ -1515,12 +1515,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                 excelImageAnchors.Add(new ExcelImageAnchor
                 {
                     ShapesImgFilePath = nestingReportSheet.ShapesImgFilePaths[i],
-                    Int32_1 = excelCellCursor.Row,
-                    Int32_0 = 2,
-                    Int32_2 = 25,
-                    Int32_3 = 25,
-                    Int32_4 = 1,
-                    Int32_5 = 15
+                    Row = excelCellCursor.Row,
+                    Column = 2,
+                    MaxHeight = 25,
+                    MaxWidth = 25,
+                    OffsetX = 1,
+                    OffsetY = 15
                 });
                 sheetData.Append(row23);
                 if (pdfExportSettings.ShowPartBarcodeCode && Utils.IsStringASCII(partInfo.Name))
@@ -1560,12 +1560,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                     excelImageAnchors.Add(new ExcelImageAnchor
                     {
                         ShapesImgFilePath = item,
-                        Int32_1 = excelCellCursor.Row,
-                        Int32_0 = 6,
-                        Int32_2 = number7,
-                        Int32_3 = 500,
-                        Int32_4 = 5,
-                        Int32_5 = 5
+                        Row = excelCellCursor.Row,
+                        Column = 6,
+                        MaxHeight = number7,
+                        MaxWidth = 500,
+                        OffsetX = 5,
+                        OffsetY = 5
                     });
                     nestingReportSheet.BarcodeImgFilePaths.Add(item);
                     sheetData.Append(row25);
@@ -1877,12 +1877,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                         excelImageAnchors.Add(new ExcelImageAnchor
                         {
                             ShapesImgFilePath = shapesImgFilePath,
-                            Int32_1 = excelCellCursor.Row,
-                            Int32_0 = 2,
-                            Int32_2 = 25,
-                            Int32_3 = 25,
-                            Int32_4 = 1,
-                            Int32_5 = 15
+                            Row = excelCellCursor.Row,
+                            Column = 2,
+                            MaxHeight = 25,
+                            MaxWidth = 25,
+                            OffsetX = 1,
+                            OffsetY = 15
                         });
                         texts.Add("D" + excelCellCursor.Row + ":J" + excelCellCursor.Row);
                         sheetData.Append(row6);
@@ -2273,12 +2273,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                     excelImageAnchors.Add(new ExcelImageAnchor
                     {
                         ShapesImgFilePath = partSummary2.Picture,
-                        Int32_1 = excelCellCursor.Row,
-                        Int32_0 = 2,
-                        Int32_2 = 25,
-                        Int32_3 = 25,
-                        Int32_4 = 1,
-                        Int32_5 = 15
+                        Row = excelCellCursor.Row,
+                        Column = 2,
+                        MaxHeight = 25,
+                        MaxWidth = 25,
+                        OffsetX = 1,
+                        OffsetY = 15
                     });
                     sheetData.Append(row24);
                     _ = excelCellCursor.NextRow(resetColumn: true);
@@ -2318,12 +2318,12 @@ namespace SteelsFab.CadCam.CAM.Reports
                         excelImageAnchors.Add(new ExcelImageAnchor
                         {
                             ShapesImgFilePath = item,
-                            Int32_1 = excelCellCursor.Row,
-                            Int32_0 = 6,
-                            Int32_2 = number7,
-                            Int32_3 = 500,
-                            Int32_4 = 5,
-                            Int32_5 = 5
+                            Row = excelCellCursor.Row,
+                            Column = 6,
+                            MaxHeight = number7,
+                            MaxWidth = 500,
+                            OffsetX = 5,
+                            OffsetY = 5
                         });
                         nestingReport.Content[0].BarcodeImgFilePaths.Add(item);
                         sheetData.Append(row26);
@@ -2504,7 +2504,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             for (int i = 0; i < excelImageAnchors.Count; i++)
             {
                 ExcelImageAnchor @class = excelImageAnchors[i];
-                AddImage(worksheetPart, @class.ShapesImgFilePath, @class.Int32_0, @class.Int32_1, @class.Int32_3, @class.Int32_2, @class.Int32_4, @class.Int32_5);
+                AddImage(worksheetPart, @class.ShapesImgFilePath, @class.Column, @class.Row, @class.MaxWidth, @class.MaxHeight, @class.OffsetX, @class.OffsetY);
             }
         }
 

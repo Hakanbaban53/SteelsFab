@@ -86,18 +86,18 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static void InitializeLeadOutOfSheetValidationParameters(CamCanvas camCanvas)
         {
             MCamCanvas = camCanvas;
-            LeadSheetCheckState.bool_0 = true;
-            LeadSheetCheckState.bool_1 = false;
-            LeadSheetCheckState.bool_2 = false;
+            LeadSheetCheckState.ContinueGeneration = true;
+            LeadSheetCheckState.IsDecisionTaken = false;
+            LeadSheetCheckState.IsDecisionLocked = false;
         }
 
         private static void InitializeLeadOnPartIntersectionValidationParameters(CamCanvas camCanvas)
         {
             MCamCanvas = camCanvas;
-            LeadSheetCheckState.bool_0 = true;
-            LeadSheetCheckState.bool_1 = false;
-            LeadSheetCheckState.bool_2 = false;
-            LeadPartCheckState.bool_3 = false;
+            LeadSheetCheckState.ContinueGeneration = true;
+            LeadSheetCheckState.IsDecisionTaken = false;
+            LeadSheetCheckState.IsDecisionLocked = false;
+            LeadPartCheckState.AllowPiercingOverlap = false;
         }
 
         public static void SetLeadValidationParameters(bool continueToolPathGeneration = true, bool decisionTaken = false)
@@ -109,19 +109,19 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static void SetLeadOutOfSheetValidationParameters(bool continueToolPathGeneration = true, bool decisionTaken = false)
         {
-            if (!LeadSheetCheckState.bool_2)
+            if (!LeadSheetCheckState.IsDecisionLocked)
             {
-                LeadSheetCheckState.bool_0 = continueToolPathGeneration;
-                LeadSheetCheckState.bool_1 = decisionTaken;
+                LeadSheetCheckState.ContinueGeneration = continueToolPathGeneration;
+                LeadSheetCheckState.IsDecisionTaken = decisionTaken;
             }
         }
 
         public static void SetLeadOnPartIntersectionValidationParameters(bool continueToolPathGeneration = true, bool decisionTaken = false)
         {
-            if (!LeadSheetCheckState.bool_2)
+            if (!LeadSheetCheckState.IsDecisionLocked)
             {
-                LeadSheetCheckState.bool_0 = continueToolPathGeneration;
-                LeadSheetCheckState.bool_1 = decisionTaken;
+                LeadSheetCheckState.ContinueGeneration = continueToolPathGeneration;
+                LeadSheetCheckState.IsDecisionTaken = decisionTaken;
             }
         }
 
@@ -155,7 +155,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (!LeadValidationHelper.CheckLeadPointInsideCanvas(item, camCanvas, checkLeadPointValidation))
                 {
-                    return LeadSheetCheckState.bool_1 ? LeadSheetCheckState.bool_0 : ConfirmLeadOutsideSheet(camCanvas);
+                    return LeadSheetCheckState.IsDecisionTaken ? LeadSheetCheckState.ContinueGeneration : ConfirmLeadOutsideSheet(camCanvas);
                 }
             }
             return true;
@@ -165,8 +165,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             bool confirmed = Common.ShowMessage(camCanvas.GetUIMessage("LEAD_IN_POINT_OR_LEAD_OUT_POINT_OUTSIDE_OF_CANVAS"),
                 camCanvas.GetUIMessage("Warning"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes;
-            LeadSheetCheckState.bool_0 = LeadSheetCheckState.bool_2 = confirmed;
-            LeadSheetCheckState.bool_1 = true;
+            LeadSheetCheckState.ContinueGeneration = LeadSheetCheckState.IsDecisionLocked = confirmed;
+            LeadSheetCheckState.IsDecisionTaken = true;
             return confirmed;
         }
 
@@ -1513,18 +1513,18 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public static bool WarnLeadIntersectsWithNestedShapes()
         {
-            if (LeadSheetCheckState.bool_1 && LeadPartCheckState.bool_3)
+            if (LeadSheetCheckState.IsDecisionTaken && LeadPartCheckState.AllowPiercingOverlap)
             {
-                return LeadSheetCheckState.bool_0;
+                return LeadSheetCheckState.ContinueGeneration;
             }
             string message = CustomResourceManager.GetUIMessage("PIERCING_WILL_OVERLAP_THE_PART") + Environment.NewLine +
                 CustomResourceManager.GetUIMessage("DO_YOU_WANT_TO_CONTINUE");
             MessageBoxResult result = Common.ShowMessage(message, CustomResourceManager.GetUIMessage("Warning"),
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            LeadSheetCheckState.bool_2 = true;
-            LeadSheetCheckState.bool_1 = true;
-            LeadSheetCheckState.bool_0 = true;
-            LeadPartCheckState.bool_3 = result == MessageBoxResult.Yes;
+            LeadSheetCheckState.IsDecisionLocked = true;
+            LeadSheetCheckState.IsDecisionTaken = true;
+            LeadSheetCheckState.ContinueGeneration = true;
+            LeadPartCheckState.AllowPiercingOverlap = result == MessageBoxResult.Yes;
             return true;
         }
 
@@ -2656,7 +2656,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         break;
                     }
                 }
-                CAMShapeTool sourceShape = (otherLeadPoint ?? throw new UnreachableException("leadPoint_0 has no value.")).RequireCamShape();
+                CAMShapeTool sourceShape = (otherLeadPoint ?? throw new UnreachableException("otherLeadPoint has no value.")).RequireCamShape();
                 List<LeadPoint> otherLeadPoints = [.. leadPoints.FindAll(leadPoint5 =>
                     leadPoint5 is InnerCloseShapeLeadPoint inner
                     && inner.CamShape == sourceShape)];

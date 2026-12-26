@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (MicroJointShapes otherMicroJointShapes in list)
             {
-                UndoRedoMicroJoint undoRedoMicroJoint = new(otherMicroJointShapes.CamShape.UniqueID, otherMicroJointShapes.ClosedShapeOuterLayer.Id, otherMicroJointShapes.OtherDrawObjects ?? throw new UnreachableException("List_2 has no value."), otherMicroJointShapes.DrawObjects);
+                UndoRedoMicroJoint undoRedoMicroJoint = new(otherMicroJointShapes.CamShape.UniqueID, otherMicroJointShapes.ClosedShapeOuterLayer.Id, otherMicroJointShapes.OtherDrawObjects ?? throw new UnreachableException("OtherDrawObjects has no value."), otherMicroJointShapes.DrawObjects);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
                 otherMicroJointShapes.ClosedShapeOuterLayer.LineCurvesLight.Clear();
                 otherMicroJointShapes.ClosedShapeOuterLayer.LineCurves.Clear();

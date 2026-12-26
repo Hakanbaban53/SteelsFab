@@ -1455,7 +1455,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 flag = value.Outer.CheckBothSideShapes;
                 hasBevelCloseShape = value.Outer.ShapeHasBottomBevel;
             }
-            List<PreparedDataShape> list = [.. preparedDataShapes ?? throw new UnreachableException("list_8 has no value.")];
+            List<PreparedDataShape> list = [.. preparedDataShapes ?? throw new UnreachableException("preparedDataShapes has no value.")];
             for (int num = 0; num < list.Count; num++)
             {
                 PreparedDataShape preparedDataShape2 = list[num];

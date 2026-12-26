@@ -674,7 +674,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 camCanvas.ToolPath[index3] = firstLeadPoint;
                             });
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[index3] = secondLeadPoint;
                                 return true;
@@ -743,7 +743,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 camCanvas.ToolPath[index3] = firstLeadPoint;
                             });
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[index3] = secondLeadPoint;
                                 return true;
@@ -812,7 +812,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 camCanvas.ToolPath[index3] = firstLeadPoint;
                             });
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[index3] = secondLeadPoint;
                                 return true;
@@ -881,7 +881,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 camCanvas.ToolPath[index3] = firstLeadPoint;
                             });
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[index3] = secondLeadPoint;
                                 return true;
@@ -944,7 +944,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (flag10)
                         {
                             _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[index3] = secondLeadPoint;
                                 return true;
@@ -993,7 +993,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         camCanvas.ToolPath[index3] = firstLeadPoint;
                     });
-                    if (LeadPartCheckState.bool_3)
+                    if (LeadPartCheckState.AllowPiercingOverlap)
                     {
                         camCanvas.ToolPath[index3] = secondLeadPoint;
                         return true;
@@ -1054,7 +1054,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                             });
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                                 return true;
@@ -1139,7 +1139,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                         });
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                             return true;
@@ -1196,7 +1196,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                         });
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                             return true;
@@ -1254,7 +1254,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                         });
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                             return true;
@@ -1309,7 +1309,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (flag12)
                     {
                         _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                             return true;
@@ -1359,7 +1359,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                         });
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                             return true;
@@ -1389,7 +1389,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.OriginalLeadPoint;
                 });
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     camCanvas.ToolPath[selectedLeadPoint.LeadPointIndex] = selectedLeadPoint.LeadPoint;
                     return true;

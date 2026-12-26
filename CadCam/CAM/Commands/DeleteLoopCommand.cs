@@ -331,8 +331,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, flag9: false);
                         IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, flag9: false);
-                        bool flag = (previousNonLoopShape ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (previousNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
-                        bool flag2 = (nextNonLoopShape ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (nextNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        bool flag = (previousNonLoopShape ?? throw new UnreachableException("previousNonLoopShape has no value.")).ShapeParam.HasBevel() || (previousNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        bool flag2 = (nextNonLoopShape ?? throw new UnreachableException("nextNonLoopShape has no value.")).ShapeParam.HasBevel() || (nextNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         if (flag || flag2)
                         {
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();

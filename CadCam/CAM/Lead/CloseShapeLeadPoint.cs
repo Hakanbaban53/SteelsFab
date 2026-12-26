@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (LeadValidationHelper.CheckLeadPointCamShapeIntersection(this, nestedShapes) && updateLeadPointInput0.WarnIntersectionAction != null)
                 {
                     _ = updateLeadPointInput0.WarnIntersectionAction();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         updateLeadPointInput0.IsValid = false;
                         return;
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (LeadValidationHelper.CheckLeadPointCamShapeIntersection(this, nestedShapes) && newLeadPointManuallyInput0.WarnIntersectionAction != null)
                 {
                     _ = newLeadPointManuallyInput0.WarnIntersectionAction();
-                    if (!LeadPartCheckState.bool_3)
+                    if (!LeadPartCheckState.AllowPiercingOverlap)
                     {
                         newLeadPointManuallyInput0.IsValid = false;
                         return;
@@ -420,7 +420,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    if ((!leadPoint4.IsModified || (updateLeadPointInput ?? throw new UnreachableException("updateLeadPointInput_0 has no value.")).OldLeadPoint?.IsGeneratedBasedOnNewStrategy == true) && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
+                    if ((!leadPoint4.IsModified || (updateLeadPointInput ?? throw new UnreachableException("updateLeadPointInput has no value.")).OldLeadPoint?.IsGeneratedBasedOnNewStrategy == true) && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings)
                     {
                         flag9 = true;
                         flag10 = true;
@@ -744,7 +744,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -865,7 +865,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -1107,7 +1107,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1298,7 +1298,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1375,7 +1375,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1502,7 +1502,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }

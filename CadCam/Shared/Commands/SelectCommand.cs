@@ -507,7 +507,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (flag2 && num > 0)
             {
                 DataModel? dataModel = CurrentCanvas.DataModel as DataModel;
-                foreach (IDrawObject item in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject item in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
                 {
                     if ((dataModel ?? throw new UnreachableException("dataModel has no value.")).IsObjectSelected(item))
                     {
@@ -521,13 +521,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (flag && num > 0)
             {
-                foreach (IDrawObject drawobject in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject drawobject in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
             if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
-                (drawObjects ?? throw new UnreachableException("icollection_0 has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
+                (drawObjects ?? throw new UnreachableException("drawObjects has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 return;
@@ -535,7 +535,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!flag && !flag2 && num > 0)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject drawObject in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject drawObject in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(drawObject);
                 }
@@ -575,11 +575,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return camShape;
             }
-            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && (camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
+            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && (camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
             {
                 return null;
             }
-            wPFCamCanvas.CurrentBevelCamShapeId = (camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID;
+            wPFCamCanvas.CurrentBevelCamShapeId = (camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID;
             foreach (IDrawObject drawingObject in camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
                 if (IsSelectableEdge(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, unitPoint))

@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }
@@ -385,7 +385,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }
@@ -1701,7 +1701,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }
@@ -1776,7 +1776,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (flag9 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
-                if (!LeadPartCheckState.bool_3)
+                if (!LeadPartCheckState.AllowPiercingOverlap)
                 {
                     throw new NotImplementedException();
                 }

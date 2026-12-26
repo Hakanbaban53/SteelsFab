@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool IsBlockedByMicroJoint(ShapeFinder.ShapeHit hit)
         {
-            if (MicroJointHelper.HasMicroJoint(hit.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.")))
+            if (MicroJointHelper.HasMicroJoint(hit.HitObject as CloseShapeTool ?? throw new UnreachableException("HitObject has no value.")))
             {
                 CloseShapeTool? contour = hit.HitObject as CloseShapeTool;
                 if (!HasOnlyBevelMicroJoints(contour))

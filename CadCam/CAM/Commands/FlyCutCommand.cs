@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             return;
                         }
-                        CloseShapeTool hitContour = borderHit.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
+                        CloseShapeTool hitContour = borderHit.HitObject as CloseShapeTool ?? throw new UnreachableException("HitObject has no value.");
                         if (!cutContours.Contains(borderHit.HitObject))
                         {
                             _ = cutContours.Add(hitContour);

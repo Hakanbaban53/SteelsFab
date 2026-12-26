@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return;
             }
-            List<CAMShapeTool> shapes = previewShapes ?? throw new UnreachableException("list_1 has no value.");
+            List<CAMShapeTool> shapes = previewShapes ?? throw new UnreachableException("previewShapes has no value.");
             UnitPoint center = GetReferencePoint(shapes);
             double angle = LineHelper.LineAngle(center, MousePoint);
             CurrentCanvas.Other1 = angle;

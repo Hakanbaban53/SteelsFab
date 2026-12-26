@@ -282,7 +282,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (flag9 && bool0 && num4 == count - 1 && func27 != null)
                         {
                             _ = func27();
-                            if (LeadPartCheckState.bool_3)
+                            if (LeadPartCheckState.AllowPiercingOverlap)
                             {
                                 num4 = -1;
                                 bool0 = false;
@@ -898,7 +898,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -1006,7 +1006,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -1228,7 +1228,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1391,7 +1391,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1466,7 +1466,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -1593,7 +1593,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -2297,7 +2297,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -2417,7 +2417,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -2673,7 +2673,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -2859,7 +2859,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -2943,7 +2943,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (!isValidLeadInOutPoints && func != null)
                                 {
                                     _ = func();
-                                    if (LeadPartCheckState.bool_3)
+                                    if (LeadPartCheckState.AllowPiercingOverlap)
                                     {
                                         isValidLeadInOutPoints = true;
                                     }
@@ -3077,7 +3077,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     if (!isValidLeadInOutPoints && func != null)
                                     {
                                         _ = func();
-                                        if (LeadPartCheckState.bool_3)
+                                        if (LeadPartCheckState.AllowPiercingOverlap)
                                         {
                                             isValidLeadInOutPoints = true;
                                         }
@@ -4088,7 +4088,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (!flag2 && updateLeadPointInput0.WarnIntersectionAction != null)
             {
                 _ = updateLeadPointInput0.WarnIntersectionAction();
-                if (LeadPartCheckState.bool_3)
+                if (LeadPartCheckState.AllowPiercingOverlap)
                 {
                     flag2 = true;
                 }
@@ -6122,7 +6122,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (leadRejected && index3 == count - 1 && func27 != null)
                     {
                         _ = func27();
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             index3 = -1;
                             isAllowedToValidate = false;
@@ -6247,7 +6247,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (flag9 && num == count - 1 && func27 != null)
                     {
                         _ = func27();
-                        if (LeadPartCheckState.bool_3)
+                        if (LeadPartCheckState.AllowPiercingOverlap)
                         {
                             num = -1;
                             isAllowedToValidate = false;
