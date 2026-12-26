@@ -32,7 +32,8 @@ namespace SteelsFab.Data
         /// <summary>Gets the directory containing standard part thumbnails.</summary>
         public static string StandardPartImagesDirectory => Path.Combine(StandardPartsDirectory, "ImageStandardPart");
         /// <summary>Gets the path to the report logo shipped with the application.</summary>
-        public static string ReportLogo => Path.Combine(InstallationDirectory, "Images", "logo-128.png");
+        public static string ReportLogo => Path.Combine(
+            OperatingSystem.IsAndroid() ? ProfileRoot : InstallationDirectory, "Images", "logo-128.png");
         /// <summary>Gets the path to Windows Installer.</summary>
         public static string WindowsInstallerExecutable => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "msiexec.exe");
         /// <summary>Gets the gallery location expected by the legacy uninstaller.</summary>

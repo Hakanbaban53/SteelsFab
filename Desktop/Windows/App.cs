@@ -98,6 +98,7 @@ namespace SteelsFab.Desktop.Windows
                     ExceptionHelper.LogError(e.Exception);
                 };
                 InitializeWorkspaceRuntime();
+                StandardPartGallery.InstallAsset(new Uri("avares://SteelsFab/Assets/logo-128.png"), ApplicationPaths.ReportLogo);
                 AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
                 activity.MainViewFactory = () =>
                 {

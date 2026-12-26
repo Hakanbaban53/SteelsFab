@@ -24,7 +24,8 @@ namespace SteelsFab.CadCam.CAM.Reports
             foreach (FontFamily family in candidates)
             {
                 if (!manager.TryGetGlyphTypeface(new Typeface(family, style, weight), out GlyphTypeface? face) ||
-                    !string.Equals(face.FamilyName, family.Name, StringComparison.OrdinalIgnoreCase) ||
+                    // The default family is the last resort and reports its real name, such as Roboto on Android.
+                    (family != manager.DefaultFontFamily && !string.Equals(face.FamilyName, family.Name, StringComparison.OrdinalIgnoreCase)) ||
                     !face.PlatformTypeface.TryGetStream(out Stream? stream))
                 {
                     continue;
