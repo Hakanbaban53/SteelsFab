@@ -188,12 +188,12 @@ namespace SteelsFab.CadCam.Shared.Core
             localisZero = null;
         }
 
-        internal void Method_5()
+        internal void MarkEmpty()
         {
             localisEmpty = true;
         }
 
-        internal void Method_6()
+        internal void MarkNull()
         {
             localisNull = true;
         }
@@ -261,14 +261,14 @@ namespace SteelsFab.CadCam.Shared.Core
         private static UnitPoint CreateEmpty()
         {
             UnitPoint empty = new(double.NaN, double.NaN);
-            empty.Method_5();
+            empty.MarkEmpty();
             return empty;
         }
 
         private static UnitPoint CreateNull()
         {
             UnitPoint missing = new(double.PositiveInfinity, double.PositiveInfinity);
-            missing.Method_6();
+            missing.MarkNull();
             return missing;
         }
 

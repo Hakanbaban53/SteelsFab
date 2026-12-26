@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             ArgumentNullException.ThrowIfNull(canvas);
             double degree = (360.0 - _degree) % 360.0;
-            CompositeDimensionTool? dimensionToolV = Method0(canvas);
+            CompositeDimensionTool? dimensionToolV = FindDimensionTool(canvas);
             if (dimensionToolV == null)
             {
                 return false;
@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            CompositeDimensionTool? dimensionToolV = Method0(canvas);
+            CompositeDimensionTool? dimensionToolV = FindDimensionTool(canvas);
             if (dimensionToolV == null)
             {
                 return false;
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private CompositeDimensionTool? Method0(ICanvas canvas)
+        private CompositeDimensionTool? FindDimensionTool(ICanvas canvas)
         {
             return canvas.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(compositeDimensionTool => _shapeId.Contains(compositeDimensionTool.Id, StringComparison.Ordinal));
         }

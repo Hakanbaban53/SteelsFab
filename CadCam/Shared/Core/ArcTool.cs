@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod2(ArcParam.Direction, ArcParam.StartPoint, ArcParam.EndPoint, ArcParam.StartAngle, ArcParam.EndAngle, ArcParam.CenterPoint, ArcParam.Radius);
+            return ScreenUtils.GetArcEnvelope(ArcParam.Direction, ArcParam.StartPoint, ArcParam.EndPoint, ArcParam.StartAngle, ArcParam.EndAngle, ArcParam.CenterPoint, ArcParam.Radius);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

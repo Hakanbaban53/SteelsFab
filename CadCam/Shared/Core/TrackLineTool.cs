@@ -23,17 +23,17 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static TrackLineTool GetTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter, isSelected: false, flag9: true);
+            return CreateTrackLine(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter, isSelected: false, flag9: true);
         }
 
         public static TrackLineTool GetCrossHairTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter, isSelected: false, flag9: false);
+            return CreateTrackLine(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter, isSelected: false, flag9: false);
         }
 
         public static TrackLineTool GetExtensionTrackLine(LineParameter lineParameter)
         {
-            return Smethod1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter, isSelected: false, flag9: true);
+            return CreateTrackLine(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter, isSelected: false, flag9: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [];
         }
 
-        private static TrackLineTool Smethod1(CommonEnums.TrackingTypes trackingType, LineParameter lineParameter, bool isSelected, bool flag9)
+        private static TrackLineTool CreateTrackLine(CommonEnums.TrackingTypes trackingType, LineParameter lineParameter, bool isSelected, bool flag9)
         {
             ArgumentNullException.ThrowIfNull(lineParameter);
             TrackLineTool trackLineTool = new(lineParameter)
@@ -153,17 +153,17 @@ namespace SteelsFab.CadCam.Shared.Core
         private void DrawTemporaryTracking(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
-            if (Method6(cadCanvas))
+            if (TrackTemporaryPoint(cadCanvas))
             {
                 SetMouseHover(isTrue: true);
                 draw(CommonEnums.EDrawingColorType.TrackLineColor);
-                Method9(cadCanvas);
+                TrackIntersection(cadCanvas);
             }
         }
 
         private void DrawCrossHair(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
-            if (Method7(cadCanvas))
+            if (IsControlHoverInViewPort(cadCanvas))
             {
                 TemporaryTrackSnapPointHelper.UpdateCrosshairLine(cadCanvas.ViewPort, this, cadCanvas.MousePoint, extendBothDirections: true);
                 draw(CommonEnums.EDrawingColorType.CrossHairLinesColor);
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.Shared.Core
         private void DrawExtension(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
-            if (!Method8(cadCanvas))
+            if (!TrackExtension(cadCanvas))
             {
                 return;
             }
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.Shared.Core
             cadCanvas.ShowTrackingObjectDetails(value6, num, uIMessage);
         }
 
-        private bool Method6(CadCanvas? cadCanvas)
+        private bool TrackTemporaryPoint(CadCanvas? cadCanvas)
         {
             if (cadCanvas == null)
             {
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        private static bool Method7([NotNullWhen(true)] CadCanvas? cadCanvas)
+        private static bool IsControlHoverInViewPort([NotNullWhen(true)] CadCanvas? cadCanvas)
         {
             if (cadCanvas == null)
             {
@@ -267,7 +267,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return cadCanvas.ViewPort != RectangleF.Empty && RectangleHelper.IsPointInsideRectangle(cadCanvas.ViewPort, cadCanvas.MousePoint);
         }
 
-        private bool Method8([NotNullWhen(true)] CadCanvas? cadCanvas)
+        private bool TrackExtension([NotNullWhen(true)] CadCanvas? cadCanvas)
         {
             if (cadCanvas == null)
             {
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        private void Method9(CadCanvas? cadCanvas)
+        private void TrackIntersection(CadCanvas? cadCanvas)
         {
             if (cadCanvas == null)
             {

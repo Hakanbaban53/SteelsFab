@@ -115,11 +115,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             CloseShapeTool outerLayer = RequireClosedShapeOuterLayer();
             if (outerLayer.TopBevelCloseShape is { } topBevel)
             {
-                Method0(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, topBevel);
+                AttachBevelContour(BevelCuttingType.Top, cloneParameter.ClosedShapeOuterLayer, topBevel);
             }
             if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
             {
-                Method0(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, bottomBevel);
+                AttachBevelContour(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, bottomBevel);
             }
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {
@@ -127,17 +127,17 @@ namespace SteelsFab.CadCam.CAM.Parts
                 CloseShapeTool firstCloseShape = cloneParameter.ClosedShapeInnerObjects[num3];
                 if (thirdCloseShape.TopBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Top, firstCloseShape, thirdCloseShape.TopBevelCloseShape);
+                    AttachBevelContour(BevelCuttingType.Top, firstCloseShape, thirdCloseShape.TopBevelCloseShape);
                 }
                 if (thirdCloseShape.BottomBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Bottom, firstCloseShape, thirdCloseShape.BottomBevelCloseShape);
+                    AttachBevelContour(BevelCuttingType.Bottom, firstCloseShape, thirdCloseShape.BottomBevelCloseShape);
                 }
             }
             return cloneParameter;
         }
 
-        private static void Method0(BevelCuttingType bevelCuttingType, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
+        private static void AttachBevelContour(BevelCuttingType bevelCuttingType, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(secondCloseShape);
             closeShapeTool.Id = IDrawObject.GenerateNewID(closeShapeTool.ObjectType.ToString());
@@ -153,7 +153,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 default:
                     break;
             }
-            Method_1(firstCloseShape, closeShapeTool, bevelCuttingType);
+            SetBevelContour(firstCloseShape, closeShapeTool, bevelCuttingType);
         }
 
         private static List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return list;
         }
 
-        private static void Method_1(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType)
+        private static void SetBevelContour(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType)
         {
             if (firstCloseShape != null && secondCloseShape != null)
             {

@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod1(CircleParam.CenterPoint, CircleParam.Radius, CircleParam.Radius);
+            return ScreenUtils.GetEnvelopeAround(CircleParam.CenterPoint, CircleParam.Radius, CircleParam.Radius);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

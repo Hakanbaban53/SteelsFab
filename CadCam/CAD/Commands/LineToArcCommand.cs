@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                AskAccuracyAndConvert();
             }
         }
 
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return CurrentCanvas != null && CurrentCanvas.DataModel.SelectedCount > 0;
         }
 
-        private void Method0()
+        private void AskAccuracyAndConvert()
         {
             LineToArcAccuracyData lineToArcAccuracyData = new()
             {
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private List<List<PointF>> Method_1(List<IDrawObject> drawObjects)
+        private List<List<PointF>> CollectLineChains(List<IDrawObject> drawObjects)
         {
             List<List<PointF>> list = [];
             List<PointF> pointFs = [];
@@ -101,7 +101,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list.AddRange(item);
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            IEnumerable<List<PointF>> enumerable = Method_1(list);
+            IEnumerable<List<PointF>> enumerable = CollectLineChains(list);
             foreach (List<PointF> pointFs in enumerable)
             {
                 List<PointF> points = pointFs;

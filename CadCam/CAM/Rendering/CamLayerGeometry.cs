@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             CanvasRenderTarget renderTargetD2D = RenderTarget;
             float strokeWidth = RenderTarget.StrokeWidth;
-            Method4(renderTargetD2D, strokeWidth);
+            RenderLayer(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -57,16 +57,16 @@ namespace SteelsFab.CadCam.CAM.Rendering
             drawObjects = [];
         }
 
-        private void Method2(ICanvasLayer canvasLayer)
+        private void RebuildLayer(ICanvasLayer canvasLayer)
         {
             canvasLayer.IsDirty = false;
             if (!canvasLayer.Objects.IsNullOrEmpty())
             {
-                Method3(canvasLayer);
+                CacheLayerShapes(canvasLayer);
             }
         }
 
-        private void Method3(ICanvasLayer canvasLayer)
+        private void CacheLayerShapes(ICanvasLayer canvasLayer)
         {
             foreach (IDrawObject item in canvasLayer.Objects.ToList())
             {
@@ -82,18 +82,18 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method4(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
+        private void RenderLayer(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
         {
             if (layerToDraw.IsDirty)
             {
-                Method2(layerToDraw);
+                RebuildLayer(layerToDraw);
             }
-            Method5(canvasRenderTarget, strokeWidth);
+            DrawShapes(canvasRenderTarget, strokeWidth);
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();
         }
 
-        private void Method5(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
+        private void DrawShapes(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
         {
             DisplayColors colors = canvasRenderTarget.DisplayBrush.DisplayColor;
             CamCanvas canvas = (CamCanvas)DrawingCanvas;

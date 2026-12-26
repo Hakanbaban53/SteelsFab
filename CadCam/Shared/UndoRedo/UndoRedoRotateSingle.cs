@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    Method0(degree);
+                    SetDimensionRotation(degree);
                 }
             }
             drawObject.UpdateInRTreeDirect();
@@ -91,14 +91,14 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 if (_rotateDimension)
                 {
-                    Method0(_degree);
+                    SetDimensionRotation(_degree);
                 }
             }
             drawObject.UpdateInRTreeDirect();
             return true;
         }
 
-        private void Method0(double rotationAngle)
+        private void SetDimensionRotation(double rotationAngle)
         {
             DimensionUpdateHelper.RotationAngle = rotationAngle;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;

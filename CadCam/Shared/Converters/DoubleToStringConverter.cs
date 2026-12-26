@@ -9,16 +9,16 @@ namespace SteelsFab.CadCam.Shared.Converters
     {
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            object formatted = Method_1(value);
+            object formatted = ToDisplayValue(value);
             return formatted is double number ? number.ToString(culture) : formatted;
         }
 
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            return Method0(value);
+            return ToDouble(value);
         }
 
-        private static double Method0(object? data3)
+        private static double ToDouble(object? data3)
         {
             if (data3 is string text)
             {
@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.Converters
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
-        private static object Method_1(object? data3)
+        private static object ToDisplayValue(object? data3)
         {
             if (data3 is string text)
             {

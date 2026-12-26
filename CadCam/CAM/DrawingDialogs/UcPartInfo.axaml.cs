@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 if (IsLoaded)
                 {
-                    Method0();
+                    ShowPart();
                 }
             };
             Unloaded += (_, _) =>
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            Method0();
+            ShowPart();
         }
 
         private void UserControl_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method0()
+        private void ShowPart()
         {
             ObservePart(GenericPartInfo as INotifyPropertyChanged);
             UpdateCardButtons();

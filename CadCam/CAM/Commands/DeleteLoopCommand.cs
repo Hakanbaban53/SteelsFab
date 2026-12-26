@@ -45,11 +45,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (flag6)
                 {
-                    Method_1();
+                    DeleteLoopAtClick();
                 }
                 else
                 {
-                    Method0();
+                    DeleteContourLoop();
                 }
             }
         }
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private void Method0()
+        private void DeleteContourLoop()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
@@ -107,7 +107,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> drawingObjects = (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            Method5(contour);
+            ArrangeContour(contour);
             _ = class2.SegmentIndex;
             CAMShapeTool camShape = class2.CamShape;
             MousePoint = class2.Point;
@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method_1()
+        private void DeleteLoopAtClick()
         {
             CurrentLoop = null;
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
-                Method0();
+                DeleteContourLoop();
             }
             else
             {
@@ -199,11 +199,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (flag && canDeleteLoopsFromCloseShape)
                 {
                     bool flag3;
-                    if (!(flag3 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
+                    if (!(flag3 = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
                     {
                         return;
                     }
-                    if (!(_ = Method4(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
+                    if (!(_ = CanDeleteLoop(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
                     {
                         wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                         if (flag3)
@@ -220,7 +220,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<IDrawObject> drawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape;
-                    Method5(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."));
+                    ArrangeContour(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."));
                     _ = (class2 ?? throw new UnreachableException("class2 has no value.")).SegmentIndex;
                     CAMShapeTool camShape5 = class2.CamShape;
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
@@ -261,7 +261,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else if (flag)
                 {
                     bool flag5;
-                    if (!(flag5 = Method3(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject>? drawObjects)))
+                    if (!(flag5 = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject>? drawObjects)))
                     {
                         return;
                     }
@@ -290,12 +290,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool Method2(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, UnitPoint unitPoint)
+        private bool TryDeleteLeadLoop(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, UnitPoint unitPoint)
         {
-            return Method3(camCanvas, selectedLeadPoint, unitPoint, out _);
+            return TryDeleteLeadLoop(camCanvas, selectedLeadPoint, unitPoint, out _);
         }
 
-        private bool Method3(CamCanvas camCanvas, SelectedLeadPoint? selectedLeadPoint, UnitPoint unitPoint, out List<IDrawObject>? drawObjects)
+        private bool TryDeleteLeadLoop(CamCanvas camCanvas, SelectedLeadPoint? selectedLeadPoint, UnitPoint unitPoint, out List<IDrawObject>? drawObjects)
         {
             drawObjects = null;
             if (selectedLeadPoint == null)
@@ -373,12 +373,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private bool Method4(LeadPoint leadPoint)
+        private bool CanDeleteLoop(LeadPoint leadPoint)
         {
             return leadPoint == null || leadPoint is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(drawObject => drawObject.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
         }
 
-        private static void Method5(CloseShapeTool closeShape)
+        private static void ArrangeContour(CloseShapeTool closeShape)
         {
             List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
             closeShape.CloseShapeParam.DrawingObjects.Clear();

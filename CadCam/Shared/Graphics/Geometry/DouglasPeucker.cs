@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             {
                 int num = unitPoints.Count - 1;
                 List<int> numbers = [0, num];
-                Smethod0(unitPoints, 0, num, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, 0, num, simplifyTolerance, ref numbers);
                 List<UnitPoint> list = [];
                 numbers.Sort();
                 {
@@ -59,13 +59,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return unitPoints;
         }
 
-        private static void Smethod0(List<UnitPoint> unitPoints, int index3, int index4, double simplifyTolerance, ref List<int> numbers)
+        private static void Reduce(List<UnitPoint> unitPoints, int index3, int index4, double simplifyTolerance, ref List<int> numbers)
         {
             double num = 0.0;
             int num2 = 0;
             for (int i = index3; i < index4; i++)
             {
-                double num3 = Smethod1(unitPoints[index3], unitPoints[index4], unitPoints[i]);
+                double num3 = PerpendicularDistance(unitPoints[index3], unitPoints[index4], unitPoints[i]);
                 if (num3 > num)
                 {
                     num = num3;
@@ -75,17 +75,17 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             if (num > simplifyTolerance && num2 != 0)
             {
                 numbers.Add(num2);
-                Smethod0(unitPoints, index3, num2, simplifyTolerance, ref numbers);
-                Smethod0(unitPoints, num2, index4, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, index3, num2, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, num2, index4, simplifyTolerance, ref numbers);
             }
         }
 
-        private static double Smethod1(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
+        private static double PerpendicularDistance(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
         {
-            return Smethod2(thirdUnitPoint, firstUnitPoint, secondUnitPoint);
+            return DistanceToSegment(thirdUnitPoint, firstUnitPoint, secondUnitPoint);
         }
 
-        private static double Smethod2(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
+        private static double DistanceToSegment(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
         {
             double num = thirdUnitPoint.X - secondUnitPoint.X;
             double num2 = thirdUnitPoint.Y - secondUnitPoint.Y;

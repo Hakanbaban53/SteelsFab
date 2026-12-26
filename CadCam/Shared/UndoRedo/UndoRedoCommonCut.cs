@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (Method0())
+            if (ApplyUndo())
             {
                 UnitPoint unitPoint = default;
                 ref UnitPoint reference = ref unitPoint;
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (Method_1())
+            if (ApplyRedo())
             {
                 if (canvas is CamCanvas camCanvas)
                 {
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method0()
+        private bool ApplyUndo()
         {
             UnitPoint offSet = new(0.0 - _offset.X, 0.0 - _offset.Y);
             foreach (IDrawObject drawObject in _drawObjects)
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private bool Method_1()
+        private bool ApplyRedo()
         {
             foreach (IDrawObject drawObject in _drawObjects)
             {

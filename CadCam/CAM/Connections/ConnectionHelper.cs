@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                ConnectionCandidate? @class = Smethod0(tolerance, startPointEndPointPair, startPointEdnPointPairCollection, segments, unitPoints);
+                ConnectionCandidate? @class = FindBestConnection(tolerance, startPointEndPointPair, startPointEdnPointPairCollection, segments, unitPoints);
                 if (@class == null || startPointEdnPointPairCollection[@class.Index] is not { } connectedEndpoints)
                 {
                     drawObject = null;
@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return drawObjects;
         }
 
-        private static ConnectionCandidate? Smethod0(double tolerance, StartPointEndPointPair? startPointEndPointPair, List<StartPointEndPointPair?> startPointEndPointPairs, List<IDrawObject> drawObjects, List<UnitPoint> unitPoints)
+        private static ConnectionCandidate? FindBestConnection(double tolerance, StartPointEndPointPair? startPointEndPointPair, List<StartPointEndPointPair?> startPointEndPointPairs, List<IDrawObject> drawObjects, List<UnitPoint> unitPoints)
         {
             if (startPointEndPointPair == null || drawObjects.Count == 0)
             {
@@ -107,13 +107,13 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 if (startPointEndPointPairs[index] is { } candidateEndpoints)
                 {
-                    connectionCandidates[index] = Smethod3(index, tolerance, startPointEndPointPair, candidateEndpoints, drawObjects[index]);
+                    connectionCandidates[index] = CreateConnectionCandidate(index, tolerance, startPointEndPointPair, candidateEndpoints, drawObjects[index]);
                 }
             });
-            return !Smethod2(connectionCandidates, unitPoints) ? null : Smethod4(connectionCandidates);
+            return !ContainsNoPriorityPoint(connectionCandidates, unitPoints) ? null : PickClosestCandidate(connectionCandidates);
         }
 
-        private static bool Smethod2(ConnectionCandidate?[] connectionCandidates, List<UnitPoint> unitPoints)
+        private static bool ContainsNoPriorityPoint(ConnectionCandidate?[] connectionCandidates, List<UnitPoint> unitPoints)
         {
             if (unitPoints.IsNullOrEmpty())
             {
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return false;
         }
 
-        private static ConnectionCandidate? Smethod3(int index, double arrangeTolerance, StartPointEndPointPair firstStartPointEndPointPair, StartPointEndPointPair secondStartPointEndPointPair, IDrawObject drawObject)
+        private static ConnectionCandidate? CreateConnectionCandidate(int index, double arrangeTolerance, StartPointEndPointPair firstStartPointEndPointPair, StartPointEndPointPair secondStartPointEndPointPair, IDrawObject drawObject)
         {
             UnitPoint startPoint = firstStartPointEndPointPair.StartPoint;
             UnitPoint endPoint = firstStartPointEndPointPair.EndPoint;
@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return @class;
         }
 
-        private static ConnectionCandidate? Smethod4(ConnectionCandidate?[] connectionCandidates)
+        private static ConnectionCandidate? PickClosestCandidate(ConnectionCandidate?[] connectionCandidates)
         {
             ConnectionCandidate? @class = null;
             foreach (ConnectionCandidate? class2 in connectionCandidates)

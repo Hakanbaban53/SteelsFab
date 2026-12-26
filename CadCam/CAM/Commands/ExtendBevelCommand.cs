@@ -31,20 +31,20 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || hitList.First() is not CAMShapeTool cAMShapeTool || !Method_1())
+            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || hitList.First() is not CAMShapeTool cAMShapeTool || !IsSelectionIncomplete())
             {
                 return;
             }
             if (CamShape != null && cAMShapeTool.UniqueID != CamShape.UniqueID)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                Method0();
+                ResetSelection();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
             CamShape = cAMShapeTool;
-            Method3(CurrentCanvas, cAMShapeTool, mousePoint);
-            if (!Method2())
+            SelectBevelObject(CurrentCanvas, cAMShapeTool, mousePoint);
+            if (!ValidateSelection())
             {
                 SecondObject = null;
                 return;
@@ -79,33 +79,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.SetStatusBarMessage(empty, secondEmpty);
         }
 
-        private void Method0()
+        private void ResetSelection()
         {
             CamShape = null;
             FirstObject = null;
             SecondObject = null;
         }
 
-        private bool Method_1()
+        private bool IsSelectionIncomplete()
         {
             return FirstObject == null || SecondObject == null;
         }
 
-        private bool Method2()
+        private bool ValidateSelection()
         {
             if (FirstObject != null && SecondObject != null)
             {
                 if (FirstObject.Object == SecondObject.Object)
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_DIFFERENT_BEVEL_OBJECTS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                    Method0();
+                    ResetSelection();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     return false;
                 }
                 if (FirstObject.BevelCuttingType != SecondObject.BevelCuttingType)
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_BEVEL_OBJECTS_OF_SAME_BEVEL_CUTTING_TYPE"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                    Method0();
+                    ResetSelection();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     return false;
                 }
@@ -113,23 +113,23 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method3(CommonCanvas commonCanvas, CAMShapeTool camShape, UnitPoint unitPoint)
+        private void SelectBevelObject(CommonCanvas commonCanvas, CAMShapeTool camShape, UnitPoint unitPoint)
         {
             CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
-            if ((closedShapeOuterLayer.TopBevelCloseShape != null && Method4(commonCanvas, closedShapeOuterLayer.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeOuterLayer.BottomBevelCloseShape != null && Method4(commonCanvas, closedShapeOuterLayer.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
+            if ((closedShapeOuterLayer.TopBevelCloseShape != null && TrySelectBevelObject(commonCanvas, closedShapeOuterLayer.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeOuterLayer.BottomBevelCloseShape != null && TrySelectBevelObject(commonCanvas, closedShapeOuterLayer.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
             {
                 return;
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(commonCanvas, closedShapeInnerObject.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(commonCanvas, closedShapeInnerObject.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
+                if ((closedShapeInnerObject.TopBevelCloseShape != null && TrySelectBevelObject(commonCanvas, closedShapeInnerObject.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && TrySelectBevelObject(commonCanvas, closedShapeInnerObject.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
                 {
                     break;
                 }
             }
         }
 
-        private bool Method4(CommonCanvas commonCanvas, CloseShapeTool closeShape, UnitPoint unitPoint, BevelCuttingType bevelCuttingType)
+        private bool TrySelectBevelObject(CommonCanvas commonCanvas, CloseShapeTool closeShape, UnitPoint unitPoint, BevelCuttingType bevelCuttingType)
         {
             UnitPoint fixedPoint = UnitPoint.Empty;
             UnitPoint movingPoint = UnitPoint.Empty;
@@ -138,7 +138,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (drawingObject.ObjectType != CommonEnums.EShape.Circle && drawingObject.PointInObject(commonCanvas, unitPoint))
                 {
-                    Method5(drawingObject, unitPoint, ref fixedPoint, ref movingPoint, ref isMovingPointStartPoint);
+                    FindFixedAndMovingPoints(drawingObject, unitPoint, ref fixedPoint, ref movingPoint, ref isMovingPointStartPoint);
                     if (FirstObject == null)
                     {
                         FirstObject = new ExtendBevelObjectDetail
@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool flag9)
+        private static void FindFixedAndMovingPoints(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool flag9)
         {
             switch (drawObject)
             {

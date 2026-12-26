@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    Method0();
+                    ApplyCommonCutCutting();
                 }
             }
         }
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private void Method0()
+        private void ApplyCommonCutCutting()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             foreach (IDrawObject selectedObject in (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects)

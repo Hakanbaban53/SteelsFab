@@ -116,7 +116,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                         }
                         if (flag)
                         {
-                            List<IDrawObject>? thirdDrawObjects = Method_1(drawObjects, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? thirdDrawObjects = MeetLines(drawObjects, connectionLine1, connectionLine2, shapeData);
                             if (thirdDrawObjects != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(thirdDrawObjects, bool0: true);
@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                         }
                         else
                         {
-                            List<IDrawObject>? fourthDrawObjects = Method_1(otherDrawObjects, connectionLine1, connectionLine2, shapeData);
+                            List<IDrawObject>? fourthDrawObjects = MeetLines(otherDrawObjects, connectionLine1, connectionLine2, shapeData);
                             if (fourthDrawObjects != null)
                             {
                                 ShapeHelper.ConvertCurveToArc(fourthDrawObjects, bool0: true);
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return null;
         }
 
-        private List<IDrawObject>? Method_1(List<IDrawObject> drawObjects, LineTool firstLine, LineTool secondLine, ShapeData shapeData)
+        private List<IDrawObject>? MeetLines(List<IDrawObject> drawObjects, LineTool firstLine, LineTool secondLine, ShapeData shapeData)
         {
             IDrawObject drawObject = drawObjects.First().Clone();
             IDrawObject otherDrawObject = drawObjects.Last().Clone();
@@ -181,23 +181,23 @@ namespace SteelsFab.CadCam.CAM.Connections
                 {
                     if (ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject1, otherDrawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject1, otherDrawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
+                        MoveEndsToMeetPoint(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                     }
                 }
                 else
                 {
-                    Method4(thirdDrawObject, drawObject2, MeetingPoint1, MeetingPoint2, thirdUnitPoint, unitPoint);
+                    MoveEndsToMeetPoint(thirdDrawObject, drawObject2, MeetingPoint1, MeetingPoint2, thirdUnitPoint, unitPoint);
                 }
                 if (!ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
                 {
                     if (ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, otherDrawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shapeData.EffectiveObject2, otherDrawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
-                        Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
+                        MoveEndsToMeetPoint(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                     }
                 }
                 else
                 {
-                    Method4(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
+                    MoveEndsToMeetPoint(thirdDrawObject, drawObject2, MeetingPoint2, MeetingPoint1, thirdUnitPoint, unitPoint);
                 }
                 return drawObjects;
             }
@@ -233,12 +233,12 @@ namespace SteelsFab.CadCam.CAM.Connections
             MeetingPoint2 = MirrorHelper.MirrorPoint(MeetingPoint2, flipType, axisForFlip);
         }
 
-        private static void Method4(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint)
+        private static void MoveEndsToMeetPoint(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint)
         {
-            Method6(firstDrawObject, secondDrawObject, firstUnitPoint, secondUnitPoint, thirdUnitPoint, fourthUnitPoint);
+            SetMeetEndpoints(firstDrawObject, secondDrawObject, firstUnitPoint, secondUnitPoint, thirdUnitPoint, fourthUnitPoint);
         }
 
-        private static void Method6(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint firstSecondUnitPoint, UnitPoint secondSecondUnitPoint)
+        private static void SetMeetEndpoints(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint firstSecondUnitPoint, UnitPoint secondSecondUnitPoint)
         {
             if (firstDrawObject is LineTool lineTool && secondDrawObject is LineTool line)
             {

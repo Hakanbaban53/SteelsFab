@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        internal void Method_3()
+        internal void MarkEmpty()
         {
             localisEmpty = true;
         }
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         private static PointF CreateEmpty()
         {
             PointF empty = new(double.NaN, double.NaN);
-            empty.Method_3();
+            empty.MarkEmpty();
             return empty;
         }
 

@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    Method_1();
+                    DeleteMicroJointAtClick();
                 }
             }
         }
@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private void Method_1()
+        private void DeleteMicroJointAtClick()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.FindSegmentHit(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);

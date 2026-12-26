@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             try
             {
-                Method0(list);
+                ShowMarkingDialog(list);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method0(List<IDrawObject> shapesToPerformMarking)
+        private void ShowMarkingDialog(List<IDrawObject> shapesToPerformMarking)
         {
             if (shapesToPerformMarking.Count == 0)
             {

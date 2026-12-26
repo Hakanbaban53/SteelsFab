@@ -127,11 +127,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 if (InputParam.IsRectangularArray)
                 {
-                    Method2();
+                    CopyAsPolarArray();
                 }
                 else
                 {
-                    Method3();
+                    CopyAsGridArray();
                 }
                 canvas.DataModel.RemoveSelectedObjects();
             }
@@ -148,10 +148,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             OptionsCompletion = ShowOptions();
         }
 
-        private void Method2()
+        private void CopyAsPolarArray()
         {
-            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
-            Method5(drawObjects);
+            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes())];
+            ArrangeGridCopies(drawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -159,10 +159,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             drawObjects2 = [];
         }
 
-        private void Method3()
+        private void CopyAsGridArray()
         {
-            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(Method6())];
-            Method4(drawObjects);
+            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes())];
+            ArrangePolarCopies(drawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             drawObjects2 = [];
         }
 
-        private void Method4(List<IDrawObject> drawObjects)
+        private void ArrangePolarCopies(List<IDrawObject> drawObjects)
         {
             decimal d = 360.0m;
             decimal d2 = InputParam.PartsQty;
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method5(List<IDrawObject> drawObjects)
+        private void ArrangeGridCopies(List<IDrawObject> drawObjects)
         {
             double horizontalDistanceBetweenParts = InputParam.HorizontalDistanceBetweenParts;
             double verticalDistanceBetweenParts = InputParam.VerticalDistanceBetweenParts;
@@ -252,7 +252,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private static CommonEnums.EShape[] Method6()
+        private static CommonEnums.EShape[] ExcludedShapeTypes()
         {
             List<CommonEnums.EShape> list = [CommonEnums.EShape.Dimension, CommonEnums.EShape.Image];
             return [.. list];

@@ -550,7 +550,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 0)
                 {
-                    string[]? array2 = Method2(array[0], symbols);
+                    string[]? array2 = SplitLine(array[0], symbols);
                     if (array2?.Length >= 3)
                     {
                         float x = ReadSingle(array2[1]);
@@ -560,7 +560,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 1)
                 {
-                    string[]? array3 = Method2(array[1], symbols);
+                    string[]? array3 = SplitLine(array[1], symbols);
                     if (array3?.Length >= 3)
                     {
                         float x2 = ReadSingle(array3[1]);
@@ -570,7 +570,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 if (array.Length > 2)
                 {
-                    string[]? array4 = Method2(array[2], symbols);
+                    string[]? array4 = SplitLine(array[2], symbols);
                     if (array4?.Length >= 3)
                     {
                         float x3 = ReadSingle(array4[1]);
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static string[]? Method2(string text6, char[] symbols)
+        private static string[]? SplitLine(string text6, char[] symbols)
         {
             return !string.IsNullOrEmpty(text6) ? text6.Split(symbols, StringSplitOptions.RemoveEmptyEntries) : null;
         }

@@ -43,16 +43,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             ArgumentNullException.ThrowIfNull(canvas);
             double degree = (360.0 - _Degree) % 360.0;
-            return Method0(degree, _ReferencePoint, canvas);
+            return RotateObjects(degree, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(_Degree, _ReferencePoint, canvas);
+            return RotateObjects(_Degree, _ReferencePoint, canvas);
         }
 
-        private bool Method0(double degree, UnitPoint unitPoint, ICanvas canvas)
+        private bool RotateObjects(double degree, UnitPoint unitPoint, ICanvas canvas)
         {
             if (_DrawingObjects.IsNullOrEmpty())
             {

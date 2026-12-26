@@ -56,7 +56,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MachineMaster";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -78,7 +78,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMachineId = new DataColumn("MachineId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMachineId);
@@ -221,7 +221,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MaterialType";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -243,7 +243,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMaterialTypeId = new DataColumn("MaterialTypeId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMaterialTypeId);
@@ -464,7 +464,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MaterialAlternativeLeadSettings";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -506,7 +506,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMaterialAlternativeLeadSettingsId = new DataColumn("MaterialAlternativeLeadSettingsId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMaterialAlternativeLeadSettingsId);
@@ -763,7 +763,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MaterialLeadSettings";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -805,7 +805,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMaterialLeadSettingsId = new DataColumn("MaterialLeadSettingsId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMaterialLeadSettingsId);
@@ -987,7 +987,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MaterialMaster";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -1009,7 +1009,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMaterialId);
@@ -1206,7 +1206,7 @@ namespace SteelsFab.Data.Model
             {
                 TableName = "MaterialThickness";
                 BeginInit();
-                method_1();
+                InitColumns();
                 EndInit();
             }
 
@@ -1228,7 +1228,7 @@ namespace SteelsFab.Data.Model
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            private void method_1()
+            private void InitColumns()
             {
                 DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long), null, MappingType.Element);
                 Columns.Add(columnMaterialThicknessId);
@@ -2994,7 +2994,7 @@ namespace SteelsFab.Data.Model
         public MaterialDataSet()
         {
             BeginInit();
-            method_2();
+            InitTables();
             EndInit();
         }
 
@@ -3004,7 +3004,7 @@ namespace SteelsFab.Data.Model
         protected override void InitializeDerivedDataSet()
         {
             BeginInit();
-            method_2();
+            InitTables();
             EndInit();
         }
 
@@ -3047,7 +3047,7 @@ namespace SteelsFab.Data.Model
 
         [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         [DebuggerNonUserCode]
-        private void method_2()
+        private void InitTables()
         {
             DataSetName = "MaterialDataSet";
             Prefix = "";

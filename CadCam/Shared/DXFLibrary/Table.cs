@@ -42,14 +42,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         reader0.IncreaseCurrentLineNumberBy1();
                         if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                         {
-                            _ = Smethod1(reader0);
+                            _ = ReadLayer(reader0);
                             tableEntry = new TableEntry(reader0.ReadCurrentLine());
                         }
                         else
                         {
                             if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
                             {
-                                (table ?? throw InvalidTable(reader0)).AddTableEntry(Smethod0(reader0));
+                                (table ?? throw InvalidTable(reader0)).AddTableEntry(ReadStyle(reader0));
                                 break;
                             }
                             if (tableEntry != null)
@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Style Smethod0(Reader reader)
+        private static Style ReadStyle(Reader reader)
         {
             string text6 = string.Empty;
             string empty = string.Empty;
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return new Style(text6, bool0: false, result, result2, result3, flag9, flag10, empty);
         }
 
-        private static Layer Smethod1(Reader reader)
+        private static Layer ReadLayer(Reader reader)
         {
             string text6 = string.Empty;
             string empty = string.Empty;

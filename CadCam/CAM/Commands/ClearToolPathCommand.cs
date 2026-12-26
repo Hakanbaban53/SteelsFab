@@ -20,11 +20,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CurrentCanvas.DisableMouseMove();
                 if (sheetOperationMode == CommonEnums.SheetOperationMode.Selected)
                 {
-                    Method_1();
+                    ClearToolPath();
                 }
                 else
                 {
-                    Method0();
+                    ClearToolPathOnSheets();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.EnableMouseMove();
@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method0()
+        private void ClearToolPathOnSheets()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
 
-        private void Method_1()
+        private void ClearToolPath()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);

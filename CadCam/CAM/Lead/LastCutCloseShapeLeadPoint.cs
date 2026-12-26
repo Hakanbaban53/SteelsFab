@@ -1933,7 +1933,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bool flag = !lastCutCloseShapeLeadPoint.RequireOriginalSideCloseShape().IsOuterShape;
                     if (lastCutEdgeLeadPoint.Type == BevelCuttingType.Side || !flag9)
                     {
-                        CloseShapeTool? closeShapeTool = LastCutEdgeHelper.Smethod_0(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint.Type);
+                        CloseShapeTool? closeShapeTool = LastCutEdgeHelper.BuildLastCutContour(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint.Type);
                         if (closeShapeTool is null)
                         {
                             return false;

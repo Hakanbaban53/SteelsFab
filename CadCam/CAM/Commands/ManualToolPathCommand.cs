@@ -64,12 +64,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag;
             if (num < 0)
             {
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(hitObject, camShape, unitPoint, wPFCamCanvas, isInnerContour) : Method_1(wPFCamCanvas, @class.CamShape, null, unitPoint);
+                flag = (!IsCommonCutHit(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(hitObject, camShape, unitPoint, wPFCamCanvas, isInnerContour) : IsValidLeadPoint(wPFCamCanvas, @class.CamShape, null, unitPoint);
             }
             else
             {
                 LeadPoint otherLeadPoint = wPFCamCanvas.ToolPath[num];
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(otherLeadPoint.RequireOriginalDrawObject(), camShape, unitPoint, wPFCamCanvas, isInnerContour) : Method_1(wPFCamCanvas, @class.CamShape, otherLeadPoint, unitPoint);
+                flag = (!IsCommonCutHit(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(otherLeadPoint.RequireOriginalDrawObject(), camShape, unitPoint, wPFCamCanvas, isInnerContour) : IsValidLeadPoint(wPFCamCanvas, @class.CamShape, otherLeadPoint, unitPoint);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -80,12 +80,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadHelper.ShowLeadDistortionWarning();
         }
 
-        private static bool Method0(ShapeFinder.ShapeHit shapeHit)
+        private static bool IsCommonCutHit(ShapeFinder.ShapeHit shapeHit)
         {
             return shapeHit.CamShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !shapeHit.IsInnerContour && !CutEdgeNotCutEdgeHelper.HasModes(shapeHit.HitObject as CloseShapeTool);
         }
 
-        private static bool Method_1(CamCanvas currentCanvas, CAMShapeTool camShape, LeadPoint? leadPoint4, UnitPoint unitPoint)
+        private static bool IsValidLeadPoint(CamCanvas currentCanvas, CAMShapeTool camShape, LeadPoint? leadPoint4, UnitPoint unitPoint)
         {
             ToolPath toolPath = currentCanvas.ToolPath;
             List<CAMShapeTool> currentCamShapes = currentCanvas.GetCurrentCamShapes();

@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 default:
                     break;
             }
-            return Method5(firstLength, num9, firstUnitPoint, unitPoint, secondLength);
+            return CreateLineGuide(firstLength, num9, firstUnitPoint, unitPoint, secondLength);
         }
 
         private CAMShapeTool? CreateArcArrow(ArcTool arc)
@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 default:
                     break;
             }
-            return curveTool == null ? null : Method6(curveTool, value6, value7, unitPoint, value8);
+            return curveTool == null ? null : CreateArcGuide(curveTool, value6, value7, unitPoint, value8);
         }
 
         private CAMShapeTool? CreateLineDirectionMarker(LineTool line)
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 default:
                     break;
             }
-            return Method7(num5, num6, start, unitPoint);
+            return CreateTwoLineGuide(num5, num6, start, unitPoint);
         }
 
         private CAMShapeTool? CreateArcDirectionMarker(ArcTool arc)
@@ -434,7 +434,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             UnitPoint empty = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num8);
-            return empty == UnitPoint.Empty ? null : Method8(num6, unitPoint, empty, arc.ArcParam.CenterPoint);
+            return empty == UnitPoint.Empty ? null : CreateCircleGuide(num6, unitPoint, empty, arc.ArcParam.CenterPoint);
         }
 
         private static UnitPoint GetMidPoint(IDrawObject selectedObject)
@@ -458,7 +458,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return guide;
         }
 
-        private CAMShapeTool? Method5(double firstLength, double value6, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double secondLength)
+        private CAMShapeTool? CreateLineGuide(double firstLength, double value6, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double secondLength)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
@@ -487,7 +487,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method6(CurveTool curveTool, double value6, double value7, UnitPoint point4, double value8)
+        private CAMShapeTool? CreateArcGuide(CurveTool curveTool, double value6, double value7, UnitPoint point4, double value8)
         {
             List<IDrawObject> list = [];
             double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, value8);
@@ -537,7 +537,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method7(double value6, double value7, UnitPoint start, UnitPoint secondUnitPoint)
+        private CAMShapeTool? CreateTwoLineGuide(double value6, double value7, UnitPoint start, UnitPoint secondUnitPoint)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(start, secondUnitPoint);
@@ -555,7 +555,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return CreateFilledGuideShape(list);
         }
 
-        private CAMShapeTool? Method8(double value6, UnitPoint firstUnitPoint, UnitPoint empty, UnitPoint centerPoint)
+        private CAMShapeTool? CreateCircleGuide(double value6, UnitPoint firstUnitPoint, UnitPoint empty, UnitPoint centerPoint)
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(firstUnitPoint, centerPoint);

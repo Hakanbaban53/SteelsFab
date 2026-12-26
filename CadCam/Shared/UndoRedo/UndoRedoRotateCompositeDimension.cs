@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             : this(double0, unitPoint0)
         {
             ArgumentNullException.ThrowIfNull(dimensionToolV70);
-            _Dimensions.Add(dimensionToolV70, Method2(dimensionToolV70));
+            _Dimensions.Add(dimensionToolV70, CaptureOwnerDetails(dimensionToolV70));
         }
 
         public UndoRedoRotateCompositeDimension(double double0, UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> list0)
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             ArgumentNullException.ThrowIfNull(list0);
             foreach (CompositeDimensionTool item in list0)
             {
-                _Dimensions.Add(item, Method2(item));
+                _Dimensions.Add(item, CaptureOwnerDetails(item));
             }
         }
 
@@ -48,16 +48,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             ArgumentNullException.ThrowIfNull(canvas);
             double degree = (360.0 - _Degree) % 360.0;
-            return Method0(degree, _ReferencePoint, canvas);
+            return RotateDimensions(degree, _ReferencePoint, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(_Degree, _ReferencePoint, canvas);
+            return RotateDimensions(_Degree, _ReferencePoint, canvas);
         }
 
-        private bool Method0(double degree, UnitPoint unitPoint, ICanvas canvas)
+        private bool RotateDimensions(double degree, UnitPoint unitPoint, ICanvas canvas)
         {
             if (_Dimensions.IsNullOrEmpty())
             {
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             foreach (KeyValuePair<CompositeDimensionTool, List<DimensionOwnerDetail>> dimension in _Dimensions)
             {
-                Method_1(degree, unitPoint, dimension.Value);
+                RotateOwners(degree, unitPoint, dimension.Value);
                 dimension.Key.RotateDimension(degree, unitPoint, dimension.Value);
                 dimension.Key.UpdateInRTree();
             }
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private static void Method_1(double degree, UnitPoint unitPoint, List<DimensionOwnerDetail> dimensionOwnerDetails)
+        private static void RotateOwners(double degree, UnitPoint unitPoint, List<DimensionOwnerDetail> dimensionOwnerDetails)
         {
             if (dimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
         }
 
-        private static List<DimensionOwnerDetail> Method2(CompositeDimensionTool compositeDimensionTool)
+        private static List<DimensionOwnerDetail> CaptureOwnerDetails(CompositeDimensionTool compositeDimensionTool)
         {
             List<DimensionOwnerDetail> list = [];
             foreach (DimensionOwnerDetail dimensionOwnerDetail in compositeDimensionTool.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))

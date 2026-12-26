@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag9;
             if (currentOperationType == OperationType.Apply)
             {
-                if (!Method0(shapesToPerformMarking, selectedMarkingValue, isCAD, out flag9, isOverWrite))
+                if (!TryApplyMarking(shapesToPerformMarking, selectedMarkingValue, isCAD, out flag9, isOverWrite))
                 {
                     _ = flag9
                         ? Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool Method0(List<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, out bool flag9, bool isOverWrite = false)
+        private bool TryApplyMarking(List<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, out bool flag9, bool isOverWrite = false)
         {
             flag9 = false;
             if (!isCAD)

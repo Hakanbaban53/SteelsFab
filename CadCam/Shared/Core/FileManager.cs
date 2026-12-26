@@ -182,10 +182,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 return string.Empty;
             }
             int separator = string0.LastIndexOfAny(['/', '\\']);
-            return Smethod0(string0[(separator + 1)..]);
+            return RemoveKnownExtension(string0[(separator + 1)..]);
         }
 
-        private static string Smethod0(string text6)
+        private static string RemoveKnownExtension(string text6)
         {
             if (string.IsNullOrEmpty(text6))
             {
@@ -266,10 +266,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             ArgumentNullException.ThrowIfNull(configuration0);
-            return Smethod1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
+            return BuildNumberedFileName(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
         }
 
-        private static string Smethod1(string fileNamePrefix, int fileCounter)
+        private static string BuildNumberedFileName(string fileNamePrefix, int fileCounter)
         {
             return $"{fileNamePrefix.Trim()}{fileCounter + 1}".Trim();
         }

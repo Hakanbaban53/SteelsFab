@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         document.Add(((DimensionTool)item).GetDXFBlock());
                         if (!flag)
                         {
-                            Smethod11(document);
+                            AddTextStyle(document);
                             flag = true;
                         }
                     }
@@ -446,7 +446,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                                 break;
                             case LWPolyLine polyline:
-                                List<IDrawObject> segments = Smethod2(DrawLWPolyLineDxfNew(polyline));
+                                List<IDrawObject> segments = MergeIntoPolylines(DrawLWPolyLineDxfNew(polyline));
                                 foreach (IDrawObject segment in segments)
                                 {
                                     ApplyMarkingGroup(polyline.Comment, segment);
@@ -625,7 +625,7 @@ namespace SteelsFab.CadCam.Shared.Core
             throw new NotImplementedException();
         }
 
-        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> segments)
+        private static List<IDrawObject> MergeIntoPolylines(IReadOnlyList<IDrawObject> segments)
         {
             List<IDrawObject> result = [];
             PolyLineParameter? pending = null;
@@ -714,7 +714,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             ArgumentNullException.ThrowIfNull(entity);
             PolyLine polyline = (PolyLine)entity;
-            return Smethod2(ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ,
+            return MergeIntoPolylines(ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ,
                 polyline.Color, "POLYLINE", polyline.SourceLine));
         }
 
@@ -1574,7 +1574,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [shape];
         }
 
-        private static void Smethod11(Document document)
+        private static void AddTextStyle(Document document)
         {
             Table table = new("STYLE");
             table.AddTableEntry(new Style("SerifStyle", bool0: false, 0.0, 1.0, 0.0, bool1: false, bool2: false, "Microsoft Sans Serif"));
@@ -1583,7 +1583,7 @@ namespace SteelsFab.CadCam.Shared.Core
             document.SetTables(tables);
         }
 
-        private static string Smethod12(Tables tables, string styleName)
+        private static string GetStyleFontName(Tables tables, string styleName)
         {
             foreach (Table item in tables.GetChildren())
             {
@@ -1659,7 +1659,7 @@ namespace SteelsFab.CadCam.Shared.Core
             TextParameter textParameter2 = textParameter;
             if (tables0 != null && !string.IsNullOrEmpty(text.StyleName))
             {
-                string text2 = Smethod12(tables0, text.StyleName);
+                string text2 = GetStyleFontName(tables0, text.StyleName);
                 if (!string.IsNullOrEmpty(text2))
                 {
                     textParameter2.TextFont = new CadFont(text2.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);

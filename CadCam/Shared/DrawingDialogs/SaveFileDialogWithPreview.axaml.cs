@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 FileFilter[CommonEnums.FileExtension.ESSI] = "ESSI (*.MPG)";
             }
-            Method5();
+            SetInitialDirectory();
         }
 
         internal CommonEnums.FileExtension? SelectedFormat { get; private set; }
@@ -384,7 +384,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 fileName += extension;
             }
             mFilePath = Path.Combine(directory, fileName);
-            if (saveToStock || Method3())
+            if (saveToStock || ConfirmSave())
             {
                 if (!SelectPathOnly)
                 {
@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private bool Method3()
+        private bool ConfirmSave()
         {
             if (IsExecuteDefaultConfirmSave)
             {
@@ -410,18 +410,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (!File.Exists(mFilePath))
                 {
-                    return pathOnly || Method4(mFilePath);
+                    return pathOnly || TryCreateFile(mFilePath);
                 }
                 string fileName = Path.GetFileName(mFilePath);
                 string message = $"{fileName} {ResourceText("FileAlreadyExists")}{Environment.NewLine}{ResourceText("DoYouWantToReplaceIt")}";
                 MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, message, ResourceText("ConfirmSave"),
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, noIsCancel: true);
-                return dialogResult == MessageBoxResult.Yes && (pathOnly || Method4(mFilePath));
+                return dialogResult == MessageBoxResult.Yes && (pathOnly || TryCreateFile(mFilePath));
             }
             return FuncCustomConfirmSave != null && FuncCustomConfirmSave(this);
         }
 
-        private bool Method4(string mFilePath)
+        private bool TryCreateFile(string mFilePath)
         {
             try
             {
@@ -439,7 +439,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return false;
         }
 
-        private void Method5()
+        private void SetInitialDirectory()
         {
             Configuration configuration = Configuration.GetConfiguration();
             if (ApplicationMode == CommonEnums.EApplicationMode.CAD)

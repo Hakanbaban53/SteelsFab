@@ -21,15 +21,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return Method0();
+            return ApplyUndo();
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return Method_1();
+            return ApplyRedo();
         }
 
-        private bool Method0()
+        private bool ApplyUndo()
         {
             if (OriginalShapeParameter != null)
             {
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1()
+        private bool ApplyRedo()
         {
             if (MovedShapeParameter != null)
             {

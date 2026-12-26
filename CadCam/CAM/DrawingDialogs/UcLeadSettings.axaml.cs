@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         internal void LoadCalculatedLeadValues()
         {
-            Method6();
+            ApplyLeadFormulas();
             Configuration configuration = Configuration.GetConfiguration();
             if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero((SelectedMachineId <= 0) ? configuration.MachineId : SelectedMachineId, (SelectedMaterialId <= 0) ? configuration.MaterialId : SelectedMaterialId, (SelectedMaterialTypeId <= 0) ? configuration.MaterialTypeId : SelectedMaterialTypeId, (MaterialThicknessId <= 0) ? configuration.MaterialThicknessId : MaterialThicknessId))
             {
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 LeadSettings oldStandard = standard.Clone();
                 LeadSettings oldAlternative = alternative.Clone();
                 UpdateLeadSettings(standard, alternative);
-                saveFormulas |= Method7(oldStandard, standard) || Method7(oldAlternative, alternative);
+                saveFormulas |= LeadSettingsDiffer(oldStandard, standard) || LeadSettingsDiffer(oldAlternative, alternative);
             }
             else
             {
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             if (!materialLeadSettingsRow.IsCalculatedUsingFormulas)
             {
-                Method6();
+                ApplyLeadFormulas();
                 return;
             }
             txtDefaultOuterLeadInLineAngle.Text = materialLeadSettingsRow.OuterLeadInLineAngle.ToString(CultureInfo.CurrentCulture);
@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return LeadSettingsHelper.GetLeadSettingsFromFormulas(MaterialThicknessId, flag);
         }
 
-        private void Method6()
+        private void ApplyLeadFormulas()
         {
             Configuration configuration = Configuration.GetConfiguration();
             LeadValues? leadSettingsFromFormulas = ReadLeadFormulaValues();
@@ -420,7 +420,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private static bool Method7(LeadSettings firstLeadSettings, LeadSettings secondLeadSettings)
+        private static bool LeadSettingsDiffer(LeadSettings firstLeadSettings, LeadSettings secondLeadSettings)
         {
             return firstLeadSettings != null && secondLeadSettings != null && (firstLeadSettings.InnerLeadInAngle != secondLeadSettings.InnerLeadInAngle || firstLeadSettings.InnerLeadInArcLength != secondLeadSettings.InnerLeadInArcLength || firstLeadSettings.InnerLeadInArcRadius != secondLeadSettings.InnerLeadInArcRadius || firstLeadSettings.InnerLeadInLength != secondLeadSettings.InnerLeadInLength || firstLeadSettings.InnerLeadOutAngle != secondLeadSettings.InnerLeadOutAngle || firstLeadSettings.InnerLeadOutArcLength != secondLeadSettings.InnerLeadOutArcLength || firstLeadSettings.InnerLeadOutArcRadius != secondLeadSettings.InnerLeadOutArcRadius || firstLeadSettings.InnerLeadOutLength != secondLeadSettings.InnerLeadOutLength || firstLeadSettings.IsInnerLeadInAsArcSelected != secondLeadSettings.IsInnerLeadInAsArcSelected || firstLeadSettings.IsInnerLeadOutAsArcSelected != secondLeadSettings.IsInnerLeadOutAsArcSelected || firstLeadSettings.IsOuterLeadInAsArcSelected != secondLeadSettings.IsOuterLeadInAsArcSelected || firstLeadSettings.IsOuterLeadOutAsArcSelected != secondLeadSettings.IsOuterLeadOutAsArcSelected || firstLeadSettings.OuterLeadInAngle != secondLeadSettings.OuterLeadInAngle || firstLeadSettings.OuterLeadInArcLength != secondLeadSettings.OuterLeadInArcLength
                     || firstLeadSettings.OuterLeadInArcRadius != secondLeadSettings.OuterLeadInArcRadius

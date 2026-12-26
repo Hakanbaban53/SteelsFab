@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = originDetails;
-            Method0();
+            ShowShift();
             FocusControl(txtXShift);
             flag = true;
         }
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (flag)
             {
-                Method_1();
+                ApplyShift();
             }
         }
 
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (flag)
             {
-                Method_1();
+                ApplyShift();
             }
         }
 
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             SetDescription(propertyName, propertyDescription);
         }
 
-        private void Method0()
+        private void ShowShift()
         {
             if (txtXShift != null && txtYShift != null && originDetails != null)
             {
@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method_1()
+        private void ApplyShift()
         {
             if (originDetails != null && txtXShift?.Text is { } xShift && txtYShift?.Text is { } yShift)
             {

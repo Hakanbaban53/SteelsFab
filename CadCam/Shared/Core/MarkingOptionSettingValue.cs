@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(4)]
         public double MarkCenterCross { get; set; }
 
-        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter)
+        internal void ConvertUnits(ConfigMeasurementUnitConverter configMeasurementUnitConverter)
         {
             MarkDrillingPoint = configMeasurementUnitConverter.GetConvertedValue(MarkDrillingPoint);
             PierceDrillingPoint = configMeasurementUnitConverter.GetConvertedValue(PierceDrillingPoint);

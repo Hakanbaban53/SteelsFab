@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 list = ShapeFinder.FilterUnderPoint(this, DataModel.ImageLayer.Objects, mousePoint);
             }
             list ??= [];
-            bool flag = Method_46();
+            bool flag = IsDrawingOrEditingNodes();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
             if (flag && !list.Exists(drawObject2 => drawObject2 == NewDrawingObject))
             {
@@ -309,17 +309,17 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return $"X={x} | Y={y} {ConfigurationSettings.MeasurementUnit}";
         }
 
-        private bool Method_46()
+        private bool IsDrawingOrEditingNodes()
         {
             return CurrentCommand is EditNodeCommand or EditDrawingNodesCommand or DrawCommand && NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.EShape.Spline or CommonEnums.EShape.PolyLine;
         }
 
         public void UpdateViewPort()
         {
-            ViewPort = Method47();
+            ViewPort = GetCanvasBounds();
         }
 
-        private RectangleF Method47()
+        private RectangleF GetCanvasBounds()
         {
             return (DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).GetViewPort();
         }

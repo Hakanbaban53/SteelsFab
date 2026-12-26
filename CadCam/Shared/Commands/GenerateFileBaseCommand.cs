@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && callback != null)
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, bool4), currentFileExtension.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", GetExportFileName(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, bool4), currentFileExtension.Trim(".".ToCharArray())));
             }
             else if (sheetIndex == 0)
             {
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = (callback ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(currentFileExtension), sheetInfo0);
+                empty = (callback ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, ParseFileExtension(currentFileExtension), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return empty;
         }
 
-        private string? Method0(PdfExportSettings pdfExportSettings, string? stem, int sheetIndex, bool multipleSheets)
+        private string? GetExportFileName(PdfExportSettings pdfExportSettings, string? stem, int sheetIndex, bool multipleSheets)
         {
             int existingCounter = ExistingCounter;
             if (existingCounter > 0)
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static CommonEnums.FileExtension Method_1(string currentFileExtension)
+        private static CommonEnums.FileExtension ParseFileExtension(string currentFileExtension)
         {
             return currentFileExtension.ToUpperInvariant() switch
             {

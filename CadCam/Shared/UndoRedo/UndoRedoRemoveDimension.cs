@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _dimensionObjects = [.. new List<IDrawObject> { idrawObject0 }];
         }
 
-        private bool Method0(IModel model)
+        private bool AddObjects(IModel model)
         {
             if (_dimensionObjects.IsNullOrEmpty())
             {
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private bool Method_1(IModel model)
+        private bool RemoveObjects(IModel model)
         {
             if (_dimensionObjects.IsNullOrEmpty())
             {
@@ -53,13 +53,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(canvas.DataModel);
+            return AddObjects(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel);
+            return RemoveObjects(canvas.DataModel);
         }
 
     }

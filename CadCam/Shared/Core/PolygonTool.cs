@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (canvas.CommandType == CommonEnums.ECommandType.Draw)
             {
                 PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
-                Method0(point);
+                UpdatePolygonPoints(point);
             }
             return result;
         }
@@ -63,10 +63,10 @@ namespace SteelsFab.CadCam.Shared.Core
             PolygonParam.CenterPoint = PolygonParam.PolygonPoints[^1];
             PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, point);
-            Method0(point);
+            UpdatePolygonPoints(point);
         }
 
-        private void Method0(UnitPoint unitPoint)
+        private void UpdatePolygonPoints(UnitPoint unitPoint)
         {
             double[] array = new double[PolygonParam.Sides];
             double[] array2 = new double[PolygonParam.Sides];
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
-            Method0(PolygonParam.PolygonPoints[0]);
+            UpdatePolygonPoints(PolygonParam.PolygonPoints[0]);
             Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1)], closed: true);
         }
 
@@ -107,7 +107,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_4(PolygonParam.Points);
+            return ScreenUtils.GetPointsEnvelope(PolygonParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

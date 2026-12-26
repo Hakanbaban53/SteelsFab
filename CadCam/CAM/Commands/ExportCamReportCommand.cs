@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (ExportHelper.IsValidToExport(ExecutingCanvas))
                 {
-                    Method0();
+                    ExportReport();
                     CurrentCanvas.EnableMouseMove();
                 }
             }
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ApplicationMode = eApplicationMode1;
         }
 
-        private void Method0()
+        private void ExportReport()
         {
             Configuration configuration = Configuration.GetConfiguration();
             PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             Func<int, string>? callback2 = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                callback2 = Method_1;
+                callback2 = GetReportFilePath;
             }
             bool flag;
             using (new OverrideCursor(ExecutingCanvas))
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private string Method_1(int index3)
+        private string GetReportFilePath(int index3)
         {
             if (CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
             {

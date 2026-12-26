@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                ApplyAndRedraw();
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -28,14 +28,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
         }
 
-        private void Method0()
+        private void ApplyAndRedraw()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            Method_1(wPFCamCanvas);
+            ApplyCuttingStrategy(wPFCamCanvas);
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void Method_1(CamCanvas camCanvas)
+        private void ApplyCuttingStrategy(CamCanvas camCanvas)
         {
 
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);

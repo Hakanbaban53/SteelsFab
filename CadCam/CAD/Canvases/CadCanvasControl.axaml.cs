@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
                 }
-                Method3(renderTarget, bitmaps);
+                DrawScene(renderTarget, bitmaps);
             }
         }
 
@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             target.DrawGrid();
         }
 
-        private void Method3(CanvasRenderTarget canvasRenderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
+        private void DrawScene(CanvasRenderTarget canvasRenderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null)
             {
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     return;
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
-                bool flag = Method9(scale, BitmapScaling);
+                bool flag = AreDifferent(scale, BitmapScaling);
                 bool flag3 = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
                 Bitmap? activeLayerBitmap = bitmaps.ActiveLayerBitmap;
                 if (flag || flag3 || _IsBitmapRefreshRequired || activeLayerBitmap == null)
@@ -190,7 +190,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         {
                             DrawLayerObjects(CurrentCanvas.DataModel.ImageLayer);
                         }
-                        Method14();
+                        RebuildGeometries();
                     });
                     activeLayerBitmap?.Dispose();
                     activeLayerBitmap = bitmaps.ActiveLayerBitmap = snapshot;
@@ -345,12 +345,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             preview.DrawGuideObjects();
         }
 
-        private static bool Method9(Vector2 vector24, Vector2 vector25)
+        private static bool AreDifferent(Vector2 vector24, Vector2 vector25)
         {
             return vector24.X != vector25.X || vector24.Y != vector25.Y;
         }
 
-        private void Method10(List<ICanvasLayer> canvasLayers)
+        private void BuildLayerGeometries(List<ICanvasLayer> canvasLayers)
         {
             ICanvasLayer? canvasLayer = null;
             foreach (ICanvasLayer item in canvasLayers)
@@ -361,16 +361,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 else
                 {
-                    Method11(item);
+                    BuildLayerGeometry(item);
                 }
             }
             if (canvasLayer != null)
             {
-                Method11(canvasLayer);
+                BuildLayerGeometry(canvasLayer);
             }
         }
 
-        private void Method11(ICanvasLayer canvasLayer)
+        private void BuildLayerGeometry(ICanvasLayer canvasLayer)
         {
             canvasLayer.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, canvasLayer);
             if (!lookup.TryGetValue(canvasLayer.Type, out LayerGeometryBase? value))
@@ -383,20 +383,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        private void Method14()
+        private void RebuildGeometries()
         {
             if (CurrentCanvas.DataModel == null || CurrentCanvas.DataModel.CanvasLayers.Count <= 0)
             {
                 return;
             }
-            Method10(CurrentCanvas.DataModel.CanvasLayers);
+            BuildLayerGeometries(CurrentCanvas.DataModel.CanvasLayers);
             if (CurrentCanvas.DataModel.DimensionLayer != null)
             {
-                Method11(CurrentCanvas.DataModel.DimensionLayer);
+                BuildLayerGeometry(CurrentCanvas.DataModel.DimensionLayer);
             }
             if (CurrentCanvas.DataModel.BackgroundLayer != null)
             {
-                Method11(CurrentCanvas.DataModel.BackgroundLayer);
+                BuildLayerGeometry(CurrentCanvas.DataModel.BackgroundLayer);
             }
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in lookup)
             {
@@ -404,7 +404,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        private void Method15()
+        private void ClearGeometries()
         {
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in lookup)
             {
@@ -415,7 +415,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public override void ResetToNew()
         {
-            Method15();
+            ClearGeometries();
             CanvasD2D.LayerBitmaps.DisposeAll();
         }
 

@@ -1321,7 +1321,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 SnapPointSettings.PolarDistance = mMUnitConverter.GetConvertedValue(SnapPointSettings.PolarDistance, 1, 3);
             }
-            MarkingOptionValueSetting.Method_0(mMUnitConverter);
+            MarkingOptionValueSetting.ConvertUnits(mMUnitConverter);
             mPointRadius = mMUnitConverter.GetConvertedValue(mPointRadius, 1, 3);
             mPipeSegmentLength = mMUnitConverter.GetConvertedValue(mPipeSegmentLength, 1, 3);
             mOffsetInputCadParam.OffsetBy = mMUnitConverter.GetConvertedValue(mOffsetInputCadParam.OffsetBy);

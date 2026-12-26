@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 if (num < list.Count - 1)
                 {
                     double endAngle = list[num].EndAngle;
-                    if (!Smethod0(list[num].StartAngle) || !Smethod0(list[num].EndAngle))
+                    if (!IsWithinTorchLimits(list[num].StartAngle) || !IsWithinTorchLimits(list[num].EndAngle))
                     {
                         break;
                     }
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 {
                     if (num2 < list.Count)
                     {
-                        if (!Smethod0(list[num2].StartAngle) || !Smethod0(list[num2].EndAngle))
+                        if (!IsWithinTorchLimits(list[num2].StartAngle) || !IsWithinTorchLimits(list[num2].EndAngle))
                         {
                             break;
                         }
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return cAngleDatas;
         }
 
-        private static bool Smethod0(double value6)
+        private static bool IsWithinTorchLimits(double value6)
         {
             Configuration configuration = Configuration.GetConfiguration();
             return configuration.IsNewTorch || (value6 >= -90.0 && value6 <= 450.0);
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 if (num > 0)
                 {
                     double startAngle = list[num].StartAngle;
-                    if (!Smethod0(list[num].StartAngle) || !Smethod0(list[num].EndAngle))
+                    if (!IsWithinTorchLimits(list[num].StartAngle) || !IsWithinTorchLimits(list[num].EndAngle))
                     {
                         break;
                     }
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 {
                     if (num2 < list.Count)
                     {
-                        if (!Smethod0(list[num2].StartAngle) || !Smethod0(list[num2].EndAngle))
+                        if (!IsWithinTorchLimits(list[num2].StartAngle) || !IsWithinTorchLimits(list[num2].EndAngle))
                         {
                             break;
                         }

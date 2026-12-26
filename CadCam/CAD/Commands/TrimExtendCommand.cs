@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                TrimAtHit();
             }
         }
 
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute() && commandSenderType != CommandEnums.CommandSenderType.MouseMove)
             {
                 MousePoint = mousePoint;
-                Method0();
+                TrimAtHit();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 MousePoint = mousePoint;
                 HitList = hitList;
-                Method0();
+                TrimAtHit();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -48,21 +48,21 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendStarted;
         }
 
-        private void Method0()
+        private void TrimAtHit()
         {
             if (HitList == null)
             {
                 return;
             }
             List<LineTool> lines = LineHelper.GetLines(HitList);
-            if (lines.Count != 0 && Method_1(lines, MousePoint))
+            if (lines.Count != 0 && TrimOrExtendLines(lines, MousePoint))
             {
                 CommonFunction.HandleSelection(HitList, CurrentCanvas);
             }
             HitList = null;
         }
 
-        private bool Method_1(List<LineTool> lines, UnitPoint unitPoint)
+        private bool TrimOrExtendLines(List<LineTool> lines, UnitPoint unitPoint)
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.TrimExtendStarted)
             {

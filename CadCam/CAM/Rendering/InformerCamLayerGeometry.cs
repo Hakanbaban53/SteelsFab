@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             CanvasRenderTarget renderTargetD2D = RenderTarget;
             float strokeWidth = RenderTarget.StrokeWidth;
-            Method4(renderTargetD2D, strokeWidth);
+            RenderLayer(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -34,16 +34,16 @@ namespace SteelsFab.CadCam.CAM.Rendering
             layerToDraw.ClearSelectedObjects();
         }
 
-        private void Method2(ICanvasLayer canvasLayer)
+        private void RebuildLayer(ICanvasLayer canvasLayer)
         {
             canvasLayer.IsDirty = false;
             if (!canvasLayer.Objects.IsNullOrEmpty())
             {
-                Method3(canvasLayer);
+                CacheLayerShapes(canvasLayer);
             }
         }
 
-        private void Method3(ICanvasLayer canvasLayer)
+        private void CacheLayerShapes(ICanvasLayer canvasLayer)
         {
             foreach (CAMShapeTool shape in canvasLayer.Objects.Cast<CAMShapeTool>())
             {
@@ -51,11 +51,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method4(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
+        private void RenderLayer(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
         {
             if (layerToDraw.IsDirty)
             {
-                Method2(layerToDraw);
+                RebuildLayer(layerToDraw);
             }
             DisplayColors colors = canvasRenderTarget.DisplayBrush.DisplayColor;
             CamGeometry.DrawLayer(canvasRenderTarget, GetParts(), strokeWidth,

@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         public async void LoadPart(CommonCanvas canvas, BevelOffsetInput input, CAMShapeTool part,
             double thickness, IReadOnlyList<string>? edgeIds)
         {
-            if (disposed || canvas == null || part == null || input == null || !Method4(input, thickness))
+            if (disposed || canvas == null || part == null || input == null || !TryNormalizeBevelInput(input, thickness))
             {
                 return;
             }
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Color color = (fill as ISolidColorBrush)?.Color ?? Colors.LightSlateGray;
             viewPort.CoordinateSystemLabelForeground = (text as ISolidColorBrush)?.Color ?? Colors.Black;
             viewPort.Meshes.Clear();
-            Method11(previewBounds);
+            BuildAxes(previewBounds);
             SceneMaterial material = new(SceneMaterial.LinearRgb(color), default, default, 0);
             foreach (SceneMesh mesh in previewMeshes)
             {
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private static bool Method4(BevelOffsetInput input, double thickness)
+        private static bool TryNormalizeBevelInput(BevelOffsetInput input, double thickness)
         {
             if (input.TopAngle is >= 0.0 and <= 45.0)
             {
@@ -139,7 +139,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return false;
         }
 
-        private void Method11(RectangleF bounds)
+        private void BuildAxes(RectangleF bounds)
         {
             if (bounds.IsEmpty)
             {

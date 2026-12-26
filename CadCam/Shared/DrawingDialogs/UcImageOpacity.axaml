@@ -18,7 +18,7 @@
       <Slider Name="sliderOpacity" Grid.Column="1" Margin="0,5,5,5" MinWidth="90" Height="24"
               Minimum="0" Maximum="1"
               IsSnapToTickEnabled="True" SmallChange="0.1" LargeChange="0.1" TickFrequency="0.01"
-              VerticalAlignment="Center" ValueChanged="OnMethod0" />
+              VerticalAlignment="Center" ValueChanged="OnOpacityChanged" />
       <StackPanel Grid.Column="2" Margin="0,5,5,5" Orientation="Horizontal" VerticalAlignment="Center">
         <TextBlock Name="lblPercentage" Text="0" MinWidth="30" TextAlignment="Right" />
         <TextBlock Text="%" Margin="2,0,0,0" />

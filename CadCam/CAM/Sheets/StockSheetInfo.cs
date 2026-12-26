@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 if (MMachineId <= 0)
                 {
-                    Method3();
+                    EnsureMachineSelected();
                 }
                 return MMachineId;
             }
@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 if (string.IsNullOrEmpty(MMachineName))
                 {
-                    Method3();
+                    EnsureMachineSelected();
                 }
                 return MMachineName;
             }
@@ -215,22 +215,22 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return Materials;
         }
 
-        internal void Method_0(Dictionary<int, string> materials)
+        internal void SetMaterials(Dictionary<int, string> materials)
         {
             Materials = materials;
         }
 
-        internal IEnumerable Method_1()
+        internal IEnumerable GetMaterialTypes()
         {
             return MaterialTypes ?? throw new UnreachableException("MaterialTypes has no value.");
         }
 
-        internal void Method_2(Dictionary<int, string> materialTypes)
+        internal void SetMaterialTypes(Dictionary<int, string> materialTypes)
         {
             MaterialTypes = materialTypes;
         }
 
-        private void Method3()
+        private void EnsureMachineSelected()
         {
             if (MMachineId <= 0 || string.IsNullOrEmpty(MMachineName))
             {

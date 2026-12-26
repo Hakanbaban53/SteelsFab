@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                Method0();
+                DeleteSelectedMicroJoints();
             }
         }
 
@@ -36,18 +36,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private void Method0()
+        private void DeleteSelectedMicroJoints()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
-                bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.RequireClosedShapeOuterLayer());
+                bool flag = TryDeleteMicroJoint(wPFCamCanvas, item, item.CAMShapeParam.RequireClosedShapeOuterLayer());
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
                 foreach (CloseShapeTool closeShape in closedShapeInnerObjects)
                 {
-                    bool flag2 = Method_1(wPFCamCanvas, item, closeShape);
+                    bool flag2 = TryDeleteMicroJoint(wPFCamCanvas, item, closeShape);
                     if (!flag)
                     {
                         flag = flag2;
@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             wPFCamCanvas.DoInvalidate();
         }
 
-        private bool Method_1(CamCanvas camCanvas, CAMShapeTool camShape, CloseShapeTool closeShape)
+        private bool TryDeleteMicroJoint(CamCanvas camCanvas, CAMShapeTool camShape, CloseShapeTool closeShape)
         {
             bool flag;
             if (!(flag = MicroJointHelper.HasMicroJoint(closeShape)))

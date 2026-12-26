@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
             if (list.Count != 0)
             {
-                List<IDrawObject>? drawObjects = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
+                List<IDrawObject>? drawObjects = GetDrawObjectsWithoutMicroJoints(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 if (drawObjects != null && drawObjects.Count != 0)
                 {
                     thirdObjects.AddRange(drawObjects);
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 {
                     foreach (CloseShapeTool innerContour in camShape.CAMShapeParam.ClosedShapeInnerObjects)
                     {
-                        if (Method24(innerContour) is { Count: > 0 } arrows)
+                        if (GetDrawObjectsWithoutMicroJoints(innerContour) is { Count: > 0 } arrows)
                         {
                             thirdObjects.AddRange(arrows);
                         }
@@ -616,7 +616,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             return new PathGeometry { Figures = figures };
         }
 
-        private static List<IDrawObject>? Method24(CloseShapeTool closeShape)
+        private static List<IDrawObject>? GetDrawObjectsWithoutMicroJoints(CloseShapeTool closeShape)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> drawObjects = [.. closeShape.CloseShapeParam.DrawingObjects];

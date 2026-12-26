@@ -106,8 +106,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 (otherLine, lineTool) = (lineTool, otherLine);
             }
-            int num = Smethod11(lineTool);
-            int num2 = Smethod11(otherLine);
+            int num = GetQuadrant(lineTool);
+            int num2 = GetQuadrant(otherLine);
             if (num != num2)
             {
                 otherLine.RotateShape(180.0, otherLine.LineParam.StartPoint);
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            if (!Smethod7(camShape, sourceLine, target, destination))
+            if (!AreNormalsOpposite(camShape, sourceLine, target, destination))
             {
                 return false;
             }
@@ -257,18 +257,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static bool Smethod7(CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine)
+        private static bool AreNormalsOpposite(CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine)
         {
-            double num = Smethod8(firstCamShape, firstLine);
+            double num = GetOutwardNormalAngle(firstCamShape, firstLine);
             if (num == -1.0)
             {
                 return false;
             }
-            double num2 = Smethod8(secondCamShape, secondLine);
+            double num2 = GetOutwardNormalAngle(secondCamShape, secondLine);
             return num2 != -1.0 && Math.Abs(num - num2).Round() == 180.0;
         }
 
-        private static double Smethod8(CAMShapeTool camShape, LineTool line)
+        private static double GetOutwardNormalAngle(CAMShapeTool camShape, LineTool line)
         {
             double result = -1.0;
             double length = 1.0 * CommonConstants.MMScan;
@@ -284,7 +284,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : result;
         }
 
-        private static int Smethod11(LineTool line)
+        private static int GetQuadrant(LineTool line)
         {
             double num = LineHelper.LineAngle(line.LineParam.StartPoint, line.LineParam.EndPoint);
             return num is > 0.0 and <= 90.0

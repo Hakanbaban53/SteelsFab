@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetcreatemodify");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             Title = DialogHelper.FindLocalizedResource(this, creating ? "CreateStockSheet" : "EditStockSheet") ?? string.Empty;
-            Method_1();
+            LoadFields();
             if (stockSheetInfo2.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 lblUnitPrice.Content = Resources["UnitPriceLbs"];
@@ -51,7 +51,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method_1()
+        private void LoadFields()
         {
             int materialId = StockSheetInfo.MaterialId;
             int thicknessId = StockSheetInfo.MaterialThicknessId;

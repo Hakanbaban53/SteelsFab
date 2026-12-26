@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             btnReset.Content = LocalizedText.Get("Wpf.ucimageopacity.Reset");
         }
 
-        private void OnMethod0(object sender, RangeBaseValueChangedEventArgs e)
+        private void OnOpacityChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
             if (lblPercentage != null)
             {

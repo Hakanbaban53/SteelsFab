@@ -68,10 +68,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0(isEnabled2: true);
+            SetInputsEnabled(isEnabled2: true);
         }
 
-        private void Method0(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled2)
         {
             txtCenterPointX.IsEnabled = isEnabled2;
             txtCenterPointY.IsEnabled = isEnabled2;

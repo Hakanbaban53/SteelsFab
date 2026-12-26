@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return Height * Width;
         }
 
-        internal void Method_0()
+        internal void Round()
         {
             X = Math.Round(X);
             Y = Math.Round(Y);
@@ -243,7 +243,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Width = Math.Round(Width);
         }
 
-        internal void Method_1(int number7)
+        internal void Round(int number7)
         {
             X = Math.Round(X, number7);
             Y = Math.Round(Y, number7);

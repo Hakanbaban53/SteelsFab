@@ -1730,7 +1730,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 CmbMateril.SelectedValue = stockSheetInfo.MaterialId;
                 MaterialTypeDataProvider.Flush();
                 CmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
-                Dictionary<int, string> lookup3 = (Dictionary<int, string>)stockSheetInfo.Method_1();
+                Dictionary<int, string> lookup3 = (Dictionary<int, string>)stockSheetInfo.GetMaterialTypes();
                 int num = SelectFirstMaterial(lookup3, out int selectedValue);
                 if (num >= 0)
                 {

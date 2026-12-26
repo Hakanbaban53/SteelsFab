@@ -96,10 +96,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static double ConvertToDouble(this float float0)
         {
-            return Smethod0(float0.ToString(CultureInfo.CurrentCulture));
+            return ParseDouble(float0.ToString(CultureInfo.CurrentCulture));
         }
 
-        private static double Smethod0(string text6)
+        private static double ParseDouble(string text6)
         {
             return double.TryParse(text6, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
                 ? result

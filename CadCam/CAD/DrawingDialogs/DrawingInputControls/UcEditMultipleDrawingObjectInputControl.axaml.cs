@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0(false);
+            SetInputsVisible(false);
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
                 SetControlsVisibility(true, txtLength, txtAngle);
@@ -127,7 +127,7 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
             }
         }
 
-        private void Method0(bool visible)
+        private void SetInputsVisible(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;

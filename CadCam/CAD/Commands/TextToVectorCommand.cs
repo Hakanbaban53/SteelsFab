@@ -51,12 +51,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObject(textTool);
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> drawobjects = Smethod_0(textTool, SkewAngle, TextSize);
+            List<IDrawObject> drawobjects = ConvertTextToPolylines(textTool, SkewAngle, TextSize);
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawobjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        internal static List<IDrawObject> Smethod_0(TextTool text, double skewAngle = 0.0, Size? size = null)
+        internal static List<IDrawObject> ConvertTextToPolylines(TextTool text, double skewAngle = 0.0, Size? size = null)
         {
             List<IDrawObject> list = text.TextParam.lstShapePolyLines;
             float simplifyTolerance = 0.01f;
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, scaleY);
             }
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-            Smethod1(list, skewAngle);
+            ApplySkew(list, skewAngle);
             UnitPoint unitPoint = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
             list.ForEach(drawObject =>
             {
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return drawObjects;
         }
 
-        private static void Smethod1(List<IDrawObject> drawObjects, double skewAngle)
+        private static void ApplySkew(List<IDrawObject> drawObjects, double skewAngle)
         {
             IEnumerable<PolyLineTool> enumerable = drawObjects.OfType<PolyLineTool>();
             foreach (PolyLineTool item in enumerable)

@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CommandType is TextToolsCommandType.TextTool or TextToolsCommandType.TextToVectorTool)
             {
-                Method2(mousePoint, commandSenderType);
+                HandleMouse(mousePoint, commandSenderType);
             }
         }
 
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CommandType is TextToolsCommandType.TextTool or TextToolsCommandType.TextToVectorTool)
             {
-                Method2(mousePoint, commandSenderType);
+                HandleMouse(mousePoint, commandSenderType);
             }
         }
 
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_START_POINT"));
         }
 
-        private void Method2(UnitPoint unitPoint, CommandEnums.CommandSenderType commandSenderType)
+        private void HandleMouse(UnitPoint unitPoint, CommandEnums.CommandSenderType commandSenderType)
         {
             if (editingSettings || CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {
@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method3()
+        private void ContinueAfterSettings()
         {
             if (InputParam is { } textToolInputData && !string.IsNullOrEmpty(textToolInputData.Text))
             {
@@ -172,7 +172,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 return;
             }
-            Method3();
+            ContinueAfterSettings();
         }
 
         private async Task<bool> EditTextSettings(TextToolInputData input)

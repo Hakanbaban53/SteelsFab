@@ -214,12 +214,12 @@ namespace SteelsFab.CadCam.CAM.Remnants
             {
                 RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camShape);
                 boundingRectangleIncludingBevel.Inflate(margin, margin);
-                boundingRectangleIncludingBevel.Method_0();
+                boundingRectangleIncludingBevel.Round();
                 if (configuration.MeasurementUnit == CommonEnums.EMeasurementUnit.INCH)
                 {
                     boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel(camShape);
                     boundingRectangleIncludingBevel.Inflate(margin, margin);
-                    boundingRectangleIncludingBevel.Method_1(4);
+                    boundingRectangleIncludingBevel.Round(4);
                 }
                 return boundingRectangleIncludingBevel;
             });

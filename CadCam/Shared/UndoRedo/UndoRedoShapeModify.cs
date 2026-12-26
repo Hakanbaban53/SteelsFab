@@ -26,25 +26,25 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(canvas.DataModel);
+            return RestoreOriginalShapes(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel);
+            return RestoreModifiedShapes(canvas.DataModel);
         }
 
-        private bool Method0(IModel model)
+        private bool RestoreOriginalShapes(IModel model)
         {
             if (_originalShapes.Count > 0)
             {
-                CloseShapeTool? closeShapeTool = Smethod1(model, _camShapeUniqId, _closeShapeId);
+                CloseShapeTool? closeShapeTool = FindCloseShape(model, _camShapeUniqId, _closeShapeId);
                 if (closeShapeTool == null)
                 {
                     return false;
                 }
-                CAMShapeTool cAMShapeTool = Smethod0(model, _camShapeUniqId) ?? throw new UnreachableException("cAMShapeTool has no value.");
+                CAMShapeTool cAMShapeTool = FindCamShape(model, _camShapeUniqId) ?? throw new UnreachableException("cAMShapeTool has no value.");
                 _modifiedShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _originalShapes;
                 closeShapeTool.ForceUpdate();
@@ -55,16 +55,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel model)
+        private bool RestoreModifiedShapes(IModel model)
         {
             if ((_modifiedShapes ?? throw new UnreachableException("_modifiedShapes has no value.")).Count > 0)
             {
-                CloseShapeTool? closeShapeTool = Smethod1(model, _camShapeUniqId, _closeShapeId);
+                CloseShapeTool? closeShapeTool = FindCloseShape(model, _camShapeUniqId, _closeShapeId);
                 if (closeShapeTool == null)
                 {
                     return false;
                 }
-                CAMShapeTool cAMShapeTool = Smethod0(model, _camShapeUniqId) ?? throw new UnreachableException("cAMShapeTool has no value.");
+                CAMShapeTool cAMShapeTool = FindCamShape(model, _camShapeUniqId) ?? throw new UnreachableException("cAMShapeTool has no value.");
                 _originalShapes = closeShapeTool.CloseShapeParam.DrawingObjects;
                 closeShapeTool.CloseShapeParam.DrawingObjects = _modifiedShapes;
                 closeShapeTool.ForceUpdate();
@@ -75,14 +75,14 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private static CAMShapeTool? Smethod0(IModel model, string camShapeUniqId)
+        private static CAMShapeTool? FindCamShape(IModel model, string camShapeUniqId)
         {
             return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(camShapeUniqId, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private static CloseShapeTool? Smethod1(IModel model, string camShapeUniqId, string closeShapeId)
+        private static CloseShapeTool? FindCloseShape(IModel model, string camShapeUniqId, string closeShapeId)
         {
-            CAMShapeTool? cAMShapeTool = Smethod0(model, camShapeUniqId);
+            CAMShapeTool? cAMShapeTool = FindCamShape(model, camShapeUniqId);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;

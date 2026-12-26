@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void OnMethod8(object sender, RoutedEventArgs e)
+        private void OnDigitClick(object sender, RoutedEventArgs e)
         {
             if (sender is not Button { Content: string key })
             {

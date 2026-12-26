@@ -89,23 +89,23 @@
         <Expander Name="epdMouseInput" Classes="input-group" Header="{DynamicResource MouseInput}" Focusable="False">
           <StackPanel Margin="4" Spacing="4" HorizontalAlignment="Center">
             <UniformGrid Columns="3" Width="156">
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">1</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">2</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">3</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">4</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">5</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">6</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">7</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">8</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">9</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">-</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">0</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">.</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">1</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">2</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">3</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">4</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">5</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">6</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">7</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">8</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">9</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">-</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">0</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">.</Button>
             </UniformGrid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">Tab</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8">Del</Button>
-              <Button Classes="application-dialog mouse-input" Click="OnMethod8" Width="82">Backspace</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">Tab</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick">Del</Button>
+              <Button Classes="application-dialog mouse-input" Click="OnDigitClick" Width="82">Backspace</Button>
             </StackPanel>
           </StackPanel>
         </Expander>

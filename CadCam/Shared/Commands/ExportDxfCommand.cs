@@ -23,12 +23,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                 camCanvas.DisableMouseMove();
-                Method2(camCanvas, IsQuickExport);
+                ExportSheets(camCanvas, IsQuickExport);
                 camCanvas.EnableMouseMove();
             }
         }
 
-        private void Method2(CamCanvas camCanvas, bool isQuickExport = false)
+        private void ExportSheets(CamCanvas camCanvas, bool isQuickExport = false)
         {
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
@@ -58,20 +58,20 @@ namespace SteelsFab.CadCam.Shared.Commands
                     camCanvas.RebuildCanvasGeometry();
                     filePath = GenerateFileNameToSave(camCanvas2, outputFilePrefix, sheetIndex, flag, "dxf", sheetInfo);
                 }
-                Method3(camCanvas2, filePath);
+                WriteDxfFile(camCanvas2, filePath);
             }, (camCanvas3, sheetInfo2, sheetIndex2) =>
             {
                 SheetHelper.LoadCanvasFromSheetInfo(sheetInfo2, camCanvas3);
                 camCanvas.RebuildCanvasGeometry();
                 bool flag9 = camCanvas3.MultiSheetFileNames.Count > 1;
                 string fileNameToSave = GenerateFileNameToSave(camCanvas3, outputFilePrefix, sheetIndex2, flag9, "dxf", sheetInfo2);
-                Method3(camCanvas3, fileNameToSave);
+                WriteDxfFile(camCanvas3, fileNameToSave);
             }, bool0: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void Method3(CamCanvas camCanvas, string filePath)
+        private void WriteDxfFile(CamCanvas camCanvas, string filePath)
         {
             if (camCanvas.CurrentSheetReplicateCount == 0 || string.IsNullOrEmpty(filePath))
             {

@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 MirrorCloseShape(axisForFlip, contour3, eFlipType0);
             });
-            Smethod0(camshapeTool0, axisForFlip, eFlipType0);
+            MirrorMarkingGroups(camshapeTool0, axisForFlip, eFlipType0);
             camshapeTool0.CAMShapeParam.OpenShapes.ForEach(contour4 =>
             {
                 MirrorCloseShape(axisForFlip, contour4, eFlipType0);
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.Shared.Core
             camshapeTool0.UpdateMeasurementsAndLocation();
         }
 
-        private static void Smethod0(CAMShapeTool camShape, double axisForFlip, CommonEnums.EFlipType eFlipType)
+        private static void MirrorMarkingGroups(CAMShapeTool camShape, double axisForFlip, CommonEnums.EFlipType eFlipType)
         {
             try
             {

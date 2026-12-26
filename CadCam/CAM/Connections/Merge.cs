@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             }
                             if (flag)
                             {
-                                List<IDrawObject>? drawObjects = Method0(objectsBetweenIndexes, connectionLine1, connectionLine2);
+                                List<IDrawObject>? drawObjects = MergeLines(objectsBetweenIndexes, connectionLine1, connectionLine2);
                                 if (drawObjects != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, bool0: false)
@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             }
                             else
                             {
-                                List<IDrawObject>? otherDrawObjects = Method0(objectsBetweenIndexes2, connectionLine1, connectionLine2);
+                                List<IDrawObject>? otherDrawObjects = MergeLines(objectsBetweenIndexes2, connectionLine1, connectionLine2);
                                 if (otherDrawObjects != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(otherDrawObjects, bool0: false)
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return null;
         }
 
-        private static List<IDrawObject>? Method0(List<IDrawObject> drawObjects, LineTool firstLine, LineTool secondLine)
+        private static List<IDrawObject>? MergeLines(List<IDrawObject> drawObjects, LineTool firstLine, LineTool secondLine)
         {
             IDrawObject drawObject = drawObjects.First();
             IDrawObject secondDrawObject = (drawObjects.Count == 1) ? drawObject : drawObjects.Last();
@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             if (flag && isObjectsConnected)
             {
-                List<IDrawObject>? list = Method_1(drawObject, secondDrawObject);
+                List<IDrawObject>? list = MergeObjects(drawObject, secondDrawObject);
                 if (list.IsNullOrEmpty())
                 {
                     return null;
@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             return null;
         }
 
-        private static List<IDrawObject>? Method_1(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static List<IDrawObject>? MergeObjects(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             if (firstDrawObject is CurveTool otherCurve && secondDrawObject is CurveTool thirdCurve)
             {

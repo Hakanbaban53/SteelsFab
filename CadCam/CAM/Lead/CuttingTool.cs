@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_4(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
+            return ScreenUtils.GetPointsEnvelope(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

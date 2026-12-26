@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return copy;
         }
 
-        private static CollisionStatus.IntersectionStatus Smethod1(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
+        private static CollisionStatus.IntersectionStatus CheckContainment(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(firstCloseShape.BoundingBox);
             foreach (IDrawObject drawingObject in firstCloseShape.CloseShapeParam.DrawingObjects)
@@ -598,7 +598,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(offsettedPart, closeShape, checkFixedOuter, checkMovingOuter);
+                    CollisionStatus.IntersectionStatus intersectionStatus = CheckMutualContainment(offsettedPart, closeShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(offsettedPart, closeShape, checkFixedOuter, checkMovingOuter);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = CheckMutualContainment(offsettedPart, closeShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -640,12 +640,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
         }
 
-        private static CollisionStatus.IntersectionStatus Smethod4(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool checkFixedOuter, bool checkMovingOuter)
+        private static CollisionStatus.IntersectionStatus CheckMutualContainment(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool checkFixedOuter, bool checkMovingOuter)
         {
             if (checkFixedOuter && checkMovingOuter)
             {
-                CollisionStatus.IntersectionStatus intersectionStatus = Smethod1(firstCloseShape, secondCloseShape);
-                CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod1(secondCloseShape, firstCloseShape);
+                CollisionStatus.IntersectionStatus intersectionStatus = CheckContainment(firstCloseShape, secondCloseShape);
+                CollisionStatus.IntersectionStatus intersectionStatus2 = CheckContainment(secondCloseShape, firstCloseShape);
                 return intersectionStatus != CollisionStatus.IntersectionStatus.Intersection && intersectionStatus2 != CollisionStatus.IntersectionStatus.Intersection
                     ? CollisionStatus.IntersectionStatus.NoIntersection
                     : CollisionStatus.IntersectionStatus.Intersection;
@@ -834,7 +834,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
+                    CollisionStatus.IntersectionStatus intersectionStatus = CheckMutualContainment(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -866,7 +866,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = CheckMutualContainment(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);

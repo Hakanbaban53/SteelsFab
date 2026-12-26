@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 ListFonts.Insert(0, "*VARIES*");
                 TextToolInputData.FontFamilyValue = "*VARIES*";
             }
-            cbVectorType.ItemsSource = Method0();
+            cbVectorType.ItemsSource = GetVectorTypeNames();
             DataContext = this;
         }
 
@@ -71,32 +71,32 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Dispatcher.UIThread.Post(() => txtText.Focus(), DispatcherPriority.Render);
         }
 
-        private static List<string> Method0()
+        private static List<string> GetVectorTypeNames()
         {
             return [.. Enum.GetNames<VectorTextParam.VectorType>()];
         }
 
         private void OnCbTextStyle2GotFocus(object sender, RoutedEventArgs e)
         {
-            Method2(sender);
+            RememberComboValue(sender);
         }
 
         private void OnCbTextStyle2LostFocus(object sender, RoutedEventArgs e)
         {
-            Method3(sender);
+            RestoreComboValue(sender);
         }
 
         private void OnCbFontFamilyGotFocus(object sender, RoutedEventArgs e)
         {
-            Method2(sender);
+            RememberComboValue(sender);
         }
 
         private void OnCbFontFamilyLostFocus(object sender, RoutedEventArgs e)
         {
-            Method3(sender);
+            RestoreComboValue(sender);
         }
 
-        private void Method2(object sender)
+        private void RememberComboValue(object sender)
         {
             if (sender is ComboBox comboBox)
             {
@@ -111,7 +111,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method3(object sender)
+        private void RestoreComboValue(object sender)
         {
             if (sender is not ComboBox comboBox)
             {

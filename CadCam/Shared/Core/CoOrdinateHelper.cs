@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (!(value - 0.4000000059604645 < 0.4000000059604645))
             {
                 value -= 0.4000000059604645;
-                Method0();
+                ResetCache();
             }
         }
 
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = GetViewRectangle();
             _ = (100.0 / zoomingFactorInPercentage) - value;
             value = 100.0 / zoomingFactorInPercentage;
-            Method0();
+            ResetCache();
         }
 
         public void ZoomBy(double double2)
@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static void Method0()
+        private static void ResetCache()
         {
         }
 
@@ -230,7 +230,7 @@ namespace SteelsFab.CadCam.Shared.Core
             rectangleF4 = new RectangleF(rectangleF4.X, rectangleF4.Y, rectangleF4.Width, 0.0 - rectangleF4.Height);
         }
 
-        internal RectangleF Method_1()
+        internal RectangleF GetBounds()
         {
             return rectangleF3;
         }
@@ -238,7 +238,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public void Reset()
         {
             ZoomNormal();
-            RectangleF rectangleF = Method_1();
+            RectangleF rectangleF = GetBounds();
             SetUnitRectangle(new RectangleF((0.0 - rectangleF.Width) / 2.0, (0.0 - rectangleF.Height) / 2.0, rectangleF.Width, rectangleF.Height));
         }
 

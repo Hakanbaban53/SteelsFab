@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                Method_1();
+                DragNode();
             }
         }
 
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
             {
-                Method0();
+                CommitNodeEdit();
             }
             CurrentCanvas.DataModel.ObjectToEdit = null;
             CurrentCanvas.SetCommand(new NoneCommand());
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method0()
+        private void CommitNodeEdit()
         {
             if (!unitPoint.IsNaN)
             {
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method_1()
+        private void DragNode()
         {
             if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
             {

@@ -15,13 +15,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method0();
+                        StartZoomWindow();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        Method_1();
+                        UpdateZoomWindow();
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        Method2();
+                        FinishZoomWindow();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDownRight:
@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    Method2();
+                    FinishZoomWindow();
                 }
                 CurrentCanvas.DoInvalidate();
             }
@@ -51,7 +51,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.SetCommand(new SelectCommand());
         }
 
-        private void Method0()
+        private void StartZoomWindow()
         {
             if (CurrentCanvas.DirectXCanvas is not { } canvas || canvas.GetZoomValue() >= CanvasViewport.MaxScale)
             {
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
         }
 
-        private void Method_1()
+        private void UpdateZoomWindow()
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && CurrentCanvas.SelectionRectangle != null)
             {
@@ -70,15 +70,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method2()
+        private void FinishZoomWindow()
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {
-                Method3(CurrentCanvas.SelectionRectangle.ScreenRect());
+                ZoomToRect(CurrentCanvas.SelectionRectangle.ScreenRect());
             }
         }
 
-        private void Method3(RectangleF rectangleF)
+        private void ZoomToRect(RectangleF rectangleF)
         {
             (CurrentCanvas.DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).FitToWindow(rectangleF);
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public void ZoomParticularBoundingArea(RectangleF rectangleF0)
         {
-            Method3(rectangleF0);
+            ZoomToRect(rectangleF0);
         }
     }
 }

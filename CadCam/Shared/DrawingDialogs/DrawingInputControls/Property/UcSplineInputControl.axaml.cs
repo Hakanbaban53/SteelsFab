@@ -44,11 +44,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            Method3(CheckPoint);
+            ShowControlPointIndex(CheckPoint);
             FocusControl(cbControlPointIndex, DispatcherPriority.Render);
         }
 
-        private void Method3(int checkPoint)
+        private void ShowControlPointIndex(int checkPoint)
         {
             if (checkPoint.Equals(-1) && !HasControlPointMatched)
             {

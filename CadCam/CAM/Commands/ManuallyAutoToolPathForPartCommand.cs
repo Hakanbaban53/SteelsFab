@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (CAMShapeTool item in parts)
                 {
-                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
+                    UnitPoint unitPoint = FindContourEntryPoint(item.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
                     if (!(unitPoint == UnitPoint.Empty))
                     {
                         mousePoint = unitPoint;
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             LeadHelper.SetLeadValidationParameters();
-            UnitPoint otherUnitPoint = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
+            UnitPoint otherUnitPoint = FindContourEntryPoint(part.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
             if (!(otherUnitPoint == UnitPoint.Empty))
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static UnitPoint Smethod0(CloseShapeTool closeShape, UnitPoint unitPoint)
+        private static UnitPoint FindContourEntryPoint(CloseShapeTool closeShape, UnitPoint unitPoint)
         {
             RectangleF boundingBox = closeShape.BoundingBox;
             double length = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
@@ -102,11 +102,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, num, length, roundToWhole: true);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint, num + Math.PI, length, roundToWhole: true);
             LightLineParameter lightLineParameter = new(p, p2);
-            return Smethod1(closeShape, lightLineParameter)
+            return IntersectContour(closeShape, lightLineParameter)
                 .OrderBy(point => PointHelper.Distance(point, unitPoint)).FirstOrDefault(UnitPoint.Empty);
         }
 
-        private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShape, LightLineParameter line)
+        private static IEnumerable<UnitPoint> IntersectContour(CloseShapeTool closeShape, LightLineParameter line)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
             List<UnitPoint> list = [];

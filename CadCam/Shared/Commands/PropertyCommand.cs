@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects).ConfigureAwait(true);
                 if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
                 {
-                    Method2();
+                    ReturnToSelect();
                 }
             }
             else
@@ -153,7 +153,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     dialog.UpdateAllSelectedItems();
                 }
             }
-            Method2();
+            ReturnToSelect();
             cadCanvas.DoInvalidate();
             cadCanvas.Focus();
         }
@@ -169,14 +169,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 if (!frmPropertyDialogV20.IsHidden)
                 {
-                    Method2();
+                    ReturnToSelect();
                 }
                 return value;
             }
             return value;
         }
 
-        private void Method2()
+        private void ReturnToSelect()
         {
             CurrentCanvas.ClearCurrentCommand();
             CurrentCanvas.SetCommand(new SelectCommand());

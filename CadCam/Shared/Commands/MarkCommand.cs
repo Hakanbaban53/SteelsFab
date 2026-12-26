@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                ToggleMarkMode();
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
         }
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method0()
+        private void ToggleMarkMode()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)

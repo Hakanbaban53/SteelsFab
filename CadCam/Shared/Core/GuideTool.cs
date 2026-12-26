@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_4(GetPolylinePoints(isAllPoints: false));
+            return ScreenUtils.GetPointsEnvelope(GetPolylinePoints(isAllPoints: false));
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

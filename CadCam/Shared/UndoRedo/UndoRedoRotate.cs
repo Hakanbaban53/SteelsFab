@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(canvas.DataModel);
+            return ApplyUndo(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
@@ -58,10 +58,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel);
+            return ApplyRedo(canvas.DataModel);
         }
 
-        private bool Method0(IModel model)
+        private bool ApplyUndo(IModel model)
         {
             bool result = false;
             using IEnumerator<string> enumerator = _lstshapeIds.GetEnumerator();
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return result;
         }
 
-        private bool Method_1(IModel model)
+        private bool ApplyRedo(IModel model)
         {
             bool result = false;
             using IEnumerator<string> enumerator = _lstshapeIds.GetEnumerator();

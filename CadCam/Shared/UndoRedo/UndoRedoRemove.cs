@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (Method_1(canvas.DataModel))
+            if (AddObjects(canvas.DataModel))
             {
                 if (canvas is CamCanvas wPFCamCanvas)
                 {
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (Method2(canvas.DataModel))
+            if (RemoveObjects(canvas.DataModel))
             {
                 if (canvas is CamCanvas camCanvas)
                 {
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel model)
+        private bool AddObjects(IModel model)
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private bool Method2(IModel model)
+        private bool RemoveObjects(IModel model)
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {

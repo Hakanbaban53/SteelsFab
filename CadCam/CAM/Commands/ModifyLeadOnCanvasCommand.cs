@@ -714,7 +714,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (thirdLeadPoint != null)
                 {
-                    CloseShapeTool? closeShapeTool = LastCutEdgeHelper.Smethod_0(lastCutCloseShapeLeadPoint, thirdLeadPoint.Type);
+                    CloseShapeTool? closeShapeTool = LastCutEdgeHelper.BuildLastCutContour(lastCutCloseShapeLeadPoint, thirdLeadPoint.Type);
                     if (lastCutCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool contour || closeShapeTool == null)
                     {
                         return false;
@@ -1106,7 +1106,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LeadPoint leadPoint = selectedLeadPoint.RequireChildLeadPoint();
                 if (selectedLeadPoint.LeadPoint is not LastCutCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || LastCutEdgeHelper.Smethod_0(edited, leadPoint.Type) is not { } closeShapeTool)
+                    || LastCutEdgeHelper.BuildLastCutContour(edited, leadPoint.Type) is not { } closeShapeTool)
                 {
                     RestorePreview(camCanvas, selectedLeadPoint);
                     return false;

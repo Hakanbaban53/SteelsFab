@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                StartSimulation();
             }
         }
 
-        private void Method0()
+        private void StartSimulation()
         {
             if (CurrentCanvas is CamCanvas canvas && !canvas.IsToolPathCurrent)
             {

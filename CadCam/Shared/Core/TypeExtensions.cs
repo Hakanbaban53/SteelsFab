@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static partial class TypeExtensions
     {
 
-        private static List<IDrawObject> Smethod1(List<IDrawObject> drawObjects)
+        private static List<IDrawObject> ToProductionObjects(List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in drawObjects)
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public static List<IDrawObject> FilterCloseShapeIDrawObjects(this List<IDrawObject> drawObjects)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            return Smethod1(drawObjects);
+            return ToProductionObjects(drawObjects);
         }
 
         public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this IEnumerable<IDrawObject> drawObjects)
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [.. drawObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension && drawObject.ObjectType != CommonEnums.EShape.Text && drawObject.ObjectType != CommonEnums.EShape.MText && drawObject.ObjectType != CommonEnums.EShape.Insert && drawObject.ObjectType != CommonEnums.EShape.ErrorTool && drawObject.ObjectType != CommonEnums.EShape.Remnant && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Marking && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)];
         }
 
-        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> drawObjects, bool preserveOperations = false)
+        private static List<IDrawObject> ExpandInserts(IReadOnlyList<IDrawObject> drawObjects, bool preserveOperations = false)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> otherDrawObjects = [];
@@ -103,7 +103,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     otherDrawObjects.Add(item);
                 }
             }
-            List<IDrawObject> thirdDrawObjects = preserveOperations ? [.. list.SelectMany(Smethod4)] : Smethod3(list);
+            List<IDrawObject> thirdDrawObjects = preserveOperations ? [.. list.SelectMany(ExpandInsert)] : FlattenCloseShapeObjects(list);
             if (!thirdDrawObjects.IsNullOrEmpty())
             {
                 otherDrawObjects.AddRange(thirdDrawObjects);
@@ -111,12 +111,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return otherDrawObjects;
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> drawObjects)
+        private static List<IDrawObject> FlattenCloseShapeObjects(List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in drawObjects)
             {
-                List<IDrawObject> otherDrawObjects = Smethod4(item);
+                List<IDrawObject> otherDrawObjects = ExpandInsert(item);
                 if (!otherDrawObjects.IsNullOrEmpty())
                 {
                     list.AddRange(otherDrawObjects);
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return list.FilterCloseShapeIDrawObjects();
         }
 
-        private static List<IDrawObject> Smethod4(IDrawObject drawObject)
+        private static List<IDrawObject> ExpandInsert(IDrawObject drawObject)
         {
             List<IDrawObject> list = [];
             if (drawObject.ShapeParam is not InsertParameter { InsertObjects: var insertObjects })
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
                 if (item.ObjectType == CommonEnums.EShape.Insert)
                 {
-                    list.AddRange(Smethod4(item));
+                    list.AddRange(ExpandInsert(item));
                 }
                 else
                 {
@@ -154,12 +154,12 @@ namespace SteelsFab.CadCam.Shared.Core
         public static IReadOnlyList<IDrawObject> FilterIdrawObjectsForInsertTool(this IReadOnlyList<IDrawObject> drawObjects)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            return Smethod2(drawObjects);
+            return ExpandInserts(drawObjects);
         }
 
         internal static List<IDrawObject> ExpandInsertsForTransfer(this List<IDrawObject> drawing)
         {
-            return Smethod2(drawing, preserveOperations: true);
+            return ExpandInserts(drawing, preserveOperations: true);
         }
 
         public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> drawObjects)

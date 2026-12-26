@@ -32,15 +32,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            return Method0();
+            return ApplyUndo();
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            return Method_1();
+            return ApplyRedo();
         }
 
-        private bool Method0()
+        private bool ApplyUndo()
         {
             _NewOperationModes = [];
             if (oldProductionRoles != null)
@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private bool Method_1()
+        private bool ApplyRedo()
         {
             for (int i = 0; i < _DrawingObjects.Count; i++)
             {

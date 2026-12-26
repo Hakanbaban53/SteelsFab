@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandSenderType.MouseMove:
                     if (flag)
                     {
-                        Method2(mousePoint);
+                        RotateTowards(mousePoint);
                     }
                     else
                     {
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    Method0();
+                    PlaceCurrentPart();
                     break;
                 case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseDown:
@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForManualNestingExtended(ref mousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        Method0();
+                        PlaceCurrentPart();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method0()
+        private void PlaceCurrentPart()
         {
             if (flag)
             {
@@ -111,7 +111,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             currentShapeShadow.UpdateMeasurementsAndLocation();
             currentShape.UpdateMeasurementsAndLocation();
-            Method_1();
+            ApplyCurrentRotation();
             currentShapeShadow.UpdateMeasurementsAndLocation();
             currentShape.UpdateMeasurementsAndLocation();
             currentShapeOffsetted.UpdateMeasurementsAndLocation();
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method_1()
+        private void ApplyCurrentRotation()
         {
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             ManualNesting.RequireCurrentShapeShadow().RotateShape(rotationAngle, referencePoint);
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ManualNesting.RequireCurrentShapeOffsetted().RotateShape(rotationAngle, referencePoint3);
         }
 
-        private void Method2(UnitPoint unitPoint)
+        private void RotateTowards(UnitPoint unitPoint)
         {
             _ = ManualNesting.CurrentShapeShadow;
             _ = ManualNesting.CurrentShape;

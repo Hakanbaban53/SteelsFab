@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             get
             {
-                stockManager2 ??= Smethod0();
+                stockManager2 ??= LoadOrCreate();
                 return stockManager2;
             }
         }
@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
         }
 
-        private static StockManager Smethod0()
+        private static StockManager LoadOrCreate()
         {
             IsStable = false;
             StockManager? stockManager = StockHelper.GetStockManager();

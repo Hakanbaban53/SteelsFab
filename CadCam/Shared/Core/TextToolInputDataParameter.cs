@@ -115,7 +115,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (IsVector)
                 {
-                    VectorTextParam? vectorTextParam = Method0(this);
+                    VectorTextParam? vectorTextParam = ToVectorTextParam(this);
                     if (vectorTextParam == null)
                     {
                         continue;
@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static VectorTextParam? Method0(TextToolInputDataParameter? textToolInputDataParameter)
+        private static VectorTextParam? ToVectorTextParam(TextToolInputDataParameter? textToolInputDataParameter)
         {
             if (textToolInputDataParameter == null)
             {

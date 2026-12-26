@@ -180,8 +180,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(isEnabled2: true);
-            Method0(false);
+            SetInputsEnabled(isEnabled2: true);
+            SetInputsVisible(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -189,7 +189,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                     SetFocus(txtReferencePointX);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    Method0(true);
+                    SetInputsVisible(true);
                     EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
                     SetFocus(txtLength);
                     break;
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             }
         }
 
-        private void Method0(bool visible)
+        private void SetInputsVisible(bool visible)
         {
             txtReferencePointX.IsVisible = visible;
             txtReferencePointY.IsVisible = visible;
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             IsVisible = visible;
         }
 
-        private void Method_1(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled2)
         {
             txtReferencePointX.IsEnabled = isEnabled2;
             txtReferencePointY.IsEnabled = isEnabled2;

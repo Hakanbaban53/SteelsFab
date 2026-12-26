@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             CanvasRenderTarget renderTargetD2D = RenderTarget;
             float strokeWidth = RenderTarget.StrokeWidth;
-            Method5(renderTargetD2D, strokeWidth);
+            RenderLayer(renderTargetD2D, strokeWidth);
         }
 
         internal override void DrawOnBitmap(AvMedia.DrawingContext context, DisplayColors colors, float strokeWidth)
@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             float strokeWidth = RenderTarget.StrokeWidth;
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                Method3(layerToDraw);
+                RebuildLayer(layerToDraw);
             }
             Matrix3x2 transform = renderTargetD2D.Transform;
             Matrix3x2 transform2 = transform;
@@ -114,24 +114,24 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                Method3(layerToDraw);
+                RebuildLayer(layerToDraw);
             }
             using AvMedia.DrawingContext.PushedState options = context.PushRenderOptions(new AvMedia.RenderOptions { EdgeMode = AvMedia.EdgeMode.Antialias });
             DrawParts(context, colors, GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape), strokeWidth);
         }
 
-        private void Method3(ICanvasLayer canvasLayer)
+        private void RebuildLayer(ICanvasLayer canvasLayer)
         {
             ClearGeometry();
             canvasLayer.IsDirty = false;
             if (!canvasLayer.Objects.IsNullOrEmpty())
             {
-                Method4(canvasLayer);
+                CacheLayerShapes(canvasLayer);
                 StopGeometryEditing = true;
             }
         }
 
-        private void Method4(ICanvasLayer canvasLayer)
+        private void CacheLayerShapes(ICanvasLayer canvasLayer)
         {
             foreach (CAMShapeTool shape in canvasLayer.Objects.Cast<CAMShapeTool>())
             {
@@ -139,18 +139,18 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method5(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
+        private void RenderLayer(CanvasRenderTarget canvasRenderTarget, float strokeWidth)
         {
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
-                Method3(layerToDraw);
+                RebuildLayer(layerToDraw);
             }
-            Method6(canvasRenderTarget, strokeWidth);
+            DrawShapes(canvasRenderTarget, strokeWidth);
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();
         }
 
-        private void Method6(CanvasRenderTarget target, float strokeWidth)
+        private void DrawShapes(CanvasRenderTarget target, float strokeWidth)
         {
             IEnumerable<CamGeometry> shapes = GetGeometrySnapshot().Where(shape => !shape.CamShape.IsShadowShape);
             CamGeometry.DrawLayer(target, shapes, strokeWidth,
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             {
                 if (layerToDraw.IsDirty && !StopGeometryEditing)
                 {
-                    Method3(layerToDraw);
+                    RebuildLayer(layerToDraw);
                 }
 
                 CamGeometry[] shapes = [.. GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape == shadow)];

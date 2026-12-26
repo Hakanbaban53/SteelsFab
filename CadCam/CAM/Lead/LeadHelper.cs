@@ -4419,7 +4419,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject>? list = leadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
                 ? BevelShapeHelper.GetLeadPointDrawObjects(bevelCloseShapeLeadPoint)
                 : leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
-                    ? LastCutEdgeHelper.Smethod1(lastCutCloseShapeLeadPoint, bevelCuttingType)
+                    ? LastCutEdgeHelper.CollectDrawObjects(lastCutCloseShapeLeadPoint, bevelCuttingType)
                     : leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
                     ? MicroJointHelper.GetLeadPointDrawObjects(microJointCloseShapeLeadPoint)
                     : leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint

@@ -29,13 +29,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel);
+            return RemoveObjects(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            if (Method2(canvas.DataModel))
+            if (AddObjects(canvas.DataModel))
             {
                 _ImageTools.Clear();
                 return true;
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel model)
+        private bool RemoveObjects(IModel model)
         {
             if (!_ImageToolIds.IsNullOrEmpty())
             {
@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private bool Method2(IModel model)
+        private bool AddObjects(IModel model)
         {
             if (!_ImageTools.IsNullOrEmpty())
             {

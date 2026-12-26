@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                GenerateToolPaths();
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
         }
 
-        private void Method0()
+        private void GenerateToolPaths()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (sheetOperationMode == CommonEnums.SheetOperationMode.Selected)
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         wPFCamCanvas.RebuildCanvasGeometry();
                     });
                 }
-                Method_1(wPFCamCanvas, ref sheetInfo);
+                SetSheetOrigin(wPFCamCanvas, ref sheetInfo);
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo.ToolPath;
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo2);
                     wPFCamCanvas.RebuildCanvasGeometry();
                 });
-                Method_1(wPFCamCanvas, ref sheetInfo2);
+                SetSheetOrigin(wPFCamCanvas, ref sheetInfo2);
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo2.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo2.ToolPath;
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        private static void Method_1(CamCanvas camCanvas, ref SheetInfo sheetInfo)
+        private static void SetSheetOrigin(CamCanvas camCanvas, ref SheetInfo sheetInfo)
         {
             if (!ApplicationInfo.IsPipeCAM())
             {

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public MoveOriginCommand()
         {
-            Method3();
+            ResetOriginSelection();
             CaptureSnapPoint = true;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Cancel()
         {
-            Method3();
+            ResetOriginSelection();
         }
 
         public List<CloseShapeTool>? GetSheetCloseShapes()
@@ -80,11 +80,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (OriginDetails.PickOriginPoint)
                 {
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                    closeShapes = Method_1();
+                    closeShapes = GetFreeStockContours();
                     ShowCommandStatus();
                     return;
                 }
-                if (Method2())
+                if (IsNewOriginInsideCanvas())
                 {
                     CurrentCanvas.UpdateOriginPoint(OriginDetails.NewOriginPoint);
                     CurrentCanvas.DoInvalidate();
@@ -93,24 +93,24 @@ namespace SteelsFab.CadCam.Shared.Commands
                 await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"),
                     CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxIcon.Warning).ConfigureAwait(true);
             }
-            Method3();
+            ResetOriginSelection();
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private List<CloseShapeTool>? Method_1()
+        private List<CloseShapeTool>? GetFreeStockContours()
         {
             List<UsedPortionTool> list = [.. CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             return RemnantHelper.GetFreeStockContours(CurrentCanvas.CanvasRect, list);
         }
 
-        private bool Method2()
+        private bool IsNewOriginInsideCanvas()
         {
             RectangleF canvasRect = CurrentCanvas.CanvasRect;
             UnitPoint newOriginPoint = (OriginDetails ?? throw new UnreachableException("OriginDetails has no value.")).NewOriginPoint;
             return !(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right && !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
         }
 
-        private void Method3()
+        private void ResetOriginSelection()
         {
             OriginDetails = null;
             closeShapes = null;

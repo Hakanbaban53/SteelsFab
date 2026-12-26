@@ -49,12 +49,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
                 case CommonEnums.DimensionType.Angular:
-                    Method3(true);
+                    SetInputsVisible(true);
                     FocusControl(txtFirstPointX, DispatcherPriority.Render);
                     break;
                 case CommonEnums.DimensionType.Diameter:
                 case CommonEnums.DimensionType.Radius:
-                    Method_4(false, BtnFirstPoint, BtnSecondPoint, txtFirstPointY, txtFirstPointX, txtSecondPointY, txtSecondPointX);
+                    SetVisible(false, BtnFirstPoint, BtnSecondPoint, txtFirstPointY, txtFirstPointX, txtSecondPointY, txtSecondPointX);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                     break;
@@ -63,13 +63,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             }
         }
 
-        private void Method3(bool isVisible)
+        private void SetInputsVisible(bool isVisible)
         {
-            Method_4(isVisible, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
-            Method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
+            SetVisible(isVisible, txtFirstPointX, txtFirstPointY, txtSecondPointX, txtSecondPointY, txtLocationPointX, txtLocationPointY);
+            SetVisible(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
         }
 
-        private static void Method_4(bool isVisible, params Control[] controls)
+        private static void SetVisible(bool isVisible, params Control[] controls)
         {
             if (!controls.IsNullOrEmpty())
             {

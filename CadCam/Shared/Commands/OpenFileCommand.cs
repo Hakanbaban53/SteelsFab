@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (CurrentCanvas is CamCanvas)
             {
                 SupportedFileTypes = EFileType.ESSI;
-                Method7();
+                SelectImportFiles();
             }
         }
 
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method5();
+                        ImportIntoCadCanvas();
                         CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFEnd;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
@@ -346,7 +346,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return unit == DrawingUnits.Inches ? "in" : "mm";
         }
 
-        private void Method5()
+        private void ImportIntoCadCanvas()
         {
             if (CurrentCanvas is not CadCanvas canvas)
             {
@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             drawObjects2 = null;
         }
 
-        private void Method7()
+        private void SelectImportFiles()
         {
             ImportFiles = [];
             CommonEnums.FileExtension[] types = fileExtensions ?? [CommonEnums.FileExtension.ESSI];
@@ -420,11 +420,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     if (Path.GetExtension(file).Equals(".DXF", StringComparison.OrdinalIgnoreCase))
                     {
-                        Method8();
+                        ImportDxfShapes();
                     }
                     else
                     {
-                        _ = Method9();
+                        _ = OpenSheetFile();
                     }
                 }
                 return;
@@ -447,14 +447,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                 switch (Path.GetExtension(openFileDialogWithPreview.SelectedFiles[0]).ToUpperInvariant())
                 {
                     case ".DXF":
-                        Method8();
+                        ImportDxfShapes();
                         break;
                     case ".MPG":
-                        _ = Method9();
+                        _ = OpenSheetFile();
                         break;
                     case ".CCA":
                     case ".NEST":
-                        Method10(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
+                        RaiseOpenNesting(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
                         break;
                     default:
                         break;
@@ -462,7 +462,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method8()
+        private void ImportDxfShapes()
         {
             DxfImportExport dXFImportExportExtended = new();
             IReadOnlyList<CAMShapeTool> list = dXFImportExportExtended.OpenCamShapes(ImportFiles.First());
@@ -486,10 +486,10 @@ namespace SteelsFab.CadCam.Shared.Commands
         internal bool OpenCamEssi(string path)
         {
             ImportFiles = [path];
-            return Method9();
+            return OpenSheetFile();
         }
 
-        private bool Method9()
+        private bool OpenSheetFile()
         {
             string text = ImportFiles.First();
             if (CurrentCanvas is not CamCanvas camCanvas2)
@@ -521,7 +521,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method10(List<SheetStockDetails>? selectedSSHFiles)
+        private void RaiseOpenNesting(List<SheetStockDetails>? selectedSSHFiles)
         {
             OpenNesting?.Invoke(this, new OpenNestingEventArgs
             {

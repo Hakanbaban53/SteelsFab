@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                 double num5 = array[0];
                 if (double.IsNaN(num5))
                 {
-                    Method0(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
+                    AddBoundingBoxCandidate(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
                     continue;
                 }
                 int num6 = 0;
@@ -148,12 +148,12 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                     }
                     break;
                 }
-                Method0(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
+                AddBoundingBoxCandidate(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
             }
             return points;
         }
 
-        private void Method0(UnitPoint firstUnitPoint2, UnitPoint secondUnitPoint2, UnitPoint firstUnitPoint3, UnitPoint secondUnitPoint3, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private void AddBoundingBoxCandidate(UnitPoint firstUnitPoint2, UnitPoint secondUnitPoint2, UnitPoint firstUnitPoint3, UnitPoint secondUnitPoint3, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             UnitPoint item = IntersectLines(firstUnitPoint2, secondUnitPoint2, thirdUnitPoint, fourthUnitPoint);
             UnitPoint unitPoint = IntersectLines(firstUnitPoint3, secondUnitPoint3, thirdUnitPoint, fourthUnitPoint);

@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 unitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
                 width = boundingBox.Width;
             }
-            LineTool? lineTool = Smethod0(camshapeTool0, firstUnitPoint, unitPoint);
+            LineTool? lineTool = ClipLineToPart(camshapeTool0, firstUnitPoint, unitPoint);
             if (lineTool == null)
             {
                 return UnitPoint.Empty;
@@ -46,7 +46,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         }
 
-        private static LineTool? Smethod0(CAMShapeTool camShape, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private static LineTool? ClipLineToPart(CAMShapeTool camShape, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
             LightLineParameter lightLineParameter = new(firstUnitPoint, secondUnitPoint);

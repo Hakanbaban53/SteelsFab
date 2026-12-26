@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    Method4();
+                    ShowLeadDialog();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.DoInvalidate();
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    Method4();
+                    ShowLeadDialog();
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 CurrentCanvas.DoInvalidate();
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         }
 
         [MemberNotNullWhen(true, nameof(leadPoint2), nameof(SelectedLead))]
-        private bool Method0()
+        private bool SelectLeadPoint()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
@@ -139,7 +139,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             SelectedLead = leadPoint.LeadInObject;
                             flag5 = false;
                             index = num;
-                            Method_1(leadPoint2);
+                            RememberOriginalLeadPoint(leadPoint2);
                             return true;
                         }
                         if (leadPoint.RequireLeadOutObject().PointInObject(wPFCamCanvas, MousePoint))
@@ -156,24 +156,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             SelectedLead = leadPoint.LeadOutObject;
             flag5 = true;
             index = num;
-            Method_1(leadPoint2);
+            RememberOriginalLeadPoint(leadPoint2);
             return true;
         }
 
-        private void Method_1(LeadPoint leadPoint)
+        private void RememberOriginalLeadPoint(LeadPoint leadPoint)
         {
             leadPoint3 = leadPoint.Clone() as LeadPoint;
         }
 
-        private void Method2()
+        private void ApplyIfSelected()
         {
             if (index != -1)
             {
-                Method3();
+                ApplySelectedLead();
             }
         }
 
-        private void Method3()
+        private void ApplySelectedLead()
         {
             LeadPoint leadPoint = leadPoint2 ?? throw new UnreachableException("leadPoint_0 has no value.");
             if (flag5)
@@ -190,7 +190,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             bool flag9 = leadPoint is not OuterCloseShapeLeadPoint;
-            if (Smethod0(closeShapeFromShapes, leadPoint, flag9))
+            if (MatchesDefaultLead(closeShapeFromShapes, leadPoint, flag9))
             {
                 List<CAMShapeTool> camShapes = [.. from CAMShapeTool camShape in CurrentCanvas.DataModel.DrawingObjects
                                                    where camShape.UniqueID != leadPoint.RequireCamShape().UniqueID
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool Smethod0(CloseShapeTool closeShape, LeadPoint leadPoint, bool flag9)
+        private static bool MatchesDefaultLead(CloseShapeTool closeShape, LeadPoint leadPoint, bool flag9)
         {
             LeadSettings defaultLeadSettings = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = (defaultLeadSettings.IsInnerLeadOutAsArcSelected ? defaultLeadSettings.InnerLeadOutArcLength : defaultLeadSettings.InnerLeadOutLength) > 0.0;
@@ -239,9 +239,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return isLeadPointValid && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
-        private void Method4()
+        private void ShowLeadDialog()
         {
-            if (!Method0())
+            if (!SelectLeadPoint())
             {
                 return;
             }
@@ -322,7 +322,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, value7, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
             }
-            Method2();
+            ApplyIfSelected();
         }
 
     }

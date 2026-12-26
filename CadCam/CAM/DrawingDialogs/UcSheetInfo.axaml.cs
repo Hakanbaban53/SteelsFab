@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             camCanvas = wpfcamCanvas1;
             Name = string1;
-            Method2(string1);
+            LoadSheetFile(string1);
         }
 
         public void SetDynamicSheetImage()
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void OnMethod0(object sender, DragEventArgs e)
+        private void OnSheetDragEnter(object sender, DragEventArgs e)
         {
             if (camCanvas?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void OnMethod1(object sender, DragEventArgs e)
+        private void OnSheetDrop(object sender, DragEventArgs e)
         {
             if (camCanvas?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
@@ -220,11 +220,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 lastRepeatCount = repeatCount;
                 SheetRepeatCountChanged?.Invoke(this);
-                Method5();
+                UpdateToolTip();
             }
         }
 
-        private void Method2(string path)
+        private void LoadSheetFile(string path)
         {
             if (SheetHelper.LoadSheet(path, out SheetInfo? sheetInfo))
             {
@@ -245,21 +245,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     stockSheetInfo = null;
                 }
-                Method5();
+                UpdateToolTip();
             }
         }
 
         private void OnSheetWidthLostFocus(object sender, RoutedEventArgs e)
         {
-            Method3();
+            CommitSheetSize();
         }
 
         private void OnSheetHeightLostFocus(object sender, RoutedEventArgs e)
         {
-            Method3();
+            CommitSheetSize();
         }
 
-        private void Method3()
+        private void CommitSheetSize()
         {
             if (!double.TryParse(txtSheetWidth.Text, out double width) || !(width > 0.0) || double.IsInfinity(width) ||
                 !double.TryParse(txtSheetHeight.Text, out double height) || !(height > 0.0) || double.IsInfinity(height))
@@ -269,7 +269,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             double num = width.RoundToThreePrecision();
             double sheetHeight = height.RoundToThreePrecision();
-            if (!Method4(num, sheetHeight))
+            if (!IsSizeChanged(num, sheetHeight))
             {
                 return;
             }
@@ -293,12 +293,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private bool Method4(double num, double sheetHeight)
+        private bool IsSizeChanged(double num, double sheetHeight)
         {
             return !SheetSize.Width.EqualsInPrecision4(num) || !SheetSize.Height.EqualsInPrecision4(sheetHeight);
         }
 
-        private void Method5()
+        private void UpdateToolTip()
         {
             ToolTip.SetTip(this, "[ " + SheetSize.Width + " X " + SheetSize.Height + " ] X " + SheetRepeatCount);
         }

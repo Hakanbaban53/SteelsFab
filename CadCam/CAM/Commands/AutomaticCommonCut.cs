@@ -29,11 +29,11 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                ApplyAutomaticCommonCut();
             }
         }
 
-        private void Method0()
+        private void ApplyAutomaticCommonCut()
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             Dictionary<CAMShapeTool, List<CommonCutType>>? autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camShape => camShape.CAMShapeParam.CommonCutObjects.Sum(drawObject => PolylineHelper.GetLength(((PolyLineTool)drawObject).PolyLineParam.Points))).First();
-            Tuple<CAMShapeTool, List<CommonCutType>> tuple = Method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
+            Tuple<CAMShapeTool, List<CommonCutType>> tuple = FindBestRotation(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
             CAMShapeTool item = tuple.Item1;
             item.UniqueID = IDrawObject.GenerateNewID("UID");
             string fileName = (string)(item.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonCutTypes = tuple.Item2;
         }
 
-        private static Tuple<CAMShapeTool, List<CommonCutType>> Method_1(CAMShapeTool camShape, List<CommonCutType> commonCutTypes)
+        private static Tuple<CAMShapeTool, List<CommonCutType>> FindBestRotation(CAMShapeTool camShape, List<CommonCutType> commonCutTypes)
         {
             UnitPoint unitPoint = camShape.BoundingBoxCenter;
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camShape.Clone();

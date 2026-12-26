@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_0(LineParam.StartPoint, LineParam.EndPoint);
+            return ScreenUtils.GetEnvelopeBetween(LineParam.StartPoint, LineParam.EndPoint);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

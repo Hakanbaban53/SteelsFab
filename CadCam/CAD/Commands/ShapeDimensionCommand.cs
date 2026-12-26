@@ -230,14 +230,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.AddObjectToSelectedList(hitList.First());
                 CurrentCanvas.DoInvalidate();
-                Smethod0(CurrentCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)) ?? throw new UnreachableException("The clicked shape is not in the drawing."));
+                EditDimensions(CurrentCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)) ?? throw new UnreachableException("The clicked shape is not in the drawing."));
                 CurrentOperationStatus = CommandEnums.CommandStatus.ShapeDimensionStartSelect;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
 
-        private static void Smethod0(IDrawObject drawObject)
+        private static void EditDimensions(IDrawObject drawObject)
         {
             IShapeParameter shapeParameter = drawObject.ShapeParam;
             IDrawObjDimension? drawObjDimension = ShapeDimensionAdapter.GetDrawObjDimension(shapeParameter);

@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
 
-        internal static Envelope Smethod_0(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        internal static Envelope GetEnvelopeBetween(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             double value6 = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
             double value7 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(value6, value7, value8, value9);
         }
 
-        internal static Envelope Smethod1(UnitPoint unitPoint, double value6, double value7)
+        internal static Envelope GetEnvelopeAround(UnitPoint unitPoint, double value6, double value7)
         {
             double value8 = unitPoint.XWhole - value6;
             double value9 = unitPoint.YWhole - value7;
@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(value8, value9, value10, value11);
         }
 
-        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
+        internal static Envelope GetArcEnvelope(CommonEnums.EArc3PDirection eArc3PDirection, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
         {
             if (endAngle > 360.0)
             {
@@ -303,7 +303,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(num, num3, xWhole, num4);
         }
 
-        internal static Envelope Smethod_4(IList<UnitPoint> unitPoints)
+        internal static Envelope GetPointsEnvelope(IList<UnitPoint> unitPoints)
         {
             if (unitPoints.IsNullOrEmpty())
             {
@@ -336,7 +336,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(xWhole, yWhole, xWhole2, yWhole2);
         }
 
-        internal static Envelope Smethod5(List<IDrawObject>? drawObjects)
+        internal static Envelope GetObjectsEnvelope(List<IDrawObject>? drawObjects)
         {
             if (drawObjects.IsNullOrEmpty())
             {

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
                 ShowCommandStatus();
-                Method0(mousePoint);
+                ToggleBevelPiercing(mousePoint);
             }
         }
 
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is not null and CamCanvas;
         }
 
-        private void Method0(UnitPoint unitPoint)
+        private void ToggleBevelPiercing(UnitPoint unitPoint)
         {
             if (CurrentCanvas is not CamCanvas camCanvas)
             {
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (leadPoint.ChildLeadPoint == null)
             {
-                if (!Method_1(leadPoint.LeadPoint))
+                if (!CanPierceBevel(leadPoint.LeadPoint))
                 {
                     return;
                 }
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                if (!Method_1(leadPoint.ChildLeadPoint))
+                if (!CanPierceBevel(leadPoint.ChildLeadPoint))
                 {
                     return;
                 }
@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             camCanvas.ToolPath[leadPoint.LeadPointIndex] = leadPoint.LeadPoint;
         }
 
-        private static bool Method_1(LeadPoint? leadPoint)
+        private static bool CanPierceBevel(LeadPoint? leadPoint)
         {
             if (leadPoint == null)
             {

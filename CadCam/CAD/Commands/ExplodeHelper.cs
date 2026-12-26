@@ -18,15 +18,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IDrawObject drawObject = drawObjects[i];
                 if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
+                    list.AddRange(CreateLines(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, flag9: false));
+                    list.AddRange(CreateLines(polyLineTool.PolyLineParam.Points, flag9: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, flag9: true));
+                    list.AddRange(CreateLines(rectangleTool.RectangleParam.Points, flag9: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 else if (drawObject is EllipseTool ellipseTool)
                 {
                     UnitPoint[] polylinePoints = ellipseTool.GetPolylinePoints(isAllPoints: true);
-                    list.AddRange(Smethod0(polylinePoints, flag9: false));
+                    list.AddRange(CreateLines(polylinePoints, flag9: false));
                 }
                 else
                 {
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> unitPoints, bool flag9)
+        private static List<LineTool> CreateLines(IEnumerable<UnitPoint> unitPoints, bool flag9)
         {
             List<LineTool> list = [];
             using IEnumerator<UnitPoint> points = unitPoints.GetEnumerator();
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> drawObjects)
         {
             System.ArgumentNullException.ThrowIfNull(drawObjects);
-            List<IDrawObject> list = Smethod1(drawObjects);
+            List<IDrawObject> list = ExplodeShapes(drawObjects);
             if (list.Count > 0)
             {
                 System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod1(IReadOnlyList<IDrawObject> drawObjects)
+        private static List<IDrawObject> ExplodeShapes(IReadOnlyList<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
             for (int i = 0; i < drawObjects.Count; i++)
@@ -121,15 +121,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else if (drawObject is PolygonTool polygonTool)
                 {
-                    list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
+                    list.AddRange(CreateLines(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), flag9: true));
                 }
                 else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    list.AddRange(Smethod0(polyLineTool.PolyLineParam.Points, flag9: false));
+                    list.AddRange(CreateLines(polyLineTool.PolyLineParam.Points, flag9: false));
                 }
                 else if (drawObject is RectangleTool rectangleTool)
                 {
-                    list.AddRange(Smethod0(rectangleTool.RectangleParam.Points, flag9: true));
+                    list.AddRange(CreateLines(rectangleTool.RectangleParam.Points, flag9: true));
                 }
                 else if (drawObject is OvalTool ovalTool)
                 {

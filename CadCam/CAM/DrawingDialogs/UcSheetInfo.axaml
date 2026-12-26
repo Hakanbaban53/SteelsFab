@@ -32,7 +32,7 @@
     </Style>
   </UserControl.Styles>
   <Border Name="cardFrame" CornerRadius="5" Padding="5" BorderThickness="1"
-          DragDrop.AllowDrop="True" DragDrop.DragEnter="OnMethod0" DragDrop.DragOver="Sheet_DragOver" DragDrop.Drop="OnMethod1">
+          DragDrop.AllowDrop="True" DragDrop.DragEnter="OnSheetDragEnter" DragDrop.DragOver="Sheet_DragOver" DragDrop.Drop="OnSheetDrop">
     <Grid ColumnDefinitions="51,*">
       <DockPanel Name="pnlCanvas" Margin="0,0,5,0" Cursor="Hand" Focusable="True"
                  AutomationProperties.AutomationId="pnlCanvas" AutomationProperties.Name="{DynamicResource CamSelectSheet}"

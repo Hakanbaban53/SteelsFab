@@ -22,16 +22,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method0(canvas.DataModel, canvas);
+            return ApplyUndo(canvas.DataModel, canvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method_1(canvas.DataModel, canvas);
+            return ApplyRedo(canvas.DataModel, canvas);
         }
 
-        private bool Method0(IModel model, ICanvas canvas)
+        private bool ApplyUndo(IModel model, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {
@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel model, ICanvas canvas)
+        private bool ApplyRedo(IModel model, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {

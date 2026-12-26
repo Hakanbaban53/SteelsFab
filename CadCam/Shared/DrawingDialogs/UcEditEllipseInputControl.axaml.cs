@@ -171,8 +171,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(isEnabled2: true);
-            Method0(false);
+            SetInputsEnabled(isEnabled2: true);
+            SetInputsVisible(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method0(bool visible)
+        private void SetInputsVisible(bool visible)
         {
             txtCenterPointX.IsVisible = visible;
             txtCenterPointY.IsVisible = visible;
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void Method_1(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled2)
         {
             txtCenterPointX.IsEnabled = isEnabled2;
             txtCenterPointY.IsEnabled = isEnabled2;

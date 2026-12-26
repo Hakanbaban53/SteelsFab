@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                Print();
             }
         }
 
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return CurrentCanvas != null && CurrentCanvas.DataModel.DrawingObjects.Count > 0;
         }
 
-        private void Method0()
+        private void Print()
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             RectangleF rectangleF = default;
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 if (flag)
                 {
-                    rectangleF = Method2(drawObjects);
+                    rectangleF = GetPrintBounds(drawObjects);
                 }
                 else
                 {
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
         }
 
-        private static RectangleF Method2(List<IDrawObject> drawObjects)
+        private static RectangleF GetPrintBounds(List<IDrawObject> drawObjects)
         {
             RectangleF rectangleF = RectangleHelper.GetFullBoundingRectangle(drawObjects);
             try

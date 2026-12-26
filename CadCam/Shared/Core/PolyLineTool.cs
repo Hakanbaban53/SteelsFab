@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_4(PolyLineParam.Points);
+            return ScreenUtils.GetPointsEnvelope(PolyLineParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

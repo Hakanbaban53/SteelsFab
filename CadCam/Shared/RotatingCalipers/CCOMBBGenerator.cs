@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
         {
             try
             {
-                return Smethod0(unitPoints);
+                return ComputeOrientedBox(unitPoints);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             return null;
         }
 
-        private static OBBData Smethod0(IReadOnlyList<UnitPoint> unitPoints)
+        private static OBBData ComputeOrientedBox(IReadOnlyList<UnitPoint> unitPoints)
         {
             OBBData oBBData = new();
             Coordinate[] coordinates = [.. unitPoints.Select(point => new Coordinate(point.XWhole, point.YWhole))];

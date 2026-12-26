@@ -76,12 +76,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            Method0(target, canvas, target.StrokeWidth);
+            DrawImage(target, canvas, target.StrokeWidth);
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)
         {
-            Method0(target, canvas, strokeWidth);
+            DrawImage(target, canvas, strokeWidth);
         }
 
         public override string GetInfoAsString()
@@ -280,7 +280,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return (bounds, rotation, fill);
         }
 
-        private void Method0(CanvasRenderTarget target, ICanvas canvas, float strokeWidth)
+        private void DrawImage(CanvasRenderTarget target, ICanvas canvas, float strokeWidth)
         {
             if (ImageParameter?.CanvasImage == null)
             {
@@ -298,11 +298,11 @@ namespace SteelsFab.CadCam.Shared.Core
             target.DrawAvaloniaLayer(drawing, strokeWidth);
             if (outline != null)
             {
-                Method_1(target, canvas);
+                DrawSnapPoints(target, canvas);
             }
         }
 
-        private void Method_1(CanvasRenderTarget target, ICanvas canvas)
+        private void DrawSnapPoints(CanvasRenderTarget target, ICanvas canvas)
         {
             if (canvas.Type != CommonEnums.CanvasType.CAD)
             {

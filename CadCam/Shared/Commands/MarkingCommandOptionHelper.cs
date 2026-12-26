@@ -475,11 +475,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return false;
             }
-            double value6 = Smethod0(((CircleParameter)shapeParameter).Radius);
+            double value6 = GetDiameter(((CircleParameter)shapeParameter).Radius);
             return value6.LessThanInPrecision(valueToCheck, 4);
         }
 
-        private static double Smethod0(double radius)
+        private static double GetDiameter(double radius)
         {
             return ParameterHelper.IsValidValue(radius) && !radius.IsNull() ? (radius * 2.0).Round(4) : radius;
         }
@@ -672,10 +672,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> item3 in dictionary)
                     {
-                        Smethod1(icanvas0, MarkingOptions.MarkCirclePoint, item3);
-                        Smethod1(icanvas0, MarkingOptions.MarkDrillingPoint, item3);
-                        Smethod1(icanvas0, MarkingOptions.PierceDrillingPoint, item3);
-                        Smethod1(icanvas0, MarkingOptions.MarkCenterCross, item3);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCirclePoint, item3);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkDrillingPoint, item3);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.PierceDrillingPoint, item3);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCenterCross, item3);
                     }
                 }
             }
@@ -685,7 +685,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static void Smethod1(ICanvas canvas, MarkingOptions markingOptions, KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> entry)
+        private static void ApplyMappedMarking(ICanvas canvas, MarkingOptions markingOptions, KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> entry)
         {
             List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list = [.. entry.Value.Where(pair => pair.Item2 == markingOptions)];
             if (list.Count == 0)

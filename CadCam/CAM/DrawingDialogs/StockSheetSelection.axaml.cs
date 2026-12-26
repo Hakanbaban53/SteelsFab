@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             SheetViewer.Source = image;
         }
 
-        private static string Method_1(Configuration configuration)
+        private static string GetDefaultExportFileName(Configuration configuration)
         {
             string text = "SteelsFab-1";
             if (Directory.Exists(configuration.ExportDirectoryPath.Trim()))
@@ -155,7 +155,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 busyIndicator.IsVisible = true;
                 StockWorkspace.IsEnabled = false;
                 System.Collections.ObjectModel.Collection<StockSheetInfo> entries = stockManager.StockSheetInfos;
-                bool? saved = await export(Method_1(configuration),
+                bool? saved = await export(GetDefaultExportFileName(configuration),
                     path => Task.Run(() => ExcelStockSheetReportHelper.CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
                 if (saved == null)
                 {
@@ -192,7 +192,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 stockManager.AddStockSheet(sheet);
                 stockManager.Save();
-                Method_12();
+                ReloadStock();
             }
             _ = grdSheets.Focus();
         }
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     {
                         stockManager.StockSheetInfos[index] = sheet;
                         stockManager.Save();
-                        Method_12();
+                        ReloadStock();
                     }
                 }
                 _ = grdSheets.Focus();
@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 _ = stockSheetInfo.Delete();
                 _ = stockManager.StockSheetInfos.Remove(stockSheetInfo);
                 stockManager.Save();
-                Method_12();
+                ReloadStock();
                 if (stockManager.StockSheetInfos.Count > 0)
                 {
                     grdSheets.SelectedIndex = 0;
@@ -308,8 +308,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     sheet.MaterialName, sheet.MaterialThickness);
                 _ = await PresentMessage(message, warningTitle, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
             }
-            sheet.Method_0(materials);
-            sheet.Method_2(materialTypes);
+            sheet.SetMaterials(materials);
+            sheet.SetMaterialTypes(materialTypes);
             return true;
         }
 
@@ -469,9 +469,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             RectangleF bounds = new(0.0, 0.0, sheet.Width, sheet.Height);
             if (sheet.UsedPortionInfo is { } used)
             {
-                Method9(used, axis, bounds);
+                FlipUsedPortion(used, axis, bounds);
             }
-            Method8(sheet.RemnantMarkingTexts, axis, bounds);
+            FlipRemnantTexts(sheet.RemnantMarkingTexts, axis, bounds);
             SheetTransformed();
         }
 
@@ -498,9 +498,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 if (stockRemnant.UsedPortionInfo is { } used)
                 {
-                    Method10(used, angle, offset);
+                    RotateUsedPortion(used, angle, offset);
                 }
-                Method7(stockRemnant.RemnantMarkingTexts, angle, offset);
+                RotateRemnantTexts(stockRemnant.RemnantMarkingTexts, angle, offset);
             }
             SheetTransformed();
         }
@@ -512,7 +512,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             btnSave.IsEnabled = true;
         }
 
-        private void Method7(List<RemnantTextMarkInfo>? remnantTextMarkInfos, double angle, UnitPoint unitPoint)
+        private void RotateRemnantTexts(List<RemnantTextMarkInfo>? remnantTextMarkInfos, double angle, UnitPoint unitPoint)
         {
             if (remnantTextMarkInfos.IsNullOrEmpty())
             {
@@ -534,7 +534,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private void Method8(List<RemnantTextMarkInfo>? remnantTextMarkInfos, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
+        private void FlipRemnantTexts(List<RemnantTextMarkInfo>? remnantTextMarkInfos, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
         {
             if (remnantTextMarkInfos.IsNullOrEmpty())
             {
@@ -586,13 +586,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private static void Method9(StockUsedPortionInfo stockUsedPortionInfo, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
+        private static void FlipUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo.GetUsedSheetDrawObjs(), eFlipType, rectangleF);
             stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
         }
 
-        private static void Method10(StockUsedPortionInfo stockUsedPortionInfo, double angle, UnitPoint offset)
+        private static void RotateUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, double angle, UnitPoint offset)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo.UsedSheetPoints;
             usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(firstUnitPoint =>
@@ -608,7 +608,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             });
         }
 
-        private void Method_12()
+        private void ReloadStock()
         {
             StockManager.ReInit();
             stockManager = StockManager.Current;

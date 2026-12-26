@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod_4(RemnantParam.Points);
+            return ScreenUtils.GetPointsEnvelope(RemnantParam.Points);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

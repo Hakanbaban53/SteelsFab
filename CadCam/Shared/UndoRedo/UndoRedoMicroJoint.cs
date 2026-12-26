@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 mWorking.Clear();
                 mWorking.AddRange(mClone);
-                Method0(canvas);
+                MarkShapeDirty(canvas);
                 return true;
             }
             return false;
@@ -42,13 +42,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 mWorking.Clear();
                 mWorking.AddRange(mUpdated);
-                Method0(canvas);
+                MarkShapeDirty(canvas);
                 return true;
             }
             return false;
         }
 
-        private void Method0(ICanvas canvas)
+        private void MarkShapeDirty(ICanvas canvas)
         {
             if (canvas is CamCanvas camCanvas2)
             {

@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (!confirming && CanExecute())
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                Method0();
+                PrepareMirrorPreview();
             }
         }
 
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandSenderType.MouseDown:
                     return SelectAxisPointAsync();
                 case CommandEnums.CommandSenderType.MouseMove:
-                    Method2();
+                    PreviewMirror();
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
                 case CommandEnums.CommandSenderType.MouseDownRight:
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private void Method0()
+        private void PrepareMirrorPreview()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Image, CommonEnums.EShape.Dimension)];
             if (list.IsNullOrEmpty())
@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             List<IDrawObject> drawObjects7 = [.. drawObjects2.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
             CanvasCommandHelper.HandleFlipForCAD(drawObjects7, eFlipType);
-            Method_1();
+            FlipMarkingGroups();
             flag = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
             if (flag)
             {
@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             list = [];
         }
 
-        private void Method_1()
+        private void FlipMarkingGroups()
         {
             IEnumerable<IGrouping<string, IDrawObject>> enumerable = from drawObject2 in drawObjects2
                                                                      where !string.IsNullOrEmpty(drawObject2.MarkingGroupId)
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method2()
+        private void PreviewMirror()
         {
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {

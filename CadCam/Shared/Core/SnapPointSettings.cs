@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             get
             {
-                _IncrementAngles ??= Method_0();
+                _IncrementAngles ??= GetDefaultTrackingAngles();
                 return _IncrementAngles;
             }
 
@@ -283,7 +283,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return SnapPointEnable && (VertexSnapPointEnable || MidPointSnapPointEnable || CenterSnapPointEnable || QuadrantSnapPointEnable || DivisionSnapPointEnable || NodeSnapPointEnable || IntersectSnapPointEnable || PerpendicularSnapPointEnable || TangentSnapPointEnable || NearestSnapPointEnable || TemporaryTrackSnapPointEnable || ExtensionSnapPointEnable);
         }
 
-        internal static List<double> Method_0()
+        internal static List<double> GetDefaultTrackingAngles()
         {
             List<double> list = [90.0];
             return list;

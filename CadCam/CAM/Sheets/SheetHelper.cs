@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     list.Add(item);
                 }
             }
-            Smethod0(ref sheet, wpfcamCanvas0);
+            UpdateSheetParts(ref sheet, wpfcamCanvas0);
             bool result = SaveSheet(sheet);
             foreach (IPartInfo part in parts)
             {
@@ -116,7 +116,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return result;
         }
 
-        private static void Smethod0(ref SheetInfo sheetInfo, CamCanvas camCanvas)
+        private static void UpdateSheetParts(ref SheetInfo sheetInfo, CamCanvas camCanvas)
         {
             List<IPartInfo> parts = sheetInfo.PartsColletion ??= [];
             List<CAMShapeTool> currentCamShapes = camCanvas.GetCurrentCamShapes();

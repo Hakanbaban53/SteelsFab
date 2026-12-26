@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             UnitPoint textMidpoint = PointAt(1);
             UnitPoint first = PointAt(2);
             UnitPoint second = PointAt(3);
-            Dimension dimension = Smethod1(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
+            Dimension dimension = CreateDimension(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
                 step1, step2, step3, type, color, text);
             dimension.DefinitionPoint = definition;
             dimension.FirstReferencePoint = first;
@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension Smethod1(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string text6)
+        private static Dimension CreateDimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string text6)
         {
             bool flag9 = false;
             if (text6 == " ")
@@ -329,12 +329,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             text6 = text6.Trim();
             if (text6.Equals("null", StringComparison.OrdinalIgnoreCase) || text6 == "<>")
             {
-                text6 = Smethod2(pointF, pointF10, dimensionType);
+                text6 = MeasureText(pointF, pointF10, dimensionType);
             }
             return new Dimension(blockName, pointF, pointF10, pointF11, pointF12, pointF13, pointF14, pointF15, dimensionType, color, text6, flag9);
         }
 
-        private static string Smethod2(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)
+        private static string MeasureText(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)
         {
             return Math.Abs((dimensionType == CommonEnums.DimensionType.Horizontal) ? (firstPointF.X - secondPointF.X) : (firstPointF.Y - secondPointF.Y)).ToString(CultureInfo.CurrentCulture);
         }

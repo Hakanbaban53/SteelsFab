@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.Smethod5(DimensionParameter.DimensionObjects);
+            return ScreenUtils.GetObjectsEnvelope(DimensionParameter.DimensionObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -189,7 +189,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public bool IsAssociated(IDrawObject drawObject)
         {
-            DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
+            DimensionOwnerDetail? dimensionOwnerDetail = FindOwnerDetail(drawObject);
             return dimensionOwnerDetail != null;
         }
 
@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             if (ownerObject != null)
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
+                DimensionOwnerDetail? dimensionOwnerDetail = FindOwnerDetail(drawObject);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = ownerObject;
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                List<DimensionOwnerDetail>? list = Method_1(drawObject);
+                List<DimensionOwnerDetail>? list = FindOwnerDetails(drawObject);
                 if (!list.IsNullOrEmpty())
                 {
                     list.ForEach(dimensionOwnerDetail2 =>
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
+                DimensionOwnerDetail? dimensionOwnerDetail = FindOwnerDetail(drawObject);
                 if (dimensionOwnerDetail != null)
                 {
                     dimensionOwnerDetail.OwnerObject = ownerObject;
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private DimensionOwnerDetail? Method0(IDrawObject drawObject)
+        private DimensionOwnerDetail? FindOwnerDetail(IDrawObject drawObject)
         {
             if (drawObject != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -321,7 +321,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private List<DimensionOwnerDetail>? Method_1(IDrawObject drawObject)
+        private List<DimensionOwnerDetail>? FindOwnerDetails(IDrawObject drawObject)
         {
             return drawObject != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
                 ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail) => dimensionOwnerDetail.OwnerObject == drawObject)]

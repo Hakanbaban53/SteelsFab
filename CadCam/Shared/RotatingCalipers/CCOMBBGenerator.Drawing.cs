@@ -8,11 +8,11 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
     {
         public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> drawObjects)
         {
-            List<UnitPoint> unitPoints = Smethod1(drawObjects);
+            List<UnitPoint> unitPoints = CollectPolylinePoints(drawObjects);
             return CreateOrientedBoundingBox(unitPoints);
         }
 
-        private static List<UnitPoint> Smethod1(IReadOnlyList<IDrawObject> drawObjects)
+        private static List<UnitPoint> CollectPolylinePoints(IReadOnlyList<IDrawObject> drawObjects)
         {
             List<UnitPoint> list = [];
             foreach (UnitPoint[] item in drawObjects.Select(drawObject => drawObject.GetPolylinePoints(isAllPoints: false)))

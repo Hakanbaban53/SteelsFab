@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, flag9: true);
+            return CreateTrackArc(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, flag9: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [];
         }
 
-        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool flag9)
+        private static TrackArcTool CreateTrackArc(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool flag9)
         {
             ArgumentNullException.ThrowIfNull(arcParameter);
             TrackArcTool trackArcTool = new(arcParameter)
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
             IsVisibleOnCanvas = false;
             SetMouseHover(isTrue: false);
-            if (!Method2(wPFCadCanvas))
+            if (!TrackFromCenter(wPFCadCanvas))
             {
                 return;
             }
@@ -159,7 +159,7 @@ namespace SteelsFab.CadCam.Shared.Core
             IsVisibleOnCanvas = true;
         }
 
-        private bool Method2([NotNullWhen(true)] CadCanvas? cadCanvas)
+        private bool TrackFromCenter([NotNullWhen(true)] CadCanvas? cadCanvas)
         {
             if (cadCanvas == null)
             {

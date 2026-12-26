@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                ToggleOpenShape();
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
         }
@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private void Method0()
+        private void ToggleOpenShape()
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
