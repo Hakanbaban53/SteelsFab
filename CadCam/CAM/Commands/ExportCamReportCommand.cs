@@ -25,6 +25,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public bool IsQuickExport { get; set; }
 
+        /// <summary>Names each separate sheet report without opening the save window.</summary>
+        internal Func<int, string>? NameSheetFile { get; init; }
+
         public CommonEnums.EApplicationMode ApplicationMode { get; set; }
 
         private bool ExportToExcel { get; set; }
@@ -104,7 +107,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             Func<int, string>? callback = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                callback = GetReportFilePath;
+                callback = NameSheetFile ?? GetReportFilePath;
             }
             bool flag;
             using (new OverrideCursor(ExecutingCanvas))

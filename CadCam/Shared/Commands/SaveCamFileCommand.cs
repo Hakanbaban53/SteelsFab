@@ -30,6 +30,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public Func<string, bool>? SaveNesting { get; set; }
 
+        /// <summary>A destination chosen beforehand, for platforms that cannot open the save window.</summary>
+        internal (string Path, CommonEnums.FileExtension Format)? Destination { get; init; }
+
+        private int additionalSheetFiles;
+
         public CommonEnums.EApplicationMode ApplicationMode { get; set; } = applicationMode;
 
         internal bool GCodeOnly { get; init; }
@@ -82,20 +87,26 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 sheetInfo.ToolPath.ParentCamCanvas = parentCamCanvas;
             }
-            bool blankSheet = sheetCount == 1 && parentCamCanvas.DataModel.ActiveDrawingObjects.Count == 0
-                && parentCamCanvas.DataModel.DimensionLayer?.Objects.Any() != true
-                && parentCamCanvas.RemnantShape == null && parentCamCanvas.RemnantShapes.IsNullOrEmpty();
+            bool blankSheet = IsBlankSheet(parentCamCanvas);
             List<CommonEnums.FileExtension> formats = GCodeOnly
                 ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
                 : WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
                 : GetSaveFormats(parentCamCanvas.ToolPath.Count > 1, blankSheet);
-            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, [.. formats])
+            if (Destination is { } destination)
             {
-                FileName = "",
-                InitialDirectory = initialDirectory
-            };
-            using (SaveFileDialogWithPreview otherSaveFileDialogWithPreview = saveFileDialogWithPreview)
+                path = destination.Path;
+                selectedFormat = destination.Format;
+                exportEssiOnly = destination.Format == CommonEnums.FileExtension.ESSI;
+                text = Path.GetExtension(path).ToUpperInvariant();
+                exportDirectory = Path.GetDirectoryName(path) ?? string.Empty;
+            }
+            else
             {
+                using SaveFileDialogWithPreview otherSaveFileDialogWithPreview = new(ApplicationMode, [.. formats])
+                {
+                    FileName = "",
+                    InitialDirectory = initialDirectory
+                };
                 if (!ExportCurrentSheetOnly && parentCamCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
                 {
                     otherSaveFileDialogWithPreview.IsExecuteDefaultConfirmSave = false;
@@ -162,7 +173,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 IsQuickExport = true,
                                 ExportDirectory = exportDirectory,
-                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path),
+                                NameSheetFile = Destination is null ? null : index => NumberedSheetFile(path, index + 1)
                             };
                             parentCamCanvas.SetCommand(otherGeneratePDFCommandV);
                             parentCamCanvas.CurrentCommand.Execute();
@@ -541,8 +553,28 @@ namespace SteelsFab.CadCam.Shared.Commands
             return [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF];
         }
 
+        internal static bool IsBlankSheet(CamCanvas canvas)
+        {
+            return canvas.MultiSheetFileNames.Count <= 1 && canvas.DataModel.ActiveDrawingObjects.Count == 0
+                && canvas.DataModel.DimensionLayer?.Objects.Any() != true
+                && canvas.RemnantShape == null && canvas.RemnantShapes.IsNullOrEmpty();
+        }
+
+        private static string NumberedSheetFile(string path, int number)
+        {
+            string name = string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                $"{Path.GetFileNameWithoutExtension(path)}-{number}{Path.GetExtension(path)}");
+            return Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, name);
+        }
+
         private string ShowSaveDialog(CamCanvas camCanvas, CommonEnums.FileExtension fileExtension, SheetInfo sheetInfo)
         {
+            if (Destination is { } destination)
+            {
+                // Sheets after the first are numbered instead of asking for each name.
+                return NumberedSheetFile(destination.Path, ++additionalSheetFiles + 1);
+            }
+
             string initialDirectory = exportDirectory;
             using OverrideCursor cursor = new(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
             string result = string.Empty;

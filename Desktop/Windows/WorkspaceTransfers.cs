@@ -8,7 +8,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
@@ -27,6 +29,162 @@ namespace SteelsFab.Desktop.Windows
     {
         private IReadOnlyList<string> lastGCodeOutputs = [];
         private (IStorageFile? File, string? Name) cadSaveDestination;
+
+        private async Task SaveCamWithStorage()
+        {
+            if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanPickFolder: true } storage || !workspace.IsEnabled ||
+                IsCamBusy || cadBeforeCorrection != null || CamSheetsCount == 0)
+            {
+                return;
+            }
+
+            string title = FindText("LPB_Save");
+            if (IsRemnantToolPathMissing() && await ShowWorkspaceMessage(RemnantWithoutToolPathQuestion(), title,
+                    CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question).ConfigureAwait(true) != CommonEnums.MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            CommonEnums.FileExtension? format = await PickSaveFormat(title).ConfigureAwait(true);
+            if (format is not { } chosen)
+            {
+                return;
+            }
+
+            string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
+            if (chosen == CommonEnums.FileExtension.CCA)
+            {
+                // Nestings are kept in the application's own sheet stock, so no folder is needed.
+                SaveCam(name + FileManager.GetFileExtension(chosen), chosen);
+                return;
+            }
+
+            workspace.IsEnabled = false;
+            DirectoryInfo output = Directory.CreateTempSubdirectory();
+            Configuration configuration = Configuration.GetConfiguration();
+            string exportDirectory = configuration.ExportDirectoryPath;
+            Action<string, string, MessageBoxIconKind>? present = DialogHelper.PresentInline;
+            List<(string Text, string Title, MessageBoxIconKind Icon)> messages = [];
+            try
+            {
+                IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(
+                    new FolderPickerOpenOptions { Title = title }).ConfigureAwait(true);
+                if (folders.Count == 0)
+                {
+                    return;
+                }
+
+                using IStorageFolder folder = folders[0];
+                // The export writes to a temporary folder first; its messages wait until the files reach the chosen one.
+                DialogHelper.PresentInline = (text, caption, icon) => messages.Add((text, caption, icon));
+                SaveCam(Path.Combine(output.FullName, name + FileManager.GetFileExtension(chosen)), chosen);
+                DialogHelper.PresentInline = present;
+                if (!await CopyToFolder(output, folder).ConfigureAwait(true))
+                {
+                    return;
+                }
+
+                foreach ((string text, string caption, MessageBoxIconKind icon) in messages)
+                {
+                    _ = await ShowWorkspaceMessage(text, caption, CommonEnums.MessageBoxButtons.Ok, icon).ConfigureAwait(true);
+                }
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                ExceptionHelper.LogError(exception);
+                _ = await ShowWorkspaceMessage(exception.Message, CommonFunction.GetUIMessage("EXPORT_ERROR"),
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error).ConfigureAwait(true);
+            }
+            finally
+            {
+                DialogHelper.PresentInline = present;
+                configuration.ExportDirectoryPath = exportDirectory;
+                Configuration.Save(configuration);
+                output.Delete(recursive: true);
+                workspace.IsEnabled = true;
+            }
+        }
+
+        private void SaveCam(string path, CommonEnums.FileExtension format)
+        {
+            SaveCamFileCommand command = new(CurrentAppMode)
+            {
+                Destination = (path, format),
+                SaveNesting = name => SaveCamNesting(name, showSuccess: true)
+            };
+            camCanvas.SetCommand(command);
+            command.Execute();
+            if (command.WorkspaceSaved)
+            {
+                camWorkspaceChanged = false;
+                camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
+                camCanvas.IsDirty = false;
+            }
+            UpdateDocumentTitle();
+        }
+
+        private async Task<CommonEnums.FileExtension?> PickSaveFormat(string title)
+        {
+            StackPanel choices = new() { Margin = new Thickness(14, 4, 14, 14), Spacing = 8 };
+            CommonEnums.FileExtension? picked = null;
+            Action? finish = null;
+            List<CommonEnums.FileExtension> formats = SaveCamFileCommand.GetSaveFormats(
+                camCanvas.ToolPath.Count > 1, SaveCamFileCommand.IsBlankSheet(camCanvas));
+            foreach ((CommonEnums.FileExtension format, string label) in FileManager.GetFilters([.. formats])!)
+            {
+                Button choice = new()
+                {
+                    Content = label,
+                    MinHeight = 44,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    VerticalContentAlignment = VerticalAlignment.Center
+                };
+                choice.Click += (_, _) =>
+                {
+                    picked = format;
+                    finish?.Invoke();
+                };
+                choices.Children.Add(choice);
+            }
+
+            await ShowWorkspaceDialog(new ScrollViewer { Content = choices }, title, handler => finish = handler,
+                focus: null!, width: 420, compact: true).ConfigureAwait(true);
+            return picked;
+        }
+
+        private async Task<bool> CopyToFolder(DirectoryInfo source, IStorageFolder folder)
+        {
+            List<FileInfo> files = [.. source.EnumerateFiles("*", SearchOption.AllDirectories)];
+            foreach (FileInfo file in files)
+            {
+                using IStorageFile? existing = await folder.GetFileAsync(file.Name).ConfigureAwait(true);
+                if (existing == null)
+                {
+                    continue;
+                }
+
+                string question = $"{file.Name} {LocalizedText.Get("Wpf.savefiledialogwithpreview.FileAlreadyExists")}{Environment.NewLine}" +
+                    LocalizedText.Get("Wpf.savefiledialogwithpreview.DoYouWantToReplaceIt");
+                if (await ShowWorkspaceMessage(question, FindText("LPB_Save"), CommonEnums.MessageBoxButtons.YesNo,
+                        MessageBoxIconKind.Question).ConfigureAwait(true) != CommonEnums.MessageBoxResult.Yes)
+                {
+                    return false;
+                }
+
+                break;
+            }
+
+            foreach (FileInfo file in files)
+            {
+                using IStorageFile target = await folder.CreateFileAsync(file.Name).ConfigureAwait(true)
+                    ?? throw new IOException(CommonFunction.GetUIMessage("OPERATION_FAILED"));
+                using Stream input = file.OpenRead();
+                using Stream output = await target.OpenWriteAsync().ConfigureAwait(true);
+                await input.CopyToAsync(output).ConfigureAwait(true);
+            }
+
+            return true;
+        }
 
         private async void ExportGCode_Click(object? sender, RoutedEventArgs e)
         {
@@ -250,20 +408,27 @@ namespace SteelsFab.Desktop.Windows
         private async void SendDrawingToCam_Click(object? sender, RoutedEventArgs e)
         {
             if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAD || transferringParts ||
-                cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
+                cadBeforeCorrection != null)
             {
                 return;
             }
+
+            CancelActiveCommand();
 
             List<IDrawObject> source = [.. cadCanvas.DataModel.SelectedCount > 0
                 ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects];
             List<IDrawObject> geometry = [.. source.Where(shape => shape is not GuideTool && shape.ObjectType is not
                 (CommonEnums.EShape.Dimension or CommonEnums.EShape.Image or CommonEnums.EShape.ErrorTool))];
-            if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
-                DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
-                    CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
+            if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message)
             {
-                return;
+                string title = LocalizedText.Get("Workspace.ProductionRole")!;
+                CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
+                    ? DialogHelper.ShowMessage(owner, message, title, CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question)
+                    : await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question).ConfigureAwait(true);
+                if (answer != CommonEnums.MessageBoxResult.Yes)
+                {
+                    return;
+                }
             }
 
             string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
