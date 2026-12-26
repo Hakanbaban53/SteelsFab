@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = stringBuilder.Append("0\n");
             _ = stringBuilder.Append("100\n");
             _ = stringBuilder.Append("AcDbBlockEnd");
-            block.data_1 = new DXFLibrary.DxfGroup(0, stringBuilder.ToString());
+            block.EndGroup = new DXFLibrary.DxfGroup(0, stringBuilder.ToString());
             return block;
         }
 

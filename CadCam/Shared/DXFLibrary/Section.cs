@@ -12,8 +12,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public Section(string string2)
         {
-            data_0 = new DxfGroup(0, CommonEnums.EDXFSections.SECTION.ToString());
-            data_1 = new DxfGroup(0, CommonEnums.EDXFSections.ENDSEC.ToString());
+            StartGroup = new DxfGroup(0, CommonEnums.EDXFSections.SECTION.ToString());
+            EndGroup = new DxfGroup(0, CommonEnums.EDXFSections.ENDSEC.ToString());
             _ = GroupValues.Add(new DxfGroup(2, string2));
         }
 

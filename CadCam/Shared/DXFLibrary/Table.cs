@@ -14,8 +14,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(2, string2);
-            data_0 = new DxfGroup(0, CommonEnums.EDXFSections.TABLE.ToString());
-            data_1 = new DxfGroup(0, CommonEnums.EDXFSections.ENDTAB.ToString());
+            StartGroup = new DxfGroup(0, CommonEnums.EDXFSections.TABLE.ToString());
+            EndGroup = new DxfGroup(0, CommonEnums.EDXFSections.ENDTAB.ToString());
         }
 
         public void AddTableEntry(TableEntry tableEntry0)

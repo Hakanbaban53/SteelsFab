@@ -23,87 +23,87 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             variable.AddData(20, 500f);
             variable.AddData(30, 0f);
             header.AddVariable(variable);
-            Variable variable2 = new("$LIMMIN", 10, "0.0");
-            variable2.AddData(20, 0f);
-            header.AddVariable(variable2);
-            Variable variable3 = new("$LIMMAX", 10, "500");
-            variable3.AddData(20, 500f);
-            header.AddVariable(variable3);
+            Variable limMin = new("$LIMMIN", 10, "0.0");
+            limMin.AddData(20, 0f);
+            header.AddVariable(limMin);
+            Variable limMax = new("$LIMMAX", 10, "500");
+            limMax.AddData(20, 500f);
+            header.AddVariable(limMax);
             header.AddVariable(new Variable("$MEASUREMENT", 70, "1"));
             Document document = new();
             document.SetHeader(header);
             return document;
         }
 
-        public static void Write(Document document0, Stream stream0)
+        public static void Write(Document document, Stream stream)
         {
-            using StreamWriter streamWriter = new(stream0);
-            Smethod5(new DxfGroup(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
-            ArgumentNullException.ThrowIfNull(document0);
-            Smethod0(document0.header_0, streamWriter);
-            Smethod3(document0.Tables, streamWriter);
-            Smethod2(document0.Blocks, streamWriter);
-            Smethod1(document0.Entities, streamWriter);
-            Smethod5(new DxfGroup(0, "EOF"), streamWriter);
+            using StreamWriter streamWriter = new(stream);
+            WriteGroup(new DxfGroup(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
+            ArgumentNullException.ThrowIfNull(document);
+            WriteHeader(document.Header, streamWriter);
+            WriteTables(document.Tables, streamWriter);
+            WriteBlocks(document.Blocks, streamWriter);
+            WriteEntities(document.Entities, streamWriter);
+            WriteGroup(new DxfGroup(0, "EOF"), streamWriter);
             streamWriter.Close();
         }
 
-        private static void Smethod0(Header? header, StreamWriter streamWriter)
+        private static void WriteHeader(Header? header, StreamWriter streamWriter)
         {
             if (header != null)
             {
-                Smethod4(header, streamWriter);
+                WriteElement(header, streamWriter);
             }
         }
 
-        private static void Smethod1(Entities? entities, StreamWriter streamWriter)
+        private static void WriteEntities(Entities? entities, StreamWriter streamWriter)
         {
             if (entities != null)
             {
-                Smethod4(entities, streamWriter);
+                WriteElement(entities, streamWriter);
             }
         }
 
-        private static void Smethod2(Blocks? blocks, StreamWriter streamWriter)
+        private static void WriteBlocks(Blocks? blocks, StreamWriter streamWriter)
         {
             if (blocks != null)
             {
-                Smethod4(blocks, streamWriter);
+                WriteElement(blocks, streamWriter);
             }
         }
 
-        private static void Smethod3(Tables? tables, StreamWriter streamWriter)
+        private static void WriteTables(Tables? tables, StreamWriter streamWriter)
         {
             if (tables != null)
             {
-                Smethod4(tables, streamWriter);
+                WriteElement(tables, streamWriter);
             }
         }
 
-        private static void Smethod4(Element? element, StreamWriter streamWriter)
+        private static void WriteElement(Element? element, StreamWriter streamWriter)
         {
             if (element == null)
             {
                 return;
             }
-            if (element.string_0 != null)
+            if (element.RawText != null)
             {
-                streamWriter.Write(element.string_0);
+                streamWriter.Write(element.RawText);
                 return;
             }
-            Smethod5(element.data_0, streamWriter);
+            WriteGroup(element.StartGroup, streamWriter);
             for (int i = 0; i < element.GetGroupCount(); i++)
             {
-                Smethod5(element.GetGroupAt(i), streamWriter);
+                WriteGroup(element.GetGroupAt(i), streamWriter);
             }
             for (int j = 0; j < element.GetChildCount(); j++)
             {
-                Smethod4(element.GetChildAt(j), streamWriter);
+                WriteElement(element.GetChildAt(j), streamWriter);
             }
-            Smethod5(element.data_1, streamWriter);
+            WriteGroup(element.EndGroup, streamWriter);
         }
 
-        private static void Smethod5(DxfGroup dxfGroup, StreamWriter streamWriter)
+        private static void WriteGroup(DxfGroup dxfGroup, StreamWriter streamWriter)
         {
             if (dxfGroup.Code != -10)
             {

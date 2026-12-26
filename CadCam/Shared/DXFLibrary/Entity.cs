@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         protected Entity(string string3, string string4)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            data_0 = new DxfGroup(0, string3);
+            StartGroup = new DxfGroup(0, string3);
             _ = AddGroup(new DxfGroup(8, string4));
         }
 

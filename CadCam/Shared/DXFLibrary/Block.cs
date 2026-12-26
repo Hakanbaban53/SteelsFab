@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public Block()
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            data_0 = new DxfGroup(0, CommonEnums.EDXFSections.BLOCK.ToString());
+            StartGroup = new DxfGroup(0, CommonEnums.EDXFSections.BLOCK.ToString());
         }
 
         public Block(string string3)

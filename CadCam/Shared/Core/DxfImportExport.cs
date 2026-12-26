@@ -389,7 +389,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         ? throw new InvalidDataException(LocalizedText.Get("Messages.Input_String_Was_Not_In_Correct_Format"))
                         : [];
                 }
-                DrawingUnits sourceUnits = reader.D.header_0?.GetVariableValue("$INSUNITS") is short unit
+                DrawingUnits sourceUnits = reader.D.Header?.GetVariableValue("$INSUNITS") is short unit
                     ? (DrawingUnits)unit : DrawingUnits.Unitless;
                 if (!Enum.IsDefined(sourceUnits))
                 {
@@ -405,7 +405,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         bool_ = true;
                     }
                 }
-                double globalLinetypeScale = reader.D.header_0?.GetVariableValue("$LTSCALE") is not string drawingScale ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
+                double globalLinetypeScale = reader.D.Header?.GetVariableValue("$LTSCALE") is not string drawingScale ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
                 LayerVisibility visibility = new(reader.D.Tables, globalLinetypeScale);
                 Dictionary<IDrawObject, Dimension> dimensions = [];
                 BlockExpansion? blockExpansion = null;

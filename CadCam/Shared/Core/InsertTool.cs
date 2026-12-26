@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 _ = block.AddChild(insertObject.GetDXFEntity());
             }
-            block.data_1 = new DXFLibrary.DxfGroup(0, CommonEnums.EDXFSections.ENDBLK);
+            block.EndGroup = new DXFLibrary.DxfGroup(0, CommonEnums.EDXFSections.ENDBLK);
             return block;
         }
 

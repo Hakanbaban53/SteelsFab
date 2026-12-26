@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal TableEntry(string string_2)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            data_0 = new DxfGroup(0, string_2);
+            StartGroup = new DxfGroup(0, string_2);
         }
     }
 }

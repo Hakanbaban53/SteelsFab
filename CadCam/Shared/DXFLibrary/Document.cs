@@ -2,7 +2,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal class Document
     {
-        internal Header? header_0;
+        internal Header? Header;
 
         public Entities Entities { get; private set; }
 
@@ -18,24 +18,24 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             Blocks = new Blocks();
         }
 
-        public void SetHeader(Header header1)
+        public void SetHeader(Header header)
         {
-            header_0 = header1;
+            Header = header;
         }
 
-        public void SetEntities(Entities entities0)
+        public void SetEntities(Entities entities)
         {
-            Entities = entities0;
+            Entities = entities;
         }
 
-        public void SetBlocks(Blocks blocks1)
+        public void SetBlocks(Blocks blocks)
         {
-            Blocks = blocks1;
+            Blocks = blocks;
         }
 
-        public void SetTables(Tables tables1)
+        public void SetTables(Tables tables)
         {
-            Tables = tables1;
+            Tables = tables;
         }
 
         public void Add(Entity? entity)
@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        public void Add(Block block0)
+        public void Add(Block block)
         {
-            Blocks.AddBlock(block0);
+            Blocks.AddBlock(block);
         }
     }
 }

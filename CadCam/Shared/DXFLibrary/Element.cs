@@ -6,9 +6,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal abstract class Element
     {
-        internal DxfGroup data_0 = new(-10, 0);
+        internal DxfGroup StartGroup = new(-10, 0);
 
-        internal DxfGroup data_1 = new(-10, 0);
+        internal DxfGroup EndGroup = new(-10, 0);
 
         protected ArrayList GroupValues { get; } = [];
 
@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         protected HashSet<int> AcceptedGroupCodes { get; } = [];
 
-        internal string? string_0;
+        internal string? RawText;
 
         public bool IsVariable { get; set; }
 
@@ -28,9 +28,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
         }
 
-        protected Element(string string2) : this()
+        protected Element(string rawText) : this()
         {
-            string_0 = string2;
+            RawText = rawText;
         }
 
         internal int AddChild(Element? element)
@@ -38,14 +38,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return element is null ? -1 : ChildElements.Add(element);
         }
 
-        internal void InsertChild(int int_0, Element element)
+        internal void InsertChild(int index, Element element)
         {
-            ChildElements.Insert(int_0, element);
+            ChildElements.Insert(index, element);
         }
 
-        internal Element? GetChildAt(int int_0)
+        internal Element? GetChildAt(int index)
         {
-            return (Element?)ChildElements[int_0];
+            return (Element?)ChildElements[index];
         }
 
         internal int GetChildCount()
@@ -67,9 +67,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             GroupValues.Insert(num, dxfGroup);
         }
 
-        internal DxfGroup GetGroupAt(int int_0)
+        internal DxfGroup GetGroupAt(int index)
         {
-            return GroupValues[int_0] is DxfGroup value ? value : throw new DxfElementException();
+            return GroupValues[index] is DxfGroup value ? value : throw new DxfElementException();
         }
 
         internal int IndexOfGroup(int code)
@@ -84,11 +84,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return -1;
         }
 
-        internal DxfGroup FindGroup(int int_0)
+        internal DxfGroup FindGroup(int code)
         {
             foreach (DxfGroup datum in GroupValues)
             {
-                if (datum.Code == int_0)
+                if (datum.Code == code)
                 {
                     return datum;
                 }
@@ -101,9 +101,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return GroupValues.Count;
         }
 
-        protected bool IsAccepted(DxfGroup data2)
+        protected bool IsAccepted(DxfGroup group)
         {
-            return AcceptedGroupCodes.Contains(data2.Code) && IsValidGroupValue(data2);
+            return AcceptedGroupCodes.Contains(group.Code) && IsValidGroupValue(group);
         }
 
         protected static bool IsValidGroupValue(DxfGroup group)
@@ -120,21 +120,21 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             };
         }
 
-        public void AddReplace(int code, object object0)
+        public void AddReplace(int code, object value)
         {
             int num = IndexOfGroup(code);
             if (num == -1)
             {
-                _ = AddGroup(new DxfGroup(code, object0));
+                _ = AddGroup(new DxfGroup(code, value));
                 return;
             }
             GroupValues.RemoveAt(num);
-            InsertGroup(num, new DxfGroup(code, object0));
+            InsertGroup(num, new DxfGroup(code, value));
         }
 
-        public void AddData(int code, object object0)
+        public void AddData(int code, object value)
         {
-            _ = AddGroup(new DxfGroup(code, object0));
+            _ = AddGroup(new DxfGroup(code, value));
         }
 
         internal ArrayList GetChildren()
