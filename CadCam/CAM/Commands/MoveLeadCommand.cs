@@ -122,56 +122,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool isCommonCut = camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId;
             camShape.UpdateMeasurementsAndLocation();
             UnitPoint center = camShape.CenterOfGravityPoint;
-            UnitPoint firstPoint = UnitPoint.Empty;
-            UnitPoint secondPoint = UnitPoint.Empty;
-            UnitPoint thirdPoint = UnitPoint.Empty;
-            UnitPoint fourthPoint = UnitPoint.Empty;
-            double baseRotation = 0.0;
-            if (camShape.RotationAngle != 0.0)
-            {
-                baseRotation = camShape.RotationAngle;
-                firstPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.FirstRotation - baseRotation);
-                secondPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.SecondRotation - baseRotation);
-                thirdPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.ThirdRotation - baseRotation);
-                fourthPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.FourthRotation - baseRotation);
-            }
-            else
-            {
-                switch (camShape.Rotation)
-                {
-                    case 0:
-                    case 1:
-                        baseRotation = configuration.FirstRotation;
-                        firstPoint = point;
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.FirstRotation);
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.FirstRotation);
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.FirstRotation);
-                        break;
-                    case 2:
-                        baseRotation = configuration.SecondRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.SecondRotation);
-                        secondPoint = point;
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.SecondRotation);
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.SecondRotation);
-                        break;
-                    case 3:
-                        baseRotation = configuration.ThirdRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.ThirdRotation);
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.ThirdRotation);
-                        thirdPoint = point;
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.ThirdRotation);
-                        break;
-                    case 4:
-                        baseRotation = configuration.FourthRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.FourthRotation);
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.FourthRotation);
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.FourthRotation);
-                        fourthPoint = point;
-                        break;
-                    default:
-                        break;
-                }
-            }
+            (UnitPoint firstPoint, UnitPoint secondPoint, UnitPoint thirdPoint, UnitPoint fourthPoint) =
+                GetPointPerRotation(configuration, center, point, camShape.RotationAngle, camShape.Rotation, out double baseRotation);
             if (!isCommonCut)
             {
                 List<CloseShapeTool>? innerContours = null;
@@ -322,7 +274,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             int pickedIndex = -1;
             CloseShapeTool? pickedContour = null;
             AutoOrderedCommonCutLeadPoint? pickedEdge = null;
-            Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint>? rotationPoints = null;
+            (UnitPoint First, UnitPoint Second, UnitPoint Third, UnitPoint Fourth)? rotationPoints = null;
             List<AutoOrderedCommonCutCloseShapeLeadPoint>? ownGroup = leadGroups.FirstOrDefault(group => group?.Exists(lead => lead.RequireCamShape().CommoncutGroupId == camShape.CommoncutGroupId) ?? false);
             if (ownGroup != null && ownGroup.Count > 0)
             {
@@ -367,7 +319,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         return;
                     }
-                    rotationPoints = GetPointPerRotation(configurationSettings, pickedContour, point, camShape.RotationAngle, camShape.Rotation);
+                    pickedContour.UpdateMeasurementsAndLocation();
+                    rotationPoints = GetPointPerRotation(configurationSettings, pickedContour.CenterOfGravityPoint, point, camShape.RotationAngle, camShape.Rotation, out _);
                     List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> firstEdit = [Tuple.Create(pickedEdge, point, pickedIndex)];
                     List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> edits = firstEdit;
                     if (!pickedEdge.IsOuterLead)
@@ -385,7 +338,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            UnitPoint mappedPoint = LeadHelper.MapPointBetweenContours(pickedContour, edge.OriginalSideCloseShape, pickedContour.CenterOfGravityPoint, point, rotationPoints.Item1, rotationPoints.Item2, rotationPoints.Item3, rotationPoints.Item4, camShape.RotationAngle, camShape.RotationAngle, camShape.Rotation);
+                            UnitPoint mappedPoint = LeadHelper.MapPointBetweenContours(pickedContour, edge.OriginalSideCloseShape, pickedContour.CenterOfGravityPoint, point, rotationPoints.Value.First, rotationPoints.Value.Second, rotationPoints.Value.Third, rotationPoints.Value.Fourth, camShape.RotationAngle, camShape.RotationAngle, camShape.Rotation);
                             if (mappedPoint.IsEmpty)
                             {
                                 continue;
@@ -443,7 +396,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    UnitPoint mappedPoint = LeadHelper.MapPointBetweenContours(pickedContour, edge.OriginalSideCloseShape, (pickedContour ?? throw new UnreachableException("closeShapeTool has no value.")).CenterOfGravityPoint, point, (rotationPoints ?? throw new UnreachableException("tuple has no value.")).Item1, rotationPoints.Item2, rotationPoints.Item3, rotationPoints.Item4, camShape.RotationAngle, groupLead.RequireCamShape().RotationAngle, groupLead.RequireCamShape().Rotation);
+                    UnitPoint mappedPoint = LeadHelper.MapPointBetweenContours(pickedContour, edge.OriginalSideCloseShape, (pickedContour ?? throw new UnreachableException("closeShapeTool has no value.")).CenterOfGravityPoint, point, (rotationPoints ?? throw new UnreachableException("tuple has no value.")).First, rotationPoints.Value.Second, rotationPoints.Value.Third, rotationPoints.Value.Fourth, camShape.RotationAngle, groupLead.RequireCamShape().RotationAngle, groupLead.RequireCamShape().Rotation);
                     if (mappedPoint.IsEmpty)
                     {
                         continue;
@@ -576,61 +529,35 @@ namespace SteelsFab.CadCam.CAM.Commands
             return bevelCloseShapeLeadPoint != null && !BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint.OriginalSideCloseShape);
         }
 
-        private static Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint> GetPointPerRotation(Configuration configuration, CloseShapeTool contour, UnitPoint point, double rotationAngle, int rotation)
+        /// <summary>Where <paramref name="point"/> is for each of the four configured part rotations.</summary>
+        private static (UnitPoint First, UnitPoint Second, UnitPoint Third, UnitPoint Fourth) GetPointPerRotation(Configuration configuration,
+            UnitPoint center, UnitPoint point, double rotationAngle, int rotation, out double baseRotation)
         {
-            contour.UpdateMeasurementsAndLocation();
-            UnitPoint center = contour.CenterOfGravityPoint;
-            UnitPoint firstPoint = UnitPoint.Empty;
-            UnitPoint secondPoint = UnitPoint.Empty;
-            UnitPoint thirdPoint = UnitPoint.Empty;
-            UnitPoint fourthPoint = UnitPoint.Empty;
-            double baseRotation;
+            double[] rotations = [configuration.FirstRotation, configuration.SecondRotation, configuration.ThirdRotation, configuration.FourthRotation];
             if (rotationAngle != 0.0)
             {
                 baseRotation = rotationAngle;
-                firstPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.FirstRotation - baseRotation);
-                secondPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.SecondRotation - baseRotation);
-                thirdPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.ThirdRotation - baseRotation);
-                fourthPoint = PointHelper.GetRotatedPoint(point, center, (double)configuration.FourthRotation - baseRotation);
+                return (Turn(rotations[0] - rotationAngle), Turn(rotations[1] - rotationAngle), Turn(rotations[2] - rotationAngle), Turn(rotations[3] - rotationAngle));
             }
-            else
+            // Rotation 0 and 1 both mean the first one; the point given stays as it is for the rotation the part has.
+            int current = rotation == 0 ? 0 : rotation - 1;
+            if (current is < 0 or > 3)
             {
-                switch (rotation)
-                {
-                    case 0:
-                    case 1:
-                        _ = configuration.FirstRotation;
-                        firstPoint = point;
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.FirstRotation);
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.FirstRotation);
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.FirstRotation);
-                        break;
-                    case 2:
-                        _ = configuration.SecondRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.SecondRotation);
-                        secondPoint = point;
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.SecondRotation);
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.SecondRotation);
-                        break;
-                    case 3:
-                        _ = configuration.ThirdRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.ThirdRotation);
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.ThirdRotation);
-                        thirdPoint = point;
-                        fourthPoint = PointHelper.GetRotatedPoint(point, center, configuration.FourthRotation - configuration.ThirdRotation);
-                        break;
-                    case 4:
-                        _ = configuration.FourthRotation;
-                        firstPoint = PointHelper.GetRotatedPoint(point, center, configuration.FirstRotation - configuration.FourthRotation);
-                        secondPoint = PointHelper.GetRotatedPoint(point, center, configuration.SecondRotation - configuration.FourthRotation);
-                        thirdPoint = PointHelper.GetRotatedPoint(point, center, configuration.ThirdRotation - configuration.FourthRotation);
-                        fourthPoint = point;
-                        break;
-                    default:
-                        break;
-                }
+                baseRotation = 0.0;
+                return (UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
             }
-            return Tuple.Create(firstPoint, secondPoint, thirdPoint, fourthPoint);
+            baseRotation = rotations[current];
+            return (TurnFromCurrent(0), TurnFromCurrent(1), TurnFromCurrent(2), TurnFromCurrent(3));
+
+            UnitPoint Turn(double angle)
+            {
+                return PointHelper.GetRotatedPoint(point, center, angle);
+            }
+
+            UnitPoint TurnFromCurrent(int index)
+            {
+                return index == current ? point : Turn(rotations[index] - rotations[current]);
+            }
         }
 
     }
