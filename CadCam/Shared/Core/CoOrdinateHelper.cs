@@ -63,7 +63,6 @@ namespace SteelsFab.CadCam.Shared.Core
             if (!(value - 0.4000000059604645 < 0.4000000059604645))
             {
                 value -= 0.4000000059604645;
-                ResetCache();
             }
         }
 
@@ -88,7 +87,6 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = GetViewRectangle();
             _ = (100.0 / zoomingFactorInPercentage) - value;
             value = 100.0 / zoomingFactorInPercentage;
-            ResetCache();
         }
 
         public void ZoomBy(double double2)
@@ -102,10 +100,6 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 value = 15.0;
             }
-        }
-
-        private static void ResetCache()
-        {
         }
 
         public void ZoomNormal()
