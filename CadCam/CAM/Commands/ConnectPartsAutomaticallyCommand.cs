@@ -71,17 +71,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<List<CAMShapeTool>> groups = [];
             for (int i = 0; i < camShapes.Count; i++)
             {
-                CAMShapeTool cAMShapeTool = camShapes[i];
-                for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
+                CAMShapeTool outerPart = camShapes[i];
+                for (int j = 0; j < outerPart.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
                 {
-                    CloseShapeTool closeShapeTool_ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                    List<CAMShapeTool> list = Method3(closeShapeTool_, camShapes);
-                    if (list.Count > 0)
+                    CloseShapeTool innerContour = outerPart.CAMShapeParam.ClosedShapeInnerObjects[j];
+                    List<CAMShapeTool> nested = FindPartsInside(innerContour, camShapes);
+                    if (nested.Count > 0)
                     {
-                        groups.Add(list);
-                        list.ForEach(camShape =>
+                        groups.Add(nested);
+                        nested.ForEach(part =>
                         {
-                            _ = camShapes.Remove(camShape);
+                            _ = camShapes.Remove(part);
                         });
                     }
                 }
@@ -93,71 +93,71 @@ namespace SteelsFab.CadCam.CAM.Commands
             return groups;
         }
 
-        private static List<CAMShapeTool> Method3(CloseShapeTool closeShape, List<CAMShapeTool> camShapes)
+        private static List<CAMShapeTool> FindPartsInside(CloseShapeTool closeShape, List<CAMShapeTool> camShapes)
         {
-            List<CAMShapeTool> list =
+            List<CAMShapeTool> inside =
             [
                 .. camShapes.Where(shape => shape.CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints is [var point, ..] &&
                     closeShape.IsPointInside(point)),
             ];
-            for (int num = 0; num < list.Count; num++)
+            for (int i = 0; i < inside.Count; i++)
             {
-                UnitPoint unitPoint = list[num].CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints.First();
-                if (list.Skip(num + 1).Any(camShape => camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint)))
+                UnitPoint point = inside[i].CAMShapeParam.RequireClosedShapeOuterLayer().PolylinePoints.First();
+                if (inside.Skip(i + 1).Any(other => other.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(point)))
                 {
-                    list.RemoveAt(num);
-                    num--;
+                    inside.RemoveAt(i);
+                    i--;
                 }
             }
-            return list;
+            return inside;
         }
 
-        private static void Method4(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, List<IDrawObject>? firstDrawObjects, out List<IDrawObject> secondDrawObjects, out List<IDrawObject> thirdDrawObjects)
+        private static void CollectConnectionEdges(CloseShapeTool firstContour, CloseShapeTool secondContour, List<IDrawObject>? collectedEdges, out List<IDrawObject> firstEdges, out List<IDrawObject> secondEdges)
         {
-            if (firstDrawObjects != null && firstDrawObjects.Count != 0)
+            if (collectedEdges != null && collectedEdges.Count != 0)
             {
-                RectangleF rectangleF = RectangleF.Union(RectangleHelper.GetBoundingRectangle(firstDrawObjects), secondCloseShape.GetBoundingRect());
-                foreach (IDrawObject drawingObject in firstCloseShape.CloseShapeParam.DrawingObjects)
+                RectangleF area = RectangleF.Union(RectangleHelper.GetBoundingRectangle(collectedEdges), secondContour.GetBoundingRect());
+                foreach (IDrawObject edge in firstContour.CloseShapeParam.DrawingObjects)
                 {
-                    RectangleF boundingRect = drawingObject.GetBoundingRect();
-                    if (boundingRect.Width == 0.0)
+                    RectangleF edgeBounds = edge.GetBoundingRect();
+                    if (edgeBounds.Width == 0.0)
                     {
-                        boundingRect.Width = 0.1;
+                        edgeBounds.Width = 0.1;
                     }
-                    if (boundingRect.Height == 0.0)
+                    if (edgeBounds.Height == 0.0)
                     {
-                        boundingRect.Height = 0.1;
+                        edgeBounds.Height = 0.1;
                     }
-                    if ((rectangleF.IntersectsWith(boundingRect) || rectangleF.Contains(boundingRect)) && !firstDrawObjects.Contains(drawingObject))
+                    if ((area.IntersectsWith(edgeBounds) || area.Contains(edgeBounds)) && !collectedEdges.Contains(edge))
                     {
-                        firstDrawObjects.Add(drawingObject);
+                        collectedEdges.Add(edge);
                     }
                 }
             }
             else
             {
-                firstDrawObjects = [.. firstCloseShape.CloseShapeParam.DrawingObjects];
+                collectedEdges = [.. firstContour.CloseShapeParam.DrawingObjects];
             }
-            secondDrawObjects = [.. firstDrawObjects];
-            thirdDrawObjects = [.. secondCloseShape.CloseShapeParam.DrawingObjects];
+            firstEdges = [.. collectedEdges];
+            secondEdges = [.. secondContour.CloseShapeParam.DrawingObjects];
         }
 
-        private List<CAMShapeTool> Method5(List<CAMShapeTool> camShapes)
+        private List<CAMShapeTool> OrderByClearPath(List<CAMShapeTool> camShapes)
         {
-            List<CAMShapeTool> list = [camShapes[0]];
+            List<CAMShapeTool> ordered = [camShapes[0]];
             camShapes.RemoveAt(0);
             double lineOffset = LineOffset;
             while (camShapes.Count > 0)
             {
-                CAMShapeTool cAMShapeTool = list.Last();
-                UnitPoint centerOfGravityPoint = cAMShapeTool.CenterOfGravityPoint;
-                CAMShapeTool? cAMShapeTool2 = null;
+                CAMShapeTool current = ordered.Last();
+                UnitPoint from = current.CenterOfGravityPoint;
+                CAMShapeTool? next = null;
                 for (int i = 0; i < camShapes.Count; i++)
                 {
-                    CAMShapeTool cAMShapeTool3 = camShapes[i];
-                    UnitPoint centerOfGravityPoint2 = cAMShapeTool3.CenterOfGravityPoint;
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(centerOfGravityPoint, centerOfGravityPoint2));
-                    RectangleF boundingRect = drawObject.GetBoundingRect();
+                    CAMShapeTool candidate = camShapes[i];
+                    UnitPoint to = candidate.CenterOfGravityPoint;
+                    IDrawObject centerLine = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(from, to));
+                    RectangleF boundingRect = centerLine.GetBoundingRect();
                     if (boundingRect.Width == 0.0)
                     {
                         boundingRect.Width = 0.1;
@@ -166,84 +166,84 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         boundingRect.Height = 0.1;
                     }
-                    bool flag = false;
-                    IReadOnlyList<LineTool> connectingLinesFromPoints = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset);
+                    bool blocked = false;
+                    IReadOnlyList<LineTool> guideLines = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(from, to, lineOffset);
                     double distanceBetweenShapes = CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes;
-                    IReadOnlyList<LineTool> connectingLinesFromPoints2 = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset + (distanceBetweenShapes * 2.0));
+                    IReadOnlyList<LineTool> clearanceLines = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(from, to, lineOffset + (distanceBetweenShapes * 2.0));
                     for (int j = 0; j < camShapes.Count; j++)
                     {
-                        CAMShapeTool cAMShapeTool4 = camShapes[j];
-                        if (cAMShapeTool3 == cAMShapeTool4 || cAMShapeTool == cAMShapeTool4)
+                        CAMShapeTool other = camShapes[j];
+                        if (candidate == other || current == other)
                         {
                             continue;
                         }
-                        List<IDrawObject> drawingObjects = cAMShapeTool4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                        for (int k = 0; k < drawingObjects.Count; k++)
+                        List<IDrawObject> edges = other.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
+                        for (int k = 0; k < edges.Count; k++)
                         {
-                            IDrawObject firstDrawObject = drawingObjects[k];
-                            RectangleF boundingRect2 = firstDrawObject.GetBoundingRect();
-                            if (boundingRect2.Width == 0.0)
+                            IDrawObject edge = edges[k];
+                            RectangleF edgeBounds = edge.GetBoundingRect();
+                            if (edgeBounds.Width == 0.0)
                             {
-                                boundingRect2.Width = 0.1;
+                                edgeBounds.Width = 0.1;
                             }
-                            if (boundingRect2.Height == 0.0)
+                            if (edgeBounds.Height == 0.0)
                             {
-                                boundingRect2.Height = 0.1;
+                                edgeBounds.Height = 0.1;
                             }
-                            if (IntersectionHelper.CheckIntersection(firstDrawObject, connectingLinesFromPoints[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
-                                || IntersectionHelper.CheckIntersection(firstDrawObject, connectingLinesFromPoints[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
-                                || IntersectionHelper.CheckIntersection(firstDrawObject, connectingLinesFromPoints2[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
-                                || IntersectionHelper.CheckIntersection(firstDrawObject, connectingLinesFromPoints2[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection })
+                            if (IntersectionHelper.CheckIntersection(edge, guideLines[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(edge, guideLines[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(edge, clearanceLines[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(edge, clearanceLines[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection })
                             {
-                                flag = true;
+                                blocked = true;
                                 break;
                             }
                         }
-                        if (flag)
+                        if (blocked)
                         {
                             break;
                         }
                     }
-                    if (!flag)
+                    if (!blocked)
                     {
-                        cAMShapeTool2 = cAMShapeTool3;
+                        next = candidate;
                         break;
                     }
                 }
-                if (cAMShapeTool2 == null)
+                if (next == null)
                 {
-                    list.Add(camShapes[0]);
+                    ordered.Add(camShapes[0]);
                     camShapes.RemoveAt(0);
                 }
                 else
                 {
-                    list.Add(cAMShapeTool2);
-                    _ = camShapes.Remove(cAMShapeTool2);
+                    ordered.Add(next);
+                    _ = camShapes.Remove(next);
                 }
             }
-            return list;
+            return ordered;
         }
 
-        private static bool Method7(CAMShapeTool camShape, List<CloseShapeTool> firstCloseShapes, List<CloseShapeTool> secondCloseShapes, List<CloseShapeTool> thirdCloseShapes, List<IDrawObject> drawObjects, bool bool_3)
+        private static bool ReplaceShapeContents(CAMShapeTool camShape, List<CloseShapeTool> innerContours, List<CloseShapeTool> openShapes, List<CloseShapeTool> markingShapes, List<IDrawObject> commonCutObjects, bool clearSources)
         {
-            List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            if (closeShapes != null && closeShapes.Count != 0)
+            List<CloseShapeTool> contours = ConnectPartCommandHelper.GetCloseShapes(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
+            if (contours != null && contours.Count != 0)
             {
                 camShape.CAMShapeParam.ClosedShapeInnerObjects.Clear();
                 camShape.CAMShapeParam.OpenShapes.Clear();
                 camShape.CAMShapeParam.MarkingShapes.Clear();
                 camShape.CAMShapeParam.CommonCutObjects.Clear();
-                camShape.CAMShapeParam.ClosedShapeOuterLayer = closeShapes[0];
-                camShape.CAMShapeParam.ClosedShapeInnerObjects.AddRange([.. firstCloseShapes]);
-                camShape.CAMShapeParam.OpenShapes.AddRange(secondCloseShapes);
-                camShape.CAMShapeParam.MarkingShapes.AddRange(thirdCloseShapes);
-                camShape.CAMShapeParam.CommonCutObjects.AddRange(drawObjects);
-                if (bool_3)
+                camShape.CAMShapeParam.ClosedShapeOuterLayer = contours[0];
+                camShape.CAMShapeParam.ClosedShapeInnerObjects.AddRange([.. innerContours]);
+                camShape.CAMShapeParam.OpenShapes.AddRange(openShapes);
+                camShape.CAMShapeParam.MarkingShapes.AddRange(markingShapes);
+                camShape.CAMShapeParam.CommonCutObjects.AddRange(commonCutObjects);
+                if (clearSources)
                 {
-                    firstCloseShapes.Clear();
-                    secondCloseShapes.Clear();
-                    thirdCloseShapes.Clear();
-                    drawObjects.Clear();
+                    innerContours.Clear();
+                    openShapes.Clear();
+                    markingShapes.Clear();
+                    commonCutObjects.Clear();
                 }
                 camShape.InvalidateOverlayGeometry();
                 return true;
@@ -251,175 +251,175 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static List<IDrawObject> Method8(CAMShapeTool camShape, List<LineTool> lines, UnitPoint boundingBoxCenter)
+        private static List<IDrawObject> GetRemainingEdges(CAMShapeTool camShape, List<LineTool> guides, UnitPoint boundingBoxCenter)
         {
-            List<IDrawObject> drawObjects = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list = [.. drawObjects.Where(idrawObject_0 => lines.Any(line => line.FamilyId == idrawObject_0.FamilyId))];
-            List<int> source = [.. from idrawObject_0 in list
-                                select drawObjects.IndexOf(idrawObject_0) into int_0
-                                orderby int_0
-                                select int_0];
-            if (source.Count == 0)
+            List<IDrawObject> edges = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
+            List<IDrawObject> guideEdges = [.. edges.Where(edge => guides.Any(line => line.FamilyId == edge.FamilyId))];
+            List<int> guideIndexes = [.. from edge in guideEdges
+                                select edges.IndexOf(edge) into index
+                                orderby index
+                                select index];
+            if (guideIndexes.Count == 0)
             {
-                return [.. drawObjects];
+                return [.. edges];
             }
-            List<IDrawObject> collection = [.. drawObjects.Take(source[0])];
-            List<IDrawObject> otherDrawObjects = [.. drawObjects.Skip(source[^1] + 1)];
-            otherDrawObjects.AddRange(collection);
-            List<IDrawObject> thirdDrawObjects = [.. drawObjects];
-            otherDrawObjects.ForEach(idrawObject_0 =>
+            List<IDrawObject> beforeGuides = [.. edges.Take(guideIndexes[0])];
+            List<IDrawObject> outside = [.. edges.Skip(guideIndexes[^1] + 1)];
+            outside.AddRange(beforeGuides);
+            List<IDrawObject> between = [.. edges];
+            outside.ForEach(edge =>
             {
-                _ = thirdDrawObjects.Remove(idrawObject_0);
+                _ = between.Remove(edge);
             });
-            list.ForEach(idrawObject_0 =>
+            guideEdges.ForEach(edge =>
             {
-                _ = thirdDrawObjects.Remove(idrawObject_0);
+                _ = between.Remove(edge);
             });
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(otherDrawObjects);
-            UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            return unitPoint.IsConnected(boundingBoxCenter) ? otherDrawObjects : thirdDrawObjects;
+            RectangleF outsideBounds = RectangleHelper.GetBoundingRectangle(outside);
+            UnitPoint outsideCenter = RectangleHelper.RectangleCenterPoint(outsideBounds);
+            return outsideCenter.IsConnected(boundingBoxCenter) ? outside : between;
         }
 
-        private void ConnectGroup(List<CAMShapeTool> list_2, NestingTaskContext taskContext)
+        private void ConnectGroup(List<CAMShapeTool> parts, NestingTaskContext taskContext)
         {
-            if (list_2.Count < 2 || CurrentCanvas is not CamCanvas wPFCamCanvas)
+            if (parts.Count < 2 || CurrentCanvas is not CamCanvas canvas)
             {
                 return;
             }
-            CAMShapeTool? cAMShapeTool = null;
+            CAMShapeTool? connectedShape = null;
             List<ConnectedGroup> completed = [];
-            List<CAMShapeTool> camShapes = [];
+            List<CAMShapeTool> groupParts = [];
             List<LineTool> guides = [];
-            int count = list_2.Count;
-            double projectionLength = wPFCamCanvas.ConfigurationSettings.SheetWidth;
-            List<IDrawObject>? firstDrawObjects = null;
-            list_2 = Method5(list_2);
-            List<CloseShapeTool> firstCloseShapes = [];
-            List<CloseShapeTool> secondCloseShapes = [];
-            List<CloseShapeTool> thirdCloseShapes = [];
-            List<IDrawObject> drawObjects = [];
-            Dictionary<string, UndoRedoPartConnectionData>? dictionary = null;
-            HashSet<int> hashSet = [];
-            for (int i = 0; i < list_2.Count - 1; i++)
+            int count = parts.Count;
+            double projectionLength = canvas.ConfigurationSettings.SheetWidth;
+            List<IDrawObject>? collectedEdges = null;
+            parts = OrderByClearPath(parts);
+            List<CloseShapeTool> innerContours = [];
+            List<CloseShapeTool> openShapes = [];
+            List<CloseShapeTool> markingShapes = [];
+            List<IDrawObject> commonCutObjects = [];
+            Dictionary<string, UndoRedoPartConnectionData>? snapshot = null;
+            HashSet<int> usedGroupIds = [];
+            for (int i = 0; i < parts.Count - 1; i++)
             {
                 taskContext.CancellationToken.ThrowIfCancellationRequested();
-                CAMShapeTool cAMShapeTool2 = list_2[i];
-                CAMShapeTool cAMShapeTool3 = list_2[i + 1];
-                if (!hashSet.Contains(cAMShapeTool3.CommoncutGroupId) && !ConnectPartCommandHelper.IsSameCommonCutGroupId(cAMShapeTool2, cAMShapeTool3))
+                CAMShapeTool first = parts[i];
+                CAMShapeTool second = parts[i + 1];
+                if (!usedGroupIds.Contains(second.CommoncutGroupId) && !ConnectPartCommandHelper.IsSameCommonCutGroupId(first, second))
                 {
-                    if (camShapes.Count == 0)
+                    if (groupParts.Count == 0)
                     {
-                        camShapes.Add(list_2[i]);
-                        firstCloseShapes.Clear();
-                        secondCloseShapes.Clear();
-                        thirdCloseShapes.Clear();
-                        drawObjects.Clear();
-                        firstDrawObjects = null;
-                        firstCloseShapes.AddRange(cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
-                        secondCloseShapes.AddRange(cAMShapeTool2.CAMShapeParam.OpenShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
-                        thirdCloseShapes.AddRange(cAMShapeTool2.CAMShapeParam.MarkingShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
-                        drawObjects.AddRange(cAMShapeTool2.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
+                        groupParts.Add(parts[i]);
+                        innerContours.Clear();
+                        openShapes.Clear();
+                        markingShapes.Clear();
+                        commonCutObjects.Clear();
+                        collectedEdges = null;
+                        innerContours.AddRange(first.CAMShapeParam.ClosedShapeInnerObjects.Select(contour => (CloseShapeTool)contour.Clone()));
+                        openShapes.AddRange(first.CAMShapeParam.OpenShapes.Select(contour => (CloseShapeTool)contour.Clone()));
+                        markingShapes.AddRange(first.CAMShapeParam.MarkingShapes.Select(contour => (CloseShapeTool)contour.Clone()));
+                        commonCutObjects.AddRange(first.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
                     }
-                    CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    Method4(closedShapeOuterLayer, closedShapeOuterLayer2, firstDrawObjects, out List<IDrawObject> firstEdges, out List<IDrawObject> secondEdges);
+                    CloseShapeTool firstContour = first.CAMShapeParam.RequireClosedShapeOuterLayer();
+                    CloseShapeTool secondContour = second.CAMShapeParam.RequireClosedShapeOuterLayer();
+                    CollectConnectionEdges(firstContour, secondContour, collectedEdges, out List<IDrawObject> firstEdges, out List<IDrawObject> secondEdges);
                     (CAMShapeTool Shape, LineTool First, LineTool Second)? candidate =
-                        FindConnectionCandidate(wPFCamCanvas, cAMShapeTool2, cAMShapeTool3, firstEdges, secondEdges, camShapes, projectionLength);
-                    CAMShapeTool? camShape = candidate is { } attempt
-                        ? IConnectionStrategy.CreateValidShape(cAMShapeTool2, cAMShapeTool3, attempt.Shape)
+                        FindConnectionCandidate(canvas, first, second, firstEdges, secondEdges, groupParts, projectionLength);
+                    CAMShapeTool? merged = candidate is { } attempt
+                        ? IConnectionStrategy.CreateValidShape(first, second, attempt.Shape)
                         : null;
-                    if (candidate is { } connection && camShape != null)
+                    if (candidate is { } connection && merged != null)
                     {
-                        firstCloseShapes.AddRange(cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects.Select(shape => (CloseShapeTool)shape.Clone()));
-                        secondCloseShapes.AddRange(cAMShapeTool3.CAMShapeParam.OpenShapes.Select(shape => (CloseShapeTool)shape.Clone()));
-                        thirdCloseShapes.AddRange(cAMShapeTool3.CAMShapeParam.MarkingShapes.Select(shape => (CloseShapeTool)shape.Clone()));
-                        drawObjects.AddRange(cAMShapeTool3.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
+                        innerContours.AddRange(second.CAMShapeParam.ClosedShapeInnerObjects.Select(shape => (CloseShapeTool)shape.Clone()));
+                        openShapes.AddRange(second.CAMShapeParam.OpenShapes.Select(shape => (CloseShapeTool)shape.Clone()));
+                        markingShapes.AddRange(second.CAMShapeParam.MarkingShapes.Select(shape => (CloseShapeTool)shape.Clone()));
+                        commonCutObjects.AddRange(second.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
 
-                        ConnectPartCommandHelper.SetOuterCloseShapeDirection(ref camShape);
-                        cAMShapeTool = camShape;
-                        List<LineTool> lines = [connection.First, connection.Second];
-                        guides.AddRange(lines);
-                        if (cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                        ConnectPartCommandHelper.SetOuterCloseShapeDirection(ref merged);
+                        connectedShape = merged;
+                        List<LineTool> connectionLines = [connection.First, connection.Second];
+                        guides.AddRange(connectionLines);
+                        if (first.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            _ = hashSet.Add(cAMShapeTool2.CommoncutGroupId);
+                            _ = usedGroupIds.Add(first.CommoncutGroupId);
                         }
-                        if (cAMShapeTool3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                        if (second.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            _ = hashSet.Add(cAMShapeTool3.CommoncutGroupId);
+                            _ = usedGroupIds.Add(second.CommoncutGroupId);
                         }
-                        if (cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                        if (first.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            dictionary ??= [];
-                            CaptureCommonCutGroup(wPFCamCanvas, cAMShapeTool2, dictionary);
+                            snapshot ??= [];
+                            CaptureCommonCutGroup(canvas, first, snapshot);
                         }
-                        if (cAMShapeTool3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
+                        if (second.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                         {
-                            dictionary ??= [];
-                            CaptureCommonCutGroup(wPFCamCanvas, cAMShapeTool3, dictionary);
+                            snapshot ??= [];
+                            CaptureCommonCutGroup(canvas, second, snapshot);
                         }
-                        camShape.CommoncutGroupId = (cAMShapeTool2.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? cAMShapeTool2.CommoncutGroupId : cAMShapeTool3.CommoncutGroupId;
-                        if (camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && hashSet.Contains(camShape.CommoncutGroupId))
+                        merged.CommoncutGroupId = (first.CommoncutGroupId > CommonConstants.DefaultCommonCutGroupId) ? first.CommoncutGroupId : second.CommoncutGroupId;
+                        if (merged.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && usedGroupIds.Contains(merged.CommoncutGroupId))
                         {
-                            Dictionary<string, UndoRedoPartConnectionData>? dictionary2 = completed.Select(group => group.CommonCutSnapshot)
-                                .FirstOrDefault(snapshot => snapshot != null && snapshot.Values.Any(entry => entry.CommonCutGroupId == camShape.CommoncutGroupId));
-                            if (!dictionary2.IsNullOrEmpty())
+                            Dictionary<string, UndoRedoPartConnectionData>? earlierSnapshot = completed.Select(group => group.CommonCutSnapshot)
+                                .FirstOrDefault(snapshot => snapshot != null && snapshot.Values.Any(entry => entry.CommonCutGroupId == merged.CommoncutGroupId));
+                            if (!earlierSnapshot.IsNullOrEmpty())
                             {
-                                IEnumerable<int> ienumerable_0 = from keyValuePair_0 in dictionary2
-                                                                 select keyValuePair_0.Value into undoRedoPartConnectionData_0
-                                                                 select undoRedoPartConnectionData_0.CommonCutGroupId into num4
-                                                                 where num4 != CommonConstants.DefaultCommonCutGroupId
-                                                                 select num4;
-                                if (!ienumerable_0.IsNullOrEmpty())
+                                IEnumerable<int> earlierGroupIds = from pair in earlierSnapshot
+                                                                   select pair.Value into data
+                                                                   select data.CommonCutGroupId into id
+                                                                   where id != CommonConstants.DefaultCommonCutGroupId
+                                                                   select id;
+                                if (!earlierGroupIds.IsNullOrEmpty())
                                 {
-                                    ienumerable_0 = ienumerable_0.Distinct();
-                                    CAMShapeTool? cAMShapeTool5 = completed.Select(group => group.Shape).FirstOrDefault(shape => ienumerable_0.Contains(shape.CommoncutGroupId));
-                                    if (cAMShapeTool5 != null)
+                                    earlierGroupIds = earlierGroupIds.Distinct();
+                                    CAMShapeTool? earlierShape = completed.Select(group => group.Shape).FirstOrDefault(shape => earlierGroupIds.Contains(shape.CommoncutGroupId));
+                                    if (earlierShape != null)
                                     {
-                                        camShape.CommoncutGroupId = cAMShapeTool5.CommoncutGroupId;
+                                        merged.CommoncutGroupId = earlierShape.CommoncutGroupId;
                                     }
                                 }
                             }
                         }
-                        list_2.RemoveRange(i, 2);
-                        if (list_2.Count > i)
+                        parts.RemoveRange(i, 2);
+                        if (parts.Count > i)
                         {
-                            list_2.Insert(i, camShape);
+                            parts.Insert(i, merged);
                         }
                         else
                         {
-                            list_2.Add(camShape);
+                            parts.Add(merged);
                         }
                         i--;
-                        camShapes.Add(cAMShapeTool3);
-                        firstDrawObjects = Method8(camShape, lines, cAMShapeTool3.BoundingBoxCenter);
+                        groupParts.Add(second);
+                        collectedEdges = GetRemainingEdges(merged, connectionLines, second.BoundingBoxCenter);
                     }
                     else
                     {
-                        if (cAMShapeTool != null)
+                        if (connectedShape != null)
                         {
-                            _ = Method7(cAMShapeTool2, firstCloseShapes, secondCloseShapes, thirdCloseShapes, drawObjects, bool_3: true);
-                            completed.Add(new ConnectedGroup(cAMShapeTool, [.. camShapes], [.. guides], dictionary));
-                            dictionary = null;
+                            _ = ReplaceShapeContents(first, innerContours, openShapes, markingShapes, commonCutObjects, clearSources: true);
+                            completed.Add(new ConnectedGroup(connectedShape, [.. groupParts], [.. guides], snapshot));
+                            snapshot = null;
                         }
-                        camShapes.Clear();
+                        groupParts.Clear();
                         guides.Clear();
-                        cAMShapeTool = null;
-                        firstDrawObjects = null;
+                        connectedShape = null;
+                        collectedEdges = null;
                     }
-                    taskContext.ReportProgress((count - list_2.Count) / (double)count * 100.0, string.Empty, string.Empty);
+                    taskContext.ReportProgress((count - parts.Count) / (double)count * 100.0, string.Empty, string.Empty);
                 }
-                else if (cAMShapeTool != null)
+                else if (connectedShape != null)
                 {
-                    completed.Add(new ConnectedGroup(cAMShapeTool, [.. camShapes], [.. guides], dictionary));
-                    dictionary = null;
-                    camShapes.Clear();
+                    completed.Add(new ConnectedGroup(connectedShape, [.. groupParts], [.. guides], snapshot));
+                    snapshot = null;
+                    groupParts.Clear();
                     guides.Clear();
-                    cAMShapeTool = null;
+                    connectedShape = null;
                 }
             }
-            if (camShapes.Count > 0 && cAMShapeTool != null)
+            if (groupParts.Count > 0 && connectedShape != null)
             {
-                completed.Add(new ConnectedGroup(cAMShapeTool, camShapes, guides, dictionary));
+                completed.Add(new ConnectedGroup(connectedShape, groupParts, guides, snapshot));
             }
 
             taskContext.CancellationToken.ThrowIfCancellationRequested();
@@ -427,19 +427,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (CAMShapeTool part in group.Parts)
                 {
-                    ConnectPartCommandHelper.DeleteFromCanvas(wPFCamCanvas, part);
-                    wPFCamCanvas.ToolPath.DeleteAllLeadsOfCamShape(part);
+                    ConnectPartCommandHelper.DeleteFromCanvas(canvas, part);
+                    canvas.ToolPath.DeleteAllLeadsOfCamShape(part);
                 }
             }
             foreach (ConnectedGroup group in completed)
             {
-                ConnectPartCommandHelper.AddToCanavs(wPFCamCanvas, group.Shape);
-                if (group.CommonCutSnapshot is { } snapshot &&
+                ConnectPartCommandHelper.AddToCanavs(canvas, group.Shape);
+                if (group.CommonCutSnapshot is { } groupSnapshot &&
                     group.Parts.Any(part => part.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId))
                 {
-                    HashSet<int> groupIds = [.. snapshot.Values.Select(entry => entry.CommonCutGroupId)
+                    HashSet<int> groupIds = [.. groupSnapshot.Values.Select(entry => entry.CommonCutGroupId)
                         .Where(id => id != CommonConstants.DefaultCommonCutGroupId)];
-                    foreach (CAMShapeTool part in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>())
+                    foreach (CAMShapeTool part in canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>())
                     {
                         if (groupIds.Contains(part.CommoncutGroupId))
                         {
@@ -447,10 +447,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                     }
                 }
-                RegisterConnection(wPFCamCanvas, group.Shape, group.Parts, group.Guides, group.CommonCutSnapshot);
+                RegisterConnection(canvas, group.Shape, group.Parts, group.Guides, group.CommonCutSnapshot);
             }
-            wPFCamCanvas.DataModel.RemoveSelectedObjects();
-            CommonCanvas.Dispatcher.EnsureUIThread(wPFCamCanvas.DoInvalidate);
+            canvas.DataModel.RemoveSelectedObjects();
+            CommonCanvas.Dispatcher.EnsureUIThread(canvas.DoInvalidate);
         }
 
         private static List<IDrawObject> OrderByNearestConnection(List<IDrawObject> edges, List<IDrawObject> otherEdges, double projectionLength)
@@ -467,19 +467,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : double.PositiveInfinity;
         }
 
-        private static void CaptureCommonCutGroup(CamCanvas camCanvas, CAMShapeTool camShape, Dictionary<string, UndoRedoPartConnectionData> dictionary)
+        private static void CaptureCommonCutGroup(CamCanvas camCanvas, CAMShapeTool camShape, Dictionary<string, UndoRedoPartConnectionData> snapshot)
         {
-            IEnumerable<CAMShapeTool> enumerable = from cAMShapeTool in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                                   where cAMShapeTool.CommoncutGroupId == camShape.CommoncutGroupId
-                                                   select cAMShapeTool;
-            foreach (CAMShapeTool item in enumerable)
+            IEnumerable<CAMShapeTool> sameGroup = from part in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                                                  where part.CommoncutGroupId == camShape.CommoncutGroupId
+                                                  select part;
+            foreach (CAMShapeTool part in sameGroup)
             {
-                if (!dictionary.ContainsKey(item.UniqueID))
+                if (!snapshot.ContainsKey(part.UniqueID))
                 {
-                    dictionary[item.UniqueID] = new UndoRedoPartConnectionData
+                    snapshot[part.UniqueID] = new UndoRedoPartConnectionData
                     {
-                        Camshape = item,
-                        CommonCutGroupId = item.CommoncutGroupId
+                        Camshape = part,
+                        CommonCutGroupId = part.CommoncutGroupId
                     };
                 }
             }
@@ -525,9 +525,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             List<CAMShapeTool> obstacles = [.. canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()];
-            Method15(obstacles, firstShape);
-            Method15(obstacles, secondShape);
-            group.ForEach(part => Method15(obstacles, part));
+            RemoveFromObstacles(obstacles, firstShape);
+            RemoveFromObstacles(obstacles, secondShape);
+            group.ForEach(part => RemoveFromObstacles(obstacles, part));
             IReadOnlyList<LineTool> guideLines = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(from, to, LineOffset);
             foreach (CAMShapeTool obstacle in obstacles)
             {
@@ -565,36 +565,36 @@ namespace SteelsFab.CadCam.CAM.Commands
             return IsLineSelfIntersecting(edges, line);
         }
 
-        private static void Method15(List<CAMShapeTool> camShapes, CAMShapeTool camShape)
+        private static void RemoveFromObstacles(List<CAMShapeTool> obstacles, CAMShapeTool camShape)
         {
-            if (camShapes.Contains(camShape))
+            if (obstacles.Contains(camShape))
             {
-                _ = camShapes.Remove(camShape);
+                _ = obstacles.Remove(camShape);
             }
             else if (!camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
-                camShape.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes().ForEach(item =>
+                camShape.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes().ForEach(participant =>
                 {
-                    _ = camShapes.Remove(item);
+                    _ = obstacles.Remove(participant);
                 });
             }
         }
 
-        private static void RegisterConnection(CamCanvas canvas, CAMShapeTool shape, List<CAMShapeTool> camShapes, List<LineTool> guides, Dictionary<string, UndoRedoPartConnectionData>? commonCutSnapshot)
+        private static void RegisterConnection(CamCanvas canvas, CAMShapeTool shape, List<CAMShapeTool> parts, List<LineTool> guides, Dictionary<string, UndoRedoPartConnectionData>? commonCutSnapshot)
         {
             string fileName = (string)(shape.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
             _ = new CCAImportExport().Save([shape], fileName);
-            List<LineTool> collection = [];
-            List<CAMShapeTool> list = [];
-            foreach (CAMShapeTool item in camShapes)
+            List<LineTool> partLines = [];
+            List<CAMShapeTool> realParts = [];
+            foreach (CAMShapeTool part in parts)
             {
-                list.AddRange(ConnectPartCommandHelper.GetRealParts(canvas, item, ref collection));
+                realParts.AddRange(ConnectPartCommandHelper.GetRealParts(canvas, part, ref partLines));
             }
-            List<LineTool> lines = [.. collection, .. guides];
-            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPartConnectionAutomatically(camShapes, shape, commonCutSnapshot));
+            List<LineTool> allLines = [.. partLines, .. guides];
+            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPartConnectionAutomatically(parts, shape, commonCutSnapshot));
             shape.IsSelected = false;
-            CAMShapeTool camShape = (CAMShapeTool)shape.Clone();
-            ConnectedPartInfo connectedPart = PartPanelHelper.CreateConnectedPart(camShape, list, lines, canvas);
+            CAMShapeTool clone = (CAMShapeTool)shape.Clone();
+            ConnectedPartInfo connectedPart = PartPanelHelper.CreateConnectedPart(clone, realParts, allLines, canvas);
             connectedPart.NestedParts = 1;
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -727,7 +727,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static (UnitPoint First, UnitPoint Second)? FindLineConnectionPoints(LineTool first, LineTool second, double projectionLength)
         {
-            if (Method18(first, second, out UnitPoint firstContact, out UnitPoint secondContact))
+            if (FindLineContactPoints(first, second, out UnitPoint firstContact, out UnitPoint secondContact))
             {
                 return (firstContact, secondContact);
             }
@@ -752,81 +752,81 @@ namespace SteelsFab.CadCam.CAM.Commands
             return firstMidpoint.IsNullOrEmpty() || secondPoint.IsNullOrEmpty() ? null : (firstMidpoint, secondPoint);
         }
 
-        private static bool Method18(LineTool firstLine, LineTool secondLine, out UnitPoint firstUnitPoint, out UnitPoint secondUnitPoint)
+        private static bool FindLineContactPoints(LineTool firstLine, LineTool secondLine, out UnitPoint firstPoint, out UnitPoint secondPoint)
         {
-            UnitPoint unitPoint = Method20(firstLine, secondLine, bool_3: true);
-            if (!unitPoint.IsNullOrEmpty())
+            UnitPoint contact = FindPerpendicularContact(firstLine, secondLine, fromStart: true);
+            if (!contact.IsNullOrEmpty())
             {
-                firstUnitPoint = firstLine.LineParam.StartPoint;
-                secondUnitPoint = unitPoint;
+                firstPoint = firstLine.LineParam.StartPoint;
+                secondPoint = contact;
                 return true;
             }
-            unitPoint = Method20(firstLine, secondLine, bool_3: false);
-            if (!unitPoint.IsNullOrEmpty())
+            contact = FindPerpendicularContact(firstLine, secondLine, fromStart: false);
+            if (!contact.IsNullOrEmpty())
             {
-                firstUnitPoint = firstLine.LineParam.EndPoint;
-                secondUnitPoint = unitPoint;
+                firstPoint = firstLine.LineParam.EndPoint;
+                secondPoint = contact;
                 return true;
             }
-            unitPoint = Method20(secondLine, firstLine, bool_3: true);
-            if (!unitPoint.IsNullOrEmpty())
+            contact = FindPerpendicularContact(secondLine, firstLine, fromStart: true);
+            if (!contact.IsNullOrEmpty())
             {
-                firstUnitPoint = unitPoint;
-                secondUnitPoint = secondLine.LineParam.StartPoint;
+                firstPoint = contact;
+                secondPoint = secondLine.LineParam.StartPoint;
                 return true;
             }
-            unitPoint = Method20(secondLine, firstLine, bool_3: false);
-            if (!unitPoint.IsNullOrEmpty())
+            contact = FindPerpendicularContact(secondLine, firstLine, fromStart: false);
+            if (!contact.IsNullOrEmpty())
             {
-                firstUnitPoint = unitPoint;
-                secondUnitPoint = secondLine.LineParam.EndPoint;
+                firstPoint = contact;
+                secondPoint = secondLine.LineParam.EndPoint;
                 return true;
             }
-            double double_ = LineHelper.LineAngle(firstLine.LineParam.StartPoint, secondLine.LineParam.StartPoint);
-            if (Method19(firstLine.LineParam.Angle, secondLine.LineParam.Angle) && Method19(firstLine.LineParam.Angle, double_))
+            double startAngle = LineHelper.LineAngle(firstLine.LineParam.StartPoint, secondLine.LineParam.StartPoint);
+            if (IsSameDirection(firstLine.LineParam.Angle, secondLine.LineParam.Angle) && IsSameDirection(firstLine.LineParam.Angle, startAngle))
             {
-                firstUnitPoint = firstLine.LineParam.StartPoint;
-                secondUnitPoint = secondLine.LineParam.StartPoint;
-                double num = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
+                firstPoint = firstLine.LineParam.StartPoint;
+                secondPoint = secondLine.LineParam.StartPoint;
+                double shortest = PointHelper.Distance(firstPoint, secondPoint);
                 double distance = PointHelper.Distance(firstLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
-                if (distance < num)
+                if (distance < shortest)
                 {
-                    firstUnitPoint = firstLine.LineParam.StartPoint;
-                    secondUnitPoint = secondLine.LineParam.EndPoint;
-                    num = distance;
+                    firstPoint = firstLine.LineParam.StartPoint;
+                    secondPoint = secondLine.LineParam.EndPoint;
+                    shortest = distance;
                 }
                 distance = PointHelper.Distance(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint);
-                if (distance < num)
+                if (distance < shortest)
                 {
-                    firstUnitPoint = firstLine.LineParam.EndPoint;
-                    secondUnitPoint = secondLine.LineParam.StartPoint;
-                    num = distance;
+                    firstPoint = firstLine.LineParam.EndPoint;
+                    secondPoint = secondLine.LineParam.StartPoint;
+                    shortest = distance;
                 }
                 distance = PointHelper.Distance(firstLine.LineParam.EndPoint, secondLine.LineParam.EndPoint);
-                if (distance < num)
+                if (distance < shortest)
                 {
-                    firstUnitPoint = firstLine.LineParam.EndPoint;
-                    secondUnitPoint = secondLine.LineParam.EndPoint;
+                    firstPoint = firstLine.LineParam.EndPoint;
+                    secondPoint = secondLine.LineParam.EndPoint;
                 }
                 return true;
             }
-            firstUnitPoint = UnitPoint.Empty;
-            secondUnitPoint = UnitPoint.Empty;
+            firstPoint = UnitPoint.Empty;
+            secondPoint = UnitPoint.Empty;
             return false;
         }
 
-        private static bool Method19(double angle, double double_2)
+        private static bool IsSameDirection(double angle, double otherAngle)
         {
-            return (angle % 180.0).EqualsInPrecision(double_2 % 180.0, 0.1);
+            return (angle % 180.0).EqualsInPrecision(otherAngle % 180.0, 0.1);
         }
 
-        private static UnitPoint Method20(LineTool firstLine, LineTool secondLine, bool bool_3)
+        private static UnitPoint FindPerpendicularContact(LineTool firstLine, LineTool secondLine, bool fromStart)
         {
-            double num = ConversionHelper.DegressToRadians(firstLine.LineParam.Angle + 90.0);
-            double double_ = 1.0;
-            UnitPoint p = bool_3 ? firstLine.LineParam.StartPoint : firstLine.LineParam.EndPoint;
-            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, roundToWhole: false);
-            LineTool line = LineTool.GetLine(new LineParameter(p, p2));
+            double angle = ConversionHelper.DegressToRadians(firstLine.LineParam.Angle + 90.0);
+            double length = 1.0;
+            UnitPoint origin = fromStart ? firstLine.LineParam.StartPoint : firstLine.LineParam.EndPoint;
+            UnitPoint end = HitUtil.LineEndpointFloating(origin, angle, length, roundToWhole: false);
+            LineTool line = LineTool.GetLine(new LineParameter(origin, end));
             return LineHelper.FindApparentIntersectPoint(line, secondLine, bool0: true, bool1: false);
         }
 
@@ -837,8 +837,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static UnitPoint GetCirclePointToConnect(CircleParameter circleParam, UnitPoint referancePoint)
         {
-            double double_ = LineHelper.LineAngleR(circleParam.CenterPoint, referancePoint, 0.0);
-            return CircleHelper.PointOnCircle(circleParam.CenterPoint, circleParam.Radius, double_);
+            double angle = LineHelper.LineAngleR(circleParam.CenterPoint, referancePoint, 0.0);
+            return CircleHelper.PointOnCircle(circleParam.CenterPoint, circleParam.Radius, angle);
         }
 
         private static UnitPoint GetEllipsePointToConnect(EllipseParameter ellipseParam, UnitPoint referancePoint)
@@ -852,8 +852,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             double angle = LineHelper.LineAngle(arcParam.CenterPoint, referancePoint);
             if (arcParam.IsAngleOnArc(angle, 0.1))
             {
-                double double_ = ConversionHelper.DegressToRadians(angle);
-                return CircleHelper.PointOnCircle(arcParam.CenterPoint, arcParam.Radius, double_);
+                double radians = ConversionHelper.DegressToRadians(angle);
+                return CircleHelper.PointOnCircle(arcParam.CenterPoint, arcParam.Radius, radians);
             }
             return arcParam.ArcCenter;
         }
@@ -863,17 +863,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             double angle = LineHelper.LineAngle(curveParam.CenterPoint, referancePoint);
             if (curveParam.IsAngleOnCurve(angle, 0.1))
             {
-                double double_ = ConversionHelper.DegressToRadians(angle);
-                return CircleHelper.PointOnCircle(curveParam.CenterPoint, curveParam.Radius, double_);
+                double radians = ConversionHelper.DegressToRadians(angle);
+                return CircleHelper.PointOnCircle(curveParam.CenterPoint, curveParam.Radius, radians);
             }
             return curveParam.ArcCenter;
         }
 
         private static UnitPoint GetLinePointToConnect(LineParameter lineParam, UnitPoint referancePoint, double lineAngleR, double projectionLength)
         {
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, projectionLength, roundToWhole: false);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, -projectionLength, roundToWhole: false);
-            UnitPoint result = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, lineParam.StartPoint, lineParam.EndPoint);
+            UnitPoint forward = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, projectionLength, roundToWhole: false);
+            UnitPoint backward = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, -projectionLength, roundToWhole: false);
+            UnitPoint result = LineHelper.LinesIntersectPoint(forward, backward, lineParam.StartPoint, lineParam.EndPoint);
             return result.IsEmpty ? LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint) : result;
         }
 
@@ -885,26 +885,26 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : points.MinBy(point => PointHelper.Distance(point, referancePoint));
         }
 
-        private static UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, IDrawObject object2)
+        private static UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, IDrawObject target)
         {
-            UnitPoint[] samples = object2.GetPolylinePoints(isAllPoints: false);
+            UnitPoint[] samples = target.GetPolylinePoints(isAllPoints: false);
             List<UnitPoint> polylinePoints = polylinePram.PolylinePoints;
             if (polylinePoints.Count == 0 || samples.Length == 0)
             {
                 return UnitPoint.Null;
             }
             UnitPoint result = polylinePoints[0];
-            double num = PointHelper.Distance(result, samples[0]);
+            double shortest = PointHelper.Distance(result, samples[0]);
             for (int i = 0; i < polylinePoints.Count; i++)
             {
-                UnitPoint unitPoint = polylinePoints[i];
+                UnitPoint point = polylinePoints[i];
                 foreach (UnitPoint sample in samples)
                 {
-                    double distance = PointHelper.Distance(unitPoint, sample);
-                    if (distance < num)
+                    double distance = PointHelper.Distance(point, sample);
+                    if (distance < shortest)
                     {
-                        num = distance;
-                        result = unitPoint;
+                        shortest = distance;
+                        result = point;
                     }
                 }
             }
