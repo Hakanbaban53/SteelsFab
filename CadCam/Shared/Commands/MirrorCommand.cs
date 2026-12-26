@@ -150,6 +150,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         private void MirrorSelection(CommonEnums.EFlipType flipType)
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+            SelectWholeCommonCutGroups();
             List<CAMShapeTool> selectedShapes = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             Flip(selectedShapes, flipType);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -174,6 +175,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(from shape in CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
                                                             select shape.UniqueID, flipType);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+        }
+
+        // Mirroring only some parts of a common cut would pull them off their shared edges, so the whole group is mirrored.
+        private void SelectWholeCommonCutGroups()
+        {
+            HashSet<int> groupIds = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
+                .Select(camShape => camShape.CommoncutGroupId)
+                .Where(groupId => groupId != CommonConstants.DefaultCommonCutGroupId)];
+            foreach (CAMShapeTool member in CurrentCanvas.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>()
+                .Where(camShape => groupIds.Contains(camShape.CommoncutGroupId)).ToList())
+            {
+                CurrentCanvas.DataModel.AddObjectToSelectedList(member);
+            }
         }
 
         private void Flip(IEnumerable<CAMShapeTool> camShapes, CommonEnums.EFlipType eFlipType)

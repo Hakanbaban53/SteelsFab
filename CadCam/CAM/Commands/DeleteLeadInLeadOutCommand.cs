@@ -2,7 +2,6 @@ using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -158,9 +157,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 DeleteCommonCutLeads(camCanvas, toolPath, clickedLead.OriginalLeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, clickedParent, !clickedLead.IsLeadOutSelected, clickedLead.LeadPointIndex, indices);
             }
-            indices = [];
             for (int groupIndex = 0; groupIndex < sliceGroups.Count; groupIndex++)
             {
+                indices = [];
                 List<AutoOrderedCommonCutCloseShapeLeadPoint> sliceGroup = sliceGroups[groupIndex];
                 if (sliceGroup == null || sliceGroup.Count == 0)
                 {
@@ -182,10 +181,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     AutoOrderedCommonCutLeadPoint candidate = clone.AutoOrderedCommonCutLeadPoints[i];
                     if (candidate != null && clickedChild.IsOuterLead == candidate.IsOuterLead && ShapeHelper.SharesAnyFamily(clickedChild.OriginalDrawObject as CloseShapeTool, candidate.OriginalDrawObject as CloseShapeTool))
                     {
-                        (indices ?? throw new UnreachableException("indices has no value.")).Add(i);
+                        indices.Add(i);
                     }
                 }
-                if (indices != null && indices.Count != 0)
+                if (indices.Count != 0)
                 {
                     DeleteCommonCutLeads(camCanvas, toolPath, first, clone, !clickedLead.IsLeadOutSelected, firstIndex, indices);
                 }

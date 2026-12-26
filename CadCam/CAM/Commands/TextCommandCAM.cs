@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         drawObjects = CreateVectorText(location, textParam);
                         if (drawObjects.IsNullOrEmpty())
                         {
-                            return;
+                            continue;
                         }
                         drawObjects.ForEach(drawObject =>
                         {

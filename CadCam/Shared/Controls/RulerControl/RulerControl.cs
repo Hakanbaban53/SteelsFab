@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
             using DrawingContext.PushedState clip = context.PushGeometryClip(outline);
             Pen minorMark = new(brush, .6);
             Pen majorMark = new(Brushes.Gray, .6);
-            Typeface typeface = new(fontFamily, weight: FontWeight.Thin);
+            Typeface typeface = new(fontFamily);
             double extent = horizontal ? layout.Size.Width : layout.Size.Height;
             int divisions = layout.Major == 1 ? 1 : 10;
             double step = (double)layout.Major / divisions;

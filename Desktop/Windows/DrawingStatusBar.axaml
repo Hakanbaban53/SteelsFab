@@ -11,8 +11,8 @@
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
       <Setter Property="FontFamily" Value="Consolas" />
       <Setter Property="FontSize" Value="12" />
-      <Setter Property="MinWidth" Value="49" />
-      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="MinWidth" Value="34" />
+      <Setter Property="TextAlignment" Value="Left" />
     </Style>
     <Style Selector="TextBlock#lblOperationStatus">
       <Setter Property="Grid.Column" Value="2" />
@@ -135,9 +135,9 @@
       <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"
                   FlowDirection="LeftToRight">
         <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
-        <TextBlock Name="lblCanvasCordX" Text="0" Margin="3,0,7,0" Classes="coordinate" />
+        <TextBlock Name="lblCanvasCordX" Text="0" Margin="5,0,10,0" Classes="coordinate" />
         <TextBlock Text="Y" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
-        <TextBlock Name="lblCanvasCordY" Text="0" Margin="3,0,6,0" Classes="coordinate" />
+        <TextBlock Name="lblCanvasCordY" Text="0" Margin="5,0,6,0" Classes="coordinate" />
         <TextBlock Name="CanvasCoordinateUnit" Text="mm" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
       </StackPanel>
       <StackPanel Name="interactionModes" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">

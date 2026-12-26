@@ -22,11 +22,10 @@ namespace SteelsFab.CadCam.CAM.Reports
         private static readonly string[] HeaderKeys =
             ["Code", "Machine", "Material", "Thickness", "Length", "Width", "Quantity", "TotalWeight", "UnitPrice", "TotalPrice", "Date", "UserNote", "Block"];
 
-        // Column 12 is listed twice; kept so the written file does not change.
         private static readonly (uint Column, double Width)[] ColumnWidths =
         [
             (1, 5.0), (2, 17.28515625), (3, 17.28515625), (4, 17.28515625), (5, 12.0), (6, 11.5703125), (7, 11.0), (8, 10.28515625),
-            (9, 13.28515625), (10, 9.140625), (11, 17.5703125), (12, 25.28515625), (12, 25.28515625), (13, 12.0),
+            (9, 13.28515625), (10, 9.140625), (11, 17.5703125), (12, 25.28515625), (13, 12.0),
         ];
 
         internal static bool CreateSheetPlan(string path, IReadOnlyList<StockSheetInfo> entries,

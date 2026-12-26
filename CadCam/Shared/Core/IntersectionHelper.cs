@@ -25,11 +25,11 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject otherDrawObject = list[i];
-                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect = otherDrawObject.GetBoundingRect();
+                Graphics.Geometry.RectangleF boundingRect = otherDrawObject.GetBoundingRect();
                 for (int j = 0; j < otherDrawObjects.Count; j++)
                 {
                     IDrawObject thirdDrawObject = otherDrawObjects[j];
-                    SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect2 = thirdDrawObject.GetBoundingRect();
+                    Graphics.Geometry.RectangleF boundingRect2 = thirdDrawObject.GetBoundingRect();
                     if (RectangleHelper.IntersectsWithHavingZeroHeightOrWidth(boundingRect, boundingRect2) || boundingRect.IntersectsWith(boundingRect2) || boundingRect.ContainsIn4Precision(boundingRect2))
                     {
                         if (!thirdDrawObjects.Exists(drawObject3 => drawObject3 == otherDrawObject))
@@ -2663,8 +2663,8 @@ namespace SteelsFab.CadCam.Shared.Core
             List<double> roots;
             if (num10 >= 0.0)
             {
-                double num11 = SignOf(num9 + Math.Sqrt(num10)) * Math.Pow(Math.Abs(num9 + Math.Sqrt(num10)), 0.0);
-                double num12 = SignOf(num9 - Math.Sqrt(num10)) * Math.Pow(Math.Abs(num9 - Math.Sqrt(num10)), 0.0);
+                double num11 = SignOf(num9 + Math.Sqrt(num10)) * Math.Cbrt(Math.Abs(num9 + Math.Sqrt(num10)));
+                double num12 = SignOf(num9 - Math.Sqrt(num10)) * Math.Cbrt(Math.Abs(num9 - Math.Sqrt(num10)));
                 double item = ((0.0 - num5) / 3.0) + (num11 + num12);
                 double item2 = ((0.0 - num5) / 3.0) - ((num11 + num12) / 2.0);
                 double item3 = ((0.0 - num5) / 3.0) - ((num11 + num12) / 2.0);
@@ -2729,7 +2729,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
                 List<IDrawObject> list = [line, ellipse];
-                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
+                Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
             ArgumentNullException.ThrowIfNull(line);
@@ -2789,7 +2789,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
                 List<IDrawObject> list = [line, ellipse];
-                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
+                Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
             ArgumentNullException.ThrowIfNull(line);

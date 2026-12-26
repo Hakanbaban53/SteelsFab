@@ -277,7 +277,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             loop.ForEach(edge =>
                             {
-                                perimeter += CalculatePerimeter(current);
+                                perimeter += CalculatePerimeter(edge);
                             });
                             break;
                         }

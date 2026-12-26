@@ -741,8 +741,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     {
                         break;
                     }
-                    // A used inner lead stays in the list, so another inner contour can take it again.
-                    _ = AddImportedLead<InnerCloseShapeLeadPoint>(camCanvas, camShape, innerShape, innerLeads, CommonEnums.ERotationDirection.CCW, CommonEnums.EOperationMode.Cutting);
+                    if (AddImportedLead<InnerCloseShapeLeadPoint>(camCanvas, camShape, innerShape, innerLeads, CommonEnums.ERotationDirection.CCW, CommonEnums.EOperationMode.Cutting) is LeadPoint used)
+                    {
+                        _ = innerLeads.Remove(used);
+                    }
                 }
                 if (outerLeads.Count == 0)
                 {

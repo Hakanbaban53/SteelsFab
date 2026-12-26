@@ -483,10 +483,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             double startAngle = ellipse.EllipseParam.StartAngleR * (180.0 / Math.PI);
             double endAngle = ellipse.EllipseParam.EndAngleR * (180.0 / Math.PI);
             List<double> angles = [.. candidates.Select(point => EllipseHelper.GetAngleOnEllipse(ellipse.EllipseParam, point))];
-            bool extendEnd = Math.Abs(mouseAngle - startAngle) > Math.Abs(mouseAngle - endAngle);
-            double fixedAngle = extendEnd ? endAngle : startAngle;
-            double nearest = angles.Min(angle => Math.Abs(angle - fixedAngle));
-            double newAngle = angles.First(angle => Math.Abs(angle - fixedAngle).EqualsInPrecision4(nearest));
+            // The arc runs counterclockwise from start to end, and either may lie past the 0/360 seam.
+            static double Sweep(double from, double to)
+            {
+                return (((to - from) % 360.0) + 360.0) % 360.0;
+            }
+            static double Separation(double first, double second)
+            {
+                return Math.Min(Sweep(first, second), Sweep(second, first));
+            }
+            bool extendEnd = Separation(mouseAngle, startAngle) > Separation(mouseAngle, endAngle);
+            double newAngle = extendEnd
+                ? angles.MinBy(angle => Sweep(endAngle, angle))
+                : angles.MinBy(angle => Sweep(angle, startAngle));
             if (extendEnd)
             {
                 ellipse.EllipseParam.EndAngleR = newAngle * (Math.PI / 180.0);

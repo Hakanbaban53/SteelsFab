@@ -118,20 +118,18 @@ internal class ShapeJoiner
         {
             return groups;
         }
+        // A chain can continue in any later group, not only in the next one.
         for (int i = 0; i < groups.Count; i++)
         {
-            int nextIndex = ShapeHelper.GetNextIndex(i, groups.Count);
-            if (i == nextIndex)
-            {
-                continue;
-            }
             List<IDrawObject> current = groups[i];
-            List<IDrawObject> next = groups[nextIndex];
-            if (current.Any(first => next.Any(second => ShapeHelper.IsObjectsConnected(first, second, tolerance))))
+            for (int j = i + 1; j < groups.Count; j++)
             {
-                i = -1;
-                current.AddRange(next);
-                _ = groups.Remove(next);
+                if (current.Any(first => groups[j].Any(second => ShapeHelper.IsObjectsConnected(first, second, tolerance))))
+                {
+                    current.AddRange(groups[j]);
+                    groups.RemoveAt(j);
+                    j = i;
+                }
             }
         }
         return groups;

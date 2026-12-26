@@ -590,21 +590,19 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             string layer = "0";
             LWPolyLine polyline = new(layer, OperationMode.ToColorCode());
-            List<IDrawObject> shapes = ConvertToBasicShapes(drawObjects);
+            List<IDrawObject> shapes = ConvertToBasicShapes(drawObjects).CloneWithSameId();
+            ShapeHelper.ArrangeShapesInStartEndFormat(ref shapes);
             foreach (IDrawObject shape in shapes)
             {
-                polyline.AddVertex(CreateStartVertex(layer, shape));
+                Polyline2DVertex start = CreatePolyline2DVertex(shape, atStart: true);
+                polyline.AddVertex(new Vertex(start.Position.X, start.Position.Y, layer, start.Bulge));
             }
-            // Only start points and no bulges: arcs come out as chords and the end of the last shape is missing.
-            polyline.AddVertex(CreateStartVertex(layer, shapes.Last()));
+            UnitPoint end = ShapeHelper.GetEndPoint(shapes[^1]);
+            polyline.AddVertex(new Vertex(end.XWhole, end.YWhole, layer));
             return polyline;
         }
 
-        private static Vertex CreateStartVertex(string layer, IDrawObject drawObject)
-        {
-            UnitPoint start = drawObject.ShapeParam.Points.First();
-            return new Vertex(start.X, start.Y, layer);
-        }
+
 
     }
 }

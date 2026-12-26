@@ -198,18 +198,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     if (IsValidObjectToGenerateMicroJoint(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
-                        UnitPoint centerPoint = secondArc.ArcParam.CenterPoint;
-                        double radius = secondArc.ArcParam.Radius;
-                        UnitPoint startPoint = secondArc.ArcParam.StartPoint;
-                        UnitPoint endPoint = secondArc.ArcParam.EndPoint;
-                        CommonEnums.EArc3PDirection dir = secondArc.ArcParam.Direction = firstArc.ArcParam.Direction;
-                        ArcParameter arcParameter = new(centerPoint, radius, startPoint, endPoint, dir, secondArc.ArcParam.IsGenerated)
+                        // The second arc runs the other way, so its far end becomes the shared end of the first.
+                        if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.StartPoint))
                         {
-                            IsLastCut = secondArc.ArcParam.IsLastCut,
-                            CutEdgeNotCutEdgeInfo = secondArc.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
-                        };
-                        ArcTool arc = ArcTool.GetArc(arcParameter);
-                        firstArc.ArcParam.EndPoint = arc.ArcParam.EndPoint;
+                            firstArc.ArcParam.StartPoint = secondArc.ArcParam.EndPoint;
+                        }
+                        else
+                        {
+                            firstArc.ArcParam.EndPoint = secondArc.ArcParam.StartPoint;
+                        }
                         removed.Add(secondArc);
                     }
                     else

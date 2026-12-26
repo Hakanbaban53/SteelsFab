@@ -8,7 +8,7 @@ namespace SteelsFab.Tests
 {
     public class ShapeJoinerTests
     {
-        private static readonly string[] Recorded = ["0,10>0,0 0,0>10,0 10,0>10,10", "100,0>100,10 100,10>110,10", "30,0>40,0 40,0>30.0001,8", "10,10>0,10", "50,0>60,0 60,0>60,5"];
+        private static readonly string[] Recorded = ["0,10>0,0 0,0>10,0 10,0>10,10 10,10>0,10", "100,0>100,10 100,10>110,10", "30,0>40,0 40,0>30.0001,8", "50,0>60,0 60,0>60,5"];
 
         [Fact]
         public void LinesAreJoinedIntoOneChainPerContour()

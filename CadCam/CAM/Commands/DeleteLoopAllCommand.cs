@@ -92,13 +92,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 ShapeHelper.ConvertCurveToArc((contour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects, bool0: true);
             }
-            if (sideDeleted && !hasTopLoops && !hasBottomLoops)
-            {
-                camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape.UniqueID, contour.Id, originalObjects));
-            }
-            else if (topDeleted || bottomDeleted)
+            if (topDeleted || bottomDeleted)
             {
                 camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, originalTop, originalBottom, originalObjects));
+            }
+            else if (sideDeleted)
+            {
+                camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape.UniqueID, contour.Id, originalObjects));
             }
         }
 

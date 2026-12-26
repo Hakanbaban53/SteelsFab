@@ -213,11 +213,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 contours = FindContours(drawObjects, nestingTaskContext);
             }
+            nestingTaskContext?.ReportProgressUsingDispatcher(25.0, null, null);
             contours.ForEach(contour =>
             {
                 simplified.AddRange(DouglasPeucker.DouglasPeuckerSimplify(contour, firstPassTolerance));
             });
+            nestingTaskContext?.ReportProgressUsingDispatcher(50.0, null, null);
             simplified = RemoveOverlappingObjects(simplified, nestingTaskContext);
+            nestingTaskContext?.ReportProgressUsingDispatcher(75.0, null, null);
             contours = ChainContours(simplified, joinTolerance, nestingTaskContext);
             simplified = [];
             contours.ForEach(contour =>

@@ -204,12 +204,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     else if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Locked && SlotHeight.Status == CommandEnums.InputPropertyStatus.Unlocked)
                     {
                         mousePoint = new UnitPoint(StartPoint.Point.X + SlotWidth.Value, mousePoint.Y);
-                        SlotHeight.SetValue(StartPoint.Point.Y + Math.Abs(mousePoint.Y));
+                        SlotHeight.SetValue(Math.Abs(mousePoint.Y - StartPoint.Point.Y));
                     }
                     else if (SlotWidth.Status == CommandEnums.InputPropertyStatus.Unlocked && SlotHeight.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
                         mousePoint = new UnitPoint(mousePoint.X, StartPoint.Point.Y + SlotHeight.Value);
-                        SlotWidth.SetValue(StartPoint.Point.X + Math.Abs(mousePoint.X));
+                        SlotWidth.SetValue(Math.Abs(mousePoint.X - StartPoint.Point.X));
                     }
                     else
                     {

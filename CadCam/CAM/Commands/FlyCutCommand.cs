@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<CloseShapeTool> firstContours = MergeCollinearLines(firstPass);
                     if (firstContours.IsNullOrEmpty())
                     {
-                        return;
+                        continue;
                     }
                     List<CloseShapeTool> orderedContours = [];
                     orderedContours = (axis != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, firstContours) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, firstContours);
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<CloseShapeTool> secondContours = MergeCollinearLines(secondPass);
                     if (secondContours.IsNullOrEmpty())
                     {
-                        return;
+                        continue;
                     }
                     if (axis != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection)
                     {
@@ -289,12 +289,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             ArgumentNullException.ThrowIfNull(edgesByContour);
+            Configuration configuration = Configuration.GetConfiguration();
+            bool pipeZeroLeadInOut = configuration.PipeZeroLeadInOut;
             try
             {
                 CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
                 camCanvas.MCurrentShape = CommonEnums.EShape.LeadInLeadOut;
-                Configuration configuration = Configuration.GetConfiguration();
-                bool pipeZeroLeadInOut = configuration.PipeZeroLeadInOut;
                 configuration.PipeZeroLeadInOut = true;
                 LeadHelper.InitializeLeadValidationParameters(camCanvas);
                 bool anyLeadAdded = false;
@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         ShapeFinder.ShapeHit? borderHit = ShapeFinder.FindBorderHit(camCanvas, midPoint, includeBevels: false, cuttingShapesOnly: true);
                         if (borderHit == null)
                         {
-                            return;
+                            continue;
                         }
                         CloseShapeTool hitContour = borderHit.HitObject as CloseShapeTool ?? throw new UnreachableException("HitObject has no value.");
                         if (!cutContours.Contains(borderHit.HitObject))
@@ -335,12 +335,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
                 }
-                configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
                 LeadHelper.ShowLeadDistortionWarning();
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
+            }
+            finally
+            {
+                configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
             }
         }
 

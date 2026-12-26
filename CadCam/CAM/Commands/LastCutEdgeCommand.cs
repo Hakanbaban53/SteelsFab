@@ -478,7 +478,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         ShowLeadCreationFailure();
                         return false;
                     }
-                    if (!LeadHelper.AreLeadPointsInsideSheet(topBevelLead))
+                    if (!LeadHelper.AreLeadPointsInsideSheet(bottomBevelLead))
                     {
                         return false;
                     }

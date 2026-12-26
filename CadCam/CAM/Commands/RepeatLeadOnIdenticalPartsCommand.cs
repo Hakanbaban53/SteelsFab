@@ -31,6 +31,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         public RepeatLeadOnIdenticalPartsCommand()
         {
             ApplyOnSamePositionParts = true;
+            // Waits for the first click to select a lead.
+            OperationCompleted = true;
+            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
         public RepeatLeadOnIdenticalPartsCommand(bool samePositionOnly)

@@ -261,10 +261,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             foreach (CAMShapeTool camShape in camShapes)
             {
                 List<LeadPoint> leads = [.. toolPath.Where(leadPoint => leadPoint.CamShape == camShape)];
-                // A shape without leads ends the loop, so the shapes after it get no saved state.
                 if (leads.Count == 0)
                 {
-                    break;
+                    continue;
                 }
                 rotationStates.Add(new RotationState
                 {

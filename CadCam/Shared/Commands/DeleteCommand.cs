@@ -66,11 +66,10 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            // With an image in the selection nothing is left in the list, so no associated dimension or error is removed.
-            if (list.Exists(shape => shape.ObjectType == CommonEnums.EShape.Image))
+            foreach (IDrawObject image in list.FindAll(shape => shape.ObjectType == CommonEnums.EShape.Image))
             {
-                list.ForEach(shape => CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.ImageLayer, shape));
-                list.Clear();
+                CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.ImageLayer, image);
+                _ = list.Remove(image);
             }
             for (int index = 0; index < list.Count; index++)
             {
