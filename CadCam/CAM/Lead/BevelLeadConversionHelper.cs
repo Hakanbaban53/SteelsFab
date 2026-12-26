@@ -704,24 +704,24 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         leadPoint.IsLeadOutAsArcSelected = true;
                         LineTool? lineTool = secondDrawObject as LineTool;
-                        double num3 = LeadConversionHelper.MeasureLeadChord(firstDrawObject);
+                        double outChord = LeadConversionHelper.MeasureLeadChord(firstDrawObject);
                         double leadOutRadius = 3.0 * num;
-                        double num5 = 6.28 * leadOutRadius;
-                        if (num3 > num5)
+                        double outCircumference = 6.28 * leadOutRadius;
+                        if (outChord > outCircumference)
                         {
-                            num3 = CommonConstants.MMScan;
+                            outChord = CommonConstants.MMScan;
                         }
                         double lineAngle = LineHelper.LineAngle((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                        double leadOutSweepAngle = num3 / (Math.PI * 2.0 * leadOutRadius) * 360.0;
+                        double leadOutSweepAngle = outChord / (Math.PI * 2.0 * leadOutRadius) * 360.0;
                         UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(lineAngle + 90.0), leadOutRadius, bool0: false);
                         double directionAngle = LineHelper.LineAngle(unitPoint, leadPoint.LiloPointOnShape);
-                        if (num3 != 0.0 && leadOutRadius != 0.0)
+                        if (outChord != 0.0 && leadOutRadius != 0.0)
                         {
                             double endAngle = directionAngle + leadOutSweepAngle;
                             leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadOutRadius, endAngle, bool0: true);
                             leadPoint.LeadOutArcCenterPoint = unitPoint;
                             leadPoint.LeadOutRadius = leadOutRadius;
-                            leadPoint.LeadOutLength = num3;
+                            leadPoint.LeadOutLength = outChord;
                         }
                         else
                         {

@@ -5162,7 +5162,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         List<AutoOrderedCommonCutLeadPoint> autoOrderedCommonCutLeadPoints = [.. autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Where(autoOrderedCommonCutLeadPoint => !autoOrderedCommonCutLeadPoint.IsOuterLead)];
                         List<Tuple<LeadPoint, CloseShapeTool>>? pairs = PairCommonCutLeadsWithContours(autoOrderedCommonCutLeadPoints);
                         bool flag;
-                        if (!(flag = IsCommonCutLeadClear(originalSideCloseShape, leadPoint, isOuterLead: true, flag9: false, isLeadOutSelected)))
+                        if (!(flag = IsCommonCutLeadClear(originalSideCloseShape, leadPoint, isOuterLead: true, outerLead: false, isLeadOutSelected)))
                         {
                             flag = IsLeadIntersectingAnyContour(pairs, leadPoint, isOuterLead: false, isLeadOutSelected);
                         }
@@ -5185,7 +5185,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     bool intersectsShape = false;
                     bool item;
-                    if (item = IsCommonCutLeadClear(originalSideCloseShape2, leadPoint, isOuterLead: false, flag9: true, isLeadOutSelected))
+                    if (item = IsCommonCutLeadClear(originalSideCloseShape2, leadPoint, isOuterLead: false, outerLead: true, isLeadOutSelected))
                     {
                         if (intersectsShape = LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
                         {
@@ -5208,7 +5208,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool IsCommonCutLeadClear(CloseShapeTool closeShape, LeadPoint leadPoint, bool isOuterLead, bool flag9, bool isLeadOutSelected)
+        private static bool IsCommonCutLeadClear(CloseShapeTool closeShape, LeadPoint leadPoint, bool isOuterLead, bool outerLead, bool isLeadOutSelected)
         {
             double shapeLength2 = ShapeHelper.GetShapeLength(leadPoint.LeadInObject);
             double shapeLength = ShapeHelper.GetShapeLength(leadPoint.LeadOutObject);
@@ -5231,7 +5231,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return true;
             }
             bool isLeadPointValid;
-            if (flag9)
+            if (outerLead)
             {
                 if (flag && !isLeadOutSelected)
                 {

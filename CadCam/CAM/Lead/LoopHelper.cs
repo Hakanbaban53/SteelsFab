@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 set => unitPoint = value;
             }
 
-            public UnitPoint Point2
+            public UnitPoint SecondPoint
             {
                 get => point;
                 set => point = value;
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             continue;
                         }
-                        bool flag2 = false;
+                        bool inserted = false;
                         if (item.ShapeParam.IsGeneratedObject())
                         {
                             int previousIndex = ShapeHelper.GetPreviousIndex(num, closeShape.CloseShapeParam.DrawingObjects.Count);
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             drawObject = closeShape.CloseShapeParam.DrawingObjects[previousIndex];
                             secondDrawObject = closeShape.CloseShapeParam.DrawingObjects[nextIndex];
-                            flag2 = true;
+                            inserted = true;
                         }
                         else
                         {
@@ -115,12 +115,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             num = nextIndex2;
                         }
-                        if (CanInsertLoopBetween(drawObject, secondDrawObject) && (ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject) || flag2))
+                        if (CanInsertLoopBetween(drawObject, secondDrawObject) && (ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject) || inserted))
                         {
-                            bool flag3 = TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, flag2);
+                            bool loopInserted = TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, inserted);
                             if (!flag)
                             {
-                                flag = flag3;
+                                flag = loopInserted;
                             }
                         }
                     }
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool CreateLoopsAutomaticOnLeadPoint(CloseShapeTool? closeShape, LoopSetting? loopSetting0, IReadOnlyList<CAMShapeTool>? camShapes, bool bool0 = false)
+        public static bool CreateLoopsAutomaticOnLeadPoint(CloseShapeTool? closeShape, LoopSetting? loopSetting0, IReadOnlyList<CAMShapeTool>? camShapes, bool innerContour = false)
         {
             if (closeShape != null && loopSetting0 != null)
             {
@@ -149,7 +149,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             continue;
                         }
-                        bool flag9 = false;
+                        bool isTransit = false;
                         if (item.ShapeParam.IsGeneratedObject())
                         {
                             int previousIndex = ShapeHelper.GetPreviousIndex(num, closeShape.CloseShapeParam.DrawingObjects.Count);
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             drawObject = closeShape.CloseShapeParam.DrawingObjects[previousIndex];
                             secondDrawObject = closeShape.CloseShapeParam.DrawingObjects[nextIndex];
-                            flag9 = true;
+                            isTransit = true;
                         }
                         else
                         {
@@ -180,7 +180,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 continue;
                             }
                             num = nextIndex2;
-                            if (bool0)
+                            if (innerContour)
                             {
                                 int drawObjectIndex = closeShape.CloseShapeParam.DrawingObjects.IndexOf(drawObject);
                                 if (closeShape.CloseShapeParam.DrawingObjects.IndexOf(secondDrawObject) == 0 && drawObjectIndex == closeShape.CloseShapeParam.DrawingObjects.Count - 1)
@@ -191,10 +191,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (CanInsertLoopBetween(drawObject, secondDrawObject))
                         {
-                            bool flag2 = TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, flag9);
+                            bool loopInserted = TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, isTransit);
                             if (!flag)
                             {
-                                flag = flag2;
+                                flag = loopInserted;
                             }
                         }
                     }
@@ -264,7 +264,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (closeShape != null && loopSetting0 != null
                 && num >= 0 && num < closeShape.CloseShapeParam.DrawingObjects.Count)
             {
-                bool flag9 = false;
+                bool isManual = false;
                 IDrawObject otherDrawObject = closeShape.CloseShapeParam.DrawingObjects[num];
                 if (!IsCuttingShape(otherDrawObject))
                 {
@@ -286,7 +286,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     drawObject = closeShape.CloseShapeParam.DrawingObjects[previousIndex];
                     secondDrawObject = closeShape.CloseShapeParam.DrawingObjects[nextIndex];
-                    flag9 = true;
+                    isManual = true;
                 }
                 else
                 {
@@ -304,7 +304,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     num = nextIndex2;
                 }
                 return CanInsertLoopBetween(drawObject, secondDrawObject) && (bevelCuttingType0 == BevelCuttingType.Side
-                    ? TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, flag9)
+                    ? TryInsertLoopAt(closeShape, drawObject, secondDrawObject, num, loopSetting0, camShapes, isManual)
                     : TryInsertLoop(closeShape, drawObject, secondDrawObject, loopSetting0, camShapes));
             }
             return false;
@@ -316,9 +316,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (firstDrawObject != null && secondDrawObject != null)
                 {
-                    bool flag9 = false;
+                    bool isManual = false;
                     return CanInsertLoopBetween(firstDrawObject, secondDrawObject) && (bevelCuttingType0 == BevelCuttingType.Side
-                        ? TryInsertLoopAt(closeShape, firstDrawObject, secondDrawObject, num, loopSetting0, camShapes, flag9)
+                        ? TryInsertLoopAt(closeShape, firstDrawObject, secondDrawObject, num, loopSetting0, camShapes, isManual)
                         : TryInsertLoop(closeShape, firstDrawObject, secondDrawObject, loopSetting0, camShapes));
                 }
                 return false;
@@ -384,7 +384,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return insertionIndex >= 0 && CanInsertLoopBetween(firstDrawObject, secondDrawObject) && TryInsertLoopAt(closeShape, firstDrawObject, secondDrawObject, insertionIndex, loopSetting, camShapes, replacesTransition);
         }
 
-        private static bool TryInsertLoopAt(CloseShapeTool closeShape, IDrawObject incoming, IDrawObject secondDrawObject, int num, LoopSetting loopSetting, IReadOnlyList<CAMShapeTool>? camShapes, bool flag9)
+        private static bool TryInsertLoopAt(CloseShapeTool closeShape, IDrawObject incoming, IDrawObject secondDrawObject, int num, LoopSetting loopSetting, IReadOnlyList<CAMShapeTool>? camShapes, bool isManual)
         {
             List<IDrawObject>? list = CreateCornerLoop(incoming, secondDrawObject, loopSetting);
             if (list == null)
@@ -424,7 +424,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            if (flag9)
+            if (isManual)
             {
                 drawingObjects.RemoveAt(num);
             }
@@ -651,9 +651,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num = unitPoint.XWhole;
             double unitPointY = unitPoint.YWhole;
             double xWhole = unitPoint.XWhole;
-            double num4 = unitPoint.YWhole;
+            double centerY = unitPoint.YWhole;
             UnitPoint otherUnitPoint = new(num, unitPointY);
-            _ = new UnitPoint(xWhole, num4);
+            _ = new UnitPoint(xWhole, centerY);
             double angle;
             if (otherUnitPoint.EqualsInPrecision(firstCurve.CurveParam.StartPoint, tolerance))
             {
@@ -740,32 +740,32 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 num = 360.0 + num;
             }
-            double num2 = num / 2.0;
-            double num3 = PointHelper.Distance(unitPoint, secondLine.LineParam.StartPoint);
-            double num4 = PointHelper.Distance(unitPoint, secondLine.LineParam.EndPoint);
-            UnitPoint firstUnitPoint = (num3 > num4) ? secondLine.LineParam.StartPoint : secondLine.LineParam.EndPoint;
-            double angle = ConversionHelper.DegressToRadians(secondLine.LineParam.Angle + num2);
+            double halfAngle = num / 2.0;
+            double startDistance = PointHelper.Distance(unitPoint, secondLine.LineParam.StartPoint);
+            double endDistance = PointHelper.Distance(unitPoint, secondLine.LineParam.EndPoint);
+            UnitPoint firstUnitPoint = (startDistance > endDistance) ? secondLine.LineParam.StartPoint : secondLine.LineParam.EndPoint;
+            double angle = ConversionHelper.DegressToRadians(secondLine.LineParam.Angle + halfAngle);
             UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(unitPoint, angle, radius, roundToWhole: false);
-            double num6 = PointHelper.Distance(firstUnitPoint, otherUnitPoint);
+            double firstDistance = PointHelper.Distance(firstUnitPoint, otherUnitPoint);
             UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(unitPoint, angle + ConversionHelper.DegressToRadians(180.0), radius, roundToWhole: false);
-            double num7 = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
-            if (num7 < num6)
+            double secondDistance = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
+            if (secondDistance < firstDistance)
             {
                 otherUnitPoint = secondUnitPoint;
                 angle += ConversionHelper.DegressToRadians(180.0);
             }
             LineTool line = LineTool.GetLine(new LineParameter(otherUnitPoint, unitPoint));
-            double num8 = line.LineParam.Angle + (90.0 - num2);
-            double num9 = line.LineParam.Angle - (90.0 - num2);
-            UnitPoint thirdUnitPoint = CircleHelper.PointOnCircleAtAngle(otherUnitPoint, radius, num8);
-            UnitPoint fourthUnitPoint = CircleHelper.PointOnCircleAtAngle(otherUnitPoint, radius, num9);
+            double upperAngle = line.LineParam.Angle + (90.0 - halfAngle);
+            double lowerAngle = line.LineParam.Angle - (90.0 - halfAngle);
+            UnitPoint thirdUnitPoint = CircleHelper.PointOnCircleAtAngle(otherUnitPoint, radius, upperAngle);
+            UnitPoint fourthUnitPoint = CircleHelper.PointOnCircleAtAngle(otherUnitPoint, radius, lowerAngle);
             UnitPoint p = HitUtil.LineEndpointFloating(thirdUnitPoint, angle, 10.0, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(thirdUnitPoint, p));
             UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(secondLine, line2, bool0: true, bool1: true);
             UnitPoint p2 = HitUtil.LineEndpointFloating(fourthUnitPoint, angle, 10.0, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(fourthUnitPoint, p2));
             UnitPoint otherApparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstLine, line3, bool0: true, bool1: true);
-            if (num3 < num4)
+            if (startDistance < endDistance)
             {
                 secondLine.LineParam.EndPoint = apparentIntersectPoint;
             }
@@ -773,9 +773,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 secondLine.LineParam.StartPoint = apparentIntersectPoint;
             }
-            num3 = PointHelper.Distance(unitPoint, firstLine.LineParam.StartPoint);
-            num4 = PointHelper.Distance(unitPoint, firstLine.LineParam.EndPoint);
-            if (num3 < num4)
+            startDistance = PointHelper.Distance(unitPoint, firstLine.LineParam.StartPoint);
+            endDistance = PointHelper.Distance(unitPoint, firstLine.LineParam.EndPoint);
+            if (startDistance < endDistance)
             {
                 firstLine.LineParam.EndPoint = otherApparentIntersectPoint;
             }
@@ -783,13 +783,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 firstLine.LineParam.StartPoint = otherApparentIntersectPoint;
             }
-            UnitPoint unitPoint8 = apparentIntersectPoint - thirdUnitPoint;
-            otherUnitPoint += unitPoint8;
+            UnitPoint shift = apparentIntersectPoint - thirdUnitPoint;
+            otherUnitPoint += shift;
             ArcTool arc = ArcHelper.GetArc(otherUnitPoint, radius, apparentIntersectPoint, otherApparentIntersectPoint);
             UnitPoint arcCenter = arc.ArcParam.ArcCenter;
-            double num10 = LineHelper.LineAngle(otherUnitPoint, arcCenter).Round();
-            double num11 = LineHelper.LineAngle(unitPoint, otherUnitPoint).Round();
-            if (Math.Abs(num10 - num11) % 360.0 > 1.0)
+            double centerAngle = LineHelper.LineAngle(otherUnitPoint, arcCenter).Round();
+            double cornerAngle = LineHelper.LineAngle(unitPoint, otherUnitPoint).Round();
+            if (Math.Abs(centerAngle - cornerAngle) % 360.0 > 1.0)
             {
                 arc = ArcHelper.GetArc(otherUnitPoint, radius, otherApparentIntersectPoint, apparentIntersectPoint);
             }
@@ -804,27 +804,27 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             bool flag = CanDeleteLoopsFromCloseShape(closeShape);
             bool canDeleteLoopsFromCloseShape = CanDeleteLoopsFromCloseShape(closeShape.TopBevelCloseShape);
-            bool flag3 = CanDeleteLoopsFromCloseShape(closeShape.BottomBevelCloseShape);
-            if (!flag && !canDeleteLoopsFromCloseShape && !flag3)
+            bool hasBottomLoops = CanDeleteLoopsFromCloseShape(closeShape.BottomBevelCloseShape);
+            if (!flag && !canDeleteLoopsFromCloseShape && !hasBottomLoops)
             {
                 return false;
             }
-            bool flag4 = false;
-            bool flag5 = false;
-            bool flag6 = false;
+            bool mainDeleted = false;
+            bool topDeleted = false;
+            bool bottomDeleted = false;
             if (flag)
             {
-                flag4 = DeleteLoopsAutomatic(closeShape);
+                mainDeleted = DeleteLoopsAutomatic(closeShape);
             }
             if (canDeleteLoopsFromCloseShape)
             {
-                flag5 = DeleteLoopsAutomatic(closeShape.TopBevelCloseShape);
+                topDeleted = DeleteLoopsAutomatic(closeShape.TopBevelCloseShape);
             }
-            if (flag3)
+            if (hasBottomLoops)
             {
-                flag6 = DeleteLoopsAutomatic(closeShape.BottomBevelCloseShape);
+                bottomDeleted = DeleteLoopsAutomatic(closeShape.BottomBevelCloseShape);
             }
-            return flag4 || flag5 || flag6;
+            return mainDeleted || topDeleted || bottomDeleted;
         }
 
         public static bool DeleteLoopsAutomatic(CloseShapeTool? firstCloseShape, BevelCuttingType bevelCuttingType0 = BevelCuttingType.Side, CloseShapeTool? secondCloseShape = null)
@@ -849,19 +849,19 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (num != -1)
                         {
                             int previousIndex = ShapeHelper.GetPreviousIndex(num, drawingObjects.Count);
-                            int num2 = num + item.Count;
-                            if (num2 >= drawingObjects.Count)
+                            int nextIndex = num + item.Count;
+                            if (nextIndex >= drawingObjects.Count)
                             {
-                                num2 = 0;
+                                nextIndex = 0;
                             }
                             IDrawObject drawObject2 = drawingObjects[previousIndex];
-                            IDrawObject drawObject = drawingObjects[num2];
-                            bool flag2 = (bevelCuttingType0 != BevelCuttingType.Bottom || secondCloseShape == null) ? TryReplaceLoopWithCorner(firstCloseShape, item, drawObject2, drawObject, num) : TryReplaceBevelLoopWithCorner(bevelCuttingType0, firstCloseShape, item, drawObject2, drawObject, num, secondCloseShape);
+                            IDrawObject drawObject = drawingObjects[nextIndex];
+                            bool canDelete = (bevelCuttingType0 != BevelCuttingType.Bottom || secondCloseShape == null) ? TryReplaceLoopWithCorner(firstCloseShape, item, drawObject2, drawObject, num) : TryReplaceBevelLoopWithCorner(bevelCuttingType0, firstCloseShape, item, drawObject2, drawObject, num, secondCloseShape);
                             if (!flag)
                             {
-                                flag = flag2;
+                                flag = canDelete;
                             }
-                            if (flag2)
+                            if (canDelete)
                             {
                                 firstCloseShape.ForceUpdate();
                             }
@@ -888,13 +888,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             int previousIndex = ShapeHelper.GetPreviousIndex(num, drawingObjects.Count);
-            int num2 = num + drawObjects.Count;
-            if (num2 >= drawingObjects.Count)
+            int nextIndex = num + drawObjects.Count;
+            if (nextIndex >= drawingObjects.Count)
             {
-                num2 = 0;
+                nextIndex = 0;
             }
             IDrawObject drawObject2 = drawingObjects[previousIndex];
-            IDrawObject drawObject = drawingObjects[num2];
+            IDrawObject drawObject = drawingObjects[nextIndex];
             return bevelCuttingType0 == BevelCuttingType.Side
                 ? TryReplaceLoopWithCorner(firstCloseShape, drawObjects, drawObject2, drawObject, num)
                 : TryRemoveLoop(bevelCuttingType0, firstCloseShape, drawObjects, drawObject2, drawObject, num, secondCloseShape);
@@ -1036,37 +1036,37 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LineTool line2;
                 if (!@class.IsReversed)
                 {
-                    LineTool line = LineTool.GetLine(new LineParameter(@class.Point, @class.Point2));
+                    LineTool line = LineTool.GetLine(new LineParameter(@class.Point, @class.SecondPoint));
                     line2 = LineTool.GetLine(new LineParameter(line.LineParam.StartPoint, HitUtil.LineEndpointFloating(line.LineParam.StartPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), 1.0, roundToWhole: false)));
                     unitPoint = line.LineParam.StartPoint;
                 }
                 else
                 {
-                    LineTool line3 = LineTool.GetLine(new LineParameter(@class.Point, @class.Point2));
+                    LineTool line3 = LineTool.GetLine(new LineParameter(@class.Point, @class.SecondPoint));
                     line2 = LineTool.GetLine(new LineParameter(line3.LineParam.StartPoint, HitUtil.LineEndpointFloating(line3.LineParam.StartPoint, ConversionHelper.DegressToRadians(line3.LineParam.Angle + 90.0), 1.0, roundToWhole: false)));
                     endPoint = line3.LineParam.StartPoint;
                 }
                 LineTool line5;
                 if (!class2.IsReversed)
                 {
-                    LineTool line4 = LineTool.GetLine(new LineParameter(class2.Point, class2.Point2));
+                    LineTool line4 = LineTool.GetLine(new LineParameter(class2.Point, class2.SecondPoint));
                     line5 = LineTool.GetLine(new LineParameter(line4.LineParam.StartPoint, HitUtil.LineEndpointFloating(line4.LineParam.StartPoint, ConversionHelper.DegressToRadians(line4.LineParam.Angle + 90.0), 1.0, roundToWhole: false)));
                     endPoint = line4.LineParam.StartPoint;
                 }
                 else
                 {
-                    LineTool line6 = LineTool.GetLine(new LineParameter(class2.Point, class2.Point2));
+                    LineTool line6 = LineTool.GetLine(new LineParameter(class2.Point, class2.SecondPoint));
                     line5 = LineTool.GetLine(new LineParameter(line6.LineParam.StartPoint, HitUtil.LineEndpointFloating(line6.LineParam.StartPoint, ConversionHelper.DegressToRadians(line6.LineParam.Angle - 90.0), 1.0, roundToWhole: false)));
                     unitPoint = line6.LineParam.StartPoint;
                 }
-                UnitPoint unitPoint2 = UnitPoint.Empty;
-                if (!LineHelper.LinesIntersect(line2.LineParam.StartPoint, line2.LineParam.EndPoint, line5.LineParam.StartPoint, line5.LineParam.EndPoint, ref unitPoint2, bool0: true, bool1: true))
+                UnitPoint crossing = UnitPoint.Empty;
+                if (!LineHelper.LinesIntersect(line2.LineParam.StartPoint, line2.LineParam.EndPoint, line5.LineParam.StartPoint, line5.LineParam.EndPoint, ref crossing, bool0: true, bool1: true))
                 {
                     return list;
                 }
-                double value = PointHelper.Distance(unitPoint2, unitPoint);
+                double value = PointHelper.Distance(crossing, unitPoint);
                 value = Math.Round(value, 6);
-                CurveParameter curveParameter = new(unitPoint2, value, unitPoint, endPoint, CommonEnums.EArc3PDirection.kCW)
+                CurveParameter curveParameter = new(crossing, value, unitPoint, endPoint, CommonEnums.EArc3PDirection.kCW)
                 {
                     IsGenerated = true
                 };
@@ -1189,13 +1189,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 @class.IsConnected = true;
                 @class.Point = start;
-                @class.Point2 = end;
+                @class.SecondPoint = end;
             }
             else if (end.IsEqual(other.End) || end.IsEqual(other.Start))
             {
                 @class.IsConnected = true;
                 @class.Point = end;
-                @class.Point2 = start;
+                @class.SecondPoint = start;
             }
             return @class;
         }
@@ -1248,7 +1248,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             };
             ManualNestingCollisionResult manualNestingCollisionResult2 = manualNestingCollisionResult;
             bool flag = false;
-            bool flag2 = false;
+            bool collides = false;
             for (int i = 0; i < loopShapeGroups.Count; i++)
             {
                 LoopShapeGroup @class = loopShapeGroups[i];
@@ -1286,7 +1286,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (manualNestingCollisionResult2.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside)
                         {
                             flag = false;
-                            flag2 = true;
+                            collides = true;
                         }
                         break;
                     }
@@ -1304,7 +1304,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     continue;
                 }
-                if (!flag2)
+                if (!collides)
                 {
                     for (int index = 0; index < class4.LoopShapeStates.Count; index++)
                     {
@@ -1316,9 +1316,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     continue;
                 }
-                for (int num3 = 0; num3 < class4.LoopShapeStates2.Count; num3++)
+                for (int stateIndex = 0; stateIndex < class4.LoopShapeStates2.Count; stateIndex++)
                 {
-                    LoopShapeState class6 = class4.LoopShapeStates2[num3];
+                    LoopShapeState class6 = class4.LoopShapeStates2[stateIndex];
                     if (class6 != null && IsOverlappingAnyEdge(class6.CloseShape, drawObjects))
                     {
                         return true;
@@ -1708,7 +1708,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ReplaceLeadDrawing(child, edges);
         }
 
-        internal static void UpdateLeadDrawing(LeadPoint? leadPoint, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool flag9 = true)
+        internal static void UpdateLeadDrawing(LeadPoint? leadPoint, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool includeBevel = true)
         {
             if (leadPoint == null)
             {
@@ -1716,7 +1716,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
 
             List<IDrawObject> edges = closeShape.CloseShapeParam.DrawingObjects;
-            if (bevelCuttingType != BevelCuttingType.Side && flag9 && edges.Count != 0)
+            if (bevelCuttingType != BevelCuttingType.Side && includeBevel && edges.Count != 0)
             {
                 if (leadPoint.OriginalDrawObject is not CloseShapeTool original)
                 {
@@ -2136,32 +2136,32 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             LineTool? middleLine = drawObject as LineTool;
             double num = LineHelper.GetAngleBetweenLines(lineTool, secondLine) / 2.0;
-            double num2 = lineTool.LineParam.Angle + num;
+            double limitAngle = lineTool.LineParam.Angle + num;
             double lineAngle = LineHelper.LineAngle(lineTool.LineParam.StartPoint, secondUnitPoint2);
-            if (!LineHelper.IsAngleInBetween(lineAngle, num2 - 90.0, num2 + 90.0))
+            if (!LineHelper.IsAngleInBetween(lineAngle, limitAngle - 90.0, limitAngle + 90.0))
             {
                 return false;
             }
-            UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(num2), CommonConstants.MMScan, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(limitAngle), CommonConstants.MMScan, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(lineTool.LineParam.StartPoint, p));
-            bool flag2;
-            double num4 = (flag2 = lineAngle < num2) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint2, ConversionHelper.DegressToRadians(num4), CommonConstants.MMScan, roundToWhole: false);
+            bool isBelowLimit;
+            double sideAngle = (isBelowLimit = lineAngle < limitAngle) ? (line.LineParam.Angle + 180.0 + 90.0) : (line.LineParam.Angle + 180.0 - 90.0);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint2, ConversionHelper.DegressToRadians(sideAngle), CommonConstants.MMScan, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(secondUnitPoint2, p2));
             UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return false;
             }
-            double num5 = 90.0;
+            double offsetAngle = 90.0;
             if (middleLine == null)
             {
-                num5 = 180.0 - Math.Abs(90.0 + num);
+                offsetAngle = 180.0 - Math.Abs(90.0 + num);
             }
-            double num6 = flag2 ? (line.LineParam.Angle + 180.0 + num5) : (line.LineParam.Angle + 180.0 - num5);
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num6), CommonConstants.MMScan, roundToWhole: false);
+            double rayAngle = isBelowLimit ? (line.LineParam.Angle + 180.0 + offsetAngle) : (line.LineParam.Angle + 180.0 - offsetAngle);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(rayAngle), CommonConstants.MMScan, roundToWhole: false);
             LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, p3));
-            LineTool otherLine = flag2 ? lineTool : secondLine;
+            LineTool otherLine = isBelowLimit ? lineTool : secondLine;
             UnitPoint secondUnitPoint = LineHelper.LinesIntersectPoint(otherLine.LineParam.StartPoint, otherLine.LineParam.EndPoint, line3.LineParam.StartPoint, line3.LineParam.EndPoint, bool0: true, bool1: true);
             if (secondUnitPoint == UnitPoint.Empty)
             {
@@ -2170,8 +2170,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double radius = PointHelper.Distance(unitPoint, secondUnitPoint);
             if (middleLine != null)
             {
-                double num8 = radius / Math.Sin(ConversionHelper.DegressToRadians(num));
-                if (num8 < mmScan)
+                double cornerDistance = radius / Math.Sin(ConversionHelper.DegressToRadians(num));
+                if (cornerDistance < mmScan)
                 {
                     return false;
                 }
@@ -2182,8 +2182,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (middleLine != null)
             {
-                UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num6 + 180.0), radius, roundToWhole: false);
-                if (flag2)
+                UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(rayAngle + 180.0), radius, roundToWhole: false);
+                if (isBelowLimit)
                 {
                     middleLine.LineParam.StartPoint = secondUnitPoint;
                     middleLine.LineParam.EndPoint = otherUnitPoint;

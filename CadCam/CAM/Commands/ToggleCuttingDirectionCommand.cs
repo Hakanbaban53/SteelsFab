@@ -541,7 +541,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 onEdgesOnly = false;
             }
-            if (LeadPointFactory.ReverseBevelLead(input, bevelLeadPoint.RequireOriginalDrawObject(), onEdgesOnly, flag10: false) is BevelLeadPoint reversed)
+            if (LeadPointFactory.ReverseBevelLead(input, bevelLeadPoint.RequireOriginalDrawObject(), onEdgesOnly, edgesOnly: false) is BevelLeadPoint reversed)
             {
                 reversed.SetLeadObject();
                 bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAt(childLeadPointIndex);

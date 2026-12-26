@@ -18,16 +18,16 @@ namespace SteelsFab.CadCam.CAM.Lead
         public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
         {
-            BuildFromInput(newLeadPointInput0, flag9: false);
+            BuildFromInput(newLeadPointInput0, isUpdate: false);
         }
 
-        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
+        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool isInner)
             : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).RequireOldLeadPoint())
         {
-            BuildFromInput(updateLeadPointInput0, bool0);
+            BuildFromInput(updateLeadPointInput0, isInner);
         }
 
-        private void BuildFromInput(LeadPointInput leadPointInput, bool flag9)
+        private void BuildFromInput(LeadPointInput leadPointInput, bool isUpdate)
         {
             IDrawObject targetShape = leadPointInput.RequireTargetShape();
             CAMShapeTool targetCamShape = leadPointInput.RequireTargetCamShape();
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list)
                 ?? throw new LeadPointFailedException();
             UnitPoint[] polylinePoints = targetShape.GetPolylinePoints(isAllPoints: true);
-            if (flag9)
+            if (isUpdate)
             {
                 closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam.ChangeParameterOrder();
                 polylinePoints = closeShapeTool.CloseShapeParam.DrawingObjects.First().GetPolylinePoints(isAllPoints: true);
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (isAllowedToValidate)
             {
                 LeadPoint leadPoint = this;
-                leadPointInput.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint, bool0: false);
+                leadPointInput.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint, allowIntersection: false);
             }
         }
 

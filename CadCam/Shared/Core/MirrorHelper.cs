@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (leadPoint is not null and MicroJointCloseShapeLeadPoint)
                 {
-                    LeadPoint? transformedMicroJointLead = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, bool0: false, camShapes);
+                    LeadPoint? transformedMicroJointLead = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, isCopy: false, camShapes);
                     if (transformedMicroJointLead == null)
                     {
                         return result;
@@ -591,7 +591,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (firstLeadPoint is not null and MicroJointCloseShapeLeadPoint)
                     {
-                        LeadPoint? otherTransformedMicroJointLead = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, closeShape, configurationSettings, bool0: true, []);
+                        LeadPoint? otherTransformedMicroJointLead = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, closeShape, configurationSettings, isCopy: true, []);
                         if (otherTransformedMicroJointLead == null)
                         {
                             return result;

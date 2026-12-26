@@ -158,7 +158,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (TryCreateLoopContour(lastCutEdgeLeadPoint, ref otherCloseShape, loopSetting, camShapes, isLeadIn: true))
                         {
                             lastCutEdgeHandled = true;
-                            LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint, otherCloseShape, lastCutEdgeLeadPoint.Type, flag9: false);
+                            LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint, otherCloseShape, lastCutEdgeLeadPoint.Type, includeBevel: false);
                         }
                     }
                 }

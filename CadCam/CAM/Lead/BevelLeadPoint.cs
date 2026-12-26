@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             _ = leadPoint.LeadInRadius;
             double num = leadPoint.LeadInLength;
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (leadPoint.IsModified && leadPoint.LeadInObject is LineTool)
             {
                 num = GetLineLength(leadPoint.LeadInObject);
@@ -474,7 +474,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (!leadPoint.IsModified)
                 {
-                    double leadInRadius = 3.0 * num2;
+                    double leadInRadius = 3.0 * offset;
                     num = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                 }
                 double normalAngle = shapeAngle + 90.0;
@@ -491,7 +491,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double lineAngle = shapeAngle;
                 if (!leadPoint.IsModified)
                 {
-                    num = (2.0 * num2) + MExtraOffsetDistance;
+                    num = (2.0 * offset) + MExtraOffsetDistance;
                 }
                 double oppositeAngle = lineAngle + 180.0;
                 leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, num, oppositeAngle, bool0: true);
@@ -506,11 +506,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = leadPoint.LeadInRadius;
             _ = leadPoint.LeadInLength;
             double num = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             double leadInLength;
             if (isInnerCloseShape)
             {
-                double leadInRadius = 3.0 * num2;
+                double leadInRadius = 3.0 * offset;
                 leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                 CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
                 IDrawObject originalSideObject = GetOriginalSideObject(curve);
@@ -542,7 +542,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
                 return;
             }
-            leadInLength = (2.0 * num2) + MExtraOffsetDistance;
+            leadInLength = (2.0 * offset) + MExtraOffsetDistance;
             CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             if (leadInLength == 0.0)
             {
@@ -580,7 +580,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = leadPoint.LeadInRadius;
             double num = leadPoint.LeadInLength;
             double lineAngle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
-            double num3 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (leadPoint.IsModified && leadPoint.LeadInObject is LineTool)
             {
                 num = GetLineLength(leadPoint.LeadInObject);
@@ -589,7 +589,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (!leadPoint.IsModified)
                 {
-                    double leadInRadius = 3.0 * num3;
+                    double leadInRadius = 3.0 * offset;
                     num = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                 }
                 CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (!leadPoint.IsModified)
             {
-                num = (2.0 * num3) + MExtraOffsetDistance;
+                num = (2.0 * offset) + MExtraOffsetDistance;
             }
             CloseShapeTool? originalSideCloseShape2 = OriginalSideCloseShape;
             if (num == 0.0)
@@ -770,7 +770,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadOutAsArcSelected = false;
             double leadOutLength = leadPoint.LeadOutLength;
             _ = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             double num;
             if (isInnerCloseShape)
             {
@@ -811,7 +811,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
                 return;
             }
-            leadOutLength = num2 + MExtraOffsetDistance;
+            leadOutLength = offset + MExtraOffsetDistance;
             if (configuration.IsLaserMachine)
             {
                 LeadStrategyHelper.ResetValues(ref leadOutLength);
@@ -853,7 +853,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadOutAsArcSelected = false;
             double leadOutLength = leadPoint.LeadOutLength;
             _ = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (leadPoint.IsModified && leadPoint.LeadInObject is LineTool)
             {
                 leadOutLength = GetLineLength(leadPoint.LeadOutObject);
@@ -908,7 +908,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (!leadPoint.IsModified)
             {
-                leadOutLength = num2 + MExtraOffsetDistance;
+                leadOutLength = offset + MExtraOffsetDistance;
             }
             if (configuration.IsLaserMachine)
             {

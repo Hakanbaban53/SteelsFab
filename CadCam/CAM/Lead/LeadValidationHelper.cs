@@ -12,40 +12,40 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadValidationHelper
     {
-        public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShape, ref LeadPoint leadPoint, bool bool0)
+        public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShape, ref LeadPoint leadPoint, bool allowIntersection)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             ArgumentNullException.ThrowIfNull(leadPoint);
             bool flag = leadPoint.LeadOutLength > 0.0;
-            bool flag2 = leadPoint.LeadInLength > 0.0;
-            bool flag3 = leadPoint.LeadOutLength > 0.0;
-            bool flag4 = leadPoint.LeadInLength > 0.0;
+            bool hasLeadIn = leadPoint.LeadInLength > 0.0;
+            bool hasLeadOut = leadPoint.LeadOutLength > 0.0;
+            bool hasSecondLeadIn = leadPoint.LeadInLength > 0.0;
             if (leadPoint.IsLeadInAsArcSelected)
             {
-                if (bool0)
+                if (allowIntersection)
                 {
-                    flag2 = HasLeadInOutLength(leadPoint.LeadInRadius);
+                    hasLeadIn = HasLeadInOutLength(leadPoint.LeadInRadius);
                 }
                 else
                 {
-                    flag4 = HasLeadInOutLength(leadPoint.LeadInRadius);
+                    hasSecondLeadIn = HasLeadInOutLength(leadPoint.LeadInRadius);
                 }
             }
             if (leadPoint.IsLeadOutAsArcSelected)
             {
-                if (bool0)
+                if (allowIntersection)
                 {
                     flag = HasLeadInOutLength(leadPoint.LeadOutRadius);
                 }
                 else
                 {
-                    flag3 = HasLeadInOutLength(leadPoint.LeadOutRadius);
+                    hasLeadOut = HasLeadInOutLength(leadPoint.LeadOutRadius);
                 }
             }
             bool isLeadPointValid;
-            if (bool0)
+            if (allowIntersection)
             {
-                isLeadPointValid = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                isLeadPointValid = !hasLeadIn || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
                 if (isLeadPointValid && flag)
                 {
                     isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
@@ -53,10 +53,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                bool flag7;
-                bool flag6 = !(flag7 = leadPoint is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-                isLeadPointValid = !flag4 || flag6 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (isLeadPointValid && flag3 && !flag7 && leadPoint.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
+                bool isBevelLead;
+                bool skipLeadInCheck = !(isBevelLead = leadPoint is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
+                isLeadPointValid = !hasSecondLeadIn || skipLeadInCheck || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (isLeadPointValid && hasLeadOut && !isBevelLead && leadPoint.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
                 {
                     isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
@@ -64,9 +64,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return (_ = (!isLeadPointValid) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : isLeadPointValid) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
-        public static bool HasLeadInOutLength(double double0)
+        public static bool HasLeadInOutLength(double length)
         {
-            return double0 is < 0.0 or > 0.0001;
+            return length is < 0.0 or > 0.0001;
         }
 
         public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double leadInLength, double leadOutLength, double leadInRadius, double leadOutRadius, ref LeadPoint leadPoint, double cuttingOffset = -1.0)
@@ -75,18 +75,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(leadPoint);
             _ = leadPoint.LeadOutLength > 0.0;
             _ = leadPoint.LeadInLength > 0.0;
-            bool flag2;
+            bool hasRadius;
             if (leadPoint.IsLeadInAsArcSelected)
             {
-                flag2 = leadInRadius > 0.0;
+                hasRadius = leadInRadius > 0.0;
                 if (cuttingOffset is not -1.0 or 0.0)
                 {
-                    flag2 = false;
+                    hasRadius = false;
                 }
             }
             else
             {
-                flag2 = leadInLength > 0.0;
+                hasRadius = leadInLength > 0.0;
             }
 
             bool flag;
@@ -102,12 +102,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 flag = leadOutLength > 0.0;
             }
-            bool flag3 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-            if (flag3 && flag)
+            bool isValid = !hasRadius || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+            if (isValid && flag)
             {
-                flag3 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
+                isValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
             }
-            return (_ = (!flag3) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
+            return (_ = (!isValid) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : isValid) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
         private static bool IsCommonCutLeadTouchingInnerContour(LeadPoint leadPoint)
@@ -120,8 +120,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             foreach (CloseShapeTool closedShapeInnerObject in leadPoint.RequireCamShape().CAMShapeParam.ClosedShapeInnerObjects)
             {
                 bool isPointInsideContour = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadInPoint);
-                bool flag3 = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadOutPoint);
-                if ((isPointInsideContour || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint.LiPointOnShape, isAllPoints: false) || closedShapeInnerObject.IsPointOn(leadPoint.LoPointOnShape, isAllPoints: false)))
+                bool isOutPointInside = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadOutPoint);
+                if ((isPointInsideContour || isOutPointInside) && (closedShapeInnerObject.IsPointOn(leadPoint.LiPointOnShape, isAllPoints: false) || closedShapeInnerObject.IsPointOn(leadPoint.LoPointOnShape, isAllPoints: false)))
                 {
                     flag = true;
                 }
@@ -448,8 +448,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list = [firstDrawObject, secondDrawObject];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             bool flag = boundingRectangle.Width.EqualsInPrecision4(0.0);
-            bool flag2 = boundingRectangle.Height.EqualsInPrecision4(0.0);
-            if ((flag && flag2) || (!flag && !flag2))
+            bool isFlat = boundingRectangle.Height.EqualsInPrecision4(0.0);
+            if ((flag && isFlat) || (!flag && !isFlat))
             {
                 return boundingRectangle;
             }
@@ -457,7 +457,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 boundingRectangle.Width = num;
             }
-            if (flag2)
+            if (isFlat)
             {
                 boundingRectangle.Height = num;
             }
@@ -582,12 +582,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return true;
             }
-            double value6 = 0.01;
-            double value7 = 0.1;
+            double tolerance = 0.01;
+            double looseTolerance = 0.1;
             bool result;
-            if (!(result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, value6)))
+            if (!(result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, tolerance)))
             {
-                result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, value7);
+                result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, looseTolerance);
             }
             return result;
         }
@@ -610,16 +610,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : !checkIn && checkOut && IsLeadIntersectWithShape(secondShapeParameter, list, secondUnitPoint);
         }
 
-        public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShape, int int0, int originalObjectCount)
+        public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShape, int cornerIndex, int originalObjectCount)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
-            if (originalObjectCount < 3 || originalObjectCount > closeShape.CloseShapeParam.DrawingObjects.Count || int0 < 0 || int0 >= originalObjectCount)
+            if (originalObjectCount < 3 || originalObjectCount > closeShape.CloseShapeParam.DrawingObjects.Count || cornerIndex < 0 || cornerIndex >= originalObjectCount)
             {
                 return false;
             }
 
-            int num = (int0 - 1) % originalObjectCount;
-            int index = (int0 + 1) % originalObjectCount;
+            int num = (cornerIndex - 1) % originalObjectCount;
+            int index = (cornerIndex + 1) % originalObjectCount;
             if (num < 0)
             {
                 num += originalObjectCount;

@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (newLeadPointInput0.IsAllowedToValidate)
             {
                 LeadPoint leadPoint = this;
-                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint, bool0: false);
+                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint, allowIntersection: false);
             }
         }
 

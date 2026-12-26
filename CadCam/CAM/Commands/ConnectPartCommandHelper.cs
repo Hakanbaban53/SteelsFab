@@ -190,8 +190,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num, 10000.0, roundToWhole: false);
                 UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num + Math.PI, 10000.0, roundToWhole: false);
                 LightLineParameter line = new(unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole);
-                int num2 = ShapeIntersectionHelper.CurveLineIntersectionExtended(boundary, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
-                if (num2 > 0)
+                int intersectionCount = ShapeIntersectionHelper.CurveLineIntersectionExtended(boundary, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+                if (intersectionCount > 0)
                 {
                     intersections.Add(iP);
                     intersections.Add(iP2);
