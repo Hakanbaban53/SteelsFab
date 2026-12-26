@@ -1,6 +1,4 @@
-using System;
 using System.ComponentModel;
-using System.Threading;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
@@ -10,8 +8,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private CommandEnums.InputPropertyStatus inputPropertyStatus;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus_1;
-
-        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public CommandEnums.InputPropertyStatus XStatus
         {
@@ -33,33 +29,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-            remove
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-        }
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public PointStatus()
         {
@@ -74,7 +44,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
         public void Reset()

@@ -4086,7 +4086,6 @@ namespace SteelsFab.Desktop.Windows
         private void RectangularCommonCutButton_Click(object? sender, RoutedEventArgs e)
         {
             RectangularCommonCutCommand rectangularCommonCutCommand = new();
-            rectangularCommonCutCommand.AutoCommonCutEventHandler += EnableToolPathTools;
             RunCommand(rectangularCommonCutCommand);
             CurrentCommand.Execute();
         }

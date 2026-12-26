@@ -115,8 +115,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private bool bool_6;
 
-        private EventHandler? eventHandler_0;
-
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
 
         private double double_2;
@@ -124,7 +122,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private double double_3;
 
         private bool bool_7 = true;
-
 
         public bool IsShowBevelTopChanged { get; private set; }
 
@@ -213,33 +210,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public new event PropertyChangedEventHandler? PropertyChanged;
 
-        public event EventHandler SettingsChanged
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? SettingsChanged;
 
         private CheckBox ChbPartCuttingTime => pdfReportSettings.chbPartCuttingTime;
         private CheckBox ChbLeadInOutTime => pdfReportSettings.chbLeadInOutTime;
@@ -1488,7 +1459,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
 
                 CloseWindowHandler?.Invoke();
-                eventHandler_0?.Invoke(sender, e);
+                SettingsChanged?.Invoke(sender, e);
             }
             finally
             {
@@ -2052,7 +2023,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-
         private void ShowPdfLogoPreview(PdfExportSettings settings)
         {
             ReplacePdfLogoPreview(ReadPdfLogo(settings.GetCustomerLogoLocalValue()) ?? ReadPdfLogo(ApplicationPaths.ReportLogo));
@@ -2415,7 +2385,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ChkManualLeadInput.IsCheckedChanged -= ChkManualLeadInputChecked;
             ChkUseLeadSettingsFromDB.IsCheckedChanged -= ChkUseLeadSettingsFromDBUnchecked;
         }
-
 
     }
 }

@@ -1,7 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
-using System;
 using System.ComponentModel;
-using System.Threading;
 using Avalonia.Controls;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -12,7 +10,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private double double_0;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus;
-        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public double Value
         {
@@ -36,33 +33,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public TextBox TextBox { get; private set; }
 
-        public event PropertyChangedEventHandler? PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-            remove
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-        }
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public DoubleProperty(TextBox textBox1)
         {
@@ -72,7 +43,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
         public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)

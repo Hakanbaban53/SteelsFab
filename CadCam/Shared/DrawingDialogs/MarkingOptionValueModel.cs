@@ -3,7 +3,6 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
-using System.Threading;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
@@ -18,8 +17,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private string string_3;
 
         private string string_4;
-
-        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public string MarkDrillingPoint
         {
@@ -65,33 +62,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-            remove
-            {
-                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler? propertyChangedEventHandler2;
-                do
-                {
-                    propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
-                    propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
-                }
-                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
-            }
-        }
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public MarkingOptionValueModel(MarkingOptionSettingValue markigOptionSettingValue0)
         {
@@ -129,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected void OnPropertyChanged(string string5)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string5));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string5));
         }
     }
 }

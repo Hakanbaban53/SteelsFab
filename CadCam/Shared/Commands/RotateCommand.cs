@@ -9,7 +9,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -29,7 +28,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public bool IsRotateWithMouse { get; set; } = bool4;
         private UnitPoint unitPoint;
-        private EventHandler? eventHandler_0;
 
         private double double_1;
 
@@ -42,34 +40,6 @@ namespace SteelsFab.CadCam.Shared.Commands
         private List<RotationState>? rotationStates;
 
         private List<CAMShapeTool>? list_1;
-
-        public event EventHandler OnManualNestingPartRotated
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
 
         public override void Execute()
         {

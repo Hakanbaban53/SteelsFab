@@ -54,10 +54,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private readonly CommonEnums.FileExtension[]? fileExtensions;
 
-        private EventHandler<EssiImportEventArgs>? eventHandler_0;
-
-        private EventHandler<OpenNestingEventArgs>? eventHandler_1;
-
         private List<IDrawObject>? list_0;
         private RectangleF rectangleF;
 
@@ -73,61 +69,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public int MaterialThicknessId { get; set; }
 
-        public event EventHandler<EssiImportEventArgs> EssiImported
-        {
-            add
-            {
-                EventHandler<EssiImportEventArgs>? eventHandler = eventHandler_0;
-                EventHandler<EssiImportEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<EssiImportEventArgs> value2 = (EventHandler<EssiImportEventArgs>)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler<EssiImportEventArgs>? eventHandler = eventHandler_0;
-                EventHandler<EssiImportEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<EssiImportEventArgs>? value2 = (EventHandler<EssiImportEventArgs>?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler<EssiImportEventArgs>? EssiImported;
 
-        public event EventHandler<OpenNestingEventArgs> OpenNesting
-        {
-            add
-            {
-                EventHandler<OpenNestingEventArgs>? eventHandler = eventHandler_1;
-                EventHandler<OpenNestingEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<OpenNestingEventArgs> value2 = (EventHandler<OpenNestingEventArgs>)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler<OpenNestingEventArgs>? eventHandler = eventHandler_1;
-                EventHandler<OpenNestingEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<OpenNestingEventArgs>? value2 = (EventHandler<OpenNestingEventArgs>?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler<OpenNestingEventArgs>? OpenNesting;
 
         public OpenFileCommand()
         {
@@ -567,7 +511,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                eventHandler_0?.Invoke(this, new EssiImportEventArgs
+                EssiImported?.Invoke(this, new EssiImportEventArgs
                 {
                     FileName = text,
                     IsAllowAddPartsToPanel = isAllowAddPartsToPanel,
@@ -579,7 +523,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void Method10(List<SheetStockDetails>? selectedSSHFiles)
         {
-            eventHandler_1?.Invoke(this, new OpenNestingEventArgs
+            OpenNesting?.Invoke(this, new OpenNestingEventArgs
             {
                 SelectedFiles = ImportFiles,
                 MaterialThicknessId = MaterialThicknessId,

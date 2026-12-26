@@ -8,7 +8,6 @@ using System;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -27,10 +26,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
         protected bool _IsBitmapRefreshRequired;
 
         private UnitPoint unitPoint_0 = new(0.0, 0.0);
-
-        private delegateOnMeasurementChange? delegateOnMeasurementChange_0;
-
-        private CanvasMouseMoveEventHandler? delOnMouseMoveHanldle_0;
 
         internal Action? OpenContextMenu { get; set; }
 
@@ -90,63 +85,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public float StrokeWidth => 1f / GetZoomValue();
 
-        public event delegateOnMeasurementChange OnMeasurementChange
-        {
-            add
-            {
-                delegateOnMeasurementChange? delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
-                delegateOnMeasurementChange? delegateOnMeasurementChange3;
-                do
-                {
-                    delegateOnMeasurementChange3 = delegateOnMeasurementChange2;
-                    delegateOnMeasurementChange value2 = (delegateOnMeasurementChange)Delegate.Combine(delegateOnMeasurementChange3, value);
-                    delegateOnMeasurementChange2 = Interlocked.CompareExchange(ref delegateOnMeasurementChange_0, value2, delegateOnMeasurementChange3);
-                }
-                while ((object?)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
-            }
-            remove
-            {
-                delegateOnMeasurementChange? delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
-                delegateOnMeasurementChange? delegateOnMeasurementChange3;
-                do
-                {
-                    delegateOnMeasurementChange3 = delegateOnMeasurementChange2;
-                    delegateOnMeasurementChange? value2 = (delegateOnMeasurementChange?)Delegate.Remove(delegateOnMeasurementChange3, value);
-                    delegateOnMeasurementChange2 = Interlocked.CompareExchange(ref delegateOnMeasurementChange_0, value2, delegateOnMeasurementChange3);
-                }
-                while ((object?)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
-            }
-        }
+        public event delegateOnMeasurementChange? OnMeasurementChange;
 
         public event EventHandler? ViewportPanned;
 
-        public event CanvasMouseMoveEventHandler CustomMouseMove
-        {
-            add
-            {
-                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle3;
-                do
-                {
-                    delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
-                    CanvasMouseMoveEventHandler value2 = (CanvasMouseMoveEventHandler)Delegate.Combine(delOnMouseMoveHanldle3, value);
-                    delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
-                }
-                while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
-            }
-            remove
-            {
-                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                CanvasMouseMoveEventHandler? delOnMouseMoveHanldle3;
-                do
-                {
-                    delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
-                    CanvasMouseMoveEventHandler? value2 = (CanvasMouseMoveEventHandler?)Delegate.Remove(delOnMouseMoveHanldle3, value);
-                    delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
-                }
-                while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
-            }
-        }
+        public event CanvasMouseMoveEventHandler? CustomMouseMove;
 
         public DrawingCanvasControl()
         {
@@ -343,13 +286,13 @@ namespace SteelsFab.CadCam.Shared.Rendering
             MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
             LastMouseWheelPoint = MousePoint;
             UpdateViewPort();
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
         }
 
         protected virtual void CanvasD2DOnMouseMiddleDownDoubleClick(object? sender, EventArgs e)
         {
             FitSurface(CurrentCanvas.GetObjectsForFitToWindow());
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
             DoInvalidate();
         }
 
@@ -368,14 +311,14 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 return;
             }
             CurrentCanvas.OnMouseMove(UpdatePointerPosition());
-            delOnMouseMoveHanldle_0?.Invoke(sender, e);
+            CustomMouseMove?.Invoke(sender, e);
         }
 
         protected virtual void CanvasD2DOnMouseMiddleUp(object sender, bool viewChanged)
         {
             UpdateViewPort();
             _IsBitmapRefreshRequired = viewChanged;
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
         }
 
         protected virtual void CanvasD2DOnMouseLeftUp(object? sender, EventArgs e)
@@ -515,7 +458,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             FitSurface(list0);
             UpdateViewPort();
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
         }
 
         private void FitSurface(List<IDrawObject> objects)
@@ -539,7 +482,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             CanvasD2D.SetFitToWindow(rectangleF0);
             UpdateViewPort();
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
         }
 
         public virtual void UpdateFromConfigurationSettings(Configuration configuration0)
@@ -610,7 +553,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             CanvasD2D.Zoom(float0, float1, float2);
             UpdateViewPort();
-            delegateOnMeasurementChange_0?.Invoke();
+            OnMeasurementChange?.Invoke();
             DoInvalidate();
         }
 

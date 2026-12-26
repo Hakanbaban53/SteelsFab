@@ -5,10 +5,8 @@ using SteelsFab.CadCam.CAM.Toolpaths;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Commands;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -18,37 +16,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MirrorCommand(CommonEnums.EFlipType eFlipType1) : BaseCommand
     {
-        private EventHandler? eventHandler_0;
 
         private readonly CommonEnums.EFlipType eFlipType_0 = eFlipType1;
-
-        public event EventHandler OnManualNestingPartRotated
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
 
         public override void Execute()
         {

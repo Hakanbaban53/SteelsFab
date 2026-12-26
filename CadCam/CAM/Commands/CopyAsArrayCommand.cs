@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Threading;
 using SteelsFab.CadCam.CAM.Parts;
 using Vector2 = System.Numerics.Vector2;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -21,8 +20,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CopyAsArrayCommand : BaseCommand
     {
-
-        private EventHandler? eventHandler_0;
 
         private UnitPoint unitPoint_1;
 
@@ -52,33 +49,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public event EventHandler OnManualNestingPartCopyAsArray
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnManualNestingPartCopyAsArray;
 
         public override void Execute()
         {
@@ -559,7 +530,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 otherDrawObject.UpdateInRTreeDirect();
             }
             camCanvas.SaveShapesToMultiSheetDirectory();
-            (eventHandler_0 ?? throw new UnreachableException("eventHandler_0 has no value."))(null, EventArgs.Empty);
+            (OnManualNestingPartCopyAsArray ?? throw new UnreachableException("OnManualNestingPartCopyAsArray has no value."))(null, EventArgs.Empty);
             camCanvas.DataModel.RemoveSelectedObjects();
             camCanvas.SetCommand(new NoneCommand());
             camCanvas.DataModel.UpdateRTree();

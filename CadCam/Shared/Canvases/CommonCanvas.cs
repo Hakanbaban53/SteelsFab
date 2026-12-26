@@ -54,7 +54,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public delegate void DelegateHideDrawingInputControl();
 
-
         public class ObjectForCorrectContour
         {
             public required IDrawObject Shape { get; set; }
@@ -74,8 +73,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
             public required ObjectForCorrectContour Second { get; set; }
         }
-
-        private MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate_0;
 
         public DelegateSetDrawingInputControl? SetDrawingInputControl { get; set; }
 
@@ -99,7 +96,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         protected IDrawObject? currentBevelCamShape;
 
-
         public CommonEnums.EShape MCurrentShape { get; set; }
 
         public CanvasCommandHelper MCommandHelper { get; set; }
@@ -109,7 +105,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
         public object? OtherValue { get; set; }
 
         public SheetDimensions MCanvasSize { get; set; }
-
 
         public Configuration ObjConfiguration { get; set; } = Configuration.GetConfigurationCloned();
 
@@ -125,9 +120,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         internal CanvasOperationArgs? canvasOperationArgs_0;
 
-        private EventHandler? eventHandler_0;
-
-        private EventHandler? eventHandler_1;
         private bool suppressCommandChanged;
 
         private UnitPoint unitPoint_0;
@@ -284,89 +276,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
             set => rectangleF_1 = value;
         }
 
-        public event MouseLeftButtonUpCallBackDelegate HandleMouseLeftButtonUpCallBack
-        {
-            add
-            {
-                MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate = mouseLeftButtonUpCallBackDelegate_0;
-                MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate2;
-                do
-                {
-                    mouseLeftButtonUpCallBackDelegate2 = mouseLeftButtonUpCallBackDelegate;
-                    MouseLeftButtonUpCallBackDelegate value2 = (MouseLeftButtonUpCallBackDelegate)Delegate.Combine(mouseLeftButtonUpCallBackDelegate2, value);
-                    mouseLeftButtonUpCallBackDelegate = Interlocked.CompareExchange(ref mouseLeftButtonUpCallBackDelegate_0, value2, mouseLeftButtonUpCallBackDelegate2);
-                }
-                while ((object?)mouseLeftButtonUpCallBackDelegate != mouseLeftButtonUpCallBackDelegate2);
-            }
-            remove
-            {
-                MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate = mouseLeftButtonUpCallBackDelegate_0;
-                MouseLeftButtonUpCallBackDelegate? mouseLeftButtonUpCallBackDelegate2;
-                do
-                {
-                    mouseLeftButtonUpCallBackDelegate2 = mouseLeftButtonUpCallBackDelegate;
-                    MouseLeftButtonUpCallBackDelegate? value2 = (MouseLeftButtonUpCallBackDelegate?)Delegate.Remove(mouseLeftButtonUpCallBackDelegate2, value);
-                    mouseLeftButtonUpCallBackDelegate = Interlocked.CompareExchange(ref mouseLeftButtonUpCallBackDelegate_0, value2, mouseLeftButtonUpCallBackDelegate2);
-                }
-                while ((object?)mouseLeftButtonUpCallBackDelegate != mouseLeftButtonUpCallBackDelegate2);
-            }
-        }
+        public event MouseLeftButtonUpCallBackDelegate? HandleMouseLeftButtonUpCallBack;
 
-        public event EventHandler OnManualNestingPartRemoved
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnManualNestingPartRemoved;
 
-        public event EventHandler OnCanvasInvalidated
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_1;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_1;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnCanvasInvalidated;
 
         /// <summary>
         /// Raised after the active command has changed through the canvas command API.
@@ -1813,7 +1727,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
             DoInvalidate();
         }
 
-
         public virtual void SetSizeOfCanvas(SheetDimensions size0)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(size0.Width);
@@ -1834,7 +1747,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 SetCommand(CommonEnums.ECommandType.Select);
                 return;
             }
-            EventHandler? manualNestingPartRemoved = eventHandler_0;
+            EventHandler? manualNestingPartRemoved = OnManualNestingPartRemoved;
             List<CAMShapeTool>? list = manualNestingPartRemoved is null
                 ? null : [.. DataModel.SelectedObjects.Cast<CAMShapeTool>()];
             DataModel.DeleteSelectedObject(DataModel.ActiveLayer);
@@ -1916,7 +1829,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public void DoInvalidate()
         {
-            eventHandler_1?.Invoke(this, EventArgs.Empty);
+            OnCanvasInvalidated?.Invoke(this, EventArgs.Empty);
         }
 
         public virtual void UpdateConfiguration()
@@ -2502,7 +2415,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
             }
             CurrentCommand.Execute(MousePoint, hitList, CommandEnums.CommandSenderType.MouseUp);
-            mouseLeftButtonUpCallBackDelegate_0?.Invoke();
+            HandleMouseLeftButtonUpCallBack?.Invoke();
         }
 
         protected UnitPoint GetMousePoint(PointF pointF0)
@@ -2674,7 +2587,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case DrawingKey.Delete:
                     {
                         DeleteCommand deleteCommand = new();
-                        deleteCommand.OnManualNestingPartRemoved += eventHandler_0;
+                        deleteCommand.OnManualNestingPartRemoved += OnManualNestingPartRemoved;
                         SetCommand(deleteCommand);
                         CurrentCommand.Execute();
                         SetCommand(new NoneCommand());

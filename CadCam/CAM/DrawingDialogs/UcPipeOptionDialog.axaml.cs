@@ -58,8 +58,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
         internal Func<string, Task>? PresentRequiredMessage { get; set; }
 
-        private EventHandler? eventHandler_0;
-
         public double PipeLength
         {
             get => double_2;
@@ -175,33 +173,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        public event EventHandler SettingsChanged
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_0;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? SettingsChanged;
 
         public UcPipeOptionDialog()
         {
@@ -361,7 +333,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 StockManager.RemoveSelection();
             }
             CloseWindowHandler?.Invoke();
-            eventHandler_0?.Invoke(sender, e);
+            SettingsChanged?.Invoke(sender, e);
         }
 
         private void SavePipeJobSettings()

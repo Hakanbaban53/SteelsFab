@@ -15,7 +15,6 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -144,9 +143,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        private EventHandler? eventHandler_3;
-
-        private EventHandler<UpdateSheetPreviewEventArgs>? eventHandler_4;
         public RemnantTool? RemnantShape { get; set; }
 
         private readonly double double_1;
@@ -256,61 +252,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public event EventHandler OnManualNestingPartRotated
-        {
-            add
-            {
-                EventHandler? eventHandler = eventHandler_3;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_3, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = eventHandler_3;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_3, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnManualNestingPartRotated;
 
-        public event EventHandler<UpdateSheetPreviewEventArgs> OnUpdateSheetPreview
-        {
-            add
-            {
-                EventHandler<UpdateSheetPreviewEventArgs>? eventHandler = eventHandler_4;
-                EventHandler<UpdateSheetPreviewEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<UpdateSheetPreviewEventArgs> value2 = (EventHandler<UpdateSheetPreviewEventArgs>)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_4, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler<UpdateSheetPreviewEventArgs>? eventHandler = eventHandler_4;
-                EventHandler<UpdateSheetPreviewEventArgs>? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler<UpdateSheetPreviewEventArgs>? value2 = (EventHandler<UpdateSheetPreviewEventArgs>?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref eventHandler_4, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler<UpdateSheetPreviewEventArgs>? OnUpdateSheetPreview;
 
         public CamCanvas()
         {
@@ -732,7 +676,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public void UpdateSheetPreview(int sheetIndexInPanel)
         {
-            eventHandler_4?.Invoke(this, new UpdateSheetPreviewEventArgs
+            OnUpdateSheetPreview?.Invoke(this, new UpdateSheetPreviewEventArgs
             {
                 SheetIndexInPanel = sheetIndexInPanel
             });
@@ -814,7 +758,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 MCommandHelper.HandleRotate(rotationAngle, boundingBoxCenter, list);
                 UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
-                eventHandler_3?.Invoke(null, EventArgs.Empty);
+                OnManualNestingPartRotated?.Invoke(null, EventArgs.Empty);
             }
             else if (CurrentCommand is MoveCommand moveCommand)
             {
@@ -964,7 +908,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 RotatePartsWith(list, num, bool_12: false);
                 UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
-                eventHandler_3?.Invoke(null, EventArgs.Empty);
+                OnManualNestingPartRotated?.Invoke(null, EventArgs.Empty);
             }
             else if (CurrentCommand is MoveCommand moveCommand)
             {

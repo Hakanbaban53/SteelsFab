@@ -1,12 +1,9 @@
-using System;
 using System.ComponentModel;
-using System.Threading;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class OriginDetails : INotifyPropertyChanged
     {
-        private PropertyChangedEventHandler? propertyChanged;
 
         private UnitPoint currentOriginPoint;
 
@@ -46,33 +43,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged
-        {
-            add
-            {
-                PropertyChangedEventHandler? handler = propertyChanged;
-                PropertyChangedEventHandler? previous;
-                do
-                {
-                    previous = handler;
-                    PropertyChangedEventHandler? combined = (PropertyChangedEventHandler?)Delegate.Combine(previous, value);
-                    handler = Interlocked.CompareExchange(ref propertyChanged, combined, previous);
-                }
-                while ((object?)handler != previous);
-            }
-            remove
-            {
-                PropertyChangedEventHandler? handler = propertyChanged;
-                PropertyChangedEventHandler? previous;
-                do
-                {
-                    previous = handler;
-                    PropertyChangedEventHandler? combined = (PropertyChangedEventHandler?)Delegate.Remove(previous, value);
-                    handler = Interlocked.CompareExchange(ref propertyChanged, combined, previous);
-                }
-                while ((object?)handler != previous);
-            }
-        }
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public OriginDetails(UnitPoint origin)
         {
@@ -82,7 +53,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected void OnPropertyChanged(string propertyName)
         {
-            propertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }
