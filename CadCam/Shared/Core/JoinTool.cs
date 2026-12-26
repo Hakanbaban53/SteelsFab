@@ -284,28 +284,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     chain.AddRange(points);
                     continue;
                 }
-                bool connected = true;
-                if (IsSameWholePoint(chain[^1], points[0]))
-                {
-                }
-                else if (IsSameWholePoint(chain[^1], points[^1]))
-                {
-                    points.Reverse();
-                }
-                else if (IsSameWholePoint(chain[0], points[0]))
-                {
-                    chain.Reverse();
-                }
-                else if (IsSameWholePoint(chain[0], points[^1]))
-                {
-                    chain.Reverse();
-                    points.Reverse();
-                }
-                else
-                {
-                    connected = false;
-                }
-                if (connected)
+                if (TryAlign(chain, points))
                 {
                     points.RemoveAt(0);
                 }
@@ -313,6 +292,32 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             chain.Reverse();
             return [.. chain];
+        }
+
+        /// <summary>Turns the lists so that <paramref name="points"/> starts where <paramref name="chain"/> ends.</summary>
+        private static bool TryAlign(List<UnitPoint> chain, List<UnitPoint> points)
+        {
+            if (IsSameWholePoint(chain[^1], points[0]))
+            {
+                return true;
+            }
+            if (IsSameWholePoint(chain[^1], points[^1]))
+            {
+                points.Reverse();
+                return true;
+            }
+            if (IsSameWholePoint(chain[0], points[0]))
+            {
+                chain.Reverse();
+                return true;
+            }
+            if (IsSameWholePoint(chain[0], points[^1]))
+            {
+                chain.Reverse();
+                points.Reverse();
+                return true;
+            }
+            return false;
         }
 
         private static bool IsSameWholePoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
