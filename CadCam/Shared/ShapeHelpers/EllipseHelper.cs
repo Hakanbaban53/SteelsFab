@@ -304,8 +304,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             LineParameter lineParameter2 = new(p, p2);
             LineParameter lineParameter = new(p, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter2, flag9: true, isCloseShape: true);
-            List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, flag9: true, isCloseShape: true);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter2, onEllipseOnly: true, isCloseShape: true);
+            List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, onEllipseOnly: true, isCloseShape: true);
             List<UnitPoint> otherUnitPoints = [];
             if (list != null)
             {
@@ -337,12 +337,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(value6), 1.0, roundToWhole: false);
             LineParameter lineParameter = new(unitPoint0, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter, flag9: true, isCloseShape: false);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter, onEllipseOnly: true, isCloseShape: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list;
         }
 
-        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool flag9, bool isCloseShape)
+        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool onEllipseOnly, bool isCloseShape)
         {
             EllipseTool ellipseTool = (EllipseTool)ellipse.Clone();
             ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
@@ -352,11 +352,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint unitPoint = ellipseTool.EllipseParam.CenterPoint - new UnitPoint(ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
             RectangleF rectangleF = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
             List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF, lineParameter.StartPoint, lineParameter.EndPoint, flag9: false);
-            if (flag9 || isCloseShape)
+            if (onEllipseOnly || isCloseShape)
             {
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if ((flag9 && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (isCloseShape && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
+                    if ((onEllipseOnly && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (isCloseShape && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
                     {
                         list.RemoveAt(i);
                         i--;

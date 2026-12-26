@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool bool0, bool hasCommonCut)
+        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool hasMicroJoint, bool hasCommonCut)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).Configuration.DefaultLeadSettings, !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
@@ -115,7 +115,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
             };
-            if (!TryPlaceReversedLeads(newLeadPointInput, this, bool0, hasCommonCut))
+            if (!TryPlaceReversedLeads(newLeadPointInput, this, hasMicroJoint, hasCommonCut))
             {
                 CuttingDrawingObjects = null;
                 throw new LeadPointFailedException();
@@ -127,7 +127,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDrawingObjects = null;
         }
 
-        private bool TryPlaceLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool flag9, bool flag10)
+        private bool TryPlaceLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool hasMicroJoint, bool flag10)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> drawObjects2 = drawObjects;
@@ -153,7 +153,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (isInnerCloseShape)
             {
                 bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
-                return flag9
+                return hasMicroJoint
                     ? newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
                         ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref isAllowedToValidate, bool2: false)
                         : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput.NestedShapesOrEmpty, ref isAllowedToValidate, bool1: true, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction)
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return TryTrimLeadOut(leadPoint, LeadFormulas.GetCuttingOffset(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
-            if (flag9)
+            if (hasMicroJoint)
             {
                 bool isAllowedToValidate2 = newLeadPointInput.IsAllowedToValidate;
                 return newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return TryPlaceCornerLeads(drawObject, secondDrawObject, leadPoint, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput.BevelType, ref flag11, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
         }
 
-        private bool TryPlaceReversedLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool flag9, bool flag10)
+        private bool TryPlaceReversedLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool hasMicroJoint, bool hasCommonCut)
         {
             if (leadPoint.CuttingDrawingObjects is not { Count: > 0 } cuttingDrawingObjects)
             {
@@ -202,7 +202,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (isInnerCloseShape)
             {
                 bool allowValidation = newLeadPointInput.IsAllowedToValidate;
-                return flag9
+                return hasMicroJoint
                     ? newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
                         ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref allowValidation, bool2: false)
                         : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput.NestedShapesOrEmpty, ref allowValidation, bool1: true, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction)
@@ -210,11 +210,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref allowValidation, bool2: false)
                     : TryRestoreCornerLeads(drawObject, secondDrawObject, leadPoint, startPoint, endPoint, configuration, newLeadPointInput.BevelType, ref flag11, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
             }
-            if (flag10)
+            if (hasCommonCut)
             {
                 return TryTrimReversedLeadOut(leadPoint, LeadFormulas.GetCuttingOffset(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
-            if (flag9)
+            if (hasMicroJoint)
             {
                 bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
                 return newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings

@@ -129,8 +129,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double double0)
-            : base(updateLeadPointInput0, bool0: false, double0)
+        public OuterCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth)
+            : base(updateLeadPointInput0, bool0: false, hitWidth)
         {
         }
 
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = oldLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             bool hasSideAndBevelTransition = HasSideAndBevelTransition(closeShapeTool);
-            bool flag9 = false;
+            bool leadRejected = false;
             bool useAlternativeSettings = false;
             if (oldLeadPoint.IsModified)
             {
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LiloPointOnShape = oldLeadPoint.LiloPointOnShape;
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref flag9, useAlternativeSettings, hitWidth, hasSideAndBevelTransition);
+            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref leadRejected, useAlternativeSettings, hitWidth, hasSideAndBevelTransition);
             updateLeadPointInput0.IsValid = outerCloseShapeLeadPointForCuttingDirection;
             updateLeadPointInput0.IsAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             CuttingDrawingObjects = null;

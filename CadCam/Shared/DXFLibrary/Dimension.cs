@@ -319,19 +319,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension CreateDimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string text6)
+        private static Dimension CreateDimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string dimensionText)
         {
             bool flag9 = false;
-            if (text6 == " ")
+            if (dimensionText == " ")
             {
                 flag9 = true;
             }
-            text6 = text6.Trim();
-            if (text6.Equals("null", StringComparison.OrdinalIgnoreCase) || text6 == "<>")
+            dimensionText = dimensionText.Trim();
+            if (dimensionText.Equals("null", StringComparison.OrdinalIgnoreCase) || dimensionText == "<>")
             {
-                text6 = MeasureText(pointF, pointF10, dimensionType);
+                dimensionText = MeasureText(pointF, pointF10, dimensionType);
             }
-            return new Dimension(blockName, pointF, pointF10, pointF11, pointF12, pointF13, pointF14, pointF15, dimensionType, color, text6, flag9);
+            return new Dimension(blockName, pointF, pointF10, pointF11, pointF12, pointF13, pointF14, pointF15, dimensionType, color, dimensionText, flag9);
         }
 
         private static string MeasureText(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)

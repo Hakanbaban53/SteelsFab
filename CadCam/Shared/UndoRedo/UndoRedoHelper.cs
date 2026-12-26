@@ -157,10 +157,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                         {
                             list.Add(new UndoRedoNodeMove(arc3Tool.Id, 0, arc3Tool.Arc3Param.P1, arc3Tool2.Arc3Param.P1));
                         }
-                        int number7 = (!arc3Tool.Arc3Param.IsArc2()) ? 1 : 2;
+                        int pointToEdit = (!arc3Tool.Arc3Param.IsArc2()) ? 1 : 2;
                         if (!arc3Tool.Arc3Param.P2.Equals(arc3Tool2.Arc3Param.P2))
                         {
-                            list.Add(new UndoRedoNodeMove(arc3Tool.Id, number7, arc3Tool.Arc3Param.P2, arc3Tool2.Arc3Param.P2));
+                            list.Add(new UndoRedoNodeMove(arc3Tool.Id, pointToEdit, arc3Tool.Arc3Param.P2, arc3Tool2.Arc3Param.P2));
                         }
                         int number8 = arc3Tool.Arc3Param.IsArc2() ? 1 : 2;
                         if (!arc3Tool.Arc3Param.P3.Equals(arc3Tool2.Arc3Param.P3))

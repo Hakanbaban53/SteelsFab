@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> sameLineIds, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> sameLineIds, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? intesectedEdgesIds = null)
         {
-            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, sameLineIds, closeShape, camshapeTool0, commonCutType0, list5));
+            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, sameLineIds, closeShape, camshapeTool0, commonCutType0, intesectedEdgesIds));
         }
 
         public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint)

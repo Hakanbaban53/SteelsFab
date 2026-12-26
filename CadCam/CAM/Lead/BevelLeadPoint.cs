@@ -208,12 +208,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool bool0, bool _, bool bool2)
+        public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool onEdgesOnly, bool _, bool bool2)
             : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool2)
         {
             OriginalSideCloseShape = updateLeadPointInput0.OriginalSideCloseShape;
             IsLiloPointOnShapeDifferent = false;
-            if (bool0)
+            if (onEdgesOnly)
             {
                 IsLiloPointOnShapeDifferent = true;
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(updateLeadPointInput0.RequireOldLeadPoint().DrawObjects, bool0: true)
@@ -238,7 +238,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            if (bool0 && !TryUpdateLeads(updateLeadPointInput0, this))
+            if (onEdgesOnly && !TryUpdateLeads(updateLeadPointInput0, this))
             {
                 throw new LeadPointFailedException();
             }
@@ -1020,9 +1020,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 for (int num = 0; num < list.Count; num++)
                 {
                     IDrawObject item = list[num];
-                    int number7 = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(item);
+                    int thirdDrawObjectIndex = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(item);
                     bool bevelInnerCloseShapeLeadPointUsingFormulas;
-                    if (!(bevelInnerCloseShapeLeadPointUsingFormulas = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(newLeadPointInput.BevelType, otherDrawObjects, number7, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref checkIntersections, ref leadRejected)))
+                    if (!(bevelInnerCloseShapeLeadPointUsingFormulas = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(newLeadPointInput.BevelType, otherDrawObjects, thirdDrawObjectIndex, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref checkIntersections, ref leadRejected)))
                     {
                         if (leadRejected && num == list.Count - 1 && warnIntersectionAction != null)
                         {
@@ -1148,12 +1148,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             CloseShapeTool? contourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
             CloseShapeTool? otherContourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
             bool useAlternativeSettings = false;
-            bool flag9 = false;
+            bool leadRejected = false;
             bool isBisectPoint = false;
             int thirdDrawObjectIndex = 0;
             return isInnerCloseShape
                 ? LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(updateLeadPointInput, otherDrawObjects, contourWithShapes, otherContourWithShapes, ref useAlternativeSettings, ref leadPoint, ref isAllowedToValidate)
-                : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput, otherDrawObjects, thirdDrawObjectIndex, contourWithShapes, otherContourWithShapes, ref leadPoint, ref isAllowedToValidate, ref flag9, useAlternativeSettings, isBisectPoint);
+                : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput, otherDrawObjects, thirdDrawObjectIndex, contourWithShapes, otherContourWithShapes, ref leadPoint, ref isAllowedToValidate, ref leadRejected, useAlternativeSettings, isBisectPoint);
         }
 
         private static CloseShapeTool CreateContourWithShapes(CloseShapeTool closeShape, ref List<IDrawObject> drawObjects)

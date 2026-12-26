@@ -129,18 +129,18 @@ namespace SteelsFab.CadCam.Shared.Core
             double yWhole = mousePoint.YWhole;
             RectangleLight rectangleLight = RectangleLight.New(currentShapeShadow.CurrentLocation);
             RectangleLight sheetRectangle = ManualNesting.SheetRectangle;
-            double value6 = xWhole < sheetRectangle.Left
+            double unitPointX = xWhole < sheetRectangle.Left
                 ? sheetRectangle.Left - rectangleLight.Left
                 : (!(xWhole > sheetRectangle.Right)) ? (xWhole - num) : (sheetRectangle.Right - rectangleLight.Right);
             double yWhole2 = yWhole < sheetRectangle.Top
                 ? sheetRectangle.Top - rectangleLight.Top
                 : (!(yWhole > sheetRectangle.Bottom)) ? (yWhole - num2) : (sheetRectangle.Bottom - rectangleLight.Bottom);
-            UnitPoint unitPoint = new(value6, yWhole2);
+            UnitPoint unitPoint = new(unitPointX, yWhole2);
             if (unitPoint.IsZero)
             {
                 return false;
             }
-            rectangleLight.Offset(value6, yWhole2);
+            rectangleLight.Offset(unitPointX, yWhole2);
             currentShapeShadow.CAMShapeParam.RequireClosedShapeOuterLayer().Move(unitPoint);
             currentShapeOffsetted.Move(currentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.BoundingBox));
             rectangleLight = RectangleLight.New(currentShapeShadow.BoundingBox);
@@ -1120,10 +1120,10 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             double value6 = wpfcommonCanvas0.CanvasRect.X + wpfcommonCanvas0.ConfigurationSettings.SheetLeftMargin;
-            double value7 = wpfcommonCanvas0.CanvasRect.Y + wpfcommonCanvas0.ConfigurationSettings.SheetTopMargin;
+            double top = wpfcommonCanvas0.CanvasRect.Y + wpfcommonCanvas0.ConfigurationSettings.SheetTopMargin;
             double value8 = wpfcommonCanvas0.CanvasRect.Width - wpfcommonCanvas0.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas0.ConfigurationSettings.SheetRightMargin;
             double value9 = wpfcommonCanvas0.CanvasRect.Height - wpfcommonCanvas0.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas0.ConfigurationSettings.SheetTopMargin;
-            return RectangleLight.New(value6, value7, value8, value9);
+            return RectangleLight.New(value6, top, value8, value9);
         }
 
         private static bool CollidesWithParts(CloseShapeTool closeShape, List<CAMShapeTool>? camShapes, RectangleLight firstRectangleLight, RectangleLight secondRectangleLight)

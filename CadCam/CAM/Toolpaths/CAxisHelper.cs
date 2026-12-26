@@ -1446,7 +1446,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return drawObject.ShapeParam.Bevel != null && !drawObject.ShapeParam.Bevel.IsTemp && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint && LeadPoint.GetTransitType(drawObject) == BevelCuttingType.Bottom;
         }
 
-        public static List<CloseShapeTool>? GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> drawObjects, CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.ERotationDirection eRotationDirection0, bool bool3 = false)
+        public static List<CloseShapeTool>? GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> drawObjects, CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType0, bool isInner, CommonEnums.ERotationDirection eRotationDirection0, bool bool3 = false)
         {
             if (drawObjects.IsNullOrEmpty())
             {
@@ -1465,13 +1465,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 closeShapes.ForEach(closeShapeTool =>
                 {
-                    closeShapeTool.IsOuterShape = !bool2;
+                    closeShapeTool.IsOuterShape = !isInner;
                 });
                 foreach (CloseShapeTool item in closeShapes)
                 {
-                    item.IsOuterShape = !bool2;
+                    item.IsOuterShape = !isInner;
                     List<IDrawObject> drawingObjects = item.CloseShapeParam.DrawingObjects;
-                    List<IDrawObject> collection = CalculateCAxis(drawingObjects.CloneWithSameId(), bevelCuttingType0, !bool2, eRotationDirection0, ref isReversed, isBevelAppliedOnEdges);
+                    List<IDrawObject> collection = CalculateCAxis(drawingObjects.CloneWithSameId(), bevelCuttingType0, !isInner, eRotationDirection0, ref isReversed, isBevelAppliedOnEdges);
                     if (!isReversed)
                     {
                         item.CloseShapeParam.DrawingObjects.Clear();
@@ -1485,7 +1485,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? drawObjects, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool isInnerContour, bool bool3)
+        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? drawObjects, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool isInnerContour, bool isLastCutApplied)
         {
             if (drawObjects == null)
             {
@@ -1503,7 +1503,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 continuePastLimit = false;
             }
-            if (!flag3 && drawObjects.Count > 1 && bool3)
+            if (!flag3 && drawObjects.Count > 1 && isLastCutApplied)
             {
                 continuePastLimit = false;
             }

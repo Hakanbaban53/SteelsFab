@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (closeShapeTool.IsOuterShape)
                 {
                     IsOuterLead = true;
-                    if (!TryReverseSliceLeads(flag9: true, flag2, this, commonCutLeadLength, drawObjects7))
+                    if (!TryReverseSliceLeads(isSliceCut: true, flag2, this, commonCutLeadLength, drawObjects7))
                     {
                         throw new LeadPointFailedException();
                     }
@@ -436,7 +436,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (closeShapeTool.IsOuterShape)
             {
                 IsOuterLead = true;
-                if (!TryMoveSliceLeads(flag9: true, flag10: false, this, drawObjects))
+                if (!TryMoveSliceLeads(isSliceCut: true, flag10: false, this, drawObjects))
                 {
                     throw new LeadPointFailedException();
                 }
@@ -584,7 +584,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return TryPlaceSliceLeadIn(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, flag, flag10) && TryPlaceSliceLeadOut(BevelCuttingType.Side, fourthDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape, flag11);
         }
 
-        private bool TryMoveSliceLeads(bool flag9, bool flag10, LeadPoint leadPoint, List<IDrawObject>? drawObjects7 = null)
+        private bool TryMoveSliceLeads(bool isSliceCut, bool flag10, LeadPoint leadPoint, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
@@ -601,7 +601,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.DrawObjects = otherDrawObjects;
             bool flag = false;
             bool isConnectedToAnyShape = false;
-            if (flag9)
+            if (isSliceCut)
             {
                 flag = IsConnectedToAnyShape(flag9: true, leadPoint.DrawObjects.FirstOrDefault(), drawObjects7);
                 isConnectedToAnyShape = IsConnectedToAnyShape(flag9: false, leadPoint.DrawObjects.LastOrDefault(), drawObjects7);
@@ -615,22 +615,22 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag12 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
             if (flag10)
             {
-                if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, flag9, flag, flag11))
+                if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, isSliceCut, flag, flag11))
                 {
                     return false;
                 }
-                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape, flag12))
+                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape, flag12))
                 {
                     return false;
                 }
             }
             else
             {
-                if (!TryPlaceMovedSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, flag9, flag))
+                if (!TryPlaceMovedSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, isSliceCut, flag))
                 {
                     return false;
                 }
-                if (!TryPlaceMovedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape))
+                if (!TryPlaceMovedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape))
                 {
                     return false;
                 }
@@ -638,7 +638,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private bool TryReverseSliceLeads(bool flag9, bool flag10, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
+        private bool TryReverseSliceLeads(bool isSliceCut, bool flag10, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
@@ -655,7 +655,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.DrawObjects = otherDrawObjects;
             bool flag = false;
             bool isConnectedToAnyShape = false;
-            if (flag9)
+            if (isSliceCut)
             {
                 flag = IsConnectedToAnyShape(flag9: true, leadPoint.DrawObjects.FirstOrDefault(), drawObjects7);
                 isConnectedToAnyShape = IsConnectedToAnyShape(flag9: false, leadPoint.DrawObjects.LastOrDefault(), drawObjects7);
@@ -673,22 +673,22 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag12 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
             if (flag10)
             {
-                if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, flag9, flag, flag11))
+                if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, isSliceCut, flag, flag11))
                 {
                     return false;
                 }
-                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape, flag12))
+                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape, flag12))
                 {
                     return false;
                 }
             }
             else
             {
-                if (!TryPlaceReversedSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, flag9, flag))
+                if (!TryPlaceReversedSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, isSliceCut, flag))
                 {
                     return false;
                 }
-                if (!TryPlaceReversedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape))
+                if (!TryPlaceReversedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape))
                 {
                     return false;
                 }
@@ -696,12 +696,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryPlaceSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool flag10, bool flag11)
+        private static bool TryPlaceSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool flag10, bool flag11)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
             bool flag12 = false;
-            if (flag11 || (!flag9 && !flag10))
+            if (flag11 || (!isSliceCut && !flag10))
             {
                 flag12 = true;
             }
@@ -720,17 +720,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryPlaceReversedSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool flag10)
+        private static bool TryPlaceReversedSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool flag10)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-            if (flag9 && flag10)
+            if (isSliceCut && flag10)
             {
-                flag9 = false;
+                isSliceCut = false;
             }
             if (drawObject is LineTool line2)
             {
-                PlaceReversedLeadInOnLine(line2, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceReversedLeadInOnLine(line2, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             else
             {
@@ -738,22 +738,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadInOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceLeadInOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             return true;
         }
 
-        private static bool TryPlaceMovedSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool flag10)
+        private static bool TryPlaceMovedSliceLeadIn(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool flag10)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-            if (flag9 && flag10)
+            if (isSliceCut && flag10)
             {
-                flag9 = false;
+                isSliceCut = false;
             }
             if (drawObject is LineTool line3)
             {
-                PlaceMovedLeadInOnLine(line3, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceMovedLeadInOnLine(line3, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             else
             {
@@ -761,17 +761,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadInOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceLeadInOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             return true;
         }
 
-        private static bool TryPlaceSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool isConnectedToAnyShape, bool flag10)
+        private static bool TryPlaceSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool isConnectedToAnyShape, bool flag10)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject);
             bool flag11 = false;
-            if (flag10 || (!flag9 && !isConnectedToAnyShape))
+            if (flag10 || (!isSliceCut && !isConnectedToAnyShape))
             {
                 flag11 = true;
             }
@@ -790,17 +790,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryPlaceReversedSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool isConnectedToAnyShape)
+        private static bool TryPlaceReversedSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool isConnectedToAnyShape)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject);
-            if (flag9 && isConnectedToAnyShape)
+            if (isSliceCut && isConnectedToAnyShape)
             {
-                flag9 = false;
+                isSliceCut = false;
             }
             if (drawObject is LineTool line5)
             {
-                PlaceReversedLeadOutOnLine(line5, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceReversedLeadOutOnLine(line5, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             else
             {
@@ -808,22 +808,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadOutOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceLeadOutOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             return true;
         }
 
-        private static bool TryPlaceMovedSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool flag9, bool isConnectedToAnyShape)
+        private static bool TryPlaceMovedSliceLeadOut(BevelCuttingType bevelCuttingType, IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration, bool isSliceCut, bool isConnectedToAnyShape)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(drawObject, bevelCuttingType);
             leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject);
-            if (flag9 && isConnectedToAnyShape)
+            if (isSliceCut && isConnectedToAnyShape)
             {
-                flag9 = false;
+                isSliceCut = false;
             }
             if (drawObject is LineTool line6)
             {
-                PlaceMovedLeadOutOnLine(line6, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceMovedLeadOutOnLine(line6, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             else
             {
@@ -831,7 +831,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadOutOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, flag9);
+                PlaceLeadOutOnCurve(curveTool, leadPoint, configuration, extraOffsetDistance, isSliceCut);
             }
             return true;
         }
@@ -1655,8 +1655,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             closeShape.CloseShapeParam.DrawingObjects.Clear();
             closeShape.CloseShapeParam.DrawingObjects.AddRange(list);
             bool flag9 = false;
-            bool flag10 = false;
-            bool flag = LeadStrategyHelper.TryPlaceCommonCutInnerLeads(newLeadPointInput.BevelType, list, 0, closeShape, closeShapeTool, nestedShapes, newLeadPointInput.Configuration, ref leadPoint, ref flag9, ref flag10);
+            bool leadRejected = false;
+            bool flag = LeadStrategyHelper.TryPlaceCommonCutInnerLeads(newLeadPointInput.BevelType, list, 0, closeShape, closeShapeTool, nestedShapes, newLeadPointInput.Configuration, ref leadPoint, ref flag9, ref leadRejected);
             leadPoint.IsOuterLead = false;
             return flag;
         }

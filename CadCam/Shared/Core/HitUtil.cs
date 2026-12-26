@@ -81,9 +81,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num, offsetBy, bool0);
         }
 
-        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double double2, double offsetBy)
+        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double direction, double offsetBy)
         {
-            return LineEndpoint(xWhole, yWhole, double2, offsetBy, bool0: true);
+            return LineEndpoint(xWhole, yWhole, direction, offsetBy, bool0: true);
         }
 
         public static void LineEndpoint(ref double double0, ref double double1, double double2, double double3, bool bool0, ref double double4, ref double double5)
@@ -104,17 +104,17 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double double2, double offsetBy, bool bool0)
+        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double direction, double offsetBy, bool bool0)
         {
-            double2 %= Math.PI * 2.0;
+            direction %= Math.PI * 2.0;
             if (bool0)
             {
-                double num = Math.Round(Math.Cos(double2) * offsetBy);
-                double num2 = Math.Round(Math.Sin(double2) * offsetBy);
+                double num = Math.Round(Math.Cos(direction) * offsetBy);
+                double num2 = Math.Round(Math.Sin(direction) * offsetBy);
                 return new UnitPoint(xWhole + num, yWhole + num2);
             }
-            double num3 = Math.Round(Math.Cos(double2) * offsetBy, 6);
-            double num4 = Math.Round(Math.Sin(double2) * offsetBy, 6);
+            double num3 = Math.Round(Math.Cos(direction) * offsetBy, 6);
+            double num4 = Math.Round(Math.Sin(direction) * offsetBy, 6);
             return new UnitPoint(xWhole + num3, yWhole + num4);
         }
 

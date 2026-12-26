@@ -135,18 +135,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                Dictionary<string, List<IDrawObject>> dictionary2 = [];
+                Dictionary<string, List<IDrawObject>> drawObjectsWithParentShapes = [];
                 foreach (IDrawObject otherDrawObject in elligibleMarkingCadObjects)
                 {
                     List<IDrawObject>? drawObjects = AddMark(otherDrawObject);
                     if (drawObjects != null)
                     {
-                        dictionary2.Add(otherDrawObject.Id, drawObjects);
+                        drawObjectsWithParentShapes.Add(otherDrawObject.Id, drawObjects);
                     }
                 }
-                if (dictionary2.Count != 0)
+                if (drawObjectsWithParentShapes.Count != 0)
                 {
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkCirclePoint, dictionary2));
+                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkCirclePoint, drawObjectsWithParentShapes));
                 }
             }
             return true;

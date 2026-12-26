@@ -215,17 +215,17 @@ namespace SteelsFab.CadCam.CAM.Connections
                 CurveTool? curveTool3 = secondDrawObject as CurveTool;
                 lineTool3 ??= secondDrawObject as LineTool;
                 curveTool3 ??= firstDrawObject as CurveTool;
-                double value6 = 0.0;
+                double firstX = 0.0;
                 double firstY = 0.0;
                 double secondX = 0.0;
                 double secondY = 0.0;
                 CurveParameter curveParam = (curveTool3 ?? throw new UnreachableException("curveTool3 has no value.")).CurveParam;
                 LineParameter lineParam = (lineTool3 ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
-                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY) == 0)
+                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                 {
                     return null;
                 }
-                UnitPoint unitPoint = new(value6, firstY);
+                UnitPoint unitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 UnitPoint startPoint2 = ShapeHelper.GetStartPoint(secondDrawObject);
                 UnitPoint otherUnitPoint = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, secondUnitPoint)) ? unitPoint : secondUnitPoint;

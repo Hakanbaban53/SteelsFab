@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return double0 is < 0.0 or > 0.0001;
         }
 
-        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double leadInLength, double leadOutLength, double leadInRadius, double leadOutRadius, ref LeadPoint leadPoint, double double6 = -1.0)
+        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double leadInLength, double leadOutLength, double leadInRadius, double leadOutRadius, ref LeadPoint leadPoint, double cuttingOffset = -1.0)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             ArgumentNullException.ThrowIfNull(leadPoint);
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (leadPoint.IsLeadInAsArcSelected)
             {
                 flag2 = leadInRadius > 0.0;
-                if (double6 is not -1.0 or 0.0)
+                if (cuttingOffset is not -1.0 or 0.0)
                 {
                     flag2 = false;
                 }
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (leadPoint.IsLeadOutAsArcSelected)
             {
                 flag = leadOutRadius > 0.0;
-                if (double6 is not -1.0 or 0.0)
+                if (cuttingOffset is not -1.0 or 0.0)
                 {
                     flag = false;
                 }

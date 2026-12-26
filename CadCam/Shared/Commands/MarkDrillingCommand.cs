@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                Dictionary<string, List<IDrawObject>> dictionary2 = [];
+                Dictionary<string, List<IDrawObject>> drawObjectsWithParentShapes = [];
                 MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, isOverWrite, elligibleMarkingCadObjects, [.. shapesToPerformMarking]);
                 if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(elligibleMarkingCadObjects))
                 {
@@ -148,12 +148,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<IDrawObject>? drawObjects = AddMark(thirdDrawObject);
                     if (drawObjects != null)
                     {
-                        dictionary2.Add(thirdDrawObject.Id, drawObjects);
+                        drawObjectsWithParentShapes.Add(thirdDrawObject.Id, drawObjects);
                     }
                 }
-                if (dictionary2.Count != 0)
+                if (drawObjectsWithParentShapes.Count != 0)
                 {
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkDrillingPoint, dictionary2));
+                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkDrillingPoint, drawObjectsWithParentShapes));
                 }
             }
             return true;

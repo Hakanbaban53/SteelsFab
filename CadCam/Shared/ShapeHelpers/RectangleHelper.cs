@@ -234,9 +234,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint.X >= rectangleF0.Left && unitPoint.X <= rectangleF0.Right && unitPoint.Y >= rectangleF0.Top && unitPoint.Y <= rectangleF0.Bottom;
         }
 
-        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double num)
+        public static bool IsPointInsideRectangle(RectangleF quadrant, UnitPoint unitPoint, double num)
         {
-            return unitPoint.X.GreaterOrEqualsInPrecision(rectangleF0.Left, num) && unitPoint.X.LessOrEqualsInPrecision(rectangleF0.Right, num) && unitPoint.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, num) && unitPoint.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, num);
+            return unitPoint.X.GreaterOrEqualsInPrecision(quadrant.Left, num) && unitPoint.X.LessOrEqualsInPrecision(quadrant.Right, num) && unitPoint.Y.GreaterOrEqualsInPrecision(quadrant.Top, num) && unitPoint.Y.LessOrEqualsInPrecision(quadrant.Bottom, num);
         }
 
         public static bool IsPointOnOrInsideRectangle(RectangleF quadrant, UnitPoint unitPoint, double num)
@@ -256,9 +256,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static RectangleF Rotate(double degree, UnitPoint unitPoint, RectangleF rectangleF0)
+        public static RectangleF Rotate(double degree, UnitPoint unitPoint, RectangleF rectangleF)
         {
-            List<UnitPoint> rectanglePoints = GetRectanglePoints(rectangleF0);
+            List<UnitPoint> rectanglePoints = GetRectanglePoints(rectangleF);
             UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(rectanglePoints[0], unitPoint, degree);
             UnitPoint rotatedPoint2 = PointHelper.GetRotatedPoint(rectanglePoints[1], unitPoint, degree);
             _ = PointHelper.GetRotatedPoint(rectanglePoints[2], unitPoint, degree);

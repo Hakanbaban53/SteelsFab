@@ -47,15 +47,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool CircleHitPointFloating(ref double double0, ref double double1, double tolerance, ref double double3, ref double double4)
+        public static bool CircleHitPointFloating(ref double double0, ref double double1, double tolerance, ref double secondX, ref double secondY)
         {
             double num = double0 - tolerance;
             double num2 = double0 + tolerance;
-            if (!(double3 < num) && double3 <= num2)
+            if (!(secondX < num) && secondX <= num2)
             {
                 double num3 = double1 - tolerance;
                 double num4 = double1 + tolerance;
-                return double4 >= num3 && double4 <= num4;
+                return secondY >= num3 && secondY <= num4;
             }
             return false;
         }

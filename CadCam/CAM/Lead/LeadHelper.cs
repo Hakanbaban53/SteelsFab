@@ -410,7 +410,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        internal static LeadPoint? CreateMovedLeadPoint(LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint secondUnitPoint, ToolPath toolPath, double hitWidth, bool flag9, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
+        internal static LeadPoint? CreateMovedLeadPoint(LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint secondUnitPoint, ToolPath toolPath, double hitWidth, bool isInnerContour, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
         {
             if (hitWidth > 3.0)
             {
@@ -482,7 +482,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ? null
                 : leadPoint4 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                 ? null
-                : LeadPointFactory.RecreateCloseShapeLeadAtAngle(updateLeadPointInput, hitWidth, flag9);
+                : LeadPointFactory.RecreateCloseShapeLeadAtAngle(updateLeadPointInput, hitWidth, isInnerContour);
         }
 
         internal static bool TryMoveLeadPoint(CamCanvas camCanvas, LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double value6, List<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
@@ -760,13 +760,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        internal static LeadPoint? CreateManualLeadPoint(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, out int number7, double hitWidth, bool flag9, List<CAMShapeTool> camShapes, Configuration configuration, LeadPointValidityInput leadPointValidityInput)
+        internal static LeadPoint? CreateManualLeadPoint(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, out int toolPathCount, double hitWidth, bool flag9, List<CAMShapeTool> camShapes, Configuration configuration, LeadPointValidityInput leadPointValidityInput)
         {
             if (hitWidth > 3.0)
             {
                 hitWidth = 3.0;
             }
-            number7 = toolPath.Count;
+            toolPathCount = toolPath.Count;
             NewLeadPointManuallyInput newLeadPointManuallyInput = new(drawObject, camShape, camShapes, leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configuration, unitPoint);
             if (drawObject is not CloseShapeTool)
             {
@@ -825,7 +825,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         toolPath[index] = manualCommonCutLead;
                         if (toolPath.Count > index + 1)
                         {
-                            number7 = index + 1;
+                            toolPathCount = index + 1;
                         }
                     }
                 }
@@ -1111,11 +1111,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (flag && otherLeadPoint is CommonCutLeadPoint)
                 {
                     IDrawObject originalDrawObject = otherLeadPoint.RequireOriginalDrawObject();
-                    _ = ApplyManualLeadMove(originalDrawObject, otherLeadPoint.RequireCamShape(), unitPoint2, camCanvas, flag9: false, leadPointValidityInput);
+                    _ = ApplyManualLeadMove(originalDrawObject, otherLeadPoint.RequireCamShape(), unitPoint2, camCanvas, isInner: false, leadPointValidityInput);
                 }
                 else if (otherLeadPoint is CommonCutLeadPoint)
                 {
-                    _ = ApplyManualLeadMove(otherLeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer(), otherLeadPoint.RequireCamShape(), unitPoint2, camCanvas, flag9: false, leadPointValidityInput);
+                    _ = ApplyManualLeadMove(otherLeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer(), otherLeadPoint.RequireCamShape(), unitPoint2, camCanvas, isInner: false, leadPointValidityInput);
                 }
                 else if (drawObject is CloseShapeTool closeShape)
                 {
@@ -1284,8 +1284,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         else
                         {
-                            int number7 = -1;
-                            leadPoint = CreateManualLeadPoint(closeShapeTool, camShape, otherUnitPoint, toolPath, out number7, hitWidth, flag, camShapes, configurationSettings, leadPointValidityInput);
+                            int toolPathCount = -1;
+                            leadPoint = CreateManualLeadPoint(closeShapeTool, camShape, otherUnitPoint, toolPath, out toolPathCount, hitWidth, flag, camShapes, configurationSettings, leadPointValidityInput);
                         }
                     }
                     else
@@ -1324,7 +1324,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool ApplyManualLeadMove(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas currentCanvas, bool flag9, LeadPointValidityInput leadPointValidityInput, ToolPath? toolPath2 = null)
+        private static bool ApplyManualLeadMove(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas currentCanvas, bool isInner, LeadPointValidityInput leadPointValidityInput, ToolPath? toolPath2 = null)
         {
             Configuration configurationSettings = currentCanvas.ConfigurationSettings;
             ToolPath toolPath = toolPath2 ?? currentCanvas.ToolPath;
@@ -1357,7 +1357,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                        select cAMShapeTool];
             if (num2 < 0)
             {
-                LeadPoint? manualLeadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out int number7, num, flag9, list, configurationSettings, leadPointValidityInput);
+                LeadPoint? manualLeadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out int number7, num, isInner, list, configurationSettings, leadPointValidityInput);
                 if (manualLeadPoint != null)
                 {
                     if (!AreLeadPointsInsideSheet(manualLeadPoint))
@@ -1401,7 +1401,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             case BevelCuttingType.Side:
                                 if (HasVaryingBevelSideHeight(lastCutCloseShapeLeadPoint.OriginalSideCloseShape))
                                 {
-                                    otherMovedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, flag9, list, leadPointValidityInput);
+                                    otherMovedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, isInner, list, leadPointValidityInput);
                                     if (!AreLeadPointsInsideSheet(otherMovedLeadPoint))
                                     {
                                         return false;
@@ -1472,7 +1472,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return TryUpdateBevelLeadPoint(currentCanvas, bevelCloseShapeLeadPoint, camShape, unitPoint, num, num2, list, leadPointValidityInput);
                 }
-                LeadPoint? movedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, flag9, list, leadPointValidityInput);
+                LeadPoint? movedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, isInner, list, leadPointValidityInput);
                 if (movedLeadPoint != null)
                 {
                     if (!AreLeadPointsInsideSheet(movedLeadPoint))
@@ -4446,18 +4446,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             return leadPoint?.Clone() as LeadPoint;
         }
 
-        public static bool MirrorLeadPoint(IDrawObject drawObject, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool bool2, ref bool allowValidation, ToolPath? toolPath0 = null)
+        public static bool MirrorLeadPoint(IDrawObject drawObject, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool isInnerContour, ref bool allowValidation, ToolPath? toolPath0 = null)
         {
             ArgumentNullException.ThrowIfNull(drawObject);
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
             LeadPointValidityInput leadPointValidityInput = new(allowValidation);
-            bool result = ApplyMirroredLeadMove(drawObject, camshapeTool0, unitPoint, wpfcamCanvas1, bool2, leadPointValidityInput, toolPath0);
+            bool result = ApplyMirroredLeadMove(drawObject, camshapeTool0, unitPoint, wpfcamCanvas1, isInnerContour, leadPointValidityInput, toolPath0);
             allowValidation = leadPointValidityInput.IsCheckIntersectionWithOtherShapes;
             return result;
         }
 
-        private static bool ApplyMirroredLeadMove(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas currentCanvas, bool flag9, LeadPointValidityInput leadPointValidityInput, ToolPath? toolPath2 = null)
+        private static bool ApplyMirroredLeadMove(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas currentCanvas, bool isInnerContour, LeadPointValidityInput leadPointValidityInput, ToolPath? toolPath2 = null)
         {
             Configuration configurationSettings = currentCanvas.ConfigurationSettings;
             ToolPath toolPath = toolPath2 ?? currentCanvas.ToolPath;
@@ -4489,7 +4489,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                        select cAMShapeTool];
             if (num2 < 0)
             {
-                LeadPoint? manualLeadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out int number7, num, flag9, list, configurationSettings, leadPointValidityInput);
+                LeadPoint? manualLeadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out int number7, num, isInnerContour, list, configurationSettings, leadPointValidityInput);
                 if (manualLeadPoint != null)
                 {
                     if (!AreLeadPointsInsideSheet(manualLeadPoint))
@@ -4524,7 +4524,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             case BevelCuttingType.Side:
                                 if (HasVaryingBevelSideHeight(lastCutCloseShapeLeadPoint2.OriginalSideCloseShape))
                                 {
-                                    otherMovedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, flag9, list, leadPointValidityInput);
+                                    otherMovedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, isInnerContour, list, leadPointValidityInput);
                                     if (!AreLeadPointsInsideSheet(otherMovedLeadPoint))
                                     {
                                         return false;
@@ -4591,7 +4591,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     return false;
                 }
-                LeadPoint? movedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, flag9, list, leadPointValidityInput);
+                LeadPoint? movedLeadPoint = CreateMovedLeadPoint(leadPoint, camShape, unitPoint, toolPath, num, isInnerContour, list, leadPointValidityInput);
                 if (movedLeadPoint != null)
                 {
                     if (!AreLeadPointsInsideSheet(movedLeadPoint))

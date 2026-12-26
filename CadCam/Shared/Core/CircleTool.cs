@@ -364,17 +364,17 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             LXDEntity lXDEntity = new(CommonEnums.EShape.Circle);
             double num = LineHelper.LineAngleR(CircleParam.CenterPoint, pointOnShape, 0.0);
-            double value6 = 0.414213562373095;
-            lXDEntity.AddCordinate(pointOnShape, value6);
+            double bulge = 0.414213562373095;
+            lXDEntity.AddCordinate(pointOnShape, bulge);
             num += 1.5708;
             UnitPoint unitPoint = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
-            lXDEntity.AddCordinate(unitPoint, value6);
+            lXDEntity.AddCordinate(unitPoint, bulge);
             num += 1.5708;
             unitPoint = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
-            lXDEntity.AddCordinate(unitPoint, value6);
+            lXDEntity.AddCordinate(unitPoint, bulge);
             num += 1.5708;
             unitPoint = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
-            lXDEntity.AddCordinate(unitPoint, value6);
+            lXDEntity.AddCordinate(unitPoint, bulge);
             lXDEntity.AddCordinate(pointOnShape);
             ArgumentNullException.ThrowIfNull(list);
             list.Add(lXDEntity);

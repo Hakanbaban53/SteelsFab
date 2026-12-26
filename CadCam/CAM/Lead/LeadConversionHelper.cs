@@ -1173,7 +1173,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool ConvertLeadWithSettings(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadSettings leadSettings, bool flag9, bool isOuterShape, bool flag10)
+        private static bool ConvertLeadWithSettings(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadSettings leadSettings, bool flag9, bool isOuterShape, bool keepModified)
         {
             Configuration configuration = Configuration.GetConfiguration();
             if (flag9)
@@ -1187,7 +1187,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         outerLeadInArcLength = leadSettings.InnerLeadInArcLength;
                         num = leadSettings.InnerLeadInArcRadius;
                     }
-                    if (flag10)
+                    if (keepModified)
                     {
                         double num2 = 6.28 * num;
                         double length = lineTool.LineParam.Length;
@@ -1208,7 +1208,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         outerLeadInLength = leadSettings.InnerLeadInLength;
                         outerLeadInAngle = leadSettings.InnerLeadInAngle;
                     }
-                    if (flag10)
+                    if (keepModified)
                     {
                         outerLeadInLength = ArcHelper.GetArcLenght(arcTool.ArcParam);
                     }
@@ -1226,7 +1226,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         outerLeadOutArcLength = leadSettings.InnerLeadOutArcLength;
                         outerLeadOutArcRadius = leadSettings.InnerLeadOutArcRadius;
                     }
-                    if (flag10)
+                    if (keepModified)
                     {
                         double num4 = 6.28 * outerLeadOutArcRadius;
                         double length2 = line.LineParam.Length;
@@ -1247,7 +1247,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         outerLeadOutLength = leadSettings.InnerLeadOutLength;
                         outerLeadOutAngle = leadSettings.InnerLeadOutAngle;
                     }
-                    if (flag10)
+                    if (keepModified)
                     {
                         outerLeadOutLength = ArcHelper.GetArcLenght(arcTool2.ArcParam);
                     }

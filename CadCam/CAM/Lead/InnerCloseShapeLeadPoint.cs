@@ -123,8 +123,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double double0)
-            : base(updateLeadPointInput0, bool0: true, double0)
+        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth)
+            : base(updateLeadPointInput0, bool0: true, hitWidth)
         {
         }
 

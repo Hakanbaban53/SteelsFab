@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private static Layer ReadLayer(Reader reader)
         {
-            string text6 = string.Empty;
+            string lineType = string.Empty;
             string empty = string.Empty;
             short number7 = 0;
             while (true)
@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     else if (reader.ReadCurrentLine() == "6")
                     {
                         reader.IncreaseCurrentLineNumberBy1();
-                        text6 = reader.ReadCurrentLine();
+                        lineType = reader.ReadCurrentLine();
                     }
                     else if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 reader.ThrowExceptionIfEOFBeforeExpected();
                 reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Layer(empty, number7, text6);
+            return new Layer(empty, number7, lineType);
         }
     }
 }

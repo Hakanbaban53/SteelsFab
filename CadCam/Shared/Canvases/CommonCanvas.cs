@@ -1323,13 +1323,13 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
             double value6 = 0.0;
             double value7 = 0.0;
-            double value8 = 0.0;
-            double value9 = 0.0;
-            int num = CircleHelper.CircleCirlceIntersection(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, arcParameter2.CenterPoint.X, arcParameter2.CenterPoint.Y, arcParameter2.Radius, ref value6, ref value7, ref value8, ref value9);
+            double secondX = 0.0;
+            double secondY = 0.0;
+            int num = CircleHelper.CircleCirlceIntersection(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, arcParameter2.CenterPoint.X, arcParameter2.CenterPoint.Y, arcParameter2.Radius, ref value6, ref value7, ref secondX, ref secondY);
             if (num == 1)
             {
                 UnitPoint unitPoint = new(value6, value7);
-                UnitPoint secondUnitPoint = new(value8, value9);
+                UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (!unitPoint.IsEmpty && !secondUnitPoint.IsEmpty)
                 {
                     UnitPoint firstUnitPoint = firstObjectForCorrectContour.ChangeStartPoint ? firstObjectForCorrectContour.StartPoint : firstObjectForCorrectContour.EndPoint;
@@ -1368,37 +1368,37 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 return false;
             }
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            switch (CircleHelper.FindLineCircleIntersections(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, lineParameter.StartPoint.X, lineParameter.StartPoint.Y, lineParameter.EndPoint.X, lineParameter.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY))
+            switch (CircleHelper.FindLineCircleIntersections(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, lineParameter.StartPoint.X, lineParameter.StartPoint.Y, lineParameter.EndPoint.X, lineParameter.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY))
             {
                 case 0:
                     return false;
                 case 1:
                     if (firstObjectForCorrectContour.ChangeStartPoint)
                     {
-                        lineParameter.StartPoint = new UnitPoint(value6, firstY);
+                        lineParameter.StartPoint = new UnitPoint(firstX, firstY);
                     }
                     else
                     {
-                        lineParameter.EndPoint = new UnitPoint(value6, firstY);
+                        lineParameter.EndPoint = new UnitPoint(firstX, firstY);
                     }
                     if (secondObjectForCorrectContour.ChangeStartPoint)
                     {
-                        arcParameter.StartPoint = new UnitPoint(value6, firstY);
+                        arcParameter.StartPoint = new UnitPoint(firstX, firstY);
                     }
                     else
                     {
-                        arcParameter.EndPoint = new UnitPoint(value6, firstY);
+                        arcParameter.EndPoint = new UnitPoint(firstX, firstY);
                     }
                     arcParameter.UpdatePointFromRAndPoints();
                     break;
                 case 2:
                     {
                         UnitPoint secondUnitPoint = firstObjectForCorrectContour.ChangeStartPoint ? firstObjectForCorrectContour.StartPoint : firstObjectForCorrectContour.EndPoint;
-                        UnitPoint unitPoint = new(value6, firstY);
+                        UnitPoint unitPoint = new(firstX, firstY);
                         UnitPoint firstUnitPoint = new(secondX, secondY);
                         double num = PointHelper.Distance(unitPoint, secondUnitPoint);
                         double distance = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
@@ -1438,11 +1438,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
             UnitPoint[] points = polyLineParameter.Points;
             LineParameter lineParameter = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[1], polyLineParameter.Points[0]) : new LineParameter(polyLineParameter.Points[^2], polyLineParameter.Points[^1]);
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            switch (CircleHelper.FindLineCircleIntersections(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, lineParameter.StartPoint.X, lineParameter.StartPoint.Y, lineParameter.EndPoint.X, lineParameter.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY))
+            switch (CircleHelper.FindLineCircleIntersections(arcParameter.CenterPoint.X, arcParameter.CenterPoint.Y, arcParameter.Radius, lineParameter.StartPoint.X, lineParameter.StartPoint.Y, lineParameter.EndPoint.X, lineParameter.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY))
             {
                 case 0:
                     return false;
@@ -1450,28 +1450,28 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     if (firstObjectForCorrectContour.ChangeStartPoint)
                     {
                         ref UnitPoint reference = ref points[0];
-                        reference = new UnitPoint(value6, firstY);
+                        reference = new UnitPoint(firstX, firstY);
                     }
                     else
                     {
                         ref UnitPoint reference2 = ref points[^1];
-                        reference2 = new UnitPoint(value6, firstY);
+                        reference2 = new UnitPoint(firstX, firstY);
                     }
                     polyLineParameter.Points = points;
                     if (secondObjectForCorrectContour.ChangeStartPoint)
                     {
-                        arcParameter.StartPoint = new UnitPoint(value6, firstY);
+                        arcParameter.StartPoint = new UnitPoint(firstX, firstY);
                     }
                     else
                     {
-                        arcParameter.EndPoint = new UnitPoint(value6, firstY);
+                        arcParameter.EndPoint = new UnitPoint(firstX, firstY);
                     }
                     arcParameter.UpdatePointFromRAndPoints();
                     break;
                 case 2:
                     {
                         UnitPoint secondUnitPoint = firstObjectForCorrectContour.ChangeStartPoint ? lineParameter.StartPoint : lineParameter.EndPoint;
-                        UnitPoint unitPoint = new(value6, firstY);
+                        UnitPoint unitPoint = new(firstX, firstY);
                         UnitPoint firstUnitPoint = new(secondX, secondY);
                         double num = PointHelper.Distance(unitPoint, secondUnitPoint);
                         double distance = PointHelper.Distance(firstUnitPoint, secondUnitPoint);

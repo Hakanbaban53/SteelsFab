@@ -876,7 +876,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (firstDrawObject.ObjectType != CommonEnums.EShape.Circle && secondDrawObject.ObjectType != CommonEnums.EShape.Circle)
             {
-                double value6 = 0.0;
+                double firstX = 0.0;
                 double firstY = 0.0;
                 double secondX = 0.0;
                 double secondY = 0.0;
@@ -888,13 +888,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                         LineParameter lineParam = line5.LineParam;
                         UnitPoint empty = UnitPoint.Empty;
                         UnitPoint empty2 = UnitPoint.Empty;
-                        if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY) == 0)
+                        if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                         {
                             return LineHelper.IsFloatingPointInLine(lineParam, curveParam.StartPoint, halfLineWidth)
                                 ? curveParam.StartPoint
                                 : LineHelper.IsFloatingPointInLine(lineParam, curveParam.EndPoint, halfLineWidth) ? curveParam.EndPoint : UnitPoint.Empty;
                         }
-                        empty = new UnitPoint(value6, firstY);
+                        empty = new UnitPoint(firstX, firstY);
                         empty2 = new UnitPoint(secondX, secondY);
                         return PointHelper.Distance(empty, secondUnitPoint) < PointHelper.Distance(empty2, secondUnitPoint) ? empty : empty2;
                     }
@@ -951,13 +951,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                         CurveParameter curveParam3 = curve7.CurveParam;
                         UnitPoint empty3 = UnitPoint.Empty;
                         UnitPoint empty4 = UnitPoint.Empty;
-                        if (CircleHelper.FindLineCircleIntersections(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, lineParam2.StartPoint.XWhole, lineParam2.StartPoint.YWhole, lineParam2.EndPoint.XWhole, lineParam2.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY) == 0)
+                        if (CircleHelper.FindLineCircleIntersections(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, lineParam2.StartPoint.XWhole, lineParam2.StartPoint.YWhole, lineParam2.EndPoint.XWhole, lineParam2.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                         {
                             return LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.StartPoint, halfLineWidth)
                                 ? curveParam3.StartPoint
                                 : LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.EndPoint, halfLineWidth) ? curveParam3.EndPoint : UnitPoint.Empty;
                         }
-                        empty3 = new UnitPoint(value6, firstY);
+                        empty3 = new UnitPoint(firstX, firstY);
                         empty4 = new UnitPoint(secondX, secondY);
                         return PointHelper.Distance(empty3, secondUnitPoint) < PointHelper.Distance(empty4, secondUnitPoint) ? empty3 : empty4;
                     }

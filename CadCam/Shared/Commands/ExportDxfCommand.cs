@@ -63,8 +63,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 SheetHelper.LoadCanvasFromSheetInfo(sheetInfo2, camCanvas3);
                 camCanvas.RebuildCanvasGeometry();
-                bool flag9 = camCanvas3.MultiSheetFileNames.Count > 1;
-                string fileNameToSave = GenerateFileNameToSave(camCanvas3, outputFilePrefix, sheetIndex2, flag9, "dxf", sheetInfo2);
+                bool isMultiple = camCanvas3.MultiSheetFileNames.Count > 1;
+                string fileNameToSave = GenerateFileNameToSave(camCanvas3, outputFilePrefix, sheetIndex2, isMultiple, "dxf", sheetInfo2);
                 WriteDxfFile(camCanvas3, fileNameToSave);
             }, bool0: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();

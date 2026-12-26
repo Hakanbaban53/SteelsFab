@@ -43,17 +43,17 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Bottom = top + double3;
         }
 
-        public RectangleLight(int _, double double0, double top, double double2, double bottom)
+        public RectangleLight(int _, double xWhole, double top, double double2, double bottom)
         {
-            Left = double0;
+            Left = xWhole;
             Top = top;
             Right = double2;
             Bottom = bottom;
         }
 
-        public static RectangleLight New(double double0, double double1, double double2, double double3)
+        public static RectangleLight New(double double0, double top, double double2, double double3)
         {
-            return new RectangleLight(double0, double1, double2, double3);
+            return new RectangleLight(double0, top, double2, double3);
         }
 
         public static RectangleLight New(RectangleF rectangleF0)
@@ -61,9 +61,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return new RectangleLight(rectangleF0.X, rectangleF0.Y, rectangleF0.Width, rectangleF0.Height);
         }
 
-        public static RectangleLight FromLTRB(double xWhole, double double1, double double2, double bottom)
+        public static RectangleLight FromLTRB(double xWhole, double top, double double2, double bottom)
         {
-            return new RectangleLight(1, xWhole, double1, double2, bottom);
+            return new RectangleLight(1, xWhole, top, double2, bottom);
         }
 
         public bool Contains(double otherUnitPointX, double otherUnitPointY)
@@ -139,11 +139,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         {
             ArgumentNullException.ThrowIfNull(rectangleLight0);
             ArgumentNullException.ThrowIfNull(rectangleLight1);
-            double value6 = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
+            double xWhole = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
             double value7 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
-            double value8 = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
-            double value9 = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
-            return FromLTRB(value6, value8, value7, value9);
+            double top = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
+            double bottom = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
+            return FromLTRB(xWhole, top, value7, bottom);
         }
 
         public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> rectangleLights)

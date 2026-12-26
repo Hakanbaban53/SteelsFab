@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     {
                         string text6 = "$ACADVER";
                         reader0.IncreaseCurrentLineNumberBy1();
-                        int number7 = Convert.ToInt32(reader0.FileLineNumber);
+                        int code = Convert.ToInt32(reader0.FileLineNumber);
                         reader0.IncreaseCurrentLineNumberBy1();
                         object data3 = reader0.ReadCurrentLine() == "AC1015"
                             ? "AC1015"
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                                 : reader0.ReadCurrentLine() == "AC1012"
                                 ? "AC1012"
                                 : reader0.ReadCurrentLine() == "AC1009" ? "AC1009" : (!(reader0.ReadCurrentLine() == "AC1021")) ? "Unknown" : "AC1021";
-                        variable = new Variable(text6, number7, data3);
+                        variable = new Variable(text6, code, data3);
                     }
                     else if (reader0.ReadCurrentLine() == "$LIMMAX")
                     {

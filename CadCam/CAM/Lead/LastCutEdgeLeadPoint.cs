@@ -605,10 +605,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = 0.0;
             double leadInLength = 0.0;
             double value6 = 0.0;
-            double value7 = 0.0;
+            double leadInAngle = 0.0;
             if (leadPoint.IsModified)
             {
-                LeadStrategyHelper.GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, leadPoint.DrawObjects, ref leadInRadius, ref leadInLength, ref value6, ref value7, ref leadOutRadius, ref leadOutLength2, ref leadOutLength, ref leadOutAngle);
+                LeadStrategyHelper.GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, leadPoint.DrawObjects, ref leadInRadius, ref leadInLength, ref value6, ref leadInAngle, ref leadOutRadius, ref leadOutLength2, ref leadOutLength, ref leadOutAngle);
             }
             if (configuration.IsLaserMachine)
             {
@@ -1263,10 +1263,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = 0.0;
             double leadInLength = 0.0;
             double value6 = 0.0;
-            double value7 = 0.0;
+            double leadInAngle = 0.0;
             if (leadPoint.IsModified)
             {
-                LeadStrategyHelper.GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, leadPoint.DrawObjects, ref leadInRadius, ref leadInLength, ref value6, ref value7, ref leadOutRadius, ref leadOutLength2, ref leadOutLength, ref leadOutAngle);
+                LeadStrategyHelper.GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, leadPoint.DrawObjects, ref leadInRadius, ref leadInLength, ref value6, ref leadInAngle, ref leadOutRadius, ref leadOutLength2, ref leadOutLength, ref leadOutAngle);
             }
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
             double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);

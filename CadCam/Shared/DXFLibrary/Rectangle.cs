@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(230, double2));
         }
 
-        public Rectangle(string string3)
-            : base(CommonEnums.EDXFSections.RECTANGLE.ToString(), string3)
+        public Rectangle(string layer)
+            : base(CommonEnums.EDXFSections.RECTANGLE.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = AddChild(new SeqEnd(string3));
+            _ = AddChild(new SeqEnd(layer));
         }
     }
 }

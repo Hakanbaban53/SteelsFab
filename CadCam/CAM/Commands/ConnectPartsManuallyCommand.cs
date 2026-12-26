@@ -1780,13 +1780,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         double value6 = 0.0;
                         double value7 = 0.0;
-                        double value8 = 0.0;
-                        double value9 = 0.0;
-                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref value6, ref value7, ref value8, ref value9);
+                        double secondX = 0.0;
+                        double secondY = 0.0;
+                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref value6, ref value7, ref secondX, ref secondY);
                         if (num3 > 0)
                         {
                             points.Add(new UnitPoint(value6, value7));
-                            points.Add(new UnitPoint(value8, value9));
+                            points.Add(new UnitPoint(secondX, secondY));
                         }
                         break;
                     }

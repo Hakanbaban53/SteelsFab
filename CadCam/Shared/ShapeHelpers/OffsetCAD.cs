@@ -435,11 +435,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(curve);
                 return list;
             }
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
                 LineTool lineTool = GetEndTangentLine(curve, flag9: true);
@@ -448,7 +448,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint unitPoint = new(value6, firstY);
+                UnitPoint unitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (num == 2)
                 {
@@ -484,11 +484,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 list.Add(line);
                 return list;
             }
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref value6, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
                 LineTool lineTool = GetEndTangentLine(curve, flag9: false);
@@ -497,7 +497,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint unitPoint = new(value6, firstY);
+                UnitPoint unitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 if (num == 2)
                 {
@@ -523,9 +523,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             double value6 = 0.0;
             double value7 = 0.0;
-            double value8 = 0.0;
-            double value9 = 0.0;
-            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref value6, ref value7, ref value8, ref value9) == 0)
+            double secondX = 0.0;
+            double secondY = 0.0;
+            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref value6, ref value7, ref secondX, ref secondY) == 0)
             {
                 LineTool lineTool = GetEndTangentLine(firstCurve, flag9: false);
                 LineTool endTangentLine = GetEndTangentLine(secondCurve, flag9: true);
@@ -535,7 +535,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             else
             {
                 UnitPoint unitPoint = new(value6, value7);
-                UnitPoint secondUnitPoint = new(value8, value9);
+                UnitPoint secondUnitPoint = new(secondX, secondY);
                 unitPoint = ChooseCurveIntersection(firstCurve, secondCurve, unitPoint, secondUnitPoint);
                 bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);
                 bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);

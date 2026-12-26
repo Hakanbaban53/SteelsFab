@@ -103,19 +103,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public static Text DxfTextRead(Reader reader0)
         {
             ArgumentNullException.ThrowIfNull(reader0);
-            string text6 = string.Empty;
+            string textString = string.Empty;
             string empty = string.Empty;
-            double value6 = 0.0;
-            double value7 = 0.0;
-            double value8 = 1.0;
-            double value9 = 0.0;
+            double angle = 0.0;
+            double obliqueAngle = 0.0;
+            double xScaleFactor = 1.0;
+            double height = 0.0;
             double value10 = 0.0;
             double value11 = 0.0;
-            double value12 = 0.0;
-            double value13 = 0.0;
-            double value14 = 1.0;
-            double value15 = 0.0;
-            double value16 = 0.0;
+            double extrusionX = 0.0;
+            double extrusionY = 0.0;
+            double extrusionZ = 1.0;
+            double secondAlignmentX = 0.0;
+            double secondAlignmentY = 0.0;
             short number7 = 0;
             short number8 = 0;
             short number9 = 0;
@@ -145,11 +145,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.Y21:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value16 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        secondAlignmentY = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.DEFAULTTEXT1:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        text6 = reader0.ReadCurrentLineUntrimmed();
+                        textString = reader0.ReadCurrentLineUntrimmed();
                         break;
                     case (int)CommonEnums.EDXFCodes.TEXTSTYLENAME7:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value15 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        secondAlignmentX = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -172,19 +172,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTANGLE50:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value6 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        angle = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.ENDANGLE51:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value7 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        obliqueAngle = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.RADIUS40:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value9 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        height = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTPARAM:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value8 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        xScaleFactor = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.HZTEXTJUST72:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -206,18 +206,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONZ230:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value14 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        extrusionZ = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONY220:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value13 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        extrusionY = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONX210:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value12 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        extrusionX = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
-                        return new Text(text6, value10, value11, value15, value16, value9, value8, value6, value7, number7, empty, value12, value13, value14, number8, number9);
+                        return new Text(textString, value10, value11, secondAlignmentX, secondAlignmentY, height, xScaleFactor, angle, obliqueAngle, number7, empty, extrusionX, extrusionY, extrusionZ, number8, number9);
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {

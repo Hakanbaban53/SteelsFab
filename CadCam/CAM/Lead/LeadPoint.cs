@@ -1590,11 +1590,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     LineParameter lineParam3 = otherLine.LineParam;
                     CurveParameter curveParam = otherCurve.CurveParam;
-                    double value6 = 0.0;
+                    double firstX = 0.0;
                     double firstY = 0.0;
                     double secondX = 0.0;
                     double secondY = 0.0;
-                    if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam3.StartPoint.XWhole, lineParam3.StartPoint.YWhole, lineParam3.EndPoint.XWhole, lineParam3.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY) == 0)
+                    if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam3.StartPoint.XWhole, lineParam3.StartPoint.YWhole, lineParam3.EndPoint.XWhole, lineParam3.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                     {
                         unitPoint2 = GetSharedEndpoint(meetingPoint0, otherDrawObject, thirdDrawObject);
                         if (unitPoint2.IsEmpty)
@@ -1604,7 +1604,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else
                     {
-                        UnitPoint unitPoint = new(value6, firstY);
+                        UnitPoint unitPoint = new(firstX, firstY);
                         UnitPoint otherUnitPoint = new(secondX, secondY);
                         double num = PointHelper.Distance(unitPoint, lineParam3.EndPoint);
                         double num2 = PointHelper.Distance(otherUnitPoint, lineParam3.EndPoint);

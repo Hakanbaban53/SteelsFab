@@ -35,8 +35,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             UpdatePiercingHole(updateLeadPointInput0.Configuration);
         }
 
-        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
-            : base(updateLeadPointInput0, bool0)
+        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool isInner)
+            : base(updateLeadPointInput0, isInner)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;

@@ -65,12 +65,12 @@ namespace SteelsFab.CadCam.Shared.Core
                         CAMShapeTool cAMShapeTool2 = camShapes[k];
                         if (cAMShapeTool2 != null)
                         {
-                            bool flag9;
-                            if ((flag9 = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                            bool isFirstOfGroup;
+                            if ((isFirstOfGroup = !list.Contains(cAMShapeTool2.CommoncutGroupId)) && cAMShapeTool2.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
                             {
                                 list.Add(cAMShapeTool2.CommoncutGroupId);
                             }
-                            Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = GetMirroredLeadPoints(eFlipType0, cAMShapeTool2, camShapes, wpfcamCanvas0, axisForFlip, flag9);
+                            Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = GetMirroredLeadPoints(eFlipType0, cAMShapeTool2, camShapes, wpfcamCanvas0, axisForFlip, isFirstOfGroup);
                             if (mirroredLeadPoints.Item1 && !mirroredLeadPoints.Item2.IsNullOrEmpty())
                             {
                                 LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints.Item2, flag9: false);
@@ -422,7 +422,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF.Height)).Y;
         }
 
-        public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.EFlipType eFlipType0, CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0, double axisForFlip = -1.0, bool bool0 = true)
+        public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.EFlipType eFlipType0, CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0, double axisForFlip = -1.0, bool isFirstOfGroup = true)
         {
             Dictionary<int, LeadPoint> dictionary = [];
             Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -481,7 +481,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    if (bool0)
+                    if (isFirstOfGroup)
                     {
                         UnitPoint liloPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[0].LiloPointOnShape;
                         if (autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)
@@ -489,7 +489,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             liloPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Last().LiloPointOnShape;
                         }
                         liloPointOnShape = GetMirroredPoint(liloPointOnShape, axisForFlip, eFlipType0);
-                        _ = LeadHelper.MirrorLeadPoint(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool0, liloPointOnShape, wpfcamCanvas0, bool2: false, ref allowValidation);
+                        _ = LeadHelper.MirrorLeadPoint(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), camshapeTool0, liloPointOnShape, wpfcamCanvas0, isInnerContour: false, ref allowValidation);
                     }
                 }
                 else
@@ -511,12 +511,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     UnitPoint mirroredPoint = GetMirroredPoint(leadPoint.LiloPointOnShape, axisForFlip, eFlipType0);
                     LeadPointValidityInput leadPointValidityInput2 = new(allowValidation);
-                    double num2 = wpfcamCanvas0.CoOrdinateSys.GetHitWidth();
-                    if (num2 > 3.0)
+                    double hitWidth = wpfcamCanvas0.CoOrdinateSys.GetHitWidth();
+                    if (hitWidth > 3.0)
                     {
-                        num2 = 3.0;
+                        hitWidth = 3.0;
                     }
-                    LeadPoint? movedLeadPoint = LeadHelper.CreateMovedLeadPoint(leadPoint, camshapeTool0, mirroredPoint, toolPath, num2, flag9: false, camShapes, leadPointValidityInput2);
+                    LeadPoint? movedLeadPoint = LeadHelper.CreateMovedLeadPoint(leadPoint, camshapeTool0, mirroredPoint, toolPath, hitWidth, isInnerContour: false, camShapes, leadPointValidityInput2);
                     if (movedLeadPoint == null)
                     {
                         return result;
@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint? transformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, bool0: false, camShapes, bevelCloseShapeLeadPoint2);
+                    LeadPoint? transformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, isInner: false, camShapes, bevelCloseShapeLeadPoint2);
                     if (transformedBevelLead == null)
                     {
                         return result;
@@ -546,7 +546,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint? otherTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, bool0: false, camShapes, bevelCloseShapeLeadPoint);
+                    LeadPoint? otherTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, isInner: false, camShapes, bevelCloseShapeLeadPoint);
                     if (otherTransformedBevelLead == null)
                     {
                         return result;
@@ -661,7 +661,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             num3 = 3.0;
                         }
-                        LeadPoint? otherMovedLeadPoint = LeadHelper.CreateMovedLeadPoint(firstLeadPoint, camshapeTool0, mirroredPoint2, toolPath, num3, flag9: true, [], leadPointValidityInput);
+                        LeadPoint? otherMovedLeadPoint = LeadHelper.CreateMovedLeadPoint(firstLeadPoint, camshapeTool0, mirroredPoint2, toolPath, num3, isInnerContour: true, [], leadPointValidityInput);
                         if (otherMovedLeadPoint == null)
                         {
                             return result;
@@ -675,7 +675,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         if (num != -1)
                         {
                             BevelCloseShapeLeadPoint? otherBevelCloseShapeLeadPoint = toolPath[num] as BevelCloseShapeLeadPoint;
-                            LeadPoint? thirdTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, closeShape, closeShape.TopBevelCloseShape, configurationSettings, bool0: true, [], otherBevelCloseShapeLeadPoint);
+                            LeadPoint? thirdTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, closeShape, closeShape.TopBevelCloseShape, configurationSettings, isInner: true, [], otherBevelCloseShapeLeadPoint);
                             if (thirdTransformedBevelLead == null)
                             {
                                 return result;
@@ -692,7 +692,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (num != -1)
                     {
                         BevelCloseShapeLeadPoint? thirdBevelCloseShapeLeadPoint = toolPath[num] as BevelCloseShapeLeadPoint;
-                        LeadPoint? fourthTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, closeShape, closeShape.BottomBevelCloseShape, configurationSettings, bool0: true, [], thirdBevelCloseShapeLeadPoint);
+                        LeadPoint? fourthTransformedBevelLead = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, closeShape, closeShape.BottomBevelCloseShape, configurationSettings, isInner: true, [], thirdBevelCloseShapeLeadPoint);
                         if (fourthTransformedBevelLead == null)
                         {
                             return result;

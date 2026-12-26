@@ -123,9 +123,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return unitPoints;
         }
 
-        private static List<UnitPoint> ReadOffsets(ref UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, string text6)
+        private static List<UnitPoint> ReadOffsets(ref UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, string angles)
         {
-            List<string> list = ReadLine(text6);
+            List<string> list = ReadLine(angles);
             List<UnitPoint> unitPoints = [];
             if (list.Count < 2)
             {

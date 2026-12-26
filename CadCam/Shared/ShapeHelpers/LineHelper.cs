@@ -162,25 +162,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsFloatingPointInLine(ref double lineUpperX, ref double lineUpperY, ref double lineLowerX, ref double lineLowerY, ref double double4, ref double double5, ref double tolerance)
+        public static bool IsFloatingPointInLine(ref double lineUpperX, ref double lineUpperY, ref double lineLowerX, ref double lineLowerY, ref double secondX, ref double secondY, ref double tolerance)
         {
-            if ((double4 == lineUpperX && double5 == lineUpperY) || (double4 == lineLowerX && double5 == lineLowerY))
+            if ((secondX == lineUpperX && secondY == lineUpperY) || (secondX == lineLowerX && secondY == lineLowerY))
             {
                 return true;
             }
             double num = Math.Min(lineUpperX, lineLowerX) - tolerance;
             double num2 = Math.Max(lineUpperX, lineLowerX) + tolerance;
-            if (!(double4 < num) && double4 <= num2)
+            if (!(secondX < num) && secondX <= num2)
             {
                 double num3 = Math.Min(lineUpperY, lineLowerY) - tolerance;
                 double num4 = Math.Max(lineUpperY, lineLowerY) + tolerance;
-                if (!(double5 < num3) && double5 <= num4)
+                if (!(secondY < num3) && secondY <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(ref lineUpperX, ref lineUpperY, tolerance, ref double4, ref double5))
+                    if (CircleHelper.CircleHitPointFloating(ref lineUpperX, ref lineUpperY, tolerance, ref secondX, ref secondY))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(ref lineLowerX, ref lineLowerY, tolerance, ref double4, ref double5))
+                    if (CircleHelper.CircleHitPointFloating(ref lineLowerX, ref lineLowerY, tolerance, ref secondX, ref secondY))
                     {
                         return true;
                     }
@@ -188,23 +188,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         double num5 = Math.Min(lineUpperX, lineLowerX) - tolerance;
                         double num6 = Math.Max(lineUpperX, lineLowerX) + tolerance;
-                        return double4 >= num5 && double4 <= num6;
+                        return secondX >= num5 && secondX <= num6;
                     }
                     if (lineUpperX == lineLowerX)
                     {
                         double num7 = Math.Min(lineUpperY, lineLowerY) - tolerance;
                         double num8 = Math.Max(lineUpperY, lineLowerY) + tolerance;
-                        return double5 >= num7 && double5 <= num8;
+                        return secondY >= num7 && secondY <= num8;
                     }
-                    double x = Math.Abs(lineLowerX - double4);
-                    double x2 = Math.Abs(lineLowerY - double5);
+                    double x = Math.Abs(lineLowerX - secondX);
+                    double x2 = Math.Abs(lineLowerY - secondY);
                     double num9 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     x = Math.Abs(lineUpperX - lineLowerX);
                     x2 = Math.Abs(lineUpperY - lineLowerY);
                     double num10 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num11 = Math.Sqrt(num10);
-                    x = Math.Abs(lineUpperX - double4);
-                    x2 = Math.Abs(lineUpperY - double5);
+                    x = Math.Abs(lineUpperX - secondX);
+                    x2 = Math.Abs(lineUpperY - secondY);
                     double num12 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num13 = Math.Sqrt(num12);
                     double a = Math.Acos((float)((num9 - num10 - num12) / (-2.0 * num11 * num13)));
@@ -602,14 +602,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     line.LineParam.EndPoint
                 ];
             }
-            double value6 = line.LineParam.Length / int0;
+            double segmentLength = line.LineParam.Length / int0;
             double num = LineAngleR(line.LineParam.StartPoint, line.LineParam.EndPoint, 0.0);
             list.Add(line.LineParam.StartPoint);
             UnitPoint unitPoint = line.LineParam.StartPoint;
             int num2 = int0 - 2;
             for (int i = 0; i < num2; i++)
             {
-                UnitPoint firstUnitPoint = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, value6);
+                UnitPoint firstUnitPoint = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, segmentLength);
                 if (HasLineAngle(firstUnitPoint, line.LineParam.EndPoint, num))
                 {
                     list.Add(firstUnitPoint);

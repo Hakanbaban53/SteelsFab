@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            double value6 = LineHelper.LineAngle(LineParam.StartPoint, empty).Round(1);
+            double naN = LineHelper.LineAngle(LineParam.StartPoint, empty).Round(1);
             double num = PointHelper.Distance(LineParam.StartPoint, empty).RoundToSmallPrecision();
             double num2 = cadCanvas.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
             bool flag = false;
@@ -200,13 +200,13 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (flag)
             {
-                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(value6), num, roundToWhole: false);
+                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(naN), num, roundToWhole: false);
             }
             LineParam.EndPoint = empty;
             SetMouseHover(isTrue: true);
             draw(CommonEnums.EDrawingColorType.TrackLineColor);
             string uIMessage = CommonFunction.GetUIMessage(CommonEnums.SnapPointType.ExtensionSnapPoint.ToString());
-            cadCanvas.ShowTrackingObjectDetails(value6, num, uIMessage);
+            cadCanvas.ShowTrackingObjectDetails(naN, num, uIMessage);
         }
 
         private bool TrackTemporaryPoint(CadCanvas? cadCanvas)
@@ -328,9 +328,9 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            double value6 = LineHelper.LineAngle(snapPoint.SnapPoint, empty).Round(1);
+            double naN = LineHelper.LineAngle(snapPoint.SnapPoint, empty).Round(1);
             double num = PointHelper.Distance(snapPoint.SnapPoint, empty).RoundToSmallPrecision();
-            cadCanvas.ShowTrackingObjectDetails(value6, num, snapPoint.Text);
+            cadCanvas.ShowTrackingObjectDetails(naN, num, snapPoint.Text);
             temporaryTrackPointData.PointOnTrackObject = empty;
         }
 

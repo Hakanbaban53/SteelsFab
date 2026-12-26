@@ -2561,10 +2561,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return lines;
                     }
                     _ = double.TryParse(line[0], out double result);
-                    _ = double.TryParse(line[1], out double result2);
+                    _ = double.TryParse(line[1], out double tilt);
                     string empty = (array.Length > 1) ? array[1] : string.Empty;
                     bool flag = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
-                    bool flag2 = Math.Abs(result2) > 0.0 && Math.Abs(result2) < essiCodeXYTolerance;
+                    bool flag2 = Math.Abs(tilt) > 0.0 && Math.Abs(tilt) < essiCodeXYTolerance;
                     if (!flag && !flag2)
                     {
                         list.Add(text);
@@ -2572,7 +2572,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (flag2)
                     {
-                        result2 = 0.0;
+                        tilt = 0.0;
                     }
                     if (flag)
                     {
@@ -2583,7 +2583,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list.Add(text);
                         continue;
                     }
-                    string formattedStringV = ESSIImportExport.GetFormattedStringV1(result, result2, empty);
+                    string formattedStringV = ESSIImportExport.GetFormattedStringV1(result, tilt, empty);
                     list.Add(formattedStringV);
                     continue;
                 }

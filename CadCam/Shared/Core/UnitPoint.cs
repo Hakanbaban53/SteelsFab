@@ -438,9 +438,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 return Distance(firstUnitPoint);
             }
 
-            double value6 = (((XWhole - firstUnitPoint.XWhole) * (secondUnitPoint.XWhole - firstUnitPoint.XWhole)) + ((YWhole - firstUnitPoint.YWhole) * (secondUnitPoint.YWhole - firstUnitPoint.YWhole))) / num;
+            double xWhole = (((XWhole - firstUnitPoint.XWhole) * (secondUnitPoint.XWhole - firstUnitPoint.XWhole)) + ((YWhole - firstUnitPoint.YWhole) * (secondUnitPoint.YWhole - firstUnitPoint.YWhole))) / num;
             UnitPoint unitPoint = secondUnitPoint.Difference(firstUnitPoint);
-            unitPoint.Scale(value6);
+            unitPoint.Scale(xWhole);
             UnitPoint otherUnitPoint = firstUnitPoint.Clone();
             _ = otherUnitPoint.Add(unitPoint);
             return Distance(otherUnitPoint);

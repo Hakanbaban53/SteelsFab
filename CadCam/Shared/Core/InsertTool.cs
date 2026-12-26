@@ -130,8 +130,8 @@ namespace SteelsFab.CadCam.Shared.Core
         internal override Entity GetDXFEntity()
         {
             number++;
-            string text6 = "*U" + number;
-            return new DXFLibrary.Insert(text6, InsertParam.StartX, InsertParam.StartY, "0");
+            string block = "*U" + number;
+            return new DXFLibrary.Insert(block, InsertParam.StartX, InsertParam.StartY, "0");
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)

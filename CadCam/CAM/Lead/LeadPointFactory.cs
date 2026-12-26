@@ -134,13 +134,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateInnerCloseShapeLeadAt(NewLeadPointInput newLeadPointManuallyInput, int number7, UnitPoint unitPoint)
+        internal static LeadPoint? CreateInnerCloseShapeLeadAt(NewLeadPointInput newLeadPointManuallyInput, int index, UnitPoint unitPoint)
         {
             try
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(newLeadPointInput, number7, unitPoint);
+                    InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(newLeadPointInput, index, unitPoint);
                     innerCloseShapeLeadPoint.SetLeadObject();
                     return innerCloseShapeLeadPoint;
                 }, newLeadPointManuallyInput);
@@ -178,13 +178,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateInnerCloseShapeLeadAt(UpdateLeadPointInput updateLeadPointInput, int number7, UnitPoint unitPoint)
+        internal static LeadPoint? RecreateInnerCloseShapeLeadAt(UpdateLeadPointInput updateLeadPointInput, int index, UnitPoint unitPoint)
         {
             try
             {
                 return RecreateRequiringValidLead(updateLeadPointInput2 =>
                 {
-                    InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(updateLeadPointInput2, number7, unitPoint);
+                    InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(updateLeadPointInput2, index, unitPoint);
                     innerCloseShapeLeadPoint.SetLeadObject();
                     return innerCloseShapeLeadPoint;
                 }, updateLeadPointInput);
@@ -268,13 +268,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateOuterCloseShapeLeadAt(NewLeadPointInput newLeadPointManuallyInput, int number7, UnitPoint unitPoint)
+        internal static LeadPoint? CreateOuterCloseShapeLeadAt(NewLeadPointInput newLeadPointManuallyInput, int shapeIndexAtPoint, UnitPoint unitPoint)
         {
             try
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput, number7, unitPoint);
+                    OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput, shapeIndexAtPoint, unitPoint);
                     outerCloseShapeLeadPoint.SetLeadObject();
                     return outerCloseShapeLeadPoint;
                 }, newLeadPointManuallyInput);
@@ -286,7 +286,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     LeadPoint? leadPoint = CreateWithIntersectionWarning(newLeadPointInput2 =>
                     {
                         newLeadPointManuallyInput.CanUseAlternativeLeadSettings = false;
-                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput2, number7, unitPoint);
+                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput2, shapeIndexAtPoint, unitPoint);
                         outerCloseShapeLeadPoint.SetLeadObject();
                         return outerCloseShapeLeadPoint;
                     }, newLeadPointManuallyInput);
@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             newLeadPointManuallyInput.CanUseAlternativeLeadSettings = true;
                         }
-                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput3, number7, unitPoint);
+                        OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput3, shapeIndexAtPoint, unitPoint);
                         outerCloseShapeLeadPoint.SetLeadObject();
                         return outerCloseShapeLeadPoint;
                     }, newLeadPointManuallyInput);
@@ -310,13 +310,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateOuterCloseShapeLeadAt(UpdateLeadPointInput updateLeadPointInput, int number7, UnitPoint unitPoint, double hitWidth = 0.0)
+        internal static LeadPoint? RecreateOuterCloseShapeLeadAt(UpdateLeadPointInput updateLeadPointInput, int shapeIndexAtPoint, UnitPoint unitPoint, double hitWidth = 0.0)
         {
             try
             {
                 return RecreateRequiringValidLead(updateLeadPointInput2 =>
                 {
-                    OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(updateLeadPointInput2, number7, unitPoint, hitWidth);
+                    OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(updateLeadPointInput2, shapeIndexAtPoint, unitPoint, hitWidth);
                     outerCloseShapeLeadPoint.SetLeadObject();
                     return outerCloseShapeLeadPoint;
                 }, updateLeadPointInput);
@@ -354,13 +354,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateCloseShapeLeadAtAngle(UpdateLeadPointInput updateLeadPointInput2, double value6, bool flag9)
+        internal static LeadPoint? RecreateCloseShapeLeadAtAngle(UpdateLeadPointInput updateLeadPointInput2, double hitWidth, bool isInnerContour)
         {
             try
             {
                 return RecreateWithIntersectionWarning(updateLeadPointInput =>
                 {
-                    LeadPoint? leadPoint = (!flag9) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, value6) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, value6));
+                    LeadPoint? leadPoint = (!isInnerContour) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, hitWidth) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, hitWidth));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();
@@ -687,8 +687,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag9);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, isInner);
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     return bevelCloseShapeLeadPoint;
                 }, newLeadPointInput2);
@@ -790,11 +790,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateLastCutEdgeLead(NewLeadPointInput otherNewLeadPointInput, IDrawObject drawObject, bool flag9 = false)
+        internal static LeadPoint? CreateLastCutEdgeLead(NewLeadPointInput otherNewLeadPointInput, IDrawObject drawObject, bool isNonTransitBevelEdgesCase = false)
         {
             try
             {
-                return CreateDirectly(newLeadPointInput => new LastCutEdgeLeadPoint(newLeadPointInput, drawObject, flag9), otherNewLeadPointInput);
+                return CreateDirectly(newLeadPointInput => new LastCutEdgeLeadPoint(newLeadPointInput, drawObject, isNonTransitBevelEdgesCase), otherNewLeadPointInput);
             }
             catch (LeadPointFailedException)
             {
@@ -802,11 +802,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateLastCutEdgeLeadFrom(NewLeadPointInput newLeadPointInput, IDrawObject drawObject, LeadPoint leadPoint, bool flag9 = false)
+        internal static LeadPoint? CreateLastCutEdgeLeadFrom(NewLeadPointInput newLeadPointInput, IDrawObject drawObject, LeadPoint leadPoint, bool isNonTransitBevelEdgesCase = false)
         {
             try
             {
-                return CreateDirectly(newLeadPointInput2 => new LastCutEdgeLeadPoint(newLeadPointInput2, drawObject, leadPoint, flag9), newLeadPointInput);
+                return CreateDirectly(newLeadPointInput2 => new LastCutEdgeLeadPoint(newLeadPointInput2, drawObject, leadPoint, isNonTransitBevelEdgesCase), newLeadPointInput);
             }
             catch (LeadPointFailedException)
             {

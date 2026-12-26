@@ -1246,19 +1246,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             CollisionStatus collisionStatus = new();
             double intersectTolerance = 0.0;
             double connectTolerance = 0.0;
-            double value6 = 0.0;
-            double value7 = 0.0;
+            double secondX = 0.0;
+            double secondY = 0.0;
             List<UnitPoint> list = [];
             CircleParameter circleParam = firstCircle.CircleParam;
             CircleParameter circleParam2 = secondCircle.CircleParam;
-            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref intersectTolerance, ref connectTolerance, ref value6, ref value7);
+            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref intersectTolerance, ref connectTolerance, ref secondX, ref secondY);
             if (num > 0)
             {
                 collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                 list.Add(new UnitPoint(intersectTolerance, connectTolerance));
-                if (!intersectTolerance.EqualsInPrecision4(value6) && !connectTolerance.EqualsInPrecision4(value7))
+                if (!intersectTolerance.EqualsInPrecision4(secondX) && !connectTolerance.EqualsInPrecision4(secondY))
                 {
-                    list.Add(new UnitPoint(value6, value7));
+                    list.Add(new UnitPoint(secondX, secondY));
                 }
             }
             else if (circleParam.CenterPoint.IsEqual(circleParam2.CenterPoint) && circleParam.Radius.EqualsInPrecision4(circleParam2.Radius))

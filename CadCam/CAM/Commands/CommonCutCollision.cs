@@ -162,10 +162,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             List<IShapeParameter> lineCurvesLight = first.LineCurvesLight;
             List<IShapeParameter> lineCurvesLight2 = second.LineCurvesLight;
-            RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
-            rectangleF3.Inflate(1.0, 1.0);
-            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> shapeParameters = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
+            RectangleF rectangle = RectangleF.Intersect(rectangleF, rectangleF2);
+            rectangle.Inflate(1.0, 1.0);
+            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangle, lineCurvesLight);
+            IReadOnlyList<IShapeParameter> shapeParameters = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangle, lineCurvesLight2);
             foreach (IShapeParameter item in list)
             {
                 if (item is LightLineParameter lightLineParameter2)

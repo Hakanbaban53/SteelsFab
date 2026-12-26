@@ -540,7 +540,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static List<IDrawObject>? CreateLineCurveLoop(LineTool line, CurveTool curve, LoopSetting loopSetting, double tolerance = 0.01)
         {
             List<IDrawObject> list = [];
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
@@ -551,12 +551,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.XWhole, curve.CurveParam.CenterPoint.YWhole, curve.CurveParam.Radius, line.LineParam.StartPoint.XWhole, line.LineParam.StartPoint.YWhole, line.LineParam.EndPoint.XWhole, line.LineParam.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY);
+                int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.XWhole, curve.CurveParam.CenterPoint.YWhole, curve.CurveParam.Radius, line.LineParam.StartPoint.XWhole, line.LineParam.StartPoint.YWhole, line.LineParam.EndPoint.XWhole, line.LineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY);
                 if (num == 0)
                 {
                     return null;
                 }
-                unitPoint = new UnitPoint(value6, firstY);
+                unitPoint = new UnitPoint(firstX, firstY);
                 UnitPoint secondUnitPoint2 = new(secondX, secondY);
                 if (num == 2)
                 {
@@ -590,16 +590,16 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static List<IDrawObject>? CreateCurveLineLoop(CurveTool curve, LineTool line, LoopSetting loopSetting, double tolerance = 0.01)
         {
             List<IDrawObject> list = [];
-            double value6 = 0.0;
+            double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.XWhole, curve.CurveParam.CenterPoint.YWhole, curve.CurveParam.Radius, line.LineParam.StartPoint.XWhole, line.LineParam.StartPoint.YWhole, line.LineParam.EndPoint.XWhole, line.LineParam.EndPoint.YWhole, ref value6, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.XWhole, curve.CurveParam.CenterPoint.YWhole, curve.CurveParam.Radius, line.LineParam.StartPoint.XWhole, line.LineParam.StartPoint.YWhole, line.LineParam.EndPoint.XWhole, line.LineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
                 return null;
             }
-            UnitPoint unitPoint = new(value6, firstY);
+            UnitPoint unitPoint = new(firstX, firstY);
             UnitPoint secondUnitPoint2 = new(secondX, secondY);
             if (num == 2)
             {
