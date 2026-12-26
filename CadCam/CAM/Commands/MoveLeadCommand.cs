@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             camShape.UpdateMeasurementsAndLocation();
             UnitPoint center = camShape.CenterOfGravityPoint;
             (UnitPoint firstPoint, UnitPoint secondPoint, UnitPoint thirdPoint, UnitPoint fourthPoint) =
-                GetPointPerRotation(configuration, center, point, camShape.RotationAngle, camShape.Rotation, out double baseRotation);
+                LeadSelectionHelper.GetPointPerRotation(configuration, center, point, camShape.RotationAngle, camShape.Rotation, out double baseRotation);
             if (!isCommonCut)
             {
                 List<CloseShapeTool>? innerContours = null;
@@ -320,7 +320,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
                     pickedContour.UpdateMeasurementsAndLocation();
-                    rotationPoints = GetPointPerRotation(configurationSettings, pickedContour.CenterOfGravityPoint, point, camShape.RotationAngle, camShape.Rotation, out _);
+                    rotationPoints = LeadSelectionHelper.GetPointPerRotation(configurationSettings, pickedContour.CenterOfGravityPoint, point, camShape.RotationAngle, camShape.Rotation, out _);
                     List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> firstEdit = [Tuple.Create(pickedEdge, point, pickedIndex)];
                     List<Tuple<AutoOrderedCommonCutLeadPoint, UnitPoint, int>> edits = firstEdit;
                     if (!pickedEdge.IsOuterLead)
@@ -527,37 +527,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static bool CanMoveBevelLead(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
         {
             return bevelCloseShapeLeadPoint != null && !BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint.OriginalSideCloseShape);
-        }
-
-        /// <summary>Where <paramref name="point"/> is for each of the four configured part rotations.</summary>
-        private static (UnitPoint First, UnitPoint Second, UnitPoint Third, UnitPoint Fourth) GetPointPerRotation(Configuration configuration,
-            UnitPoint center, UnitPoint point, double rotationAngle, int rotation, out double baseRotation)
-        {
-            double[] rotations = [configuration.FirstRotation, configuration.SecondRotation, configuration.ThirdRotation, configuration.FourthRotation];
-            if (rotationAngle != 0.0)
-            {
-                baseRotation = rotationAngle;
-                return (Turn(rotations[0] - rotationAngle), Turn(rotations[1] - rotationAngle), Turn(rotations[2] - rotationAngle), Turn(rotations[3] - rotationAngle));
-            }
-            // Rotation 0 and 1 both mean the first one; the point given stays as it is for the rotation the part has.
-            int current = rotation == 0 ? 0 : rotation - 1;
-            if (current is < 0 or > 3)
-            {
-                baseRotation = 0.0;
-                return (UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
-            }
-            baseRotation = rotations[current];
-            return (TurnFromCurrent(0), TurnFromCurrent(1), TurnFromCurrent(2), TurnFromCurrent(3));
-
-            UnitPoint Turn(double angle)
-            {
-                return PointHelper.GetRotatedPoint(point, center, angle);
-            }
-
-            UnitPoint TurnFromCurrent(int index)
-            {
-                return index == current ? point : Turn(rotations[index] - rotations[current]);
-            }
         }
 
     }
