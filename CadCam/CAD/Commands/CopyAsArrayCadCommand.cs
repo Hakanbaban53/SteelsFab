@@ -76,21 +76,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                switch (commandSenderType)
+                if (commandSenderType == CommandEnums.CommandSenderType.MouseDownRight)
                 {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        HandleClick();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        PreviewAtMouse();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                        PlaceBySpacing(mousePoint);
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseUp:
-                    default:
-                        break;
+                    PlaceBySpacing(mousePoint);
+                }
+                else
+                {
+                    HandleMouse(commandSenderType);
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -101,21 +93,20 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                switch (commandSenderType)
-                {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        HandleClick();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        PreviewAtMouse();
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseUp:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
+                HandleMouse(commandSenderType);
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            }
+        }
+
+        private void HandleMouse(CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
+            {
+                HandleClick();
+            }
+            else if (commandSenderType == CommandEnums.CommandSenderType.MouseMove)
+            {
+                PreviewAtMouse();
             }
         }
 
@@ -215,11 +206,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static bool TryAskQuantity(ref int quantity)
         {
-            CopyAsArrayQuantityInput input = new()
+            CopyAsArrayQuantityInput request = new()
             {
                 Quantity = quantity
             };
-            CopyAsArrayQuantityInput request = input;
             CopyAsArrayQuantityInput? result = DialogHelper.GetDialogInputV2(request);
             if (result != null)
             {
@@ -249,12 +239,11 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void PlaceBySpacing(UnitPoint mousePoint)
         {
             MousePoint = mousePoint;
-            CopyAsArraySpacingInput input = new()
+            CopyAsArraySpacingInput request = new()
             {
                 Distance = 0.0,
                 Angle = 0.0
             };
-            CopyAsArraySpacingInput request = input;
             CopyAsArraySpacingInput? result = DialogHelper.GetDialogInputV2(request);
             if (result != null)
             {
