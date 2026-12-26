@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             internal TextTool? Label { get; set; }
         }
 
-        private readonly StockHelper.DummyUsedSheetInfo source;
+        private readonly StockHelper.RemnantPreview source;
         private Matrix previewTransform;
         private List<RemnantRegion>? regions;
         private RemnantRegion? selectedRegion;
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         internal event Action? Finished;
         internal static string? Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
 
-        internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
+        internal RemnantSavePreview(StockHelper.RemnantPreview sheets)
         {
             source = sheets;
             InitializeComponent();
@@ -166,7 +166,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void BuildRegions(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo)
+        private void BuildRegions(StockHelper.RemnantPreview dummyUsedSheetInfo)
         {
             if (dummyUsedSheetInfo.LatestStockUsedSheetInfos.IsNullOrEmpty())
             {
@@ -431,7 +431,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
                     if (list != null && list.Count > 0)
                     {
-                        List<UsedPortionTool>? usedPortions = StockHelper.Smethod10(list, null);
+                        List<UsedPortionTool>? usedPortions = StockHelper.CreateRemnantPortions(list, null);
                         if (usedPortions != null && usedPortions.Count > 0)
                         {
                             stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);

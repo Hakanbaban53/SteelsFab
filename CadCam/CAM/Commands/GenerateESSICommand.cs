@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool usesSuggestedName = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(ExportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string exportDirectory = ExportDirectory;
             string exportFileNameOnly = ExportFileNameOnly;
-            StockHelper.UpdateSheetStock(Workspace, bool0: false);
+            StockHelper.UpdateSheetStock(Workspace, currentSheetOnly: false);
             List<string> list = SaveSheetPrograms(exportDirectory, exportFileNameOnly);
             Workspace.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = Configuration.GetConfiguration();
             string exportDirectory = ExportDirectory;
             string exportFileNameOnly = ExportFileNameOnly;
-            StockHelper.UpdateSheetStock(Workspace, bool0: false);
+            StockHelper.UpdateSheetStock(Workspace, currentSheetOnly: false);
             _ = SaveSheetPrograms(exportDirectory, exportFileNameOnly);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);

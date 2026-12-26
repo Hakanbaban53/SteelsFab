@@ -12,11 +12,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
     {
         public RemnantCommand.SaveSheetStockDelegate? SaveSheetStockDelegate { get; set; }
 
-        public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
+        public FrmStockSheetSaveDialogNew() : this(new StockHelper.RemnantPreview())
         {
         }
 
-        public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo sheets) : this(new RemnantSavePreview(sheets))
+        public FrmStockSheetSaveDialogNew(StockHelper.RemnantPreview sheets) : this(new RemnantSavePreview(sheets))
         {
             ((RemnantSavePreview?)Content ?? throw new UnreachableException("RemnantSavePreview has no value.")).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
         }

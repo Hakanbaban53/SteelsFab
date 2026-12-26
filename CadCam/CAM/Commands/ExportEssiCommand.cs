@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = configuration.PdfExportSettings.FileNamePrefix;
             string? exportDirectory = ExportDirectory;
             string? exportFileNameOnly = ExportFileNameOnly;
-            StockHelper.UpdateSheetStock(Workspace, bool0: false);
+            StockHelper.UpdateSheetStock(Workspace, currentSheetOnly: false);
             List<string> savedFiles = SaveEverySheet(exportFileNameOnly);
             if (!savedFiles.All(fileName => string.IsNullOrEmpty(fileName)))
             {

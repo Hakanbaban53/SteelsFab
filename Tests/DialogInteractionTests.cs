@@ -3675,7 +3675,7 @@ namespace SteelsFab.Tests
                     RemainingSheetBoundingBox = new RectangleF(450, 200, 100, 100),
                     UsedPortionInfo = StockUsedPortionInfo.CreateNew([], []),
                 };
-                FrmStockSheetSaveDialogNew dialog = new(new StockHelper.DummyUsedSheetInfo
+                FrmStockSheetSaveDialogNew dialog = new(new StockHelper.RemnantPreview
                 {
                     SheetRectangle = new RectangleF(0, 0, 1000, 500),
                     LatestStockUsedSheetInfos = [remnant],

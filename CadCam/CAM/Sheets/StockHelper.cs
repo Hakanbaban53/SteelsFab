@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal static class StockHelper
     {
-        public class DummyUsedSheetInfo
+        public class RemnantPreview
         {
             private RectangleF rectangleF;
 
@@ -39,9 +39,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             public List<TextMarkTool>? RemnantMarkingTextInfos { get; set; }
         }
 
-        public static void SaveStockManager(StockManager stockManager0)
+        public static void SaveStockManager(StockManager stockManager)
         {
-            _ = SerializationHelper.XmlSerialize(StockFile.From(stockManager0.StockSheetInfos), UserSettingsPaths.LegacySheetStock);
+            _ = SerializationHelper.XmlSerialize(StockFile.From(stockManager.StockSheetInfos), UserSettingsPaths.LegacySheetStock);
             if (!StockManager.IsStable)
             {
                 StockManager.IsStable = true;
@@ -68,17 +68,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return stockManager;
         }
 
-        public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo0)
+        public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo)
         {
-            ArgumentNullException.ThrowIfNull(stockUsedSheetInfo0);
-            return stockUsedSheetInfo0.UsedPortionInfo?.GetUsedPortionTools() ?? [];
+            ArgumentNullException.ThrowIfNull(stockUsedSheetInfo);
+            return stockUsedSheetInfo.UsedPortionInfo?.GetUsedPortionTools() ?? [];
         }
 
         public static StockUsedPortionInfo CreateUsedPortionInfo(IReadOnlyList<UsedPortionTool> usedPortions)
         {
-            return StockUsedPortionInfo.CreateNew([.. usedPortions.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(drawObject => drawObject.Clone()))], [.. usedPortions.Select(usedPortionTool_0 =>
+            return StockUsedPortionInfo.CreateNew([.. usedPortions.SelectMany(portion => portion.UsedIDrawObjs.Select(drawObject => drawObject.Clone()))], [.. usedPortions.Select(portion =>
             {
-                List<UnitPoint> list = [.. usedPortionTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().GetPolylinePoints(isAllPoints: true)];
+                List<UnitPoint> list = [.. portion.CAMShapeParam.RequireClosedShapeOuterLayer().GetPolylinePoints(isAllPoints: true)];
                 list.Reverse();
                 return list;
             })]);
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return StockUsedPortionInfo.CreateNew(drawObjects, unitPoints);
         }
 
-        private static List<IDrawObject>? Smethod2(List<IDrawObject>? drawObjects, CloseShapeTool closeShape)
+        private static List<IDrawObject>? ExtractShapesInside(List<IDrawObject>? drawObjects, CloseShapeTool closeShape)
         {
             if (drawObjects != null && closeShape != null)
             {
@@ -97,8 +97,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 {
                     foreach (IDrawObject item in drawObjects.ToList())
                     {
-                        UnitPoint unitPoint_ = item.ShapeParam.Points[0];
-                        if (closeShape.IsPointInside(unitPoint_))
+                        UnitPoint point = item.ShapeParam.Points[0];
+                        if (closeShape.IsPointInside(point))
                         {
                             list.Add(item.Clone());
                             _ = drawObjects.Remove(item);
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return null;
         }
 
-        private static bool Smethod3(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput)
+        private static bool AddRemnantToStock(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput)
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput.UsedPortionInfo
                 ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput));
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return true;
         }
 
-        private static bool Smethod4(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput, StockSheetInfo stockSheetInfo)
+        private static bool AddSheetRemnantToStock(CamCanvas camCanvas, SaveRemnantInput saveRemnantInput, StockSheetInfo stockSheetInfo)
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput.UsedPortionInfo
                 ?? throw new ArgumentException("Used portion information is required.", nameof(saveRemnantInput));
@@ -207,12 +207,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return true;
         }
 
-        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0)
+        public static bool SaveStockUsedSheet(CamCanvas canvas, SaveRemnantInput input)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(saveRemnantInput0);
-            ArgumentNullException.ThrowIfNull(saveRemnantInput0.UsedPortionInfo);
-            if (!Smethod3(wpfcamCanvas0, saveRemnantInput0))
+            ArgumentNullException.ThrowIfNull(canvas);
+            ArgumentNullException.ThrowIfNull(input);
+            ArgumentNullException.ThrowIfNull(input.UsedPortionInfo);
+            if (!AddRemnantToStock(canvas, input))
             {
                 return false;
             }
@@ -220,13 +220,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return true;
         }
 
-        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0, StockSheetInfo stockSheetInfo0)
+        public static bool SaveStockUsedSheet(CamCanvas canvas, SaveRemnantInput input, StockSheetInfo stockSheetInfo)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(saveRemnantInput0);
-            ArgumentNullException.ThrowIfNull(stockSheetInfo0);
-            ArgumentNullException.ThrowIfNull(saveRemnantInput0.UsedPortionInfo);
-            if (!Smethod4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
+            ArgumentNullException.ThrowIfNull(canvas);
+            ArgumentNullException.ThrowIfNull(input);
+            ArgumentNullException.ThrowIfNull(stockSheetInfo);
+            ArgumentNullException.ThrowIfNull(input.UsedPortionInfo);
+            if (!AddSheetRemnantToStock(canvas, input, stockSheetInfo))
             {
                 return false;
             }
@@ -251,10 +251,10 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return stockSheetId <= 0 ? null : StockManager.Current.FindStockSheetInfo(stockSheetId);
         }
 
-        public static void UpdateSheetStock(CamCanvas wpfcamCanvas0, bool bool0)
+        public static void UpdateSheetStock(CamCanvas canvas, bool currentSheetOnly)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            List<SheetInfo> sheets = GetSheetsPendingStockUpdate(wpfcamCanvas0, bool0);
+            ArgumentNullException.ThrowIfNull(canvas);
+            List<SheetInfo> sheets = GetSheetsPendingStockUpdate(canvas, currentSheetOnly);
             if (sheets.Count == 0)
             {
                 return;
@@ -265,7 +265,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             bool deduct = answer == MessageBoxResult.Yes;
             if (deduct)
             {
-                DeductSheetStock(wpfcamCanvas0, sheets);
+                DeductSheetStock(canvas, sheets);
             }
 
             _ = Common.ShowMessage(StockUpdateMessage(deduct), title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             : "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT");
         }
 
-        internal static DummyUsedSheetInfo? Smethod7(CamCanvas camCanvas)
+        internal static RemnantPreview? BuildRemnantPreview(CamCanvas camCanvas)
         {
             if (camCanvas.DataModel.ActiveDrawingObjects.Count == 0)
             {
@@ -327,30 +327,30 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 return null;
             }
-            List<UsedPortionTool> list = [.. from usedPortionTool_0 in camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-                                          select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.FindRemnantCandidates(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, list);
+            List<UsedPortionTool> previousPortions = [.. from portion in camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
+                                          select (UsedPortionTool)portion.Clone()];
+            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.FindRemnantCandidates(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, previousPortions);
             if (remnantCandidates != null && remnantCandidates.Count != 0)
             {
                 List<IDrawObject> drawObjects = [.. camCanvas.GetCamShapes().SelectMany(camShape => camShape.GetDrawingObjects())];
                 List<CloseShapeTool> reusableCloseShapes = [];
                 List<StockUsedSheetInfo> latestStockUsedSheetInfos = [];
-                for (int num = 0; num < remnantCandidates.Count; num++)
+                for (int i = 0; i < remnantCandidates.Count; i++)
                 {
-                    RemnantHelper.RemnantCandidate @class = remnantCandidates[num];
-                    List<RemnantHelper.RemnantCandidate>? otherRemnantCandidates = Smethod8(@class, remnantCandidates);
-                    List<CloseShapeTool> closeShapes = @class.InnerContours;
-                    CloseShapeTool closeShapeTool_ = @class.Contour;
-                    if (closeShapes == null || closeShapeTool_ == null)
+                    RemnantHelper.RemnantCandidate candidate = remnantCandidates[i];
+                    List<RemnantHelper.RemnantCandidate>? overlapping = FindOverlappingCandidates(candidate, remnantCandidates);
+                    List<CloseShapeTool> closeShapes = candidate.InnerContours;
+                    CloseShapeTool contour = candidate.Contour;
+                    if (closeShapes == null || contour == null)
                     {
                         continue;
                     }
-                    RectangleF boundingBox = closeShapeTool_.BoundingBox;
+                    RectangleF boundingBox = contour.BoundingBox;
                     List<UsedPortionTool> usedPortions = [];
-                    List<UsedPortionTool>? otherUsedPortions = Smethod10(closeShapes, drawObjects);
-                    if (otherUsedPortions != null)
+                    List<UsedPortionTool>? contourPortions = CreateRemnantPortions(closeShapes, drawObjects);
+                    if (contourPortions != null)
                     {
-                        usedPortions.AddRange(otherUsedPortions);
+                        usedPortions.AddRange(contourPortions);
                     }
                     StockUsedSheetInfo stockUsedSheetInfo = new()
                     {
@@ -362,12 +362,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     };
                     StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
                     latestStockUsedSheetInfos.Add(stockUsedSheetInfo2);
-                    reusableCloseShapes.Add(closeShapeTool_);
-                    if (otherRemnantCandidates != null && otherRemnantCandidates.Count > 0)
+                    reusableCloseShapes.Add(contour);
+                    if (overlapping != null && overlapping.Count > 0)
                     {
-                        otherRemnantCandidates.ForEach(class2260_0 =>
+                        overlapping.ForEach(candidate =>
                         {
-                            _ = remnantCandidates.Remove(class2260_0);
+                            _ = remnantCandidates.Remove(candidate);
                         });
                     }
                     if (camCanvas.RemanantMarkingTexts.IsNullOrEmpty())
@@ -379,7 +379,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     {
                         RemnantTextMarkInfo remnantTextMarkInfo = new()
                         {
-                            TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no value."),
+                            TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no point."),
                             Location = remanantMarkingText.TextMarkToolParam.Location
                         };
                         RemnantTextMarkInfo item = remnantTextMarkInfo;
@@ -387,89 +387,89 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     }
                 }
                 StockUsedSheetInfo? oldStockUsedSheetInfo = null;
-                if (list != null && list.Count > 0)
+                if (previousPortions != null && previousPortions.Count > 0)
                 {
                     using SKPath remaining = ShapeClippingHelper.Rectangle(new Avalonia.Rect(0, -camCanvas.Height,
                         camCanvas.Width, camCanvas.Height));
-                    foreach (UsedPortionTool usedPortion in list)
+                    foreach (UsedPortionTool usedPortion in previousPortions)
                     {
                         using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(usedPortion.CAMShapeParam.RequireClosedShapeOuterLayer()));
                         ShapeClippingHelper.Exclude(remaining, cut);
                     }
                     SKRect bounds = remaining.TightBounds;
-                    RectangleF rectangleF2 = new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
-                    UnitPoint unitPoint = new UnitPoint(0.0, 0.0) - new UnitPoint(rectangleF2.Left.RoundToThreePrecision(), rectangleF2.Top.RoundToThreePrecision());
-                    List<UsedPortionTool> thirdUsedPortions = [.. list];
-                    for (int num2 = 0; num2 < thirdUsedPortions.Count; num2++)
+                    RectangleF remainingBounds = new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
+                    UnitPoint shift = new UnitPoint(0.0, 0.0) - new UnitPoint(remainingBounds.Left.RoundToThreePrecision(), remainingBounds.Top.RoundToThreePrecision());
+                    List<UsedPortionTool> clippedPortions = [.. previousPortions];
+                    for (int i = 0; i < clippedPortions.Count; i++)
                     {
-                        UsedPortionTool usedPortionTool = thirdUsedPortions[num2];
+                        UsedPortionTool usedPortionTool = clippedPortions[i];
                         if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.FirstOrDefault() is not PolyLineTool polyLineTool)
                         {
                             continue;
                         }
                         List<UnitPoint> polylinePoints = polyLineTool.PolyLineParam.PolylinePoints;
                         int count = polylinePoints.Count;
-                        for (int num3 = 0; num3 < polylinePoints.Count; num3++)
+                        for (int j = 0; j < polylinePoints.Count; j++)
                         {
-                            UnitPoint value = polylinePoints[num3];
-                            value += unitPoint;
-                            if (value.Y < 0.0)
+                            UnitPoint point = polylinePoints[j];
+                            point += shift;
+                            if (point.Y < 0.0)
                             {
-                                value.Y = 0.0;
+                                point.Y = 0.0;
                             }
-                            polylinePoints[num3] = value;
-                            if (value.X.LessThanInP4(0.0))
+                            polylinePoints[j] = point;
+                            if (point.X.LessThanInP4(0.0))
                             {
-                                polylinePoints.RemoveAt(num3);
-                                num3--;
+                                polylinePoints.RemoveAt(j);
+                                j--;
                             }
                             else
                             {
-                                polylinePoints[num3] = value;
+                                polylinePoints[j] = point;
                             }
                         }
                         if (count > polylinePoints.Count && polylinePoints.Count > 1)
                         {
-                            UnitPoint otherUnitPoint = polylinePoints.First();
-                            UnitPoint thirdUnitPoint = polylinePoints.Last();
-                            if (otherUnitPoint.X > thirdUnitPoint.X)
+                            UnitPoint first = polylinePoints.First();
+                            UnitPoint last = polylinePoints.Last();
+                            if (first.X > last.X)
                             {
                                 polylinePoints.Reverse();
-                                otherUnitPoint = polylinePoints.First();
-                                thirdUnitPoint = polylinePoints.Last();
+                                first = polylinePoints.First();
+                                last = polylinePoints.Last();
                             }
-                            if (!otherUnitPoint.X.EqualsInPrecision4(0.0))
+                            if (!first.X.EqualsInPrecision4(0.0))
                             {
-                                polylinePoints.Insert(0, new UnitPoint(0.0, otherUnitPoint.YWhole));
+                                polylinePoints.Insert(0, new UnitPoint(0.0, first.YWhole));
                             }
-                            if (!thirdUnitPoint.X.EqualsInPrecision4(0.0))
+                            if (!last.X.EqualsInPrecision4(0.0))
                             {
-                                polylinePoints.Add(new UnitPoint(0.0, thirdUnitPoint.YWhole));
+                                polylinePoints.Add(new UnitPoint(0.0, last.YWhole));
                             }
                             polylinePoints.Add(polylinePoints.First());
                         }
                         usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLineTool);
-                        double num4 = 1.0 * CommonConstants.MMScan;
-                        if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingBox.Area() < num4)
+                        double minArea = 1.0 * CommonConstants.MMScan;
+                        if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingBox.Area() < minArea)
                         {
-                            thirdUsedPortions.RemoveAt(num2);
-                            num2--;
+                            clippedPortions.RemoveAt(i);
+                            i--;
                         }
                     }
-                    StockUsedSheetInfo stockUsedSheetInfo3 = new()
+                    StockUsedSheetInfo previous = new()
                     {
                         MeasurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit,
-                        UsedPortionInfo = CreateUsedPortionInfo(thirdUsedPortions),
+                        UsedPortionInfo = CreateUsedPortionInfo(clippedPortions),
                         Height = Math.Round(bounds.Height, 2),
                         Width = Math.Round(bounds.Width, 2)
                     };
-                    oldStockUsedSheetInfo = stockUsedSheetInfo3;
+                    oldStockUsedSheetInfo = previous;
                 }
                 if (!camCanvas.RemanantMarkingTexts.IsNullOrEmpty())
                 {
                     _ = new RemnantTextMarkInfo();
                 }
-                DummyUsedSheetInfo dummyUsedSheetInfo = new()
+                RemnantPreview dummyUsedSheetInfo = new()
                 {
                     SheetRectangle = new RectangleF(0.0, 0.0, camCanvas.Width, camCanvas.Height),
                     ReusableCloseShapes = reusableCloseShapes,
@@ -482,17 +482,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return null;
         }
 
-        private static List<RemnantHelper.RemnantCandidate>? Smethod8(RemnantHelper.RemnantCandidate class2260_0, List<RemnantHelper.RemnantCandidate> remnantCandidates)
+        private static List<RemnantHelper.RemnantCandidate>? FindOverlappingCandidates(RemnantHelper.RemnantCandidate candidate, List<RemnantHelper.RemnantCandidate> remnantCandidates)
         {
-            if (class2260_0 != null && remnantCandidates != null && remnantCandidates.Count != 0 && remnantCandidates.Count != 1)
+            if (candidate != null && remnantCandidates != null && remnantCandidates.Count != 0 && remnantCandidates.Count != 1)
             {
                 List<RemnantHelper.RemnantCandidate> list = [];
                 {
                     foreach (RemnantHelper.RemnantCandidate item in remnantCandidates)
                     {
-                        if (item != class2260_0)
+                        if (item != candidate)
                         {
-                            ContourRelation intersectionDetail = class2260_0.Contour.CompareContour(item.Contour, 0.0);
+                            ContourRelation intersectionDetail = candidate.Contour.CompareContour(item.Contour, 0.0);
                             if (intersectionDetail == ContourRelation.Overlaps)
                             {
                                 list.Add(item);
@@ -505,7 +505,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return null;
         }
 
-        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> closeShapes, List<IDrawObject>? drawObjects)
+        internal static List<UsedPortionTool>? CreateRemnantPortions(List<CloseShapeTool> closeShapes, List<IDrawObject>? drawObjects)
         {
             List<UsedPortionTool> list = [];
             double num = 1.0 * CommonConstants.MMScan;
@@ -525,7 +525,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 UsedPortionTool usedPortionTool = new();
                 usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item;
-                List<IDrawObject>? otherDrawObjects = Smethod2(drawObjects, item);
+                List<IDrawObject>? otherDrawObjects = ExtractShapesInside(drawObjects, item);
                 if (otherDrawObjects != null)
                 {
                     usedPortionTool.UsedIDrawObjs.AddRange(otherDrawObjects);

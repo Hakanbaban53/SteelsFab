@@ -340,7 +340,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            StockHelper.DummyUsedSheetInfo? dummyUsedSheetInfo = StockHelper.Smethod7(camCanvas);
+            StockHelper.RemnantPreview? dummyUsedSheetInfo = StockHelper.BuildRemnantPreview(camCanvas);
             RectangleLight bounds = RectangleHelper.GetBoundingRectangleLightCached(closeShapes);
             bool fits = false;
             if (dummyUsedSheetInfo == null)

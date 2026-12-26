@@ -285,7 +285,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             _ = SheetHelper.SaveSheet(camCanvas);
-            StockHelper.DummyUsedSheetInfo? sheets = StockHelper.Smethod7(camCanvas);
+            StockHelper.RemnantPreview? sheets = StockHelper.BuildRemnantPreview(camCanvas);
             if (sheets?.LatestStockUsedSheetInfos is not { Count: > 0 })
             {
                 await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxIcon.Error).ConfigureAwait(true);
