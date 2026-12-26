@@ -28,6 +28,9 @@
       <_Parameter1>SteelsFab.Simulator.Android</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>SteelsFab.Desktop.Android</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>$(ApplicationExecutableName)</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>

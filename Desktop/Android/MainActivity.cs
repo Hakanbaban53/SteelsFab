@@ -1,0 +1,34 @@
+using System;
+using System.IO;
+using Android.App;
+using Android.Content.PM;
+using Android.Runtime;
+using Android.Views;
+using Avalonia.Android;
+using SteelsFab.Simulator.Core;
+using SteelsFab.Simulator.Mobile;
+
+namespace SteelsFab.Desktop.Mobile
+{
+    [Application(Icon = "@drawable/steelsfab")]
+    internal sealed class MainApplication(nint javaReference, JniHandleOwnership transfer)
+        : AvaloniaAndroidApplication<Windows.App>(javaReference, transfer)
+    {
+        public override void OnCreate()
+        {
+            Java.IO.File directory = FilesDir ?? throw new InvalidOperationException("Android did not provide a private profile directory.");
+            Environment.SetEnvironmentVariable("STEELSFAB_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "profile"));
+            SimulationAudioOutput.AndroidOutputFactory = () => new AndroidAudioOutput();
+            base.OnCreate();
+        }
+    }
+
+    [Activity(Name = "com.steelsfab.app.MainActivity", MainLauncher = true, Exported = true,
+        LaunchMode = LaunchMode.SingleTask,
+        Theme = "@style/Theme.AppCompat.NoActionBar", WindowSoftInputMode = SoftInput.AdjustResize,
+        ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.SmallestScreenSize
+            | ConfigChanges.ScreenLayout | ConfigChanges.Density | ConfigChanges.KeyboardHidden | ConfigChanges.UiMode)]
+    internal sealed class MainActivity : AvaloniaMainActivity
+    {
+    }
+}
