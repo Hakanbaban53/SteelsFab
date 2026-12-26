@@ -36,82 +36,82 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private readonly double double_0 = 800.0 * CommonConstants.MMScan;
+        private readonly double defaultPipeLength = 800.0 * CommonConstants.MMScan;
 
-        private readonly double double_1 = 100.0;
+        private readonly double defaultDiameter = 100.0;
 
-        private double double_2;
+        private double pipeLength;
 
-        private double double_3;
+        private double diameter;
 
-        private double double_4;
+        private double chunkMargin;
 
-        private double double_5;
+        private double partSpacing;
 
-        private double double_6;
+        private double edgeMargin;
 
-        private double double_7;
+        private double pipeCAxis;
 
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
         internal Func<string, Task>? PresentRequiredMessage { get; set; }
 
         public double PipeLength
         {
-            get => double_2;
+            get => pipeLength;
             set
             {
-                double_2 = value;
-                OnPropertyChanged("PipeLength");
+                pipeLength = value;
+                OnPropertyChanged(nameof(PipeLength));
             }
         }
 
         public double Diameter
         {
-            get => double_3;
+            get => diameter;
             set
             {
-                double_3 = value;
-                OnPropertyChanged("Diameter");
+                diameter = value;
+                OnPropertyChanged(nameof(Diameter));
             }
         }
 
         public double ChunkMargin
         {
-            get => double_4;
+            get => chunkMargin;
             set
             {
-                double_4 = value;
-                OnPropertyChanged("ChunkMargin");
+                chunkMargin = value;
+                OnPropertyChanged(nameof(ChunkMargin));
             }
         }
 
         public double PartSpacing
         {
-            get => double_5;
+            get => partSpacing;
             set
             {
-                double_5 = value;
-                OnPropertyChanged("PartSpacing");
+                partSpacing = value;
+                OnPropertyChanged(nameof(PartSpacing));
             }
         }
 
         public double EdgeMargin
         {
-            get => double_6;
+            get => edgeMargin;
             set
             {
-                double_6 = value;
-                OnPropertyChanged("EdgeMargin");
+                edgeMargin = value;
+                OnPropertyChanged(nameof(EdgeMargin));
             }
         }
 
         public double PipeCAxis
         {
-            get => double_7;
+            get => pipeCAxis;
             set
             {
-                double_7 = value;
-                OnPropertyChanged("PipeCAxis");
+                pipeCAxis = value;
+                OnPropertyChanged(nameof(PipeCAxis));
             }
         }
 
@@ -157,9 +157,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
             tabControl.SelectionChanged += OnTabSelectionChanged;
             txtPipeSheetWidth.TextChanged += Sheet_TextChanged;
-            txtPipeSheetWidth.Text = double_0.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            PipeLength = double_0;
-            Diameter = double_1;
+            txtPipeSheetWidth.Text = defaultPipeLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            PipeLength = defaultPipeLength;
+            Diameter = defaultDiameter;
             DataContext = this;
         }
 
@@ -167,13 +167,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             _ = MaterialLeadSettingsDataProvider.Instance;
             _ = MaterialAlternativeLeadSettingsDataProvider.Instance;
-            Method9();
-            Method0();
+            LoadMachines();
+            LoadSettings();
             LoadTabs(OptionDialogTabs);
-            Method10();
+            UpdateButtons();
         }
 
-        private void Method0()
+        private void LoadSettings()
         {
             Configuration configuration = Configuration.Clone();
             txtPipeSheetWidth.Text = configuration.SheetWidth.RoundToThreePrecision().ToString(System.Globalization.CultureInfo.CurrentCulture);
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             cmbMachine.SelectedValue = configuration.MachineId;
             cmbMateril.SelectedValue = configuration.MaterialId;
             cmbMaterilType.SelectedValue = configuration.MaterialTypeId;
-            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration.MaterialThicknessId))
+            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(item => item.Key == configuration.MaterialThicknessId))
             {
                 cmbThickness.SelectedValue = configuration.MaterialThicknessId;
             }
@@ -204,9 +204,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        public void OnPropertyChanged(string string0)
+        public void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public void LoadTabs(IReadOnlyList<CommonEnums.PipeOptionDialogTabs>? optionDialogTabs)
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            Method2(false);
+            SetTabsVisible(false);
             List<CommonEnums.PipeOptionDialogTabs> collection = [.. optionDialogTabs.OrderBy(pipeOptionDialogTabs => pipeOptionDialogTabs)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 CommonEnums.PipeOptionDialogTabs selectedIndex = OptionDialogTabs.First();
                 tabControl.SelectedIndex = (int)selectedIndex;
             }
-            Method10();
+            UpdateButtons();
         }
 
         public void Dispose()
@@ -249,7 +249,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             DataContext = null;
         }
 
-        private void Method2(bool visible)
+        private void SetTabsVisible(bool visible)
         {
             tabPipeSheetSize.IsVisible = visible;
             tabPipeMargins.IsVisible = visible;
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             if (e.Source == tabControl)
             {
-                Method10();
+                UpdateButtons();
             }
         }
 
@@ -280,17 +280,17 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnNextClick(object sender, RoutedEventArgs e)
         {
-            Method_6(tabControl.SelectedIndex, bool_3: true);
+            GoToAdjacentTab(tabControl.SelectedIndex, forward: true);
         }
 
         private void OnBackClick(object sender, RoutedEventArgs e)
         {
-            Method_6(tabControl.SelectedIndex, bool_3: false);
+            GoToAdjacentTab(tabControl.SelectedIndex, forward: false);
         }
 
         public void OnUpdateClick(object sender, RoutedEventArgs e)
         {
-            if (!Method8())
+            if (!ValidateSelections())
             {
                 _ = tabPipeSheetSize.Focus();
                 return;
@@ -376,66 +376,66 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             _ = cmbThickness.SelectedValue;
         }
 
-        private void Method_6(int int_0, bool bool_3)
+        private void GoToAdjacentTab(int tabIndex, bool forward)
         {
             if (OptionDialogTabs == null)
             {
                 return;
             }
-            int int_1 = int_0;
-            if (!Method7(int_0))
+            int target = tabIndex;
+            if (!CanLeaveTab(tabIndex))
             {
                 return;
             }
-            if (bool_3)
+            if (forward)
             {
-                int_1++;
+                target++;
                 while (true)
                 {
-                    if (int_1 < tabControl.Items.Count)
+                    if (target < tabControl.Items.Count)
                     {
-                        if (OptionDialogTabs.Exists(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
+                        if (OptionDialogTabs.Exists(tab => tab == (CommonEnums.PipeOptionDialogTabs)target))
                         {
                             break;
                         }
-                        int_1++;
+                        target++;
                         continue;
                     }
                     return;
                 }
-                tabControl.SelectedIndex = int_1;
-                Method10();
+                tabControl.SelectedIndex = target;
+                UpdateButtons();
                 return;
             }
-            int_1--;
+            target--;
             while (true)
             {
-                if (int_1 > -1)
+                if (target > -1)
                 {
-                    if (OptionDialogTabs.Exists(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
+                    if (OptionDialogTabs.Exists(tab => tab == (CommonEnums.PipeOptionDialogTabs)target))
                     {
                         break;
                     }
-                    int_1--;
+                    target--;
                     continue;
                 }
                 return;
             }
-            tabControl.SelectedIndex = int_1;
-            Method10();
+            tabControl.SelectedIndex = target;
+            UpdateButtons();
         }
 
-        private bool Method7(int int_0)
+        private bool CanLeaveTab(int tabIndex)
         {
-            if (int_0 < 0)
+            if (tabIndex < 0)
             {
                 return true;
             }
-            object? obj = tabControl.Items[int_0];
-            return obj == null || obj != tabPipeSheetSize || Method8();
+            object? obj = tabControl.Items[tabIndex];
+            return obj == null || obj != tabPipeSheetSize || ValidateSelections();
         }
 
-        private bool Method8()
+        private bool ValidateSelections()
         {
             if (!tabPipeSheetSize.IsVisible)
             {
@@ -478,14 +478,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method9()
+        private void LoadMachines()
         {
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.Equals("PLASMA", StringComparison.OrdinalIgnoreCase)).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
+            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(item => item.Value.Equals("PLASMA", StringComparison.OrdinalIgnoreCase)).ToDictionary(item => item.Key, item => item.Value);
             cmbMachine.ItemsSource = itemsSource;
         }
 
-        private void Method10()
+        private void UpdateButtons()
         {
             int index = tabControl.SelectedIndex;
             btnBack.IsEnabled = OptionDialogTabs?.Any(tab => (int)tab < index) == true;
