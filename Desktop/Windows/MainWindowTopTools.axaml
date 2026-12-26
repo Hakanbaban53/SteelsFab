@@ -273,21 +273,12 @@
                         <local:CommandToolButton Name="btnLoops" Header="{DynamicResource TopLoops}" AutomationProperties.Name="{DynamicResource TopLoops}" ToolTip.Tip="{DynamicResource TopLoops}" IconName="roundcorner" Classes="menu top-command" IsMomentary="True">
                           <local:CommandToolButton.Flyout>
                             <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                              <StackPanel>
-                                <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
-                                  <Grid Background="{DynamicResource ThemeSurface}">
-                                    <Grid.RowDefinitions>
-                                      <RowDefinition/>
-                                    </Grid.RowDefinitions>
-                                    <WrapPanel Margin="4" Orientation="Horizontal">
-                                      <local:CommandToolButton Name="btnAutoLoop" GroupName="CAM" Header="{DynamicResource AutoLoop}" IconName="auto-round-cut"/>
-                                      <local:CommandToolButton Name="btnManualLoop" GroupName="CAM" Header="{DynamicResource ManualLoop}" IconName="manually-round-cut"/>
-                                      <local:CommandToolButton Name="btnModifyLoop" GroupName="CAM" Header="{DynamicResource ModifyLoop}" IconName="modify-loop"/>
-                                      <local:CommandToolButton Name="btnDeleteLoop" GroupName="CAM" Header="{DynamicResource DeleteLoop}" IconName="delete-round-cut"/>
-                                      <local:CommandToolButton Name="btnDeleteLoops" GroupName="CAM" Header="{DynamicResource DeleteAllLoop}" IconName="delete-loop-all"/>
-                                    </WrapPanel>
-                                  </Grid>
-                                </Border>
+                              <StackPanel Classes="command-list" KeyboardNavigation.TabNavigation="Cycle">
+                                <local:CommandToolButton Name="btnAutoLoop" GroupName="CAM" Header="{DynamicResource AutoLoop}" IconName="auto-round-cut"/>
+                                <local:CommandToolButton Name="btnManualLoop" GroupName="CAM" Header="{DynamicResource ManualLoop}" IconName="manually-round-cut"/>
+                                <local:CommandToolButton Name="btnModifyLoop" GroupName="CAM" Header="{DynamicResource ModifyLoop}" IconName="modify-loop"/>
+                                <local:CommandToolButton Name="btnDeleteLoop" GroupName="CAM" Header="{DynamicResource DeleteLoop}" IconName="delete-round-cut"/>
+                                <local:CommandToolButton Name="btnDeleteLoops" GroupName="CAM" Header="{DynamicResource DeleteAllLoop}" IconName="delete-loop-all"/>
                               </StackPanel>
                             </Flyout>
                           </local:CommandToolButton.Flyout>
