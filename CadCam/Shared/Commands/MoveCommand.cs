@@ -308,7 +308,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 if (HasNoShadowCopies())
                 {
-                    CurrentCanvas.SetCommand(new RotateCommand(bool4: true));
+                    CurrentCanvas.SetCommand(new RotateCommand(isRotateWithMouse: true));
                     CurrentCanvas.SetCursor(CommonEnums.CursorType.Rotate);
                     return;
                 }

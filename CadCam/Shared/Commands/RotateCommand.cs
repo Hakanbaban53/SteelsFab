@@ -15,37 +15,37 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class RotateCommand(bool bool4) : BaseCommand
+    internal class RotateCommand(bool isRotateWithMouse) : BaseCommand
     {
         private class RotationState
         {
-            public required string String_0 { get; set; }
+            public required string CamShapeId { get; set; }
 
-            public double Double_0 { get; set; }
+            public double Angle { get; set; }
 
-            public required Dictionary<int, LeadPoint> Dictionary_0 { get; set; }
+            public required Dictionary<int, LeadPoint> LeadsByIndex { get; set; }
         }
 
-        public bool IsRotateWithMouse { get; set; } = bool4;
-        private UnitPoint unitPoint;
+        public bool IsRotateWithMouse { get; set; } = isRotateWithMouse;
+        private UnitPoint guideStart;
 
-        private double double_1;
+        private double totalAngle;
 
-        private UnitPoint unitPoint_2;
+        private UnitPoint pivot;
 
-        private UnitPoint unitPoint_3 = UnitPoint.Null;
+        private UnitPoint referencePoint = UnitPoint.Null;
 
-        private bool bool_3;
+        private bool isPreviewStarted;
 
         private List<RotationState>? rotationStates;
 
-        private List<CAMShapeTool>? list_1;
+        private List<CAMShapeTool>? previewShapes;
 
         public override void Execute()
         {
             if (CanExecute())
             {
-                Method0();
+                Rotate();
             }
         }
 
@@ -56,12 +56,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                 MousePoint = mousePoint;
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseMove)
                 {
-                    Method0();
+                    Rotate();
                 }
                 else
                 {
                     DeleteGuideLine();
-                    Method11();
+                    ApplyMouseRotation();
                     CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
                     CurrentCanvas.SetCommand(new NoneCommand());
                 }
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CurrentCanvas is not null and CamCanvas)
             {
-                Method11();
+                ApplyMouseRotation();
             }
         }
 
@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method0()
+        private void Rotate()
         {
             if (CurrentCanvas is not CamCanvas)
             {
@@ -100,78 +100,78 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (IsRotateWithMouse)
             {
-                if (!bool_3)
+                if (!isPreviewStarted)
                 {
-                    List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-                    if (list != null && list.Count > 0)
+                    List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+                    if (selected != null && selected.Count > 0)
                     {
-                        Method15(CurrentCanvas as CamCanvas, list);
+                        SaveLeadStates(CurrentCanvas as CamCanvas, selected);
                     }
-                    Method16(IsRotateWithMouse);
-                    bool_3 = true;
-                    Method_1();
+                    CreateRotationGuide(IsRotateWithMouse);
+                    isPreviewStarted = true;
+                    ShowPreviewShapes();
                 }
-                Method9();
+                TrackMouseAngle();
             }
             else
             {
-                Method14();
+                RotateByConfiguredAngle();
                 CurrentCanvas.DoInvalidate();
             }
             CurrentOperationStatus = CommandEnums.CommandStatus.RotateCamShape;
         }
 
-        private void Method_1()
+        private void ShowPreviewShapes()
         {
-            List<CAMShapeTool> source = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            List<IDrawObject> list = [.. source.Select(camShape => camShape.Clone())];
-            list_1 = [.. list.Cast<CAMShapeTool>()];
-            UnitPoint empty = UnitPoint.Empty;
-            if (unitPoint_3.IsNull)
+            List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            List<IDrawObject> clones = [.. selected.Select(camShape => camShape.Clone())];
+            previewShapes = [.. clones.Cast<CAMShapeTool>()];
+            UnitPoint center = UnitPoint.Empty;
+            if (referencePoint.IsNull)
             {
-                List<UnitPoint> unitPoints = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int num = 1; num < source.Count; num++)
+                List<UnitPoint> centers = [selected.ElementAt(0).CenterOfGravityPoint];
+                for (int i = 1; i < selected.Count; i++)
                 {
-                    unitPoints.Add(source.ElementAt(num).CenterOfGravityPoint);
+                    centers.Add(selected.ElementAt(i).CenterOfGravityPoint);
                 }
-                empty = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(unitPoints)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
-                unitPoint_3 = empty;
+                center = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(centers)) is PolyLineTool polyLineTool) ? polyLineTool.Center : selected.ElementAt(0).CenterOfGravityPoint;
+                referencePoint = center;
             }
             else
             {
-                empty = unitPoint_3;
+                center = referencePoint;
             }
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, clones);
         }
 
-        private void Method9()
+        private void TrackMouseAngle()
         {
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
                 return;
             }
-            List<CAMShapeTool> source = list_1 ?? throw new UnreachableException("list_1 has no value.");
-            UnitPoint empty;
-            if (unitPoint_3.IsNull)
+            List<CAMShapeTool> shapes = previewShapes ?? throw new UnreachableException("list_1 has no value.");
+            UnitPoint center;
+            if (referencePoint.IsNull)
             {
-                List<UnitPoint> list = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < source.Count; i++)
+                List<UnitPoint> centers = [shapes.ElementAt(0).CenterOfGravityPoint];
+                for (int i = 1; i < shapes.Count; i++)
                 {
-                    list.Add(source.ElementAt(i).CenterOfGravityPoint);
+                    centers.Add(shapes.ElementAt(i).CenterOfGravityPoint);
                 }
-                empty = unitPoint_3 = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(list)) is PolyLineTool polyLineTool) ? polyLineTool.Center : source.ElementAt(0).CenterOfGravityPoint;
+                center = referencePoint = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(centers)) is PolyLineTool polyLineTool) ? polyLineTool.Center : shapes.ElementAt(0).CenterOfGravityPoint;
             }
             else
             {
-                empty = unitPoint_3;
+                center = referencePoint;
             }
-            double angle = LineHelper.LineAngle(empty, MousePoint);
+            double angle = LineHelper.LineAngle(center, MousePoint);
             CurrentCanvas.Other1 = angle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = angle;
-            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = empty;
-            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = empty;
-            unitPoint_2 = empty;
-            double_1 += angle;
+            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = center;
+            CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = center;
+            pivot = center;
+            totalAngle += angle;
             if (IsRotateWithMouse)
             {
                 UpdateGuideLine(bool3: false, MousePoint);
@@ -179,82 +179,82 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method11()
+        private void ApplyMouseRotation()
         {
             if (!IsRotateWithMouse)
             {
                 return;
             }
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            List<CAMShapeTool> list = [.. (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            double_1 = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-            UnitPoint rotationReferencePoint = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, double_1, rotationReferencePoint, bool0: false, bool1: false, bool2: false);
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            List<CAMShapeTool> selected = [.. (camCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            totalAngle = camCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
+            UnitPoint rotationReferencePoint = camCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, totalAngle, rotationReferencePoint, bool0: false, bool1: false, bool2: false);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DimensionUpdateHelper.RotationAngle = 0.0;
-            DimensionUpdateHelper.ReferencePoint = unitPoint_2;
+            DimensionUpdateHelper.ReferencePoint = pivot;
             List<CompositeDimensionTool> compositeDimensions = [];
-            for (int i = 0; i < list.Count; i++)
+            for (int i = 0; i < selected.Count; i++)
             {
-                CAMShapeTool camShape = list[i];
-                RotationState? class2090_0 = null;
+                CAMShapeTool camShape = selected[i];
+                RotationState? state = null;
                 if (!rotationStates.IsNullOrEmpty())
                 {
-                    class2090_0 = rotationStates.FirstOrDefault(@class => @class.String_0 == camShape.UniqueID);
+                    state = rotationStates.FirstOrDefault(candidate => candidate.CamShapeId == camShape.UniqueID);
                 }
-                if (class2090_0 != null && !class2090_0.Dictionary_0.IsNullOrEmpty())
+                if (state != null && !state.LeadsByIndex.IsNullOrEmpty())
                 {
-                    ToolPath toolPath = wPFCamCanvas.ToolPath;
+                    ToolPath toolPath = camCanvas.ToolPath;
                     CurrentCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
-                        foreach (KeyValuePair<int, LeadPoint> item in class2090_0.Dictionary_0)
+                        foreach (KeyValuePair<int, LeadPoint> item in state.LeadsByIndex)
                         {
                             toolPath[item.Key] = item.Value;
                         }
                     });
                 }
-                if (!Method13(wPFCamCanvas, camShape))
+                if (!RestoreRotatedLeads(camCanvas, camShape))
                 {
                     continue;
                 }
-                List<CompositeDimensionTool> ienumerable_ = DimensionHelper.FindAssociatedDimensions(camShape, compositeDimensions);
-                if (ienumerable_.IsNullOrEmpty())
+                List<CompositeDimensionTool> dimensions = DimensionHelper.FindAssociatedDimensions(camShape, compositeDimensions);
+                if (dimensions.IsNullOrEmpty())
                 {
-                    ienumerable_ = DimensionHelper.FindAssociatedDimensions(wPFCamCanvas, camShape);
-                    if (!ienumerable_.IsNullOrEmpty())
+                    dimensions = DimensionHelper.FindAssociatedDimensions(camCanvas, camShape);
+                    if (!dimensions.IsNullOrEmpty())
                     {
-                        for (int num = 0; num < ienumerable_.Count; num++)
+                        for (int j = 0; j < dimensions.Count; j++)
                         {
-                            CompositeDimensionTool dimensionToolV = ienumerable_[num];
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV.Id, double_1, unitPoint_2));
-                            compositeDimensions.Add(dimensionToolV);
+                            CompositeDimensionTool dimension = dimensions[j];
+                            camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimension.Id, totalAngle, pivot));
+                            compositeDimensions.Add(dimension);
                         }
                     }
                 }
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(camShape.UniqueID, double_1, unitPoint_2, false, false));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(camShape.UniqueID, totalAngle, pivot, false, false));
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool Method13(CamCanvas camCanvas, CAMShapeTool? camShape)
+        private bool RestoreRotatedLeads(CamCanvas camCanvas, CAMShapeTool? camShape)
         {
             if (camShape == null)
             {
                 return false;
             }
-            RotationState? @class = null;
+            RotationState? state = null;
             if (rotationStates != null)
             {
-                @class = rotationStates.FirstOrDefault(class2090_0 => class2090_0.String_0 == camShape.UniqueID);
+                state = rotationStates.FirstOrDefault(candidate => candidate.CamShapeId == camShape.UniqueID);
             }
-            if (@class == null)
+            if (state == null)
             {
                 return true;
             }
-            double num = @class.Double_0;
+            double savedAngle = state.Angle;
             double rotationAngle = camShape.RotationAngle;
-            double num2 = rotationAngle - num;
-            if (camCanvas.ToolPath.RotateLeadPoints(camCanvas, camShape, num2, unitPoint_2, true, true))
+            double delta = rotationAngle - savedAngle;
+            if (camCanvas.ToolPath.RotateLeadPoints(camCanvas, camShape, delta, pivot, true, true))
             {
                 return true;
             }
@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method14()
+        private void RotateByConfiguredAngle()
         {
             if (ManualNesting.CurrentShape == null && CurrentCanvas.DataModel.SelectedCount == 0)
             {
@@ -274,13 +274,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 Degree = CurrentCanvas.ConfigurationSettings.RotationAngle
             };
-            List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, rotation.Degree, bool0: true);
+            List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, selected, rotation.Degree, bool0: true);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private void Method15(CamCanvas? camCanvas, List<CAMShapeTool> camShapes)
+        private void SaveLeadStates(CamCanvas? camCanvas, List<CAMShapeTool> camShapes)
         {
             rotationStates = [];
             if (camCanvas == null || camShapes == null)
@@ -298,37 +298,37 @@ namespace SteelsFab.CadCam.Shared.Commands
                 Func<LeadPoint, bool>? func = null;
                 CAMShapeTool camShape = enumerator.Current;
                 func = leadPoint => leadPoint.CamShape == camShape;
-                List<LeadPoint> list = [.. toolPath.Where(func)];
-                if (list == null || list.Count == 0)
+                List<LeadPoint> leads = [.. toolPath.Where(func)];
+                if (leads == null || leads.Count == 0)
                 {
                     break;
                 }
-                Dictionary<int, LeadPoint> dictionary = [];
-                foreach (LeadPoint otherLeadPoint in list)
+                Dictionary<int, LeadPoint> leadsByIndex = [];
+                foreach (LeadPoint lead in leads)
                 {
-                    int key = toolPath.IndexOf(otherLeadPoint);
-                    dictionary.Add(key, (LeadPoint)otherLeadPoint.Clone());
+                    int index = toolPath.IndexOf(lead);
+                    leadsByIndex.Add(index, (LeadPoint)lead.Clone());
                 }
-                RotationState @class = new()
+                RotationState state = new()
                 {
-                    String_0 = camShape.UniqueID,
-                    Double_0 = camShape.RotationAngle,
-                    Dictionary_0 = dictionary
+                    CamShapeId = camShape.UniqueID,
+                    Angle = camShape.RotationAngle,
+                    LeadsByIndex = leadsByIndex
                 };
-                RotationState item = @class;
+                RotationState item = state;
                 rotationStates.Add(item);
             }
         }
 
-        private void Method16(bool isRotateWithMouse)
+        private void CreateRotationGuide(bool isRotateWithMouse)
         {
             if (isRotateWithMouse)
             {
-                List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-                if (list != null && list.Count != 0)
+                List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+                if (selected != null && selected.Count != 0)
                 {
-                    unitPoint = RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangle(list));
-                    CreateGuideLine(unitPoint, MousePoint);
+                    guideStart = RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangle(selected));
+                    CreateGuideLine(guideStart, MousePoint);
                 }
             }
         }

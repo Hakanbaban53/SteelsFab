@@ -3923,12 +3923,12 @@ namespace SteelsFab.Desktop.Windows
 
         private void RotateShapeButton_Click(object? sender, RoutedEventArgs e)
         {
-            RunCommand(new RotateCommand(bool4: true));
+            RunCommand(new RotateCommand(isRotateWithMouse: true));
         }
 
         private void RotateWithAngleButton_Click(object? sender, RoutedEventArgs e)
         {
-            RunCommand(new RotateCommand(bool4: false));
+            RunCommand(new RotateCommand(isRotateWithMouse: false));
             CurrentCommand.Execute();
             CancelActiveCommand();
         }
@@ -3951,7 +3951,7 @@ namespace SteelsFab.Desktop.Windows
             }
             sideTools.LeftCamAngleError.IsVisible = false;
             sideTools.CloseMenus();
-            RunCommand(new RotateCommand(bool4: false));
+            RunCommand(new RotateCommand(isRotateWithMouse: false));
             CurrentCommand.Execute();
             CancelActiveCommand();
         }
