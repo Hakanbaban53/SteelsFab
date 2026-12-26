@@ -71,7 +71,127 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
         private protected virtual bool StopsAtSheetEdge => false;
 
         // The next set of shapes that nest well together.
-        private protected abstract NestingShapeGroup BuildGroup(List<CAMShapeTool> candidates, IEnumerable<CAMShapeTool> available);
+        private protected abstract bool FitInsideShapeHoleQuicklyExtendedForExcluded(CAMShapeTool camShape, CloseShapeTool hole, IReadOnlyList<CAMShapeTool> others);
+
+        private protected virtual void OnHoleCandidateRejected(CAMShapeTool candidate)
+        {
+        }
+
+        /// <summary>
+        /// Makes the set of shapes that is repeated on the sheet: the first candidate, with other available shapes
+        /// put into its holes (and into the holes of those).
+        /// </summary>
+        private NestingShapeGroup BuildGroup(List<CAMShapeTool> candidates, IEnumerable<CAMShapeTool> available)
+        {
+            List<CAMShapeTool> unused = [.. available];
+            CAMShapeTool outer = (CAMShapeTool)candidates[0].Clone();
+            NestingHelper.MoveAndUpdateShape(ref outer, new UnitPoint(0.0 - outer.CurrentLocation.Left, 0.0 - outer.CurrentLocation.Top));
+            // members[i] is the shape that goes into the group, rotations[i] its rotated copy whose holes are filled.
+            List<CAMShapeTool> members = [outer];
+            List<CAMShapeTool> rotations = [CloneAllRotations(outer).First()];
+            for (int shapeIndex = 0; shapeIndex < rotations.Count; shapeIndex++)
+            {
+                _ = candidates.RemoveAll(candidate => candidate.Id == members[shapeIndex].Id);
+                List<CAMShapeTool> placedInHoles = [];
+                if (candidates.Count == 0)
+                {
+                    break;
+                }
+                RectangleF smallest = candidates.OrderBy(candidate => candidate.BoundingBox.Width * candidate.BoundingBox.Height).First().BoundingBox;
+                List<CloseShapeTool> holes = [.. rotations[shapeIndex].CAMShapeParam.ClosedShapeInnerObjects.Where(inner => inner.BoundingBox.Width * inner.BoundingBox.Height >= smallest.Width * smallest.Height)];
+                for (int holeIndex = 0; holeIndex < holes.Count; holeIndex++)
+                {
+                    CloseShapeTool hole = holes[holeIndex];
+                    for (int candidateIndex = 0; candidateIndex < candidates.Count; candidateIndex++)
+                    {
+                        CAMShapeTool camShape = (CAMShapeTool)candidates[candidateIndex].Clone();
+                        if (!unused.Any(shape => shape.Id == camShape.Id))
+                        {
+                            continue;
+                        }
+                        CAMShapeTool rotated = CloneNestingRotations(camShape).First();
+                        if (rotated.BoundingArea > hole.BoundingArea)
+                        {
+                            continue;
+                        }
+                        NestingHelper.MoveAndUpdateShape(ref camShape, new UnitPoint(0.0 - camShape.CurrentLocation.Left, 0.0 - camShape.CurrentLocation.Top));
+                        List<CAMShapeTool> orientations = CloneNestingRotations(rotated);
+                        orientations.ForEach(orientation =>
+                        {
+                            NestingHelper.MoveAndUpdateShape(ref orientation, new UnitPoint(0.0 - orientation.CurrentLocation.Left, 0.0 - orientation.CurrentLocation.Top));
+                        });
+                        NestingHelper.FilterRotations(ref orientations, sheetArea);
+                        CAMShapeTool lastPlaced = new();
+                        // Where the last try of each orientation ended, so the next one starts there.
+                        CAMShapeTool[] lastTries = new CAMShapeTool[orientations.Count];
+                        while (true)
+                        {
+                            List<CAMShapeTool> fitting = [];
+                            for (int i = 0; i < orientations.Count; i++)
+                            {
+                                CAMShapeTool attempt = (CAMShapeTool)orientations[i].Clone();
+                                attempt.UpdateMeasurementsAndLocation();
+                                if (lastPlaced.Data == null)
+                                {
+                                    NestingHelper.MoveShapeTo(ref attempt, ref hole);
+                                }
+                                else if (lastTries[i] != null)
+                                {
+                                    NestingHelper.MoveShapeTo(ref attempt, ref lastTries[i]);
+                                }
+                                else
+                                {
+                                    NestingHelper.MoveShapeTo(ref attempt, ref lastPlaced);
+                                }
+                                NestingHelper.MoveAndUpdateShape(ref attempt, attempt.DistanceOffset);
+                                if (!FitInsideShapeHoleQuicklyExtendedForExcluded(attempt, hole, placedInHoles))
+                                {
+                                    OnHoleCandidateRejected(attempt);
+                                    lastTries[i] = attempt;
+                                    continue;
+                                }
+                                attempt.ShapeIndex = shapeIndex;
+                                attempt.HoleIndex = holeIndex;
+                                NestingHelper.MoveAndUpdateShape(ref attempt, attempt.DistanceOffset);
+                                fitting.Add(attempt);
+                                lastTries[i] = attempt;
+                            }
+                            if (fitting.Count == 0)
+                            {
+                                break;
+                            }
+                            CAMShapeTool leftmost = fitting.OrderBy(shape => shape.CenterOfGravityPoint.XWhole).First();
+                            lastPlaced = leftmost;
+                            CAMShapeTool member = (CAMShapeTool)camShape.Clone();
+                            if (member.Rotation != leftmost.Rotation)
+                            {
+                                member.RotateShape(leftmost.RotationAngle, member.CenterOfGravityPoint);
+                                member.Rotation = leftmost.Rotation;
+                                member.UpdateMeasurements();
+                            }
+                            NestingHelper.MoveAndUpdateShape(ref member, leftmost.BoundingBoxCenter - member.BoundingBoxCenter);
+                            placedInHoles.Add(member);
+                            members.Add(member);
+                            rotations.Add(leftmost);
+                            holes.AddRange([.. member.CAMShapeParam.ClosedShapeInnerObjects]);
+                            CAMShapeTool? used = unused.FirstOrDefault(shape => shape.Id == member.Id);
+                            if (used == null)
+                            {
+                                break;
+                            }
+                            _ = unused.Remove(used);
+                            if (!unused.Any(shape => shape.Id == member.Id))
+                            {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            NestingShapeGroup nestingShapeGroup = new(members);
+            UpdatePossibleQuantity(available, nestingShapeGroup);
+            return nestingShapeGroup;
+        }
 
         private protected NestingTaskContext TaskContext => taskContextOrNull ?? throw new UnreachableException("Nesting has not started.");
 
@@ -1231,7 +1351,71 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             return unplaced;
         }
 
-        private protected abstract void NestRemainderArea(double sizeHeight, double sizeWidth, IEnumerable<CAMShapeTool> available, CamCanvas camCanvas, ref int placedCount);
+        /// <summary>Repeats the set in columns of <paramref name="sizeWidth"/> until the sheet or the quantity runs out.</summary>
+        private protected virtual void NestRemainderArea(double sizeHeight, double sizeWidth, IEnumerable<CAMShapeTool> available, CamCanvas camCanvas, ref int placedCount)
+        {
+            int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
+            if (currentSheetReplicateCount > placedCount)
+            {
+                return;
+            }
+            NestingHelper.MoveShapesToZeroLocation(available);
+            List<CAMShapeTool> set = [.. available
+                .OrderBy(shape => shape.BoundingBox.Left.Round())
+                .ThenBy(shape => shape.BoundingBox.Top.Round())
+                .ThenBy(shape => shape.BoundingBox.Right.Round())
+                .ThenBy(shape => shape.BoundingBox.Bottom.Round())];
+            double columns = Math.Ceiling(sheetArea.Width / sizeWidth);
+            for (int column = 0; column < columns; column++)
+            {
+                NestingStrip strip = new();
+                for (int row = 0; ; row++)
+                {
+                    UnitPoint offSet = new(sizeWidth * column, sizeHeight * row);
+                    int placedBefore = placedShapes.Count;
+                    List<CAMShapeTool> added = [];
+                    NestingCell cell = new();
+                    foreach (CAMShapeTool shape in set)
+                    {
+                        if (shape.Clone() is not CAMShapeTool copy)
+                        {
+                            continue;
+                        }
+                        copy.Move(offSet);
+                        copy.UpdateMeasurementsAndLocation();
+                        if (sheetArea.Height.LessThanInPrecision(copy.CurrentLocation.Bottom, 3) || sheetArea.Right.LessThanInPrecision(copy.CurrentLocation.Right, 3))
+                        {
+                            continue;
+                        }
+                        AddToSheet(camCanvas, copy);
+                        RememberPlaced(copy);
+                        placedCount -= currentSheetReplicateCount;
+                        added.Add(copy);
+                        cell.Add(copy);
+                        if (placedCount < currentSheetReplicateCount)
+                        {
+                            SortSetByCompleteness(added, set.Count);
+                            strip.Add(cell);
+                            currentStrips.Add(strip);
+                            return;
+                        }
+                    }
+                    SortSetByCompleteness(added, set.Count);
+                    if (cell.Shapes.Count > 0)
+                    {
+                        strip.Add(cell);
+                    }
+                    if (placedBefore == placedShapes.Count)
+                    {
+                        break;
+                    }
+                }
+                if (strip.Cells.Count > 0)
+                {
+                    currentStrips.Add(strip);
+                }
+            }
+        }
 
         private protected class NestingStrip
         {
