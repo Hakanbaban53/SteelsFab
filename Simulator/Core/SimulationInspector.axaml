@@ -87,9 +87,9 @@
           <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
             <Border Background="{DynamicResource ThemeRaised}" CornerRadius="21" Padding="3" HorizontalAlignment="Left">
               <StackPanel Orientation="Horizontal">
-                <RadioButton Name="ContourCommandView" GroupName="Commands" Content="{DynamicResource SimContours}"
+                <RadioButton Name="ContourCommandView" Content="{DynamicResource SimContours}"
                              Classes="simulation-choice" Padding="14,3" IsChecked="True" AutomationProperties.AutomationId="ContourCommandView" />
-                <RadioButton Name="RawCommandView" GroupName="Commands" Content="{DynamicResource SimLines}"
+                <RadioButton Name="RawCommandView" Content="{DynamicResource SimLines}"
                              Classes="simulation-choice" Padding="14,3" AutomationProperties.AutomationId="RawCommandView" />
               </StackPanel>
             </Border>
