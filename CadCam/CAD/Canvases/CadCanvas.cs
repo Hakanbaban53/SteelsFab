@@ -22,6 +22,35 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public Collection<TemporaryTrackPointData> TemporaryTrackPointData { get; } = [];
 
+        /// <summary>The alignment and distance lines to show for the current pointer position.</summary>
+        internal IReadOnlyList<GuideLineSegment> Guides { get; set; } = [];
+
+        /// <summary>Lines a box up with the other shapes, leaving out the selected ones when they are the ones moving.</summary>
+        internal GuideResult AlignToShapes(RectangleF moving, bool skipSelected)
+        {
+            RectangleF[] others = [.. DataModel.ActiveLayer.Objects
+                .Where(shape => shape.CanEditInCad && shape is not (CompositeDimensionTool or DimensionTool) &&
+                    !(skipSelected && DataModel.SelectedObjects.Contains(shape)))
+                .Select(shape => shape.GetBoundingRectWOThreshold())];
+            GuideResult result = AlignmentGuides.Align(moving, others, CoOrdinateSys.CurrentSnapHitWidth);
+            Guides = result.Lines;
+            return result;
+        }
+
+        /// <summary>Places a point that sits on no object: level with another shape where one is near, else on the grid.</summary>
+        internal UnitPoint PlaceFreePoint(UnitPoint pointer)
+        {
+            UnitPoint grid = CoOrdinateSys.SnapToGrid(pointer);
+            // A drag lines up the moved shapes themselves, not the pointer.
+            if (CurrentCommand is MoveCommand { CommitsOnRelease: true })
+            {
+                return grid;
+            }
+
+            GuideResult result = AlignToShapes(new RectangleF(pointer.X, pointer.Y, 0, 0), skipSelected: CurrentCommand is EditDrawingNodesCommand);
+            return new UnitPoint(result.OffsetX is { } x ? pointer.X + x : grid.X, result.OffsetY is { } y ? pointer.Y + y : grid.Y);
+        }
+
         public void AddCadImage(string filePath, RectangleF boundingRectangle)
         {
             ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(filePath, boundingRectangle));
@@ -112,6 +141,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         protected override void SetPreviousCommand(ICommand newCurrentCommand)
         {
+            Guides = [];
             if (CurrentCommand is DimensionBaseCommand dimension && dimension != newCurrentCommand)
             {
                 dimension.CloseHiddenPropertyDialog();
@@ -159,12 +189,26 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public override SnapPointData? FindSnapCandidate(UnitPoint mousePoint)
         {
-            List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
+            // Dragged shapes stay in the layer until release and must not catch their own pointer.
+            bool Dragged(IDrawObject shape)
+            {
+                return CurrentCommand is MoveCommand { CommitsOnRelease: true } && DataModel.SelectedObjects.Contains(shape);
+            }
+            List<IDrawObject> list = [.. DataModel.MouseHoverObjects.Where(shape => !Dragged(shape))];
             if (list.IsNullOrEmpty())
             {
                 list = ShapeFinder.FilterUnderPoint(this, DataModel.ImageLayer.Objects, mousePoint);
             }
             list ??= [];
+            // While placing geometry, a corner or a centre that is only close by is caught too.
+            bool nearbyOnly = list.Count == 0 && CurrentCommand is DrawCommand or MoveCommand or EditDrawingNodesCommand;
+            if (nearbyOnly)
+            {
+                list = [.. DataModel.ActiveLayer.RTree.Search(mousePoint.XWhole, mousePoint.YWhole, CoOrdinateSys.CurrentSnapHitWidth * 2)
+                    .Select(node => node.Data)
+                    .OfType<IDrawObject>()
+                    .Where(shape => shape.CanEditInCad && !Dragged(shape))];
+            }
             bool flag = IsDrawingOrEditingNodes();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
             if (flag && !list.Exists(otherDrawObject => otherDrawObject == NewDrawingObject))
@@ -234,7 +278,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     }
                 }
             }
-            return snapPointDatas.IsNullOrEmpty() ? null : SnapPointHelper.FindNearestSnapCandidate(snapPointDatas, mousePoint);
+            SnapPointData? nearest = snapPointDatas.IsNullOrEmpty() ? null : SnapPointHelper.FindNearestSnapCandidate(snapPointDatas, mousePoint);
+            return nearbyOnly && nearest?.SnapPoint is { } point &&
+                PointHelper.Distance(point.SnapPoint, mousePoint) > CoOrdinateSys.CurrentSnapHitWidth * 2
+                ? null
+                : nearest;
         }
 
         public bool CanDrawNonCalculativeSnapPoints(IDrawObject drawObject)

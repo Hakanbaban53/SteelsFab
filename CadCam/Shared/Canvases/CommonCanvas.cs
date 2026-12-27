@@ -203,6 +203,8 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public bool CanDrawStraight { get; set; }
 
+        private bool? straightBeforeShift;
+
         public IDrawObject? NewDrawingObject
         {
             get => MNewDrawingObject; set => MNewDrawingObject = value;
@@ -2436,6 +2438,14 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         internal void HandleDrawingKeyUp(DrawingKey key)
         {
+            if (key is DrawingKey.LeftShift or DrawingKey.RightShift && straightBeforeShift is { } straight)
+            {
+                CanDrawStraight = straight;
+                CanRotateWithInterval = false;
+                straightBeforeShift = null;
+                return;
+            }
+
             if (key is not (DrawingKey.LeftCtrl or DrawingKey.RightCtrl))
             {
                 return;
@@ -2616,10 +2626,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     return true;
                 case DrawingKey.LeftShift:
                 case DrawingKey.RightShift:
-                    if (this is CadCanvas)
+                    // Held, not toggled: key repeat and the release leave F8 as it was.
+                    if (this is CadCanvas && straightBeforeShift == null)
                     {
-                        CanRotateWithInterval = !CanRotateWithInterval;
-                        CanDrawStraight = false;
+                        straightBeforeShift = CanDrawStraight;
+                        CanRotateWithInterval = true;
+                        CanDrawStraight = CurrentCommand is not RotateCadCommand;
                         if (!ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic)
                         {
                             TemporaryTrackSnapPointHelper.ToggleTrackingAtCursor(this, SnapPoint, MousePoint);
@@ -3253,6 +3265,10 @@ namespace SteelsFab.CadCam.Shared.Canvases
             double currentSnapHitWidth = CoOrdinateSys.CurrentSnapHitWidth;
             ISnapPoint? candidateSnap = null;
             SuggestedSnapPoint = null;
+            if (this is CadCanvas guided)
+            {
+                guided.Guides = [];
+            }
             SnapPointData? snapPointData = IsAnySnapPointActive ? FindSnapCandidate(unitPoint) : null;
             if (snapPointData?.SnapPoint is { } candidate)
             {
@@ -3266,7 +3282,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             ISnapPoint activeSnap = candidateSnap ??
                 (SnapPointHelper.IsInsideSnapArea(OriginPoint, unitPoint, currentSnapHitWidth)
                     ? new OriginSnapPoint(OriginPoint)
-                    : new GridSnapPoint(SnapsToGrid ? CoOrdinateSys.SnapToGrid(unitPoint) : unitPoint));
+                    : new GridSnapPoint(this is CadCanvas cad && SnapsToGrid ? cad.PlaceFreePoint(unitPoint) : unitPoint));
             if (SnapPoint is { } currentSnap)
             {
                 bool newSnapIsGrid = activeSnap.Type == CommonEnums.SnapPointType.GridSnapPoint;

@@ -233,6 +233,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CommitsOnRelease)
             {
+                CommandParam.MousePoint = AlignDrag(CommandParam.MousePoint);
                 HandleClick(CommandParam.MousePoint);
                 SelectCommand select = new();
                 CurrentCanvas.SetCommand(select);
@@ -421,8 +422,25 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 unitPoint = inputControl.GetMousePoint(CurrentCommandStatusExtended, unitPoint, null);
             }
+            unitPoint = AlignDrag(unitPoint);
             _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint);
             UpdateGuideLine(isTemporary: false, unitPoint);
+        }
+
+        /// <summary>Nudges a drag so the moved shapes line up with the others, unless the pointer is on an object snap.</summary>
+        private UnitPoint AlignDrag(UnitPoint target)
+        {
+            if (!CommitsOnRelease || CurrentCanvas is not CadCanvas { IsAnySnapPointActive: true } cadCanvas ||
+                cadCanvas.SnapPoint is { Type: not CommonEnums.SnapPointType.GridSnapPoint } ||
+                cadCanvas.DataModel.SelectedCount == 0)
+            {
+                return target;
+            }
+
+            UnitPoint offset = target - cadCanvas.MCommandHelper.OriginPoint;
+            RectangleF bounds = RectangleHelper.GetBoundingRectangle([.. cadCanvas.DataModel.SelectedObjects]);
+            GuideResult result = cadCanvas.AlignToShapes(new RectangleF(bounds.X + offset.X, bounds.Y + offset.Y, bounds.Width, bounds.Height), skipSelected: true);
+            return new UnitPoint(target.X + (result.OffsetX ?? 0), target.Y + (result.OffsetY ?? 0));
         }
 
         private void HandleKey(Key key)
