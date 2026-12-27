@@ -131,14 +131,6 @@
     <Style Selector="Border.mode-badge.active TextBlock">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
-    <!-- On touch screens the canvas tools replace the coordinates and zoom buttons of CAM. -->
-    <Style Selector=":is(UserControl).cam-touch StackPanel#coordinates, :is(UserControl).cam-touch StackPanel#interactionModes">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <!-- The canvas tools take over the command buttons too, so they need no row of their own. -->
-    <Style Selector=":is(UserControl).cam-touch Grid#canvasZoomToolbar">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
     <Grid Name="gridStatusBar" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,*,Auto">

@@ -25,9 +25,6 @@
           </Grid>
         </ControlTemplate>
       </Setter>
-      <Style Selector="^:selected">
-        <Setter Property="FontWeight" Value="SemiBold" />
-      </Style>
       <Style Selector="^:selected /template/ Border#SelectionLine">
         <Setter Property="Background" Value="{DynamicResource ThemeAccent}" />
       </Style>

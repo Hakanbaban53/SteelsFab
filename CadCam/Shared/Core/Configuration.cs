@@ -220,9 +220,15 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(131)]
         public CommonEnums.FileExtension? LastExportFormat { get; set; }
 
-        /// <summary>Whether the canvas draws the rapid moves between cuts.</summary>
+        // Nullable, so that switching it off is saved although it is on until then.
         [ProtoMember(132)]
-        public bool ShowRapidMoves { get; set; }
+        private bool? mShowRapidMoves;
+
+        /// <summary>Whether the canvas draws the rapid moves between cuts.</summary>
+        public bool ShowRapidMoves
+        {
+            get => mShowRapidMoves ?? true; set => mShowRapidMoves = value;
+        }
 
         public bool? CADMouseRightClickTipShow
         {

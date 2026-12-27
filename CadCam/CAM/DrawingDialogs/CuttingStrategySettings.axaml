@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:appearance="using:SteelsFab.Appearance"
+             xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CuttingStrategySettings" x:ClassModifier="internal"
+             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Border.strategy-card">
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="Margin" Value="5" />
+    </Style>
+    <Style Selector="TextBlock.card-title">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="940" Spacing="6">
+      <UniformGrid Name="cards" Columns="2">
+        <Border Classes="strategy-card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="card-title" Text="{DynamicResource CuttingOuterContours}" />
+            <local:CuttingStrategyPicker x:Name="outer" />
+          </StackPanel>
+        </Border>
+        <Border Name="innerCard" Classes="strategy-card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="card-title" Text="{DynamicResource CuttingInnerContours}" />
+            <local:CuttingStrategyPicker x:Name="inner" Inner="True" />
+          </StackPanel>
+        </Border>
+        <Border Name="commonCutCard" Classes="strategy-card">
+          <StackPanel Name="pnlCommonCutStrategy" Spacing="8">
+            <RadioButton Name="rbtnPartCut" Classes="choice">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <appearance:AvaloniaCommandIcon IconName="preview-common-cut-part" Width="64" Height="64" Foreground="{DynamicResource ThemeText}" />
+                <TextBlock Text="{DynamicResource PartByPartCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Name="rbtnSliceCut" Classes="choice">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <appearance:AvaloniaCommandIcon IconName="preview-common-cut-slice" Width="64" Height="64" Foreground="{DynamicResource ThemeText}" />
+                <TextBlock Text="{DynamicResource SliceCut}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+      <CheckBox Name="chkGenerateLeadOppositeToCuttingStrategy" Margin="5,0">
+        <TextBlock Text="{DynamicResource GenerateLeadOppositeToCuttingStrategy}" TextWrapping="Wrap" />
+      </CheckBox>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

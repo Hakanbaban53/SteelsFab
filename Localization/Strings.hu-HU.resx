@@ -6612,6 +6612,33 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>KÖZÖS VÁGÁS STRATÉGIA</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Kezdősarok</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Irány</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Függőleges</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Függőleges cikcakk</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Vízszintes</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Vízszintes cikcakk</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Kontúr mentén körbe</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Külső kontúrok</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Belső kontúrok</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>VÁGÁSI STRATÉGIA</value>
   </data>
@@ -7919,9 +7946,6 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Exportálási formátum</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>A választás megmarad; a gomb nem kérdez újra.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7931,23 +7955,20 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + PDF jelentés</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Program és jelentés együtt</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>Égőparancsokkal</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>XY előnézet (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Nincs égőparancs; ne küldje a gépre</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Jelentések és rajzok</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>PDF jelentés</value>

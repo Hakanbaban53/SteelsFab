@@ -191,11 +191,8 @@
       <TabItem Classes="settings-category" Name="tabBevelCut" Header="{DynamicResource BevelCut}">
         <local:BevelSettings x:Name="bevelSettings" />
       </TabItem>
-      <TabItem Classes="settings-category" Name="tabOuterCuttingPathStrategy" Header="{DynamicResource OuterCuttingPathStrategy}">
-        <local:OuterCuttingStrategySettings x:Name="outerCuttingStrategySettings" />
-      </TabItem>
-      <TabItem Classes="settings-category" Name="tabInnerCuttingPathStrategy" Header="{DynamicResource InnerCuttingPathStrategy}">
-        <local:InnerCuttingStrategySettings x:Name="innerCuttingStrategySettings" />
+      <TabItem Classes="settings-category" Name="tabCuttingStrategy" Header="{DynamicResource CuttingStrategy}">
+        <local:CuttingStrategySettings x:Name="cuttingStrategySettings" />
       </TabItem>
       <TabItem Classes="settings-category" Name="tabSheetPositionType" Header="{DynamicResource Simulation}">
         <local:SimulationSettings x:Name="simulationSettings" />

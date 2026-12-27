@@ -131,7 +131,7 @@
           <WrapPanel Name="grpCamTools" IsVisible="False">
             <HeaderedContentControl Classes="top-command-group" Header="{DynamicResource TopCutPathGroup}">
               <WrapPanel Orientation="Horizontal">
-                <local:CommandToolButton Name="btnAutoToolPah" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource AutoToolPath}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="auto-toolpath" Classes="top-command primary"/>
+                <local:CommandToolButton Name="btnAutoToolPah" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource AutoToolPath}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="auto-toolpath" Classes="top-command"/>
                 <local:CommandToolButton Name="btnToolPath" Header="{DynamicResource TopCutPathOptions}" AutomationProperties.Name="{DynamicResource TopCutPathOptions}" ToolTip.Tip="{DynamicResource TopCutPathOptions}" IconName="auto-toolpath" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">

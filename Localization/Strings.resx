@@ -7815,6 +7815,33 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>CuttingPath Strategy</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Start corner</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Vertical zigzag</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Horizontal zigzag</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Around the contour</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Outer contours</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Inner contours</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Cutting Strategy</value>
   </data>
@@ -9122,9 +9149,6 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Export format</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>Your choice is remembered; the button does not ask again.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -9134,23 +9158,20 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + PDF report</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Program and report together</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>With torch commands</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>XY preview (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>No torch commands; do not send it to the machine</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Reports and drawings</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>PDF report</value>

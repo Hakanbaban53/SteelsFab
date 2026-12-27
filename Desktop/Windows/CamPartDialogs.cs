@@ -40,7 +40,7 @@ namespace SteelsFab.Desktop.Windows
 
             UcOptionDialog options = FrmOptionDialog.CreateOptions([
                 CommonEnums.OptionDialogTabs.SheetSize, CommonEnums.OptionDialogTabs.SheetMargins,
-                CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy, CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy]);
+                CommonEnums.OptionDialogTabs.CuttingPathStrategy]);
             options.CamCanvas = camCanvas;
             options.IsContinuous = false;
             options.IsJobPreparation = true;

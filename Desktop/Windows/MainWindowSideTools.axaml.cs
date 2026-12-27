@@ -19,6 +19,8 @@ namespace SteelsFab.Desktop.Windows
         private CommandToolButton? selectedCommand;
         private bool phone;
         private bool camBar;
+        private bool camMode;
+        private bool exportOnRail = true;
         private CommandToolButton[] phoneDrawTools = [];
         private bool desktop = true;
         private bool desktopCompact;
@@ -144,11 +146,19 @@ namespace SteelsFab.Desktop.Windows
             SelectionHint.IsVisible = show && phone;
         }
 
+        /// <summary>The rail offers Export only when the CAM panel's own button is not on screen.</summary>
+        internal void ShowExport(bool onRail)
+        {
+            exportOnRail = onRail;
+            ExportGCode.IsVisible = camMode && onRail;
+        }
+
         internal void SetMode(bool isCam, bool pipeCam)
         {
             CloseMenus();
             qabtnNew.IsVisible = SendDrawingToCam.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
-            ExportGCode.IsVisible = isCam;
+            camMode = isCam;
+            ShowExport(exportOnRail);
             btnNewJob.IsVisible = LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
                 LeftNestingTools.IsVisible = LeftCuttingTools.IsVisible = isCam;
             // On phones the CAM bar leads with the job steps; moving and rotating sit in the selection bar.

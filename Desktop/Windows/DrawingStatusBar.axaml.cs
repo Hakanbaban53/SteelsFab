@@ -84,20 +84,8 @@ namespace SteelsFab.Desktop.Windows
         {
             Classes.Set("compact", compact);
             Classes.Set("narrow", narrow);
-            UpdateRowHeight();
+            gridStatusBar.RowDefinitions[0].MinHeight = narrow ? 0 : SingleRowHeight;
             btnCancelCommand.IsVisible = CanCancel;
-        }
-
-        /// <summary>Leaves only the messages and command buttons, for CAM on touch screens.</summary>
-        internal void SetCamTouch(bool touch)
-        {
-            Classes.Set("cam-touch", touch);
-            UpdateRowHeight();
-        }
-
-        private void UpdateRowHeight()
-        {
-            gridStatusBar.RowDefinitions[0].MinHeight = Classes.Contains("narrow") || Classes.Contains("cam-touch") ? 0 : SingleRowHeight;
         }
 
         internal void SetCommandCancellation(bool canCancel)
@@ -139,6 +127,8 @@ namespace SteelsFab.Desktop.Windows
         {
             CanvasZoomReadout.Text = text;
         }
+
+        internal string? OperationStatus => lblOperationStatus.Text;
 
         internal void SetOperationStatus(string text)
         {

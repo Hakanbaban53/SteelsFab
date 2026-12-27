@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -18,17 +19,18 @@ namespace SteelsFab.Desktop.Windows
     /// </summary>
     internal partial class CamExportButton : UserControl
     {
-        private static readonly (Format Format, string Name, string? Note, bool Warns)[] Formats =
+        private static readonly (string Heading, (Format Format, string Name)[] Choices)[] Groups =
         [
-            (Format.ESSI, "Cam.ExportEssi", "Cam.ExportMachineProgram", false),
-            (Format.ESSIPDF, "Cam.ExportEssiPdf", "Cam.ExportEssiPdfNote", false),
-            (Format.NC, "Cam.ExportAjanNc", "Cam.ExportTorchCommands", false),
-            (Format.GCODE, "Cam.ExportAjanCam", "Cam.ExportTorchCommands", false),
-            (Format.XyGCode, "Cam.ExportPreview", "Cam.ExportPreviewWarning", true),
-            (Format.PDF, "Cam.ExportPdf", null, false),
-            (Format.EXCEL, "Cam.ExportExcel", null, false),
-            (Format.DXF, "Cam.ExportDxf", null, false),
-            (Format.LXD, "Cam.ExportLxd", null, false)
+            ("Cam.ExportMachineProgram",
+            [
+                (Format.ESSI, "Cam.ExportEssi"), (Format.ESSIPDF, "Cam.ExportEssiPdf"), (Format.NC, "Cam.ExportAjanNc"),
+                (Format.GCODE, "Cam.ExportAjanCam"), (Format.LXD, "Cam.ExportLxd")
+            ]),
+            ("Cam.ExportReports",
+            [
+                (Format.PDF, "Cam.ExportPdf"), (Format.EXCEL, "Cam.ExportExcel"), (Format.DXF, "Cam.ExportDxf"),
+                (Format.XyGCode, "Cam.ExportPreview")
+            ])
         ];
 
         private bool exportAfterPick;
@@ -83,23 +85,29 @@ namespace SteelsFab.Desktop.Windows
         {
             Configuration configuration = Configuration.GetConfiguration();
             Options.Children.Clear();
-            Options.Children.Add(Note(LocalizedText.GetRequired("Cam.ExportRemembered")));
-            foreach ((Format format, string name, string? note, bool warns) in Formats)
+            foreach ((string heading, (Format Format, string Name)[] choices) in Groups)
             {
-                StackPanel content = new() { Children = { new TextBlock { Text = LocalizedText.GetRequired(name), TextWrapping = TextWrapping.Wrap } } };
-                if (note != null)
+                Options.Children.Add(new TextBlock { Classes = { "caption" }, Text = LocalizedText.GetRequired(heading) });
+                UniformGrid tiles = new() { Columns = 2, ColumnSpacing = 6, RowSpacing = 6 };
+                foreach ((Format format, string name) in choices)
                 {
-                    content.Children.Add(Note(LocalizedText.GetRequired(note), warns));
+                    StackPanel content = new() { Children = { new TextBlock { Text = LocalizedText.GetRequired(name), TextWrapping = TextWrapping.Wrap } } };
+                    if (format == Format.XyGCode)
+                    {
+                        content.Children.Add(Note(LocalizedText.GetRequired("Cam.ExportPreviewWarning"), warns: true));
+                    }
+
+                    RadioButton choice = new()
+                    {
+                        Classes = { "choice" },
+                        Content = content,
+                        IsChecked = configuration.LastExportFormat == format
+                    };
+                    choice.Click += (_, _) => Choose(format);
+                    tiles.Children.Add(choice);
                 }
 
-                RadioButton choice = new()
-                {
-                    Classes = { "export-format" },
-                    Content = content,
-                    IsChecked = configuration.LastExportFormat == format
-                };
-                choice.Click += (_, _) => Choose(format);
-                Options.Children.Add(choice);
+                Options.Children.Add(tiles);
             }
 
             // Without a window, the system asks for the folder at every export.

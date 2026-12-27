@@ -6665,6 +6665,33 @@
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>Порядок резки</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Начальный угол</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Направление</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>По вертикали</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Вертикальный зигзаг</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>По горизонтали</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Горизонтальный зигзаг</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>По контуру</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Внешние контуры</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Внутренние контуры</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Порядок резки</value>
   </data>
@@ -7972,9 +7999,6 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Формат экспорта</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>Выбор запоминается; кнопка больше не спросит.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7984,23 +8008,20 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + PDF-отчёт</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Программа и отчёт вместе</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>С командами резака</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>Предпросмотр XY (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Без команд резака; не отправляйте на станок</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Отчёты и чертежи</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>PDF-отчёт</value>

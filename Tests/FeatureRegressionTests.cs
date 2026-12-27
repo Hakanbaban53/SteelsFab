@@ -18,6 +18,7 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.CAM.Lead;
 using System.Globalization;
 using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using Xunit;
 
@@ -138,6 +139,44 @@ namespace SteelsFab.Tests
 
                 Assert.Equal(spacing, parts[0].BoundingBoxCenter.X - parts[1].BoundingBoxCenter.X, 3);
                 Assert.Equal(leftCenter + spacing, parts[0].BoundingBoxCenter.X, 3);
+            });
+        }
+
+        [Fact]
+        public Task AutoToolPathOrdersAnewAfterAPartMoves()
+        {
+            return OnCamCanvas(canvas =>
+            {
+                // Room for the moved part, or generating stops to ask about leads outside the sheet.
+                canvas.Width = 1000;
+                canvas.Height = 500;
+                CAMShapeTool[] parts =
+                [
+                    AddPart(canvas, Rectangle(20, 20, 100, 70)),
+                    AddPart(canvas, Rectangle(220, 20, 100, 70)),
+                    AddPart(canvas, Rectangle(420, 20, 100, 70)),
+                ];
+                AutoToolPathCommand command = new(CommonEnums.SheetOperationMode.Selected) { CurrentCanvas = canvas };
+                CAMShapeTool[] Order()
+                {
+                    return [.. canvas.ToolPath.OfType<OuterCloseShapeLeadPoint>().Select(lead => lead.RequireCamShape())];
+                }
+
+                command.GenerateToolPathForSelectedSheet(canvas);
+                Assert.Equal(parts, Order());
+
+                UnitPoint offset = new(600, 0);
+                canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                parts[0].Move(offset);
+                parts[0].UpdateMeasurementsAndLocation();
+                canvas.ToolPath.MoveLeadPoint(parts[0], offset);
+                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoMoveSingle(offset, parts[0].UniqueID));
+                canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                command.GenerateToolPathForSelectedSheet(canvas);
+                Assert.Equal([parts[1], parts[2], parts[0]], Order());
+
+                Assert.True(canvas.DataModel.UndoRedoBuffer.DoUndo(canvas));
+                Assert.Equal(parts, Order());
             });
         }
 

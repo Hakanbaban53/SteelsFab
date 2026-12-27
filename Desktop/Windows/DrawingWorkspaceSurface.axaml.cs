@@ -20,6 +20,7 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
             edge = new PanelEdge(Root, viewColumn: 0, panelColumn: 1);
             SizeChanged += (_, _) => UpdateCamPlacement();
+            CamSurface.SizeChanged += (_, _) => ShowCamOverlay();
             edge.Changed += () =>
             {
                 UpdateCamPlacement();
@@ -52,7 +53,7 @@ namespace SteelsFab.Desktop.Windows
         {
             cam = isCam;
             CadDockPanel.IsVisible = !cam;
-            CamSurface.IsVisible = CamOverlay.IsVisible = cam;
+            CamSurface.IsVisible = cam;
             UpdateCamPlacement();
         }
 
@@ -95,7 +96,15 @@ namespace SteelsFab.Desktop.Windows
 
             SidePanel.IsVisible = beside && edge.IsOpen;
             CamTools.IsVisible = cam && !sidePanel;
-            StatusBar.SetCamTouch(cam && !sidePanel);
+            // On touch screens the floating canvas tools do the work of the status bar.
+            StatusBar.IsVisible = !CamTools.IsVisible;
+            ShowCamOverlay();
+        }
+
+        // A drawer pulled up leaves too little canvas for the floating tools, which would only be cut off.
+        private void ShowCamOverlay()
+        {
+            CamOverlay.IsVisible = cam && (sidePanel || CamSurface.Bounds.Height >= 150);
         }
 
         internal void SetRulerSize(double size)

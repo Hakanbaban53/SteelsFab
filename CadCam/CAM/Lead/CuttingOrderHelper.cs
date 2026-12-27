@@ -248,6 +248,86 @@ namespace SteelsFab.CadCam.CAM.Lead
             return closeShapes;
         }
 
+        /// <summary>
+        /// Shortens the rapids of a zigzag order without giving up its sweep. A part moves elsewhere in the order only
+        /// when that shortens the path, never past a part lying wholly behind or ahead of it, and the first part stays.
+        /// The other strategies keep their order: a plain one cuts every column or row the same way on purpose.
+        /// </summary>
+        internal static List<CAMShapeTool> ShortenZigZagRapids(List<CAMShapeTool> camShapes, Configuration configuration)
+        {
+            bool right = configuration.XAxisDirection == CommonEnums.AxisDirection.Positive;
+            bool up = configuration.YAxisDirection == CommonEnums.AxisDirection.Positive;
+            Func<RectangleF, RectangleF, bool>? isBehind = configuration.CuttingStrategy switch
+            {
+                CommonEnums.CuttingStrategy.Strategy2 => right
+                    ? (part, other) => part.Right.Round() <= other.Left.Round()
+                    : (part, other) => part.Left.Round() >= other.Right.Round(),
+                // Top is the smaller Y of a box.
+                CommonEnums.CuttingStrategy.Strategy4 => up
+                    ? (part, other) => part.Bottom.Round() <= other.Top.Round()
+                    : (part, other) => part.Top.Round() >= other.Bottom.Round(),
+                CommonEnums.CuttingStrategy.Strategy1 or CommonEnums.CuttingStrategy.Strategy3 or CommonEnums.CuttingStrategy.Strategy5 => null,
+                _ => null,
+            };
+            if (isBehind == null)
+            {
+                return camShapes;
+            }
+
+            List<CAMShapeTool> ordered = [.. camShapes];
+            double Rapid(int from, CAMShapeTool to)
+            {
+                return PointHelper.Distance(ordered[from].CenterOfGravityPoint, to.CenterOfGravityPoint);
+            }
+            // The path added by cutting the part right after the one at this index.
+            double Detour(int index, CAMShapeTool part)
+            {
+                return index + 1 < ordered.Count
+                    ? Rapid(index, part) + Rapid(index + 1, part) - Rapid(index, ordered[index + 1])
+                    : Rapid(index, part);
+            }
+
+            bool improved = true;
+            while (improved)
+            {
+                improved = false;
+                for (int i = 1; i < ordered.Count; i++)
+                {
+                    CAMShapeTool part = ordered[i];
+                    double saved = Rapid(i - 1, part);
+                    if (i + 1 < ordered.Count)
+                    {
+                        saved += Rapid(i + 1, part) - Rapid(i - 1, ordered[i + 1]);
+                    }
+                    int target = i;
+                    double cost = saved - 0.001;
+                    // Later places: right after ordered[j], as long as the part need not come before it.
+                    for (int j = i + 1; j < ordered.Count && !isBehind(part.BoundingBox, ordered[j].BoundingBox); j++)
+                    {
+                        if (Detour(j, part) < cost)
+                        {
+                            (target, cost) = (j, Detour(j, part));
+                        }
+                    }
+                    // Earlier places: right before ordered[j], as long as that one need not come first.
+                    for (int j = i - 1; j > 0 && !isBehind(ordered[j].BoundingBox, part.BoundingBox); j--)
+                    {
+                        if (Detour(j - 1, part) < cost)
+                        {
+                            (target, cost) = (j, Detour(j - 1, part));
+                        }
+                    }
+                    if (target != i)
+                    {
+                        ordered.RemoveAt(i);
+                        ordered.Insert(target, part);
+                        improved = true;
+                    }
+                }
+            }
+            return ordered;
+        }
+
         /// <summary>Plain order: column by column (left to right for a positive X axis), each along the Y axis.</summary>
         private static List<T> SortByColumns<T>(IEnumerable<T> shapes, Func<T, RectangleF> box, CommonEnums.AxisDirection xDirection, CommonEnums.AxisDirection yDirection)
         {

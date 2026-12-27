@@ -6363,6 +6363,33 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>CuttingPath Estrategia</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Esquina de inicio</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Vertical en zigzag</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Horizontal en zigzag</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Siguiendo el contorno</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Contornos exteriores</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Contornos interiores</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Estrategia de corte</value>
   </data>
@@ -7670,9 +7697,6 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Formato de exportación</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>Se recuerda tu elección; el botón no volverá a preguntar.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7682,23 +7706,20 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + informe PDF</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Programa e informe juntos</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>Con órdenes de antorcha</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>Vista previa XY (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Sin órdenes de antorcha; no la envíes a la máquina</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Informes y planos</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>Informe PDF</value>

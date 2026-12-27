@@ -19,7 +19,6 @@
     <Style Selector="ListBox#pieces ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <!-- Positions are styles, so that a short pane can move the actions beside the pattern. -->
     <Style Selector="StackPanel#footer">

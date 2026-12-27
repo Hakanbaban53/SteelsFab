@@ -6614,6 +6614,33 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>Schneidbahn Strategie</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Startecke</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Richtung</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Vertikal</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Vertikal im Zickzack</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Horizontal im Zickzack</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Entlang der Kontur</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Außenkonturen</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Innenkonturen</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Cutting-Strategie</value>
   </data>
@@ -7921,9 +7948,6 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Exportformat</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>Die Auswahl wird gemerkt; die Taste fragt nicht erneut.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7933,23 +7957,20 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + PDF-Bericht</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Programm und Bericht zusammen</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>Mit Brennerbefehlen</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>XY-Vorschau (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Ohne Brennerbefehle; nicht an die Maschine senden</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Berichte und Zeichnungen</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>PDF-Bericht</value>

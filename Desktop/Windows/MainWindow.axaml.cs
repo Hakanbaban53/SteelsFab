@@ -512,7 +512,7 @@ namespace SteelsFab.Desktop.Windows
             camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, otherBusyIndicatorManager.IsBusy);
             _ = sideTools.btnAddPart.Bind(IsEnabledProperty,
                 new Avalonia.Data.Binding(nameof(CanAddCamPart)) { Source = this });
-            drawingSurface.SidePanelToggled += ShowAddPartOnce;
+            drawingSurface.SidePanelToggled += ShowPanelCommandsOnce;
         }
 
         private void RefreshViewAfterZoom()
@@ -4158,8 +4158,7 @@ namespace SteelsFab.Desktop.Windows
         {
             List<CommonEnums.OptionDialogTabs> list =
             [
-                CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy,
-                CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy,
+                CommonEnums.OptionDialogTabs.CuttingPathStrategy,
             ];
             List<CommonEnums.OptionDialogTabs> tabs = list;
             await OpenOptions(FrmOptionDialog.CreateOptions(tabs), "CuttingStrategy").ConfigureAwait(true);
@@ -4525,8 +4524,7 @@ namespace SteelsFab.Desktop.Windows
             List<CommonEnums.OptionDialogTabs> list =
             [
                 CommonEnums.OptionDialogTabs.LeadInLeadOut,
-                CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy,
-                CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy,
+                CommonEnums.OptionDialogTabs.CuttingPathStrategy,
                 CommonEnums.OptionDialogTabs.BevelCut,
             ];
             List<CommonEnums.OptionDialogTabs> tabs = list;
