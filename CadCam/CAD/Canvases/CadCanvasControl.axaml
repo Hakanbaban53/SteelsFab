@@ -1,6 +1,7 @@
 <local:DrawingCanvasControl xmlns="https://github.com/avaloniaui"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                          xmlns:local="using:SteelsFab.CadCam.Shared.Rendering"
+                         xmlns:cad="using:SteelsFab.CadCam.CAD.Canvases"
                          xmlns:cursor="using:SteelsFab.CadCam.Shared.DrawingDialogs"
                          x:Class="SteelsFab.CadCam.CAD.Canvases.CadCanvasControl" x:ClassModifier="internal">
   <local:DrawingCanvasControl.Styles>
@@ -14,6 +15,8 @@
     </Canvas>
     <ContentControl Name="drawingInputHost"
                     HorizontalAlignment="Center" VerticalAlignment="Top" />
+    <cad:CadInspector x:Name="inspector" Margin="8"
+                      HorizontalAlignment="Right" VerticalAlignment="Top" />
     <cursor:UcImageOpacity Name="ucImageOpacity" IsVisible="False"
                             HorizontalAlignment="Right" VerticalAlignment="Bottom" />
     <local:BusyIndicatorManager Name="cadDxBusyIndicator" ShowElapsedTime="True" />

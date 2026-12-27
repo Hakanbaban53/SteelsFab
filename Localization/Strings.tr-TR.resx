@@ -4540,6 +4540,15 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Yay</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Ark: merkez</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Ark: 2 uç + yarıçap</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Ark: 3 nokta</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Programdan çıkmak istediğinize emin misiniz?</value>
   </data>

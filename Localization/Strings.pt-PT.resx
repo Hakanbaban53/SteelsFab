@@ -4395,6 +4395,15 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Arco</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Arco: centro</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Arco: 2 pontos + raio</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Arco: 3 pontos</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Tem certeza de que deseja sair do programa?</value>
   </data>

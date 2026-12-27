@@ -19,6 +19,7 @@ namespace SteelsFab.Desktop.Windows
         private CommandToolButton? selectedCommand;
         private bool phone;
         private bool camBar;
+        private CommandToolButton[] phoneDrawTools = [];
         private bool desktop = true;
         private bool desktopCompact;
         private bool? tabletCompact;
@@ -48,11 +49,7 @@ namespace SteelsFab.Desktop.Windows
             }
             bottomCommands =
             [
-                RememberPlacement(qabtnSelectShape, BottomSelect),
-                RememberPlacement(qabtnMoveShape, BottomMove),
-                RememberPlacement(qabtnRotateWithAngleCAD, BottomCadRotate),
-                RememberPlacement(LeftRotateCam, BottomCamRotate),
-                RememberPlacement(LeftDimensions, BottomDimensions)
+                RememberPlacement(qabtnSelectShape, BottomSelect)
             ];
             LeftToolsCompact.IsCheckedChanged += (_, _) =>
             {
@@ -157,7 +154,10 @@ namespace SteelsFab.Desktop.Windows
             // On phones the CAM bar leads with the job steps; moving and rotating sit in the selection bar.
             camBar = isCam && !pipeCam;
             BottomAddPart.IsVisible = BottomToolPath.IsVisible = BottomSimulation.IsVisible = camBar;
-            BottomMove.IsVisible = BottomRotate.IsVisible = BottomDimensions.IsVisible = !camBar;
+            foreach (CommandToolButton tool in phoneDrawTools)
+            {
+                tool.IsVisible = !isCam;
+            }
             if (phone)
             {
                 PlaceBottomCommands();
@@ -234,7 +234,18 @@ namespace SteelsFab.Desktop.Windows
             return (tool, parent, parent!.Children.IndexOf(tool), slot);
         }
 
-        /// <summary>Puts the phone's most used tools in its bottom bar. CAM keeps only selection there.</summary>
+        /// <summary>Adds the phone's CAD drawing tools to its bottom bar, next to selection.</summary>
+        internal void AddPhoneDrawTools(params CommandToolButton[] sources)
+        {
+            phoneDrawTools = [.. sources.Select(CadToolRail.Mirror)];
+            for (int i = 0; i < phoneDrawTools.Length; i++)
+            {
+                phoneDrawTools[i].Classes.Replace(["bottom-command", "tall"]);
+                BottomBar.Children.Insert(i + 1, phoneDrawTools[i]);
+            }
+        }
+
+        /// <summary>Puts selection in the phone's bottom bar.</summary>
         private void PlaceBottomCommands()
         {
             foreach ((CommandToolButton tool, Panel origin, int index, ContentControl slot) in bottomCommands)
@@ -248,14 +259,13 @@ namespace SteelsFab.Desktop.Windows
 
             foreach ((CommandToolButton tool, Panel origin, _, ContentControl slot) in bottomCommands)
             {
-                bool bottom = phone && (!camBar || tool == qabtnSelectShape);
-                if (bottom)
+                if (phone)
                 {
                     _ = origin.Children.Remove(tool);
                     slot.Content = tool;
                 }
 
-                tool.Classes.Set("bottom-command", bottom);
+                tool.Classes.Set("bottom-command", phone);
                 if (tool.Flyout is PopupFlyoutBase flyout)
                 {
                     flyout.Placement = phone ? PlacementMode.Top : PlacementMode.RightEdgeAlignedTop;

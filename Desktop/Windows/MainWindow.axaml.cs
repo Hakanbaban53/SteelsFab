@@ -813,7 +813,7 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            if (camWorkspacePanel?.IsKeyboardFocusWithin == true)
+            if (camWorkspacePanel?.IsKeyboardFocusWithin == true || cadCanvasDx.IsTypingSelectionValue)
             {
                 return;
             }
@@ -898,6 +898,14 @@ namespace SteelsFab.Desktop.Windows
             {
                 e.Handled = false;
             }
+            // A letter starts its tool, also from a value box: those take numbers only.
+            if (!e.Handled && drawingHasFocus && CurrentAppMode == CommonEnums.EApplicationMode.CAD
+                && e.KeyModifiers == DrawingModifiers.None && e.Source is not TextBox or DrawingNumericTextBox
+                && StartToolByKey(e.Key))
+            {
+                e.Handled = true;
+                return;
+            }
             if (!e.Handled && drawingHasFocus && CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 && ucDrawingInputControlBase != null && LeaveToDrawingEditor(e.Key))
             {
@@ -938,6 +946,28 @@ namespace SteelsFab.Desktop.Windows
             {
                 topTools!.btnTestSimulation.IsVisible = false;
             }
+        }
+
+        /// <summary>The tool keys that design programs share.</summary>
+        private bool StartToolByKey(DrawingKey key)
+        {
+            Dictionary<DrawingKey, EventHandler<RoutedEventArgs>> tools = new()
+            {
+                [DrawingKey.V] = QuickAccessSelectShape_Click,
+                [DrawingKey.L] = LineButton_Click,
+                [DrawingKey.R] = RectangleButton_Click,
+                [DrawingKey.O] = CircleButton_Click,
+                [DrawingKey.A] = ArcButton_Click,
+                [DrawingKey.T] = TextButton_Click,
+                [DrawingKey.X] = TrimButton_Click,
+                [DrawingKey.F] = OffsetShapeButton_Click
+            };
+            if (!tools.TryGetValue(key, out EventHandler<RoutedEventArgs>? start))
+            {
+                return false;
+            }
+            start(this, new RoutedEventArgs());
+            return true;
         }
 
         private void DismissDrawingOverlays()
@@ -1777,7 +1807,15 @@ namespace SteelsFab.Desktop.Windows
 
         private void UpdateTopCommandBarVisibility()
         {
-            workspace.TopCommandBar.IsVisible = !ribbonMain!.IsMinimized && !IsPipeWorkspaceSelected;
+            // A wide CAD window shows the short tool strip; More brings the full panels back beside it.
+            bool rail = commandLayout == CommandLayout.Desktop && ribbonMain!.SelectedTabIndex == 0;
+            bool full = !rail || cadToolRail!.More.IsChecked == true;
+            if (cadToolRail != null)
+            {
+                cadToolRail.IsVisible = rail;
+                sideTools.IsVisible = full;
+            }
+            workspace.TopCommandBar.IsVisible = full && !ribbonMain!.IsMinimized && !IsPipeWorkspaceSelected;
         }
 
         private void RibbonMain1_SelectedTabChanged(object? sender, EventArgs e)
@@ -1949,6 +1987,7 @@ namespace SteelsFab.Desktop.Windows
 
         private enum CommandLayout { Desktop, Tablet, Phone }
         private CommandLayout commandLayout;
+        private CadToolRail? cadToolRail;
 
         private void InitializeResponsiveCommands()
         {
@@ -1961,7 +2000,23 @@ namespace SteelsFab.Desktop.Windows
                     sideTools.LeftCamAngleError.IsVisible = false;
                 }
             };
-            workspace.SideToolsHost.Child = sideTools;
+            cadToolRail = new CadToolRail(
+                sideTools.qabtnSelectShape, sideTools.qabtnMoveShape, sideTools.qabtnDeleteShape, null,
+                topTools.btnRectangle, topTools.btnCircle, topTools.btnLine, topTools.btnArc,
+                topTools.btnStandardShapeLib, topTools.btnText, null,
+                topTools.btnTrim, topTools.btnOffsetShape, null,
+                sideTools.qabtnUndo, sideTools.qabtnRedo, sideTools.qabtnSave)
+            { IsVisible = false };
+            sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
+            topTools.PhoneHistory = [sideTools.qabtnUndo, sideTools.qabtnRedo];
+            cadToolRail.More.Click += (_, _) =>
+            {
+                cadToolRail.More.IsChecked = cadToolRail.More.IsChecked != true;
+                UpdateTopCommandBarVisibility();
+            };
+            // A dock panel, so the side tools still fill the width when the phone puts them at the bottom.
+            Avalonia.Controls.DockPanel.SetDock(cadToolRail, Avalonia.Controls.Dock.Left);
+            workspace.SideToolsHost.Child = new Avalonia.Controls.DockPanel { Children = { cadToolRail, sideTools } };
             sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
 
             void BindCommand(CommandToolButton button, EventHandler<RoutedEventArgs> handler, bool closeMenus = true)
@@ -2173,6 +2228,10 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
             commandLayout = next;
+            if (ribbonMain != null)
+            {
+                UpdateTopCommandBarVisibility();
+            }
             ApplyCamLayout(Bounds.Height);
             workspace.PlaceSideTools(phone);
             pipeWorkspaceHeader?.SetButtonSize(desktop ? 32 : 44);

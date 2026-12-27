@@ -23,6 +23,8 @@ using Avalonia.Media;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Commands;
+using Avalonia.Layout;
+using Avalonia.Threading;
 
 namespace SteelsFab.CadCam.CAD.Canvases
 {
@@ -55,11 +57,42 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 control.ValueTyped += PreviewTypedValue;
             }
             drawingInputHost.Content = control;
-            CanvasD2D.FocusOnPointerEntry = control == null;
+            UpdatePointerFocus();
             if (restoreCanvasFocus)
             {
                 _ = CanvasD2D.Focus();
             }
+        }
+
+        /// <summary>The pointer must not take the focus away while a value is being typed beside the drawing.</summary>
+        private void UpdatePointerFocus()
+        {
+            CanvasD2D.FocusOnPointerEntry = DrawingInputControl == null && !inspector.IsKeyboardFocusWithin;
+        }
+
+        internal bool IsTypingSelectionValue => inspector.IsKeyboardFocusWithin;
+
+        /// <summary>Keeps the selection panel in step with the drawing.</summary>
+        private void FollowSelection(object? sender, EventArgs e)
+        {
+            FollowSelection();
+        }
+
+        private void FollowSelection()
+        {
+            if (Dispatcher.UIThread.CheckAccess() && CurrentCanvas is CadCanvas canvas)
+            {
+                inspector.Follow(canvas);
+            }
+        }
+
+        /// <summary>A narrow drawing gets the panel along the bottom, out of the way of the shape.</summary>
+        private void PlaceInspector(object? sender, SizeChangedEventArgs e)
+        {
+            bool narrow = e.NewSize.Width < 600;
+            inspector.HorizontalAlignment = narrow ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
+            inspector.VerticalAlignment = narrow ? VerticalAlignment.Bottom : VerticalAlignment.Top;
+            inspector.MaxWidth = narrow ? double.PositiveInfinity : 190;
         }
 
         /// <summary>Shows the input panel at its fixed place above the drawing.</summary>
@@ -84,9 +117,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             InitializeComponent();
             AttachDrawingSurface(host, cadDxBusyIndicator);
+            CanvasD2D.TouchPlacesOnRelease = () => CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand;
             AttachCursorOverlay(cursorImage, cursorToolTip);
             Loaded -= CadCanvasControl_Loaded;
             Loaded += CadCanvasControl_Loaded;
+            SizeChanged += PlaceInspector;
+            inspector.GotFocus += (_, _) => UpdatePointerFocus();
+            inspector.LostFocus += (_, _) => UpdatePointerFocus();
         }
 
         private void CadCanvasControl_Loaded(object? sender, RoutedEventArgs e)
@@ -96,6 +133,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 UpdateViewPort();
                 TemporaryTrackSnapPointHelper.InitializeCursorCrossHairLines(canvas);
+                canvas.OnCanvasInvalidated -= FollowSelection;
+                canvas.OnCanvasInvalidated += FollowSelection;
+                canvas.CommandChanged -= FollowSelection;
+                canvas.CommandChanged += FollowSelection;
+                canvas.HandleMouseLeftButtonUpCallBack -= FollowSelection;
+                canvas.HandleMouseLeftButtonUpCallBack += FollowSelection;
             }
             CanvasD2D.IsReadyForRendering = true;
         }

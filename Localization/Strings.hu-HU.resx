@@ -4638,6 +4638,15 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Ív</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Ív: középpont</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Ív: 2 pont + sugár</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Ív: 3 pont</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Biztos, hogy ki akar lépni a program?</value>
   </data>

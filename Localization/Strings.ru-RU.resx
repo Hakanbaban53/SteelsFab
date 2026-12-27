@@ -4697,6 +4697,15 @@
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Дуга</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Дуга: центр</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Дуга: 2 точки + радиус</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Дуга: 3 точки</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Вы уверены, что хотите выйти из программы?</value>
   </data>

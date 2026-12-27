@@ -99,12 +99,16 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private readonly DispatcherTimer touchLongPressTimer;
         private IPointer? pendingTouchPointer;
         private Vector2 pendingTouchPosition;
+        private Vector2 aimPosition;
         private int pendingTouchClickCount;
         private bool touchLongPressTriggered;
         private Vector2 touchPressPosition;
         private const float TouchLongPressMoveThreshold = 14f;
         internal Func<bool>? TouchContextMenuAllowed { get; set; }
         internal Action? TouchContextMenuRequested { get; set; }
+
+        /// <summary>True while a finger aims a point: it lands where the finger lifts, not where it touched down.</summary>
+        internal Func<bool>? TouchPlacesOnRelease { get; set; }
         public event EventHandler? OnMouseMiddleDown;
         public event EventHandler? OnMouseRightDown;
         public event EventHandler? OnMouseLeftUp;
@@ -170,6 +174,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
             try
             {
                 CanvasRenderTarget.RenderFrame(context, DrawScene);
+                if (IsAimingByTouch)
+                {
+                    DrawLoupe(context, size);
+                }
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
@@ -180,6 +188,34 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     ExceptionHelper.LogError(error);
                 }
             }
+        }
+
+        /// <summary>True while a finger is down and will place a point where it lifts.</summary>
+        internal bool IsAimingByTouch => pendingTouchPointer != null && !touchGesture.IsClaimed && !touchLongPressTriggered && TouchPlacesOnRelease?.Invoke() == true;
+
+        /// <summary>Shows what the finger covers, enlarged, in the upper corner away from the finger.</summary>
+        private void DrawLoupe(DrawingContext context, PixelSize frame)
+        {
+            double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+            double radius = 56 * scaling;
+            double inset = radius + (8 * scaling);
+            Point finger = new(aimPosition.X, aimPosition.Y);
+            bool fingerUnderRightCorner = finger.X > frame.Width - (2 * inset) && finger.Y < 2 * inset;
+            Point center = new(fingerUnderRightCorner ? inset : frame.Width - inset, inset);
+            EllipseGeometry lens = new(new Rect(center.X - radius, center.Y - radius, 2 * radius, 2 * radius));
+
+            using (context.PushGeometryClip(lens))
+            {
+                context.FillRectangle(backgroundBrush, lens.Rect);
+                using DrawingContext.PushedState zoom = context.PushTransform(
+                    Matrix.CreateTranslation(-finger.X, -finger.Y) * Matrix.CreateScale(2, 2) * Matrix.CreateTranslation(center.X, center.Y));
+                CanvasRenderTarget.RenderFrame(context, DrawScene);
+            }
+
+            Pen aim = new(Brushes.IndianRed, scaling);
+            context.DrawLine(aim, new Point(center.X - radius, center.Y), new Point(center.X + radius, center.Y));
+            context.DrawLine(aim, new Point(center.X, center.Y - radius), new Point(center.X, center.Y + radius));
+            context.DrawGeometry(null, new Pen(Brushes.DimGray, 2 * scaling), lens);
         }
 
         private void SetClientSize(Size size)
@@ -282,6 +318,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     }
 
                     _ = MovePointer(pointer, false);
+                    if (pendingTouchPointer == e.Pointer)
+                    {
+                        aimPosition = pointer;
+                        InvalidateVisual();
+                    }
                 }
                 e.Handled = true;
                 return;
@@ -306,6 +347,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     pendingTouchPointer = e.Pointer;
                     pendingTouchPosition = GetPointer(e);
                     touchPressPosition = pendingTouchPosition;
+                    aimPosition = pendingTouchPosition;
+                    InvalidateVisual();
                     pendingTouchClickCount = e.ClickCount;
                     touchLongPressTriggered = false;
                     if (TouchContextMenuRequested != null && TouchContextMenuAllowed?.Invoke() == true)
@@ -372,7 +415,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     CurrentPointerPress = null;
                     try
                     {
-                        _ = PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
+                        Vector2 landing = TouchPlacesOnRelease?.Invoke() == true ? GetPointer(e) : pendingTouchPosition;
+                        _ = PressPointer(landing, MouseButton.Left, pendingTouchClickCount, () => { });
                         _ = ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
                     }
                     finally
@@ -382,6 +426,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     }
                 }
                 pendingTouchPointer = null;
+                InvalidateVisual();
                 e.Handled = true;
                 return;
             }
@@ -423,6 +468,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 if (pendingTouchPointer == e.Pointer)
                 {
                     pendingTouchPointer = null;
+                    InvalidateVisual();
                 }
 
                 return;

@@ -342,7 +342,15 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 CurrentCommand.Cancel();
                 SetCommand(new NoneCommand());
-                ShowMissingSelection();
+                // Drawing goes on without a box to close: the hint sits in the status bar.
+                if (this is CadCanvas)
+                {
+                    SetStatusBarMessage(GetUIMessage("SELECT_SHAPE"), GetUIMessage("SELECTION_ERROR_SELECTSHAPE"));
+                }
+                else
+                {
+                    ShowMissingSelection();
+                }
                 return false;
             }
             return true;
@@ -2615,6 +2623,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
                             SetCommand(new NoneCommand());
                             return true;
                         }
+                        else if (this is CadCanvas duplicator)
+                        {
+                            duplicator.DuplicateSelection();
+                            return true;
+                        }
                     }
                     break;
                 case DrawingKey.F10:
@@ -2733,6 +2746,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case DrawingKey.B:
                     break;
                 case DrawingKey.C:
+                    if (modifiers == DrawingKeyModifiers.Control && this is CadCanvas copier)
+                    {
+                        copier.CopySelection();
+                        return true;
+                    }
                     break;
                 case DrawingKey.E:
                     break;
@@ -2769,6 +2787,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case DrawingKey.U:
                     break;
                 case DrawingKey.V:
+                    if (modifiers == DrawingKeyModifiers.Control && this is CadCanvas paster)
+                    {
+                        paster.Paste();
+                        return true;
+                    }
                     break;
                 case DrawingKey.W:
                     break;

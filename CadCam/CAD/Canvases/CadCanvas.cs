@@ -51,6 +51,61 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return new UnitPoint(result.OffsetX is { } x ? pointer.X + x : grid.X, result.OffsetY is { } y ? pointer.Y + y : grid.Y);
         }
 
+        private List<IDrawObject> clipboard = [];
+
+        /// <summary>Keeps copies of the selected shapes for later pasting.</summary>
+        internal void CopySelection()
+        {
+            List<IDrawObject> copies = CopiesOfSelection();
+            if (copies.Count > 0)
+            {
+                clipboard = copies;
+            }
+        }
+
+        internal void Paste()
+        {
+            clipboard = AddBeside(clipboard);
+        }
+
+        internal void DuplicateSelection()
+        {
+            _ = AddBeside(CopiesOfSelection());
+        }
+
+        private List<IDrawObject> CopiesOfSelection()
+        {
+            return [.. DataModel.SelectedObjects
+                .Where(shape => shape.CanEditInCad && shape is not (CompositeDimensionTool or DimensionTool))
+                .Select(shape => shape.Clone())];
+        }
+
+        /// <summary>Adds the shapes a little down and to the right, selected, and returns where the next copy starts from.</summary>
+        private List<IDrawObject> AddBeside(List<IDrawObject> shapes)
+        {
+            if (shapes.Count == 0)
+            {
+                return shapes;
+            }
+
+            double step = CoOrdinateHelper.GridInterval(CoOrdinateSys.CurrentSnapHitWidth * 2);
+            List<IDrawObject> added = [.. shapes.Select(shape => shape.Clone())];
+            SetCommand(new SelectCommand());
+            DeselectShapes();
+            DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            foreach (IDrawObject shape in added)
+            {
+                shape.IsSelected = false;
+                shape.Move(new UnitPoint(step, -step));
+                DataModel.AddObject(DataModel.ActiveLayer, shape);
+            }
+            DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            DataModel.UpdateRTree();
+            added.ForEach(DataModel.AddObjectToSelectedList);
+            DoInvalidate();
+            return [.. added.Select(shape => shape.Clone())];
+        }
+
         public void AddCadImage(string filePath, RectangleF boundingRectangle)
         {
             ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(filePath, boundingRectangle));

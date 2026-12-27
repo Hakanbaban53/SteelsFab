@@ -270,7 +270,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         message = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
-                        message = CommitsOnRelease ? string.Empty : CurrentCanvas.GetStatusBarMessage("RIGHT_CLICK_THE_MOUSE");
+                        message = CommitsOnRelease ? string.Empty : CurrentCanvas.GetStatusBarMessage(DestinationPrompt);
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
                         message = CurrentCanvas.GetStatusBarMessage("INPUT_DISTANCE_AND_ANGLE");
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         message = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
-                        message = CurrentCanvas.GetStatusBarMessage("RIGHT_CLICK_THE_MOUSE");
+                        message = CurrentCanvas.GetStatusBarMessage(DestinationPrompt);
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
                         message = CurrentCanvas.GetStatusBarMessage("INPUT_DISTANCE_BETWEEN_ANGLE");
@@ -366,6 +366,9 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             return rotating;
         }
+
+        // In CAD a left click places the shape; CAM still finishes with the right button.
+        private string DestinationPrompt => CurrentCanvas is CadCanvas ? "SELECT_THE_END_POINT" : "RIGHT_CLICK_THE_MOUSE";
 
         public bool CanShowMoveCursor()
         {
