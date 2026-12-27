@@ -239,7 +239,9 @@ def make_msi(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Pa
             '      <Directory Id="INSTALLFOLDER" Name="SteelsFab" />\n'
             '    </StandardDirectory>\n'
             '    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">\n'
-            '      <Files Include="$(var.PayloadDir)\\**" Exclude="$(var.PayloadDir)\\**\\*.pdb" />\n'
+            '      <Files Include="$(var.PayloadDir)\\**">\n'
+            '        <Exclude Files="$(var.PayloadDir)\\**\\*.pdb" />\n'
+            '      </Files>\n'
             '    </ComponentGroup>\n'
             '  </Fragment>\n'
             '</Wix>\n',
@@ -360,6 +362,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"created {archive}")
         print(f"created {manifest}")
         return 0
+    except subprocess.CalledProcessError as error:
+        print(f"package-release: command failed with exit code {error.returncode}: {error.cmd}", file=sys.stderr)
+        if error.stdout:
+            print(error.stdout.rstrip(), file=sys.stderr)
+        if error.stderr:
+            print(error.stderr.rstrip(), file=sys.stderr)
+        return error.returncode or 1
     except (OSError, ValueError) as error:
         print(f"package-release: {error}", file=sys.stderr)
         return 2
