@@ -7,6 +7,7 @@
     <StreamGeometry x:Key="ZoomInGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5 M 6.5,4.5 V 8.5</StreamGeometry>
   </UserControl.Resources>
   <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
     <Style Selector="TextBlock.coordinate">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
       <Setter Property="FontFamily" Value="Consolas" />
@@ -80,15 +81,16 @@
       <Setter Property="Height" Value="44" />
     </Style>
     <Style Selector="Button#btnCancelCommand">
+      <Setter Property="Padding" Value="0" />
       <Setter Property="Width" Value="32" />
       <Setter Property="Height" Value="32" />
       <Setter Property="Margin" Value="0,0,4,0" />
-      <Setter Property="FontSize" Value="20" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
     </Style>
     <Style Selector="Button#btnRepeatCommand">
+      <Setter Property="Padding" Value="0" />
       <Setter Property="Width" Value="32" />
       <Setter Property="Height" Value="32" />
       <Setter Property="Margin" Value="0,0,4,0" />
@@ -174,8 +176,10 @@
       <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
         <Button Name="btnRepeatCommand" Grid.Column="0" IsVisible="False" Classes="application-dialog" Content="↻" FontSize="17"
                 AutomationProperties.AutomationId="btnRepeatCommand" AutomationProperties.Name="{DynamicResource Repeat}" ToolTip.Tip="{DynamicResource Repeat}" Click="RepeatCommand_Click" />
-        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="application-dialog" Content="×"
-                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click" />
+        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="application-dialog"
+                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click">
+          <PathIcon Data="{DynamicResource IconClose}" Width="12" Height="12" />
+        </Button>
         <TextBlock Name="CanvasZoomReadout" Grid.Column="2" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
                    VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Text="100%" />
         <Button Name="stbtnZoomWindow" Grid.Column="3" Classes="zoom-button"
