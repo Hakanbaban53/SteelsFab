@@ -7,7 +7,6 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsFab.Data.Providers;
@@ -46,7 +45,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Classes.Add("touch");
             foreach (PropertyInputBox input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
             {
-                TextInputOptions.SetContentType(input, TextInputContentType.Number);
                 input.FlowDirection = FlowDirection.LeftToRight;
             }
         }

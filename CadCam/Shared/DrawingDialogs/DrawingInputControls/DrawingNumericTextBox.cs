@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
@@ -43,6 +44,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             PathIcon lockIcon = new() { Data = Geometry.Parse(LockPath), Width = 10, Height = 10, Margin = new Thickness(1, 0, 2, 0) };
             _ = lockIcon.Bind(IsVisibleProperty, new Binding(nameof(IsLocked)) { Source = this });
             InnerRightContent = lockIcon;
+            TextInputOptions.SetContentType(this, TextInputContentType.Number);
         }
 
         protected override void OnTextInput(TextInputEventArgs e)
@@ -53,8 +55,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             int insertAt = length == 0 ? CaretIndex : start;
             ArgumentNullException.ThrowIfNull(e);
             string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
-            if (!NumericTextValidation.IsValid(proposed, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
-                || !IsWithinRange(proposed))
+            if (!Accepts(proposed))
             {
                 e.Handled = true;
                 return;
@@ -105,6 +106,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             base.OnGotFocus(e);
             previousText = Text;
             SelectAll();
+        }
+
+        internal bool Accepts(string text)
+        {
+            return NumericTextValidation.IsValid(text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly) && IsWithinRange(text);
         }
 
         private bool IsWithinRange(string text)

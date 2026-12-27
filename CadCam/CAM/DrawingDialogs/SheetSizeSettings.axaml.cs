@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input.TextInput;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
@@ -14,8 +13,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         internal void UseTouchLayout()
         {
             Classes.Add("touch");
-            TextInputOptions.SetContentType(txtSheetWidth, TextInputContentType.Number);
-            TextInputOptions.SetContentType(txtSheetHeight, TextInputContentType.Number);
         }
 
         private void UpdateLayoutForSize(object sender, SizeChangedEventArgs e)

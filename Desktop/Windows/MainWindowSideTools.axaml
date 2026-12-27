@@ -149,7 +149,7 @@
                         <StackPanel MinWidth="156">
                     <StackPanel Margin="4">
                       <Label Content="{DynamicResource LeftToolsAngle}" Target="{Binding #LeftCamAngle}" Padding="2,0,2,3" Foreground="{DynamicResource ThemeText}" />
-                      <TextBox Name="LeftCamAngle" AutomationProperties.Name="{DynamicResource LeftToolsAngle}" MinHeight="28" Padding="4,2"
+                      <TextBox TextInputOptions.ContentType="Number" Name="LeftCamAngle" AutomationProperties.Name="{DynamicResource LeftToolsAngle}" MinHeight="28" Padding="4,2"
                                Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}" BorderBrush="{DynamicResource ThemeBorder}"
                                />
                       <TextBlock Name="LeftCamAngleError" Text="{DynamicResource LeftToolsAngleError}" Foreground="{DynamicResource ThemeText}"

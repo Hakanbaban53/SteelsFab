@@ -21,7 +21,12 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return RenderViewport(target, viewport, (context, colors, strokeWidth) =>
             {
                 Rect bounds = new(sheet.X, sheet.Y, sheet.Width, sheet.Height);
-                Display.DrawCamSheet(context, Display.CreateCamSheetGeometry(bounds, usedPortions), colors, strokeWidth);
+                // Only the sheet edge is aliased, as on the still canvas. An outer option would override the layers' antialiasing.
+                using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Aliased }))
+                {
+                    Display.DrawCamSheet(context, Display.CreateCamSheetGeometry(bounds, usedPortions), colors, strokeWidth);
+                }
+
                 DrawLayers(context, colors, strokeWidth, layers, newObjects, imageLayer);
             });
         }
@@ -84,7 +89,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 bitmap = new RenderTargetBitmap(size, new Vector(96, 96));
                 Matrix view = target.ViewTransform * Matrix.CreateTranslation(-viewport.Left, -viewport.Top);
                 using (DrawingContext context = bitmap.CreateDrawingContext())
-                using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Aliased }))
                 using (context.PushTransform(view))
                 {
                     draw(context, target.DisplayBrush.DisplayColor, 1f / scale);

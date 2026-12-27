@@ -3,6 +3,7 @@ using SteelsFab.CadCam.CAM.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
+using SteelsFab.CadCam.Shared.Controls;
 using System.Globalization;
 using System.IO;
 using Avalonia;
@@ -52,6 +53,7 @@ namespace SteelsFab.Simulator.Core
 
         public override void Initialize()
         {
+            NumberStepping.Register();
             Styles.Add(new FluentTheme());
             Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
             {

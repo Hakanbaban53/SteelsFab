@@ -28,7 +28,7 @@ namespace SteelsFab.Desktop.Windows
             [
                 TopArc, TopShapes, TopEdit, TopText,
                 TopCheck, btnToolPath, TopLeadMenu, btnConnectPart,
-                btnCommonCuts, btnRemnantTools, btnMicroJoints, TopCutOptions,
+                btnCommonCuts, btnRemnantTools, btnMicroJoints,
                 btnLoops, btnBevelOperations, TopCamManagement,
             ];
             foreach (CommandToolButton menu in menus)
@@ -188,14 +188,15 @@ namespace SteelsFab.Desktop.Windows
             TopTouchStrip.Children.Clear();
             if (isCam)
             {
-                AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath").Classes.Add("primary");
-                AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
+                // A phone generates the tool path from its bottom bar, and simulation starts beside Export or there too.
                 if (!phone)
                 {
-                    AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
-                    AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
+                    AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath").Classes.Add("primary");
                 }
-                _ = AddTouchCommand(btnSimulation, "Simulation", "simulation");
+
+                AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
+                AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
+                AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
             }
             else if (phone)
             {

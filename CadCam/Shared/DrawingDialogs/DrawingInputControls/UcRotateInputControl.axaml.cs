@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -45,8 +44,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
         internal void UseTouchAngleInput(Func<Task> action)
         {
             enterAngleAsync = action;
-            TextInputOptions.SetContentType(txtReferencePointX, TextInputContentType.Number);
-            TextInputOptions.SetContentType(txtReferencePointY, TextInputContentType.Number);
         }
 
         internal override void FocusInput()

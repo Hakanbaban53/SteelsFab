@@ -2,6 +2,7 @@ using SteelsFab.CadCam;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
+using SteelsFab.CadCam.Shared.Controls;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -76,6 +77,7 @@ namespace SteelsFab.Desktop.Windows
 
         public override void Initialize()
         {
+            NumberStepping.Register();
             Styles.Add(new FluentTheme());
             Uri colorPickerTheme = new("avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml");
             Styles.Add(new StyleInclude(colorPickerTheme) { Source = colorPickerTheme });

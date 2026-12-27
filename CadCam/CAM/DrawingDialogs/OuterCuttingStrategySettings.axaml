@@ -3,82 +3,52 @@
              xmlns:appearance="using:SteelsFab.Appearance"
              x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.OuterCuttingStrategySettings" x:ClassModifier="internal"
              Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+  </UserControl.Styles>
   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-    <Grid Margin="5" MaxWidth="940">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="*" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-      </Grid.RowDefinitions>
-      <WrapPanel Name="pnlStrategyType" Orientation="Horizontal" Grid.Row="0" Grid.ColumnSpan="4" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <RadioButton Name="rbtnOuterStrategy1" IsCheckedChanged="StrategyChanged" IsChecked="True" Margin="5">
-          <appearance:AvaloniaCommandIcon IconName="strategy-vertical" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+    <StackPanel Margin="5" MaxWidth="640" Spacing="10">
+      <Border Classes="floating" Padding="3" HorizontalAlignment="Center">
+        <WrapPanel Name="pnlStrategyType" HorizontalAlignment="Center">
+          <RadioButton Name="rbtnOuterStrategy1" Classes="segment" IsCheckedChanged="StrategyChanged" IsChecked="True">
+            <appearance:AvaloniaCommandIcon IconName="strategy-vertical" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+          </RadioButton>
+          <RadioButton Name="rbtnOuterStrategy2" Classes="segment" IsCheckedChanged="StrategyChanged">
+            <appearance:AvaloniaCommandIcon IconName="strategy-vertical-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+          </RadioButton>
+          <RadioButton Name="rbtnOuterStrategy3" Classes="segment" IsCheckedChanged="StrategyChanged">
+            <appearance:AvaloniaCommandIcon IconName="strategy-horizontal" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+          </RadioButton>
+          <RadioButton Name="rbtnOuterStrategy4" Classes="segment" IsCheckedChanged="StrategyChanged">
+            <appearance:AvaloniaCommandIcon IconName="strategy-horizontal-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
+          </RadioButton>
+        </WrapPanel>
+      </Border>
+      <!-- The corners around the preview pick where cutting starts. -->
+      <Grid HorizontalAlignment="Center">
+        <Image Name="imgStretegy" Margin="24" MaxHeight="240" Stretch="Uniform" />
+        <RadioButton Name="rbOuterXPlusYMinus" Tag="left-bottom" Classes="corner" IsCheckedChanged="StrategyChanged" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        <RadioButton Name="rbOuterXMinusYMinus" Tag="right-bottom" Classes="corner" IsCheckedChanged="StrategyChanged" HorizontalAlignment="Right" VerticalAlignment="Top" />
+        <RadioButton Name="rbOuterXPlusYPlus" Tag="left-top" Classes="corner" IsCheckedChanged="StrategyChanged" IsChecked="True" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+        <RadioButton Name="rbOuterXMinusYPlus" Tag="right-top" Classes="corner" IsCheckedChanged="StrategyChanged" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+      </Grid>
+      <StackPanel Name="pnlCommonCutStrategy" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+        <RadioButton Name="rbtnPartCut" Classes="segment">
+          <StackPanel Width="128">
+            <appearance:AvaloniaCommandIcon IconName="preview-common-cut-part" Width="64" Height="64" Foreground="{DynamicResource ThemeText}" />
+            <TextBlock TextWrapping="Wrap" TextAlignment="Center" Text="{DynamicResource PartByPartCut}" />
+          </StackPanel>
         </RadioButton>
-        <RadioButton Name="rbtnOuterStrategy2" IsCheckedChanged="StrategyChanged" Margin="5">
-          <appearance:AvaloniaCommandIcon IconName="strategy-vertical-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
-        </RadioButton>
-        <RadioButton Name="rbtnOuterStrategy3" IsCheckedChanged="StrategyChanged" Margin="5">
-          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
-        </RadioButton>
-        <RadioButton Name="rbtnOuterStrategy4" IsCheckedChanged="StrategyChanged" Margin="5">
-          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal-alternate" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
-        </RadioButton>
-      </WrapPanel>
-      <StackPanel Name="pnlCommonCutStrategy" Grid.Row="1" Grid.Column="0" Grid.RowSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-        <Border Name="imgPartByPartCut" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbtnPartCut}">
-          <appearance:AvaloniaCommandIcon IconName="preview-common-cut-part" Width="128" Height="128" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-        </Border>
-        <RadioButton Name="rbtnPartCut" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock TextWrapping="Wrap" Text="{DynamicResource PartByPartCut}" Width="128" />
-        </RadioButton>
-        <Border Name="imgSliceCut" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbtnSliceCut}">
-          <appearance:AvaloniaCommandIcon IconName="preview-common-cut-slice" Width="128" Height="128" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-        </Border>
-        <RadioButton Name="rbtnSliceCut" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock TextWrapping="Wrap" Text="{DynamicResource SliceCut}" Width="128" />
+        <RadioButton Name="rbtnSliceCut" Classes="segment">
+          <StackPanel Width="128">
+            <appearance:AvaloniaCommandIcon IconName="preview-common-cut-slice" Width="64" Height="64" Foreground="{DynamicResource ThemeText}" />
+            <TextBlock TextWrapping="Wrap" TextAlignment="Center" Text="{DynamicResource SliceCut}" />
+          </StackPanel>
         </RadioButton>
       </StackPanel>
-      <Border Name="imgXPlusYMinusSelection" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXPlusYMinus}">
-        <appearance:AvaloniaCommandIcon IconName="x-right-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <RadioButton Name="rbOuterXPlusYMinus" Tag="left-bottom" IsCheckedChanged="StrategyChanged" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" />
-      <Border Name="imgXPlusYMinusSelection2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXPlusYMinus}">
-        <appearance:AvaloniaCommandIcon IconName="y-bottom" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <Border Name="imgXMinusYMinusSelection" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXMinusYMinus}">
-        <appearance:AvaloniaCommandIcon IconName="x-left-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <RadioButton Name="rbOuterXMinusYMinus" Tag="right-bottom" IsCheckedChanged="StrategyChanged" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" />
-      <Border Name="imgXMinusYMinusSelection2" Grid.Row="2" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXMinusYMinus}">
-        <appearance:AvaloniaCommandIcon IconName="y-bottom" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <Image Name="imgStretegy" Grid.Row="2" Margin="5" Grid.Column="2" MaxHeight="340" Stretch="Uniform" />
-      <Border Name="imgXPlusYPlusSelection" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXPlusYPlus}">
-        <appearance:AvaloniaCommandIcon IconName="x-right-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <RadioButton Name="rbOuterXPlusYPlus" Tag="left-top" IsCheckedChanged="StrategyChanged" IsChecked="True" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" />
-      <Border Name="imgXPlusYPlusSelection2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXPlusYPlus}">
-        <appearance:AvaloniaCommandIcon IconName="y-top" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <Border Name="imgXMinusYPlusSelection" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXMinusYPlus}">
-        <appearance:AvaloniaCommandIcon IconName="x-left-icon" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <RadioButton Name="rbOuterXMinusYPlus" Tag="right-top" IsCheckedChanged="StrategyChanged" Grid.Row="3" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" />
-      <Border Name="imgXMinusYPlusSelection2" Grid.Row="2" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" PointerPressed="SelectRadio" Tag="{Binding #rbOuterXMinusYPlus}">
-        <appearance:AvaloniaCommandIcon IconName="y-top" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" IsHitTestVisible="False" />
-      </Border>
-      <CheckBox Name="chkGenerateLeadOppositeToCuttingStrategy" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,5,0,0">
+      <CheckBox Name="chkGenerateLeadOppositeToCuttingStrategy" HorizontalAlignment="Center">
         <TextBlock Text="{DynamicResource GenerateLeadOppositeToCuttingStrategy}" TextWrapping="Wrap" />
       </CheckBox>
-    </Grid>
+    </StackPanel>
   </ScrollViewer>
 </UserControl>

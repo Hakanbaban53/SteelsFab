@@ -3,8 +3,19 @@
              x:Class="SteelsFab.Pipe.Editors.PipeModelPane" x:ClassModifier="internal"
              FontSize="13" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
+    <!-- On a narrow preview the legend stacks over the model; the part cards carry the same colored dots. -->
+    <Style Selector=":is(UserControl).compact WrapPanel#legend">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
     <Style Selector=":is(UserControl).compact:not(.outdated) TextBlock#status">
       <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#viewTools">
+      <Setter Property="Margin" Value="10" />
+    </Style>
+    <!-- Too narrow for one row: the tools go under the view list instead of over it. -->
+    <Style Selector=":is(UserControl).narrow Border#viewTools">
+      <Setter Property="Margin" Value="10,60,10,10" />
     </Style>
   </UserControl.Styles>
   <Grid RowDefinitions="*,Auto">
@@ -12,7 +23,7 @@
     <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Padding="3">
       <ComboBox Name="views" Classes="plain" Width="118" MinHeight="36" AutomationProperties.AutomationId="AssemblyView" />
     </Border>
-    <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="3">
+    <Border Name="viewTools" Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="3">
       <StackPanel Orientation="Horizontal" Spacing="2">
         <Button Name="zoomOut" Classes="round small">
           <PathIcon Data="{DynamicResource IconMinus}" Width="16" Height="16" />

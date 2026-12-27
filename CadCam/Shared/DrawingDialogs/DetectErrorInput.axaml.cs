@@ -3,7 +3,6 @@ using System;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsFab.Localization;
@@ -46,7 +45,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         internal void UseTouchLayout()
         {
             Classes.Add("touch");
-            TextInputOptions.SetContentType(txtTolerance, TextInputContentType.Number);
         }
 
         internal void FocusTolerance()

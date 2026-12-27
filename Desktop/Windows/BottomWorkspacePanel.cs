@@ -186,6 +186,7 @@ namespace SteelsFab.Desktop.Windows
         {
             drawingStatusBar = drawingSurface.StatusBar;
             drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null!);
+            drawingStatusBar.CommandsChanged += () => camOverlay?.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel);
             drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null!);
             drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
             drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
@@ -302,7 +303,14 @@ namespace SteelsFab.Desktop.Windows
                 camWorkspacePanel.Chips.IsVisible = !side;
             }
 
+            ShowAddPartOnce();
             ScheduleCamState();
+        }
+
+        /// <summary>The open side panel has its own Add Part, so the rail only offers it without one.</summary>
+        private void ShowAddPartOnce()
+        {
+            sideTools.btnAddPart.IsVisible = !drawingSurface.IsSidePanelOpen;
         }
 
         private void CadViewportPanned(object? sender, EventArgs e)

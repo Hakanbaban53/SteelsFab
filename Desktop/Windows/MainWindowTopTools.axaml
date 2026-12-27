@@ -255,7 +255,7 @@
                                     </Grid.RowDefinitions>
                                     <CheckBox Name="chkUseMicroJointThicknessFromDatabase" Grid.Row="0" Grid.ColumnSpan="2" Margin="5" VerticalAlignment="Center" Content="{DynamicResource UseMicroJointThicknessFromDatabase}"/>
                                     <TextBlock Margin="8 0 0 0" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{DynamicResource Microjointlength}"/>
-                                    <TextBox Name="txtMicroJointLenght" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Width="50.0"/>
+                                    <TextBox TextInputOptions.ContentType="Number" Name="txtMicroJointLenght" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Width="50.0"/>
                                   </Grid>
                                 </Border>
                               </Grid>
@@ -266,56 +266,47 @@
                     </Flyout>
                   </local:CommandToolButton.Flyout>
                 </local:CommandToolButton>
-                <local:CommandToolButton Name="TopCutOptions" Header="{DynamicResource TopMoreCut}" AutomationProperties.Name="{DynamicResource TopMoreCut}" ToolTip.Tip="{DynamicResource TopMoreCut}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
+                <local:CommandToolButton Name="btnLoops" Header="{DynamicResource TopLoops}" AutomationProperties.Name="{DynamicResource TopLoops}" ToolTip.Tip="{DynamicResource TopLoops}" IconName="roundcorner" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                      <StackPanel>
-                        <local:CommandToolButton Name="btnLoops" Header="{DynamicResource TopLoops}" AutomationProperties.Name="{DynamicResource TopLoops}" ToolTip.Tip="{DynamicResource TopLoops}" IconName="roundcorner" Classes="menu top-command" IsMomentary="True">
-                          <local:CommandToolButton.Flyout>
-                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                              <StackPanel Classes="command-list" KeyboardNavigation.TabNavigation="Cycle">
-                                <local:CommandToolButton Name="btnAutoLoop" GroupName="CAM" Header="{DynamicResource AutoLoop}" IconName="auto-round-cut"/>
-                                <local:CommandToolButton Name="btnManualLoop" GroupName="CAM" Header="{DynamicResource ManualLoop}" IconName="manually-round-cut"/>
-                                <local:CommandToolButton Name="btnModifyLoop" GroupName="CAM" Header="{DynamicResource ModifyLoop}" IconName="modify-loop"/>
-                                <local:CommandToolButton Name="btnDeleteLoop" GroupName="CAM" Header="{DynamicResource DeleteLoop}" IconName="delete-round-cut"/>
-                                <local:CommandToolButton Name="btnDeleteLoops" GroupName="CAM" Header="{DynamicResource DeleteAllLoop}" IconName="delete-loop-all"/>
-                              </StackPanel>
-                            </Flyout>
-                          </local:CommandToolButton.Flyout>
-                        </local:CommandToolButton>
-                        <local:CommandToolButton Name="btnBevelOperations" Header="{DynamicResource TopBevel}" AutomationProperties.Name="{DynamicResource TopBevel}" ToolTip.Tip="{DynamicResource TopBevel}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
-                          <local:CommandToolButton.Flyout>
-                            <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                              <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" Background="{DynamicResource ThemeSurface}">
-                                <StackPanel Margin="4" Spacing="6">
-                                      <WrapPanel Name="BevelCommands" Margin="0,2" VerticalAlignment="Top">
-                                        <local:CommandToolButton Name="btnBevel" GroupName="CAM" Header="{DynamicResource Bevel}" IconName="bevel"/>
-                                        <local:CommandToolButton Name="btnSelectBevelEdge" GroupName="CAM" Header="{DynamicResource SelectEdge}" IconName="mouse-right-click"/>
-                                        <local:CommandToolButton Name="btnManualCutOnlyBevelEdge" GroupName="CAM" Header="{DynamicResource OnlyEdgeBevel}" IconName="bevel-edge-lead"/>
-                                        <local:CommandToolButton Name="btnLastCutEdge" GroupName="CAM" Header="{DynamicResource LastCutEdge}" IconName="last-cut-edge"/>
-                                        <local:CommandToolButton Name="btnBevelDelete" GroupName="CAM" Header="{DynamicResource DeleteBevel}" IconName="delete-bevel"/>
-                                        <local:CommandToolButton Name="btnBevelPiercing" GroupName="CAM" IsVisible="False" Header="{DynamicResource BevelPiercing}" IconName="bevel-piercing"/>
-                                        <local:CommandToolButton Name="btnExtendBevel" IsVisible="False" GroupName="CAM" Header="{DynamicResource ExtendBevel}" IconName="bevel"/>
-                                      </WrapPanel>
-                                      <StackPanel Margin="5,0,5,5" Spacing="4">
-                                        <TextBlock Text="{DynamicResource BevelCuttingSequence}" TextWrapping="Wrap" />
-                                        <ContentControl Name="bevelCuttingSequenceHost" />
-                                      </StackPanel>
-                                </StackPanel>
-                              </Border>
-                            </Flyout>
-                          </local:CommandToolButton.Flyout>
-                        </local:CommandToolButton>
-                        <local:CommandToolButton Name="btnDeleteTextMark" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource DeleteTextMark}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="textmarkdelete"/>
+                      <StackPanel Classes="command-list" KeyboardNavigation.TabNavigation="Cycle">
+                        <local:CommandToolButton Name="btnAutoLoop" GroupName="CAM" Header="{DynamicResource AutoLoop}" IconName="auto-round-cut"/>
+                        <local:CommandToolButton Name="btnManualLoop" GroupName="CAM" Header="{DynamicResource ManualLoop}" IconName="manually-round-cut"/>
+                        <local:CommandToolButton Name="btnModifyLoop" GroupName="CAM" Header="{DynamicResource ModifyLoop}" IconName="modify-loop"/>
+                        <local:CommandToolButton Name="btnDeleteLoop" GroupName="CAM" Header="{DynamicResource DeleteLoop}" IconName="delete-round-cut"/>
+                        <local:CommandToolButton Name="btnDeleteLoops" GroupName="CAM" Header="{DynamicResource DeleteAllLoop}" IconName="delete-loop-all"/>
                       </StackPanel>
                     </Flyout>
                   </local:CommandToolButton.Flyout>
                 </local:CommandToolButton>
+                <local:CommandToolButton Name="btnBevelOperations" Header="{DynamicResource TopBevel}" AutomationProperties.Name="{DynamicResource TopBevel}" ToolTip.Tip="{DynamicResource TopBevel}" IconName="bevel" Classes="menu top-command" IsMomentary="True">
+                  <local:CommandToolButton.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
+                      <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" Background="{DynamicResource ThemeSurface}">
+                        <StackPanel Margin="4" Spacing="6">
+                              <WrapPanel Name="BevelCommands" Margin="0,2" VerticalAlignment="Top">
+                                <local:CommandToolButton Name="btnBevel" GroupName="CAM" Header="{DynamicResource Bevel}" IconName="bevel"/>
+                                <local:CommandToolButton Name="btnSelectBevelEdge" GroupName="CAM" Header="{DynamicResource SelectEdge}" IconName="mouse-right-click"/>
+                                <local:CommandToolButton Name="btnManualCutOnlyBevelEdge" GroupName="CAM" Header="{DynamicResource OnlyEdgeBevel}" IconName="bevel-edge-lead"/>
+                                <local:CommandToolButton Name="btnLastCutEdge" GroupName="CAM" Header="{DynamicResource LastCutEdge}" IconName="last-cut-edge"/>
+                                <local:CommandToolButton Name="btnBevelDelete" GroupName="CAM" Header="{DynamicResource DeleteBevel}" IconName="delete-bevel"/>
+                                <local:CommandToolButton Name="btnBevelPiercing" GroupName="CAM" IsVisible="False" Header="{DynamicResource BevelPiercing}" IconName="bevel-piercing"/>
+                                <local:CommandToolButton Name="btnExtendBevel" IsVisible="False" GroupName="CAM" Header="{DynamicResource ExtendBevel}" IconName="bevel"/>
+                              </WrapPanel>
+                              <StackPanel Margin="5,0,5,5" Spacing="4">
+                                <TextBlock Text="{DynamicResource BevelCuttingSequence}" TextWrapping="Wrap" />
+                                <ContentControl Name="bevelCuttingSequenceHost" />
+                              </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </Flyout>
+                  </local:CommandToolButton.Flyout>
+                </local:CommandToolButton>
+                <local:CommandToolButton Name="btnDeleteTextMark" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAM" Header="{DynamicResource DeleteTextMark}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="textmarkdelete" Classes="top-command"/>
               </WrapPanel>
             </HeaderedContentControl>
             <HeaderedContentControl Classes="top-command-group" Header="{DynamicResource TopControlGroup}">
               <WrapPanel Orientation="Horizontal">
-                <local:CommandToolButton Name="btnSimulation" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource Simulation}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="simulation" Classes="top-command" IsMomentary="True"/>
                 <local:CommandToolButton Name="btnSimulationEssi" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource TopMpg}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="simulation" Classes="top-command" IsMomentary="True"/>
               </WrapPanel>
             </HeaderedContentControl>
@@ -334,7 +325,7 @@
             <StackPanel IsVisible="False">
               <StackPanel>
                 <Label Name="lblRotationAngle" Content="{DynamicResource RotationAngle}"/>
-                <TextBox Name="txtRotationAngle" Width="100" VerticalContentAlignment="Center"/>
+                <TextBox TextInputOptions.ContentType="Number" Name="txtRotationAngle" Width="100" VerticalContentAlignment="Center"/>
                 <Label Name="lblExportDirectory" IsVisible="False" Content="{DynamicResource ExportDirectory}"/>
                 <TextBox Name="txtExportDirectoryPath" IsVisible="False" Width="100" IsEnabled="False" ToolTip.Tip="{Binding Path=Text, RelativeSource={RelativeSource Self}}"/>
                 <local:CommandToolButton Name="btnExportDirctoryBrowse" IsVisible="False" IconName="export-directory" IsMomentary="True"/>

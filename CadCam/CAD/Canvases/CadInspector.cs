@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
+using SteelsFab.CadCam.Shared.Controls;
+using Avalonia.Input.TextInput;
 using Avalonia.Layout;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
@@ -100,6 +102,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private StackPanel Row(IDrawObject owner, Field field)
         {
             TextBox box = new() { Name = $"inspector{field}", Classes = { "drawing-input-number" } };
+            TextInputOptions.SetContentType(box, TextInputContentType.Number);
+            box.AddHandler(NumberStepping.SteppedEvent, (_, _) => Commit(box, owner, field));
             box.LostFocus += (_, _) => Commit(box, owner, field);
             box.KeyDown += (_, e) =>
             {

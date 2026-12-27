@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsFab.Localization;
@@ -35,13 +34,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         internal void UseTouchLayout()
         {
             Classes.Add("touch");
-            foreach (Field field in fields)
-            {
-                if (field.Editor is DrawingNumericTextBox)
-                {
-                    TextInputOptions.SetContentType(field.Editor, TextInputContentType.Number);
-                }
-            }
         }
 
         public DrawingInputForm()

@@ -33,6 +33,8 @@ namespace SteelsFab.Desktop.Windows
             camOverlay.SheetStepRequested += StepSheet;
             camOverlay.RapidMovesRequested += ShowRapidMoves;
             camOverlay.FitRequested += FitCanvasToWindow;
+            camOverlay.CancelRequested += () => CancelCommand(this, null!);
+            camOverlay.RepeatRequested += () => drawingStatusBar?.Repeat();
             camOverlay.SnapToggleRequested += () => Run(ToggleSnapPoints);
             camOverlay.OrthogonalToggleRequested += () =>
             {
@@ -68,6 +70,7 @@ namespace SteelsFab.Desktop.Windows
 
             camOverlay.Resources["Cam.ShowRapidMoves"] = LocalizedText.GetRequired("Cam.ShowRapidMoves");
             camOverlay.FlowDirection = camWorkspacePanel!.FlowDirection;
+            drawingSurface.DescribeSidePanel(TryFindText("Parts") ?? string.Empty);
             ScheduleCamState();
         }
 

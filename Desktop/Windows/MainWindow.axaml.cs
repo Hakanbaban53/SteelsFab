@@ -512,6 +512,7 @@ namespace SteelsFab.Desktop.Windows
             camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, otherBusyIndicatorManager.IsBusy);
             _ = sideTools.btnAddPart.Bind(IsEnabledProperty,
                 new Avalonia.Data.Binding(nameof(CanAddCamPart)) { Source = this });
+            drawingSurface.SidePanelToggled += ShowAddPartOnce;
         }
 
         private void RefreshViewAfterZoom()
@@ -547,8 +548,8 @@ namespace SteelsFab.Desktop.Windows
 
         private void UpdateSimulationAvailability()
         {
-            topTools.btnSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
-            camWorkspacePanel?.SetSimulationAvailable(topTools.btnSimulation.IsEnabled);
+            sideTools.BottomSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
+            camWorkspacePanel?.SetSimulationAvailable(sideTools.BottomSimulation.IsEnabled);
         }
 
         internal string? StartupFilePath { private get; set; }
@@ -2186,7 +2187,6 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnBevelPiercing, BevelPiercingButton_Click);
             BindTopCommand(topTools.btnExtendBevel, ExtendBevelButton_Click);
             BindTopCommand(topTools.btnDeleteTextMark, DeleteTextMarkButton_Click);
-            BindTopCommand(topTools.btnSimulation, SimulationButton_Click);
             BindTopCommand(topTools.btnSimulationEssi, SimulationEssiButton_Click);
             BindTopCommand(topTools.btnStockManagement, StockManagementButton_Click);
             BindTopCommand(topTools.btnMaterialMgmt, MaterialMgmtButton_Click);

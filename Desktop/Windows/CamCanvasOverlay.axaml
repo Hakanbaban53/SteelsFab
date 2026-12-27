@@ -63,11 +63,6 @@
     <StackPanel Name="ViewTools" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Top">
       <ToggleButton Name="RapidPill" Classes="pill" Content="{DynamicResource Cam.ShowRapidMoves}"
                     AutomationProperties.AutomationId="CamShowRapidMoves" />
-      <Border Classes="floating" Padding="0">
-        <Button Name="FitPill" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}">
-          <PathIcon Data="{DynamicResource IconFit}" Width="14" Height="14" />
-        </Button>
-      </Border>
     </StackPanel>
     <ContentControl Name="ChipsHost" HorizontalAlignment="Left" VerticalAlignment="Bottom">
       <WrapPanel Name="Chips" ItemSpacing="6" LineSpacing="6">
@@ -151,6 +146,14 @@
           </ToggleButton>
           <Button Name="FitButton" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}">
             <PathIcon Data="{DynamicResource IconFit}" Width="16" Height="16" />
+          </Button>
+          <!-- The running command's buttons; the status bar shows them on wide screens. -->
+          <Button Name="RepeatButton" Classes="round" IsVisible="False" AutomationProperties.AutomationId="CamRepeatCommand">
+            <TextBlock Text="↻" FontSize="17" />
+          </Button>
+          <Button Name="CancelButton" Classes="round" IsVisible="False" AutomationProperties.AutomationId="CamCancelCommand"
+                  AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}">
+            <PathIcon Data="{DynamicResource IconClose}" Width="12" Height="12" />
           </Button>
         </StackPanel>
       </Border>

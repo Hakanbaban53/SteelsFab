@@ -57,7 +57,11 @@ namespace SteelsFab.Pipe.Editors
             SetOutdated(false);
             preview.ViewChanged += UpdateOrientation;
             // A narrow screen is a touch screen, where the mouse and Shift instructions do not apply.
-            SizeChanged += (_, e) => Classes.Set("compact", e.NewSize.Width < 500);
+            SizeChanged += (_, e) =>
+            {
+                Classes.Set("compact", e.NewSize.Width < 500);
+                Classes.Set("narrow", e.NewSize.Width < 370);
+            };
             UpdateOrientation();
             ActualThemeVariantChanged += (_, _) => UpdatePartLegend();
 

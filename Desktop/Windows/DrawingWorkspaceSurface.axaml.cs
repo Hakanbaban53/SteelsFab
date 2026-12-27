@@ -1,8 +1,10 @@
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.Shared.Controls;
 using SteelsFab.CadCam.Shared.Controls.RulerControl;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using System;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -11,10 +13,28 @@ namespace SteelsFab.Desktop.Windows
         private bool cam;
         private bool sidePanel;
         private Control? camTools;
+        private readonly PanelEdge edge;
 
         public DrawingWorkspaceSurface()
         {
             InitializeComponent();
+            edge = new PanelEdge(Root, viewColumn: 0, panelColumn: 1);
+            SizeChanged += (_, _) => UpdateCamPlacement();
+            edge.Changed += () =>
+            {
+                UpdateCamPlacement();
+                SidePanelToggled?.Invoke();
+            };
+        }
+
+        internal event Action? SidePanelToggled;
+
+        /// <summary>Whether the CAM panel stands open beside the canvas.</summary>
+        internal bool IsSidePanelOpen => sidePanel && edge.IsOpen;
+
+        internal void DescribeSidePanel(string name)
+        {
+            edge.Describe(name);
         }
 
         internal void SetSurfaces(CadCanvasControl cad, CamCanvasControl cam,
@@ -62,7 +82,18 @@ namespace SteelsFab.Desktop.Windows
 
         private void UpdateCamPlacement()
         {
-            SidePanel.IsVisible = cam && sidePanel;
+            bool beside = cam && sidePanel;
+            edge.IsVisible = beside;
+            if (beside)
+            {
+                edge.Apply(CamWorkspacePanel.SideWidth, Bounds.Width);
+            }
+            else
+            {
+                edge.Collapse();
+            }
+
+            SidePanel.IsVisible = beside && edge.IsOpen;
             CamTools.IsVisible = cam && !sidePanel;
             StatusBar.SetCamTouch(cam && !sidePanel);
         }

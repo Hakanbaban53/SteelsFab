@@ -171,7 +171,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
 
             PixelSize size = CanvasRenderTarget.Size;
-            using DrawingContext.PushedState transform = context.PushTransform(Matrix.CreateScale(bounds.Width / size.Width, bounds.Height / size.Height));
+            // The frame is in device pixels; a scale made from the rounded-up size would resample every cached bitmap.
+            double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+            using DrawingContext.PushedState transform = context.PushTransform(Matrix.CreateScale(1 / scaling, 1 / scaling));
             try
             {
                 CanvasRenderTarget.RenderFrame(context, DrawScene);

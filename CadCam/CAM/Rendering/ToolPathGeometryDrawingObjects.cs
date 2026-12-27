@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 return;
             }
 
-            target.DrawAvaloniaLayer(bounds.Inflate(margin), DrawPaths);
+            target.DrawAvaloniaLayer(bounds.Inflate(margin), DrawPaths, EdgeMode.Antialias);
 
             void DrawPaths(DrawingContext context)
             {
@@ -216,7 +216,8 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        internal DrawingGroup CreateDrawing(DisplayColors colors, float strokeWidth, double leadThickness, bool retainFigures = false)
+        internal DrawingGroup CreateDrawing(DisplayColors colors, float strokeWidth, double leadThickness, bool retainFigures = false,
+            bool showRapidMoves = true)
         {
             float leadWidth = leadThickness > 0.0 ? (float)leadThickness * strokeWidth : strokeWidth;
             DrawingGroup drawing = new();
@@ -224,7 +225,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
             AddPiercingHoles(ZeroLeadInPiercingHoleDrawObjects, colors.ZeroPiercingHoleColor);
             AddPiercingHoles(PiercingHoleDrawObjects, colors.PiercingHoleColor);
             AddPiercingHoles(BevelPiercingHoleDrawObjects, colors.BevelPiercingHoleColor);
-            AddStrokes(ToolPathGeometry, colors.ToolPathColor, strokeWidth);
+            if (showRapidMoves)
+            {
+                AddStrokes(ToolPathGeometry, colors.ToolPathColor, strokeWidth);
+            }
+
             AddStrokes(LeadInDrawObjects, colors.LeadInColor, leadWidth);
             AddStrokes(LeadOutDrawObjects, colors.LeadOutColor, leadWidth);
             return drawing;

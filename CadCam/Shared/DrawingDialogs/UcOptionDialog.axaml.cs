@@ -491,8 +491,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             int selected = tabControl.SelectedIndex;
             btnBack.IsEnabled = Enumerable.Range(0, Math.Max(0, selected)).Any(IsTabAvailable);
             btnNext.IsEnabled = selected >= 0 && Enumerable.Range(selected + 1, tabControl.Items.Count - selected - 1).Any(IsTabAvailable);
-            btnNext.IsDefault = btnNext.IsEnabled;
-            btnUpdate.IsDefault = !btnNext.IsEnabled;
+            // The cutting strategy tabs are not a wizard, so the tabs alone switch between them.
+            bool wizard = !OptionDialogTabs.All(tab => tab is CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy
+                or CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy or CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
+            btnBack.IsVisible = btnNext.IsVisible = wizard;
+            btnNext.IsDefault = wizard && btnNext.IsEnabled;
+            btnUpdate.IsDefault = !btnNext.IsDefault;
         }
 
         private void SettingsSizeChanged(object sender, SizeChangedEventArgs e)

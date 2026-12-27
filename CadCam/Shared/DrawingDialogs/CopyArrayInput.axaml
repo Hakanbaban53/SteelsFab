@@ -59,19 +59,19 @@
             <Label Classes="array-label" Target="{Binding #txtRowQuantity}">
               <TextBlock Text="{DynamicResource RowQty}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtRowQuantity" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtRowQuantity" Grid.Column="1" Classes="application-dialog array-value" />
             <Label Grid.Row="1" Classes="array-label" Target="{Binding #txtColumnQuantity}">
               <TextBlock Text="{DynamicResource ColumnQty}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtColumnQuantity" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtColumnQuantity" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
             <Label Grid.Row="2" Classes="array-label" Target="{Binding #txtHorizontalDistance}">
               <TextBlock Text="{DynamicResource HorizontalDistance}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtHorizontalDistance" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtHorizontalDistance" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
             <Label Grid.Row="3" Classes="array-label" Target="{Binding #txtVerticalDistance}">
               <TextBlock Text="{DynamicResource VerticalDistance}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtVerticalDistance" Grid.Row="3" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtVerticalDistance" Grid.Row="3" Grid.Column="1" Classes="application-dialog array-value" />
           </Grid>
         </Grid>
         <Grid Name="polarPanel" Classes="array-panel" Grid.Column="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" RowSpacing="8">
@@ -81,15 +81,15 @@
             <Label Classes="array-label" Target="{Binding #txtPartQuantity}">
               <TextBlock Text="{DynamicResource PartQty}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtPartQuantity" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtPartQuantity" Grid.Column="1" Classes="application-dialog array-value" />
             <Label Grid.Row="1" Classes="array-label" Target="{Binding #txtCenterPointX}">
               <TextBlock Text="{DynamicResource CenterPointX}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtCenterPointX" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtCenterPointX" Grid.Row="1" Grid.Column="1" Classes="application-dialog array-value" />
             <Label Grid.Row="2" Classes="array-label" Target="{Binding #txtCenterPointY}">
               <TextBlock Text="{DynamicResource CenterPointY}" TextWrapping="Wrap" />
             </Label>
-            <TextBox x:Name="txtCenterPointY" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
+            <TextBox TextInputOptions.ContentType="Number" x:Name="txtCenterPointY" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
             <Button x:Name="btnPickCenterPoint" Grid.Row="3" Grid.ColumnSpan="2" Classes="application-dialog array-action" HorizontalAlignment="Right"
                     Click="OnPickCenterPointClick">
               <TextBlock Text="{DynamicResource PickCenterPoint}" TextWrapping="Wrap" />

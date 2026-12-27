@@ -12,6 +12,10 @@ using Avalonia.Threading;
 using Avalonia.Platform.Storage;
 using SteelsFab.Data;
 using System.Collections.Generic;
+using System.Linq;
+using Avalonia;
+using Avalonia.Media;
+using Avalonia.VisualTree;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -29,6 +33,45 @@ namespace SteelsFab.Desktop.Windows
             Resources["PipeSaveDraft"] = saveDraft;
             // Phones keep only the icon of the catalog button, to leave room for the tabs.
             SizeChanged += (_, e) => Classes.Set("narrow", e.NewSize.Width < 600);
+            // The tabs scroll without a bar: the wheel moves them and a faded edge shows that more are there.
+            PipePageTabs.AddHandler(ScrollViewer.ScrollChangedEvent, (_, e) => FadeClippedTabs(e.Source as ScrollViewer));
+            PipePageTabs.AddHandler(PointerWheelChangedEvent, ScrollTabs, RoutingStrategies.Tunnel);
+        }
+
+        private void ScrollTabs(object? sender, PointerWheelEventArgs e)
+        {
+            if (PipePageTabs.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault() is { } scroll)
+            {
+                double delta = e.Delta.Y != 0 ? e.Delta.Y : e.Delta.X;
+                scroll.Offset = scroll.Offset.WithX(Math.Clamp(scroll.Offset.X - (delta * 60), 0, scroll.ScrollBarMaximum.X));
+                e.Handled = true;
+            }
+        }
+
+        private static void FadeClippedTabs(ScrollViewer? scroll)
+        {
+            if (scroll == null || scroll.Viewport.Width <= 0)
+            {
+                return;
+            }
+
+            bool left = scroll.Offset.X > 1;
+            bool right = scroll.Offset.X < scroll.ScrollBarMaximum.X - 1;
+            double fade = Math.Min(0.25, 28 / scroll.Viewport.Width);
+            scroll.OpacityMask = left || right
+                ? new LinearGradientBrush
+                {
+                    StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+                    EndPoint = new RelativePoint(1, 0, RelativeUnit.Relative),
+                    GradientStops =
+                    {
+                        new GradientStop(left ? Colors.Transparent : Colors.Black, 0),
+                        new GradientStop(Colors.Black, fade),
+                        new GradientStop(Colors.Black, 1 - fade),
+                        new GradientStop(right ? Colors.Transparent : Colors.Black, 1)
+                    }
+                }
+                : null;
         }
 
         internal void SetButtonSize(double size)
