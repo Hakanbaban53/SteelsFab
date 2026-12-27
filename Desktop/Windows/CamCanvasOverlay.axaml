@@ -25,6 +25,9 @@
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
+    <Style Selector="Button.selection icons|AvaloniaCommandIcon">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
     <Style Selector="Button.selection:disabled /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Opacity" Value="0.4" />
@@ -104,25 +107,25 @@
         <StackPanel Orientation="Horizontal">
           <Button Name="MoveButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionMove">
             <StackPanel Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="move" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <icons:AvaloniaCommandIcon IconName="move" Width="20" Height="20" />
               <TextBlock Text="{DynamicResource LPB_MoveShape}" HorizontalAlignment="Center" />
             </StackPanel>
           </Button>
           <Button Name="RotateButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionRotate">
             <StackPanel Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="rotate" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <icons:AvaloniaCommandIcon IconName="rotate" Width="20" Height="20" />
               <TextBlock Text="{DynamicResource LPB_RotateShape}" HorizontalAlignment="Center" />
             </StackPanel>
           </Button>
           <Button Name="CopyButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionCopy">
             <StackPanel Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="copy-shape" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <icons:AvaloniaCommandIcon IconName="copy-shape" Width="20" Height="20" />
               <TextBlock Text="{DynamicResource LPB_CopyShape}" HorizontalAlignment="Center" />
             </StackPanel>
           </Button>
           <Button Name="MirrorButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionMirror">
             <StackPanel Spacing="3">
-              <icons:AvaloniaCommandIcon IconName="mirror-h" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <icons:AvaloniaCommandIcon IconName="mirror-h" Width="20" Height="20" />
               <TextBlock Text="{DynamicResource LPB_Mirror}" HorizontalAlignment="Center" />
             </StackPanel>
           </Button>

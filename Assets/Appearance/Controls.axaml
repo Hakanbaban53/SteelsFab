@@ -6,6 +6,8 @@
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="10,3" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border x:Name="Frame" CornerRadius="4" Background="{TemplateBinding Background}"
