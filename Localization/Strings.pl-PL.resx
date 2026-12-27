@@ -2938,7 +2938,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Wprowadź kąt końcowy lub wybierz za pomocą myszki</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Wprowadź długość i szerokość</value>
+    <value>Wprowadź szerokość i wysokość</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Wprowadź długość i kąt</value>
@@ -7318,14 +7318,14 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>Punkt końcowy</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>Długość</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>Szerokość</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>Punkt Startowy</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>Szerokość</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>Wysokość</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>Ilość Konturów</value>

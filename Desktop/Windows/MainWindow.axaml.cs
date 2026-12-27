@@ -580,6 +580,7 @@ namespace SteelsFab.Desktop.Windows
             ImageOpacity.HandleImageOpacitySliderValueChanged += PreviewImageOpacity;
             ImageOpacity.HandleApplyResetImageOpacityDelegate += FinishImageOpacity;
             cadCanvas.HandleMouseLeftButtonUpCallBack += RefreshImageOpacity;
+            cadCanvas.HandleMouseLeftButtonUpCallBack += ReturnToDrawingInput;
             UpdateImageOpacityPanel();
             cadCanvasDx.CustomMouseMove += CanvasMouseMoved;
             cadCanvasDx.OpenContextMenu = OpenCADContextMenu;
@@ -1010,7 +1011,7 @@ namespace SteelsFab.Desktop.Windows
             if (cadCanvas.ShowDrawingInputControl == null)
             {
                 CadCanvas thirdCadCanvas = cadCanvas;
-                thirdCadCanvas.ShowDrawingInputControl = (CommonCanvas.DelegateShowDrawingInputControl)Delegate.Combine(thirdCadCanvas.ShowDrawingInputControl, new CommonCanvas.DelegateShowDrawingInputControl(PositionInputControl));
+                thirdCadCanvas.ShowDrawingInputControl = (CommonCanvas.DelegateShowDrawingInputControl)Delegate.Combine(thirdCadCanvas.ShowDrawingInputControl, new CommonCanvas.DelegateShowDrawingInputControl(ShowInputControl));
             }
             if (cadCanvas.HideDrawingInputControl == null)
             {
@@ -1103,8 +1104,11 @@ namespace SteelsFab.Desktop.Windows
         private void StartDrawingShape(CommonEnums.EShape eShape, CommandToolButton button)
         {
             RememberRepeatCommand(button);
-            ShowShapeInputControl(eShape, CommonEnums.ECommandType.Draw);
-            RunDrawingCommand(new DrawCommand(ucDrawingInputControlBase), eShape);
+            UcDrawingInputControlBase? input = DrawingInputControlHelper.GetDrawingInputControl(eShape, CommonEnums.ECommandType.Draw, CommandEnums.CommandStatusExtended.Step1);
+            RunDrawingCommand(new DrawCommand(input), eShape);
+            // Attach after the command starts: leaving the previous command hides the input panel.
+            ucDrawingInputControlBase = input;
+            AttachInputControl();
             cadCanvas.SetCurrentCommandPostfixResourceKey(button.HeaderResourceKey);
         }
 
@@ -6968,6 +6972,15 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
+        /// <summary>A click on the drawing takes focus from the value fields; typing should keep going to them.</summary>
+        private void ReturnToDrawingInput()
+        {
+            if (cadCanvas.CurrentCommand is DrawCommand)
+            {
+                FocusDrawingInput();
+            }
+        }
+
         private void UpdateCommandCancellation()
         {
             ICommand command = CurrentCommand;
@@ -6980,12 +6993,12 @@ namespace SteelsFab.Desktop.Windows
             return ucDrawingInputControlBase;
         }
 
-        private void PositionInputControl(UnitPoint point)
+        private void ShowInputControl(UnitPoint point)
         {
             if (CurrentAppMode == CommonEnums.EApplicationMode.CAD
                 && DrawingInputControlHelper.CanShowDrawingInputControl(cadCanvas.CurrentCommand))
             {
-                cadCanvasDx.PositionDrawingInput(point);
+                cadCanvasDx.ShowDrawingInput();
             }
         }
 

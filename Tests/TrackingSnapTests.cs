@@ -177,10 +177,11 @@ namespace SteelsFab.Tests
                 canvas.ConfigurationSettings.SnapPointSettings.VertexSnapPointEnable = true;
                 canvas.SetSnapPointStatus();
 
-                UnitPoint point = canvas.ResolveMousePoint(new PointF(12, -8));
+                // On a grid step, so grid snapping leaves it where it is.
+                UnitPoint point = canvas.ResolveMousePoint(new PointF(10, -5));
 
-                Assert.Equal(12, point.XWhole);
-                Assert.Equal(8, point.YWhole);
+                Assert.Equal(10, point.XWhole);
+                Assert.Equal(5, point.YWhole);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }

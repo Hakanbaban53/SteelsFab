@@ -18,6 +18,20 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public double CurrentSnapHitWidth => GetHitWidth(7.0);
 
+        /// <summary>The nearest point of the drawing grid step that suits the zoom: 1, 2 or 5 per decade, at least 5 pixels wide.</summary>
+        public UnitPoint SnapToGrid(UnitPoint point)
+        {
+            double step = GridInterval(GetHitWidth(5.0));
+            return new UnitPoint(Math.Round(point.X / step) * step, Math.Round(point.Y / step) * step);
+        }
+
+        /// <summary>The smallest step of the 1, 2, 5 sequence that is not below the given size.</summary>
+        internal static double GridInterval(double minimum)
+        {
+            double decade = Math.Pow(10, Math.Floor(Math.Log10(minimum)));
+            return (minimum <= decade ? 1 : minimum <= 2 * decade ? 2 : minimum <= 5 * decade ? 5 : 10) * decade;
+        }
+
         private double GetHitWidth(double pixels)
         {
             CommonCanvas? canvas = CurrentCanvas;

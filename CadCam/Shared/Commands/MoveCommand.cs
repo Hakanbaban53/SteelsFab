@@ -87,6 +87,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private UnitPoint rotationCenter = UnitPoint.Empty;
 
+        /// <summary>A CAD drag: releasing the pointer places the shapes and goes back to selection.</summary>
+        public bool CommitsOnRelease { get; init; }
+
         public CrossSheetCommands? CrossSheetCommandHelper { get; set; }
 
         private bool MCanShowMoveCursor { get; set; }
@@ -186,8 +189,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                     PromptForDistanceAndAngle(CommandParam.MousePoint);
                     break;
-                case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseUp:
+                    FinishDrag();
+                    break;
+                case CommandEnums.CommandSenderType.None:
                 default:
                     break;
             }
@@ -214,12 +219,25 @@ namespace SteelsFab.CadCam.Shared.Commands
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                     PromptForDistanceAndAngle(CommandParam.MousePoint);
                     break;
-                case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseUp:
+                    FinishDrag();
+                    break;
+                case CommandEnums.CommandSenderType.None:
                 default:
                     break;
             }
             CurrentCanvas.DoInvalidate();
+        }
+
+        private void FinishDrag()
+        {
+            if (CommitsOnRelease)
+            {
+                HandleClick(CommandParam.MousePoint);
+                SelectCommand select = new();
+                CurrentCanvas.SetCommand(select);
+                select.ShowCommandStatus();
+            }
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key)
@@ -251,7 +269,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         message = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
                         break;
                     case CommandEnums.CommandStatusExtended.Step2:
-                        message = CurrentCanvas.GetStatusBarMessage("RIGHT_CLICK_THE_MOUSE");
+                        message = CommitsOnRelease ? string.Empty : CurrentCanvas.GetStatusBarMessage("RIGHT_CLICK_THE_MOUSE");
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
                         message = CurrentCanvas.GetStatusBarMessage("INPUT_DISTANCE_AND_ANGLE");

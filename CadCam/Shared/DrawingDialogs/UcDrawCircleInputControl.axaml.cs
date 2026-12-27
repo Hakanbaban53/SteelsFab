@@ -65,22 +65,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             switch (commandStatus)
             {
-                case CommandEnums.CommandStatusExtended.Step2:
-                    {
-                        Control? otherFocusedElement = GetFocusedElement();
-                        if (otherFocusedElement != null)
-                        {
-                            if (otherFocusedElement.Equals(txtDiameter))
-                            {
-                                MoveFocus(txtDiameter, txtRadius, CanMoveFocusFromDiameter(txtDiameter));
-                            }
-                            else if (otherFocusedElement.Equals(txtRadius))
-                            {
-                                OnRadiusLostFocus(txtRadius);
-                            }
-                        }
-                        break;
-                    }
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:
                     {
@@ -108,6 +92,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         break;
                     }
+                // Step2 needs nothing here: typed values are already applied.
+                case CommandEnums.CommandStatusExtended.Step2:
                 case CommandEnums.CommandStatusExtended.Select:
                 case CommandEnums.CommandStatusExtended.OperationFailed:
                 case CommandEnums.CommandStatusExtended.EditProperty:
@@ -139,7 +125,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not CircleParameter circleParameter)
+                    if (drawingObject.ShapeParam is not CircleParameter)
                     {
                         return mousePoint;
                     }
@@ -148,7 +134,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, roundToWhole: false);
                         break;
                     }
-                    Radius.SetValue(circleParameter.Radius);
+                    // Read the pointer, not the preview, which is updated after this call.
+                    Radius.SetValue(PointHelper.Distance(CenterPoint.Point, mousePoint));
                     Diameter.SetValue(Radius.Value * 2.0);
                     break;
                 case CommandEnums.CommandStatusExtended.None:
@@ -175,7 +162,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            return Radius.Status == CommandEnums.InputPropertyStatus.Locked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked;
+            return (Radius.Status == CommandEnums.InputPropertyStatus.Locked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked)
+                && Radius.Value > 0;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

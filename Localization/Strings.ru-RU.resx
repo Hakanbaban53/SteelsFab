@@ -2944,7 +2944,7 @@
     <value>Введите конечный угол или выберите с помощью мыши</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Введите значения длины и ширины</value>
+    <value>Введите значения ширины и высоты</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Введите значения длины и угла</value>
@@ -7319,14 +7319,14 @@
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>Конечная точка</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>Высота</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>Ширина</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>Начальный пункт</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>Ширина</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>Высота</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>количество контуров</value>

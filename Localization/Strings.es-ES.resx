@@ -2692,7 +2692,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Introduzca el ángulo final o seleccione con el ratón</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Introduzca los valores de longitud y ancho</value>
+    <value>Introduzca los valores de ancho y alto</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Introduzca los valores de longitud y ángulo</value>
@@ -7017,14 +7017,14 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>Punto final</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>Longitud</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>Ancho</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>Punto de partida</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>Ancho</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>Alto</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>Número contornos</value>

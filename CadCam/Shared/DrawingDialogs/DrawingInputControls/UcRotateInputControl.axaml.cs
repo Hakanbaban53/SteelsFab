@@ -45,7 +45,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
         internal void UseTouchAngleInput(Func<Task> action)
         {
             enterAngleAsync = action;
-            IsHitTestVisible = true;
             TextInputOptions.SetContentType(txtReferencePointX, TextInputContentType.Number);
             TextInputOptions.SetContentType(txtReferencePointY, TextInputContentType.Number);
         }

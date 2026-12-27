@@ -14,14 +14,31 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
     {
+        private Control? preferredField;
+
         public new event PropertyChangedEventHandler? PropertyChanged;
+
+        /// <summary>Raised after a typed value has been applied, so the preview can be redrawn.</summary>
+        public event System.EventHandler? ValueTyped;
 
         public string? ResourceName { get; set; }
 
         public UcDrawingInputControlBase()
         {
-            IsHitTestVisible = false;
             KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
+            // The fields' own value objects handle the event first; this runs as it bubbles up.
+            AddHandler(DrawingNumericTextBox.UserEditedEvent, (_, e) =>
+            {
+                if (e.Source is TextBox field)
+                {
+                    OnValueTyped(field);
+                    ValueTyped?.Invoke(this, System.EventArgs.Empty);
+                }
+            });
+        }
+
+        protected virtual void OnValueTyped(TextBox field)
+        {
         }
 
         public void SetLanguangeDictionary()
@@ -36,8 +53,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
         {
             if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
             {
-                _ = (this.GetVisualDescendants().OfType<TextBox>()
-                    .FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus());
+                static bool CanType(Control field)
+                {
+                    return field.IsEffectivelyVisible && field.IsEffectivelyEnabled;
+                }
+
+                Control? target = preferredField is { } preferred && CanType(preferred)
+                    ? preferred
+                    : this.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(CanType);
+                _ = target?.Focus();
             }
         }
 
@@ -131,8 +155,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             return TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
         }
 
-        protected static void SetFocus(Control? control)
+        /// <summary>Focuses a field and returns to it after the next click on the drawing.</summary>
+        protected void SetFocus(Control? control)
         {
+            preferredField = control;
             _ = (control?.Focus());
         }
 
@@ -169,7 +195,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         protected static void SelectAllText(Control? control)
         {
-            if (control is TextBox textBox)
+            // A locked field holds what the user is typing, so it must not be selected for replacement.
+            if (control is TextBox textBox and not DrawingNumericTextBox { IsLocked: true })
             {
                 textBox.SelectAll();
             }

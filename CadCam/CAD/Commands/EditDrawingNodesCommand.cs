@@ -60,13 +60,45 @@ namespace SteelsFab.CadCam.CAD.Commands
                     case CommandEnums.CommandSenderType.MouseMove:
                         PreviewEdit();
                         break;
-                    case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseUp:
+                        // Releasing after a drag places the node; after a plain click it keeps following the pointer.
+                        if (HasDraggedNode())
+                        {
+                            PlaceDraggedNode();
+                        }
+                        break;
+                    case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }
             }
+        }
+
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        {
+            Execute(mousePoint, commandSenderType);
+        }
+
+        /// <summary>Commits a dragged node and leaves the shape selected, ready for the next drag.</summary>
+        private void PlaceDraggedNode()
+        {
+            if (editedDrawing is not { } edited)
+            {
+                return;
+            }
+            CommitEdit();
+            SelectCommand select = new();
+            CurrentCanvas.SetCommand(select);
+            CurrentCanvas.DataModel.AddObjectToSelectedList(edited);
+            select.ShowCommandStatus();
+            CurrentCanvas.DoInvalidate();
+        }
+
+        private bool HasDraggedNode()
+        {
+            return (singleEdit ?? joinedEdit?.Selected) is { } node
+                && PointHelper.Distance(node.OriginalPoint, MousePoint) > CurrentCanvas.CoOrdinateSys.CurrentSnapHitWidth;
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key)

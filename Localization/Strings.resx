@@ -4096,7 +4096,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Enter the end angle or select with mouse</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Enter the lenght and width values</value>
+    <value>Enter the width and height values</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Enter the length and angle values</value>
@@ -8469,14 +8469,14 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>End Point</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>Length</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>Width</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>Start Point</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>Width</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>Height</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>Contour count</value>

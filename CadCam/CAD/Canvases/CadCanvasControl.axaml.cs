@@ -5,6 +5,7 @@ using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
+using UnitRectangle = SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
@@ -12,10 +13,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 using Avalonia.Media;
@@ -45,8 +46,15 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             bool restoreCanvasFocus = control == null && previous?.IsKeyboardFocusWithin == true;
+            if (previous != null)
+            {
+                previous.ValueTyped -= PreviewTypedValue;
+            }
+            if (control != null)
+            {
+                control.ValueTyped += PreviewTypedValue;
+            }
             drawingInputHost.Content = control;
-            drawingInputHost.IsHitTestVisible = control?.IsHitTestVisible == true;
             CanvasD2D.FocusOnPointerEntry = control == null;
             if (restoreCanvasFocus)
             {
@@ -54,28 +62,22 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        public void PositionDrawingInput(UnitPoint drawingPoint)
+        /// <summary>Shows the input panel at its fixed place above the drawing.</summary>
+        public void ShowDrawingInput()
         {
-            if (DrawingInputControl is not { } control)
+            if (DrawingInputControl is { } control)
             {
-                return;
+                control.IsVisible = true;
             }
+        }
 
-            const double clearance = 10;
-            Point point = GetCursorLocation(drawingPoint);
-            double panelWidth = drawingInputHost.Bounds.Width;
-            if (point.Y <= drawingInputHost.Bounds.Height + clearance)
+        private void PreviewTypedValue(object? sender, EventArgs e)
+        {
+            if (CurrentCanvas is CadCanvas canvas)
             {
-                if (drawingInputHost.HorizontalAlignment == HorizontalAlignment.Left && point.X <= panelWidth + clearance)
-                {
-                    drawingInputHost.HorizontalAlignment = HorizontalAlignment.Right;
-                }
-                else if (drawingInputHost.HorizontalAlignment == HorizontalAlignment.Right && point.X >= Bounds.Width - panelWidth - clearance)
-                {
-                    drawingInputHost.HorizontalAlignment = HorizontalAlignment.Left;
-                }
+                canvas.CurrentCommand.Execute(canvas.MousePoint, CommandEnums.CommandSenderType.MouseMove);
+                canvas.DoInvalidate();
             }
-            control.IsVisible = true;
         }
 
         public CadCanvasControl()
@@ -228,6 +230,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     mouseHoverObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                 }
+                DrawSelection(renderTarget);
                 DrawOrientationIndicator(canvasRenderTarget);
                 DrawSelectionRectangle(canvasRenderTarget, strokeWidth);
                 if (CurrentCanvas.NewDrawingObject is { } drawingObjectToDraw)
@@ -275,6 +278,53 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 DrawFallbackFrame(canvasRenderTarget, exception);
             }
+        }
+
+        /// <summary>Gives the selection its handles and a size label, not only a colour.</summary>
+        private void DrawSelection(CanvasRenderTarget target)
+        {
+            if (CurrentCanvas.CurrentCommand is not (SelectCommand or NoneCommand) ||
+                CurrentCanvas.DataModel.SelectedCount is 0 or >= 100)
+            {
+                return;
+            }
+
+            List<IDrawObject> selected = [.. CurrentCanvas.DataModel.SelectedObjects];
+            UnitRectangle bounds = selected[0].GetBoundingRectWOThreshold();
+            foreach (IDrawObject shape in selected)
+            {
+                shape.DrawDx(target, CurrentCanvas);
+                bounds = UnitRectangle.Union(bounds, shape.GetBoundingRectWOThreshold());
+            }
+
+            Avalonia.Matrix view = target.ViewTransform;
+            // The view works in contour coordinates, where Y points down.
+            Point first = new Point(bounds.Left, -bounds.Top).Transform(view);
+            Point second = new Point(bounds.Right, -bounds.Bottom).Transform(view);
+            FormattedText text = new(SelectionSizeText(selected, bounds, CurrentCanvas.CurrentUICulture), CurrentCanvas.CurrentUICulture,
+                FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
+            Avalonia.Rect label = new(((first.X + second.X - text.Width) / 2) - 6, Math.Max(first.Y, second.Y) + 10, text.Width + 12, text.Height + 4);
+            DisplayColors colors = target.DisplayBrush.DisplayColor;
+            target.DrawAvaloniaLayer(label, context =>
+            {
+                context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
+                context.DrawText(text, new Point(label.X + 6, label.Y + 2));
+            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+        }
+
+        /// <summary>A circle reads as a diameter, a line as a length, anything else as width by height.</summary>
+        internal static string SelectionSizeText(IReadOnlyList<IDrawObject> selected, UnitRectangle bounds, CultureInfo culture)
+        {
+            string Format(double value)
+            {
+                return Math.Round(value, 2).ToString(culture);
+            }
+
+            return selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
+                ? $"Ø {Format(circle.Radius * 2)}"
+                : selected.Count == 1 && selected[0].ShapeParam is LineParameter line
+                    ? Format(line.Length)
+                    : $"{Format(Math.Abs(bounds.Width))} × {Format(Math.Abs(bounds.Height))}";
         }
 
         private void DrawLayerObjects(ICanvasLayer layer)

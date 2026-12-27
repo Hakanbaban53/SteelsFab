@@ -107,6 +107,29 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
+        protected override void OnValueTyped(TextBox field)
+        {
+            if (field == Radius.TextBox)
+            {
+                Follow(Radius, Diameter, 2.0);
+            }
+            else if (field == Diameter.TextBox)
+            {
+                Follow(Diameter, Radius, 0.5);
+            }
+        }
+
+        /// <summary>Radius and diameter are one measurement: typing either locks both.</summary>
+        private static void Follow(DoubleProperty typed, DoubleProperty other, double factor)
+        {
+            other.ResetStatus();
+            if (typed.Status == CommandEnums.InputPropertyStatus.Locked)
+            {
+                other.SetValue(typed.Value * factor);
+                other.SetStatus(CommandEnums.InputPropertyStatus.Locked);
+            }
+        }
+
         protected virtual void OnRadiusLostFocus(TextBox textBox)
         {
             if (IsLostFocusEligible(textBox))
@@ -114,9 +137,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
                 Radius.UpdateValue();
                 if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
                 {
-                    Diameter.SetStatus(CommandEnums.InputPropertyStatus.Unlocked);
-                    Diameter.SetValue(Radius.Value * 2.0);
-                    Diameter.SetStatus(CommandEnums.InputPropertyStatus.Locked);
+                    Follow(Radius, Diameter, 2.0);
                 }
             }
         }
@@ -128,9 +149,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
                 Diameter.UpdateValue();
                 if (Diameter.Status == CommandEnums.InputPropertyStatus.Locked)
                 {
-                    Radius.SetStatus(CommandEnums.InputPropertyStatus.Unlocked);
-                    Radius.SetValue(Diameter.Value / 2.0);
-                    Radius.SetStatus(CommandEnums.InputPropertyStatus.Locked);
+                    Follow(Diameter, Radius, 0.5);
                 }
             }
         }
