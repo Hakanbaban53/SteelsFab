@@ -5,6 +5,7 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -94,7 +95,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.Base
     internal sealed class PropertyInputBox : TextBox
     {
         protected override Type StyleKeyOverride => typeof(TextBox);
-        public PropertyInputRule Rule { get; set; }
+        private PropertyInputRule rule;
+
+        public PropertyInputRule Rule
+        {
+            get => rule;
+            set
+            {
+                rule = value;
+                TextInputOptions.SetContentType(this, value == PropertyInputRule.RequiredText ? TextInputContentType.Normal : TextInputContentType.Number);
+            }
+        }
         public bool AllowNegative { get; set; } = true;
         public bool DefaultToOne { get; set; }
 
@@ -102,6 +113,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.Base
         {
             AddHandler(TextInputEvent, FilterTextInput, RoutingStrategies.Tunnel);
             TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
+            TextInputOptions.SetContentType(this, TextInputContentType.Number);
         }
 
         internal bool TryCommit()

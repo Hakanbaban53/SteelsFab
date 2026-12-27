@@ -15,10 +15,13 @@ namespace SteelsFab.Simulator.Core
     {
         private bool? inspectorOpen;
         private bool drawerExpanded;
+        private readonly PanelEdge panelEdge;
 
         public SimulationWorkspace()
         {
             InitializeComponent();
+            // The playback bar already has the button that closes the inspector.
+            panelEdge = new PanelEdge(mainGrid, viewColumn: 0, panelColumn: 1, row: 1, closable: false);
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
             Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument().ConfigureAwait(true);
@@ -110,7 +113,16 @@ namespace SteelsFab.Simulator.Core
             bool belowViewport = IsCompact && !(height < 480 && width >= 600);
             bool shortWorkspace = height < 420;
             Inspector.IsVisible = isOpen;
-            mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (IsCompact ? 236 : width < 920 ? 260 : 310) : 0);
+            panelEdge.IsVisible = !belowViewport && isOpen;
+            if (panelEdge.IsVisible)
+            {
+                panelEdge.Apply(IsCompact ? 236 : width < 920 ? 260 : 310, width);
+            }
+            else
+            {
+                panelEdge.Collapse();
+            }
+
             Grid.SetRow(Inspector, belowViewport ? 3 : 1);
             Grid.SetColumn(Inspector, belowViewport ? 0 : 1);
             Grid.SetColumnSpan(Inspector, belowViewport ? 2 : 1);

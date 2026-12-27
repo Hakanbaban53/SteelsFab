@@ -14,7 +14,7 @@ namespace SteelsFab.Desktop.Windows
     /// </summary>
     internal partial class CamWorkspacePanel : UserControl
     {
-        private const double SideWidth = 300;
+        internal const double SideWidth = 300;
         private readonly ContextMenu partSortMenu;
         private bool side = true;
         private bool phone;
@@ -83,7 +83,6 @@ namespace SteelsFab.Desktop.Windows
                 // Phones and short windows start with the drawer closed, so the canvas keeps its room.
                 openSteps ??= phone || height < 700 ? 0 : 1;
                 Classes.Set("side", side);
-                Width = side ? SideWidth : double.NaN;
                 DrawerHandle.IsVisible = !side;
                 Simulate.IsVisible = !phone;
                 Grid.SetRow(Simulate, side ? 1 : 0);
@@ -92,10 +91,11 @@ namespace SteelsFab.Desktop.Windows
                 Grid.SetColumnSpan(ExportButton, side || phone ? 2 : 1);
                 Grid.SetColumn(ExportButton, side || phone ? 0 : 1);
                 Grid.SetColumnSpan(Simulate, side ? 2 : 1);
+                UpdateSelectedTab();
             }
 
             SetDrawerHeight(side ? double.NaN : openSteps switch { 2 => FullHeight, 1 => HalfHeight, _ => 0 });
-            ArrangeCards(side ? SideWidth : Bounds.Width);
+            ArrangeCards(Bounds.Width > 0 ? Bounds.Width : SideWidth);
         }
 
         private double HalfHeight => Math.Clamp(available * 0.35, 140, 380);
@@ -135,7 +135,9 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateSelectedTab()
         {
             bool parts = SegmentParts.IsChecked == true;
-            camPartStrip.IsVisible = CamAddPart.IsVisible = CamSortParts.IsVisible = parts;
+            camPartStrip.IsVisible = CamSortParts.IsVisible = parts;
+            // A drawer can be closed, so narrow layouts add parts from the tool bars instead.
+            CamAddPart.IsVisible = parts && side;
             camSheetStrip.IsVisible = CamAddSheet.IsVisible = CamSheetActions.IsVisible = !parts;
         }
 

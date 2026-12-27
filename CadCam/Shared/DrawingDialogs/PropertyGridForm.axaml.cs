@@ -8,7 +8,6 @@ using System;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
-using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -68,7 +67,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
             AddHandler(TextBox.TextChangedEvent, (_, _) => validationMessage.IsVisible = false);
-            Loaded += ConfigureKeyboards;
         }
 
         internal void SetSideActions(bool shortWide)
@@ -87,18 +85,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 this.IsVisualAncestorOf(field))
             {
                 Dispatcher.UIThread.Post(field.BringIntoView, DispatcherPriority.Loaded);
-            }
-        }
-
-        private void ConfigureKeyboards(object? sender, RoutedEventArgs e)
-        {
-            Loaded -= ConfigureKeyboards;
-            foreach (PropertyInputBox editor in controlContainer.GetVisualDescendants().OfType<PropertyInputBox>())
-            {
-                if (editor.Rule != PropertyInputRule.RequiredText)
-                {
-                    TextInputOptions.SetContentType(editor, TextInputContentType.Number);
-                }
             }
         }
 

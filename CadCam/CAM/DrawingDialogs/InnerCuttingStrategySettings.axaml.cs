@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -33,14 +32,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             if (IsLoaded)
             {
                 CuttingStrategyPreview.Update(imgInnerStretegy, inner: true, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
-            }
-        }
-
-        private void SelectRadio(object sender, PointerPressedEventArgs e)
-        {
-            if (sender is Control { Tag: RadioButton radio } icon && e.GetCurrentPoint(icon).Properties.IsLeftButtonPressed)
-            {
-                radio.IsChecked = true;
             }
         }
     }

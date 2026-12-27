@@ -19,8 +19,9 @@ namespace SteelsFab.Desktop.Windows
             NextSheet.Click += (_, _) => SheetStepRequested?.Invoke(1);
             RapidPill.Click += (_, _) => RapidMovesRequested?.Invoke(RapidPill.IsChecked == true);
             RapidToggle.Click += (_, _) => RapidMovesRequested?.Invoke(RapidToggle.IsChecked == true);
-            FitPill.Click += (_, _) => FitRequested?.Invoke();
             FitButton.Click += (_, _) => FitRequested?.Invoke();
+            RepeatButton.Click += (_, _) => RepeatRequested?.Invoke();
+            CancelButton.Click += (_, _) => CancelRequested?.Invoke();
             SnapToggle.Click += (_, _) => SnapToggleRequested?.Invoke();
             OrthoToggle.Click += (_, _) => OrthogonalToggleRequested?.Invoke();
             StrategyChip.Click += (_, _) => CuttingStrategyRequested?.Invoke();
@@ -44,6 +45,8 @@ namespace SteelsFab.Desktop.Windows
         internal event Action<int>? SheetStepRequested;
         internal event Action<bool>? RapidMovesRequested;
         internal event Action? FitRequested;
+        internal event Action? RepeatRequested;
+        internal event Action? CancelRequested;
         internal event Action? SnapToggleRequested;
         internal event Action? OrthogonalToggleRequested;
         internal event Action? CuttingStrategyRequested;
@@ -101,6 +104,14 @@ namespace SteelsFab.Desktop.Windows
             SnapToggle.IsChecked = snap;
             OrthoToggle.IsChecked = orthogonal;
             RapidToggle.IsChecked = RapidPill.IsChecked = rapidMoves;
+        }
+
+        internal void ShowCommands(string? repeatLabel, bool canCancel)
+        {
+            RepeatButton.IsVisible = repeatLabel != null;
+            ToolTip.SetTip(RepeatButton, repeatLabel);
+            Avalonia.Automation.AutomationProperties.SetName(RepeatButton, repeatLabel);
+            CancelButton.IsVisible = canCancel;
         }
 
         internal void ShowSelection(CamSelection? selection)

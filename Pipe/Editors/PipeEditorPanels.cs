@@ -22,11 +22,15 @@ namespace SteelsFab.Pipe.Editors
     {
         private const int SidePanelWidth = 900;
         private const int ThreeColumnWidth = 1240;
+        // Below this the view selector and the preview only pile up, so the drawer covers both.
+        private const double MinPreviewHeight = 220;
         private readonly ScrollViewer dimensions;
         private readonly PipeModelPane model;
         private readonly PipeDevelopmentPane development;
         private readonly Border switcher;
         private readonly Border handle;
+        private readonly PanelEdge partsEdge;
+        private readonly PanelEdge developmentEdge;
         private DockPanel? diagramPage;
         private bool showModel = true;
         private int drawerStop = 1;
@@ -76,6 +80,10 @@ namespace SteelsFab.Pipe.Editors
             PipeEditorLayout.Add(this, handle, 0, 2);
             PipeEditorLayout.Add(this, dimensions, 0, 3);
             SetColumnSpan(handle, 3);
+            partsEdge = new PanelEdge(this, viewColumn: 1, panelColumn: 0, PipeText("Parts"));
+            developmentEdge = new PanelEdge(this, viewColumn: 1, panelColumn: 2, PipeText("2DPattern"));
+            partsEdge.Changed += Reflow;
+            developmentEdge.Changed += Reflow;
 
             SizeChanged += (_, _) => Reflow();
             development.DraftStateChanged += model.SetOutdated;
@@ -198,6 +206,7 @@ namespace SteelsFab.Pipe.Editors
         {
             dimensions.Height = height;
             dimensions.IsVisible = height > 0;
+            ShowViews();
         }
 
         private void SettleDrawer(double height)
@@ -214,17 +223,34 @@ namespace SteelsFab.Pipe.Editors
             bool stacked = width < SidePanelWidth && !(Bounds.Height < 480 && width >= 600);
             bool showingDiagram = diagramPage != null;
 
-            ColumnDefinitions[0].Width = new GridLength(stacked ? 0 : wide ? 340 : Math.Min(310, width / 2));
-            ColumnDefinitions[2].Width = new GridLength(wide ? Math.Clamp(width * 0.3, 360, 460) : 0);
+            partsEdge.IsVisible = !stacked && !showingDiagram;
+            developmentEdge.IsVisible = wide && !showingDiagram;
+            if (stacked)
+            {
+                partsEdge.Collapse();
+            }
+            else
+            {
+                partsEdge.Apply(wide ? 340 : Math.Min(310, width / 2), width);
+            }
+
+            if (wide)
+            {
+                developmentEdge.Apply(Math.Clamp(width * 0.3, 360, 460), width);
+            }
+            else
+            {
+                developmentEdge.Collapse();
+            }
+
             Place(dimensions, column: 0, columns: stacked ? 3 : 1, row: stacked ? 3 : 0, rows: stacked ? 1 : 4);
             dimensions.Height = stacked ? DrawerStops()[drawerStop] : double.NaN;
-            dimensions.IsVisible = !showingDiagram && (!stacked || drawerStop > 0);
+            dimensions.IsVisible = !showingDiagram && (stacked ? drawerStop > 0 : partsEdge.IsOpen);
             handle.IsVisible = stacked && !showingDiagram;
 
             int previewColumn = stacked ? 0 : 1;
             int previewColumns = stacked ? 3 : 1;
             int previewRows = stacked ? 1 : 3;
-            switcher.IsVisible = !wide && !showingDiagram;
             development.Classes.Set("switched", !wide);
             Place(switcher, previewColumn, previewColumns, row: 0, rows: 1);
             Place(model, previewColumn, previewColumns, row: 1, previewRows);
@@ -237,8 +263,17 @@ namespace SteelsFab.Pipe.Editors
                 Place(development, previewColumn, previewColumns, row: 1, previewRows);
             }
 
-            model.IsVisible = !showingDiagram && (wide || showModel);
-            development.IsVisible = !showingDiagram && (wide || !showModel);
+            ShowViews();
+        }
+
+        private void ShowViews()
+        {
+            bool wide = Bounds.Width >= ThreeColumnWidth;
+            bool covered = handle.IsVisible && dimensions.IsVisible && Bounds.Height - dimensions.Height - handle.Height < MinPreviewHeight;
+            bool views = diagramPage == null && !covered;
+            switcher.IsVisible = views && !wide;
+            model.IsVisible = views && (wide || showModel);
+            development.IsVisible = views && (wide ? developmentEdge.IsOpen : !showModel);
         }
 
         private static void Place(Control control, int column, int columns, int row, int rows)

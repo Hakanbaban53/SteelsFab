@@ -336,11 +336,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
             double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession? scope = null)
         {
-            if (Classes.Contains("touch"))
-            {
-                TextInputOptions.SetContentType(editor, TextInputContentType.Number);
-            }
-
+            TextInputOptions.SetContentType(editor, TextInputContentType.Number);
             Text(editor, text => ReadNumber(text, minimum, maximum), read, write, scope: scope);
         }
 
@@ -391,11 +387,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Check(ChkIsFillPartsDisplay, s => s.IsFillPartsWithColor, (s, v) => s.IsFillPartsWithColor = v);
             Check(ChkReverseZoom, s => s.IsReverseZoom, (s, v) => s.IsReverseZoom = v);
             Number(TxtPointRadius, s => s.PointRadius, (s, v) => s.PointRadius = v);
-            if (Classes.Contains("touch"))
-            {
-                TextInputOptions.SetContentType(TxtZoomFactor, TextInputContentType.Number);
-            }
-
+            TextInputOptions.SetContentType(TxtZoomFactor, TextInputContentType.Number);
             Text(TxtZoomFactor, ReadPositiveInteger, s => s.ZoomFactor, (s, v) => s.ZoomFactor = v);
             Choice(CmbRulerStyle, () => CmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
                 value => CmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,

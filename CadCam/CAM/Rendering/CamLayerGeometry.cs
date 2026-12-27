@@ -140,7 +140,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         private static DrawingGroup? CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth)
         {
-            return canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
+            Configuration preferences = Configuration.GetConfiguration();
+            return canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth,
+                preferences.LeadInOutThickness, showRapidMoves: preferences.ShowRapidMoves);
         }
 
         private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,

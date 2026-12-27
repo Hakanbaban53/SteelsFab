@@ -135,15 +135,8 @@
     <Style Selector=":is(UserControl).cam-touch StackPanel#coordinates, :is(UserControl).cam-touch StackPanel#interactionModes">
       <Setter Property="IsVisible" Value="False" />
     </Style>
-    <Style Selector=":is(UserControl).cam-touch.narrow TextBlock#lblOperationStatus">
-      <Setter Property="Grid.ColumnSpan" Value="3" />
-    </Style>
-    <Style Selector=":is(UserControl).cam-touch.narrow Grid#canvasZoomToolbar">
-      <Setter Property="Grid.Row" Value="1" />
-      <Setter Property="Grid.Column" Value="3" />
-      <Setter Property="Grid.ColumnSpan" Value="1" />
-    </Style>
-    <Style Selector=":is(UserControl).cam-touch :is(Button).zoom-button, :is(UserControl).cam-touch TextBlock#CanvasZoomReadout">
+    <!-- The canvas tools take over the command buttons too, so they need no row of their own. -->
+    <Style Selector=":is(UserControl).cam-touch Grid#canvasZoomToolbar">
       <Setter Property="IsVisible" Value="False" />
     </Style>
   </UserControl.Styles>

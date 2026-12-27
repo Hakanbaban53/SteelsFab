@@ -89,9 +89,20 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
 
             DrawingContext context = Frame;
-            using DrawingContext.PushedState transform = context.PushTransform(ViewTransform);
+            Matrix view = ViewTransform;
+            Rect destination = new(rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height);
+            Rect pixels = destination.TransformToAABB(view);
+            // A bitmap drawn at its own size is put on whole pixels, or panning and dragging blur its lines.
+            if (view is { M12: 0, M21: 0 } && Math.Abs(pixels.Width - bitmap.PixelSize.Width) < 1.5 &&
+                Math.Abs(pixels.Height - bitmap.PixelSize.Height) < 1.5)
+            {
+                view = Matrix.Identity;
+                destination = new Rect(Math.Round(pixels.X), Math.Round(pixels.Y), bitmap.PixelSize.Width, bitmap.PixelSize.Height);
+            }
+
+            using DrawingContext.PushedState transform = context.PushTransform(view);
             using DrawingContext.PushedState blend = context.PushOpacity(opacity);
-            context.DrawImage(bitmap, new Rect(rectangle.X, rectangle.Y, rectangle.Width, rectangle.Height));
+            context.DrawImage(bitmap, destination);
         }
 
 

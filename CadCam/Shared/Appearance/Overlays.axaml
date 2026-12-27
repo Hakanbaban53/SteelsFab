@@ -96,6 +96,13 @@
       </ControlTemplate>
     </Setter>
   </Style>
+  <!-- A secondary pill keeps a visible edge: its fill alone hardly differs from the surface behind it. -->
+  <Style Selector="Button.pill /template/ Border#Fill">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeMuted}" />
+  </Style>
+  <Style Selector="Button.pill.primary /template/ Border#Fill">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
   <Style Selector="Button.pill.primary">
     <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
     <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}" />
@@ -136,5 +143,12 @@
   </Style>
   <Style Selector="RadioButton.segment:focus-visible /template/ Border#Segment">
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+
+  <!-- A radio button that sits on a corner of a preview. -->
+  <Style Selector="RadioButton.corner">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
   </Style>
 </Styles>

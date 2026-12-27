@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.TextInput;
 
 namespace SteelsFab.CadCam.Shared.Controls.NumericTextBox
 {
@@ -27,6 +28,7 @@ namespace SteelsFab.CadCam.Shared.Controls.NumericTextBox
         public MarkingCustomTextBox()
         {
             TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
+            TextInputOptions.SetContentType(this, TextInputContentType.Number);
         }
 
         protected override void OnTextInput(TextInputEventArgs e)

@@ -48,18 +48,18 @@
       </DockPanel>
       <StackPanel Grid.Column="1">
         <Grid ColumnDefinitions="*,Auto,*,Auto" FlowDirection="LeftToRight">
-          <TextBox Name="txtSheetWidth" Classes="application-dialog sheet-field"
+          <TextBox TextInputOptions.ContentType="Number" Name="txtSheetWidth" Classes="application-dialog sheet-field"
                    AutomationProperties.AutomationId="txtSheetWidth" AutomationProperties.Name="{DynamicResource CamSheetWidth}"
                    GotFocus="SheetDimension_GotFocus" LostFocus="OnSheetWidthLostFocus" />
           <TextBlock Grid.Column="1" Text="×" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="2,0" />
-          <TextBox Name="txtSheetHeight" Grid.Column="2" Classes="application-dialog sheet-field"
+          <TextBox TextInputOptions.ContentType="Number" Name="txtSheetHeight" Grid.Column="2" Classes="application-dialog sheet-field"
                    AutomationProperties.AutomationId="txtSheetHeight" AutomationProperties.Name="{DynamicResource CamSheetHeight}"
                    GotFocus="SheetDimension_GotFocus" LostFocus="OnSheetHeightLostFocus" />
           <TextBlock Grid.Column="3" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}"
                      Text="{DynamicResource CamPanelUnit}" />
         </Grid>
         <DockPanel Margin="0,3,0,0">
-          <TextBox Name="txtRepeatCount" DockPanel.Dock="Right" Width="42" Classes="application-dialog sheet-field" Text="3"
+          <TextBox TextInputOptions.ContentType="Number" Name="txtRepeatCount" DockPanel.Dock="Right" Width="42" Classes="application-dialog sheet-field" Text="3"
                    AutomationProperties.AutomationId="txtRepeatCount" AutomationProperties.Name="{DynamicResource CamSheetCopies}" />
           <Label Target="{Binding #txtRepeatCount}" Padding="0,0,3,0" VerticalAlignment="Center"
                  Foreground="{DynamicResource ThemeText}">

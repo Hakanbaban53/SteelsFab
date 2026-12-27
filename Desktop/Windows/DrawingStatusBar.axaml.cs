@@ -9,8 +9,9 @@ namespace SteelsFab.Desktop.Windows
     internal partial class DrawingStatusBar : UserControl
     {
         private const double SingleRowHeight = 34;
-        private bool commandCanCancel;
         private Action? repeatAction;
+        private string? repeatLabel;
+        internal event Action? CommandsChanged;
         internal event EventHandler? CancelRequested;
         internal event EventHandler? SnapToggleRequested;
         internal event EventHandler? OrthogonalToggleRequested;
@@ -23,8 +24,18 @@ namespace SteelsFab.Desktop.Windows
 
         private void RepeatCommand_Click(object? sender, RoutedEventArgs e)
         {
+            Repeat();
+        }
+
+        internal void Repeat()
+        {
             repeatAction?.Invoke();
         }
+
+        /// <summary>The label of the command that can be repeated, or null when none can.</summary>
+        internal string? RepeatLabel => repeatAction == null ? null : repeatLabel ?? string.Empty;
+
+        internal bool CanCancel { get; private set; }
 
         public DrawingStatusBar()
         {
@@ -74,7 +85,7 @@ namespace SteelsFab.Desktop.Windows
             Classes.Set("compact", compact);
             Classes.Set("narrow", narrow);
             UpdateRowHeight();
-            btnCancelCommand.IsVisible = commandCanCancel;
+            btnCancelCommand.IsVisible = CanCancel;
         }
 
         /// <summary>Leaves only the messages and command buttons, for CAM on touch screens.</summary>
@@ -91,21 +102,23 @@ namespace SteelsFab.Desktop.Windows
 
         internal void SetCommandCancellation(bool canCancel)
         {
-            commandCanCancel = canCancel;
+            CanCancel = canCancel;
             btnCancelCommand.IsVisible = canCancel;
+            CommandsChanged?.Invoke();
         }
 
         internal void SetRepeatAction(string label, Action action)
         {
             repeatAction = action;
             btnRepeatCommand.IsVisible = action != null;
-            if (action == null || string.IsNullOrWhiteSpace(label))
+            if (action != null && !string.IsNullOrWhiteSpace(label))
             {
-                return;
+                repeatLabel = label;
+                ToolTip.SetTip(btnRepeatCommand, label);
+                AutomationProperties.SetName(btnRepeatCommand, label);
             }
 
-            ToolTip.SetTip(btnRepeatCommand, label);
-            AutomationProperties.SetName(btnRepeatCommand, label);
+            CommandsChanged?.Invoke();
         }
 
         internal void SetInteractionModes(bool snapEnabled, bool orthogonalEnabled, bool trackingEnabled)
