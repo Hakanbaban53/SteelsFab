@@ -182,14 +182,14 @@ jobs:
         run: sdkmanager "platform-tools" "build-tools;35.0.0"
       - name: Install Android workload
         run: dotnet workload install android
-      - name: Build Android ARM64 APK
+      - name: Build SteelsFab Android app with integrated simulator
         shell: bash
         run: |
           set -euo pipefail
-          dotnet publish Simulator/Android/SteelsFab.Simulator.Android.csproj \
+          dotnet publish Desktop/Android/SteelsFab.Desktop.Android.csproj \
             -c Release -f net11.0-android -r android-arm64 --self-contained \
             -p:Version="$VERSION" -p:AndroidPackageFormats=apk -warnaserror
-          apk=$(find Simulator/Android/bin/Release -type f -name '*-Signed.apk' | head -n 1)
+          apk=$(find Desktop/Android/bin/Release -type f -name '*-Signed.apk' | head -n 1)
           [[ -n "$apk" && -f "$apk" ]]
           mkdir -p release
           cp "$apk" "release/SteelsFab-$VERSION-android-arm64-unsigned.apk"

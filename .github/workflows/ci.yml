@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   android:
-    name: Build Android ARM64
+    name: Build Android ARM64 apps
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -35,7 +35,9 @@ jobs:
         run: |
           sdkmanager "platform-tools" "build-tools;35.0.0"
           dotnet workload install android
-      - name: Build APK
+      - name: Build SteelsFab app with integrated simulator
+        run: dotnet publish Desktop/Android/SteelsFab.Desktop.Android.csproj -c Release -f net11.0-android -r android-arm64 --self-contained -p:AndroidPackageFormats=apk -warnaserror
+      - name: Build standalone simulator APK
         run: dotnet publish Simulator/Android/SteelsFab.Simulator.Android.csproj -c Release -f net11.0-android -r android-arm64 --self-contained -p:AndroidPackageFormats=apk -warnaserror
 
   build-and-test:

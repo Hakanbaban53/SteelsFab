@@ -24,7 +24,7 @@ Pipe'ta **2D pattern** görünümündeki seçili açınımı CAD'e kopyalayabili
 - **AJAN G-code (.CAM veya .NC)**, AJAN'ın M7/M8 kesim ve M9/M10 markalama sınırlarını kullanır. `.NC` dosyası ESSI de içerebilir. Uygulama biçimi içerikten ayırır. `.CCM` CAM çalışma verisidir.
 - CAD, desteklenen programın ilerlemeli hareketlerini düzenlenebilir XY yol olarak açar. Bu yol takım payını ve giriş/çıkış hareketlerini içerebilir. Nominal parçayı CAD çiziminde ve yerleşimi NEST projesinde saklayın.
 - Bağımsız simülatör, seçiciden veya komut satırından `.mpg`, `.nc`, `.cam` ve `.gcode` açar. G-code önizlemesindeki süre, simülatörün hareket hızlarına göre hesaplanır.
-- Android simülatörü bu programları sistem paylaşım menüsünden alabilir. Yüklü programın **Paylaş** düğmesi dosyayı Android Share sheet üzerinden MIME türü ve salt-okunur `FileProvider` URI'siyle gönderir.
+- Bağımsız Android simülatörü bu programları sistem paylaşım menüsünden alabilir. Yüklü programın **Paylaş** düğmesi dosyayı Android Share sheet üzerinden MIME türü ve salt-okunur `FileProvider` URI'siyle gönderir.
 
 ## ARM64
 
@@ -49,9 +49,9 @@ ARM64 çalıştırıcılarında açılış kontrolü yayımlanan ARM64 uygulamas
 
 `.github/workflows/release.yml` iş akışı elle çalıştırıldığında (**Actions > Release Desktop > Run workflow**)
 Windows x64/ARM64, Linux x64/ARM64 ve macOS x64/ARM64 masaüstü paketlerini üretir.
-Android için yalnızca yeni nesil ARM64 APK hedefi çalışır.
+Android için yalnızca yeni nesil ARM64 APK hedefi çalışır. Release APK'sı CAD/CAM uygulamasını ve uygulama içinde açılan kesim simülatörünü içerir.
 Windows’ta Inno Setup ile `.exe` ve WiX Toolset ile `.msi`, Linux’ta `.deb`, `.rpm`
-ve Arch Linux `.pkg.tar.zst`, macOS’ta `.pkg` ve Android’de imzalı `.apk` üretilir.
+ve Arch Linux `.pkg.tar.zst`, macOS’ta `.pkg` ve entegre simülatörlü Android uygulaması için imzalı `.apk` üretilir.
 İş akışı önce çözümü ve testleri çalıştırır, sonra paketleri taslak GitHub sürümüne yükler.
 Her hedef için SHA-256 bilgisi oluşturulur ve `updater.json` içinde birleştirilir.
 Payload ve metadata RSA-SHA256 ile imzalanır. Bunun için GitHub’daki `release` ortamında (yalnızca `main` dalına açık) secret olarak
