@@ -1313,28 +1313,13 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
+        /// <summary>Holds the second point level with or straight above the first, whichever is nearer.</summary>
         public static UnitPoint GetAngleSnapPoints(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint) % 360.0;
-            double length = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
-            double snappedAngle = num;
-            if (num is (> 0.0 and <= 45.0) or (>= 315.0 and <= 360.0))
-            {
-                snappedAngle = 0.0;
-            }
-            else if (num is >= 45.0 and <= 135.0)
-            {
-                snappedAngle = 90.0;
-            }
-            else if (num is >= 135.0 and <= 225.0)
-            {
-                snappedAngle = 180.0;
-            }
-            else if (num is >= 225.0 and <= 315.0)
-            {
-                snappedAngle = 270.0;
-            }
-            return HitUtil.LineEndpointFloating(firstUnitPoint, ConversionHelper.DegressToRadians(snappedAngle), length, roundToWhole: false);
+            // Projected rather than swung round, so a point on the grid gives a length on the grid.
+            return Math.Abs(secondUnitPoint.XWhole - firstUnitPoint.XWhole) >= Math.Abs(secondUnitPoint.YWhole - firstUnitPoint.YWhole)
+                ? new UnitPoint(secondUnitPoint.XWhole, firstUnitPoint.YWhole)
+                : new UnitPoint(firstUnitPoint.XWhole, secondUnitPoint.YWhole);
         }
 
         public static UnitPoint GetAngleSnapPointsAtInterval(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double angleInterval)

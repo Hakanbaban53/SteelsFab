@@ -239,6 +239,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 if (CurrentCanvas is CadCanvas cadCanvas)
                 {
+                    DrawGuides(renderTarget, cadCanvas);
                     cadCanvas.DrawSnapPoints(point => Display.DrawSnapPoint(renderTarget, point));
                 }
                 if (CurrentCanvas is not CadCanvas wPFCadCanvas)
@@ -309,6 +310,45 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
                 context.DrawText(text, new Point(label.X + 6, label.Y + 2));
+            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+        }
+
+        /// <summary>Thin lines showing what the pointer lines up with, and the distances between shapes.</summary>
+        private void DrawGuides(CanvasRenderTarget target, CadCanvas canvas)
+        {
+            List<GuideLineSegment> lines = [.. canvas.Guides];
+            // With a selection, hovering another shape measures the room between them.
+            if (canvas.CurrentCommand is SelectCommand or NoneCommand && canvas.DataModel.SelectedCount is > 0 and < 100 &&
+                canvas.DataModel.MouseHoverObjects.FirstOrDefault(shape => !canvas.DataModel.SelectedObjects.Contains(shape)) is { } hovered)
+            {
+                lines.AddRange(AlignmentGuides.Distances(RectangleHelper.GetBoundingRectangle([.. canvas.DataModel.SelectedObjects]),
+                    hovered.GetBoundingRectWOThreshold()));
+            }
+            if (lines.Count == 0)
+            {
+                return;
+            }
+
+            Avalonia.Matrix view = target.ViewTransform;
+            Avalonia.Media.SolidColorBrush brush = new(Color.FromRgb(242, 72, 120));
+            Pen pen = new(brush, 1);
+            target.DrawAvaloniaLayer(new Avalonia.Rect(0, 0, CanvasD2D.Bounds.Width, CanvasD2D.Bounds.Height), context =>
+            {
+                foreach (GuideLineSegment line in lines)
+                {
+                    Point from = new Point(line.From.X, -line.From.Y).Transform(view);
+                    Point to = new Point(line.To.X, -line.To.Y).Transform(view);
+                    context.DrawLine(pen, from, to);
+                    if (line.Distance is { } distance)
+                    {
+                        FormattedText text = new(Math.Round(distance, 2).ToString(canvas.CurrentUICulture), canvas.CurrentUICulture,
+                            FlowDirection.LeftToRight, Typeface.Default, 11, Brushes.White);
+                        Avalonia.Rect label = new(((from.X + to.X - text.Width) / 2) - 4, ((from.Y + to.Y - text.Height) / 2) - 1,
+                            text.Width + 8, text.Height + 2);
+                        context.DrawRectangle(brush, null, label, 3, 3);
+                        context.DrawText(text, new Point(label.X + 4, label.Y + 1));
+                    }
+                }
             }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
         }
 
