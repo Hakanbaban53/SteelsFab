@@ -5998,31 +5998,31 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>3D</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCommands" xml:space="preserve">
-    <value>G?pparancsok</value>
+    <value>Gépparancsok</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
     <value>Befejezve</value>
   </data>
   <data name="Wpf.standalonesimulation.SimContours" xml:space="preserve">
-    <value>Kont?rok</value>
+    <value>Kontúrok</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCurrent" xml:space="preserve">
-    <value>Aktu?lis</value>
+    <value>Aktuális</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCut" xml:space="preserve">
-    <value>V?g?s</value>
+    <value>Vágás</value>
   </data>
   <data name="Wpf.standalonesimulation.SimFit" xml:space="preserve">
-    <value>Igaz?t?s</value>
+    <value>Igazítás</value>
   </data>
   <data name="Wpf.standalonesimulation.SimHideInspector" xml:space="preserve">
-    <value>Panel elrejt?se</value>
+    <value>Panel elrejtése</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInchesPerMinute" xml:space="preserve">
-    <value>h?velyk/perc</value>
+    <value>hüvelyk/perc</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInspector" xml:space="preserve">
-    <value>Eszk?z?k</value>
+    <value>Eszközök</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLineCount" xml:space="preserve">
     <value>{0} sor</value>
@@ -6031,7 +6031,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>Sorok</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMarking" xml:space="preserve">
-    <value>Jel?l?s</value>
+    <value>Jelölés</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMaterial" xml:space="preserve">
     <value>Anyag</value>
@@ -6040,43 +6040,43 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>mm/perc</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOpenCut" xml:space="preserve">
-    <value>Nyitott v?g?s</value>
+    <value>Nyitott vágás</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOrbitView" xml:space="preserve">
-    <value>3D-n?zet</value>
+    <value>3D-nézet</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPaused" xml:space="preserve">
-    <value>Sz?neteltetve</value>
+    <value>Szüneteltetve</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>Lej?tsz?s folyamatban</value>
+    <value>Lejátszás folyamatban</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>Eltelt szimul?ci?s id?</value>
+    <value>Eltelt szimulációs idő</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
-    <value>Sebess?g</value>
+    <value>Sebesség</value>
   </data>
   <data name="Wpf.standalonesimulation.SimReady" xml:space="preserve">
-    <value>K?sz</value>
+    <value>Kész</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSettings" xml:space="preserve">
-    <value>Be?ll?t?sok</value>
+    <value>Beállítások</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSheet" xml:space="preserve">
     <value>Lemez</value>
   </data>
   <data name="Wpf.standalonesimulation.SimThickness" xml:space="preserve">
-    <value>Vastags?g</value>
+    <value>Vastagság</value>
   </data>
   <data name="Wpf.standalonesimulation.SimToolpath" xml:space="preserve">
-    <value>Szersz?mp?lya</value>
+    <value>Szerszámpálya</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTopView" xml:space="preserve">
-    <value>Fel?ln?zet</value>
+    <value>Felülnézet</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
-    <value>?thalad?s</value>
+    <value>Áthaladás</value>
   </data>
   <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
     <value>Megosztás</value>

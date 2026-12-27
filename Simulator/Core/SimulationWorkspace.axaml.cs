@@ -72,6 +72,7 @@ namespace SteelsFab.Simulator.Core
             }
 
             Header.ShareJob.IsEnabled = false;
+            Header.JobError.IsVisible = false;
             try
             {
                 await shareDocument(Document.Name, Document.Contents).ConfigureAwait(true);
@@ -118,7 +119,7 @@ namespace SteelsFab.Simulator.Core
             PlaybackControls.DrawerHandle.IsVisible = belowViewport && PlaybackControls.IsVisible;
             PlaybackControls.Classes.Set("short", shortWorkspace);
             PlaybackControls.SetLayout(IsCompact);
-            Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, IsCompact ? 12 : ViewportGizmos.CubeSize, 13);
+            Viewport.SetLegendInset(IsCompact ? 12 : ViewportGizmos.CubeSize);
             Header.SetLayout(shortWorkspace);
             object? panelLabel = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
             ToolTip.SetTip(PlaybackControls.PanelToggle, panelLabel);

@@ -776,7 +776,8 @@ namespace SteelsFab.Desktop.Windows
 
                 return;
             }
-            if (!workspace.IsEnabled)
+            // The pipe editors handle their own keys; the hidden drawing must not take Escape from them.
+            if (!workspace.IsEnabled || IsPipeWorkspaceSelected)
             {
                 return;
             }
@@ -810,10 +811,6 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
             if (sideTools?.LeftCamAngle.IsKeyboardFocusWithin == true || topTools?.txtMicroJointLenght.IsKeyboardFocusWithin == true)
-            {
-                return;
-            }
-            if (IsPipeWorkspaceSelected)
             {
                 return;
             }

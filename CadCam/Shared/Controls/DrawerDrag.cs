@@ -12,11 +12,14 @@ namespace SteelsFab.CadCam.Shared.Controls
     /// </summary>
     internal sealed class DrawerDrag
     {
+        private const double Tap = 8;
         private readonly Func<double> height;
         private readonly Action<double> resize;
         private readonly Func<double[]> stops;
         private readonly Action<double> settle;
         private (double Pointer, double Height)? drag;
+        private double travel; // How far up the pointer is from where it was pressed.
+        private bool dragged;
 
         /// <param name="handle">The control that starts the drag.</param>
         /// <param name="height">The current height of the drawer.</param>
@@ -43,6 +46,7 @@ namespace SteelsFab.CadCam.Shared.Controls
             }
 
             drag = (e.GetPosition(root).Y, height());
+            (travel, dragged) = (0, false);
             e.Pointer.Capture(handle);
             e.Handled = true;
         }
@@ -56,7 +60,9 @@ namespace SteelsFab.CadCam.Shared.Controls
 
             double[] heights = stops();
             double pointer = e.GetPosition(TopLevel.GetTopLevel(sender as Visual)).Y;
-            resize(Math.Clamp(start.Height + start.Pointer - pointer, heights[0], heights[^1]));
+            travel = start.Pointer - pointer;
+            dragged |= Math.Abs(travel) >= Tap;
+            resize(Math.Clamp(start.Height + travel, heights[0], heights[^1]));
         }
 
         private void Finish()
@@ -67,12 +73,13 @@ namespace SteelsFab.CadCam.Shared.Controls
             }
 
             drag = null;
-            const double tap = 8, slack = 40;
+            const double slack = 40;
             double current = height();
             double[] heights = stops();
-            settle(Math.Abs(current - start.Height) < tap ? (start.Height > heights[0] ? heights[0] : heights[1])
-                : current > start.Height ? heights.First(stop => stop >= current - slack)
-                : heights.Last(stop => stop <= current + slack));
+            // The pointer decides what was meant: the height does not change when an open drawer is pushed further open.
+            settle(!dragged ? (start.Height > heights[0] ? heights[0] : heights[1])
+                : travel > 0 ? heights.First(stop => stop >= Math.Max(current - slack, Math.Min(start.Height, heights[^1])))
+                : heights.Last(stop => stop <= Math.Min(current + slack, start.Height)));
         }
     }
 }

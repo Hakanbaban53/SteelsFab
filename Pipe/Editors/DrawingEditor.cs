@@ -337,22 +337,33 @@ namespace SteelsFab.Pipe.Editors
             }
         }
 
+        // Points at the first branch that the vessel cannot take, and at the input that is wrong when a single one is.
         private void PointAtMisfit(double[] values, string error)
         {
             VesselRadialPipes[] branches = [.. radialPipeList.Cast<VesselRadialPipes>()];
-            int wide = Array.FindIndex(branches, branch => branch.B > values[1]);
-            int index = wide >= 0 ? wide : Array.FindIndex(branches, branch => !new RadialVesselCut(values[1] * .5, branch).Fits(values[2]));
-            if (index < 0 || index >= branchRows.Count)
+            for (int index = 0; index < Math.Min(branches.Length, branchRows.Count); index++)
             {
-                return;
-            }
+                VesselRadialPipes branch = branches[index];
+                // The inputs of a branch card are the diameter, extension, position, rotation and angle.
+                int field = branch.B < 0.001 || branch.B > values[1] ? 0
+                    : branch.C <= 0 ? 1
+                    : branch.D < 0 || branch.D > values[2] ? 2
+                    : branch.Ang is < 0 or >= 180 ? 4
+                    : -1;
+                if (field < 0 && new RadialVesselCut(values[1] * .5, branch).Fits(values[2]))
+                {
+                    continue;
+                }
 
-            branchRows[index].Card.IsExpanded = true;
-            feedback.Text = $"{PipeDrawing.PartName(secim, index + 1)}: {(wide >= 0 ? PipeText("BranchTooWide") : error.Trim())}";
-            if (wide >= 0)
-            {
-                // The diameter is the first input of a branch card.
-                PipeEditorLayout.MarkInvalid(AllInputs, branchRows[index].Inputs[0]);
+                branchRows[index].Card.IsExpanded = true;
+                feedback.Text = $"{PipeDrawing.PartName(secim, index + 1)}: " +
+                    (branch.B > values[1] ? PipeText("BranchTooWide") : error.Trim());
+                if (field >= 0)
+                {
+                    PipeEditorLayout.MarkInvalid(AllInputs, branchRows[index].Inputs[field]);
+                }
+
+                return;
             }
         }
 
@@ -415,8 +426,9 @@ namespace SteelsFab.Pipe.Editors
                 RebuildBranches(FirstExpanded(radialPipeList.Count));
             }
 
+            // Dimensions that do not calculate still open, with the editor pointing at them.
             recalculation.Run();
-            return !development.IsOutdated;
+            return true;
         }
 
         private static VesselRadialPipes CloneBranch(VesselRadialPipes branch)
