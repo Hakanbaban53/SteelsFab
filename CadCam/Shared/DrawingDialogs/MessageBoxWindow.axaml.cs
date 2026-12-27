@@ -31,6 +31,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             message.Finished += Close;
         }
 
+        internal void SetChoiceLabels(string primary, string secondary)
+        {
+            message.SetChoiceLabels(primary, secondary);
+        }
+
         protected override void OnOpened(EventArgs e)
         {
             base.OnOpened(e);

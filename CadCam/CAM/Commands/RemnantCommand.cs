@@ -5,6 +5,7 @@ using SteelsFab.CadCam.CAM.Remnants;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -190,14 +191,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             RemnantTool? remnantTool = RemnantHelper.FindRemnantAt(canvas, point);
             if (remnantTool != null)
             {
-                canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                canvas.DeleteRemnant(remnantTool, captureUndo: true);
-                LeadPoint? leadPoint = canvas.ToolPath.FindLeadPoint(remnantTool);
-                if (leadPoint != null)
+                KeepToolPathCurrent(canvas, () =>
                 {
-                    _ = canvas.ToolPath.Remove(leadPoint);
-                }
-                canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                    canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                    canvas.DeleteRemnant(remnantTool, captureUndo: true);
+                    LeadPoint? leadPoint = canvas.ToolPath.FindLeadPoint(remnantTool);
+                    if (leadPoint != null)
+                    {
+                        _ = canvas.ToolPath.Remove(leadPoint);
+                    }
+                    canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                });
                 canvas.CalculateRemnantSheetArea();
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 canvas.DoInvalidate();
@@ -229,9 +233,25 @@ namespace SteelsFab.CadCam.CAM.Commands
                 });
             }
             sheetCanvas.ToolPath = sheet.ToolPath;
-            RemoveCanvasRemnants();
-            sheet.DeleteAllRemnant();
-            mainCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
+            KeepToolPathCurrent(mainCanvas, () =>
+            {
+                RemoveCanvasRemnants();
+                sheet.DeleteAllRemnant();
+                mainCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
+            });
+        }
+
+        /// <summary>
+        /// A remnant takes its own cut with it, and one drawn by hand has none yet, so a current toolpath stays current.
+        /// </summary>
+        private static void KeepToolPathCurrent(CamCanvas canvas, Action change)
+        {
+            bool current = canvas.IsToolPathCurrent;
+            change();
+            if (current)
+            {
+                canvas.MarkToolPathCurrent();
+            }
         }
 
         private void RemoveCanvasRemnants()
@@ -488,13 +508,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 camCanvas.DoInvalidate();
                 return;
             }
-            camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            RemoveCanvasRemnants();
-            remnants.ForEach(remnant =>
+            KeepToolPathCurrent(camCanvas, () =>
             {
-                camCanvas.AddRemnant(remnant, captureUndo: true);
+                camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                RemoveCanvasRemnants();
+                remnants.ForEach(remnant => camCanvas.AddRemnant(remnant, captureUndo: true));
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
-            camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             camCanvas.RemnantShape = null;
             camCanvas.ClearSnapPoint();
             camCanvas.CalculateRemnantSheetArea();

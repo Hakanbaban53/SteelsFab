@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
+using SteelsFab.Localization;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -93,7 +95,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return;
             }
 
-            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IPartInfo.Exclude) or nameof(IPartInfo.RemainingParts))
+            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IPartInfo.Exclude) or nameof(IPartInfo.RemainingParts)
+                    or nameof(IPartInfo.NestedParts) or nameof(IPartInfo.TotalParts))
             {
                 UpdateCardButtons();
             }
@@ -110,16 +113,28 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             bool single = part is SinglePartInfo;
             btnEdit.IsVisible = single;
             btnDelete.IsVisible = !single;
-            PartQuantities.Opacity = single ? 1 : 0;
-            btnPlace.Classes.Set("excluded", part?.Exclude == true);
-            btnPlace.IsEnabled = part != null && !part.Exclude && (!single || part.RemainingParts > 0);
+            btnPlace.IsVisible = part is { Exclude: false } && (!single || part.RemainingParts > 0);
+            bool done = single && part is { Exclude: false, RemainingParts: <= 0 };
+            PartPlacementStatus.IsVisible = single;
+            PartPlacementStatus.Classes.Set("done", done);
+            PartPlacementStatus.Text = part switch
+            {
+                { Exclude: true } => LocalizedText.Get("Wpf.mainwindow.CamPartExcluded"),
+                { } placed => (done ? "✓ " : string.Empty) + string.Format(CultureInfo.CurrentCulture,
+                    LocalizedText.GetRequired("Cam.PlacedCount"), placed.NestedParts, placed.TotalParts),
+                null => string.Empty
+            };
         }
 
         internal void RefreshPreview()
         {
             if (PartSizeCaption != null)
             {
-                PartSizeCaption.Text = Shared.Converters.PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
+                _ = this.TryFindResource("CamPanelUnit", out object? unit);
+                PartSizeCaption.Text = GenericPartInfo?.Part is CAMShapeTool { CAMShapeParam.ClosedShapeOuterLayer: not null } shape
+                    && shape.GetBoundingRectWOThreshold() is var bounds
+                    ? string.Create(CultureInfo.CurrentUICulture.NumberFormat, $"{Math.Round(bounds.Width, 2)} × {Math.Round(bounds.Height, 2)} {unit}")
+                    : string.Empty;
             }
 
             List<IDrawObject>? shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;

@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         private ScreenPaths? screenPaths;
 
-        internal void DrawScreen(CanvasRenderTarget target, DisplayColors colors, float strokeWidth, double leadThickness)
+        internal void DrawScreen(CanvasRenderTarget target, DisplayColors colors, float strokeWidth, double leadThickness, bool showRapidMoves)
         {
             screenPaths ??= new ScreenPaths(this);
             float leadWidth = leadThickness > 0 ? (float)leadThickness * strokeWidth : strokeWidth;
@@ -113,7 +113,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 Draw(context, screenPaths.ZeroHoles, colors.GetBrush(colors.ZeroPiercingHoleColor), null);
                 Draw(context, screenPaths.Holes, colors.GetBrush(colors.PiercingHoleColor), null);
                 Draw(context, screenPaths.BevelHoles, colors.GetBrush(colors.BevelPiercingHoleColor), null);
-                DrawStrokes(context, screenPaths.Travel, colors.ToolPathColor, strokeWidth);
+                if (showRapidMoves)
+                {
+                    DrawStrokes(context, screenPaths.Travel, colors.ToolPathColor, strokeWidth);
+                }
+
                 DrawStrokes(context, screenPaths.LeadIn, colors.LeadInColor, leadWidth);
                 DrawStrokes(context, screenPaths.LeadOut, colors.LeadOutColor, leadWidth);
             }

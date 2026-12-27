@@ -2,9 +2,14 @@
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icons="using:SteelsFab.Appearance">
   <UserControl.Styles>
-    <Style Selector=":is(UserControl).touch Button.application-dialog">
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Button.pill">
+      <Setter Property="MinWidth" Value="96" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Margin" Value="4" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Button.pill">
       <Setter Property="MinHeight" Value="44" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
   </UserControl.Styles>
   <Grid RowDefinitions="*,Auto,Auto" ColumnDefinitions="Auto,*">
@@ -25,12 +30,9 @@
     </CheckBox>
     <WrapPanel Grid.Row="2" Grid.ColumnSpan="2"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="5">
-      <Button Name="btnYes" Classes="application-dialog" Margin="5" MinWidth="70"
-              IsDefault="True" Click="ChooseResult_Click" />
-      <Button Name="btnNo" Classes="application-dialog" Margin="5" MinWidth="70"
-              IsVisible="False" Click="ChooseResult_Click" />
-      <Button Name="btnCancel" Classes="application-dialog" Margin="5" MinWidth="70"
-              IsVisible="False" Click="ChooseResult_Click" />
+      <Button Name="btnCancel" Classes="pill" IsVisible="False" Click="ChooseResult_Click" />
+      <Button Name="btnNo" Classes="pill" IsVisible="False" Click="ChooseResult_Click" />
+      <Button Name="btnYes" Classes="pill primary" IsDefault="True" Click="ChooseResult_Click" />
     </WrapPanel>
   </Grid>
 </UserControl>

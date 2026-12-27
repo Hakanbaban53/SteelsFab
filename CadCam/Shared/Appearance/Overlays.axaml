@@ -16,6 +16,7 @@
     <StreamGeometry x:Key="IconSend">M 3,11 L 21,3 14,21 11,13.500 Z</StreamGeometry>
     <StreamGeometry x:Key="IconExpand">M 6,9 L 12,15 18,9 16.600,7.600 12,12.200 7.400,7.600 Z</StreamGeometry>
     <StreamGeometry x:Key="IconCollapse">M 6,15 L 12,9 18,15 16.600,16.400 12,11.800 7.400,16.400 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconMore">M 4,10 H 8 V 14 H 4 Z M 10,10 H 14 V 14 H 10 Z M 16,10 H 20 V 14 H 16 Z</StreamGeometry>
   </Styles.Resources>
 
   <Style Selector="PathIcon">

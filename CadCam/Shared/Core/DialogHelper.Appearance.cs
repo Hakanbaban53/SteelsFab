@@ -44,11 +44,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal static CommonEnums.MessageBoxResult ShowMessage(Window? owner, string? text, string? title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
-            CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false)
+            CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false,
+            (string Yes, string No)? choices = null)
         {
             if (!Dispatcher.UIThread.CheckAccess())
             {
-                return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel));
+                return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel, choices));
             }
 
             if (PresentInline is { } present)
@@ -66,6 +67,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             MessageBoxWindow dialog = CreateMessage(text, title, buttons, icon, noIsCancel);
+            if (choices is { } labels)
+            {
+                dialog.SetChoiceLabels(labels.Yes, labels.No);
+            }
             ShowAvaloniaDialog(owner, dialog);
             return dialog.Outcome;
         }

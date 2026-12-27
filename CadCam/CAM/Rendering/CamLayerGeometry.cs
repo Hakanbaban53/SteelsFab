@@ -104,8 +104,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 canvasRenderTarget.DrawAvaloniaLayer(CanvasObjectDrawing.Record(drawObjects, colors.GetBrush(colors.DrawingColor), strokeWidth), strokeWidth);
             }
 
+            Configuration preferences = Configuration.GetConfiguration();
             canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(canvasRenderTarget, colors, strokeWidth,
-                Configuration.GetConfiguration().LeadInOutThickness);
+                preferences.LeadInOutThickness, preferences.ShowRapidMoves);
 
             DrawingGroup annotations = new();
             using (DrawingContext context = annotations.Open())

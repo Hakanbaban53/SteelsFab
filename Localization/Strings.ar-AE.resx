@@ -4446,23 +4446,11 @@ English to Arabic translation
   <data name="Wpf.mainwindow.CamDeleteSheetIndex" xml:space="preserve">
     <value>اللوح {0}</value>
   </data>
-  <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
-    <value>إخفاء اللوحة</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPanelShow" xml:space="preserve">
-    <value>إظهار اللوحة</value>
-  </data>
   <data name="Wpf.mainwindow.CamPartExcluded" xml:space="preserve">
     <value>مستبعد</value>
   </data>
   <data name="Wpf.mainwindow.CamPartPlace" xml:space="preserve">
     <value>وضع القطعة</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartPlaced" xml:space="preserve">
-    <value>تم وضعه</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartRemaining" xml:space="preserve">
-    <value>المتبقي</value>
   </data>
   <data name="Wpf.mainwindow.CamPartSpacingInvalid" xml:space="preserve">
     <value>أدخل مسافة صالحة</value>
@@ -7527,9 +7515,6 @@ English to Arabic translation
   <data name="Program.SimulatorUnavailable" xml:space="preserve">
     <value>تعذر العثور على المحاكي أو ملف الإخراج المحدد.</value>
   </data>
-  <data name="Program.Export" xml:space="preserve">
-    <value>تصدير G-code…</value>
-  </data>
   <data name="DxfImport.InvalidUnits" xml:space="preserve">
     <value>يحتوي ملف DXF على قيمة غير صالحة للحقل ‎$INSUNITS‎. تحقق من وحدات الرسم في التطبيق المصدر ثم صدّره مجددًا.</value>
   </data>
@@ -7682,4 +7667,100 @@ English to Arabic translation
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>تعذر تنزيل التحديث</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>تعذر تشغيل المثبّت</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  الأنابيب  ·  المحاكاة</value></data>
+  <data name="Cam.Export" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="Cam.ExportOptions" xml:space="preserve">
+    <value>صيغة التصدير</value>
+  </data>
+  <data name="Cam.ExportRemembered" xml:space="preserve">
+    <value>يُحفظ اختيارك ولن يسألك الزر مرة أخرى.</value>
+  </data>
+  <data name="Cam.ExportEssi" xml:space="preserve">
+    <value>ESSI (.MPG)</value>
+  </data>
+  <data name="Cam.ExportMachineProgram" xml:space="preserve">
+    <value>برنامج الماكينة</value>
+  </data>
+  <data name="Cam.ExportEssiPdf" xml:space="preserve">
+    <value>ESSI + تقرير PDF</value>
+  </data>
+  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
+    <value>البرنامج والتقرير معًا</value>
+  </data>
+  <data name="Cam.ExportAjanNc" xml:space="preserve">
+    <value>AJAN G-code (.NC)</value>
+  </data>
+  <data name="Cam.ExportAjanCam" xml:space="preserve">
+    <value>AJAN G-code (.CAM)</value>
+  </data>
+  <data name="Cam.ExportTorchCommands" xml:space="preserve">
+    <value>مع أوامر الشعلة</value>
+  </data>
+  <data name="Cam.ExportPreview" xml:space="preserve">
+    <value>معاينة XY ‏(.gcode)</value>
+  </data>
+  <data name="Cam.ExportPreviewWarning" xml:space="preserve">
+    <value>بدون أوامر الشعلة؛ لا ترسلها إلى الماكينة</value>
+  </data>
+  <data name="Cam.ExportPdf" xml:space="preserve">
+    <value>تقرير PDF</value>
+  </data>
+  <data name="Cam.ExportExcel" xml:space="preserve">
+    <value>تقرير Excel</value>
+  </data>
+  <data name="Cam.ExportDxf" xml:space="preserve">
+    <value>رسم DXF</value>
+  </data>
+  <data name="Cam.ExportLxd" xml:space="preserve">
+    <value>LXD (.LXD)</value>
+  </data>
+  <data name="Cam.ExportFolder" xml:space="preserve">
+    <value>المجلد</value>
+  </data>
+  <data name="Cam.ExportFolderChange" xml:space="preserve">
+    <value>تغيير</value>
+  </data>
+  <data name="Cam.Utilization" xml:space="preserve">
+    <value>الاستغلال</value>
+  </data>
+  <data name="Cam.Piercings" xml:space="preserve">
+    <value>مرات الثقب</value>
+  </data>
+  <data name="Cam.CutLength" xml:space="preserve">
+    <value>طول القطع</value>
+  </data>
+  <data name="Cam.PlacedCount" xml:space="preserve">
+    <value>تم وضع {0} / {1}</value>
+  </data>
+  <data name="Cam.ShowRapidMoves" xml:space="preserve">
+    <value>إظهار الحركات السريعة</value>
+  </data>
+  <data name="Cam.SheetPosition" xml:space="preserve">
+    <value>اللوح {0} / {1}</value>
+  </data>
+  <data name="Cam.SelectionCount" xml:space="preserve">
+    <value>القطع المحددة: {0}</value>
+  </data>
+  <data name="Cam.NoCopiesLeft" xml:space="preserve">
+    <value>لم يتبق ما يُنسخ</value>
+  </data>
+  <data name="Cam.SelectFirstHint" xml:space="preserve">
+    <value>حدد قطعة أولًا لاستخدام الأدوات الباهتة</value>
+  </data>
+  <data name="Messages.NO_COPIES_LEFT" xml:space="preserve">
+    <value>تم وضع كل الكمية من هذه القطعة. عدّل القطعة لزيادة الكمية.</value>
+  </data>
+  <data name="Cam.Exported" xml:space="preserve">
+    <value>تم التصدير</value>
+  </data>
+  <data name="Cam.Simulate" xml:space="preserve">
+    <value>محاكاة</value>
+  </data>
+  <data name="Cam.SheetsSkipped" xml:space="preserve">
+    <value>تم تخطي {0} من الألواح بدون مسار قطع.</value>
+  </data>
+  <data name="Cam.ToolPath" xml:space="preserve">
+    <value>مسار القطع</value>
+  </data>
 </root>

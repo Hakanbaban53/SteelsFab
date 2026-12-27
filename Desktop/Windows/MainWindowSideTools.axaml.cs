@@ -18,6 +18,7 @@ namespace SteelsFab.Desktop.Windows
         private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
         private CommandToolButton? selectedCommand;
         private bool phone;
+        private bool camBar;
         private bool desktop = true;
         private bool desktopCompact;
         private bool? tabletCompact;
@@ -29,7 +30,9 @@ namespace SteelsFab.Desktop.Windows
         {
             InitializeComponent();
             SetActionText(SendDrawingToCam, "Workspace.SendToCam");
-            SetActionText(ExportGCode, "Program.Export");
+            SetActionText(ExportGCode, "Cam.Export");
+            SetActionText(BottomToolPath, "Cam.ToolPath");
+            SelectionHint.Text = Localization.LocalizedText.Get("Cam.SelectFirstHint");
             SetActionText(ApplyCadCorrection, "Workspace.ApplyCorrection");
             SetActionText(CancelCadCorrection, "Workspace.CancelCorrection");
             menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore, BottomInfo, BottomTheme];
@@ -139,6 +142,11 @@ namespace SteelsFab.Desktop.Windows
             selectedCommand = null;
         }
 
+        internal void ShowSelectionHint(bool show)
+        {
+            SelectionHint.IsVisible = show && phone;
+        }
+
         internal void SetMode(bool isCam, bool pipeCam)
         {
             CloseMenus();
@@ -146,14 +154,23 @@ namespace SteelsFab.Desktop.Windows
             ExportGCode.IsVisible = isCam;
             btnNewJob.IsVisible = LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
                 LeftNestingTools.IsVisible = LeftCuttingTools.IsVisible = isCam;
+            // On phones the CAM bar leads with the job steps; moving and rotating sit in the selection bar.
+            camBar = isCam && !pipeCam;
+            BottomAddPart.IsVisible = BottomToolPath.IsVisible = BottomSimulation.IsVisible = camBar;
+            BottomMove.IsVisible = BottomRotate.IsVisible = BottomDimensions.IsVisible = !camBar;
+            if (phone)
+            {
+                PlaceBottomCommands();
+                UpdateRailWidth();
+            }
             btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;
             LeftToolScroll.Offset = default;
         }
 
         internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
         {
-            BottomPopupHost.Width = Math.Min(390, Math.Max(1, width - 12));
-            BottomPopupHost.MaxHeight = Math.Max(85, Math.Min(440, height - 146));
+            BottomPopupHost.Width = Math.Min(420, Math.Max(1, width - 16));
+            BottomPopupHost.MaxHeight = Math.Max(85, Math.Min(600, height - 146));
             if (desktop == isDesktop && phone == isPhone)
             {
                 return;
@@ -166,7 +183,7 @@ namespace SteelsFab.Desktop.Windows
             BottomGlobalTools.IsVisible = !desktop;
             if (moveButtons)
             {
-                MoveBottomCommands();
+                PlaceBottomCommands();
             }
 
             foreach (CommandToolButton command in commands)
@@ -198,6 +215,16 @@ namespace SteelsFab.Desktop.Windows
         {
             bool compact = LeftToolsCompact.IsChecked == true;
             gridButtonGalleryContainer.Width = phone ? double.NaN : compact ? 54 : 156;
+            foreach (ToolGroupPanel group in gridButtonGalleryContainer.GetLogicalDescendants().OfType<ToolGroupPanel>())
+            {
+                group.Columns = phone ? 4 : 1;
+                foreach (CommandToolButton tool in group.Children.OfType<CommandToolButton>()
+                             .Concat(group.Children.OfType<UniformGrid>().SelectMany(grid => grid.Children.OfType<CommandToolButton>())))
+                {
+                    tool.Classes.Set("bottom-command", phone);
+                    tool.Classes.Set("tile", phone);
+                }
+            }
             LeftHistoryGrid.Columns = compact ? 1 : 2;
         }
 
@@ -207,21 +234,28 @@ namespace SteelsFab.Desktop.Windows
             return (tool, parent, parent!.Children.IndexOf(tool), slot);
         }
 
-        private void MoveBottomCommands()
+        /// <summary>Puts the phone's most used tools in its bottom bar. CAM keeps only selection there.</summary>
+        private void PlaceBottomCommands()
         {
             foreach ((CommandToolButton tool, Panel origin, int index, ContentControl slot) in bottomCommands)
             {
-                if (phone)
-                {
-                    _ = origin.Children.Remove(tool);
-                    slot.Content = tool;
-                }
-                else
+                if (ReferenceEquals(slot.Content, tool))
                 {
                     slot.Content = null;
                     origin.Children.Insert(index, tool);
                 }
-                tool.Classes.Set("bottom-command", phone);
+            }
+
+            foreach ((CommandToolButton tool, Panel origin, _, ContentControl slot) in bottomCommands)
+            {
+                bool bottom = phone && (!camBar || tool == qabtnSelectShape);
+                if (bottom)
+                {
+                    _ = origin.Children.Remove(tool);
+                    slot.Content = tool;
+                }
+
+                tool.Classes.Set("bottom-command", bottom);
                 if (tool.Flyout is PopupFlyoutBase flyout)
                 {
                     flyout.Placement = phone ? PlacementMode.Top : PlacementMode.RightEdgeAlignedTop;

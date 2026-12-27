@@ -216,6 +216,14 @@ namespace SteelsFab.CadCam.Shared.Core
         [LegacyName("defaultSaveFileTypeExtension")]
         public CommonEnums.FileExtension DefaultSaveFileTypeExtension { get; set; } = CommonEnums.FileExtension.ESSIPDF;
 
+        /// <summary>The format of the CAM export button; <see langword="null"/> until the user picks one.</summary>
+        [ProtoMember(131)]
+        public CommonEnums.FileExtension? LastExportFormat { get; set; }
+
+        /// <summary>Whether the canvas draws the rapid moves between cuts.</summary>
+        [ProtoMember(132)]
+        public bool ShowRapidMoves { get; set; }
+
         public bool? CADMouseRightClickTipShow
         {
             get => !mCADMouseRightClickTipShow.HasValue || mCADMouseRightClickTipShow.Value; set => mCADMouseRightClickTipShow = value;

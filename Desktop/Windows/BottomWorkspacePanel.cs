@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System;
 using System.Globalization;
+using SteelsFab.Localization;
 using Avalonia.Interactivity;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
@@ -28,14 +29,11 @@ namespace SteelsFab.Desktop.Windows
 
         public bool PartSortingAvailable => CamPartsCount > 1;
 
-        private bool wideCamPanelExpanded = true;
-        private bool constrainedCamPanelExpanded;
-        private bool camPanelConstrained;
         private DrawingStatusBar? drawingStatusBar;
         private CamWorkspacePanel? camWorkspacePanel;
         private CamPartStrip? camPartStrip;
         private CamSheetStrip? camSheetStrip;
-        private Avalonia.Controls.StackPanel? pnlMultiSheet;
+        private Avalonia.Controls.Panel? pnlMultiSheet;
 
         private void InitializeCamWorkspacePanel()
         {
@@ -44,13 +42,10 @@ namespace SteelsFab.Desktop.Windows
             camSheetStrip = camWorkspacePanel.Sheets;
             pnlMultiSheet = camSheetStrip.SheetCards;
             camPartStrip.SetParts(camCanvas.ActivePartsCollection);
-            drawingSurface.CamTools.Content = camWorkspacePanel;
-            camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(() =>
-            {
-                camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
-                OnCamPartsCountChanged();
-            });
-            camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
+            drawingSurface.PlaceCamTools(camWorkspacePanel, beside: true);
+            camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(OnCamPartsCountChanged);
+            InitializeCamOverlay();
+            drawingSurface.SizeChanged += (_, _) => ApplyCamLayout(Bounds.Height);
 
             void Run(EventHandler<RoutedEventArgs> command)
             {
@@ -62,17 +57,21 @@ namespace SteelsFab.Desktop.Windows
             camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets().ConfigureAwait(true));
             camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
             camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
-            camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
+            camWorkspacePanel.SimulationRequested += () => Run(SimulationButton_Click);
+            camWorkspacePanel.ExportRequested += format => Dispatcher.UIThread.Post(() => _ = ExportCam(format));
             camWorkspacePanel.CustomPartSortRequested += () => Run(ToggleHiddenParts);
             camWorkspacePanel.PartSortRequested += camCanvas.SetPartSort;
-            camWorkspacePanel.PartSpacingCommitRequested += CommitCamPartSpacing;
 
             camPartStrip.PartSelected += NestPartManually;
             camPartStrip.PartDeleted += HidePart;
             camPartStrip.CopyToCadRequested += CopyCamPartToCad;
             camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
             camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
-            pnlMultiSheet.Children.CollectionChanged += (_, _) => NotifyPropertyChanged(nameof(CamSheetsCount));
+            pnlMultiSheet.Children.CollectionChanged += (_, _) =>
+            {
+                NotifyPropertyChanged(nameof(CamSheetsCount));
+                ScheduleCamState();
+            };
         }
 
         private void OnCamPartsCountChanged()
@@ -148,11 +147,9 @@ namespace SteelsFab.Desktop.Windows
         {
             DialogHelper.ApplyThemeResources(camWorkspacePanel!);
             foreach (string key in new[] {
-                "Parts", "Sheets", "CuttingStrategy", "PipeCuttingDirection", "CamPanelShow", "CamPanelHide", "AddPart",
-                "CamSortParts", "CamSortShort", "PartSpacing", "CamPartSpacingInvalid", "AddSheet", "CamSheetActions",
+                "Parts", "Sheets", "Simulation", "AddPart", "CamSortParts", "CamSortShort", "AddSheet", "CamSheetActions",
                 "CamDeleteSelectedSheet", "SortByName", "SortBySize", "SortByQuantity", "SortByRemainingQuantity",
-                "Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "CamPartPlaced",
-                "CamPartRemaining", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
+                "Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
             })
             {
                 if (TryFindText(key) is string label)
@@ -160,8 +157,18 @@ namespace SteelsFab.Desktop.Windows
                     camWorkspacePanel!.Resources[key] = label;
                 }
             }
+            foreach (string key in new[] { "Cam.Utilization", "Cam.Piercings", "Cam.CutLength" })
+            {
+                camWorkspacePanel!.Resources[key] = LocalizedText.GetRequired(key);
+            }
             camWorkspacePanel!.Resources["CamPanelUnit"] = CamPanelUnit;
+            foreach (string key in new[] { "PartSpacing", "CamPartSpacingInvalid" })
+            {
+                camWorkspacePanel!.Resources[key] = TryFindText(key);
+            }
+            camWorkspacePanel!.Export.Refresh();
             RefreshCamSheetActionCaptions();
+            RefreshCamOverlayResources();
         }
 
         private void RefreshCamSheetActionCaptions()
@@ -271,26 +278,31 @@ namespace SteelsFab.Desktop.Windows
 
             IsCompactBottomPanel = width < 640;
             IsNarrowBottomPanel = width < 465;
-            bool shortWorkspace = height < 480;
-            bool constrainCamPanel = IsNarrowBottomPanel || shortWorkspace;
-            if (constrainCamPanel != camPanelConstrained && camWorkspacePanel != null)
-            {
-                if (constrainCamPanel)
-                {
-                    wideCamPanelExpanded = camWorkspacePanel.IsExpanded;
-                    camWorkspacePanel.IsExpanded = constrainedCamPanelExpanded;
-                }
-                else
-                {
-                    constrainedCamPanelExpanded = camWorkspacePanel.IsExpanded;
-                    camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
-                }
-                camPanelConstrained = constrainCamPanel;
-            }
             drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
-            double bodyMaxHeight = shortWorkspace ? height * 0.18
-                : IsNarrowBottomPanel ? height * 0.30 : double.PositiveInfinity;
-            camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel, bodyMaxHeight);
+            ApplyCamLayout(height);
+        }
+
+        private void ApplyCamLayout(double height)
+        {
+            if (camWorkspacePanel == null)
+            {
+                return;
+            }
+
+            bool side = commandLayout == CommandLayout.Desktop;
+            bool phone = commandLayout == CommandLayout.Phone;
+            drawingSurface.PlaceCamTools(camWorkspacePanel, side);
+            camWorkspacePanel.SetLayout(side, phone, drawingSurface.Bounds.Height > 0 ? drawingSurface.Bounds.Height : height);
+            if (camOverlay != null)
+            {
+                camOverlay.SetLayout(side);
+                camWorkspacePanel.Chips.Content = null;
+                Avalonia.Controls.Control chips = camOverlay.DetachChips(!side);
+                camWorkspacePanel.Chips.Content = side ? null : chips;
+                camWorkspacePanel.Chips.IsVisible = !side;
+            }
+
+            ScheduleCamState();
         }
 
         private void CadViewportPanned(object? sender, EventArgs e)

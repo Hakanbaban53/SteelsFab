@@ -118,10 +118,19 @@
                 <PathIcon Name="dots" Width="16" Height="16" IsVisible="False" Foreground="{TemplateBinding Foreground}"
                           Data="M3,8 A1,1 0 1 1 1,8 A1,1 0 1 1 3,8 M9,8 A1,1 0 1 1 7,8 A1,1 0 1 1 9,8 M15,8 A1,1 0 1 1 13,8 A1,1 0 1 1 15,8" />
               </Grid>
-              <TextBlock Text="{TemplateBinding Header}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <TextBlock Name="label" Text="{TemplateBinding Header}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
             </StackPanel>
           </Border>
         </ControlTemplate>
       </Setter>
+    </Style>
+    <!-- Tools in the phone sheet are tiles whose names may take two lines. -->
+    <Style Selector="local|CommandToolButton.tile">
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="MinHeight" Value="56" />
+    </Style>
+    <Style Selector="local|CommandToolButton.tile /template/ TextBlock#label">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Center" />
     </Style>
 </Styles>

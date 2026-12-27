@@ -1,29 +1,37 @@
 using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.CadCam.Shared.Controls;
 using System;
+using System.Globalization;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 
 namespace SteelsFab.Desktop.Windows
 {
+    /// <summary>
+    /// The CAM parts and sheets with the sheet figures and export. It is a side panel on wide screens and a bottom drawer
+    /// that closes down to the export row elsewhere.
+    /// </summary>
     internal partial class CamWorkspacePanel : UserControl
     {
-        private readonly ContextMenu partSortMenu = null!;
-        private bool partsEmpty = true;
+        private const double SideWidth = 300;
+        private readonly ContextMenu partSortMenu;
+        private bool side = true;
+        private bool phone;
+        private double available = 600;
+        private int? openSteps;
 
         public CamWorkspacePanel()
         {
             InitializeComponent();
             partSortMenu = (ContextMenu)Resources["CamPartSortMenu"]!;
-            tabCam.SelectionChanged += CamTabs_SelectionChanged;
-            CamPanelDisclosure.IsCheckedChanged += (_, _) => Classes.Set("collapsed", !IsExpanded);
-            foreach (TabItem tab in new[] { tabParts, tabSheets })
-            {
-                tab.AddHandler(PointerPressedEvent, CamPanelTab_PointerPressed, RoutingStrategies.Tunnel);
-                tab.AddHandler(KeyDownEvent, CamPanelTab_KeyDown, RoutingStrategies.Tunnel);
-            }
-            UpdateSelectedTab();
+            SegmentParts.IsCheckedChanged += (_, _) => UpdateSelectedTab();
+            SegmentParts.Click += (_, _) => OpenIfClosed();
+            SegmentSheets.Click += (_, _) => OpenIfClosed();
+            ExportButton.ExportRequested += format => ExportRequested?.Invoke(format);
             camPartStrip.SortRequested += () => OpenPartSortMenu(camPartStrip, PlacementMode.Pointer);
+            SizeChanged += (_, args) => ArrangeCards(args.NewSize.Width);
+            _ = new DrawerDrag(DrawerHandle, () => DrawerHeight, SetDrawerHeight, () => [0, HalfHeight, FullHeight], Settle);
         }
 
         internal event Action? AddPartRequested;
@@ -31,91 +39,109 @@ namespace SteelsFab.Desktop.Windows
         internal event Action? DeleteSheetRequested;
         internal event Action? SheetSizeRequested;
         internal event Action? SheetMarginsRequested;
-        internal event Action? CuttingStrategyRequested;
         internal event Action? CustomPartSortRequested;
+        internal event Action? SimulationRequested;
+        internal event Action<CadCam.Shared.Core.CommonEnums.FileExtension>? ExportRequested;
         internal event Action<CamCanvas.PartSort, bool>? PartSortRequested;
-        internal event Action<TextBox>? PartSpacingCommitRequested;
 
         internal CamPartStrip Parts => camPartStrip;
         internal CamSheetStrip Sheets => camSheetStrip;
-        internal bool IsExpanded
-        {
-            get => CamPanelDisclosure.IsChecked == true;
-            set => CamPanelDisclosure.IsChecked = value;
-        }
+        internal CamExportButton Export => ExportButton;
+        internal ContentControl Chips => ChipsHost;
 
         internal void ShowParts()
         {
-            tabCam.SelectedIndex = 0;
-            IsExpanded = true;
+            SegmentParts.IsChecked = true;
+            OpenIfClosed();
         }
 
-        internal void SetLayout(bool compact, bool narrow, double bodyMaxHeight)
+        internal void SetSimulationAvailable(bool available)
         {
-            Classes.Set("compact", compact);
-            Classes.Set("narrow", narrow);
-            CamPanelBody.MaxHeight = bodyMaxHeight;
+            Simulate.IsEnabled = available;
         }
 
-        internal void SetPartsEmpty(bool empty)
+        internal void ShowFigures(SheetFigures? figures, bool inches)
         {
-            if (partsEmpty == empty)
+            NumberFormatInfo culture = CultureInfo.CurrentUICulture.NumberFormat;
+            Utilization.Text = figures is { } sheet ? sheet.Utilization.ToString("P0", culture) : "–";
+            Piercings.Text = figures?.Piercings?.ToString(culture) ?? "–";
+            CutLength.Text = figures is { Piercings: not null } value
+                ? (value.CutLength / (inches ? 12 : 1000)).ToString("0.0", culture) + (inches ? " ft" : " m")
+                : "–";
+        }
+
+        /// <param name="sidePanel">Whether the panel stands beside the canvas instead of under it.</param>
+        /// <param name="isPhone">Whether the screen is as narrow as a phone.</param>
+        /// <param name="height">The height of the workspace that the drawer may cover.</param>
+        internal void SetLayout(bool sidePanel, bool isPhone, double height)
+        {
+            available = height;
+            if (side != sidePanel || phone != isPhone)
             {
-                return;
+                side = sidePanel;
+                phone = isPhone;
+                // Phones and short windows start with the drawer closed, so the canvas keeps its room.
+                openSteps ??= phone || height < 700 ? 0 : 1;
+                Classes.Set("side", side);
+                Width = side ? SideWidth : double.NaN;
+                DrawerHandle.IsVisible = !side;
+                Simulate.IsVisible = !phone;
+                Grid.SetRow(Simulate, side ? 1 : 0);
+                Grid.SetColumn(ExportButton, side ? 0 : 1);
+                Grid.SetColumn(Simulate, 0);
+                Grid.SetColumnSpan(ExportButton, side || phone ? 2 : 1);
+                Grid.SetColumn(ExportButton, side || phone ? 0 : 1);
+                Grid.SetColumnSpan(Simulate, side ? 2 : 1);
             }
 
-            partsEmpty = empty;
-            UpdateSelectedTab();
+            SetDrawerHeight(side ? double.NaN : openSteps switch { 2 => FullHeight, 1 => HalfHeight, _ => 0 });
+            ArrangeCards(side ? SideWidth : Bounds.Width);
         }
 
-        private void CamTabs_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-        {
-            if (!ReferenceEquals(e.Source, tabCam))
-            {
-                return;
-            }
+        private double HalfHeight => Math.Clamp(available * 0.35, 140, 380);
 
-            IsExpanded = true;
-            UpdateSelectedTab();
+        // The handle, header, figures and export row stay on screen around the open drawer.
+        private double FullHeight => Math.Max(HalfHeight, available - 240);
+
+        private double DrawerHeight => Body.IsVisible ? Body.Height : 0;
+
+        private void SetDrawerHeight(double height)
+        {
+            Body.Height = height;
+            bool open = side || height > 0;
+            Body.IsVisible = Header.IsVisible = Stats.IsVisible = open;
+            FooterFrame.BorderThickness = new Avalonia.Thickness(0, open ? 1 : 0, 0, 0);
+        }
+
+        private void Settle(double height)
+        {
+            openSteps = height <= 0 ? 0 : height > HalfHeight ? 2 : 1;
+            SetDrawerHeight(height);
+        }
+
+        private void OpenIfClosed()
+        {
+            if (!side && DrawerHeight <= 0)
+            {
+                Settle(HalfHeight);
+            }
+        }
+
+        private void ArrangeCards(double width)
+        {
+            camPartStrip.SetColumns(side || width <= 0 ? 1 : Math.Max(1, (int)(width / 260)));
         }
 
         private void UpdateSelectedTab()
         {
-            bool showParts = tabCam.SelectedIndex == 0;
-            CamPartsTools.IsVisible = showParts;
-            CamSheetsTools.IsVisible = !showParts;
-            Classes.Set("empty-parts", showParts && partsEmpty);
+            bool parts = SegmentParts.IsChecked == true;
+            camPartStrip.IsVisible = CamAddPart.IsVisible = CamSortParts.IsVisible = parts;
+            camSheetStrip.IsVisible = CamAddSheet.IsVisible = CamSheetActions.IsVisible = !parts;
         }
 
-        private void CamPanelTab_PointerPressed(object? sender, PointerPressedEventArgs e)
+        private void Simulate_Click(object? sender, RoutedEventArgs e)
         {
-            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-            {
-                IsExpanded = true;
-            }
-        }
-
-        private void CamPanelTab_KeyDown(object? sender, KeyEventArgs e)
-        {
-            if (!IsExpanded && e.Key is Key.Enter or Key.Space)
-            {
-                IsExpanded = true;
-                e.Handled = true;
-            }
-        }
-
-        private void CamPartSpacing_KeyDown(object? sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                e.Handled = true;
-                PartSpacingCommitRequested?.Invoke(CamPartSpacing);
-            }
-        }
-
-        private void CamPartSpacing_LostFocus(object? sender, RoutedEventArgs e)
-        {
-            PartSpacingCommitRequested?.Invoke(CamPartSpacing);
+            SimulationRequested?.Invoke();
         }
 
         private void CamAddPart_Click(object? sender, RoutedEventArgs e)
@@ -126,11 +152,6 @@ namespace SteelsFab.Desktop.Windows
         private void CamAddSheet_Click(object? sender, RoutedEventArgs e)
         {
             AddSheetRequested?.Invoke();
-        }
-
-        private void CamCuttingStrategy_Click(object? sender, RoutedEventArgs e)
-        {
-            CuttingStrategyRequested?.Invoke();
         }
 
         private void CamSheetSize_Click(object? sender, RoutedEventArgs e)

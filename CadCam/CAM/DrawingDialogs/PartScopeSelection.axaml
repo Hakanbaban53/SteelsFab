@@ -1,27 +1,25 @@
 <UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.PartScopeSelection" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontSize="13">
   <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
     <Style Selector="RadioButton">
       <Setter Property="MinHeight" Value="44" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Stretch" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="Button.application-dialog">
-      <Setter Property="MinWidth" Value="60" />
-      <Setter Property="MinHeight" Value="32" />
+    <Style Selector="Button.pill">
+      <Setter Property="MinWidth" Value="96" />
+      <Setter Property="MinHeight" Value="36" />
     </Style>
-    <Style Selector=":is(UserControl).touch Button.application-dialog">
+    <Style Selector=":is(UserControl).touch Button.pill">
       <Setter Property="MinHeight" Value="44" />
-      <Setter Property="MinWidth" Value="80" />
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
   </UserControl.Styles>
   <DockPanel Margin="12" KeyboardNavigation.TabNavigation="Cycle">
-    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Center">
-      <Button Name="btnApply" Classes="application-dialog" Content="{DynamicResource Apply}" IsDefault="True" Click="Apply" />
-      <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="8,0,0,0" IsCancel="True" Click="Cancel" />
+    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Right">
+      <Button Name="btnCancel" Classes="pill" Content="{DynamicResource Cancel}" IsCancel="True" Click="Cancel" />
+      <Button Name="btnApply" Classes="pill primary" Content="{DynamicResource Apply}" Margin="8,0,0,0" IsDefault="True" Click="Apply" />
     </WrapPanel>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <StackPanel Spacing="5">
