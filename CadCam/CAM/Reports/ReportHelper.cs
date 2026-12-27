@@ -442,19 +442,8 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     continue;
                 }
-                List<CAMShapeTool>? thirdCamShapes = null;
-                Dictionary<string, string> dictionary = lookup;
+                List<CAMShapeTool>? thirdCamShapes = CommonCutShapesOf(part, lookup, otherCamShapes);
                 KeyValuePair<SinglePartInfo, int> keyValuePair = pair;
-                if (dictionary.ContainsValue(keyValuePair.Key.Part.Id))
-                {
-                    thirdCamShapes = [.. otherCamShapes.Where(camShapeTool => (from otherKeyValuePair in lookup.Where(otherKeyValuePair =>
-                    {
-                            string value = otherKeyValuePair.Value;
-                            KeyValuePair<SinglePartInfo, int> secondKeyValuePair = pair;
-                            return value == secondKeyValuePair.Key.Part.Id;
-                        })
-                                                                          select otherKeyValuePair.Key).Contains(camShapeTool.UniqueID))];
-                }
                 PartInfo partInfo = new();
                 RectangleF boundingRectWOThreshold = realPart.GetBoundingRectWOThreshold();
                 KeyValuePair<SinglePartInfo, int> thirdKeyValuePair = pair;
@@ -490,10 +479,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
             timeSpan = timeSpan.Add(CommonCutCuttingTime(cuttingSpeed, camCanvas, [.. leadPoints], [.. camShapes]));
             ExtraPerimeter extraPerimeter = CalculateExtraPerimeter(leadPoints, camShapes);
-            cuttingLength -= extraPerimeter.NotCutEdgesPerimeter;
-            cuttingLength -= extraPerimeter.MicroJointPerimeter;
-            cuttingLength -= extraPerimeter.CommonIgnoreLinesPerimeter;
-            cuttingLength += extraPerimeter.LoopsPerimeter;
+            cuttingLength += extraPerimeter.CuttingLengthAdjustment;
             ExtraTime extraTime = ToCuttingTime(cuttingSpeed, extraPerimeter);
             TimeSpan markingTime = TimeSpan.FromMinutes(extraPerimeter.MarkingPerimeter / rapidSpeed);
             int pierceCount = 0;
@@ -970,6 +956,36 @@ namespace SteelsFab.CadCam.CAM.Reports
                 dictionary.Add(cAMShapeTool.UniqueID, keyValuePair.Key.RequirePart().Id);
             }
             return dictionary;
+        }
+
+        private static List<CAMShapeTool>? CommonCutShapesOf(CAMShapeTool part, Dictionary<string, string> partIds,
+            List<CAMShapeTool> commonCutShapes)
+        {
+            return partIds.ContainsValue(part.Id)
+                ? [.. commonCutShapes.Where(shape => partIds.Any(pair => pair.Key == shape.UniqueID && pair.Value == part.Id))]
+                : null;
+        }
+
+        /// <summary>The figures of the open sheet that the CAM panel shows. Piercings need a current toolpath.</summary>
+        internal static SheetFigures SummarizeSheet(CamCanvas camCanvas)
+        {
+            List<CAMShapeTool> camShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()];
+            double sheetArea = (double)camCanvas.Width * camCanvas.Height;
+            double utilization = sheetArea > 0 ? camShapes.Sum(shape => shape.GetNetArea()) / sheetArea : 0;
+            bool hasToolPath = camCanvas.ToolPath.Count > 1 && camCanvas.IsToolPathCurrent;
+            List<CAMShapeTool> commonCutShapes = [.. camShapes.Where(shape => shape.CAMShapeParam.CommonCutObjects.Count > 0)];
+            Dictionary<string, string> partIds = MapShapesToPartIds(camCanvas, commonCutShapes);
+            double length = 0;
+            foreach (SinglePartInfo info in PartPanelHelper.GetSinglePartInfosFromCamShapes(camShapes, camCanvas).Keys)
+            {
+                if (info.Part is CAMShapeTool part)
+                {
+                    Utils.PerimeterDetail detail = Utils.CalculatePerimeterRealParts(camCanvas, part, CommonCutShapesOf(part, partIds, commonCutShapes));
+                    length += detail.CuttingPerimeter + detail.OpenPerimeter;
+                }
+            }
+            length += CalculateExtraPerimeter([.. camCanvas.ToolPath.Skip(1)], camShapes).CuttingLengthAdjustment;
+            return new SheetFigures(utilization, hasToolPath ? CountPiercings(camCanvas.ToolPath) : null, length);
         }
 
         private static ExtraPerimeter CalculateExtraPerimeter(List<LeadPoint> leadPoints, List<CAMShapeTool> camShapes)

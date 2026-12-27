@@ -37,9 +37,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public CommonEnums.EApplicationMode ApplicationMode { get; set; } = applicationMode;
 
-        internal bool GCodeOnly { get; init; }
         internal bool ExportCurrentSheetOnly { get; init; }
-        internal Action<IReadOnlyList<string>, int>? GCodeWritten { get; init; }
+        internal Action<IReadOnlyList<string>, int>? ProgramsWritten { get; init; }
 
         public override void Execute()
         {
@@ -52,13 +51,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void SaveCamFile(CamCanvas parentCamCanvas)
         {
-            if (GCodeOnly && (!parentCamCanvas.IsToolPathCurrent || parentCamCanvas.SelectedPanel == null ||
-                ((ExportCurrentSheetOnly || parentCamCanvas.MultiSheetFileNames.Count <= 1) &&
-                    parentCamCanvas.ToolPath.Count < 2)))
-            {
-                _ = Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                return;
-            }
             if (parentCamCanvas.SelectedPanel == null)
             {
                 return;
@@ -88,9 +80,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 sheetInfo.ToolPath.ParentCamCanvas = parentCamCanvas;
             }
             bool blankSheet = IsBlankSheet(parentCamCanvas);
-            List<CommonEnums.FileExtension> formats = GCodeOnly
-                ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
-                : WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
+            List<CommonEnums.FileExtension> formats = WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
                 : GetSaveFormats(parentCamCanvas.ToolPath.Count > 1, blankSheet);
             if (Destination is { } destination)
             {
@@ -128,6 +118,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                 exportEssiOnly = otherSaveFileDialogWithPreview.ExportEssiOnly;
                 text = Path.GetExtension(path).ToUpperInvariant();
                 exportDirectory = Path.GetDirectoryName(path) ?? string.Empty;
+                if (selectedFormat != CommonEnums.FileExtension.CCA)
+                {
+                    // The next export starts in the folder chosen here.
+                    Configuration settings = Configuration.GetConfiguration();
+                    settings.ExportDirectoryPath = exportDirectory;
+                    Configuration.Save(settings);
+                }
             }
             try
             {
@@ -156,6 +153,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             ExportEssiCommand generateEssiCommandV = new()
                             {
+                                OutputWritten = ProgramsWritten,
                                 IsQuickExport = false,
                                 ExportEssiOnly = exportEssiOnly,
                                 ExportDirectory = exportDirectory,
@@ -199,7 +197,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ExportGCodeCommand generateGCodeCommandV = new()
                             {
                                 IsXyPreview = selectedFormat == CommonEnums.FileExtension.XyGCode,
-                                OutputWritten = GCodeWritten,
+                                OutputWritten = ProgramsWritten,
                                 CurrentSheetOnly = ExportCurrentSheetOnly,
                                 IsQuickExport = true,
                                 ExportDirectory = exportDirectory,

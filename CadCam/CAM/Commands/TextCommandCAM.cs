@@ -185,10 +185,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             switch (ApplyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
+                    (failType, markings) = await MarkCurrentPart(camShape, location).ConfigureAwait(true);
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
+                    (failType, markings) = await MarkCurrentPart(camShape, location).ConfigureAwait(true);
                     if (!markings.IsNullOrEmpty())
                     {
                         List<CAMShapeTool> camShapes = [.. from other in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
+                    (failType, markings) = await MarkCurrentPart(camShape, location).ConfigureAwait(true);
                     if (!markings.IsNullOrEmpty())
                     {
                         List<CAMShapeTool> otherCamShapes = [.. from other in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -391,10 +391,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CheckMarkingPlacement(camShape, bounds, sheetBounds, out markingFailType);
         }
 
-        private bool MarkCurrentPart(CAMShapeTool camShape, UnitPoint unitPoint, out MarkingFailType markingFailType, out List<CloseShapeTool>? closeShapes)
+        private async Task<(MarkingFailType FailType, List<CloseShapeTool>? Markings)> MarkCurrentPart(CAMShapeTool camShape, UnitPoint unitPoint)
         {
-            closeShapes = [];
-            markingFailType = MarkingFailType.None;
+            List<CloseShapeTool>? closeShapes = [];
+            MarkingFailType markingFailType = MarkingFailType.None;
             Dictionary<string, List<CloseShapeTool>> markingsByPart = [];
             try
             {
@@ -404,7 +404,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 closeShapes = CreateMarkingShapes(rotatedPoint);
                 if (closeShapes.IsNullOrEmpty())
                 {
-                    return false;
+                    camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
+                    return (markingFailType, closeShapes);
                 }
                 List<CloseShapeTool> added = [];
                 closeShapes.ForEach(shape =>
@@ -416,23 +417,24 @@ namespace SteelsFab.CadCam.CAM.Commands
                 closeShapes.Clear();
                 closeShapes.AddRange(added);
                 RectangleLight bounds = RectangleHelper.GetBoundingRectangleLightCached(closeShapes.Cast<CloseShapeTool>().ToList());
-                if (!FitsSheet(bounds, camShape, out markingFailType))
+                bool fits = FitsSheet(bounds, camShape, out markingFailType);
+                camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
+                if (!fits)
                 {
-                    camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
                     if (markingFailType == MarkingFailType.MarkingShapeIsBigger)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                         RemoveMarkings(camShape, closeShapes);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
-                        return false;
+                        return (markingFailType, closeShapes);
                     }
                     if (markingFailType == MarkingFailType.MarkingShapeInterSectWithHole)
                     {
-                        MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
-                        if (dialogResult == MessageBoxResult.Cancel)
+                        MessageBoxResult dialogResult = await CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning).ConfigureAwait(true);
+                        if (dialogResult != MessageBoxResult.Ok)
                         {
                             RemoveMarkings(camShape, closeShapes);
-                            return false;
+                            return (markingFailType, closeShapes);
                         }
                     }
                     else if (markingFailType == MarkingFailType.MarkingShapeIsOutOfShape)
@@ -440,10 +442,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                         RemoveMarkings(camShape, closeShapes);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
-                        return false;
+                        return (markingFailType, closeShapes);
                     }
                 }
-                camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
                 camShape.SetDirtyFlagOn();
                 camShape.UpdateMeasurementsAndLocation();
                 List<CloseShapeTool> placed = [.. closeShapes];
@@ -456,9 +457,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                 ExceptionHelper.LogError(caught);
-                return false;
             }
-            return true;
+            return (markingFailType, closeShapes);
         }
 
         private static void RemoveMarkings(CAMShapeTool camShape, List<CloseShapeTool> markings)

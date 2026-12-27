@@ -10,6 +10,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Key = Avalonia.Input.Key;
 using Avalonia.Threading;
 using System.Threading.Tasks;
@@ -508,6 +509,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             CamCanvas camCanvasView = (CamCanvas)CurrentCanvas;
             if (camCanvasView.CrossSheetDragInProgress)
             {
+                return;
+            }
+
+            if (ParentCommandType == CommonEnums.ECommandType.Copy && !PartPanelHelper.CanPlaceCopies(
+                    CurrentCanvas.MCommandHelper.OriginalCAMShapes is { Count: > 0 } copied
+                        ? copied : camCanvasView.DataModel.SelectedObjects.OfType<CAMShapeTool>(), camCanvasView))
+            {
+                CleanUp();
+                camCanvasView.SetCommand(new SelectCommand());
+                _ = camCanvasView.ShowCommandMessage(CommonFunction.GetUIMessage("NO_COPIES_LEFT"),
+                    CommonFunction.GetUIMessage("SELECT_SHAPE"), CommonEnums.MessageBoxIcon.Information);
                 return;
             }
 

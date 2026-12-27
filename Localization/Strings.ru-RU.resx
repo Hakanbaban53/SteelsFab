@@ -4766,23 +4766,11 @@
   <data name="Wpf.mainwindow.CamDeleteSheetIndex" xml:space="preserve">
     <value>Лист {0}</value>
   </data>
-  <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
-    <value>Скрыть панель</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPanelShow" xml:space="preserve">
-    <value>Показать панель</value>
-  </data>
   <data name="Wpf.mainwindow.CamPartExcluded" xml:space="preserve">
     <value>Исключено</value>
   </data>
   <data name="Wpf.mainwindow.CamPartPlace" xml:space="preserve">
     <value>Разместить деталь</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartPlaced" xml:space="preserve">
-    <value>Размещено</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartRemaining" xml:space="preserve">
-    <value>Осталось</value>
   </data>
   <data name="Wpf.mainwindow.CamPartSpacingInvalid" xml:space="preserve">
     <value>Введите допустимый зазор</value>
@@ -7817,9 +7805,6 @@
   <data name="Program.SimulatorUnavailable" xml:space="preserve">
     <value>Симулятор или выбранный выходной файл не найден.</value>
   </data>
-  <data name="Program.Export" xml:space="preserve">
-    <value>Экспорт G-кода…</value>
-  </data>
   <data name="DxfImport.InvalidUnits" xml:space="preserve">
     <value>В файле DXF указано недопустимое значение $INSUNITS. Проверьте единицы чертежа в исходном приложении и экспортируйте его заново.</value>
   </data>
@@ -7972,4 +7957,100 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Не удалось загрузить обновление</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Не удалось запустить установщик</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Трубы  ·  Симулятор</value></data>
+  <data name="Cam.Export" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
+  <data name="Cam.ExportOptions" xml:space="preserve">
+    <value>Формат экспорта</value>
+  </data>
+  <data name="Cam.ExportRemembered" xml:space="preserve">
+    <value>Выбор запоминается; кнопка больше не спросит.</value>
+  </data>
+  <data name="Cam.ExportEssi" xml:space="preserve">
+    <value>ESSI (.MPG)</value>
+  </data>
+  <data name="Cam.ExportMachineProgram" xml:space="preserve">
+    <value>Программа для станка</value>
+  </data>
+  <data name="Cam.ExportEssiPdf" xml:space="preserve">
+    <value>ESSI + PDF-отчёт</value>
+  </data>
+  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
+    <value>Программа и отчёт вместе</value>
+  </data>
+  <data name="Cam.ExportAjanNc" xml:space="preserve">
+    <value>AJAN G-code (.NC)</value>
+  </data>
+  <data name="Cam.ExportAjanCam" xml:space="preserve">
+    <value>AJAN G-code (.CAM)</value>
+  </data>
+  <data name="Cam.ExportTorchCommands" xml:space="preserve">
+    <value>С командами резака</value>
+  </data>
+  <data name="Cam.ExportPreview" xml:space="preserve">
+    <value>Предпросмотр XY (.gcode)</value>
+  </data>
+  <data name="Cam.ExportPreviewWarning" xml:space="preserve">
+    <value>Без команд резака; не отправляйте на станок</value>
+  </data>
+  <data name="Cam.ExportPdf" xml:space="preserve">
+    <value>PDF-отчёт</value>
+  </data>
+  <data name="Cam.ExportExcel" xml:space="preserve">
+    <value>Отчёт Excel</value>
+  </data>
+  <data name="Cam.ExportDxf" xml:space="preserve">
+    <value>Чертёж DXF</value>
+  </data>
+  <data name="Cam.ExportLxd" xml:space="preserve">
+    <value>LXD (.LXD)</value>
+  </data>
+  <data name="Cam.ExportFolder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Cam.ExportFolderChange" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Cam.Utilization" xml:space="preserve">
+    <value>Заполнение</value>
+  </data>
+  <data name="Cam.Piercings" xml:space="preserve">
+    <value>Проколы</value>
+  </data>
+  <data name="Cam.CutLength" xml:space="preserve">
+    <value>Длина реза</value>
+  </data>
+  <data name="Cam.PlacedCount" xml:space="preserve">
+    <value>Размещено {0} / {1}</value>
+  </data>
+  <data name="Cam.ShowRapidMoves" xml:space="preserve">
+    <value>Показывать холостые ходы</value>
+  </data>
+  <data name="Cam.SheetPosition" xml:space="preserve">
+    <value>Лист {0} / {1}</value>
+  </data>
+  <data name="Cam.SelectionCount" xml:space="preserve">
+    <value>Выбрано деталей: {0}</value>
+  </data>
+  <data name="Cam.NoCopiesLeft" xml:space="preserve">
+    <value>копировать нечего</value>
+  </data>
+  <data name="Cam.SelectFirstHint" xml:space="preserve">
+    <value>Для неактивных инструментов сначала выберите деталь</value>
+  </data>
+  <data name="Messages.NO_COPIES_LEFT" xml:space="preserve">
+    <value>Все экземпляры этой детали уже размещены. Измените деталь, чтобы увеличить количество.</value>
+  </data>
+  <data name="Cam.Exported" xml:space="preserve">
+    <value>Экспортировано</value>
+  </data>
+  <data name="Cam.Simulate" xml:space="preserve">
+    <value>Симулировать</value>
+  </data>
+  <data name="Cam.SheetsSkipped" xml:space="preserve">
+    <value>Пропущено листов без траектории: {0}.</value>
+  </data>
+  <data name="Cam.ToolPath" xml:space="preserve">
+    <value>Траектория</value>
+  </data>
 </root>

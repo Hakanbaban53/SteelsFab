@@ -4709,23 +4709,11 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.CamDeleteSheetIndex" xml:space="preserve">
     <value>Blech {0}</value>
   </data>
-  <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
-    <value>Panel ausblenden</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPanelShow" xml:space="preserve">
-    <value>Panel anzeigen</value>
-  </data>
   <data name="Wpf.mainwindow.CamPartExcluded" xml:space="preserve">
     <value>Ausgeschlossen</value>
   </data>
   <data name="Wpf.mainwindow.CamPartPlace" xml:space="preserve">
     <value>Teil platzieren</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartPlaced" xml:space="preserve">
-    <value>Platziert</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartRemaining" xml:space="preserve">
-    <value>Verbleibend</value>
   </data>
   <data name="Wpf.mainwindow.CamPartSpacingInvalid" xml:space="preserve">
     <value>Gültigen Abstand eingeben</value>
@@ -7766,9 +7754,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Program.SimulatorUnavailable" xml:space="preserve">
     <value>Der Simulator oder die ausgewählte Ausgabedatei wurde nicht gefunden.</value>
   </data>
-  <data name="Program.Export" xml:space="preserve">
-    <value>G-Code exportieren…</value>
-  </data>
   <data name="DxfImport.InvalidUnits" xml:space="preserve">
     <value>Die DXF-Datei enthält einen ungültigen Wert für $INSUNITS. Prüfen Sie die Zeichnungseinheiten in der Quellanwendung und exportieren Sie die Zeichnung erneut.</value>
   </data>
@@ -7921,4 +7906,100 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Update konnte nicht heruntergeladen werden</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Installationsprogramm konnte nicht gestartet werden</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Rohr  ·  Simulation</value></data>
+  <data name="Cam.Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="Cam.ExportOptions" xml:space="preserve">
+    <value>Exportformat</value>
+  </data>
+  <data name="Cam.ExportRemembered" xml:space="preserve">
+    <value>Die Auswahl wird gemerkt; die Taste fragt nicht erneut.</value>
+  </data>
+  <data name="Cam.ExportEssi" xml:space="preserve">
+    <value>ESSI (.MPG)</value>
+  </data>
+  <data name="Cam.ExportMachineProgram" xml:space="preserve">
+    <value>Maschinenprogramm</value>
+  </data>
+  <data name="Cam.ExportEssiPdf" xml:space="preserve">
+    <value>ESSI + PDF-Bericht</value>
+  </data>
+  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
+    <value>Programm und Bericht zusammen</value>
+  </data>
+  <data name="Cam.ExportAjanNc" xml:space="preserve">
+    <value>AJAN G-code (.NC)</value>
+  </data>
+  <data name="Cam.ExportAjanCam" xml:space="preserve">
+    <value>AJAN G-code (.CAM)</value>
+  </data>
+  <data name="Cam.ExportTorchCommands" xml:space="preserve">
+    <value>Mit Brennerbefehlen</value>
+  </data>
+  <data name="Cam.ExportPreview" xml:space="preserve">
+    <value>XY-Vorschau (.gcode)</value>
+  </data>
+  <data name="Cam.ExportPreviewWarning" xml:space="preserve">
+    <value>Ohne Brennerbefehle; nicht an die Maschine senden</value>
+  </data>
+  <data name="Cam.ExportPdf" xml:space="preserve">
+    <value>PDF-Bericht</value>
+  </data>
+  <data name="Cam.ExportExcel" xml:space="preserve">
+    <value>Excel-Bericht</value>
+  </data>
+  <data name="Cam.ExportDxf" xml:space="preserve">
+    <value>DXF-Zeichnung</value>
+  </data>
+  <data name="Cam.ExportLxd" xml:space="preserve">
+    <value>LXD (.LXD)</value>
+  </data>
+  <data name="Cam.ExportFolder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Cam.ExportFolderChange" xml:space="preserve">
+    <value>Ändern</value>
+  </data>
+  <data name="Cam.Utilization" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="Cam.Piercings" xml:space="preserve">
+    <value>Einstiche</value>
+  </data>
+  <data name="Cam.CutLength" xml:space="preserve">
+    <value>Schnittlänge</value>
+  </data>
+  <data name="Cam.PlacedCount" xml:space="preserve">
+    <value>{0} / {1} platziert</value>
+  </data>
+  <data name="Cam.ShowRapidMoves" xml:space="preserve">
+    <value>Eilgänge anzeigen</value>
+  </data>
+  <data name="Cam.SheetPosition" xml:space="preserve">
+    <value>Blech {0} / {1}</value>
+  </data>
+  <data name="Cam.SelectionCount" xml:space="preserve">
+    <value>{0} Teile ausgewählt</value>
+  </data>
+  <data name="Cam.NoCopiesLeft" xml:space="preserve">
+    <value>keine zum Kopieren übrig</value>
+  </data>
+  <data name="Cam.SelectFirstHint" xml:space="preserve">
+    <value>Für ausgegraute Werkzeuge zuerst ein Teil wählen</value>
+  </data>
+  <data name="Messages.NO_COPIES_LEFT" xml:space="preserve">
+    <value>Alle Stücke dieses Teils sind bereits platziert. Ändern Sie die Anzahl des Teils.</value>
+  </data>
+  <data name="Cam.Exported" xml:space="preserve">
+    <value>Exportiert</value>
+  </data>
+  <data name="Cam.Simulate" xml:space="preserve">
+    <value>Simulieren</value>
+  </data>
+  <data name="Cam.SheetsSkipped" xml:space="preserve">
+    <value>{0} Blech(e) ohne Werkzeugweg übersprungen.</value>
+  </data>
+  <data name="Cam.ToolPath" xml:space="preserve">
+    <value>Werkzeugweg</value>
+  </data>
 </root>

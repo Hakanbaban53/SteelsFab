@@ -11,7 +11,7 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
         }
 
-        internal StackPanel SheetCards => pnlMultiSheet;
+        internal Panel SheetCards => pnlMultiSheet;
 
         internal void RefreshPreviews()
         {

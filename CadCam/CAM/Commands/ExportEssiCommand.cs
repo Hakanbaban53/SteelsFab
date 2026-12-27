@@ -36,6 +36,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public DataTable? MaterialThicknessDetails { get; set; }
 
+        /// <summary>Takes the written files instead of the plain saved message.</summary>
+        internal Action<IReadOnlyList<string>, int>? OutputWritten { get; init; }
+
         public ExportEssiCommand()
         {
             CurrentFileExtension = ".MPG".ToLower(CultureInfo.CurrentCulture)[1..];
@@ -102,9 +105,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 exportFileNameOnly = savedFiles.First(fileName => !string.IsNullOrEmpty(fileName));
                 string reportPath = Path.Combine(exportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + ".pdf");
                 bool reportSaved = ReportHelper.CreateSheetReport(name, reportPath, Workspace, savedFiles, configuration.PdfExportSettings, configuration.ExcelExportSettings);
-                Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
-                _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage(reportSaved ? "FILES_SAVED" : "MPG_SAVED_PDF_FAILED"),
-                    string.Empty, MessageBoxButtons.Ok, reportSaved ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                if (reportSaved)
+                {
+                    ReportSaved([.. savedFiles.Where(file => !string.IsNullOrEmpty(file)), reportPath]);
+                    return;
+                }
+
+                _ = DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("MPG_SAVED_PDF_FAILED"),
+                    string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
         }
 
@@ -114,9 +122,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
             string? exportFileNameOnly = ExportFileNameOnly;
-            _ = SaveEverySheet(exportFileNameOnly);
-            Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
-            _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+            ReportSaved([.. SaveEverySheet(exportFileNameOnly).Where(file => !string.IsNullOrEmpty(file))]);
+        }
+
+        private void ReportSaved(IReadOnlyList<string> files)
+        {
+            if (OutputWritten != null && files.Count > 0)
+            {
+                OutputWritten(files, 0);
+                return;
+            }
+
+            _ = DialogHelper.ShowMessage(CurrentCanvas.GetOwnerWindow(), CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty,
+                MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
         private List<string> SaveEverySheet(string? suggestedName)

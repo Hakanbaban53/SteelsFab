@@ -17,6 +17,7 @@ using Avalonia.VisualTree;
 using Avalonia.Threading;
 using SteelsFab.CadCam.CAM.ImportExport;
 using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.Localization;
 using MessageBoxIconKind = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Avalonia.Input;
@@ -30,7 +31,7 @@ namespace SteelsFab.Desktop.Windows
         private IReadOnlyList<string> lastGCodeOutputs = [];
         private (IStorageFile? File, string? Name) cadSaveDestination;
 
-        private async Task SaveCamWithStorage(bool gCodeOnly = false, bool currentSheetOnly = false)
+        private async Task SaveCamWithStorage(CommonEnums.FileExtension? chosenFormat = null, bool currentSheetOnly = false)
         {
             if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanPickFolder: true } storage || !workspace.IsEnabled ||
                 IsCamBusy || cadBeforeCorrection != null || CamSheetsCount == 0)
@@ -45,9 +46,8 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            CommonEnums.FileExtension? format = await PickSaveFormat(title, gCodeOnly
-                ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
-                : SaveCamFileCommand.GetSaveFormats(camCanvas.ToolPath.Count > 1, SaveCamFileCommand.IsBlankSheet(camCanvas))).ConfigureAwait(true);
+            CommonEnums.FileExtension? format = chosenFormat ?? await PickSaveFormat(title,
+                SaveCamFileCommand.GetSaveFormats(camCanvas.ToolPath.Count > 1, SaveCamFileCommand.IsBlankSheet(camCanvas))).ConfigureAwait(true);
             if (format is not { } chosen)
             {
                 return;
@@ -81,12 +81,17 @@ namespace SteelsFab.Desktop.Windows
                 }
 
                 using IStorageFolder folder = folders[0];
+                // The export cannot wait for an answer here, so the stock question is asked before it.
+                if (chosen == CommonEnums.FileExtension.ESSIPDF)
+                {
+                    await ConfirmStockBeforeExport().ConfigureAwait(true);
+                }
+
                 // The export writes to a temporary folder first; its messages wait until the files reach the chosen one.
                 DialogHelper.PresentInline = (text, caption, icon) => messages.Add((text, caption, icon));
                 SaveCam(new SaveCamFileCommand(CurrentAppMode)
                 {
                     Destination = (Path.Combine(output.FullName, name + FileManager.GetFileExtension(chosen)), chosen),
-                    GCodeOnly = gCodeOnly,
                     ExportCurrentSheetOnly = currentSheetOnly
                 });
                 DialogHelper.PresentInline = present;
@@ -113,6 +118,17 @@ namespace SteelsFab.Desktop.Windows
                 Configuration.Save(configuration);
                 output.Delete(recursive: true);
                 workspace.IsEnabled = true;
+            }
+        }
+
+        private async Task ConfirmStockBeforeExport()
+        {
+            List<SheetInfo> sheets = StockHelper.GetSheetsPendingStockUpdate(camCanvas, currentSheetOnly: false);
+            string title = CommonFunction.GetUIMessage("UPDATE_SHEET_STOCK");
+            if (sheets.Count > 0 && await ShowWorkspaceMessage(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_UPDATE_SHEET_STOCK_QUANTITY_IN_DATABASE"), title,
+                    CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question).ConfigureAwait(true) == CommonEnums.MessageBoxResult.Yes)
+            {
+                StockHelper.DeductSheetStock(camCanvas, sheets);
             }
         }
 
@@ -190,53 +206,24 @@ namespace SteelsFab.Desktop.Windows
             return true;
         }
 
-        private async void ExportGCode_Click(object? sender, RoutedEventArgs e)
+        /// <summary>Lists the written files and offers to simulate the machine program among them.</summary>
+        private void ShowExportedFiles(IReadOnlyList<string> paths, int skipped)
         {
-            if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.EApplicationMode.CAD || IsCamBusy)
+            lastGCodeOutputs = [.. paths.Where(GCodeProgram.IsProgramExtension)];
+            List<string> lines = [.. paths.Select(Path.GetFileName).OfType<string>(), Path.GetDirectoryName(paths[0]) ?? string.Empty];
+            if (skipped > 0)
             {
-                return;
+                lines.Add(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Cam.SheetsSkipped"), skipped));
             }
 
-            CommonEnums.SheetOperationMode scope = CamSheetsCount > 1
-                ? await SelectToolPathScope().ConfigureAwait(true) : CommonEnums.SheetOperationMode.Selected;
-            if (scope == CommonEnums.SheetOperationMode.Cancel)
+            bool canSimulate = lastGCodeOutputs.Count == 1;
+            if (DialogHelper.ShowMessage(OwnerWindow, string.Join(Environment.NewLine, lines), LocalizedText.GetRequired("Cam.Exported"),
+                    canSimulate ? CommonEnums.MessageBoxButtons.YesNo : CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information,
+                    noIsCancel: true, choices: canSimulate
+                        ? (LocalizedText.GetRequired("Cam.Simulate"), LocalizedText.GetRequired("Common.Ok")) : null)
+                == CommonEnums.MessageBoxResult.Yes)
             {
-                return;
-            }
-
-            if (OwnerWindow == null)
-            {
-                await SaveCamWithStorage(gCodeOnly: true, currentSheetOnly: scope == CommonEnums.SheetOperationMode.Selected).ConfigureAwait(true);
-                return;
-            }
-
-            SaveCamFileCommand command = new(CurrentAppMode)
-            {
-                GCodeOnly = true,
-                GCodeWritten = GCodeExportCompleted,
-                ExportCurrentSheetOnly = scope == CommonEnums.SheetOperationMode.Selected
-            };
-            camCanvas.SetCommand(command);
-            command.Execute();
-            UpdateDocumentTitle();
-        }
-
-        private void GCodeExportCompleted(IReadOnlyList<string> paths, int skipped)
-        {
-            lastGCodeOutputs = paths;
-            string message = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.ExportResult")!, paths.Count, skipped) +
-                Environment.NewLine + string.Join(Environment.NewLine, paths.Select(Path.GetFileName));
-            if (paths.Count == 1)
-            {
-                if (DialogHelper.ShowMessage(OwnerWindow, message + Environment.NewLine + LocalizedText.Get("Program.SimulateOutput"),
-                    FindText("LPB_Save"), CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) == CommonEnums.MessageBoxResult.Yes)
-                {
-                    LaunchSimulator(paths[0]);
-                }
-            }
-            else
-            {
-                _ = DialogHelper.ShowMessage(OwnerWindow, message, CommonFunction.GetUIMessage("FILES_SAVED"));
+                LaunchSimulator(lastGCodeOutputs[0]);
             }
         }
 

@@ -386,7 +386,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             mFilePath = Path.Combine(directory, fileName);
             if (saveToStock || ConfirmSave())
             {
-                if (!SelectPathOnly)
+                // The XY preview has no torch commands, so it never becomes the default.
+                if (!SelectPathOnly && format != CommonEnums.FileExtension.XyGCode)
                 {
                     Configuration configuration = Configuration.GetConfiguration();
                     configuration.DefaultSaveFileTypeExtension = format;

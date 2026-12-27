@@ -129,6 +129,21 @@
     <Style Selector="Border.mode-badge.active TextBlock">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
+    <!-- On touch screens the canvas tools replace the coordinates and zoom buttons of CAM. -->
+    <Style Selector=":is(UserControl).cam-touch StackPanel#coordinates, :is(UserControl).cam-touch StackPanel#interactionModes">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-touch.narrow TextBlock#lblOperationStatus">
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-touch.narrow Grid#canvasZoomToolbar">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="3" />
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+    </Style>
+    <Style Selector=":is(UserControl).cam-touch :is(Button).zoom-button, :is(UserControl).cam-touch TextBlock#CanvasZoomReadout">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
     <Grid Name="gridStatusBar" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,*,Auto">

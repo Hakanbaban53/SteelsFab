@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.Desktop.Windows"
              UseLayoutRounding="True">
-  <Grid RowDefinitions="*,Auto">
+  <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
     <Grid Name="CadDockPanel" RowDefinitions="*,Auto" ColumnDefinitions="Auto,*">
       <ContentControl Name="CadSurface" Grid.Column="1"
                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
@@ -14,6 +14,10 @@
     </Grid>
     <ContentControl Name="CamSurface" IsVisible="False"
                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    <ContentControl Name="CamOverlay" IsVisible="False"
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    <Border Name="SidePanel" Grid.Column="1" Grid.RowSpan="2" IsVisible="False" BorderBrush="{DynamicResource ThemeBorder}"
+            BorderThickness="1,0,0,0" />
     <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="0,1,0,0">
       <Grid RowDefinitions="Auto,Auto">

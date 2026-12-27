@@ -4707,23 +4707,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.CamDeleteSheetIndex" xml:space="preserve">
     <value>{0}. lemez</value>
   </data>
-  <data name="Wpf.mainwindow.CamPanelHide" xml:space="preserve">
-    <value>Panel elrejtése</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPanelShow" xml:space="preserve">
-    <value>Panel megjelenítése</value>
-  </data>
   <data name="Wpf.mainwindow.CamPartExcluded" xml:space="preserve">
     <value>Kizárva</value>
   </data>
   <data name="Wpf.mainwindow.CamPartPlace" xml:space="preserve">
     <value>Alkatrész elhelyezése</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartPlaced" xml:space="preserve">
-    <value>Elhelyezve</value>
-  </data>
-  <data name="Wpf.mainwindow.CamPartRemaining" xml:space="preserve">
-    <value>Hátralévő</value>
   </data>
   <data name="Wpf.mainwindow.CamPartSpacingInvalid" xml:space="preserve">
     <value>Adjon meg érvényes távolságot</value>
@@ -7764,9 +7752,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Program.SimulatorUnavailable" xml:space="preserve">
     <value>A szimulátor vagy a kiválasztott kimeneti fájl nem található.</value>
   </data>
-  <data name="Program.Export" xml:space="preserve">
-    <value>G-kód exportálása…</value>
-  </data>
   <data name="DxfImport.InvalidUnits" xml:space="preserve">
     <value>A DXF-fájl $INSUNITS értéke érvénytelen. Ellenőrizze a rajz mértékegységét a forrásalkalmazásban, majd exportálja újra a rajzot.</value>
   </data>
@@ -7919,4 +7904,100 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nem sikerült letölteni a frissítést</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nem sikerült elindítani a telepítőt</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Cső  ·  Szimuláció</value></data>
+  <data name="Cam.Export" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
+  <data name="Cam.ExportOptions" xml:space="preserve">
+    <value>Exportálási formátum</value>
+  </data>
+  <data name="Cam.ExportRemembered" xml:space="preserve">
+    <value>A választás megmarad; a gomb nem kérdez újra.</value>
+  </data>
+  <data name="Cam.ExportEssi" xml:space="preserve">
+    <value>ESSI (.MPG)</value>
+  </data>
+  <data name="Cam.ExportMachineProgram" xml:space="preserve">
+    <value>Gépi program</value>
+  </data>
+  <data name="Cam.ExportEssiPdf" xml:space="preserve">
+    <value>ESSI + PDF jelentés</value>
+  </data>
+  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
+    <value>Program és jelentés együtt</value>
+  </data>
+  <data name="Cam.ExportAjanNc" xml:space="preserve">
+    <value>AJAN G-code (.NC)</value>
+  </data>
+  <data name="Cam.ExportAjanCam" xml:space="preserve">
+    <value>AJAN G-code (.CAM)</value>
+  </data>
+  <data name="Cam.ExportTorchCommands" xml:space="preserve">
+    <value>Égőparancsokkal</value>
+  </data>
+  <data name="Cam.ExportPreview" xml:space="preserve">
+    <value>XY előnézet (.gcode)</value>
+  </data>
+  <data name="Cam.ExportPreviewWarning" xml:space="preserve">
+    <value>Nincs égőparancs; ne küldje a gépre</value>
+  </data>
+  <data name="Cam.ExportPdf" xml:space="preserve">
+    <value>PDF jelentés</value>
+  </data>
+  <data name="Cam.ExportExcel" xml:space="preserve">
+    <value>Excel jelentés</value>
+  </data>
+  <data name="Cam.ExportDxf" xml:space="preserve">
+    <value>DXF rajz</value>
+  </data>
+  <data name="Cam.ExportLxd" xml:space="preserve">
+    <value>LXD (.LXD)</value>
+  </data>
+  <data name="Cam.ExportFolder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="Cam.ExportFolderChange" xml:space="preserve">
+    <value>Módosítás</value>
+  </data>
+  <data name="Cam.Utilization" xml:space="preserve">
+    <value>Kihasználtság</value>
+  </data>
+  <data name="Cam.Piercings" xml:space="preserve">
+    <value>Átszúrások</value>
+  </data>
+  <data name="Cam.CutLength" xml:space="preserve">
+    <value>Vágáshossz</value>
+  </data>
+  <data name="Cam.PlacedCount" xml:space="preserve">
+    <value>{0} / {1} elhelyezve</value>
+  </data>
+  <data name="Cam.ShowRapidMoves" xml:space="preserve">
+    <value>Gyorsmenetek mutatása</value>
+  </data>
+  <data name="Cam.SheetPosition" xml:space="preserve">
+    <value>Lemez {0} / {1}</value>
+  </data>
+  <data name="Cam.SelectionCount" xml:space="preserve">
+    <value>{0} alkatrész kijelölve</value>
+  </data>
+  <data name="Cam.NoCopiesLeft" xml:space="preserve">
+    <value>nincs több másolható</value>
+  </data>
+  <data name="Cam.SelectFirstHint" xml:space="preserve">
+    <value>A halvány eszközökhöz előbb jelöljön ki alkatrészt</value>
+  </data>
+  <data name="Messages.NO_COPIES_LEFT" xml:space="preserve">
+    <value>Ebből az alkatrészből minden darab el van helyezve. A darabszám növeléséhez szerkessze az alkatrészt.</value>
+  </data>
+  <data name="Cam.Exported" xml:space="preserve">
+    <value>Exportálva</value>
+  </data>
+  <data name="Cam.Simulate" xml:space="preserve">
+    <value>Szimulálás</value>
+  </data>
+  <data name="Cam.SheetsSkipped" xml:space="preserve">
+    <value>{0} szerszámpálya nélküli lemez kimaradt.</value>
+  </data>
+  <data name="Cam.ToolPath" xml:space="preserve">
+    <value>Pálya</value>
+  </data>
 </root>

@@ -4,6 +4,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using SteelsFab.CadCam.CAM.Parts;
@@ -13,9 +14,12 @@ namespace SteelsFab.Desktop.Windows
 {
     internal partial class CamPartStrip : UserControl
     {
+        private int columns = 1;
+
         public CamPartStrip()
         {
             InitializeComponent();
+            pnlParts.ContainerPrepared += (_, _) => ApplyColumns();
         }
 
         internal event Action<IPartInfo>? PartSelected;
@@ -31,6 +35,20 @@ namespace SteelsFab.Desktop.Windows
             pnlParts.ItemsSource = parts;
             parts.CollectionChanged += (_, _) => EmptyParts.IsVisible = parts.Count == 0;
             EmptyParts.IsVisible = parts.Count == 0;
+        }
+
+        internal void SetColumns(int count)
+        {
+            columns = count;
+            ApplyColumns();
+        }
+
+        private void ApplyColumns()
+        {
+            if (pnlParts.ItemsPanelRoot is UniformGrid grid)
+            {
+                grid.Columns = columns;
+            }
         }
 
         internal void RefreshPreviews()

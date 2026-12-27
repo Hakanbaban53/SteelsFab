@@ -1,0 +1,156 @@
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamCanvasOverlay"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsFab.Appearance" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Button.pill">
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    </Style>
+    <Style Selector="Button.pill /template/ Border#Fill">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    </Style>
+    <Style Selector="Border.floating Button.round, Border.floating ToggleButton.round">
+      <Setter Property="Width" Value="40" />
+      <Setter Property="Height" Value="40" />
+    </Style>
+    <Style Selector="Button.selection">
+      <Setter Property="MinWidth" Value="60" />
+      <Setter Property="MinHeight" Value="52" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.selection:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+    <Style Selector="ToggleButton.pill">
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="14,4" />
+      <Setter Property="CornerRadius" Value="17" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="ToggleButton.pill:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+  </UserControl.Styles>
+  <Panel Name="Root" Margin="10">
+    <Border Name="SheetSwitcher" Classes="floating" Padding="2" HorizontalAlignment="Left" VerticalAlignment="Top">
+      <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+        <Button Name="PreviousSheet" Classes="round" AutomationProperties.AutomationId="CamPreviousSheet">
+          <Path Width="6" Height="10" Stretch="Uniform" Data="M 5,0 L 0,5 L 5,10" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.5" />
+        </Button>
+        <TextBlock Name="SheetPosition" FontWeight="SemiBold" VerticalAlignment="Center" Margin="4,0,8,0" />
+        <TextBlock Name="SheetSize" Classes="caption" Margin="0,0,4,0" />
+        <Button Name="NextSheet" Classes="round" AutomationProperties.AutomationId="CamNextSheet">
+          <Path Width="6" Height="10" Stretch="Uniform" Data="M 0,0 L 5,5 L 0,10" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.5" />
+        </Button>
+      </StackPanel>
+    </Border>
+    <StackPanel Name="ViewTools" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <ToggleButton Name="RapidPill" Classes="pill" Content="{DynamicResource Cam.ShowRapidMoves}"
+                    AutomationProperties.AutomationId="CamShowRapidMoves" />
+      <Border Classes="floating" Padding="0">
+        <Button Name="FitPill" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}">
+          <PathIcon Data="{DynamicResource IconFit}" Width="14" Height="14" />
+        </Button>
+      </Border>
+    </StackPanel>
+    <ContentControl Name="ChipsHost" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+      <WrapPanel Name="Chips" ItemSpacing="6" LineSpacing="6">
+        <Border Name="MaterialChip" Classes="floating chip" MinHeight="34">
+          <TextBlock Name="Material" FontSize="12" VerticalAlignment="Center" />
+        </Border>
+        <Button Name="SpacingChip" Classes="pill" AutomationProperties.AutomationId="CamPartSpacingChip">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <TextBlock Text="{DynamicResource PartSpacing}" />
+            <TextBlock Name="SpacingValue" FontWeight="SemiBold" />
+          </StackPanel>
+          <Button.Flyout>
+            <Flyout Placement="TopEdgeAlignedLeft">
+              <StackPanel Spacing="6" Width="180">
+                <TextBlock Name="SpacingLabel" Text="{DynamicResource PartSpacing}" />
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBox Name="CamPartSpacing" Width="90" MinHeight="36" TextAlignment="Right" FlowDirection="LeftToRight"
+                           VerticalContentAlignment="Center" TextInputOptions.ContentType="Number"
+                           AutomationProperties.AutomationId="CamPartSpacing" AutomationProperties.LabeledBy="{Binding #SpacingLabel}" />
+                  <TextBlock Name="SpacingUnit" VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" />
+                </StackPanel>
+                <TextBlock Name="SpacingError" Text="{DynamicResource CamPartSpacingInvalid}" TextWrapping="Wrap" FontSize="11"
+                           Foreground="{DynamicResource ThemeDanger}" IsVisible="False" />
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Name="StrategyChip" Classes="pill" AutomationProperties.AutomationId="CamCuttingStrategy" />
+      </WrapPanel>
+    </ContentControl>
+    <StackPanel Name="TouchTools" Spacing="8" VerticalAlignment="Bottom">
+      <Border Name="SelectionNoteFrame" Classes="floating chip" HorizontalAlignment="Center">
+        <TextBlock Name="SelectionNote" FontSize="12" TextWrapping="Wrap" />
+      </Border>
+      <Border Name="SelectionBar" Classes="floating" HorizontalAlignment="Center" Padding="6,2"
+              BorderBrush="{DynamicResource ThemeAccent}">
+        <StackPanel Orientation="Horizontal">
+          <Button Name="MoveButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionMove">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="move" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource LPB_MoveShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="RotateButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionRotate">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="rotate" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource LPB_RotateShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="CopyButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionCopy">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="copy-shape" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource LPB_CopyShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="MirrorButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionMirror">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="mirror-h" Width="20" Height="20" Foreground="{DynamicResource ThemeText}" />
+              <TextBlock Text="{DynamicResource LPB_Mirror}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="DeleteButton" Classes="selection" AutomationProperties.AutomationId="CamSelectionDelete">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="deletered" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_DeleteShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Border>
+      <Border Name="ModePill" Classes="floating" HorizontalAlignment="Right" Padding="4,2">
+        <StackPanel Orientation="Horizontal">
+          <ToggleButton Name="SnapToggle" Classes="round" AutomationProperties.Name="{DynamicResource ObjectSnap}">
+            <TextBlock Text="⌖" FontSize="17" />
+          </ToggleButton>
+          <ToggleButton Name="OrthoToggle" Classes="round" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}">
+            <TextBlock Text="⊥" FontSize="17" />
+          </ToggleButton>
+          <ToggleButton Name="RapidToggle" Classes="round" AutomationProperties.Name="{DynamicResource Cam.ShowRapidMoves}">
+            <Path Width="18" Height="14" Stretch="Uniform" Data="M 0,12 L 6,6 M 8,4 L 14,0" Stroke="{Binding $parent[ToggleButton].Foreground}"
+                  StrokeThickness="2" StrokeDashArray="2,1" />
+          </ToggleButton>
+          <Button Name="FitButton" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}">
+            <PathIcon Data="{DynamicResource IconFit}" Width="16" Height="16" />
+          </Button>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </Panel>
+</UserControl>

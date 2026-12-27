@@ -163,6 +163,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 camJobSummary = value;
                 NotifyPropertyChanged(nameof(CamJobSummary));
+                ScheduleCamState();
             }
         }
 
@@ -173,6 +174,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 camPartSpacingError = value;
                 NotifyPropertyChanged(nameof(CamPartSpacingError));
+                camOverlay?.ShowSpacingError(value);
             }
         }
 
@@ -188,6 +190,7 @@ namespace SteelsFab.Desktop.Windows
                 _ = SetValue(DistanceBwShapesProperty, value);
                 NotifyPropertyChanged(nameof(DistanceBwShapes));
                 CamPartSpacingError = false;
+                ScheduleCamState();
             }
         }
 
@@ -226,6 +229,7 @@ namespace SteelsFab.Desktop.Windows
                 otherUcSheetInfo = value;
                 NotifyPropertyChanged(nameof(SelectedPanel));
                 NotifyPropertyChanged(nameof(CanAddCamPart));
+                ScheduleCamState();
             }
         }
 
@@ -536,6 +540,7 @@ namespace SteelsFab.Desktop.Windows
             if (Dispatcher.UIThread.CheckAccess())
             {
                 UpdateSimulationAvailability();
+                ScheduleCamState();
             }
             camCanvasDx.DoInvalidate();
         }
@@ -543,6 +548,7 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateSimulationAvailability()
         {
             topTools.btnSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
+            camWorkspacePanel?.SetSimulationAvailable(topTools.btnSimulation.IsEnabled);
         }
 
         internal string? StartupFilePath { private get; set; }
@@ -1881,7 +1887,7 @@ namespace SteelsFab.Desktop.Windows
                     {
                         cadCanvas.SetStatusBarMessage(cadCanvas.GetStatusBarMessage("IDLE_MODE"));
                         CurrentAppMode = CommonEnums.EApplicationMode.CAD;
-                        drawingSurface.SetMode(cam: false);
+                        drawingSurface.SetMode(isCam: false);
                         UpdateBottomZoom();
                         RefreshCadRulers();
                         UpdateDocumentTitle();
@@ -1895,7 +1901,7 @@ namespace SteelsFab.Desktop.Windows
                     {
                         camCanvas.SetStatusBarMessage(camCanvas.GetStatusBarMessage("IDLE_MODE"));
                         CurrentAppMode = CommonEnums.EApplicationMode.CAM;
-                        drawingSurface.SetMode(cam: true);
+                        drawingSurface.SetMode(isCam: true);
                         UpdateBottomZoom();
                         if (camCanvas.DataModel.DrawingObjects.Count > 0)
                         {
@@ -1964,7 +1970,7 @@ namespace SteelsFab.Desktop.Windows
             BindCommand(sideTools.qabtnOpen, QuickAccessOpen_Click);
             BindCommand(sideTools.qabtnSave, QuickAccessSave_Click);
             BindCommand(sideTools.SendDrawingToCam, SendDrawingToCam_Click);
-            BindCommand(sideTools.ExportGCode, ExportGCode_Click);
+            BindCommand(sideTools.ExportGCode, (_, _) => camWorkspacePanel!.Export.Export());
             BindCommand(sideTools.ApplyCadCorrection, async (_, _) => await FinishCadCorrection(true).ConfigureAwait(true));
             BindCommand(sideTools.CancelCadCorrection, async (_, _) => await FinishCadCorrection(false).ConfigureAwait(true));
             BindCommand(sideTools.qabtnSaveAs, QuickAccessSaveAs_Click);
@@ -1991,6 +1997,9 @@ namespace SteelsFab.Desktop.Windows
             BindCommand(sideTools.qabtnDiameterDimension, QuickAccessDiameterDimension_Click);
             BindCommand(sideTools.qabtnMark, QuickAccessMark_Click);
             BindCommand(sideTools.btnAddPart, AddPartButton_Click);
+            BindCommand(sideTools.BottomAddPart, AddPartButton_Click);
+            BindCommand(sideTools.BottomToolPath, AutoToolPahButton_Click);
+            BindCommand(sideTools.BottomSimulation, SimulationButton_Click);
             BindCommand(sideTools.btnAutonestRemaningShape, AutonestRemaningShapeButton_Click);
             BindCommand(sideTools.qabtnMakeGroup, QuickAccessMakeGroup_Click);
             BindCommand(sideTools.btnMoveOrigin, MoveOriginButton_Click);
@@ -2160,6 +2169,7 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
             commandLayout = next;
+            ApplyCamLayout(Bounds.Height);
             workspace.PlaceSideTools(phone);
             pipeWorkspaceHeader?.SetButtonSize(desktop ? 32 : 44);
         }
@@ -5091,7 +5101,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 WorkspaceOnly = closing,
                 SaveNesting = name => SaveCamNesting(name, showSuccess: !closing),
-                GCodeWritten = GCodeExportCompleted
+                ProgramsWritten = ShowExportedFiles
             };
             camCanvas.SetCommand(command);
             command.Execute();
@@ -6370,7 +6380,7 @@ namespace SteelsFab.Desktop.Windows
                 AddCanvasMenuItem(menu, LocalizedText.Get("Workspace.CopyOriginalToCad")!, (_, _) => CopyCamPartToCad(part));
             }
 
-            AddCanvasMenuItem(menu, LocalizedText.Get("Program.Export")!, ExportGCode_Click, !IsCamBusy);
+            AddCanvasMenuItem(menu, LocalizedText.Get("Cam.Export")!, (_, _) => camWorkspacePanel!.Export.Export(), !IsCamBusy);
             if (lastGCodeOutputs.Count > 0)
             {
                 CanvasMenuItem outputs = new() { Header = LocalizedText.Get("Program.SimulateOutput") };

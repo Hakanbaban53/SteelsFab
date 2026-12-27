@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 
@@ -468,6 +469,14 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
             ArgumentNullException.ThrowIfNull(camCanvas);
             return data == null ? null : camCanvas.PartsCollection.SingleOrDefault(part => string.Equals(part.Data, data, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>Whether the part list still has enough of each part to place one more copy of the shapes.</summary>
+        internal static bool CanPlaceCopies(IEnumerable<CAMShapeTool> shapes, CamCanvas camCanvas)
+        {
+            return shapes.GroupBy(shape => Convert.ToString(shape.Data, CultureInfo.CurrentCulture))
+                .All(group => GetPartInfoFromData(group.Key, camCanvas) is not { } part ||
+                    part.RemainingParts >= group.Count() * camCanvas.CurrentSheetReplicateCount);
         }
 
         public static void UpdateDependentPartsQuantities(IPartInfo partInfo)
