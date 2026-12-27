@@ -342,6 +342,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             Avalonia.Matrix view = target.ViewTransform;
+            Point[] radiusHandles = CurrentCanvas is CadCanvas cad
+                ? [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))]
+                : [];
             // The view works in contour coordinates, where Y points down.
             Point first = new Point(bounds.Left, -bounds.Top).Transform(view);
             Point second = new Point(bounds.Right, -bounds.Bottom).Transform(view);
@@ -354,6 +357,17 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
                 context.DrawText(text, new Point(label.X + 6, label.Y + 2));
             }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+            if (radiusHandles.Length > 0)
+            {
+                Pen ring = new(colors.GetBrush(colors.SelectedObjectColor), 1.5);
+                target.DrawAvaloniaLayer(new Avalonia.Rect(0, 0, CanvasD2D.Bounds.Width, CanvasD2D.Bounds.Height), context =>
+                {
+                    foreach (Point handle in radiusHandles)
+                    {
+                        context.DrawEllipse(Brushes.White, ring, handle, 4.5, 4.5);
+                    }
+                }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+            }
         }
 
         /// <summary>Thin lines showing what the pointer lines up with, and the distances between shapes.</summary>
