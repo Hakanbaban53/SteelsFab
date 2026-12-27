@@ -79,7 +79,7 @@
         </ControlTemplate>
       </TabControl.Template>
       <TabControl.ItemsPanel>
-        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
       </TabControl.ItemsPanel>
       <TabItem Name="CommandsTab" AutomationProperties.AutomationId="CommandsTab" AutomationProperties.Name="{DynamicResource SimCommands}">
         <TabItem.Header><TextBlock FontSize="13" Text="{DynamicResource SimCommands}" /></TabItem.Header>

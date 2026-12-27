@@ -2812,7 +2812,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Nie udało się odczytać tego obrazu.</value>
   </data>
   <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Zmie? obr?t</value>
+    <value>Zmień obrót</value>
   </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>Nie można otworzyć zadania symulacji.</value>
@@ -6053,16 +6053,16 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Polecenia maszyny</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
-    <value>Zako?czono</value>
+    <value>Zakończono</value>
   </data>
   <data name="Wpf.standalonesimulation.SimContours" xml:space="preserve">
     <value>Kontury</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCurrent" xml:space="preserve">
-    <value>Bie??ce</value>
+    <value>Bieżące</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCut" xml:space="preserve">
-    <value>Ci?cie</value>
+    <value>Cięcie</value>
   </data>
   <data name="Wpf.standalonesimulation.SimFit" xml:space="preserve">
     <value>Dopasuj</value>
@@ -6074,7 +6074,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>cal/min</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInspector" xml:space="preserve">
-    <value>Narz?dzia</value>
+    <value>Narzędzia</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLineCount" xml:space="preserve">
     <value>Wiersze: {0}</value>
@@ -6086,13 +6086,13 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Znakowanie</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMaterial" xml:space="preserve">
-    <value>Materia?</value>
+    <value>Materiał</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMillimetresPerMinute" xml:space="preserve">
     <value>mm/min</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOpenCut" xml:space="preserve">
-    <value>Ci?cie otwarte</value>
+    <value>Cięcie otwarte</value>
   </data>
   <data name="Wpf.standalonesimulation.SimOrbitView" xml:space="preserve">
     <value>Widok 3D</value>
@@ -6104,10 +6104,10 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Odtwarzanie</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>Czas od rozpocz?cia symulacji</value>
+    <value>Czas od rozpoczęcia symulacji</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
-    <value>Pr?dko??</value>
+    <value>Prędkość</value>
   </data>
   <data name="Wpf.standalonesimulation.SimReady" xml:space="preserve">
     <value>Gotowe</value>
@@ -6119,13 +6119,13 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Arkusz</value>
   </data>
   <data name="Wpf.standalonesimulation.SimThickness" xml:space="preserve">
-    <value>Grubo??</value>
+    <value>Grubość</value>
   </data>
   <data name="Wpf.standalonesimulation.SimToolpath" xml:space="preserve">
-    <value>?cie?ka narz?dzia</value>
+    <value>Ścieżka narzędzia</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTopView" xml:space="preserve">
-    <value>Widok z g?ry</value>
+    <value>Widok z góry</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
     <value>Przejazd</value>

@@ -6029,7 +6029,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Paneli gizle</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInchesPerMinute" xml:space="preserve">
-    <value>in?/dk</value>
+    <value>inç/dk</value>
   </data>
   <data name="Wpf.standalonesimulation.SimInspector" xml:space="preserve">
     <value>Panel</value>

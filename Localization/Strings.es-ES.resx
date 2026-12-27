@@ -5749,7 +5749,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>3D</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCommands" xml:space="preserve">
-    <value>Comandos de m?quina</value>
+    <value>Comandos de máquina</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
     <value>Completado</value>
@@ -5776,10 +5776,10 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Herramientas</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLineCount" xml:space="preserve">
-    <value>{0} l?neas</value>
+    <value>{0} líneas</value>
   </data>
   <data name="Wpf.standalonesimulation.SimLines" xml:space="preserve">
-    <value>L?neas</value>
+    <value>Líneas</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMarking" xml:space="preserve">
     <value>Marcado</value>
@@ -5800,10 +5800,10 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>En pausa</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>En reproducci?n</value>
+    <value>En reproducción</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>Tiempo de simulaci?n transcurrido</value>
+    <value>Tiempo de simulación transcurrido</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
     <value>Velocidad</value>

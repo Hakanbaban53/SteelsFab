@@ -206,8 +206,9 @@ namespace SteelsFab.Pipe.Editors
                 }
             }
 
+            // Dimensions that do not calculate still open, with the editor pointing at them.
             recalculation.Run();
-            return !development.IsOutdated;
+            return true;
         }
 
         private Task ShowDiagram()

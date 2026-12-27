@@ -8,12 +8,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSimulationMachineCodePreview : UserControl
     {
+        private int currentLineIndex = -1;
+
         public UcSimulationMachineCodePreview()
         {
             InitializeComponent();
             DataContext = new SimulationMachineCodePreviewViewModel();
             dgvMain.AddHandler(PointerReleasedEvent, RawCommand_Click, RoutingStrategies.Tunnel);
             dgvMain.AddHandler(KeyDownEvent, RawCommand_KeyDown, RoutingStrategies.Tunnel);
+            // A selection made while the grid is off screen is lost, so it is applied again when the grid comes back.
+            dgvMain.Loaded += (_, _) => CurrentLineIndex = currentLineIndex;
         }
 
         public event Action<int>? LineRequested;
@@ -21,7 +25,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         public int CurrentLineIndex
         {
             get => dgvMain.SelectedIndex;
-            set => dgvMain.SelectedIndex = value;
+            set
+            {
+                currentLineIndex = value;
+                dgvMain.SelectedIndex = value;
+                ScrollToSelection();
+            }
         }
 
         public void ScrollToSelection()

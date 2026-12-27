@@ -6048,7 +6048,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Pausiert</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>Wiedergabe l?uft</value>
+    <value>Wiedergabe läuft</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
     <value>Verstrichene Simulationszeit</value>

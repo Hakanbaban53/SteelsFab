@@ -5752,10 +5752,10 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>3D</value>
   </data>
   <data name="Wpf.standalonesimulation.SimCommands" xml:space="preserve">
-    <value>Comandos da m?quina</value>
+    <value>Comandos da máquina</value>
   </data>
   <data name="Wpf.standalonesimulation.SimComplete" xml:space="preserve">
-    <value>Conclu?do</value>
+    <value>Concluído</value>
   </data>
   <data name="Wpf.standalonesimulation.SimContours" xml:space="preserve">
     <value>Contornos</value>
@@ -5785,7 +5785,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Linhas</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMarking" xml:space="preserve">
-    <value>Marca??o</value>
+    <value>Marcação</value>
   </data>
   <data name="Wpf.standalonesimulation.SimMaterial" xml:space="preserve">
     <value>Material</value>
@@ -5803,10 +5803,10 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Em pausa</value>
   </data>
   <data name="Wpf.standalonesimulation.SimPlaying" xml:space="preserve">
-    <value>Em reprodu??o</value>
+    <value>Em reprodução</value>
   </data>
   <data name="Wpf.standalonesimulation.SimProgress" xml:space="preserve">
-    <value>Tempo de simula??o decorrido</value>
+    <value>Tempo de simulação decorrido</value>
   </data>
   <data name="Wpf.standalonesimulation.SimRate" xml:space="preserve">
     <value>Velocidade</value>
@@ -5815,7 +5815,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Pronto</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSettings" xml:space="preserve">
-    <value>Defini??es</value>
+    <value>Definições</value>
   </data>
   <data name="Wpf.standalonesimulation.SimSheet" xml:space="preserve">
     <value>Chapa</value>
@@ -5830,7 +5830,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Vista superior</value>
   </data>
   <data name="Wpf.standalonesimulation.SimTravel" xml:space="preserve">
-    <value>Desloca??o</value>
+    <value>Deslocação</value>
   </data>
   <data name="Wpf.standalonesimulation.Share" xml:space="preserve">
     <value>Partilhar</value>

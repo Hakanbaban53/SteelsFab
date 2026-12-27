@@ -1946,6 +1946,22 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task PipeDraftWithDimensionsThatDoNotCalculateStillOpens()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                using DrawingEditor editor = new(1, _ => Task.CompletedTask);
+                PipeDraft draft = editor.CreateDraft();
+                Array.Clear(draft.Values);
+
+                Assert.True(editor.ApplyDraft(draft));
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task PipeDevelopmentPreviewKeepsRoomInShortWorkspace()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -2169,6 +2185,13 @@ namespace SteelsFab.Tests
 
                     Drag(600);
                     Assert.False(workspace.Inspector.IsVisible);
+                    Drag(200);
+                    Assert.False(workspace.Inspector.IsVisible);
+
+                    Drag(-600);
+                    double full = workspace.Inspector.Height;
+                    Drag(-200);
+                    Assert.Equal(full, workspace.Inspector.Height);
 
                     window.Width = 820;
                     window.Height = 1180;
