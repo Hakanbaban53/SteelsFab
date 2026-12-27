@@ -150,9 +150,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 return;
             }
             // Advance through 1, 2 and 5 drawing units per decade, with a minimum visible cell size.
-            double minUnits = 20d / scale;
-            double decade = Math.Pow(10, Math.Floor(Math.Log10(minUnits)));
-            double interval = (minUnits <= decade ? 1 : minUnits <= 2 * decade ? 2 : minUnits <= 5 * decade ? 5 : 10) * decade * scale;
+            double interval = CoOrdinateHelper.GridInterval(20d / scale) * scale;
             PixelSize size = Size;
             Rect viewport = new(0, 0, size.Width, size.Height);
             if (viewport.Width <= 0 || viewport.Height <= 0)

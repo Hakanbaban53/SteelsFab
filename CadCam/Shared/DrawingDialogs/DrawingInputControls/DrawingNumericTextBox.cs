@@ -5,15 +5,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal sealed class DrawingNumericTextBox : TextBox
     {
-        private static readonly Geometry LockGeometry = Geometry.Parse("F0 M2,5 H8 V10 H2 Z M3,6 H7 V9 H3 Z M3,5 V3 A2,2 0 0 1 7,3 V5 H6 V3 A1,1 0 0 0 4,3 V5 Z");
+        private const string LockPath = "F0 M2,5 H8 V10 H2 Z M3,6 H7 V9 H3 Z M3,5 V3 A2,2 0 0 1 7,3 V5 H6 V3 A1,1 0 0 0 4,3 V5 Z";
         public static readonly StyledProperty<bool> IsLockedProperty =
             AvaloniaProperty.Register<DrawingNumericTextBox, bool>(nameof(IsLocked));
+
+        /// <summary>Raised after the user changes the text; updates from bindings do not raise it.</summary>
+        public static readonly RoutedEvent<RoutedEventArgs> UserEditedEvent =
+            RoutedEvent.Register<DrawingNumericTextBox, RoutedEventArgs>("UserEdited", RoutingStrategies.Bubble);
 
         protected override Type StyleKeyOverride => typeof(TextBox);
 
@@ -34,7 +39,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
         public DrawingNumericTextBox()
         {
             Classes.Add("drawing-input-number");
-            PathIcon lockIcon = new() { Data = LockGeometry, Width = 10, Height = 10, Margin = new Thickness(1, 0, 2, 0) };
+            // A geometry belongs to the thread that made it, so it is not shared statically.
+            PathIcon lockIcon = new() { Data = Geometry.Parse(LockPath), Width = 10, Height = 10, Margin = new Thickness(1, 0, 2, 0) };
             _ = lockIcon.Bind(IsVisibleProperty, new Binding(nameof(IsLocked)) { Source = this });
             InnerRightContent = lockIcon;
         }
@@ -54,6 +60,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                 return;
             }
             base.OnTextInput(e);
+            RaiseEvent(new RoutedEventArgs(UserEditedEvent));
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -65,7 +72,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             }
             else
             {
+                string? before = Text;
                 base.OnKeyDown(e);
+                if (e.Key is Key.Back or Key.Delete && before != Text)
+                {
+                    RaiseEvent(new RoutedEventArgs(UserEditedEvent));
+                }
             }
         }
 

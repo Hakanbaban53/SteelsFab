@@ -30,6 +30,12 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private List<IDrawObject>? HitList { get; set; }
 
+        private IDrawObject? dragShape;
+
+        private UnitPoint dragPressedAt;
+
+        private UnitPoint dragFrom;
+
         public ICommand? ParentCommand { get; set; }
 
         public SelectCommand()
@@ -164,6 +170,42 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
+        /// <summary>Remembers the shape under the pointer, so that moving away with the button down drags it.</summary>
+        private bool ArmDrag()
+        {
+            if (CurrentCanvas is not CadCanvas || CurrentCanvas.InputModifiers != KeyModifiers.None)
+            {
+                return false;
+            }
+            dragShape = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, MousePoint).FirstOrDefault(shape => shape.CanEditInCad);
+            dragPressedAt = MousePoint;
+            dragFrom = ((CadCanvas)CurrentCanvas).PlaceOnGrid(MousePoint);
+            return dragShape != null;
+        }
+
+        private bool HasDragged()
+        {
+            return PointHelper.Distance(dragPressedAt, MousePoint) > CurrentCanvas.CoOrdinateSys.CurrentSnapHitWidth;
+        }
+
+        private void StartDrag(IDrawObject shape, CommandEnums.CommandSenderType senderType)
+        {
+            dragShape = null;
+            // Ask the selection list: a shape's own flag can be set without being in it, and moving needs it there.
+            if (!CurrentCanvas.DataModel.SelectedObjects.Contains(shape))
+            {
+                CurrentCanvas.DataModel.RemoveSelectedObjects();
+                CurrentCanvas.DataModel.AddObjectToSelectedList(shape);
+            }
+            // Moving by whole grid steps keeps shapes drawn on the grid aligned to it.
+            CadCanvas canvas = (CadCanvas)CurrentCanvas;
+            UnitPoint to = canvas.PlaceOnGrid(MousePoint);
+            MoveCommand move = new(CommonEnums.ECommandType.Move) { CommitsOnRelease = true };
+            canvas.SetCommand(move);
+            move.Execute(dragFrom, CommandEnums.CommandSenderType.MouseDown);
+            move.Execute(to, senderType);
+        }
+
         private void HandlePointerDown()
         {
             bool flag = false;
@@ -191,7 +233,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                     }
                 }
-                else if (CurrentCanvas.SelectionRectangle == null)
+                else if (!ArmDrag() && CurrentCanvas.SelectionRectangle == null)
                 {
                     CurrentCanvas.SelectionRectangle = new SelectionRectangle(MousePoint);
                 }
@@ -205,11 +247,24 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void UpdateSelectionRectangle()
         {
+            if (dragShape is { } shape && HasDragged())
+            {
+                StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
+                return;
+            }
             CurrentCanvas.SelectionRectangle?.SetMousePoint(new UnitPoint(MousePoint));
         }
 
         private void HandlePointerUp()
         {
+            // A touch drag can arrive as a press and a release without moves in between.
+            if (dragShape is { } shape && HasDragged())
+            {
+                StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
+                CurrentCanvas.CurrentCommand.Execute(MousePoint, CommandEnums.CommandSenderType.MouseUp);
+                return;
+            }
+            dragShape = null;
             CompleteSelection();
             if (CurrentCanvas.DataModel.SelectedCount == 1)
             {

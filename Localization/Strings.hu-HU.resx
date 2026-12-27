@@ -2903,7 +2903,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>Adja meg a végszöget, vagy válassza az egérrel</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Adja meg a hossz- és szélességértékeket</value>
+    <value>Adja meg a szélesség- és magasságértékeket</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Adja meg a hossz és a szög értéket</value>
@@ -7266,14 +7266,14 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>Végpont</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>HOSSZ</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>SZÉLESSÉG</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>KEZDŐ PONT</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>SZÉLESSÉG</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>MAGASSÁG</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>KÖRVONALAK SZÁMA</value>

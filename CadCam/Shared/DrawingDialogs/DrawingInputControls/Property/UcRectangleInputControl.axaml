@@ -30,9 +30,9 @@
       <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource EndPoint}" Classes="drawing-input-label" IsVisible="{Binding #txtEndPointX.IsVisible}" />
       <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtEndPointX" Grid.Row="1" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Xe, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
       <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtEndPointY" Grid.Row="1" Grid.Column="2" TextAlignment="Left" Text="{Binding Path=InputParameter.Ye, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
-      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Length}" Classes="drawing-input-label" IsVisible="{Binding #txtWidth.IsVisible}" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Width}" Classes="drawing-input-label" IsVisible="{Binding #txtWidth.IsVisible}" />
       <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtWidth" Grid.Row="2" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Width, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
-      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource Width}" Classes="drawing-input-label" IsVisible="{Binding #txtHeight.IsVisible}" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource Height}" Classes="drawing-input-label" IsVisible="{Binding #txtHeight.IsVisible}" />
       <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtHeight" Grid.Row="3" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Height, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />
       <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource Angle}" Classes="drawing-input-label" IsVisible="{Binding #txtHeight.IsVisible}" />
       <input:DrawingNumericTextBox RestoreInvalidOnBlur="True" x:Name="txtAngle" Grid.Row="4" Grid.Column="1" TextAlignment="Left" Text="{Binding Path=InputParameter.Angle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource doubleTostringOrDefaultConverter}}" />

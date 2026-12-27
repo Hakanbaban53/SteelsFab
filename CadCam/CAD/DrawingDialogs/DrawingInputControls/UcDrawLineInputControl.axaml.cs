@@ -205,7 +205,8 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
 
         public override bool CanCompleteOnKeyDown()
         {
-            return Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked;
+            return (Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+                && Length.Value > 0;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

@@ -2929,7 +2929,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Bitiş açısını giriniz yada mouse ile seçiniz</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>Uzunluk ve genişlik ölçülerini giriniz</value>
+    <value>Genişlik ve yükseklik ölçülerini giriniz</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>Uzunluk ve Açı ölçülerini giriniz</value>
@@ -7300,14 +7300,14 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>Bitiş Noktası</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>Uzunluk</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>Genişlik</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>Başlangıç Noktası</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>Genişlik</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>Yükseklik</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>Kontur sayısı</value>

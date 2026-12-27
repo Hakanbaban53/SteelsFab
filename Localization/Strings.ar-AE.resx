@@ -2671,7 +2671,7 @@ English to Arabic translation
     <value>أدخل زاوية نهاية أو حدد مع الماوس</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
-    <value>أدخل قيم الطول والعرض</value>
+    <value>أدخل قيم العرض والارتفاع</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGTH_AND_ANGLE_VALUES" xml:space="preserve">
     <value>أدخل قيم الطول والزاوية</value>
@@ -7029,14 +7029,14 @@ English to Arabic translation
   <data name="Wpf.ucrectangleinputcontrol.EndPoint" xml:space="preserve">
     <value>نقطة النهاية</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Length" xml:space="preserve">
-    <value>طول</value>
+  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
+    <value>عرض</value>
   </data>
   <data name="Wpf.ucrectangleinputcontrol.StartPoint" xml:space="preserve">
     <value>نقطة البداية</value>
   </data>
-  <data name="Wpf.ucrectangleinputcontrol.Width" xml:space="preserve">
-    <value>عرض</value>
+  <data name="Wpf.ucrectangleinputcontrol.Height" xml:space="preserve">
+    <value>ارتفاع</value>
   </data>
   <data name="Wpf.ucreducenodesinputdialog.ContoursNumber" xml:space="preserve">
     <value>عدد ملامح</value>

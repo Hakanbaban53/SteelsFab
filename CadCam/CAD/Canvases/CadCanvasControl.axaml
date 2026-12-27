@@ -12,8 +12,8 @@
       <cursor:UcCursorImage Name="cursorImage" />
       <cursor:UcCursorToolTip Name="cursorToolTip" />
     </Canvas>
-    <ContentControl Name="drawingInputHost" IsHitTestVisible="False"
-                    HorizontalAlignment="Left" VerticalAlignment="Top" />
+    <ContentControl Name="drawingInputHost"
+                    HorizontalAlignment="Center" VerticalAlignment="Top" />
     <cursor:UcImageOpacity Name="ucImageOpacity" IsVisible="False"
                             HorizontalAlignment="Right" VerticalAlignment="Bottom" />
     <local:BusyIndicatorManager Name="cadDxBusyIndicator" ShowElapsedTime="True" />

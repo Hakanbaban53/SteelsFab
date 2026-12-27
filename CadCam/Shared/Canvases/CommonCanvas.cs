@@ -330,6 +330,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         private bool RequireSelectionFor(ICommand command)
         {
+            // In CAD there is nothing to explain when Delete is pressed with nothing selected.
+            if (this is CadCanvas && command is DeleteCommand && DataModel.SelectedCount == 0)
+            {
+                CommandChanged?.Invoke(this, EventArgs.Empty); // Unmarks the tool button.
+                return false;
+            }
             if ((command is MoveCommand || command is DeleteCommand || command is CopyAsArrayByOptionCadCommand || command is CopyAsArrayCadCommand || command is CopyAsArrayCommand || command is MirrorCadCommand || command is MirrorCommand || command is RotateCadCommand || command is RotateCommand || command is OffsetCadCommand || command is ScaleCommand || command is ExplodeCommand || command is MarkCommand || command is OpenShapeCommand || command is CorrectContourCommand || command is ConnectPartsAutomaticallyCommand || command is DeletePartConnectionAllCommand || command is CommonCutCommand || command is AutoCommonCutPartCuttingCommand || command is AutoLoopCommand || command is DeleteLoopAllCommand || command is DeleteMicroJointAllCommand || command is MakePartGroupCommand || command is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
             {
                 CurrentCommand.Cancel();
@@ -2340,8 +2346,14 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     }
                     else if (this is CadCanvas cadCanvas && DirectXCanvas is { } drawingCanvas)
                     {
+                        // The value panel already shows the size of the shape being drawn.
+                        bool panelShowsSize = NewDrawingObject != null && drawingCanvas is CadCanvasControl { DrawingInputControl.IsVisible: true };
                         string? previewDetails = cadCanvas.GetDrawingPreviewDetails();
-                        if (!string.IsNullOrWhiteSpace(previewDetails))
+                        if (panelShowsSize)
+                        {
+                            drawingCanvas.HideCursorToolTip();
+                        }
+                        else if (!string.IsNullOrWhiteSpace(previewDetails))
                         {
                             drawingCanvas.ShowCursorToolTip(MousePoint, previewDetails);
                         }
@@ -3217,6 +3229,18 @@ namespace SteelsFab.CadCam.Shared.Canvases
             return ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic && (ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable || ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable);
         }
 
+        /// <summary>Grid steps apply only while geometry is placed, never to selection clicks, and follow the snap switch.</summary>
+        private bool SnapsToGrid => IsAnySnapPointActive && this is CadCanvas &&
+            CurrentCommand is DrawCommand or MoveCommand or EditDrawingNodesCommand;
+
+        /// <summary>Rounds a point to the grid step unless it sits on an object snap or snapping is off.</summary>
+        internal UnitPoint PlaceOnGrid(UnitPoint point)
+        {
+            return IsAnySnapPointActive && SnapPoint is null or { Type: CommonEnums.SnapPointType.GridSnapPoint }
+                ? CoOrdinateSys.SnapToGrid(point)
+                : point;
+        }
+
         private UnitPoint ResolveSnapPoint(UnitPoint unitPoint)
         {
             if (!CurrentCommand.CaptureSnapPoint)
@@ -3242,7 +3266,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             ISnapPoint activeSnap = candidateSnap ??
                 (SnapPointHelper.IsInsideSnapArea(OriginPoint, unitPoint, currentSnapHitWidth)
                     ? new OriginSnapPoint(OriginPoint)
-                    : new GridSnapPoint(unitPoint));
+                    : new GridSnapPoint(SnapsToGrid ? CoOrdinateSys.SnapToGrid(unitPoint) : unitPoint));
             if (SnapPoint is { } currentSnap)
             {
                 bool newSnapIsGrid = activeSnap.Type == CommonEnums.SnapPointType.GridSnapPoint;

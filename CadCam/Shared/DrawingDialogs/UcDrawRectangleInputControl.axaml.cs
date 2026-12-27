@@ -66,31 +66,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
+                    // Typed values are already applied. Enter only moves on to a side that is still missing.
+                    if (RectangleWidth.Value <= 0)
                     {
-                        Control? otherFocusedElement = GetFocusedElement();
-                        if (otherFocusedElement == null)
-                        {
-                            break;
-                        }
-                        if (otherFocusedElement.Equals(txtWidth))
-                        {
-                            MoveFocus(txtWidth, txtHeight, CanMoveFocusFromWidth(txtWidth));
-                            if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked)
-                            {
-                                MoveFocus(txtHeight, null);
-                                RectangleHeight.SetStatus(CommandEnums.InputPropertyStatus.Locked);
-                            }
-                        }
-                        else if (otherFocusedElement.Equals(txtHeight))
-                        {
-                            MoveFocus(txtHeight, null);
-                            if (RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
-                            {
-                                RectangleWidth.SetStatus(CommandEnums.InputPropertyStatus.Locked);
-                            }
-                        }
-                        break;
+                        SetFocus(txtWidth);
                     }
+                    else if (RectangleHeight.Value <= 0)
+                    {
+                        SetFocus(txtHeight);
+                    }
+                    break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:
                     {
@@ -149,29 +134,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not RectangleParameter rectangleParameter)
+                    if (drawingObject.ShapeParam is not RectangleParameter)
                     {
                         return mousePoint;
                     }
-                    if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        mousePoint = new UnitPoint(StartPoint.Point.X + RectangleWidth.Value, StartPoint.Point.Y + RectangleHeight.Value);
-                    }
-                    else if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Unlocked)
-                    {
-                        mousePoint = new UnitPoint(StartPoint.Point.X + RectangleWidth.Value, mousePoint.Y);
-                        RectangleHeight.SetValue(StartPoint.Point.Y + Math.Abs(mousePoint.Y));
-                    }
-                    else if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        mousePoint = new UnitPoint(mousePoint.X, StartPoint.Point.Y + RectangleHeight.Value);
-                        RectangleWidth.SetValue(StartPoint.Point.X + Math.Abs(mousePoint.X));
-                    }
-                    else
-                    {
-                        RectangleWidth.SetValue(rectangleParameter.Width);
-                        RectangleHeight.SetValue(rectangleParameter.Height);
-                    }
+                    // Unlocked sides follow the pointer; a typed side keeps its size on the pointer's side of the start.
+                    double offsetX = mousePoint.X - StartPoint.Point.X;
+                    double offsetY = mousePoint.Y - StartPoint.Point.Y;
+                    RectangleWidth.SetValue(Math.Abs(offsetX));
+                    RectangleHeight.SetValue(Math.Abs(offsetY));
+                    mousePoint = new UnitPoint(
+                        RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked
+                            ? StartPoint.Point.X + Math.CopySign(RectangleWidth.Value, offsetX) : mousePoint.X,
+                        RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked
+                            ? StartPoint.Point.Y + Math.CopySign(RectangleHeight.Value, offsetY) : mousePoint.Y);
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -197,7 +173,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            return RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked || RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked;
+            return (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked || RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
+                && RectangleWidth.Value > 0 && RectangleHeight.Value > 0;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

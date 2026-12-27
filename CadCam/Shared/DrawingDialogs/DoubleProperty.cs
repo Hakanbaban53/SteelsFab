@@ -1,5 +1,7 @@
 using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using System.ComponentModel;
+using System.Globalization;
 using Avalonia.Controls;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -37,8 +39,40 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public DoubleProperty(TextBox textBox)
         {
+            System.ArgumentNullException.ThrowIfNull(textBox);
             TextBox = textBox;
             Status = CommandEnums.InputPropertyStatus.Unlocked;
+            textBox.AddHandler(DrawingNumericTextBox.UserEditedEvent, (_, _) => ApplyTyped());
+        }
+
+        /// <summary>Reads typed text. A comma and a dot are both the decimal separator, never a thousands separator.</summary>
+        internal static bool TryParseTyped(string? text, out double value)
+        {
+            return double.TryParse(text?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+                && double.IsFinite(value);
+        }
+
+        /// <summary>A typed value is kept at once; clearing the field follows the pointer again.</summary>
+        private void ApplyTyped()
+        {
+            if (string.IsNullOrWhiteSpace(TextBox.Text))
+            {
+                Status = CommandEnums.InputPropertyStatus.Unlocked;
+            }
+            else if (TryParseTyped(TextBox.Text, out double typed))
+            {
+                Lock(typed);
+            }
+        }
+
+        private void Lock(double typed)
+        {
+            // Raising the same value would rewrite the text while it is still being typed ("12." to "12").
+            if (!Value.EqualsInPrecision4(typed))
+            {
+                Value = typed;
+            }
+            Status = CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected void OnPropertyChanged(string propertyName)
@@ -68,20 +102,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public virtual void UpdateValue()
         {
-            double num = TextBox.Text.ConvertToDoubleSafe();
-            if (Status == CommandEnums.InputPropertyStatus.Unlocked)
+            // Compare at the displayed precision so that leaving an untouched field does not lock it.
+            if (TryParseTyped(TextBox.Text, out double typed)
+                && !Value.RoundToThreePrecision().EqualsInPrecision4(typed.RoundToThreePrecision()))
             {
-                if (!Value.EqualsInPrecision4(num))
-                {
-                    SetValue(num);
-                    Status = CommandEnums.InputPropertyStatus.Locked;
-                }
-            }
-            else if (Status == CommandEnums.InputPropertyStatus.Locked && !Value.EqualsInPrecision4(num))
-            {
-                Status = CommandEnums.InputPropertyStatus.Unlocked;
-                SetValue(num);
-                Status = CommandEnums.InputPropertyStatus.Locked;
+                Lock(typed);
             }
         }
     }
