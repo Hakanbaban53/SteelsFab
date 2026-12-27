@@ -26,5 +26,7 @@
     <Setter Property="Background" Value="{DynamicResource ThemeInput}" />
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
     <Setter Property="BorderThickness" Value="1" />
+    <!-- A phone opens its number pad, not the letter keyboard. -->
+    <Setter Property="TextInputOptions.ContentType" Value="Number" />
   </Style>
 </Styles>

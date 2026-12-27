@@ -4690,6 +4690,15 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Łuk</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Łuk: środek</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Łuk: 2 punkty + promień</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Łuk: 3 punkty</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Czy na pewno chcesz zamknąć program?</value>
   </data>

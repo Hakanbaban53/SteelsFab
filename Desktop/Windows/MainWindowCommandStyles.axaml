@@ -133,4 +133,13 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="TextAlignment" Value="Center" />
     </Style>
+    <!-- CAD tool strip: long names take a second line instead of being cut off. -->
+    <Style Selector="local|CommandToolButton.bottom-command.rail">
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="MinHeight" Value="48" />
+    </Style>
+    <Style Selector="local|CommandToolButton.rail /template/ TextBlock#label">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
 </Styles>

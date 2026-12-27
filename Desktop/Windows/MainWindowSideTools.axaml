@@ -230,14 +230,8 @@
     </ContentControl>
     <Border Name="BottomTools" IsVisible="False" Padding="3"
               Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
-        <UniformGrid Rows="1">
+        <UniformGrid Name="BottomBar" Rows="1">
           <ContentControl Name="BottomSelect" HorizontalContentAlignment="Stretch" IsTabStop="False" />
-          <ContentControl Name="BottomMove" HorizontalContentAlignment="Stretch" IsTabStop="False" />
-          <Grid Name="BottomRotate">
-            <ContentControl Name="BottomCadRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
-            <ContentControl Name="BottomCamRotate" HorizontalContentAlignment="Stretch" IsTabStop="False" />
-          </Grid>
-          <ContentControl Name="BottomDimensions" HorizontalContentAlignment="Stretch" IsTabStop="False" />
           <local:CommandToolButton Name="BottomAddPart" Classes="bottom-command tall" IsMomentary="True" IsVisible="False"
                                    Header="{DynamicResource AddPart}" AutomationProperties.Name="{DynamicResource AddPart}" IconName="add-part" />
           <local:CommandToolButton Name="BottomToolPath" Classes="bottom-command tall" IsMomentary="True" IsVisible="False"

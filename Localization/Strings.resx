@@ -5811,6 +5811,15 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>Arc</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>Arc: centre</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>Arc: 2 points + radius</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>Arc: 3 points</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>Are you sure you want to exit the program?</value>
   </data>

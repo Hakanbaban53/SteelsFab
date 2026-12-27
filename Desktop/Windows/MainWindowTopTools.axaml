@@ -43,9 +43,9 @@
                   <local:CommandToolButton.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel>
-                        <local:CommandToolButton Name="btnArc" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc"/>
-                        <local:CommandToolButton Name="btnArc2" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc-2-points"/>
-                        <local:CommandToolButton Name="btnArc3" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Arc" Header="{DynamicResource Arc}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc-3-points"/>
+                        <local:CommandToolButton Name="btnArc" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="ArcCenter" Header="{DynamicResource ArcCenter}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc"/>
+                        <local:CommandToolButton Name="btnArc2" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="ArcTwoPoints" Header="{DynamicResource ArcTwoPoints}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc-2-points"/>
+                        <local:CommandToolButton Name="btnArc3" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="ArcThreePoints" Header="{DynamicResource ArcThreePoints}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="arc-3-points"/>
                       </StackPanel>
                     </Flyout>
                   </local:CommandToolButton.Flyout>

@@ -175,6 +175,9 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
+        /// <summary>Undo and redo, which belong to the side tools.</summary>
+        internal CommandToolButton[] PhoneHistory { get; set; } = [];
+
         internal void RefreshTouchLabels()
         {
             if (desktop)
@@ -194,16 +197,21 @@ namespace SteelsFab.Desktop.Windows
                 }
                 _ = AddTouchCommand(btnSimulation, "Simulation", "simulation");
             }
+            else if (phone)
+            {
+                // The phone draws from its bottom bar, so this strip keeps undo and redo at hand.
+                foreach (CommandToolButton command in PhoneHistory)
+                {
+                    _ = AddTouchCommand(command, command.HeaderResourceKey, command.IconName);
+                }
+            }
             else
             {
                 _ = AddTouchCommand(btnLine, "Line", "line");
                 _ = AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
                 _ = AddTouchCommand(btnCircle, "Circle", "circle");
-                if (!phone)
-                {
-                    AddTouchMenu(TopArc, "Arc", "arc");
-                    _ = AddTouchCommand(btnTrim, "Trim", "trim");
-                }
+                AddTouchMenu(TopArc, "Arc", "arc");
+                _ = AddTouchCommand(btnTrim, "Trim", "trim");
             }
             CommandToolButton allTools = AddTouchButton("TopAllTools", "setting");
             allTools.Click += (_, _) =>

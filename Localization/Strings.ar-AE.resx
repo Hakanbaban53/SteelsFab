@@ -4377,6 +4377,15 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Arc" xml:space="preserve">
     <value>قوس</value>
   </data>
+  <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
+    <value>قوس: المركز</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
+    <value>قوس: نقطتان ونصف قطر</value>
+  </data>
+  <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
+    <value>قوس: 3 نقاط</value>
+  </data>
   <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
     <value>هل أنت متأكد أنك تريد الخروج من البرنامج؟</value>
   </data>
