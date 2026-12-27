@@ -6646,6 +6646,33 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>Kesim Yolu Strateji</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Başlangıç köşesi</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Yön</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Dikey</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Dikey zikzak</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Yatay</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Yatay zikzak</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Kontur boyunca</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Dış konturlar</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>İç konturlar</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Strateji Kesme</value>
   </data>
@@ -7953,9 +7980,6 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Dışa aktarma biçimi</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>Seçimin hatırlanır; düğme bir daha sormaz.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7965,23 +7989,20 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + PDF raporu</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Program ve rapor birlikte</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>Torç komutlu</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>XY önizleme (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Torç komutu yok, makineye gönderme</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Rapor ve çizim</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>PDF raporu</value>

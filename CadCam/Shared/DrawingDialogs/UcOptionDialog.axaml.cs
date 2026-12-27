@@ -297,27 +297,26 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private NumericUpDown UdLeadThickness => leadInOutSettings.udLeadThickness;
         private bool initialized;
         private CommonEnums.EApplicationMode CurrentApplicationMode { get; set; }
-        private RadioButton RbtnOuterStrategy1 => outerCuttingStrategySettings.rbtnOuterStrategy1;
-        private RadioButton RbtnOuterStrategy2 => outerCuttingStrategySettings.rbtnOuterStrategy2;
-        private RadioButton RbtnOuterStrategy3 => outerCuttingStrategySettings.rbtnOuterStrategy3;
-        private RadioButton RbtnOuterStrategy4 => outerCuttingStrategySettings.rbtnOuterStrategy4;
-        private RadioButton RbOuterXPlusYPlus => outerCuttingStrategySettings.rbOuterXPlusYPlus;
-        private RadioButton RbOuterXPlusYMinus => outerCuttingStrategySettings.rbOuterXPlusYMinus;
-        private RadioButton RbOuterXMinusYPlus => outerCuttingStrategySettings.rbOuterXMinusYPlus;
-        private RadioButton RbOuterXMinusYMinus => outerCuttingStrategySettings.rbOuterXMinusYMinus;
-        private RadioButton RbtnInnerStrategy1 => innerCuttingStrategySettings.rbtnInnerStrategy1;
-        private RadioButton RbtnInnerStrategy2 => innerCuttingStrategySettings.rbtnInnerStrategy2;
-        private RadioButton RbtnInnerStrategy3 => innerCuttingStrategySettings.rbtnInnerStrategy3;
-        private RadioButton RbtnInnerStrategy4 => innerCuttingStrategySettings.rbtnInnerStrategy4;
-        private RadioButton RbtnInnerStrategy5 => innerCuttingStrategySettings.rbtnInnerStrategy5;
-        private RadioButton RbInnerXPlusYPlus => innerCuttingStrategySettings.rbInnerXPlusYPlus;
-        private RadioButton RbInnerXPlusYMinus => innerCuttingStrategySettings.rbInnerXPlusYMinus;
-        private RadioButton RbInnerXMinusYPlus => innerCuttingStrategySettings.rbInnerXMinusYPlus;
-        private RadioButton RbInnerXMinusYMinus => innerCuttingStrategySettings.rbInnerXMinusYMinus;
-        private StackPanel PnlCommonCutStrategy => outerCuttingStrategySettings.pnlCommonCutStrategy;
-        private RadioButton RbtnPartCut => outerCuttingStrategySettings.rbtnPartCut;
-        private RadioButton RbtnSliceCut => outerCuttingStrategySettings.rbtnSliceCut;
-        private CheckBox ChkGenerateLeadOppositeToCuttingStrategy => outerCuttingStrategySettings.chkGenerateLeadOppositeToCuttingStrategy;
+        private RadioButton RbtnOuterStrategy1 => cuttingStrategySettings.outer.rbtnStrategy1;
+        private RadioButton RbtnOuterStrategy2 => cuttingStrategySettings.outer.rbtnStrategy2;
+        private RadioButton RbtnOuterStrategy3 => cuttingStrategySettings.outer.rbtnStrategy3;
+        private RadioButton RbtnOuterStrategy4 => cuttingStrategySettings.outer.rbtnStrategy4;
+        private RadioButton RbOuterXPlusYPlus => cuttingStrategySettings.outer.rbXPlusYPlus;
+        private RadioButton RbOuterXPlusYMinus => cuttingStrategySettings.outer.rbXPlusYMinus;
+        private RadioButton RbOuterXMinusYPlus => cuttingStrategySettings.outer.rbXMinusYPlus;
+        private RadioButton RbOuterXMinusYMinus => cuttingStrategySettings.outer.rbXMinusYMinus;
+        private RadioButton RbtnInnerStrategy1 => cuttingStrategySettings.inner.rbtnStrategy1;
+        private RadioButton RbtnInnerStrategy2 => cuttingStrategySettings.inner.rbtnStrategy2;
+        private RadioButton RbtnInnerStrategy3 => cuttingStrategySettings.inner.rbtnStrategy3;
+        private RadioButton RbtnInnerStrategy4 => cuttingStrategySettings.inner.rbtnStrategy4;
+        private RadioButton RbtnInnerStrategy5 => cuttingStrategySettings.inner.rbtnStrategy5;
+        private RadioButton RbInnerXPlusYPlus => cuttingStrategySettings.inner.rbXPlusYPlus;
+        private RadioButton RbInnerXPlusYMinus => cuttingStrategySettings.inner.rbXPlusYMinus;
+        private RadioButton RbInnerXMinusYPlus => cuttingStrategySettings.inner.rbXMinusYPlus;
+        private RadioButton RbInnerXMinusYMinus => cuttingStrategySettings.inner.rbXMinusYMinus;
+        private RadioButton RbtnPartCut => cuttingStrategySettings.rbtnPartCut;
+        private RadioButton RbtnSliceCut => cuttingStrategySettings.rbtnSliceCut;
+        private CheckBox ChkGenerateLeadOppositeToCuttingStrategy => cuttingStrategySettings.chkGenerateLeadOppositeToCuttingStrategy;
         private SheetTextBox TxtWorkDistance => bevelSettings.txtWorkDistance;
         private CheckBox ChkHeightControl => bevelSettings.chkHeightControl;
         private CheckBox ChkShowTopBevelObjects => bevelSettings.chkShowTopBevelObjects;
@@ -471,8 +470,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             tabLeadInLeadOut.IsVisible = visible;
             tabDisplay.IsVisible = visible;
             tabPdfSettings.IsVisible = visible;
-            tabOuterCuttingPathStrategy.IsVisible = visible;
-            tabInnerCuttingPathStrategy.IsVisible = visible;
+            tabCuttingStrategy.IsVisible = visible;
             tabObjectSnap.IsVisible = visible;
             tabBevelCut.IsVisible = visible;
             tabSheetPositionType.IsVisible = visible;
@@ -491,9 +489,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             int selected = tabControl.SelectedIndex;
             btnBack.IsEnabled = Enumerable.Range(0, Math.Max(0, selected)).Any(IsTabAvailable);
             btnNext.IsEnabled = selected >= 0 && Enumerable.Range(selected + 1, tabControl.Items.Count - selected - 1).Any(IsTabAvailable);
-            // The cutting strategy tabs are not a wizard, so the tabs alone switch between them.
-            bool wizard = !OptionDialogTabs.All(tab => tab is CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy
-                or CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy or CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
+            // The cutting strategy is a single page, not a wizard.
+            bool wizard = !OptionDialogTabs.All(tab => tab is CommonEnums.OptionDialogTabs.CuttingPathStrategy
+                or CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
             btnBack.IsVisible = btnNext.IsVisible = wizard;
             btnNext.IsDefault = wizard && btnNext.IsEnabled;
             btnUpdate.IsDefault = !btnNext.IsDefault;
@@ -547,12 +545,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     case CommonEnums.OptionDialogTabs.BevelCut:
                         tabBevelCut.IsVisible = true;
                         break;
-                    case CommonEnums.OptionDialogTabs.OuterCuttingPathStrategy:
-                        tabOuterCuttingPathStrategy.IsVisible = true;
-                        PnlCommonCutStrategy.IsVisible = false;
-                        break;
-                    case CommonEnums.OptionDialogTabs.InnerCuttingPathStrategy:
-                        tabInnerCuttingPathStrategy.IsVisible = true;
+                    case CommonEnums.OptionDialogTabs.CuttingPathStrategy:
+                        tabCuttingStrategy.IsVisible = true;
+                        cuttingStrategySettings.ShowCommonCut(false);
                         break;
                     case CommonEnums.OptionDialogTabs.SheetPosition:
                         tabSheetPositionType.IsVisible = true;
@@ -564,8 +559,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         tabFileManagement.IsVisible = true;
                         break;
                     case CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut:
-                        tabOuterCuttingPathStrategy.IsVisible = true;
-                        PnlCommonCutStrategy.IsVisible = true;
+                        tabCuttingStrategy.IsVisible = true;
+                        cuttingStrategySettings.ShowCommonCut(true);
                         break;
                     case CommonEnums.OptionDialogTabs.All:
                         SetOptionTabsVisible(true);
@@ -585,7 +580,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
             CommonEnums.OptionDialogTabs optionDialogTabs = OptionDialogTabs.First();
-            tabControl.SelectedIndex = optionDialogTabs == CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut ? 8 : (int)optionDialogTabs;
+            tabControl.SelectedIndex = (int)(optionDialogTabs == CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut
+                ? CommonEnums.OptionDialogTabs.CuttingPathStrategy : optionDialogTabs);
         }
 
         public void MakeSheetOptionsDisable()

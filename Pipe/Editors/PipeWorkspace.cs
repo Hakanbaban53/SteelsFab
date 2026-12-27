@@ -165,15 +165,20 @@ namespace SteelsFab.Pipe.Editors
             SelectedPage = catalogPage;
         }
 
-        public void CloseSelectedPage()
+        /// <summary>Closes an editor. Closing the selected one selects the page before it.</summary>
+        public void ClosePage(Page page)
         {
-            if (!CanCloseSelectedPage)
+            ArgumentNullException.ThrowIfNull(page);
+            if (page.Editor == null || !pages.Contains(page))
             {
                 return;
             }
 
-            Page page = SelectedPage;
-            SelectedPage = pages[pages.IndexOf(page) - 1];
+            if (page == SelectedPage)
+            {
+                SelectedPage = pages[pages.IndexOf(page) - 1];
+            }
+
             page.Release();
             _ = pages.Remove(page);
             _ = drawings.Remove(page);

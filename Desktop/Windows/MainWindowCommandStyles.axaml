@@ -48,9 +48,6 @@
       <Setter Property="Height" Value="35" />
       <Setter Property="VerticalAlignment" Value="Top" />
     </Style>
-    <Style Selector="local|CommandToolButton.primary">
-      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-    </Style>
     <Style Selector="local|CommandToolButton.tall">
       <Setter Property="Height" Value="NaN" />
       <Setter Property="MinHeight" Value="44" />
@@ -79,24 +76,16 @@
     <Style Selector="local|CommandToolButton:checked">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
+    <!-- A selected command shows only its background, so that its size and its neighbours stay put. -->
     <Style Selector="local|CommandToolButton:pressed /template/ Border#surface,
                      local|CommandToolButton:checked /template/ Border#surface">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-    </Style>
-    <Style Selector="local|CommandToolButton:checked /template/ Border#surface">
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
-      <Setter Property="BorderThickness" Value="1" />
-    </Style>
-    <Style Selector="local|CommandToolButton:checked /template/ TextBlock#caption">
-      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="local|CommandToolButton.menu.active">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
     <Style Selector="local|CommandToolButton.menu.active /template/ Border#surface">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
-      <Setter Property="BorderThickness" Value="1" />
     </Style>
     <Style Selector="local|CommandToolButton:focus-visible /template/ Border#surface">
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />

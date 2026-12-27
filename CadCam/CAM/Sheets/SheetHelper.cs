@@ -1,4 +1,5 @@
 using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
@@ -31,6 +32,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return Path.Combine(ApplicationPaths.MultiSheetDirectory, DateTime.Now.Ticks + ".CCM");
         }
 
+        // Loading a sheet takes its path as matching its parts, so an outdated one is not kept.
+        private static ToolPath CurrentToolPathOf(CamCanvas camCanvas)
+        {
+            return camCanvas.IsToolPathCurrent ? camCanvas.ToolPath : [];
+        }
+
         public static SheetInfo GetSheet(CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(camCanvas);
@@ -48,7 +55,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 SheetSize = camCanvas.GetMCanvasSizeInSizeF(),
                 StockSheetId = camCanvas.StockSheetId,
                 IsStockSheetQtyUpdated = camCanvas.IsStockSheetQtyUpdated,
-                ToolPath = camCanvas.ToolPath,
+                ToolPath = CurrentToolPathOf(camCanvas),
                 FileName = camCanvas.CurrentSheetName,
                 SheetMargins = GetSheetMarginsFromCanvas(camCanvas),
                 DistanceBetweenShapes = GetPartSpacingFromCanvas(camCanvas),
@@ -432,7 +439,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 FileName = fileName,
                 ActiveLayer = camCanvas.DataModel.ActiveLayer,
                 InformerLayer = camCanvas.DataModel.InformerLayer,
-                ToolPath = camCanvas.ToolPath,
+                ToolPath = CurrentToolPathOf(camCanvas),
                 SheetSize = new SizeF((float)camCanvas.Width, (float)camCanvas.Height),
                 ReplicationCount = camCanvas.CurrentSheetReplicateCount,
                 StockSheetId = camCanvas.StockSheetId,

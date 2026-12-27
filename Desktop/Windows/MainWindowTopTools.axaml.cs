@@ -191,7 +191,7 @@ namespace SteelsFab.Desktop.Windows
                 // A phone generates the tool path from its bottom bar, and simulation starts beside Export or there too.
                 if (!phone)
                 {
-                    AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath").Classes.Add("primary");
+                    _ = AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath");
                 }
 
                 AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");

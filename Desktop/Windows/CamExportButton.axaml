@@ -6,13 +6,6 @@
     <Style Selector="Button.pill.split">
       <Setter Property="MinHeight" Value="44" />
     </Style>
-    <Style Selector="RadioButton.export-format">
-      <Setter Property="Padding" Value="8,4" />
-      <Setter Property="MinHeight" Value="44" />
-      <Setter Property="HorizontalAlignment" Value="Stretch" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-    </Style>
   </UserControl.Styles>
   <Grid ColumnDefinitions="*,2,Auto">
     <Button Name="Main" Classes="pill primary split" HorizontalAlignment="Stretch" Click="Main_Click"
@@ -27,9 +20,9 @@
       <PathIcon Data="{DynamicResource IconExpand}" Width="12" Height="8" />
       <Button.Flyout>
         <Flyout Placement="TopEdgeAlignedRight">
-          <StackPanel Width="272">
+          <StackPanel Width="320">
             <ScrollViewer MaxHeight="430" HorizontalScrollBarVisibility="Disabled">
-              <StackPanel Name="Options" Spacing="2" />
+              <StackPanel Name="Options" Spacing="6" />
             </ScrollViewer>
             <ContentControl Name="FolderRow" HorizontalContentAlignment="Stretch" />
           </StackPanel>

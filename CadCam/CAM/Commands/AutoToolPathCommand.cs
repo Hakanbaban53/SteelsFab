@@ -54,6 +54,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             LeadHelper.SetLeadValidationParameters();
             camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            // Generating only adds the missing leads. A path made before the parts changed would keep its old
+            // cutting order, so it is built again, removed from the end for undo to put it back in order.
+            if (!camCanvas.IsToolPathCurrent)
+            {
+                while (camCanvas.ToolPath.Count > 0)
+                {
+                    camCanvas.ToolPath.RemoveAt(camCanvas.ToolPath.Count - 1);
+                }
+            }
             camCanvas.ToolPath.GenerateToolPathAsPerSequence();
             camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             LeadHelper.ShowLeadDistortionWarning(CurrentCanvas);

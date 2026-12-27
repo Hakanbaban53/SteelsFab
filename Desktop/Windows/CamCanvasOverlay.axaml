@@ -48,7 +48,7 @@
     </Style>
   </UserControl.Styles>
   <Panel Name="Root" Margin="10">
-    <Border Name="SheetSwitcher" Classes="floating" Padding="2" HorizontalAlignment="Left" VerticalAlignment="Top">
+    <Border Name="SheetSwitcher" Classes="floating" MinHeight="46" HorizontalAlignment="Left" VerticalAlignment="Top">
       <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
         <Button Name="PreviousSheet" Classes="round" AutomationProperties.AutomationId="CamPreviousSheet">
           <Path Width="6" Height="10" Stretch="Uniform" Data="M 5,0 L 0,5 L 5,10" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.5" />
@@ -66,7 +66,9 @@
     </StackPanel>
     <ContentControl Name="ChipsHost" HorizontalAlignment="Left" VerticalAlignment="Bottom">
       <WrapPanel Name="Chips" ItemSpacing="6" LineSpacing="6">
-        <Border Name="MaterialChip" Classes="floating chip" MinHeight="34">
+        <!-- Shaped like the buttons beside it, which have no shadow. -->
+        <Border Name="MaterialChip" Classes="chip" MinHeight="34" CornerRadius="17" BorderThickness="1"
+                Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}">
           <TextBlock Name="Material" FontSize="12" VerticalAlignment="Center" />
         </Border>
         <Button Name="SpacingChip" Classes="pill" AutomationProperties.AutomationId="CamPartSpacingChip">
@@ -94,6 +96,9 @@
       </WrapPanel>
     </ContentControl>
     <StackPanel Name="TouchTools" Spacing="8" VerticalAlignment="Bottom">
+      <Border Name="HintFrame" Classes="floating chip" HorizontalAlignment="Center" IsVisible="False">
+        <TextBlock Name="Hint" FontSize="12" TextWrapping="Wrap" TextAlignment="Center" />
+      </Border>
       <Border Name="SelectionNoteFrame" Classes="floating chip" HorizontalAlignment="Center">
         <TextBlock Name="SelectionNote" FontSize="12" TextWrapping="Wrap" />
       </Border>

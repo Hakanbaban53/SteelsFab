@@ -3732,6 +3732,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         return null;
                     }
+                    firstCamShapes = CuttingOrderHelper.ShortenZigZagRapids(firstCamShapes, configurationSettings);
                     List<CAMShapeTool>? orderedShapes = ReorderCommonCutGroups(firstCamShapes);
                     if (orderedShapes is null)
                     {

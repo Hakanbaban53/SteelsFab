@@ -186,7 +186,8 @@ namespace SteelsFab.Desktop.Windows
         {
             drawingStatusBar = drawingSurface.StatusBar;
             drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null!);
-            drawingStatusBar.CommandsChanged += () => camOverlay?.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel);
+            drawingStatusBar.CommandsChanged += () => camOverlay?.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel,
+                drawingStatusBar.OperationStatus);
             drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null!);
             drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
             drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
@@ -303,14 +304,18 @@ namespace SteelsFab.Desktop.Windows
                 camWorkspacePanel.Chips.IsVisible = !side;
             }
 
-            ShowAddPartOnce();
+            ShowPanelCommandsOnce();
             ScheduleCamState();
         }
 
-        /// <summary>The open side panel has its own Add Part, so the rail only offers it without one.</summary>
-        private void ShowAddPartOnce()
+        /// <summary>
+        /// The open side panel has its own Add Part and Export, and the drawer keeps Export on screen, so the rail only
+        /// offers what is not there already.
+        /// </summary>
+        private void ShowPanelCommandsOnce()
         {
             sideTools.btnAddPart.IsVisible = !drawingSurface.IsSidePanelOpen;
+            sideTools.ShowExport(commandLayout == CommandLayout.Desktop && !drawingSurface.IsSidePanelOpen);
         }
 
         private void CadViewportPanned(object? sender, EventArgs e)

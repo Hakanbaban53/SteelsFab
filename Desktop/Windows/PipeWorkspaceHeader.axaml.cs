@@ -106,8 +106,13 @@ namespace SteelsFab.Desktop.Windows
 
         private void PipeCloseEditor_Click(object? sender, RoutedEventArgs e)
         {
-            ((PipeWorkspace)DataContext!).CloseSelectedPage();
-            _ = PipePageTabs.SelectedItem is { } page && PipePageTabs.ContainerFromItem(page) is TabItem selected
+            if (sender is not Control { DataContext: PipeWorkspace.Page page })
+            {
+                return;
+            }
+
+            ((PipeWorkspace)DataContext!).ClosePage(page);
+            _ = PipePageTabs.SelectedItem is { } open && PipePageTabs.ContainerFromItem(open) is TabItem selected
                 ? selected.Focus()
                 : PipeCatalogButton.Focus();
         }

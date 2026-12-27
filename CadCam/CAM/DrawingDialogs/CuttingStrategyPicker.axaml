@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:appearance="using:SteelsFab.Appearance"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CuttingStrategyPicker" x:ClassModifier="internal"
+             x:CompileBindings="False">
+  <StackPanel Spacing="8">
+    <TextBlock Classes="caption" Text="{DynamicResource CuttingStartCorner}" />
+    <!-- The corners around the preview pick where cutting starts. The tags name the axis directions, so
+         "left-top" starts at the lower left. -->
+    <Grid HorizontalAlignment="Center">
+      <Image Name="imgPreview" Margin="28,4" MaxHeight="180" Stretch="Uniform" />
+      <RadioButton Name="rbXPlusYMinus" Tag="left-bottom" Classes="corner" IsCheckedChanged="ChoiceChanged"
+                   HorizontalAlignment="Left" VerticalAlignment="Top" />
+      <RadioButton Name="rbXMinusYMinus" Tag="right-bottom" Classes="corner" IsCheckedChanged="ChoiceChanged"
+                   HorizontalAlignment="Right" VerticalAlignment="Top" />
+      <RadioButton Name="rbXPlusYPlus" Tag="left-top" Classes="corner" IsCheckedChanged="ChoiceChanged" IsChecked="True"
+                   HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+      <RadioButton Name="rbXMinusYPlus" Tag="right-top" Classes="corner" IsCheckedChanged="ChoiceChanged"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+    </Grid>
+    <TextBlock Classes="caption" Text="{DynamicResource CuttingDirectionChoice}" />
+    <UniformGrid Columns="2" ColumnSpacing="6" RowSpacing="6">
+      <RadioButton Name="rbtnStrategy1" Classes="choice" IsCheckedChanged="ChoiceChanged" IsChecked="True">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <appearance:AvaloniaCommandIcon IconName="strategy-vertical" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Text="{DynamicResource CuttingVertical}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+      </RadioButton>
+      <RadioButton Name="rbtnStrategy2" Classes="choice" IsCheckedChanged="ChoiceChanged">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <appearance:AvaloniaCommandIcon IconName="strategy-vertical-alternate" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Text="{DynamicResource CuttingVerticalZigzag}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+      </RadioButton>
+      <RadioButton Name="rbtnStrategy3" Classes="choice" IsCheckedChanged="ChoiceChanged">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Text="{DynamicResource CuttingHorizontal}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+      </RadioButton>
+      <RadioButton Name="rbtnStrategy4" Classes="choice" IsCheckedChanged="ChoiceChanged">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <appearance:AvaloniaCommandIcon IconName="strategy-horizontal-alternate" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Text="{DynamicResource CuttingHorizontalZigzag}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+      </RadioButton>
+      <RadioButton Name="rbtnStrategy5" Classes="choice" IsCheckedChanged="ChoiceChanged" IsVisible="False">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <appearance:AvaloniaCommandIcon IconName="strategy-around-contour" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
+          <TextBlock Text="{DynamicResource CuttingAroundContour}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+      </RadioButton>
+    </UniformGrid>
+  </StackPanel>
+</UserControl>

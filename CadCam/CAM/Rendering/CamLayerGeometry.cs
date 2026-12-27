@@ -105,7 +105,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
 
             Configuration preferences = Configuration.GetConfiguration();
-            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(canvasRenderTarget, colors, strokeWidth,
+            CurrentToolPath(canvas)?.DrawScreen(canvasRenderTarget, colors, strokeWidth,
                 preferences.LeadInOutThickness, preferences.ShowRapidMoves);
 
             DrawingGroup annotations = new();
@@ -141,8 +141,14 @@ namespace SteelsFab.CadCam.CAM.Rendering
         private static DrawingGroup? CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth)
         {
             Configuration preferences = Configuration.GetConfiguration();
-            return canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth,
+            return CurrentToolPath(canvas)?.CreateDrawing(colors, strokeWidth,
                 preferences.LeadInOutThickness, showRapidMoves: preferences.ShowRapidMoves);
+        }
+
+        // A path made before the parts last changed no longer fits them, so it is not drawn.
+        private static ToolPathGeometryDrawingObjects? CurrentToolPath(CamCanvas canvas)
+        {
+            return canvas.IsToolPathCurrent ? canvas.ToolPath.GetToolPathGeometryDrawingObjects() : null;
         }
 
         private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,

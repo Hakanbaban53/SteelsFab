@@ -100,8 +100,9 @@ namespace SteelsFab.Desktop.Windows
 
         private double HalfHeight => Math.Clamp(available * 0.35, 140, 380);
 
-        // The handle, header, figures and export row stay on screen around the open drawer.
-        private double FullHeight => Math.Max(HalfHeight, available - 240);
+        // Dragged all the way up, the drawer covers the canvas: the handle, header and footer take the rest of the height.
+        private double FullHeight => Math.Max(HalfHeight,
+            available - DrawerHandle.DesiredSize.Height - Header.DesiredSize.Height - FooterFrame.DesiredSize.Height);
 
         private double DrawerHeight => Body.IsVisible ? Body.Height : 0;
 

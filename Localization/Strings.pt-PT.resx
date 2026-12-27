@@ -6366,6 +6366,33 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>CuttingPath Estratégia</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>Canto inicial</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>Direção</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>Vertical em ziguezague</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>Horizontal em ziguezague</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>Ao redor do contorno</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>Contornos exteriores</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>Contornos interiores</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>Corte Estratégia</value>
   </data>
@@ -7673,9 +7700,6 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>Formato de exportação</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>A escolha é memorizada; o botão não volta a perguntar.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7685,23 +7709,20 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + relatório PDF</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>Programa e relatório juntos</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>Com comandos da tocha</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>Pré-visualização XY (.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>Sem comandos da tocha; não envie para a máquina</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>Relatórios e desenhos</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>Relatório PDF</value>

@@ -75,6 +75,9 @@ namespace SteelsFab.Desktop.Windows
             SheetSwitcher.IsVisible = count > 0;
             SheetPosition.Text = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Cam.SheetPosition"), index + 1, count);
             SheetSize.Text = size;
+            // With one sheet there is nowhere to step, so only its name and size show.
+            PreviousSheet.IsVisible = NextSheet.IsVisible = count > 1;
+            SheetSwitcher.Padding = new Avalonia.Thickness(count > 1 ? 2 : 12, 2);
             PreviousSheet.IsEnabled = index > 0;
             NextSheet.IsEnabled = index >= 0 && index < count - 1;
         }
@@ -106,8 +109,11 @@ namespace SteelsFab.Desktop.Windows
             RapidToggle.IsChecked = RapidPill.IsChecked = rapidMoves;
         }
 
-        internal void ShowCommands(string? repeatLabel, bool canCancel)
+        // The hint shows only while a command runs: the idle ones speak of keys and mouse buttons.
+        internal void ShowCommands(string? repeatLabel, bool canCancel, string? hint)
         {
+            Hint.Text = hint;
+            HintFrame.IsVisible = canCancel && !string.IsNullOrEmpty(hint);
             RepeatButton.IsVisible = repeatLabel != null;
             ToolTip.SetTip(RepeatButton, repeatLabel);
             Avalonia.Automation.AutomationProperties.SetName(RepeatButton, repeatLabel);

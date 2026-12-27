@@ -6375,6 +6375,33 @@ English to Arabic translation
   <data name="Wpf.ucoptiondialog.CuttingPathStrategy" xml:space="preserve">
     <value>استراتيجية مسار القطع</value>
   </data>
+  <data name="Wpf.ucoptiondialog.CuttingStartCorner" xml:space="preserve">
+    <value>زاوية البدء</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingDirectionChoice" xml:space="preserve">
+    <value>الاتجاه</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVertical" xml:space="preserve">
+    <value>رأسي</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingVerticalZigzag" xml:space="preserve">
+    <value>رأسي متعرج</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontal" xml:space="preserve">
+    <value>أفقي</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingHorizontalZigzag" xml:space="preserve">
+    <value>أفقي متعرج</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingAroundContour" xml:space="preserve">
+    <value>حول المحيط</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingOuterContours" xml:space="preserve">
+    <value>المحيطات الخارجية</value>
+  </data>
+  <data name="Wpf.ucoptiondialog.CuttingInnerContours" xml:space="preserve">
+    <value>المحيطات الداخلية</value>
+  </data>
   <data name="Wpf.ucoptiondialog.CuttingStrategy" xml:space="preserve">
     <value>قطع الاستراتيجية</value>
   </data>
@@ -7682,9 +7709,6 @@ English to Arabic translation
   <data name="Cam.ExportOptions" xml:space="preserve">
     <value>صيغة التصدير</value>
   </data>
-  <data name="Cam.ExportRemembered" xml:space="preserve">
-    <value>يُحفظ اختيارك ولن يسألك الزر مرة أخرى.</value>
-  </data>
   <data name="Cam.ExportEssi" xml:space="preserve">
     <value>ESSI (.MPG)</value>
   </data>
@@ -7694,23 +7718,20 @@ English to Arabic translation
   <data name="Cam.ExportEssiPdf" xml:space="preserve">
     <value>ESSI + تقرير PDF</value>
   </data>
-  <data name="Cam.ExportEssiPdfNote" xml:space="preserve">
-    <value>البرنامج والتقرير معًا</value>
-  </data>
   <data name="Cam.ExportAjanNc" xml:space="preserve">
     <value>AJAN G-code (.NC)</value>
   </data>
   <data name="Cam.ExportAjanCam" xml:space="preserve">
     <value>AJAN G-code (.CAM)</value>
   </data>
-  <data name="Cam.ExportTorchCommands" xml:space="preserve">
-    <value>مع أوامر الشعلة</value>
-  </data>
   <data name="Cam.ExportPreview" xml:space="preserve">
     <value>معاينة XY ‏(.gcode)</value>
   </data>
   <data name="Cam.ExportPreviewWarning" xml:space="preserve">
     <value>بدون أوامر الشعلة؛ لا ترسلها إلى الماكينة</value>
+  </data>
+  <data name="Cam.ExportReports" xml:space="preserve">
+    <value>التقارير والرسومات</value>
   </data>
   <data name="Cam.ExportPdf" xml:space="preserve">
     <value>تقرير PDF</value>
