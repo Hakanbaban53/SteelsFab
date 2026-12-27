@@ -68,6 +68,28 @@ namespace SteelsFab.CadCam.CAD.Canvases
             clipboard = AddBeside(clipboard);
         }
 
+        /// <summary>Puts one shape in the place of another, selected; a single undo step unless it is only a preview.</summary>
+        internal void ReplaceShape(IDrawObject old, IDrawObject replacement, bool recordUndo = true)
+        {
+            bool capturing = DataModel.UndoRedoBuffer.CanCapture;
+            DataModel.UndoRedoBuffer.CanCapture = recordUndo;
+            if (recordUndo)
+            {
+                DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            }
+            DataModel.RemoveSelectedObjects();
+            DataModel.DeleteObjects(DataModel.ActiveLayer, [old]);
+            DataModel.AddObject(DataModel.ActiveLayer, replacement);
+            if (recordUndo)
+            {
+                DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            }
+            DataModel.UndoRedoBuffer.CanCapture = capturing;
+            DataModel.UpdateRTree();
+            DataModel.AddObjectToSelectedList(replacement);
+            DoInvalidate();
+        }
+
         internal void DuplicateSelection()
         {
             _ = AddBeside(CopiesOfSelection());

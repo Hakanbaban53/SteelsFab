@@ -5,6 +5,8 @@ using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Runtime.Serialization;
 using System.Diagnostics;
+using System.Globalization;
+using SteelsFab.CommonResources;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -204,6 +206,15 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override string GetInfoAsString()
         {
+            if (RoundedRectangle.TryRead(this, out RectangleF outline, out double radius))
+            {
+                static string Part(string key, double value)
+                {
+                    return $"{CustomResourceManager.GetUIMessage(key)}= {value.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture)}";
+                }
+
+                return $"{CustomResourceManager.GetUIMessage("RECTANGLE")} : {Part("WIDTH", outline.Width)} | {Part("HEIGHT", outline.Height)} | {Part("RADIUS", radius)}";
+            }
             return "Join Tool : Total " + JointToolParameter.DrawingObjects.Count + " Objects";
         }
 

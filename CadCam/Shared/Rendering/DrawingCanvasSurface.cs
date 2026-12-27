@@ -100,6 +100,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private IPointer? pendingTouchPointer;
         private Vector2 pendingTouchPosition;
         private Vector2 aimPosition;
+        private bool isTouchInput;
         private int pendingTouchClickCount;
         private bool touchLongPressTriggered;
         private Vector2 touchPressPosition;
@@ -192,6 +193,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         /// <summary>True while a finger is down and will place a point where it lifts.</summary>
         internal bool IsAimingByTouch => pendingTouchPointer != null && !touchGesture.IsClaimed && !touchLongPressTriggered && TouchPlacesOnRelease?.Invoke() == true;
+
+        /// <summary>How far from a small handle a finger still grabs it, in drawing units; zero for a mouse.</summary>
+        internal double TouchReach => isTouchInput ? 20 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / ViewScale : 0;
 
         /// <summary>Shows what the finger covers, enlarged, in the upper corner away from the finger.</summary>
         private void DrawLoupe(DrawingContext context, PixelSize frame)
@@ -337,7 +341,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             base.OnPointerPressed(e);
             ArgumentNullException.ThrowIfNull(e);
-            if (e.Pointer.Type == PointerType.Touch)
+            isTouchInput = e.Pointer.Type == PointerType.Touch;
+            if (isTouchInput)
             {
                 touchGesture.Press(this, e);
                 if (!touchGesture.IsClaimed)

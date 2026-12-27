@@ -36,6 +36,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private UnitPoint dragFrom;
 
+        private CornerRadiusDrag? radiusDrag;
+
         public ICommand? ParentCommand { get; set; }
 
         public SelectCommand()
@@ -137,6 +139,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Cancel()
         {
+            radiusDrag?.Cancel();
+            radiusDrag = null;
             CurrentCanvas.DataModel.DeselectedAllShapes();
             CurrentCanvas.DoInvalidate();
         }
@@ -214,6 +218,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
             }
+            if (CurrentCanvas is CadCanvas cadCanvas && CurrentCanvas.InputModifiers == KeyModifiers.None &&
+                (radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null)
+            {
+                CurrentOperationStatus = CommandEnums.CommandStatus.SelectMove;
+                return;
+            }
             if (!isBevelEdgeSelectionModeOn)
             {
                 if (CurrentCanvas is CadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
@@ -247,6 +257,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void UpdateSelectionRectangle()
         {
+            if (radiusDrag != null)
+            {
+                radiusDrag.Move(MousePoint);
+                return;
+            }
             if (dragShape is { } shape && HasDragged())
             {
                 StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
@@ -257,6 +272,12 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void HandlePointerUp()
         {
+            if (radiusDrag != null)
+            {
+                radiusDrag.Finish(MousePoint);
+                radiusDrag = null;
+                return;
+            }
             // A touch drag can arrive as a press and a release without moves in between.
             if (dragShape is { } shape && HasDragged())
             {

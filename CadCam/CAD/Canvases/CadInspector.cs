@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
     /// <summary>The size and place of the one selected shape, changed by typing.</summary>
     internal sealed class CadInspector : Border
     {
-        private enum Field { Width, Height, Diameter, Length, Angle, X, Y }
+        private enum Field { Width, Height, Radius, Diameter, Length, Angle, X, Y }
 
         private readonly TextBlock title = new() { Classes = { "drawing-input-label" }, FontSize = 14 };
         private readonly WrapPanel fields = new();
@@ -52,11 +52,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (selected != shape)
             {
                 shape = selected;
-                title.Text = source.GetStatusBarMessage(shape!.ObjectType.ToString().ToUpperInvariant());
+                // A rounded rectangle is a joined contour, and still reads as a rectangle here.
+                CommonEnums.EShape kind = values.Any(value => value.Field == Field.Radius) ? CommonEnums.EShape.Rectangle : shape!.ObjectType;
+                title.Text = source.GetStatusBarMessage(kind.ToString().ToUpperInvariant());
                 fields.Children.Clear();
                 foreach ((Field field, _) in values)
                 {
-                    fields.Children.Add(Row(shape, field));
+                    fields.Children.Add(Row(shape!, field));
                 }
             }
 
@@ -72,13 +74,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
             IsVisible = true;
         }
 
-        private static (Field, double)[] Values(IDrawObject shape)
+        private static (Field Field, double Value)[] Values(IDrawObject shape)
         {
+            bool upright = RoundedRectangle.TryRead(shape, out RectangleF outline, out double radius);
+            if (upright && shape is JoinTool)
+            {
+                return [(Field.Width, outline.Width), (Field.Height, outline.Height), (Field.Radius, radius), (Field.X, outline.X), (Field.Y, outline.Y)];
+            }
+
             switch (shape.ShapeParam)
             {
                 case RectangleParameter rectangle:
                     RectangleF bounds = shape.GetBoundingRectWOThreshold();
-                    return [(Field.Width, rectangle.BrowsableWidth), (Field.Height, rectangle.BrowsableHeight), (Field.X, bounds.X), (Field.Y, bounds.Y)];
+                    (Field, double)[] corners = upright ? [(Field.Radius, 0)] : [];
+                    return [(Field.Width, rectangle.BrowsableWidth), (Field.Height, rectangle.BrowsableHeight), .. corners, (Field.X, bounds.X), (Field.Y, bounds.Y)];
                 case CircleParameter circle:
                     return [(Field.Diameter, circle.Radius * 2), (Field.X, circle.CenterPoint.X), (Field.Y, circle.CenterPoint.Y)];
                 case LineParameter line:
@@ -119,7 +128,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             bool size = field is Field.Width or Field.Height or Field.Diameter or Field.Length;
-            if (!DoubleProperty.TryParseTyped(box.Text, out double value) || (size && value <= 0))
+            if (!DoubleProperty.TryParseTyped(box.Text, out double value) || (size && value <= 0) || (field == Field.Radius && value < 0))
             {
                 box.Text = (string?)box.Tag;
                 return;
@@ -132,13 +141,22 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private static void Apply(CadCanvas canvas, IDrawObject shape, Field field, double value)
         {
+            // A radius, and any change to a rounded rectangle, builds the contour anew.
+            if ((field == Field.Radius || shape is JoinTool) && RoundedRectangle.TryRead(shape, out RectangleF outline, out double radius))
+            {
+                RectangleF next = new(field == Field.X ? value : outline.X, field == Field.Y ? value : outline.Y,
+                    field == Field.Width ? value : outline.Width, field == Field.Height ? value : outline.Height);
+                canvas.ReplaceShape(shape, RoundedRectangle.Create(next, field == Field.Radius ? value : radius, shape));
+                return;
+            }
+
             // Edit a copy so that undo keeps the untouched original.
             IShapeParameter before = shape.ShapeParam;
             IShapeParameter after = before.CloneParameter();
             shape.ShapeParam = after;
             if (field is Field.X or Field.Y)
             {
-                double current = Values(shape).First(entry => entry.Item1 == field).Item2;
+                double current = Values(shape).First(entry => entry.Field == field).Value;
                 shape.Move(field == Field.X ? new UnitPoint(value - current, 0) : new UnitPoint(0, value - current));
             }
             else if (after is RectangleParameter rectangle)

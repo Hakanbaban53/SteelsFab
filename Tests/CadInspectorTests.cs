@@ -87,12 +87,12 @@ namespace SteelsFab.Tests
             });
         }
 
-        private static TextBox Box(Window window, string name)
+        internal static TextBox Box(Window window, string name)
         {
             return window.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == name);
         }
 
-        private static void Enter(Window window, TextBox box, string text)
+        internal static void Enter(Window window, TextBox box, string text)
         {
             _ = box.Focus();
             box.SelectAll();
