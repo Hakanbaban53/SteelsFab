@@ -32,7 +32,7 @@
       <StackPanel Spacing="8">
         <TextBlock Text="{DynamicResource SelectLoopCuttingStrategy}" TextWrapping="Wrap" />
         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-          <RadioButton x:Name="rbtnStrategy1" IsChecked="True" GroupName="CommonCut" Classes="radio-card"
+          <RadioButton x:Name="rbtnStrategy1" IsChecked="True" Classes="radio-card"
                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource RoundCorner}">
             <StackPanel HorizontalAlignment="Stretch" Spacing="3">
               <icons:AvaloniaCommandIcon IconName="preview-round-corner" MaxWidth="112" Classes="loop-preview"
@@ -40,7 +40,7 @@
               <TextBlock Text="{DynamicResource RoundCorner}" TextWrapping="Wrap" TextAlignment="Center" />
             </StackPanel>
           </RadioButton>
-          <RadioButton x:Name="rbtnStrategy2" Grid.Column="1" GroupName="CommonCut" Classes="radio-card"
+          <RadioButton x:Name="rbtnStrategy2" Grid.Column="1" Classes="radio-card"
                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AutomationProperties.Name="{DynamicResource TriangluarCorner}">
             <StackPanel HorizontalAlignment="Stretch" Spacing="3">
               <icons:AvaloniaCommandIcon IconName="preview-triangle-corner" MaxWidth="112" Classes="loop-preview"

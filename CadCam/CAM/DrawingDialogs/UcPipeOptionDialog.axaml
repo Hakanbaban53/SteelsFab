@@ -89,10 +89,10 @@
           <StackPanel Margin="8" Spacing="10">
             <Image MaxHeight="320" Stretch="Uniform" Source="avares://SteelsFab.CadCam/Assets/pipecuttingdirection.png" />
             <UniformGrid Columns="2" MaxWidth="400">
-              <RadioButton Name="rbOuterXPlusYPlus" GroupName="PipeCuttingDirection" MinHeight="44" HorizontalAlignment="Center">
+              <RadioButton Name="rbOuterXPlusYPlus" MinHeight="44" HorizontalAlignment="Center">
                 <icons:AvaloniaCommandIcon IconName="x-right-icon" Width="28" Height="28" Foreground="{DynamicResource ThemeText}" />
               </RadioButton>
-              <RadioButton Name="rbOuterXMinusYPlus" GroupName="PipeCuttingDirection" MinHeight="44" HorizontalAlignment="Center">
+              <RadioButton Name="rbOuterXMinusYPlus" MinHeight="44" HorizontalAlignment="Center">
                 <icons:AvaloniaCommandIcon IconName="x-left-icon" Width="28" Height="28" Foreground="{DynamicResource ThemeText}" />
               </RadioButton>
             </UniformGrid>

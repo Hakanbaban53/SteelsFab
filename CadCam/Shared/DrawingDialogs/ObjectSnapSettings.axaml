@@ -220,8 +220,8 @@
                   <TextBlock Classes="snap-heading"><Run Text="{DynamicResource TemporaryTrackingPointAcquisition}" /><Run Text=" (F10)" /></TextBlock>
                 </HeaderedContentControl.Header>
                 <StackPanel Orientation="Vertical" Margin="3">
-                  <RadioButton Name="rbAutomatic" GroupName="Acquisition" Margin="0 4 0 0" Content="{DynamicResource AutomaticAcquisition}" />
-                  <RadioButton Name="rbShiftToAcquire" GroupName="Acquisition" Margin="0 4 0 0" Content="{DynamicResource ShiftAcquisition}" />
+                  <RadioButton Name="rbAutomatic" Margin="0 4 0 0" Content="{DynamicResource AutomaticAcquisition}" />
+                  <RadioButton Name="rbShiftToAcquire" Margin="0 4 0 0" Content="{DynamicResource ShiftAcquisition}" />
                 </StackPanel>
               </HeaderedContentControl>
               <HeaderedContentControl Classes="application-dialog" Grid.Row="1" Grid.Column="0" Margin="5">
@@ -244,8 +244,8 @@
                   <TextBlock Text="{DynamicResource TrackingSettings}" Classes="snap-heading" />
                 </HeaderedContentControl.Header>
                 <StackPanel Orientation="Vertical" Margin="3">
-                  <RadioButton Name="rbTrackOrthogonalOnly" GroupName="Tracking" Margin="0 4 0 0" Content="{DynamicResource TrackOrthogonallyOnly}" />
-                  <RadioButton Name="rbTrackAllPolarAngles" GroupName="Tracking" Margin="0 4 0 0" Content="{DynamicResource TrackAllPolarAngles}" />
+                  <RadioButton Name="rbTrackOrthogonalOnly" Margin="0 4 0 0" Content="{DynamicResource TrackOrthogonallyOnly}" />
+                  <RadioButton Name="rbTrackAllPolarAngles" Margin="0 4 0 0" Content="{DynamicResource TrackAllPolarAngles}" />
                 </StackPanel>
               </HeaderedContentControl>
               <HeaderedContentControl Classes="application-dialog" Name="grpTrackAngleSettings" Margin="5" HorizontalAlignment="Stretch">

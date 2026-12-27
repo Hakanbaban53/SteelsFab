@@ -91,6 +91,25 @@ namespace SteelsFab.Tests
         private static readonly string[] LowerCaseExtensions = ["dxf", "cca"];
         private static readonly string[] UpperCaseExtensions = ["DXF", "CCA"];
 
+        /// <summary>A named group outside a window is shared by the whole process, across instances and threads.</summary>
+        [Fact]
+        public async Task ChoosingALeadModeLeavesOtherDialogsAlone()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                RadioButton first = new UcLeadSettings().GetControl<RadioButton>("rbtnDefaultOuterLeadInLine");
+                RadioButton second = new UcLeadSettings().GetControl<RadioButton>("rbtnDefaultOuterLeadInArc");
+                first.IsChecked = true;
+
+                second.IsChecked = true;
+
+                Assert.True(first.IsChecked);
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
         [Fact]
         public async Task LeadSpacingUsesOnlyTheSelectedModeAndToleratesEmptyFields()
         {
@@ -99,9 +118,6 @@ namespace SteelsFab.Tests
             _ = await session.Dispatch(() =>
             {
                 UcLeadSettings settings = new();
-                // Radio buttons outside a window share one group across test threads.
-                Window window = new() { Content = settings };
-                window.Show();
                 using MaterialDataSet catalog = new();
                 Dictionary<string, TextBox> standard = settings.GetLeadEditors(
                     catalog.MaterialLeadSettings.NewMaterialLeadSettingsRow(), alternative: false);
@@ -119,7 +135,6 @@ namespace SteelsFab.Tests
                 Assert.True(settings.CheckLeadInLeadOutLength(5));
                 line.IsChecked = false;
                 Assert.False(settings.CheckLeadInLeadOutLength(5));
-                window.Close();
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }

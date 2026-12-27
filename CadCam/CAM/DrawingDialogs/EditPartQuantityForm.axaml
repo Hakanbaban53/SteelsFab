@@ -66,9 +66,9 @@
           <TextBlock x:Name="QuantityError" IsVisible="False" TextWrapping="Wrap"
                      Margin="0,6,0,0" Foreground="{DynamicResource ThemeDanger}" AutomationProperties.LiveSetting="Polite" />
           <UniformGrid Columns="2" Margin="0,12,0,0">
-            <RadioButton x:Name="rbtnInclude" Classes="radio-card" GroupName="Inclusion"
+            <RadioButton x:Name="rbtnInclude" Classes="radio-card"
                          Margin="0,0,4,0" Padding="8" Content="{DynamicResource Include}" />
-            <RadioButton x:Name="rbtnExclude" Classes="radio-card" GroupName="Inclusion"
+            <RadioButton x:Name="rbtnExclude" Classes="radio-card"
                          Margin="4,0,0,0" Padding="8" Content="{DynamicResource Exclude}" />
           </UniformGrid>
         </StackPanel>

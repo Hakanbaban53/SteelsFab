@@ -104,8 +104,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnDefaultOuterLeadInLine" GroupName="DefaultOuterLeadIn" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnDefaultOuterLeadInArc" GroupName="DefaultOuterLeadIn" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultOuterLeadInLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultOuterLeadInArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtDefaultOuterLeadInLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtDefaultOuterLeadInLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtDefaultOuterLeadInLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtDefaultOuterLeadInLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -130,8 +130,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnDefaultOuterLeadOutLine" GroupName="DefaultOuterLeadOut" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnDefaultOuterLeadOutArc" GroupName="DefaultOuterLeadOut" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultOuterLeadOutLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultOuterLeadOutArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtDefaultOuterLeadOutLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtDefaultOuterLeadOutLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtDefaultOuterLeadOutLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtDefaultOuterLeadOutLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -159,8 +159,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnAlterOuterLeadInLine" GroupName="AlterOuterLeadIn" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnAlterOuterLeadInArc" GroupName="AlterOuterLeadIn" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterOuterLeadInLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterOuterLeadInArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtAlterOuterLeadInLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtAlterOuterLeadInLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtAlterOuterLeadInLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtAlterOuterLeadInLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -185,8 +185,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnAlterOuterLeadOutLine" GroupName="AlterOuterLeadOut" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnAlterOuterLeadOutArc" GroupName="AlterOuterLeadOut" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterOuterLeadOutLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterOuterLeadOutArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtAlterOuterLeadOutLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtAlterOuterLeadOutLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtAlterOuterLeadOutLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtAlterOuterLeadOutLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -218,8 +218,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnDefaultInnerLeadInLine" GroupName="DefaultInnerLeadIn" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnDefaultInnerLeadInArc" GroupName="DefaultInnerLeadIn" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultInnerLeadInLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultInnerLeadInArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtDefaultInnerLeadInLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtDefaultInnerLeadInLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtDefaultInnerLeadInLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtDefaultInnerLeadInLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -244,8 +244,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnDefaultInnerLeadOutLine" GroupName="DefaultInnerLeadOut" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnDefaultInnerLeadOutArc" GroupName="DefaultInnerLeadOut" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultInnerLeadOutLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnDefaultInnerLeadOutArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtDefaultInnerLeadOutLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtDefaultInnerLeadOutLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtDefaultInnerLeadOutLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtDefaultInnerLeadOutLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -273,8 +273,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnAlterInnerLeadInLine" GroupName="AlterInnerLeadIn" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnAlterInnerLeadInArc" GroupName="AlterInnerLeadIn" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterInnerLeadInLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterInnerLeadInArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtAlterInnerLeadInLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtAlterInnerLeadInLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtAlterInnerLeadInLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtAlterInnerLeadInLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
@@ -299,8 +299,8 @@
                   <RowDefinition Height="Auto" />
                   <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <RadioButton Name="rbtnAlterInnerLeadOutLine" GroupName="AlterInnerLeadOut" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
-                <RadioButton Name="rbtnAlterInnerLeadOutArc" GroupName="AlterInnerLeadOut" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterInnerLeadOutLine" Content="{DynamicResource Line}" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,4" />
+                <RadioButton Name="rbtnAlterInnerLeadOutArc" Content="{DynamicResource Arc}" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,0,4" />
                 <TextBlock Text="{DynamicResource Angle}" x:Name="txtAlterInnerLeadOutLineAngleLabel" Grid.Row="1" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
                 <input:DrawingNumericTextBox Classes="application-dialog" x:Name="txtAlterInnerLeadOutLineAngle" Grid.Row="1" Grid.Column="1" Margin="0,0,0,4" AutomationProperties.LabeledBy="{Binding ElementName=txtAlterInnerLeadOutLineAngleLabel}" />
                 <TextBlock Text="{DynamicResource Length}" x:Name="txtAlterInnerLeadOutLineLengthLabel" Grid.Row="2" Grid.Column="0" Margin="0,0,6,4" VerticalAlignment="Center" />
