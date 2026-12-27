@@ -43,12 +43,12 @@
           <Grid ColumnDefinitions="*,*" ColumnSpacing="5" Margin="5">
             <StackPanel>
               <Image Source="/Assets/commoncut-strategy1.jpg" />
-              <RadioButton Name="rbtnStrategy1" IsChecked="True" GroupName="CommonCut"
+              <RadioButton Name="rbtnStrategy1" IsChecked="True"
                            HorizontalAlignment="Center" Content="{DynamicResource Strategy1}" />
             </StackPanel>
             <StackPanel Grid.Column="1">
               <Image Source="/Assets/commoncut-strategy2.jpg" />
-              <RadioButton Name="rbtnStrategy2" GroupName="CommonCut"
+              <RadioButton Name="rbtnStrategy2"
                            HorizontalAlignment="Center" Content="{DynamicResource Strategy2}" />
             </StackPanel>
           </Grid>

@@ -80,7 +80,7 @@
                                           Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
                                           AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
                                           Text="{Binding MarkingOptionsValue.MarkDrillingPoint, Mode=OneWay}" />
-            <RadioButton Name="RbtMarkDrilling" Classes="marking-radio" GroupName="Mark" Margin="5,2,6,2"
+            <RadioButton Name="RbtMarkDrilling" Classes="marking-radio" Margin="5,2,6,2"
                          AutomationProperties.Name="{DynamicResource MarkDrillingPointForCircles}"
                          Tag="{x:Static cad:MarkingOptions.MarkDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
               <TextBlock Classes="marking-label" Text="{DynamicResource MarkDrillingPointForCircles}" />
@@ -95,7 +95,7 @@
                                           Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
                                           AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
                                           Text="{Binding MarkingOptionsValue.PierceDrillingPoint, Mode=OneWay}" />
-            <RadioButton Name="RbtPierceDrilling" Classes="marking-radio" GroupName="Mark" Margin="5,2,6,2"
+            <RadioButton Name="RbtPierceDrilling" Classes="marking-radio" Margin="5,2,6,2"
                          AutomationProperties.Name="{DynamicResource PierceDrillingPointForCircles}"
                          Tag="{x:Static cad:MarkingOptions.PierceDrillingPoint}" IsCheckedChanged="MarkingOption_Checked">
               <TextBlock Classes="marking-label" Text="{DynamicResource PierceDrillingPointForCircles}" />
@@ -110,7 +110,7 @@
                                           Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
                                           AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
                                           Text="{Binding MarkingOptionsValue.MarkCirclePoint, Mode=OneWay}" />
-            <RadioButton Name="RbtMarkCircle" Classes="marking-radio" GroupName="Mark" Margin="5,2,6,2"
+            <RadioButton Name="RbtMarkCircle" Classes="marking-radio" Margin="5,2,6,2"
                          AutomationProperties.Name="{DynamicResource MarkCirclesSmaller}"
                          Tag="{x:Static cad:MarkingOptions.MarkCirclePoint}" IsCheckedChanged="MarkingOption_Checked">
               <TextBlock Classes="marking-label" Text="{DynamicResource MarkCirclesSmaller}" />
@@ -125,7 +125,7 @@
                                           Classes="application-dialog marking-field" UnitType="{Binding CurrentUnitType}"
                                           AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
                                           Text="{Binding MarkingOptionsValue.MarkCenterCross, Mode=OneWay}" />
-            <RadioButton Name="RbtMarkCenter" Classes="marking-radio" GroupName="Mark" Margin="5,2,6,2"
+            <RadioButton Name="RbtMarkCenter" Classes="marking-radio" Margin="5,2,6,2"
                          AutomationProperties.Name="{DynamicResource MarkCenterCrossForCircles}"
                          Tag="{x:Static cad:MarkingOptions.MarkCenterCross}" IsCheckedChanged="MarkingOption_Checked">
               <TextBlock Classes="marking-label" Text="{DynamicResource MarkCenterCrossForCircles}" />

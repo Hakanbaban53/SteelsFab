@@ -73,9 +73,9 @@
           <TextBlock Text="{DynamicResource SortType}" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap"
                      VerticalAlignment="Center" Margin="0,0,12,0" />
           <WrapPanel Grid.Column="1">
-            <RadioButton x:Name="rbSwapParts" GroupName="SortMode" Classes="radio-card sort-mode"
+            <RadioButton x:Name="rbSwapParts" Classes="radio-card sort-mode"
                          IsChecked="True" Content="{DynamicResource SwapParts}" Margin="0,0,6,0" />
-            <RadioButton x:Name="rbMoveParts" GroupName="SortMode" Classes="radio-card sort-mode"
+            <RadioButton x:Name="rbMoveParts" Classes="radio-card sort-mode"
                          Content="{DynamicResource MoveParts}" />
           </WrapPanel>
           <TextBlock Grid.Row="1" Text="{DynamicResource PartColor}" Foreground="{DynamicResource ThemeMuted}" TextWrapping="Wrap"

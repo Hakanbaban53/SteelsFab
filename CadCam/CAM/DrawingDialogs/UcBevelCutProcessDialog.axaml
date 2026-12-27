@@ -30,7 +30,7 @@
       <TextBlock FontSize="12" Text="{DynamicResource SelectBevelCutStrategy}" />
     </Border>
     <Grid Grid.Row="1" Margin="5,0,5,2" RowDefinitions="5,Auto,5,Auto,5,Auto">
-      <RadioButton Name="rbtnFewPiercing" Classes="radio-card piercing" Grid.Row="1" GroupName="BevelCutProcess"
+      <RadioButton Name="rbtnFewPiercing" Classes="radio-card piercing" Grid.Row="1"
                    AutomationProperties.Name="{DynamicResource IsFewPiercing}"
                    IsChecked="True" IsCheckedChanged="OnFewPiercingChecked">
         <StackPanel>
@@ -38,7 +38,7 @@
           <local:BevelPiercingPreview Multiple="True" />
         </StackPanel>
       </RadioButton>
-      <RadioButton Name="rbtnOnePiercing" Classes="radio-card piercing" Grid.Row="3" GroupName="BevelCutProcess"
+      <RadioButton Name="rbtnOnePiercing" Classes="radio-card piercing" Grid.Row="3"
                    AutomationProperties.Name="{DynamicResource IsOnePiercing}"
                    IsCheckedChanged="OnOnePiercingChecked">
         <StackPanel>

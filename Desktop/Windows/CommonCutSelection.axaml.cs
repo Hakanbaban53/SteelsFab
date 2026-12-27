@@ -15,6 +15,8 @@ namespace SteelsFab.Desktop.Windows
         public CommonCutSelection()
         {
             InitializeComponent();
+            // The two options sit in separate columns, so they need a group of their own.
+            rbtnStrategy1.GroupName = rbtnStrategy2.GroupName = Guid.NewGuid().ToString();
             DialogHelper.ApplyLocalizedResources(this, "commoncutinput");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
