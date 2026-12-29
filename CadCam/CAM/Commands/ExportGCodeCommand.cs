@@ -186,6 +186,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
+        // Coordinates and angles saved with three decimals leave gaps of a few thousandths of a millimetre.
+        private const double RoundingGapMillimetres = 0.005;
+
         internal static string BuildProgram(ToolPath toolPath, bool preview, bool inches, double feed = 0)
         {
             StringBuilder code = new();
@@ -195,7 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : code.AppendLine("G90");
 
             double coordinateScale = !preview && inches ? 25.4 : 1;
-            double previewUnits = inches ? 25.4 : 1;
+            double millimetres = inches ? 25.4 : 1;
             if (preview && feed > 0 && double.IsFinite(feed))
             {
                 _ = code.AppendLine(CultureInfo.CurrentCulture, $"F{Number(feed)}");
@@ -360,8 +363,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             void Arc(UnitPoint start, UnitPoint end, UnitPoint center, bool ccw, string bevel)
             {
                 // Drawings saved with four or five decimals leave a gap that passes as connected but gives the arc two radii.
-                if (preview && !GCodeProgram.IsArc(PointHelper.Distance(cursor, center) * previewUnits,
-                    PointHelper.Distance(end, center) * previewUnits, ajan: false))
+                if (preview && !GCodeProgram.IsArc(PointHelper.Distance(cursor, center) * millimetres,
+                    PointHelper.Distance(end, center) * millimetres, ajan: false))
                 {
                     Linear(start, "");
                 }
@@ -376,7 +379,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             void RequireConnected(UnitPoint start)
             {
-                if (!cursor.IsConnected(start, 0.0001))
+                double gap = PointHelper.Distance(cursor, start);
+                if (gap > CommonConstants.ConnectionTolerance && gap * millimetres <= RoundingGapMillimetres)
+                {
+                    Linear(start, "");
+                }
+                else if (!cursor.IsConnected(start, CommonConstants.ConnectionTolerance))
                 {
                     throw Unsupported(LocalizedText.GetRequired("Program.Disconnected"));
                 }
