@@ -42,7 +42,7 @@ namespace SteelsFab.Pipe.Editors
             Name = "PipeEditorPanels";
             Uri styles = new("avares://SteelsFab.Pipe/Editors/PipeStyles.axaml");
             Styles.Add(new StyleInclude(styles) { Source = styles });
-            _ = Bind(BackgroundProperty, this.GetResourceObservable("ThemeCanvas"));
+            _ = Bind(BackgroundProperty, this.GetResourceObservable("ThemeStudioEdge"));
             ColumnDefinitions = new ColumnDefinitions("0,*,0");
             RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto");
             dimensions = new ScrollViewer
@@ -52,6 +52,7 @@ namespace SteelsFab.Pipe.Editors
                 Content = parameters,
                 TabIndex = 1
             };
+            _ = dimensions.Bind(BackgroundProperty, dimensions.GetResourceObservable("ThemeSurface"));
 
             RadioButton modelButton = ViewButton("ShowPipeAssembly", PipeText("3DAssembly"), assembly: true);
             RadioButton developmentButton = ViewButton("ShowPipeDevelopment", PipeText("2DPattern"), assembly: false);
@@ -68,7 +69,7 @@ namespace SteelsFab.Pipe.Editors
 
             Border grabber = new() { Width = 44, Height = 5, CornerRadius = new CornerRadius(3), Opacity = 0.5 };
             _ = grabber.Bind(Border.BackgroundProperty, grabber.GetResourceObservable("ThemeMuted"));
-            handle = new Border { Height = 24, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.SizeNorthSouth), Child = grabber };
+            handle = new Border { Name = "drawerHandle", Height = 24, Cursor = new Cursor(StandardCursorType.SizeNorthSouth), Child = grabber };
             AutomationProperties.SetAutomationId(handle, "PipeDrawerHandle");
             _ = new DrawerDrag(handle, () => dimensions.IsVisible ? dimensions.Height : 0, ResizeDrawer, DrawerStops, SettleDrawer);
 

@@ -18,6 +18,9 @@ namespace SteelsFab.Appearance
         internal static uint AccentFill => 0x2454B9u;
         internal static uint OnAccent => 0xFFFFFFu;
         internal uint Canvas => dark ? 0x10161Fu : 0xF7F9FCu;
+        // Behind a 3D model: the edge is darker than the panels around it, the center lifts the model.
+        internal uint StudioEdge => dark ? 0x10161Fu : 0xDDE6F0u;
+        internal uint StudioCenter => dark ? 0x2A3D54u : 0xF7FAFDu;
         internal uint Sheet => dark ? 0x1B2735u : 0xEDF2F8u;
         internal uint PreviewSheet => dark ? 0x667F99u : 0x9BAEC1u;
         internal uint Grid => dark ? 0x2B394Bu : 0xCDD6E2u;
@@ -41,6 +44,7 @@ namespace SteelsFab.Appearance
             yield return ("ThemeAccentFill", AccentFill);
             yield return ("ThemeOnAccent", OnAccent);
             yield return ("ThemeCanvas", Canvas);
+            yield return ("ThemeStudioEdge", StudioEdge);
             yield return ("ThemeSheet", Sheet);
             yield return ("ThemePreviewSheet", PreviewSheet);
             yield return ("ThemeGrid", Grid);

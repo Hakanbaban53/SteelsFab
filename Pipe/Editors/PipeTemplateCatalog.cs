@@ -10,6 +10,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using SteelsFab.Appearance;
+using SteelsFab.CadCam;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
 namespace SteelsFab.Pipe.Editors
@@ -218,6 +219,7 @@ namespace SteelsFab.Pipe.Editors
             context.DrawRectangle(frame, border, bounds.Deflate(.5), 11, 11);
 
             Rect studio = new(7, 7, bounds.Width - 14, bounds.Height - 46);
+            context.DrawRectangle(AppTheme.StudioBrush(darkTheme), null, studio, 7, 7);
             WriteableBitmap art = GetArtwork(darkTheme);
             Size size = art.Size * Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
             context.DrawImage(art, studio.CenterRect(new Rect(size)));

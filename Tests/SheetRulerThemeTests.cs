@@ -31,6 +31,31 @@ namespace SteelsFab.Tests
             };
         }
 
+        /// <summary>The panels beside a 3D view have no frame of their own; only the backdrop sets them apart.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void PanelsStandOutFromTheEdgeOfA3DView(bool dark)
+        {
+            ThemeColors colors = new(dark);
+            IGradientBrush studio = Assert.IsType<IGradientBrush>(AppTheme.StudioBrush(dark), exactMatch: false);
+            Color edge = studio.GradientStops[^1].Color;
+            Assert.Equal(Color.FromUInt32(0xFF000000 | colors.StudioEdge), edge);
+            double panel = Luminance(Color.FromUInt32(0xFF000000 | colors.Surface));
+            Assert.True((panel + 0.05) / (Luminance(edge) + 0.05) >= 1.15);
+
+            static double Luminance(Color color)
+            {
+                return (0.2126 * Linear(color.R)) + (0.7152 * Linear(color.G)) + (0.0722 * Linear(color.B));
+            }
+
+            static double Linear(byte channel)
+            {
+                double value = channel / 255.0;
+                return value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
+            }
+        }
+
         [Fact]
         public async Task SheetRulersRedrawnOnAThemeChangeUseTheNewTheme()
         {

@@ -29,6 +29,8 @@ namespace SteelsFab.CadCam
     {
         private static Application? application;
         private static ResourceDictionary? palette;
+        private static readonly IBrush darkStudio = CreateStudio(dark: true);
+        private static readonly IBrush lightStudio = CreateStudio(dark: false);
 
         /// <summary>Raised after the mode or the resulting theme changes.</summary>
         public static event EventHandler? Changed;
@@ -154,7 +156,24 @@ namespace SteelsFab.CadCam
                 resources[key] = new ImmutableSolidColorBrush(Color.FromUInt32(0xff000000u | color));
             }
 
+            resources["ThemeStudio"] = StudioBrush(dark);
             return resources;
+        }
+
+        /// <summary>The backdrop of a 3D view. It reaches the edge color at every side, so the panels next to it stand out.</summary>
+        internal static IBrush StudioBrush(bool dark)
+        {
+            return dark ? darkStudio : lightStudio;
+        }
+
+        private static ImmutableRadialGradientBrush CreateStudio(bool dark)
+        {
+            ThemeColors colors = new(dark);
+            return new ImmutableRadialGradientBrush(
+            [
+                new ImmutableGradientStop(0, Color.FromUInt32(0xff000000u | colors.StudioCenter)),
+                new ImmutableGradientStop(1, Color.FromUInt32(0xff000000u | colors.StudioEdge))
+            ], radiusX: new RelativeScalar(0.55, RelativeUnit.Relative), radiusY: new RelativeScalar(0.55, RelativeUnit.Relative));
         }
 
         private static void OnThemeChanged(object? sender, EventArgs args)

@@ -2,12 +2,16 @@
   <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
 
   <Style Selector=":is(Border).part-card">
-    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
-    <Setter Property="BorderThickness" Value="0,0,0,1" />
-    <Setter Property="Padding" Value="0,0,0,10" />
+    <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="10,4,10,10" />
   </Style>
-  <Style Selector=":is(Border).part-card:nth-last-child(1)">
-    <Setter Property="BorderThickness" Value="0" />
+  <!-- The top edge of the drawer, which lies over the view like a sheet. -->
+  <Style Selector="Border#drawerHandle">
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="CornerRadius" Value="16,16,0,0" />
   </Style>
   <Style Selector=":is(Border).part-card:focus-within Button.card-title">
     <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
