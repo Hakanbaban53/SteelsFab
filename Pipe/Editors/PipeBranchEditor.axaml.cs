@@ -14,10 +14,8 @@ using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsFab.Appearance;
 using SteelsFab.Localization;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
@@ -87,9 +85,8 @@ namespace SteelsFab.Pipe.Editors
             MenuItem paste = new() { Header = PipeText("Paste") };
             paste.Click += async (_, _) => await PasteCells().ConfigureAwait(true);
             BranchDimensions.ContextMenu = new ContextMenu { ItemsSource = new[] { cut, copy, paste } };
-            ActualThemeVariantChanged += (_, _) => ApplyPalette();
-
-            ApplyPalette();
+            ActualThemeVariantChanged += (_, _) => AppTheme.ApplyResources(this);
+            AppTheme.ApplyResources(this);
         }
 
         internal void FocusFirstBranch()
@@ -98,14 +95,6 @@ namespace SteelsFab.Pipe.Editors
             {
                 FocusCell(rows[0], 0);
             }
-        }
-
-        private void ApplyPalette()
-        {
-            AppTheme.ApplyResources(this);
-            ThemeColors colors = new(ActualThemeVariant == ThemeVariant.Dark);
-            status.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Danger));
-            hint.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
         }
 
         private void ValidateBranchCell(object? sender, DataGridCellEditEndingEventArgs e)

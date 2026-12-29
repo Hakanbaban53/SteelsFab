@@ -28,9 +28,9 @@ namespace SteelsFab.Pipe.Editors
             InitializeComponent();
             title.Text = PipeText("PipeTemplates");
             customTitle.Text = PipeText("CreateCustomPipe");
-            customHint.Text = PipeText("CustomPipeHint");
             custom.Click += (_, _) => OpenEditor?.Invoke(PipeCatalogTemplate.Custom);
             AutomationProperties.SetName(custom, customTitle.Text);
+            ToolTip.SetTip(custom, PipeText("CustomPipeHint"));
             empty.Text = PipeText("NoTemplatesMatchYourSearch");
             PipeTemplateSearch.PlaceholderText = PipeText("SearchTemplates");
             AutomationProperties.SetName(PipeTemplateSearch, PipeTemplateSearch.PlaceholderText);
@@ -95,6 +95,7 @@ namespace SteelsFab.Pipe.Editors
             results = [.. cards.Where(card => PipeCatalogTemplate.Matches(card.CatalogTemplate.Title, card.CatalogTemplate.IsConnection,
                 query, category))];
             PipeTemplateCount.Text = $"{results.Length} / {cards.Length}";
+            PipeTemplateCount.IsVisible = results.Length < cards.Length;
             AutomationProperties.SetName(PipeTemplateCount, PipeTemplateCount.Text + " " + PipeText("Templates"));
             displayedColumns = 0;
             scroller.Offset = default;
@@ -113,7 +114,7 @@ namespace SteelsFab.Pipe.Editors
             // Phones show two smaller cards in a row.
             bool narrow = width < 600;
             PipeTemplateSearch.Width = narrow ? width : 300;
-            int columns = Math.Clamp((int)(width / (narrow ? 165 : 222)), 1, 5);
+            int columns = Math.Clamp((int)(width / (narrow ? 150 : 222)), 1, 5);
             if (columns == displayedColumns)
             {
                 return;
@@ -217,50 +218,19 @@ namespace SteelsFab.Pipe.Editors
             context.DrawRectangle(frame, border, bounds.Deflate(.5), 11, 11);
 
             Rect studio = new(7, 7, bounds.Width - 14, bounds.Height - 46);
-            RoundedRect rounded = new(studio, 7);
-            LinearGradientBrush gradient = new()
-            {
-                StartPoint = new RelativePoint(.37, 0, RelativeUnit.Relative),
-                EndPoint = new RelativePoint(.63, 1, RelativeUnit.Relative),
-                GradientStops =
-                [
-                    new(ColorFromRgb(darkTheme ? 0x213042u : 0xe5effau), 0),
-                    new(ColorFromRgb(colors.Canvas), 1)
-                ]
-            };
-            using (context.PushClip(rounded))
-            {
-                context.FillRectangle(gradient, studio);
-                Pen grid = new(new SolidColorBrush(ColorFromRgb(colors.Grid), darkTheme ? 88 / 255.0 : 126 / 255.0));
-                for (double x = studio.Left + (studio.Width / 2 % 20); x < studio.Right; x += 20)
-                {
-                    context.DrawLine(grid, new Point(x, studio.Top), new Point(x, studio.Bottom));
-                }
-
-                for (double y = studio.Top + (studio.Height / 2 % 20); y < studio.Bottom; y += 20)
-                {
-                    context.DrawLine(grid, new Point(studio.Left, y), new Point(studio.Right, y));
-                }
-
-                WriteableBitmap art = GetArtwork(darkTheme);
-                double ratio = Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
-                Size size = art.Size * ratio;
-                context.DrawImage(art, new Rect(studio.Center.X - (size.Width / 2), studio.Center.Y - (size.Height / 2),
-                    size.Width, size.Height));
-            }
+            WriteableBitmap art = GetArtwork(darkTheme);
+            Size size = art.Size * Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
+            context.DrawImage(art, studio.CenterRect(new Rect(size)));
 
             FormattedText text = new(CatalogTemplate.Title, System.Globalization.CultureInfo.CurrentUICulture,
                 FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Text)))
             {
-                MaxTextWidth = Math.Max(1, bounds.Width - 44),
-                MaxLineCount = 1,
+                MaxTextWidth = Math.Max(1, bounds.Width - 28),
+                MaxLineCount = 2,
                 Trimming = TextTrimming.CharacterEllipsis
             };
             double footerCenter = studio.Bottom + 19.5;
             context.DrawText(text, new Point(14, footerCenter - (text.Height / 2)));
-            FormattedText arrow = new("›", System.Globalization.CultureInfo.CurrentUICulture,
-                FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Accent)));
-            context.DrawText(arrow, new Point(bounds.Width - 22, footerCenter - (arrow.Height / 2)));
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

@@ -1960,6 +1960,41 @@ namespace SteelsFab.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        /// <summary>A phone zooms with two fingers, so its pipe tools fit beside the view list instead of over the model.</summary>
+        [Fact]
+        public async Task PipeEditorLeavesTheZoomButtonsOutOnAPhone()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                using DrawingEditor editor = new(9, _ => Task.CompletedTask);
+                Window window = new() { Width = 360, Height = 680, Content = editor };
+                window.Show();
+                try
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    PipeModelPane pane = editor.GetVisualDescendants().OfType<PipeModelPane>().Single();
+                    Control views = pane.FindControl<ComboBox>("views")!;
+                    Control fit = pane.FindControl<Button>("fit")!;
+                    Assert.False(pane.FindControl<Button>("zoomIn")!.IsVisible);
+                    Assert.True(fit.Bounds.Width >= 44);
+                    Assert.True(views.TranslatePoint(new Point(views.Bounds.Width, 0), pane)!.Value.X
+                        < fit.TranslatePoint(default, pane)!.Value.X);
+                    Assert.Equal(views.TranslatePoint(default, pane)!.Value.Y, fit.TranslatePoint(default, pane)!.Value.Y, 1.0);
+
+                    window.Width = 1300;
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    Assert.True(pane.FindControl<Button>("zoomIn")!.IsVisible);
+                }
+                finally
+                {
+                    window.Close();
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
         [Fact]
         public async Task PipeDraftWithDimensionsThatDoNotCalculateStillOpens()
         {

@@ -22,16 +22,17 @@ namespace SteelsFab.Pipe.Editors
         internal PipeDevelopmentPane()
         {
             InitializeComponent();
+            PipeEditorLayout.HideWhenEmpty(status);
             heading.Text = PipeEditorText.PipeText("2DDevelopment");
             AutomationProperties.SetName(pieces, PipeEditorText.PipeText("DevelopmentPart"));
             pieces.SelectionChanged += (_, _) => SelectDrawing();
-            Describe(fit, PipeEditorText.PipeText("Fit"));
+            PipeEditorLayout.Describe(fit, PipeEditorText.PipeText("Fit"));
             fit.Click += (_, _) => View.Fit();
-            Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
-            Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
+            PipeEditorLayout.Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
+            PipeEditorLayout.Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
             zoomOut.Click += (_, _) => View.ZoomBy(1 / 1.18);
             zoomIn.Click += (_, _) => View.ZoomBy(1.18);
-            Describe(export, PipeEditorText.PipeText("ExportDXF"));
+            PipeEditorLayout.Describe(export, PipeEditorText.PipeText("ExportDXF"));
             rotaryNote.Text = PipeEditorText.PipeText("RotaryCutNote");
             export.Click += (_, _) =>
             {
@@ -55,19 +56,13 @@ namespace SteelsFab.Pipe.Editors
                     UpdateActions();
                 }
             };
-            Describe(copyToCad, LocalizedText.GetRequired("Workspace.CopyToCad"));
+            PipeEditorLayout.Describe(copyToCad, LocalizedText.GetRequired("Workspace.CopyToCad"));
             sendToCam.Content = LocalizedText.Get("Workspace.SendToCam");
             copyToCad.Click += async (_, _) => await Transfer(false).ConfigureAwait(true);
             sendToCam.Click += async (_, _) => await Transfer(true).ConfigureAwait(true);
             SizeChanged += (_, e) => Classes.Set("short", e.NewSize is { Height: < 260, Width: >= 480 });
             Loaded += (_, _) => UpdateActions();
             SetDrawings([]);
-        }
-
-        private static void Describe(Control control, string name)
-        {
-            ToolTip.SetTip(control, name);
-            AutomationProperties.SetName(control, name);
         }
 
         internal event Action<int>? SelectedPartChanged;
@@ -144,8 +139,9 @@ namespace SteelsFab.Pipe.Editors
                 MarkOutdated();
                 return;
             }
+            // The view already shows the size on the pattern.
             status.Text = View.Drawing != null
-                ? $"{PipeEditorText.Format(View.Drawing.Width)} × {PipeEditorText.Format(View.Drawing.Height)} mm{detail}"
+                ? detail
                 : unavailablePart == null ? string.Empty : $"{unavailablePart} · " +
                     PipeEditorText.PipeText("NoDevelopmentForThisPart");
         }

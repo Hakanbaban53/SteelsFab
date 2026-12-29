@@ -42,26 +42,22 @@ namespace SteelsFab.Pipe.Editors
                 }
             };
             preview.OrbitChanged += () => views.SelectedIndex = 0;
-            Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
-            Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
+            PipeEditorLayout.Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
+            PipeEditorLayout.Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
             zoomOut.Click += (_, _) => preview.ZoomBy(1 / 1.18f);
             zoomIn.Click += (_, _) => preview.ZoomBy(1.18f);
-            Describe(fit, PipeEditorText.PipeText("Fit"));
+            PipeEditorLayout.Describe(fit, PipeEditorText.PipeText("Fit"));
             fit.Click += (_, _) => preview.Fit();
-            Describe(wire, PipeEditorText.PipeText("Wireframe"));
+            PipeEditorLayout.Describe(wire, PipeEditorText.PipeText("Wireframe"));
             wire.IsCheckedChanged += (_, _) => preview.SetWireframe(wire.IsChecked == true);
-            Describe(reference, PipeEditorText.PipeText("OrientationGuides"));
+            PipeEditorLayout.Describe(reference, PipeEditorText.PipeText("OrientationGuides"));
             reference.IsChecked = preview.ShowOrientation;
             AutomationProperties.SetHelpText(reference, PipeEditorText.PipeText("ShowsTheDashedRotationReferenceOn"));
             reference.IsCheckedChanged += (_, _) => preview.SetOrientation(reference.IsChecked == true);
             SetOutdated(false);
             preview.ViewChanged += UpdateOrientation;
-            // A narrow screen is a touch screen, where the mouse and Shift instructions do not apply.
-            SizeChanged += (_, e) =>
-            {
-                Classes.Set("compact", e.NewSize.Width < 500);
-                Classes.Set("narrow", e.NewSize.Width < 370);
-            };
+            // A small preview is on a phone, where the mouse and Shift instructions do not apply.
+            SizeChanged += (_, e) => Classes.Set("compact", e.NewSize is { Width: < 500 } or { Height: < 300 });
             UpdateOrientation();
             ActualThemeVariantChanged += (_, _) => UpdatePartLegend();
 
@@ -70,12 +66,6 @@ namespace SteelsFab.Pipe.Editors
                 orientation.Text =
                 $"{PipeEditorText.PipeText("Azimuth")} \u2066{preview.Azimuth:0}°\u2069  ·  {PipeEditorText.PipeText("Elevation")} \u2066{preview.Elevation:0}°\u2069";
             }
-        }
-
-        private static void Describe(Control control, string name)
-        {
-            ToolTip.SetTip(control, name);
-            AutomationProperties.SetName(control, name);
         }
 
         internal void SetPartLegend(IEnumerable<(string Name, int Material)> parts)
@@ -98,16 +88,12 @@ namespace SteelsFab.Pipe.Editors
                     CornerRadius = new CornerRadius(5),
                     Background = new SolidColorBrush(Color.FromRgb(color.R, color.G, color.B))
                 };
-                legend.Children.Add(new Border
+                legend.Children.Add(new StackPanel
                 {
-                    Classes = { "floating", "chip" },
-                    Margin = new Thickness(0, 0, 6, 4),
-                    Child = new StackPanel
-                    {
-                        Orientation = Orientation.Horizontal,
-                        Spacing = 6,
-                        Children = { dot, new TextBlock { Text = name, FontSize = 11 } }
-                    }
+                    Orientation = Orientation.Horizontal,
+                    Spacing = 6,
+                    Margin = new Thickness(0, 0, 14, 4),
+                    Children = { dot, new TextBlock { Text = name, FontSize = 12 } }
                 });
             }
         }

@@ -16,7 +16,12 @@ namespace SteelsFab.Pipe.Editors
         private readonly Control body;
         private readonly TextBlock summary = new() { Classes = { "caption" }, TextWrapping = TextWrapping.Wrap };
         private readonly PathIcon chevron = new() { Width = 16, Height = 16, Margin = new Thickness(6, 0, 0, 0) };
-        private readonly StackPanel actions = new() { Orientation = Orientation.Horizontal };
+        private readonly StackPanel actions = new()
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(0, 0, 28, 0)
+        };
         private readonly bool collapsible;
         private readonly Func<string>? describe;
 
@@ -72,10 +77,8 @@ namespace SteelsFab.Pipe.Editors
                 this.actions.Children.Add(action);
             }
 
-            DockPanel header = new();
-            DockPanel.SetDock(this.actions, Dock.Right);
-            header.Children.Add(this.actions);
-            header.Children.Add(Title);
+            // The actions lie over the title, left of its arrow, so that the arrows of all parts line up.
+            Panel header = new() { Children = { Title, this.actions } };
             Child = new StackPanel { Children = { header, summary, body } };
             body.GotFocus += (_, _) => Selected?.Invoke();
             IsExpanded = expanded || !collapsible;
