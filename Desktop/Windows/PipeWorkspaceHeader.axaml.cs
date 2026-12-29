@@ -226,205 +226,24 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            int index = e.Key switch
+            int index;
+            if (e.Key == Key.Left)
             {
-                Key.Left => Math.Max(0, SelectedIndex - 1),
-                Key.Right => Math.Min(ItemCount - 1, SelectedIndex + 1),
-                Key.Home => 0,
-                Key.End => ItemCount - 1,
-                Key.None
-                    or Key.Cancel
-                    or Key.Back
-                    or Key.Tab
-                    or Key.LineFeed
-                    or Key.Clear
-                    or Key.Return
-                    or Key.Pause
-                    or Key.CapsLock
-                    or Key.HangulMode
-                    or Key.JunjaMode
-                    or Key.FinalMode
-                    or Key.KanjiMode
-                    or Key.Escape
-                    or Key.ImeConvert
-                    or Key.ImeNonConvert
-                    or Key.ImeAccept
-                    or Key.ImeModeChange
-                    or Key.Space
-                    or Key.PageUp
-                    or Key.PageDown
-                    or Key.Up
-                    or Key.Down
-                    or Key.Select
-                    or Key.Print
-                    or Key.Execute
-                    or Key.Snapshot
-                    or Key.Insert
-                    or Key.Delete
-                    or Key.Help
-                    or Key.D0
-                    or Key.D1
-                    or Key.D2
-                    or Key.D3
-                    or Key.D4
-                    or Key.D5
-                    or Key.D6
-                    or Key.D7
-                    or Key.D8
-                    or Key.D9
-                    or Key.A
-                    or Key.B
-                    or Key.C
-                    or Key.D
-                    or Key.E
-                    or Key.F
-                    or Key.G
-                    or Key.H
-                    or Key.I
-                    or Key.J
-                    or Key.K
-                    or Key.L
-                    or Key.M
-                    or Key.N
-                    or Key.O
-                    or Key.P
-                    or Key.Q
-                    or Key.R
-                    or Key.S
-                    or Key.T
-                    or Key.U
-                    or Key.V
-                    or Key.W
-                    or Key.X
-                    or Key.Y
-                    or Key.Z
-                    or Key.LWin
-                    or Key.RWin
-                    or Key.Apps
-                    or Key.Sleep
-                    or Key.NumPad0
-                    or Key.NumPad1
-                    or Key.NumPad2
-                    or Key.NumPad3
-                    or Key.NumPad4
-                    or Key.NumPad5
-                    or Key.NumPad6
-                    or Key.NumPad7
-                    or Key.NumPad8
-                    or Key.NumPad9
-                    or Key.Multiply
-                    or Key.Add
-                    or Key.Separator
-                    or Key.Subtract
-                    or Key.Decimal
-                    or Key.Divide
-                    or Key.F1
-                    or Key.F2
-                    or Key.F3
-                    or Key.F4
-                    or Key.F5
-                    or Key.F6
-                    or Key.F7
-                    or Key.F8
-                    or Key.F9
-                    or Key.F10
-                    or Key.F11
-                    or Key.F12
-                    or Key.F13
-                    or Key.F14
-                    or Key.F15
-                    or Key.F16
-                    or Key.F17
-                    or Key.F18
-                    or Key.F19
-                    or Key.F20
-                    or Key.F21
-                    or Key.F22
-                    or Key.F23
-                    or Key.F24
-                    or Key.NumLock
-                    or Key.Scroll
-                    or Key.LeftShift
-                    or Key.RightShift
-                    or Key.LeftCtrl
-                    or Key.RightCtrl
-                    or Key.LeftAlt
-                    or Key.RightAlt
-                    or Key.BrowserBack
-                    or Key.BrowserForward
-                    or Key.BrowserRefresh
-                    or Key.BrowserStop
-                    or Key.BrowserSearch
-                    or Key.BrowserFavorites
-                    or Key.BrowserHome
-                    or Key.VolumeMute
-                    or Key.VolumeDown
-                    or Key.VolumeUp
-                    or Key.MediaNextTrack
-                    or Key.MediaPreviousTrack
-                    or Key.MediaStop
-                    or Key.MediaPlayPause
-                    or Key.LaunchMail
-                    or Key.SelectMedia
-                    or Key.LaunchApplication1
-                    or Key.LaunchApplication2
-                    or Key.OemSemicolon
-                    or Key.OemPlus
-                    or Key.OemComma
-                    or Key.OemMinus
-                    or Key.OemPeriod
-                    or Key.OemQuestion
-                    or Key.OemTilde
-                    or Key.AbntC1
-                    or Key.AbntC2
-                    or Key.OemOpenBrackets
-                    or Key.OemPipe
-                    or Key.OemCloseBrackets
-                    or Key.OemQuotes
-                    or Key.Oem8
-                    or Key.OemBackslash
-                    or Key.ImeProcessed
-                    or Key.System
-                    or Key.OemAttn
-                    or Key.OemFinish
-                    or Key.DbeHiragana
-                    or Key.DbeSbcsChar
-                    or Key.DbeDbcsChar
-                    or Key.OemBackTab
-                    or Key.DbeNoRoman
-                    or Key.CrSel
-                    or Key.ExSel
-                    or Key.EraseEof
-                    or Key.Play
-                    or Key.DbeNoCodeInput
-                    or Key.NoName
-                    or Key.DbeEnterDialogConversionMode
-                    or Key.OemClear
-                    or Key.DeadCharProcessed
-                    or Key.FnLeftArrow
-                    or Key.FnRightArrow
-                    or Key.FnUpArrow
-                    or Key.FnDownArrow
-                    or Key.MediaHome
-                    or Key.MediaChannelList
-                    or Key.MediaChannelRaise
-                    or Key.MediaChannelLower
-                    or Key.MediaRecord
-                    or Key.MediaRed
-                    or Key.MediaGreen
-                    or Key.MediaYellow
-                    or Key.MediaBlue
-                    or Key.MediaMenu
-                    or Key.MediaMore
-                    or Key.MediaOption
-                    or Key.MediaInfo
-                    or Key.MediaSearch
-                    or Key.MediaSubtitle
-                    or Key.MediaTvGuide
-                    or Key.MediaPreviousChannel => -1,
-                _ => -1
-            };
-            if (index < 0)
+                index = Math.Max(0, SelectedIndex - 1);
+            }
+            else if (e.Key == Key.Right)
+            {
+                index = Math.Min(ItemCount - 1, SelectedIndex + 1);
+            }
+            else if (e.Key == Key.Home)
+            {
+                index = 0;
+            }
+            else if (e.Key == Key.End)
+            {
+                index = ItemCount - 1;
+            }
+            else
             {
                 return;
             }

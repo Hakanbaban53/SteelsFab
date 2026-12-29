@@ -114,6 +114,7 @@ namespace SteelsFab.Pipe.Editors
             IInputElement? previousFocus = topLevel.FocusManager?.GetFocusedElement();
             Button close = PipeEditorLayout.Button(PipeText("CloseDiagram"), (_, _) => CloseDiagram(restoreFocus: true));
             close.MinHeight = 44;
+            close.Margin = new Thickness(6);
             AutomationProperties.SetAutomationId(close, "ClosePipeDiagram");
             TextBlock heading = new()
             {
@@ -222,6 +223,7 @@ namespace SteelsFab.Pipe.Editors
             // A short landscape screen has no height for a drawer, so it keeps the side panel.
             bool stacked = width < SidePanelWidth && !(Bounds.Height < 480 && width >= 600);
             bool showingDiagram = diagramPage != null;
+            Classes.Set("stacked", stacked);
 
             partsEdge.IsVisible = !stacked && !showingDiagram;
             developmentEdge.IsVisible = wide && !showingDiagram;

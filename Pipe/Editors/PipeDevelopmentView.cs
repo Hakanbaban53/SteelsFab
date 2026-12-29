@@ -260,7 +260,7 @@ namespace SteelsFab.Pipe.Editors
                 touchGesture.Press(this, e);
                 if (touchGesture.IsClaimed)
                 {
-                    dragPointer?.Capture(null);
+                    // Giving up the first finger's capture would take it out of the gesture.
                     dragPointer = null;
                     e.Handled = true;
                     return;
@@ -289,9 +289,8 @@ namespace SteelsFab.Pipe.Editors
         protected override void OnPointerMoved(PointerEventArgs e)
         {
             base.OnPointerMoved(e);
-            if (e.Pointer.Type == PointerType.Touch && touchGesture.IsClaimed)
+            if (e.Pointer.Type == PointerType.Touch && touchGesture.Move(this, e, MoveTwoFingers))
             {
-                _ = touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, factor));
                 e.Handled = true;
                 return;
             }
@@ -351,6 +350,12 @@ namespace SteelsFab.Pipe.Editors
 
             ZoomAt(e.GetPosition(this), Math.Pow(1.18, e.Delta.Y));
             e.Handled = true;
+        }
+
+        private void MoveTwoFingers(Point from, Point to, double factor)
+        {
+            pan += to - from;
+            ZoomAt(to, factor);
         }
 
         private void ZoomAt(Point point, double factor)

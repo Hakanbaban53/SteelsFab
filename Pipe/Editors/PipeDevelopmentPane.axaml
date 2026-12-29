@@ -100,10 +100,10 @@
         <local:PipeDevelopmentView Name="View" />
         <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="3">
           <StackPanel Orientation="Horizontal" Spacing="2">
-            <Button Name="zoomOut" Classes="round small">
+            <Button Name="zoomOut" Classes="round small zoom">
               <PathIcon Data="{DynamicResource IconMinus}" Width="16" Height="16" />
             </Button>
-            <Button Name="zoomIn" Classes="round small">
+            <Button Name="zoomIn" Classes="round small zoom">
               <PathIcon Data="{DynamicResource IconPlus}" Width="16" Height="16" />
             </Button>
             <Button Name="fit" Classes="round small" AutomationProperties.AutomationId="FitDevelopment">

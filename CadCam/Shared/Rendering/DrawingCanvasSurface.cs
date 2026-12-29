@@ -310,10 +310,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
-                if (touchGesture.IsClaimed)
+                if (touchGesture.Move(this, e, TransformTouchViewport))
                 {
                     CancelTouchLongPress();
-                    _ = touchGesture.Move(this, e, TransformTouchViewport);
                 }
                 else
                 {

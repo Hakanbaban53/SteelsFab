@@ -6,7 +6,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -42,9 +41,8 @@ namespace SteelsFab.Pipe.Editors
             development = new PipeDevelopmentPane();
             development.SelectedPartChanged += model.Highlight;
             recalculation = new PipeRecalculation(Calculate);
-            feedback = PipeEditorLayout.Note(error: true);
-            overlapWarning = PipeEditorLayout.Note();
-            _ = overlapWarning.Bind(TextBlock.ForegroundProperty, overlapWarning.GetResourceObservable("ThemeWarning"));
+            feedback = PipeEditorLayout.Note("ThemeDanger");
+            overlapWarning = PipeEditorLayout.Note("ThemeWarning");
             if (secim == VesselTemplate)
             {
                 VesselRadialPipes[] defaults = PipeDrawingDefaults.VesselBranches();
@@ -95,12 +93,8 @@ namespace SteelsFab.Pipe.Editors
                 RebuildBranches(FirstExpanded(radialPipeList.Count));
             }
 
-            StackPanel parameters = new() { Margin = new Thickness(12), Spacing = 9 };
-            parameters.Children.Add(PipeEditorLayout.PanelHeader(
-                diagrams.Length > 0 ? () => PipeEditorLayout.ShowDiagram(this, diagrams) : null));
-            parameters.Children.Add(feedback);
-            parameters.Children.Add(overlapWarning);
-            parameters.Children.Add(cards);
+            StackPanel parameters = PipeEditorLayout.Parameters(
+                diagrams.Length > 0 ? () => PipeEditorLayout.ShowDiagram(this, diagrams) : null, feedback, overlapWarning, cards);
             Content = new PipeEditorPanels(parameters, modelPane, development);
         }
 
@@ -147,17 +141,12 @@ namespace SteelsFab.Pipe.Editors
 
         private void Watch(TextBox input, PipePartCard card)
         {
-            input.PropertyChanged += (_, args) =>
+            PipeEditorLayout.OnTextChanged(input, () =>
             {
-                if (args.Property != TextBox.TextProperty)
-                {
-                    return;
-                }
-
                 card.Refresh();
                 development.SetOutdated(true);
                 recalculation.Request();
-            };
+            });
         }
 
         // The branch cards and their buttons sit between the vessel card and the shared settings.
@@ -177,14 +166,13 @@ namespace SteelsFab.Pipe.Editors
                 branchControls.Add(branchRows[i].Card);
             }
 
-            Button add = new() { Content = "+  " + PipeText("AddBranch"), Classes = { "add-part" } };
+            Button add = new() { Content = PipeText("AddBranch"), Classes = { "pill" } };
             add.Click += (_, _) => CopyBranch(branchRows.Count - 1);
             add.IsEnabled = branches.Length < PipeBranchEditor.MaxBranches;
             AutomationProperties.SetAutomationId(add, "AddBranch");
             Button table = new() { Content = PipeText("EditBranches"), Classes = { "pill" } };
             table.Click += EditBranches_Click;
-            branchControls.Add(add);
-            branchControls.Add(table);
+            branchControls.Add(new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { add, table } });
             cards.Children.InsertRange(branchSlot, branchControls);
         }
 
@@ -214,8 +202,7 @@ namespace SteelsFab.Pipe.Editors
             PathIcon glyph = new() { Width = 16, Height = 16 };
             _ = glyph.Bind(PathIcon.DataProperty, glyph.GetResourceObservable(icon));
             Button button = new() { Content = glyph, Classes = { "round", "small" } };
-            ToolTip.SetTip(button, name);
-            AutomationProperties.SetName(button, name);
+            PipeEditorLayout.Describe(button, name);
             button.Click += (_, _) => action();
             return button;
         }

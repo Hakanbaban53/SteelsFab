@@ -1,3 +1,4 @@
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -5,9 +6,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.Pipe.Geometry;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -123,6 +127,67 @@ namespace SteelsFab.Tests
                 {
                     scene.RaiseEvent(new PointerReleasedEventArgs(scene, finger, window, new Point(0, 0), 2,
                         new PointerPointProperties(RawInputModifiers.None, PointerUpdateKind.LeftButtonReleased), KeyModifiers.None, MouseButton.Left));
+                }
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        /// <summary>Two fingers move and zoom the pipe views, and the second one to land does not make the view jump.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task TwoFingersZoomThePipeViewsWithoutAJump(bool flat)
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                PipeDrawingResult pipe = PipeDrawing.Calculate(2, PipeDrawingDefaults.Dimensions(2), [], []);
+                using PipePreviewControl model = new();
+                model.SetModel(pipe.Model!);
+                Control view = flat ? new PipeDevelopmentView { Drawing = pipe.Drawings![0] } : model;
+                Window window = new() { Content = view, Width = 400, Height = 300 };
+                window.Show();
+                using Pointer first = new(Pointer.GetNextFreeId(), PointerType.Touch, true);
+                using Pointer second = new(Pointer.GetNextFreeId(), PointerType.Touch, false);
+
+                byte[] start = await Pixels().ConfigureAwait(true);
+                Press(first, new Point(200, 150));
+                Move(first, new Point(260, 150));
+                byte[] dragged = await Pixels().ConfigureAwait(true);
+                Assert.NotEqual(start, dragged);
+
+                Press(second, new Point(140, 150));
+                Move(second, new Point(140, 150));
+                Assert.Equal(dragged, await Pixels().ConfigureAwait(true));
+                Move(second, new Point(80, 150));
+                Assert.NotEqual(dragged, await Pixels().ConfigureAwait(true));
+                window.Close();
+                return true;
+
+                async Task<byte[]> Pixels()
+                {
+                    // The drawn frame arrives after the render loop has run for the change.
+                    for (int i = 0; i < 3; i++)
+                    {
+                        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                    }
+
+                    using MemoryStream image = new();
+                    window.CaptureRenderedFrame()!.Save(image, new PngBitmapEncoderOptions());
+                    return image.ToArray();
+                }
+
+                void Press(Pointer finger, Point position)
+                {
+                    view.RaiseEvent(new PointerPressedEventArgs(view, finger, window, position, 0,
+                        new PointerPointProperties(RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed), KeyModifiers.None));
+                }
+
+                void Move(Pointer finger, Point position)
+                {
+                    view.RaiseEvent(new PointerEventArgs(InputElement.PointerMovedEvent, view, finger, window, position, 1,
+                        new PointerPointProperties(RawInputModifiers.LeftMouseButton, PointerUpdateKind.Other), KeyModifiers.None));
                 }
             }, CancellationToken.None).ConfigureAwait(true);
         }

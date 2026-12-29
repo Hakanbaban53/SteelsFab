@@ -11,6 +11,10 @@
       <Setter Property="Padding" Value="13,0" />
       <Setter Property="MinHeight" Value="0" />
     </Style>
+    <!-- The catalog button reads as the first tab, so it has no frame either. -->
+    <Style Selector="Button.pill#PipeCatalogButton:not(:focus-visible) /template/ Border#Fill">
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
     <Style Selector="Button#PipeCatalogButton.selected">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
@@ -28,6 +32,10 @@
       <Setter Property="Height" Value="28" />
       <Setter Property="Margin" Value="4,0,0,0" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
+    </Style>
+    <Style Selector=":is(UserControl).narrow :is(Button).round.tab-close">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
     </Style>
     <Style Selector="TabItem:selected :is(Button).round.tab-close">
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />

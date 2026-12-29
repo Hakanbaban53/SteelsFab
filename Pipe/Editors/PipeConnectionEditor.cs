@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using ConnectionTemplate = SteelsFab.Pipe.Geometry.PipeConnection.Template;
@@ -36,7 +35,7 @@ namespace SteelsFab.Pipe.Editors
             development = new PipeDevelopmentPane();
             development.SelectedPartChanged += preview.Highlight;
             recalculation = new PipeRecalculation(Calculate);
-            message = PipeEditorLayout.Note(error: true);
+            message = PipeEditorLayout.Note("ThemeDanger");
 
             AddPart(0, expanded: true, 1, 2, 3, 4);
             if (hasSecondary)
@@ -63,26 +62,17 @@ namespace SteelsFab.Pipe.Editors
                 PipeEditorLayout.Fields(options.Select(option => (option.Title, (Control)Input(option.Id, option.Title))))),
                 options.Select(option => option.Id));
 
-            StackPanel parameters = new() { Margin = new Thickness(12), Spacing = 9 };
-            parameters.Children.Add(PipeEditorLayout.PanelHeader(ShowDiagram));
-            parameters.Children.Add(message);
-            parameters.Children.Add(cards);
-            Content = new PipeEditorPanels(parameters, modelPane, development);
+            Content = new PipeEditorPanels(PipeEditorLayout.Parameters(ShowDiagram, message, cards), modelPane, development);
 
             recalculation.Run();
-            foreach (TextBox input in inputCards.Keys)
+            foreach ((TextBox input, PipePartCard card) in inputCards)
             {
-                input.PropertyChanged += (_, args) =>
+                PipeEditorLayout.OnTextChanged(input, () =>
                 {
-                    if (args.Property != TextBox.TextProperty)
-                    {
-                        return;
-                    }
-
-                    inputCards[input].Refresh();
+                    card.Refresh();
                     development.SetOutdated(true);
                     recalculation.Request();
-                };
+                });
             }
         }
 
@@ -218,8 +208,7 @@ namespace SteelsFab.Pipe.Editors
                 ConnectionTemplate.Radial => "RadialConnection",
                 ConnectionTemplate.Axial => "AxialConnection",
                 ConnectionTemplate.Plane => "PlaneConnection",
-                ConnectionTemplate.Expert => "ExpertConnection",
-                _ => "ExpertConnection"
+                ConnectionTemplate.Expert or _ => "ExpertConnection"
             });
         }
 

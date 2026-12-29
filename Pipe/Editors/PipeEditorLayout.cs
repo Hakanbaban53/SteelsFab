@@ -11,9 +11,7 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
-using Avalonia.Styling;
 using Avalonia.Threading;
-using SteelsFab.Appearance;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
 namespace SteelsFab.Pipe.Editors
@@ -28,7 +26,7 @@ namespace SteelsFab.Pipe.Editors
         }
 
         /// <summary>The title row of the dimensions panel, with the diagram of the template when it has one.</summary>
-        internal static Control PanelHeader(Func<Task>? showDiagram)
+        private static DockPanel PanelHeader(Func<Task>? showDiagram)
         {
             DockPanel header = new();
             if (showDiagram != null)
@@ -72,48 +70,58 @@ namespace SteelsFab.Pipe.Editors
             return grid;
         }
 
-        internal static TextBlock Note(string text = "", bool error = false)
+        internal static TextBlock Note(string color)
         {
-            TextBlock note = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false };
-            // An empty note takes no room in the parts panel.
-            note.PropertyChanged += (_, e) =>
+            TextBlock note = new() { TextWrapping = TextWrapping.Wrap };
+            HideWhenEmpty(note);
+            _ = note.Bind(TextBlock.ForegroundProperty, note.GetResourceObservable(color));
+            return note;
+        }
+
+        /// <summary>Keeps an empty text from taking room between its neighbours.</summary>
+        internal static void HideWhenEmpty(TextBlock text)
+        {
+            text.IsVisible = !string.IsNullOrEmpty(text.Text);
+            text.PropertyChanged += (_, e) =>
             {
                 if (e.Property == TextBlock.TextProperty)
                 {
-                    note.IsVisible = !string.IsNullOrEmpty(note.Text);
+                    text.IsVisible = !string.IsNullOrEmpty(text.Text);
                 }
             };
-            note.Text = text;
-            if (error)
+        }
+
+        /// <summary>Names a control that shows only an icon.</summary>
+        internal static void Describe(Control control, string name)
+        {
+            ToolTip.SetTip(control, name);
+            AutomationProperties.SetName(control, name);
+        }
+
+        internal static void OnTextChanged(TextBox input, Action changed)
+        {
+            input.PropertyChanged += (_, args) =>
             {
-                void ApplyTheme()
+                if (args.Property == TextBox.TextProperty)
                 {
-                    ThemeColors colors = new(note.ActualThemeVariant == ThemeVariant.Dark);
-                    note.Foreground = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Danger));
+                    changed();
                 }
-                note.ActualThemeVariantChanged += (_, _) => ApplyTheme();
-                ApplyTheme();
-            }
-            return note;
+            };
+        }
+
+        /// <summary>The dimensions panel: its title row, then the messages and the parts.</summary>
+        internal static StackPanel Parameters(Func<Task>? showDiagram, params Control[] content)
+        {
+            StackPanel parameters = new() { Margin = new Thickness(12), Spacing = 9 };
+            parameters.Children.Add(PanelHeader(showDiagram));
+            parameters.Children.AddRange(content);
+            return parameters;
         }
 
         internal static Button Button(string text, EventHandler<RoutedEventArgs> click, bool primary = false)
         {
-            Button button = new()
-            {
-                Content = text,
-                MinHeight = 36,
-                Padding = new Thickness(10, 2),
-                HorizontalContentAlignment = HorizontalAlignment.Center,
-                VerticalContentAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 3, 4, 3),
-                CornerRadius = new CornerRadius(6)
-            };
-            if (primary)
-            {
-                button.Classes.Add("accent");
-            }
-
+            Button button = new() { Content = text, Classes = { "pill" } };
+            button.Classes.Set("primary", primary);
             button.Click += click;
             return button;
         }

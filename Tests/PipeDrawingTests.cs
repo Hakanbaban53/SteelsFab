@@ -80,7 +80,7 @@ namespace SteelsFab.Tests
         public void ConeDevelopmentShowsItsAngleInDegrees()
         {
             PipeDrawingResult result = Calculate(12, PipeDrawingDefaults.Dimensions(12));
-            Assert.Equal($" · {PipeEditorText.PipeText("ConeAngle")} {PipeEditorText.Format(65.854)}°", result.Detail);
+            Assert.Equal($"{PipeEditorText.PipeText("ConeAngle")} {PipeEditorText.Format(65.854)}°", result.Detail);
         }
 
         [Theory]
