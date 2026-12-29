@@ -21,7 +21,7 @@ Pipe'ta **2D pattern** görünümündeki seçili açınımı CAD'e kopyalayabili
 
 - **G-code XY önizleme (.gcode)**, programlanmış XY hareketlerini gösterir. Yazıcı G17, G20/G21, G90, G91.1, G0–G3, I/J, varsa kayıtlı F ve M30 kullanır. Genel önizleme dosyası makineye özgü kesim, ateşleme veya yükseklik komutları içermez.
 - Okuyucu ayrıca G91, G90.1, modal hareket, satır numaraları, yorumlar, tek başına `%` satırları ve M2'yi kabul eder. I/J ile tam daire okunabilir. R yayları, başka eksen veya düzlemler, koordinat dönüşümleri ve tanınmayan M kodları satır numarasıyla bildirilir.
-- **AJAN G-code (.CAM veya .NC)**, AJAN'ın M7/M8 kesim ve M9/M10 markalama sınırlarını kullanır. `.NC` dosyası ESSI de içerebilir. Uygulama biçimi içerikten ayırır. `.CCM` CAM çalışma verisidir.
+- **AJAN G-code (.CAM veya .NC)**, AJAN'ın M7/M8 kesim ve M9/M10 markalama sınırlarını kullanır. Yazıcı koordinatları milimetre olarak en fazla üç ondalıkla yazar. `.NC` dosyası ESSI de içerebilir. Uygulama biçimi içerikten ayırır. `.CCM` CAM çalışma verisidir.
 - CAD, desteklenen programın ilerlemeli hareketlerini düzenlenebilir XY yol olarak açar. Bu yol takım payını ve giriş/çıkış hareketlerini içerebilir. Nominal parçayı CAD çiziminde ve yerleşimi NEST projesinde saklayın.
 - Bağımsız simülatör, seçiciden veya komut satırından `.mpg`, `.nc`, `.cam` ve `.gcode` açar. G-code önizlemesindeki süre, simülatörün hareket hızlarına göre hesaplanır.
 - Bağımsız Android simülatörü bu programları sistem paylaşım menüsünden alabilir. Yüklü programın **Paylaş** düğmesi dosyayı Android Share sheet üzerinden MIME türü ve salt-okunur `FileProvider` URI'siyle gönderir.
