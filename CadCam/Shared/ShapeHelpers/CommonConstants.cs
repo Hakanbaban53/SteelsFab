@@ -89,6 +89,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public const double ConnectionTolerance = 0.0001;
 
+        // Coordinates and angles saved with three decimals leave gaps of a few thousandths of a millimetre.
+        public const double RoundingGapMillimetres = 0.005;
+
         public static double EssiPrecision { get; internal set; } = 0.015 * MMScan;
 
         public const double EssiPrecisionMM = 0.01;

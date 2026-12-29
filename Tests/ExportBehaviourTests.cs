@@ -192,6 +192,35 @@ namespace SteelsFab.Tests
             return Task.CompletedTask;
         }
 
+        [Fact]
+        public async Task DrawingSavedWithThreeDecimalsTransfersToCamAndExports()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "rounded-three-decimals.dxf");
+                List<IDrawObject> shapes = new DxfImportExport().Open(path);
+                PartTransferGeometry? validation = PartTransferGeometry.Check(shapes);
+                Assert.NotNull(validation);
+
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool part = AddPart(canvas, [.. shapes]);
+                Assert.True(validation.Matches([part], 0.1));
+                LeadHelper.InitializeLeadValidationParameters(canvas);
+                LeadHelper.SetLeadValidationParameters();
+                canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                canvas.ToolPath.GenerateToolPathAsPerSequence();
+                canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+
+                Assert.Contains("G02", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: true, inches: false), StringComparison.Ordinal);
+                Assert.Contains("M07", ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false), StringComparison.Ordinal);
+                return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
         private static string Leads(CamCanvas canvas)
         {
             return string.Join('|', canvas.ToolPath.Select(lead => FormattableString.Invariant(
