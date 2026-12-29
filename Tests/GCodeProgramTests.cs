@@ -327,6 +327,79 @@ namespace SteelsFab.Tests
         }
 
         [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AjanProgramHasAtMostThreeDecimals(bool inches)
+        {
+            UnitPoint start = new(1.00000003, -0.00001);
+            UnitPoint end = new(106.0000000305, 20.12345678);
+            LineTool line = LineTool.GetLine(new LineParameter(start, end));
+
+            string ajan = ExportGCodeCommand.BuildProgram(PathOf(line, start, end), preview: false, inches);
+            string preview = ExportGCodeCommand.BuildProgram(PathOf(line, start, end), preview: true, inches);
+
+            Assert.DoesNotMatch(@"\.\d{4}|-0(?![.\d])", ajan);
+            Assert.Contains(inches ? "X2692.4 Y511.136" : "X106 Y20.123", ajan, StringComparison.Ordinal);
+            Assert.Contains("X106.0000000305 Y20.12345678", preview, StringComparison.Ordinal);
+        }
+
+        [Theory]
+        [InlineData(500, 0.00005)]
+        [InlineData(500, 0.0009)]
+        [InlineData(500, 5)]
+        [InlineData(5, 0.004)]
+        [InlineData(5, 180)]
+        [InlineData(5, 359.999)]
+        [InlineData(5, 359.9)]
+        [InlineData(5, 360)]
+        [InlineData(0.004, 180)]
+        [InlineData(0.004, 300)]
+        [InlineData(0.05, 90)]
+        public void AjanRoundingKeepsTheArcSweep(double radius, double degrees)
+        {
+            // Every start angle meets the rounding grid differently; none may turn a tiny arc into a full circle or lose a full one.
+            for (double angle = 0.37; angle < 360; angle += 7.31)
+            {
+                foreach (int side in new[] { 1, -1 })
+                {
+                    UnitPoint center = new(612.34567, 598.76543);
+                    UnitPoint start = At(angle);
+                    UnitPoint end = degrees == 360 ? start : At(angle + (side * degrees));
+                    ArcTool arc = ArcTool.GetArc(new ArcParameter(center, radius, start, end,
+                        side > 0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW));
+
+                    string program = ExportGCodeCommand.BuildProgram(PathOf(arc, start, end), preview: false, inches: false);
+
+                    double cut = GCodeProgram.Read(program, ajan: true).Contours
+                        .Where(contour => contour.ProgramMotion == ProgramMotionKind.Cut).Sum(contour => contour.Moves.Sum(move => move.Length));
+                    double expected = 1 + (radius * degrees * Math.PI / 180);
+                    Assert.True(Math.Abs(cut - expected) < 0.02, $"angle {angle}, side {side}: {cut} instead of {expected}\n{program}");
+
+                    UnitPoint At(double at)
+                    {
+                        return new(center.XWhole + (radius * Math.Cos(at * Math.PI / 180)), center.YWhole + (radius * Math.Sin(at * Math.PI / 180)));
+                    }
+                }
+            }
+        }
+
+        private static ToolPath PathOf(IDrawObject shape, UnitPoint start, UnitPoint end)
+        {
+            // The lead starts one unit away, so there is a cut even when the shape itself rounds to nothing.
+            OuterCloseShapeLeadPoint lead = new()
+            {
+                LeadInPoint = new UnitPoint(start.XWhole - 1, start.YWhole),
+                LeadOutPoint = end,
+                IsLiloPointOnShapeDifferent = true,
+                LiPointOnShape = start,
+                LoPointOnShape = end,
+                DrawObjects = [shape],
+                OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([shape])
+            };
+            return [new OriginLeadPoint(), lead];
+        }
+
+        [Theory]
         [InlineData("G90\nG00 X0 Y0\nM7\nG01 X5 Y0\nM8")]
         [InlineData("N5 G90\nN10 G00 X0 Y0\nN20 M07\nN30 G01 X5 Y0\nN40 M08")]
         [InlineData("%\nG90\nG00 X0 Y0\nM07\nG01 X5 Y0\nM08\n%")]

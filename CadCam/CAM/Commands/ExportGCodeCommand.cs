@@ -26,6 +26,10 @@ namespace SteelsFab.CadCam.CAM.Commands
         public const string mDefaultBevelString = " C{0} D{1}";
         internal static readonly CompositeFormat DefaultBevelFormat = CompositeFormat.Parse(mDefaultBevelString);
 
+        // AJAN programs are always in millimetres. Shorter chords no longer tell a tiny arc from a full circle once rounded.
+        private const int AjanDecimals = 3;
+        private const double ShortestAjanArcChord = 0.01;
+
         internal bool IsXyPreview { get; init; }
         internal bool CurrentSheetOnly { get; init; }
         internal Action<IReadOnlyList<string>, int>? OutputWritten { get; init; }
@@ -202,6 +206,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             UnitPoint cursor = new(0, 0);
+            UnitPoint written = cursor;
             Rapid(toolPath.FirstOrDefault() is OriginLeadPoint origin ? origin.LeadInPoint : cursor);
             int operation = 0;
             foreach (LeadPoint lead in LeadHelper.GetLeadPointsForExport(toolPath))
@@ -342,7 +347,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
 
                     IBevel bevel = shape.ShapeParam.Bevel;
-                    return GetBevelString(bevel, endAngle ? bevel.CAxisEndAngle : bevel.CAxisStartAngle, side);
+                    return GetBevelString(bevel, Math.Round(endAngle ? bevel.CAxisEndAngle : bevel.CAxisStartAngle, AjanDecimals), side);
                 }
                 return reset ? " C+0 D+0" : "";
             }
@@ -366,13 +371,44 @@ namespace SteelsFab.CadCam.CAM.Commands
                     Linear(start, "");
                 }
 
-                UnitPoint offset = center - cursor;
-                Move(ccw ? "G03" : "G02", end, $" I{Coordinate(offset.XWhole)} J{Coordinate(offset.YWhole)}{bevel}");
+                double chord = PointHelper.Distance(start, end) * coordinateScale;
+                if (!preview && chord > 0 && chord < ShortestAjanArcChord)
+                {
+                    double sweep = Math.Atan2(end.YWhole - center.YWhole, end.XWhole - center.XWhole)
+                        - Math.Atan2(start.YWhole - center.YWhole, start.XWhole - center.XWhole);
+                    sweep = ((ccw ? sweep : -sweep) + (4 * Math.PI)) % (2 * Math.PI);
+                    if (sweep <= Math.PI)
+                    {
+                        Linear(end, bevel);
+                        return;
+                    }
+
+                    UnitPoint opposite = (center * 2) - start;
+                    Arc(start, opposite, center, ccw, bevel);
+                    start = opposite;
+                    if (PointHelper.Distance(start, end) * coordinateScale < ShortestAjanArcChord)
+                    {
+                        Linear(end, bevel);
+                        return;
+                    }
+                }
+
+                // The centre is relative to the point the machine is really at, so its rounding does not add up.
+                UnitPoint offset = (center * coordinateScale) - written;
+                Move(ccw ? "G03" : "G02", end, $" I{Word(offset.XWhole)} J{Word(offset.YWhole)}{bevel}");
             }
             void Move(string command, UnitPoint end, string words)
             {
-                _ = code.AppendLine(CultureInfo.CurrentCulture, $"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
+                UnitPoint target = new(Rounded(end.XWhole * coordinateScale), Rounded(end.YWhole * coordinateScale));
+                bool vanished = command == "G01" && words.Length == 0 && !preview && target == written && end != cursor;
                 cursor = end;
+                if (vanished)
+                {
+                    return;
+                }
+
+                _ = code.AppendLine(CultureInfo.CurrentCulture, $"{command} X{Number(target.XWhole)} Y{Number(target.YWhole)}{words}");
+                written = target;
             }
             void RequireConnected(UnitPoint start)
             {
@@ -386,9 +422,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     throw Unsupported(LocalizedText.GetRequired("Program.Disconnected"));
                 }
             }
-            string Coordinate(double value)
+            double Rounded(double value)
             {
-                return Number(value * coordinateScale);
+                // Adding zero turns a rounded -0 into 0.
+                return preview ? value : Math.Round(value, AjanDecimals) + 0.0;
+            }
+
+            string Word(double value)
+            {
+                return Number(Rounded(value));
             }
 
             InvalidDataException Unsupported(string shape)
