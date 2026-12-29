@@ -267,6 +267,43 @@ namespace SteelsFab.Tests
         }
 
         [Theory]
+        [InlineData(0.004, true, false, true)]
+        [InlineData(0.004, false, false, true)]
+        [InlineData(0.0001, false, true, true)]
+        [InlineData(0.006, true, false, false)]
+        [InlineData(0.006, false, false, false)]
+        [InlineData(0.004, false, true, false)]
+        public void OnlyRoundingGapsBetweenLinesAreClosed(double gap, bool preview, bool inches, bool closes)
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint second = new(10, gap);
+            UnitPoint end = new(10, 20);
+            LineTool first = LineTool.GetLine(new LineParameter(start, new UnitPoint(10, 0)));
+            LineTool last = LineTool.GetLine(new LineParameter(second, end));
+            OuterCloseShapeLeadPoint lead = new()
+            {
+                LeadInPoint = start,
+                LeadOutPoint = end,
+                IsLiloPointOnShapeDifferent = true,
+                LiPointOnShape = start,
+                LoPointOnShape = end,
+                DrawObjects = [first, last],
+                OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([first, last])
+            };
+            ToolPath path = [new OriginLeadPoint(), lead];
+
+            if (closes)
+            {
+                string program = ExportGCodeCommand.BuildProgram(path, preview, inches);
+                Assert.Contains($"G01 X{ExportGCodeCommand.Number(10 * (inches && !preview ? 25.4 : 1))} Y", program, StringComparison.Ordinal);
+            }
+            else
+            {
+                _ = Assert.Throws<InvalidDataException>(() => ExportGCodeCommand.BuildProgram(path, preview, inches));
+            }
+        }
+
+        [Theory]
         [InlineData("G90\nG00 X0 Y0\nM7\nG01 X5 Y0\nM8")]
         [InlineData("N5 G90\nN10 G00 X0 Y0\nN20 M07\nN30 G01 X5 Y0\nN40 M08")]
         [InlineData("%\nG90\nG00 X0 Y0\nM07\nG01 X5 Y0\nM08\n%")]
