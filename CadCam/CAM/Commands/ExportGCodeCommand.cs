@@ -186,9 +186,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        // Coordinates and angles saved with three decimals leave gaps of a few thousandths of a millimetre.
-        private const double RoundingGapMillimetres = 0.005;
-
         internal static string BuildProgram(ToolPath toolPath, bool preview, bool inches, double feed = 0)
         {
             StringBuilder code = new();
@@ -380,7 +377,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             void RequireConnected(UnitPoint start)
             {
                 double gap = PointHelper.Distance(cursor, start);
-                if (gap > CommonConstants.ConnectionTolerance && gap * millimetres <= RoundingGapMillimetres)
+                if (gap > CommonConstants.ConnectionTolerance && gap * millimetres <= CommonConstants.RoundingGapMillimetres)
                 {
                     Linear(start, "");
                 }
