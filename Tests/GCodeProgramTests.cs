@@ -50,6 +50,29 @@ namespace SteelsFab.Tests
             }
         }
 
+        // Written by AJANCAM V10.0.0.1 for an 80 mm circle with arc leads and a 1 mm kerf.
+        private const string AjanCircle = "G90\nG00 X0 Y0\nG00 X77 Y14\nM07\nG03 X74.1 Y16.9 I-1.4 J1.4\nG02 X16.9 Y74.1 I-28.6 J28.6\n"
+            + "G02 X74.1 Y16.9 I28.6 J-28.6\nM08\nG03 X74.1 Y14 I1.4 J-1.4\n";
+
+        [Theory]
+        [InlineData("circle.NC")]
+        [InlineData("circle.CAM")]
+        public void AjanLeadArcsRoundedToOneDecimalOpen(string fileName)
+        {
+            EssiSimulationJob job = GCodeProgram.ReadFile(fileName, AjanCircle);
+
+            EssiSimulationContour cut = Assert.Single(job.Contours, item => item.ProgramMotion == ProgramMotionKind.Cut);
+            Assert.Equal(3, cut.Moves.Count);
+            Assert.InRange(cut.Moves[1].Radius, 40.4, 40.5);
+        }
+
+        [Fact]
+        public void AjanArcsFartherApartThanRoundingAreRefused()
+        {
+            _ = Assert.Throws<InvalidDataException>(() =>
+                GCodeProgram.ReadFile("circle.CAM", AjanCircle.Replace("X74.1 Y16.9 I-1.4 J1.4", "X73.8 Y17.2 I-1.4 J1.4", StringComparison.Ordinal)));
+        }
+
         [Fact]
         public void GenericNcCoolantWordsAreNotInterpretedAsTorchSwitches()
         {
