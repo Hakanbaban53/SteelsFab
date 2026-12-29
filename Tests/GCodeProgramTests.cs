@@ -235,6 +235,56 @@ namespace SteelsFab.Tests
             Assert.False(canvas.IsToolPathCurrent);
         }
 
+        [Theory]
+        [InlineData(0.00001, false)]
+        [InlineData(0.00009, false)]
+        [InlineData(0.00009, true)]
+        public void PreviewJoinsTheRoundingGapBeforeAnArc(double gap, bool inches)
+        {
+            UnitPoint start = new(0, 0);
+            UnitPoint arcStart = new(10, 0);
+            UnitPoint end = new(15, 5);
+            LineTool line = LineTool.GetLine(new LineParameter(start, new UnitPoint(10, -gap)));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(10, 5), 5, arcStart, end, CommonEnums.EArc3PDirection.kCCW));
+            OuterCloseShapeLeadPoint lead = new()
+            {
+                LeadInPoint = start,
+                LeadOutPoint = end,
+                IsLiloPointOnShapeDifferent = true,
+                LiPointOnShape = start,
+                LoPointOnShape = end,
+                DrawObjects = [line, arc],
+                OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([line, arc])
+            };
+
+            string program = ExportGCodeCommand.BuildProgram([new OriginLeadPoint(), lead], preview: true, inches);
+
+            double units = inches ? 25.4 : 1;
+            EssiSimulationMove move = Assert.Single(GCodeProgram.Read(program, ajan: false).Contours.SelectMany(contour => contour.Moves),
+                item => item.Center.HasValue);
+            Assert.Equal((10 * units, 0d), (move.Start.XWhole, move.Start.YWhole));
+            Assert.Equal(5 * units, move.Radius, 8);
+        }
+
+        [Theory]
+        [InlineData("G90\nG00 X0 Y0\nM7\nG01 X5 Y0\nM8")]
+        [InlineData("N5 G90\nN10 G00 X0 Y0\nN20 M07\nN30 G01 X5 Y0\nN40 M08")]
+        [InlineData("%\nG90\nG00 X0 Y0\nM07\nG01 X5 Y0\nM08\n%")]
+        public void AjanNcOpensLikeTheSameCamProgram(string program)
+        {
+            EssiSimulationJob nc = GCodeProgram.ReadFile("job.nc", program);
+            Assert.True(nc.IsAjan);
+            Assert.Equal(GCodeProgram.ReadFile("job.cam", program).Contours.Select(contour => contour.ProgramMotion),
+                nc.Contours.Select(contour => contour.ProgramMotion));
+        }
+
+        [Fact]
+        public void PercentMarkersAroundAPreviewProgramAreSkipped()
+        {
+            EssiSimulationJob job = GCodeProgram.ReadFile("job.gcode", "%\nG90\nG1X5F100\nM30\n%");
+            Assert.Equal(3, Assert.Single(Assert.Single(job.Contours).Moves).Line);
+        }
+
         [Fact]
         public void TinyFullCircleUsesThePreviousEndpoint()
         {

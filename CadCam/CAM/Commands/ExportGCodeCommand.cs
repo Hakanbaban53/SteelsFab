@@ -195,6 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : code.AppendLine("G90");
 
             double coordinateScale = !preview && inches ? 25.4 : 1;
+            double previewUnits = inches ? 25.4 : 1;
             if (preview && feed > 0 && double.IsFinite(feed))
             {
                 _ = code.AppendLine(CultureInfo.CurrentCulture, $"F{Number(feed)}");
@@ -240,7 +241,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
                 if (!marking && lead is not RemnantLeadPoint)
                 {
-                    LeadMove(entry, lead.LeadInObject, lead.IsLeadInAsArcSelected, lead.Type, resetBevel);
+                    LeadMove(lead.LeadInPoint, entry, lead.LeadInObject, lead.IsLeadInAsArcSelected, lead.Type, resetBevel);
                 }
 
                 foreach (IDrawObject shape in lead.DrawObjects)
@@ -256,7 +257,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (!marking && lead is not RemnantLeadPoint)
                 {
                     RequireConnected(exit);
-                    LeadMove(lead.LeadOutPoint, lead.LeadOutObject, lead.IsLeadOutAsArcSelected, lead.Type, resetBevel);
+                    LeadMove(exit, lead.LeadOutPoint, lead.LeadOutObject, lead.IsLeadOutAsArcSelected, lead.Type, resetBevel);
                 }
             }
             if (preview)
@@ -279,12 +280,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                         break;
                     case CurveTool curve:
                         RequireConnected(curve.CurveParam.StartPoint);
-                        Arc(curve.CurveParam.EndPoint, curve.CurveParam.CenterPoint,
+                        Arc(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint, curve.CurveParam.CenterPoint,
                             curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW, bevel);
                         break;
                     case ArcTool arc:
                         RequireConnected(arc.ArcParam.StartPoint);
-                        Arc(arc.ArcParam.EndPoint, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
+                        Arc(arc.ArcParam.StartPoint, arc.ArcParam.EndPoint, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
                         break;
                     case CircleTool circle:
                         UnitPoint center = circle.CircleParam.CenterPoint;
@@ -295,8 +296,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
                         UnitPoint start = cursor;
                         bool ccw = direction == CommonEnums.ERotationDirection.CCW;
-                        Arc((center * 2) - start, center, ccw, bevel);
-                        Arc(start, center, ccw, bevel);
+                        Arc(start, (center * 2) - start, center, ccw, bevel);
+                        Arc(cursor, start, center, ccw, bevel);
                         break;
                     case RemnantTool remnant when !preview:
                         foreach (UnitPoint point in remnant.RemnantParam.Points)
@@ -310,7 +311,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            void LeadMove(UnitPoint end, IDrawObject? shape, bool asArc, BevelCuttingType side, bool resetBevel)
+            void LeadMove(UnitPoint start, UnitPoint end, IDrawObject? shape, bool asArc, BevelCuttingType side, bool resetBevel)
             {
                 string bevel = Bevel(shape, side, resetBevel);
                 if (!asArc)
@@ -319,11 +320,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (shape is ArcTool arc)
                 {
-                    Arc(end, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
+                    Arc(start, end, arc.ArcParam.CenterPoint, arc.ArcParam.SweepAngle > 0, bevel);
                 }
                 else if (shape is CurveTool curve)
                 {
-                    Arc(end, curve.CurveParam.CenterPoint, curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW, bevel);
+                    Arc(start, end, curve.CurveParam.CenterPoint, curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW, bevel);
                 }
                 else
                 {
@@ -356,8 +357,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 Move("G01", end, bevel);
             }
 
-            void Arc(UnitPoint end, UnitPoint center, bool ccw, string bevel)
+            void Arc(UnitPoint start, UnitPoint end, UnitPoint center, bool ccw, string bevel)
             {
+                // Drawings saved with four or five decimals leave a gap that passes as connected but gives the arc two radii.
+                if (preview && !GCodeProgram.IsArc(PointHelper.Distance(cursor, center) * previewUnits,
+                    PointHelper.Distance(end, center) * previewUnits, ajan: false))
+                {
+                    Linear(start, "");
+                }
+
                 UnitPoint offset = center - cursor;
                 Move(ccw ? "G03" : "G02", end, $" I{Coordinate(offset.XWhole)} J{Coordinate(offset.YWhole)}{bevel}");
             }
