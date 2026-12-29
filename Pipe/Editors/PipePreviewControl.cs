@@ -14,6 +14,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsFab.Appearance;
+using SteelsFab.CadCam;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
@@ -145,7 +146,7 @@ namespace SteelsFab.Pipe.Editors
 
             bool dark = ActualThemeVariant == ThemeVariant.Dark;
             ThemeColors colors = new(dark);
-            context.FillRectangle(new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas)), bounds);
+            context.FillRectangle(AppTheme.StudioBrush(dark), bounds);
             if (Model.Count == 0)
             {
                 return;

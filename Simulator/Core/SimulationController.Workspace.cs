@@ -1,3 +1,4 @@
+using SteelsFab.CadCam;
 using SteelsFab.CadCam.CAM.DrawingDialogs;
 using SteelsFab.CadCam.Shared.Core;
 using System;
@@ -271,7 +272,7 @@ namespace SteelsFab.Simulator.Core
             SetBrush("ThemeSurface", dark ? 0x17212E : 0xFFFFFF);
             SetBrush("ThemeRaised", dark ? 0x202C3A : 0xEFF4FA);
             SetBrush("ThemeInput", dark ? 0x202C3A : 0xF0F5FB);
-            SetBrush("ThemeCanvas", dark ? 0x121E2B : 0xF1F7FC);
+            workspace.Resources["ThemeStudio"] = AppTheme.StudioBrush(dark);
             SetBrush("ThemeText", dark ? 0xEDF4FF : 0x162839);
             SetBrush("ThemeMuted", dark ? 0xA8BBD0 : 0x506581);
             SetBrush("ThemeBorder", dark ? 0x374A5F : 0xC6D5E4);
