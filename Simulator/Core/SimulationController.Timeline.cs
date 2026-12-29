@@ -73,8 +73,8 @@ namespace SteelsFab.Simulator.Core
             double azimuth = step.AzimuthFrom + ((step.AzimuthTo - step.AzimuthFrom) * fraction);
             double tilt = step.TiltFrom + ((step.TiltTo - step.TiltFrom) * fraction);
             double height = step.FromDepth + ((step.ToDepth - step.FromDepth) * fraction);
-            Torch1RotationAngle = tilt;
-            TorchZAxisRotationAngle = azimuth;
+            torchTilt = tilt;
+            torchAzimuth = azimuth;
             SetTorchPosition(point);
             SetTorchDepth(height);
             DrawProcessEffects(cutPoint, time);
@@ -109,8 +109,8 @@ namespace SteelsFab.Simulator.Core
             PlaybackLine = complete ? workspaceCommands.Count : 0;
             CurrentProcess = PlaybackSound.Silent;
             SynchronizeProcessEffects();
-            Torch1RotationAngle = 0;
-            TorchZAxisRotationAngle = 0;
+            torchTilt = 0;
+            torchAzimuth = 0;
             SetTorchPosition(HomePosition);
             SetTorchDepth(torchRig.CutHeight);
             RequestSceneFrame();

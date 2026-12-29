@@ -4577,16 +4577,7 @@ namespace SteelsFab.Desktop.Windows
                     return;
                 }
 
-                SimulationWorkspace view = new();
-                view.Classes.Add("touch");
-                view.LoadActivityDocument(Path.GetFileName(path), await File.ReadAllTextAsync(path).ConfigureAwait(true));
-                await ShowWorkspaceDialog(view, title: null, subscribeToFinish: _ => { }, focus: null!, width: 1200).ConfigureAwait(true);
-            }
-            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
-            {
-                ExceptionHelper.LogError(exception);
-                _ = await ShowWorkspaceMessage(LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message,
-                    ProductIdentity.Name, MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
+                await ShowSimulation(Path.GetFileName(path), () => File.ReadAllTextAsync(path), temporaryJob).ConfigureAwait(true);
             }
             finally
             {
@@ -4604,33 +4595,41 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
+            IReadOnlyList<IStorageFile> files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                FileTypeFilter = [FilePickerFileTypes.All]
+            }).ConfigureAwait(true);
+            if (files.Count == 0)
+            {
+                return;
+            }
+
+            using IStorageFile file = files[0];
+            await ShowSimulation(file.Name, async () =>
+            {
+                using StreamReader reader = new(await file.OpenReadAsync().ConfigureAwait(true));
+                return await reader.ReadToEndAsync().ConfigureAwait(true);
+            }).ConfigureAwait(true);
+        }
+
+        private async Task ShowSimulation(string name, Func<Task<string>> readProgram, bool temporaryJob = false)
+        {
             try
             {
-                IReadOnlyList<IStorageFile> files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+                SimulationWorkspace view = new();
+                view.Classes.Add("touch");
+                view.LoadActivityDocument(name, await readProgram().ConfigureAwait(true));
+                view.Header.CloseJob.IsVisible = true;
+                if (temporaryJob)
                 {
-                    FileTypeFilter = [FilePickerFileTypes.All]
-                }).ConfigureAwait(true);
-                if (files.Count == 0)
-                {
-                    return;
+                    // The generated name of the temporary file means nothing to the user.
+                    view.Header.JobFileName.IsVisible = false;
                 }
 
-                using IStorageFile file = files[0];
-                using Stream input = await file.OpenReadAsync().ConfigureAwait(true);
-                using StreamReader reader = new(input);
-                DirectoryInfo folder = Directory.CreateTempSubdirectory();
-                try
-                {
-                    string path = Path.Combine(folder.FullName, Path.GetFileName(file.Name));
-                    await File.WriteAllTextAsync(path, await reader.ReadToEndAsync().ConfigureAwait(true)).ConfigureAwait(true);
-                    await LaunchSimulatorActivity(path, temporaryJob: false).ConfigureAwait(true);
-                }
-                finally
-                {
-                    folder.Delete(recursive: true);
-                }
+                await ShowWorkspaceDialog(view, title: null, finish => view.Header.CloseJob.Click += (_, _) => finish(),
+                    focus: null!, width: 1200).ConfigureAwait(true);
             }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
                 ExceptionHelper.LogError(exception);
                 _ = await ShowWorkspaceMessage(LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message,

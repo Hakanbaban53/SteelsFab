@@ -9,8 +9,9 @@ namespace SteelsFab.Simulator.Core
             InitializeComponent();
         }
 
-        internal void SetLayout(bool shortHeader)
+        internal void SetLayout(bool compact, bool shortHeader)
         {
+            Classes.Set("compact", compact);
             Classes.Set("short", shortHeader);
         }
     }

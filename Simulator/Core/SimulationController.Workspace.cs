@@ -61,7 +61,6 @@ namespace SteelsFab.Simulator.Core
             PlaybackControls.btnPlayPause.Click += (_, _) => TogglePlayPause();
             PlaybackControls.btnStop.Click += (_, _) => StopPlayback();
             PlaybackControls.btnMute.IsCheckedChanged += (_, _) => ApplyMute();
-            PlaybackControls.chkAutoViewMode.IsCheckedChanged += (_, _) => torchRig?.SetFollowTorch(PlaybackControls.chkAutoViewMode.IsChecked == true);
             PlaybackControls.PlaybackRate.SelectionChanged += (_, _) => PlaybackRate_Changed();
             Slider progress = PlaybackControls.PlaybackProgress;
             progress.ValueChanged += (_, e) => Progress_ValueChanged(e.NewValue);
@@ -74,9 +73,11 @@ namespace SteelsFab.Simulator.Core
         private void InitializeSimulationViewport()
         {
             ViewportView.SetSceneSurface(viewPort);
-            workspace.LayoutModeChanged += compact =>
+            // The workspace may have its size already, and then no change follows.
+            UpdateViewCube();
+            workspace.LayoutModeChanged += _ =>
             {
-                viewPort.ShowViewCube = !compact && !viewPort.Orthographic;
+                UpdateViewCube();
                 RequestSceneFrame();
             };
             ViewportView.TopView.IsCheckedChanged += (_, _) =>
@@ -93,7 +94,7 @@ namespace SteelsFab.Simulator.Core
                     Projection_Checked(top: false);
                 }
             };
-            ViewportView.btnFitToScreen.Click += (_, _) => FitToScreen();
+            ViewportView.btnFitToScreen.Click += (_, _) => RefitScene();
         }
 
         private void InitializeInspector()
@@ -112,7 +113,6 @@ namespace SteelsFab.Simulator.Core
             Inspector.txtCurrentCuttingSpeed.LostFocus += (_, _) => ApplyPreviewCuttingSpeed();
             Inspector.sliderVolume.ValueChanged += (_, _) => UpdateAudioVolume();
             Inspector.btnApplyKerf.Click += (_, _) => ApplyKerf();
-            Inspector.btnChangeTorchRotation.Click += (_, _) => ApplyTorchRotation();
         }
 
         private void InitializeWorkspace()
@@ -344,7 +344,7 @@ namespace SteelsFab.Simulator.Core
                 x = otherStart.X;
                 y = otherStart.Y;
             }
-            ViewportView.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
+            PlaybackControls.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
             string status = workspaceCompleted ? "SimComplete" : playbackState switch
             {
                 PlaybackState.Playing => "SimPlaying",
@@ -464,6 +464,11 @@ namespace SteelsFab.Simulator.Core
             SeekToTime(step.Start, resume);
         }
 
+        private void UpdateViewCube()
+        {
+            viewPort.ShowViewCube = !workspace.IsCompact && !viewPort.Orthographic;
+        }
+
         private void Projection_Checked(bool top)
         {
             if (torchRig == null)
@@ -472,7 +477,7 @@ namespace SteelsFab.Simulator.Core
             }
             viewPort.Orthographic = top;
             viewPort.IsRotationEnabled = !top;
-            viewPort.ShowViewCube = !top && !workspace.IsCompact;
+            UpdateViewCube();
             ViewportCamera camera = viewPort.Pose;
             Vector3 direction = top ? new Vector3(0, 0, -camera.Look.Length()) : orbitDirection;
             viewPort.Pose = camera with { Up = top ? Vector3.UnitY : orbitUp, Look = direction, Position = camera.Target - direction };

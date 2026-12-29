@@ -125,7 +125,7 @@ namespace SteelsFab.Simulator.Core
         private void UpdateCutExit(Point entry, bool sparksOn)
         {
             Vector3 direction = HasCutExit(CurrentProcess)
-                ? SimulationTorch.CutDirection(TorchZAxisRotationAngle, Torch1RotationAngle) : default;
+                ? SimulationTorch.CutDirection(torchAzimuth, torchTilt) : default;
             Point? exit = CutExitPoint(CurrentProcess, entry, SheetTopBounds, otherThickness, direction);
             cutExitCore.IsVisible = HasVisibleBeam && exit.HasValue;
             bool showSparks = cutExitCore.IsVisible && sparksOn;

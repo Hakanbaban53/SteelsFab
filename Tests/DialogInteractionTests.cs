@@ -2235,6 +2235,52 @@ namespace SteelsFab.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
+        [Theory]
+        [InlineData(360)]
+        [InlineData(412)]
+        public async Task SimulationControlsLineUpOnPhones(double width)
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                SimulationWorkspace workspace = new();
+                Window window = new() { Width = width, Height = 800, Content = workspace };
+                window.Show();
+                try
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    SimulationPlaybackControls controls = workspace.PlaybackControls;
+                    Rect play = BoundsOf(controls.btnPlayPause);
+                    Rect stop = BoundsOf(controls.btnStop);
+                    Rect mute = BoundsOf(controls.btnMute);
+                    Rect rate = BoundsOf(controls.PlaybackRate);
+                    Rect panel = BoundsOf(controls.PanelToggle);
+
+                    Assert.Equal(56, play.Height);
+                    Assert.Equal(width / 2, play.Center.X, 1.0);
+                    Assert.Equal(play.Left - stop.Right, mute.Left - play.Right, 1.0);
+                    Assert.Equal(rate.Left, width - panel.Right, 1.0);
+                    Assert.All([stop, mute, rate, panel], control =>
+                    {
+                        Assert.Equal(44, control.Height);
+                        Assert.Equal(play.Center.Y, control.Center.Y, 1.0);
+                    });
+
+                    Rect BoundsOf(Control control)
+                    {
+                        return new Rect(control.TranslatePoint(default, window)!.Value, control.Bounds.Size);
+                    }
+                }
+                finally
+                {
+                    window.Close();
+                }
+
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
         [Fact]
         public async Task SimulationInspectorClosesAfterRotationAndReturnsFocusToTools()
         {

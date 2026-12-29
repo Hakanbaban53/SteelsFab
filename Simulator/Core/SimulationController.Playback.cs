@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
@@ -57,13 +59,15 @@ namespace SteelsFab.Simulator.Core
         {
             playbackState = state;
             PlaybackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
-            PlaybackControls.btnPlayPause.Content = workspace.Resources[state switch
+            object? action = workspace.Resources[state switch
             {
                 PlaybackState.Playing => "Pause",
                 PlaybackState.Paused => "Resume",
                 PlaybackState.Ready => "Play",
                 _ => "Play"
             }];
+            ToolTip.SetTip(PlaybackControls.btnPlayPause, action);
+            AutomationProperties.SetName(PlaybackControls.btnPlayPause, action as string);
             SynchronizeAudio();
             SynchronizeProcessEffects();
             if (state == PlaybackState.Playing)
@@ -337,10 +341,10 @@ namespace SteelsFab.Simulator.Core
             if (torchRig != null)
             {
                 (double X, double Y, double Z) = torchRig.TorchOffset;
-                Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
+                Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(Z - SheetTopZ, TorchScale, torchAzimuth, torchTilt);
                 Vector3 position = new((float)(X + offset.X), (float)(Y + offset.Y), (float)Z);
                 SimulationTorch.Model.AddToScene(meshes, lights, position,
-                    TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
+                    TorchScale, torchAzimuth, torchTilt, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
             }
             if (torchRig?.SheetMesh is { } sheet)
             {

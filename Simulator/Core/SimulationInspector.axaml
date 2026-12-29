@@ -140,11 +140,6 @@
             <Slider Name="sliderVolume" Classes="simulation-slider" Minimum="0" Maximum="100" MinHeight="24"
                     SmallChange="1" LargeChange="10" Value="50" AutomationProperties.AutomationId="sliderVolume"
                     AutomationProperties.Name="{DynamicResource Sound}" />
-            <StackPanel IsVisible="False">
-              <TextBox Name="txtXRotation" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight" />
-              <TextBox Name="txtZRotation" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight" />
-              <Button Name="btnChangeTorchRotation" />
-            </StackPanel>
           </StackPanel>
         </ScrollViewer>
       </TabItem>
