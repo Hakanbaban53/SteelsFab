@@ -247,7 +247,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 Child = cardContent,
                 MaxWidth = width,
-                MaxHeight = compact ? double.PositiveInfinity : 760,
                 VerticalAlignment = compact ? VerticalAlignment.Center : VerticalAlignment.Stretch,
                 [!Border.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
                 [!Border.BorderBrushProperty] = new DynamicResourceExtension("ThemeBorder")
@@ -281,6 +280,8 @@ namespace SteelsFab.Desktop.Windows
             void SetCardBounds(Size availableSize)
             {
                 bool framed = availableSize.Width >= width + 48 && availableSize.Height >= 340;
+                // Without a frame the card covers the whole view, so a tall phone leaves no strips above and below it.
+                card.MaxHeight = framed && !compact ? 760 : double.PositiveInfinity;
                 card.Margin = framed ? new Thickness(24) : compact ? new Thickness(8) : default;
                 card.BorderThickness = framed || compact ? new Thickness(1) : default;
                 card.CornerRadius = framed || compact ? new CornerRadius(6) : default;

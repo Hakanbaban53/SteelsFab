@@ -10,6 +10,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using SteelsFab.CadCam.Shared.Core;
 using Vector = Avalonia.Vector;
 
 namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
@@ -23,6 +24,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 
         private readonly SceneRasterizer rasterizer = new();
         private readonly ViewportInteraction interaction;
+        private readonly TwoFingerGesture touchGesture = new();
         private readonly List<SceneMeshInstance> lastMeshes = [];
         private readonly List<SceneLight> lastLights = [];
         private readonly List<SceneStroke> lastStrokes = [];
@@ -198,18 +200,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
             ArgumentNullException.ThrowIfNull(e);
             base.OnPointerPressed(e);
             _ = Focus(NavigationMethod.Pointer);
-            MouseButton? button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+            bool touch = e.Pointer.Type == PointerType.Touch;
+            if (touch)
             {
-                PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
-                PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
-                PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-                PointerUpdateKind.XButton1Pressed or PointerUpdateKind.XButton2Pressed or
-                    PointerUpdateKind.LeftButtonReleased or PointerUpdateKind.MiddleButtonReleased or
-                    PointerUpdateKind.RightButtonReleased or PointerUpdateKind.XButton1Released or
-                    PointerUpdateKind.XButton2Released or PointerUpdateKind.Other => null,
-                _ => null
-            };
-            if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
+                touchGesture.Press(this, e);
+                if (touchGesture.IsClaimed)
+                {
+                    interaction.CancelDrag();
+                    e.Handled = true;
+                    return;
+                }
+            }
+
+            MouseButton button = e.GetCurrentPoint(this).Properties.PointerUpdateKind.GetMouseButton();
+            if (!interaction.Press(e.GetPosition(this), button, e.KeyModifiers, e.ClickCount, touch))
             {
                 return;
             }
@@ -227,7 +231,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         {
             ArgumentNullException.ThrowIfNull(e);
             base.OnPointerMoved(e);
-            if (interaction.Move(e.GetPosition(this)))
+            if ((e.Pointer.Type == PointerType.Touch && touchGesture.Move(this, e, interaction.Pinch))
+                || interaction.Move(e.GetPosition(this)))
             {
                 e.Handled = true;
             }
@@ -238,6 +243,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         {
             ArgumentNullException.ThrowIfNull(e);
             base.OnPointerReleased(e);
+            if (e.Pointer.Type == PointerType.Touch)
+            {
+                // Losing the capture ends the gesture.
+                e.Pointer.Capture(null);
+                e.Handled = true;
+                return;
+            }
+
             if (e.InitialPressMouseButton is not (MouseButton.Middle or MouseButton.Right) || !interaction.Release(e.GetPosition(this)))
             {
                 return;
@@ -251,6 +264,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
         {
             base.OnPointerCaptureLost(e);
+            touchGesture.Release(e.Pointer);
             interaction.CancelDrag();
         }
 

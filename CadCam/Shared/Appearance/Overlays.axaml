@@ -46,6 +46,7 @@
   <Style Selector=":is(Button).round">
     <Setter Property="Width" Value="44" />
     <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="22" />
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="Padding" Value="0" />
@@ -53,7 +54,7 @@
     <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="Round" CornerRadius="22" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
+        <Border Name="Round" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
           <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
                             HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>

@@ -73,92 +73,36 @@ namespace SteelsFab.Simulator.Core
         private double torchAzimuth;
         private double torchTilt;
 
-        private double TorchZAxisRotationAngle
-        {
-            get => torchAzimuth;
-            set
-            {
-                if (torchAzimuth.Equals(value))
-                {
-                    return;
-                }
-
-                torchAzimuth = value;
-                Inspector.txtZRotation.Text = value.ToString(CultureInfo.CurrentCulture);
-            }
-        }
-
-        private double Torch1RotationAngle
-        {
-            get => torchTilt;
-            set
-            {
-                if (torchTilt.Equals(value))
-                {
-                    return;
-                }
-
-                torchTilt = value;
-                Inspector.txtXRotation.Text = value.ToString(CultureInfo.CurrentCulture);
-            }
-        }
-
         private void ViewportCameraChanged(object? sender, EventArgs e)
         {
-            torchRig?.CaptureCameraOffset(viewPort.Pose);
             RequestSceneFrame();
         }
 
         private void FitToSheet()
         {
             viewPort.ZoomExtents();
-            bool flag = SheetExceedsViewport();
-            double num = 0.05;
-            if (!flag)
+            const double step = 0.05;
+            for (int attempt = 0; attempt < 48 && SheetExceedsViewport(); attempt++)
             {
-                for (int attempt = 0; attempt < 48 && !flag; attempt++)
-                {
-                    viewPort.Zoom(0.0 - num);
-                    if (flag = SheetExceedsViewport())
-                    {
-                        viewPort.Zoom(num);
-                    }
-                }
-                return;
+                viewPort.Zoom(step);
             }
-            for (int attempt = 0; attempt < 48 && flag; attempt++)
+
+            for (int attempt = 0; attempt < 48; attempt++)
             {
-                viewPort.Zoom(num);
-                if (!(flag = SheetExceedsViewport()))
+                viewPort.Zoom(-step);
+                if (SheetExceedsViewport())
                 {
-                    viewPort.Zoom(0.0 - num);
+                    viewPort.Zoom(step);
+                    return;
                 }
             }
         }
 
         private bool SheetExceedsViewport()
         {
-            Rect rect = Get2DBoundingBox();
-            Rect otherRect = new(viewPort.ViewSize);
-            otherRect = otherRect.Inflate(new Thickness(-Math.Min(86, otherRect.Width * 0.07), -Math.Min(76, otherRect.Height * 0.10)));
-            bool result = false;
-            if (rect.Left < otherRect.Left)
-            {
-                result = true;
-            }
-            else if (rect.Right > otherRect.Right)
-            {
-                result = true;
-            }
-            else if (rect.Top < otherRect.Top)
-            {
-                result = true;
-            }
-            else if (rect.Bottom > otherRect.Bottom)
-            {
-                result = true;
-            }
-            return result;
+            Rect view = new(viewPort.ViewSize);
+            view = view.Deflate(new Thickness(Math.Min(86, view.Width * 0.07), Math.Min(76, view.Height * 0.10)));
+            return !view.Contains(Get2DBoundingBox());
         }
 
         private Rect Get2DBoundingBox()
@@ -362,11 +306,6 @@ namespace SteelsFab.Simulator.Core
             UpdatePlaybackPosition();
         }
 
-        private void FitToScreen()
-        {
-            RefitScene();
-        }
-
         private void InitializeScene()
         {
             if (torchRig == null)
@@ -393,29 +332,21 @@ namespace SteelsFab.Simulator.Core
             UpdateAudioVolume();
             if (essiHeaderDetail != null)
             {
-                HeaderView.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail.MaterialName) ? "—" : essiHeaderDetail.MaterialName;
-                HeaderView.txtAmperage.Text = string.IsNullOrWhiteSpace(essiHeaderDetail.MaterialType) ? "—" : essiHeaderDetail.MaterialType;
-                if (essiHeaderDetail.SheetWidth.HasValue && essiHeaderDetail.SheetHeight.HasValue)
+                SetFact(HeaderView.MaterialFact, essiHeaderDetail.MaterialName);
+                SetFact(HeaderView.CurrentFact, essiHeaderDetail.MaterialType);
+                if (essiHeaderDetail is { SheetWidth: { } width, SheetHeight: { } height })
                 {
-                    double width = essiHeaderDetail.SheetWidth.Value;
-                    double height = essiHeaderDetail.SheetHeight.Value;
-                    HeaderView.txtSheetSize.Text = $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}";
-                    ToolTip.SetTip(HeaderView.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
+                    SetFact(HeaderView.SheetFact, $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}",
+                        $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
                 }
-                double num = essiHeaderDetail.MaterialThickness.GetValueOrDefault();
-                if (essiHeaderDetail.MaterialThickness.HasValue)
+                if (essiHeaderDetail.MaterialThickness is { } thickness)
                 {
-                    HeaderView.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
-                    ToolTip.SetTip(HeaderView.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
+                    SetFact(HeaderView.ThicknessFact, $"{thickness:0.###} {configuration.SimulationMeasurementUnit}",
+                        FormatAlternateUnit(thickness, includeUnit: true));
                 }
                 otherStart = essiHeaderDetail.OriginPoint;
             }
             InitializeProcessEffects();
-            HeaderView.SheetMetadata.IsVisible = essiHeaderDetail?.SheetWidth.HasValue == true && essiHeaderDetail.SheetHeight.HasValue;
-            HeaderView.ThicknessMetadata.IsVisible = essiHeaderDetail?.MaterialThickness.HasValue == true;
-            HeaderView.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail?.MaterialName);
-            HeaderView.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail?.MaterialType);
-            HeaderView.HeaderMetadata.IsVisible = HeaderView.HeaderMetadata.Children.Any(item => item.IsVisible);
             viewPort.SizeChanged += (_, _) =>
             {
                 RefitScene();
@@ -425,6 +356,13 @@ namespace SteelsFab.Simulator.Core
             InitializeSmoothness();
             torchRig.SetHome(torchRig.StartPosition());
             InitializeWorkspace();
+        }
+
+        private static void SetFact(ContentControl fact, string? value, string? alternate = null)
+        {
+            fact.Content = value;
+            fact.IsVisible = !string.IsNullOrWhiteSpace(value);
+            ToolTip.SetTip(fact, alternate);
         }
 
         private void InitializeKerfOptions(Configuration configuration)
@@ -610,16 +548,6 @@ namespace SteelsFab.Simulator.Core
         private void UpdateAudioVolume()
         {
             audioMixer.Volume = Inspector.sliderVolume.Value / 100.0;
-        }
-
-        private void ApplyTorchRotation()
-        {
-            string? xRotation = Inspector.txtXRotation.Text;
-            string? zRotation = Inspector.txtZRotation.Text;
-            torchTilt = double.Parse(string.IsNullOrWhiteSpace(xRotation) ? "0" : xRotation, CultureInfo.CurrentCulture);
-            torchAzimuth = double.Parse(string.IsNullOrWhiteSpace(zRotation) ? "0" : zRotation, CultureInfo.CurrentCulture);
-            DrawProcessEffects(new UnitPoint(torchPosition.X, torchPosition.Y), CurrentPlaybackTime);
-            RequestSceneFrame();
         }
 
         private void ApplyKerf()

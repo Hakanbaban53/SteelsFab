@@ -132,7 +132,7 @@ namespace SteelsFab.Simulator.Core
             PlaybackControls.Classes.Set("short", shortWorkspace);
             PlaybackControls.SetLayout(IsCompact);
             Viewport.SetLegendInset(IsCompact ? 12 : ViewportGizmos.CubeSize);
-            Header.SetLayout(shortWorkspace);
+            Header.SetLayout(IsCompact, shortWorkspace);
             object? panelLabel = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
             ToolTip.SetTip(PlaybackControls.PanelToggle, panelLabel);
             PlaybackControls.PanelToggle.Classes.Set("active", isOpen);

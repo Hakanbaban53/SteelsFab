@@ -4,21 +4,29 @@
   <UserControl.Styles>
     <StyleInclude Source="SimulationStyles.axaml" />
     <Style Selector="Border#HeaderFrame">
-      <Setter Property="Padding" Value="15,10" />
+      <Setter Property="Padding" Value="12,10" />
     </Style>
     <Style Selector=":is(UserControl).short Border#HeaderFrame">
-      <Setter Property="Padding" Value="10,4" />
+      <Setter Property="Padding" Value="12,4" />
     </Style>
-    <Style Selector="Border.fact">
-      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
-      <Setter Property="CornerRadius" Value="12" />
-      <Setter Property="Padding" Value="10,4" />
-      <Setter Property="Margin" Value="0,2,6,2" />
+    <Style Selector="HeaderedContentControl.fact">
+      <Setter Property="Margin" Value="0,2,16,2" />
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Name="FactLabel" Classes="caption" Text="{TemplateBinding Header}" />
+            <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
     </Style>
-    <Style Selector="TextBlock.simulation-meta">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="Text" Value="—" />
+    <Style Selector=":is(UserControl).compact HeaderedContentControl.fact">
+      <Setter Property="Margin" Value="0,2,12,2" />
+    </Style>
+    <!-- The values speak for themselves where there is no room for their labels. -->
+    <Style Selector=":is(UserControl).compact HeaderedContentControl.fact /template/ TextBlock#FactLabel">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
   </UserControl.Styles>
   <Border Name="HeaderFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
@@ -29,34 +37,23 @@
         <Button Name="ShareJob" DockPanel.Dock="Right" Classes="simulation-action" IsVisible="False" MinHeight="44" Margin="10,0,0,0"
                 Content="{DynamicResource Share}" />
         <Button Name="OpenJob" DockPanel.Dock="Right" Classes="simulation-action" IsVisible="False" MinHeight="44" Margin="10,0,0,0" />
+        <Button Name="CloseJob" DockPanel.Dock="Right" Classes="round" IsVisible="False" Margin="8,0,0,0"
+                ToolTip.Tip="{DynamicResource Close}" AutomationProperties.Name="{DynamicResource Close}"
+                AutomationProperties.AutomationId="CloseJob">
+          <PathIcon Data="{StaticResource IconClose}" Width="18" Height="18" />
+        </Button>
         <WrapPanel VerticalAlignment="Center">
           <TextBlock Name="JobFileName" Text="{DynamicResource Simulation}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                     Margin="0,4,16,4" VerticalAlignment="Center" AutomationProperties.AutomationId="JobFileName" />
+                     Margin="0,2,16,2" VerticalAlignment="Center" AutomationProperties.AutomationId="JobFileName" />
           <WrapPanel Name="HeaderMetadata">
-            <Border Name="SheetMetadata" Classes="fact">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="caption" Text="{DynamicResource SimSheet}" />
-                <TextBlock Name="txtSheetSize" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtSheetSize" />
-              </StackPanel>
-            </Border>
-            <Border Name="MaterialMetadata" Classes="fact">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="caption" Text="{DynamicResource SimMaterial}" />
-                <TextBlock Name="txtMetarialType" Classes="simulation-meta" AutomationProperties.AutomationId="txtMetarialType" />
-              </StackPanel>
-            </Border>
-            <Border Name="ThicknessMetadata" Classes="fact">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="caption" Text="{DynamicResource SimThickness}" />
-                <TextBlock Name="txtSheetThicness" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtSheetThicness" />
-              </StackPanel>
-            </Border>
-            <Border Name="CurrentMetadata" Classes="fact">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="caption" Text="{DynamicResource SimCurrent}" />
-                <TextBlock Name="txtAmperage" Classes="simulation-meta" FlowDirection="LeftToRight" AutomationProperties.AutomationId="txtAmperage" />
-              </StackPanel>
-            </Border>
+            <HeaderedContentControl Name="SheetFact" Classes="fact" Header="{DynamicResource SimSheet}" FlowDirection="LeftToRight"
+                                    AutomationProperties.AutomationId="txtSheetSize" />
+            <HeaderedContentControl Name="MaterialFact" Classes="fact" Header="{DynamicResource SimMaterial}"
+                                    AutomationProperties.AutomationId="txtMetarialType" />
+            <HeaderedContentControl Name="ThicknessFact" Classes="fact" Header="{DynamicResource SimThickness}" FlowDirection="LeftToRight"
+                                    AutomationProperties.AutomationId="txtSheetThicness" />
+            <HeaderedContentControl Name="CurrentFact" Classes="fact" Header="{DynamicResource SimCurrent}" FlowDirection="LeftToRight"
+                                    AutomationProperties.AutomationId="txtAmperage" />
           </WrapPanel>
         </WrapPanel>
       </DockPanel>

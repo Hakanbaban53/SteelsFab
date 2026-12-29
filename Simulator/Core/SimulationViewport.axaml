@@ -5,19 +5,6 @@
     <StyleInclude Source="SimulationStyles.axaml" />
   </UserControl.Styles>
   <Grid Name="SceneLayout" ClipToBounds="True" Background="{DynamicResource ThemeCanvas}">
-    <Rectangle IsHitTestVisible="False" Opacity="0.58">
-      <Rectangle.Fill>
-        <DrawingBrush TileMode="Tile" DestinationRect="0,0,24,24" SourceRect="0,0,24,24">
-          <DrawingBrush.Drawing>
-            <GeometryDrawing Geometry="M 0,24 V 0 H 24">
-              <GeometryDrawing.Pen>
-                <Pen Brush="{DynamicResource ThemeBorder}" Thickness="0.75" />
-              </GeometryDrawing.Pen>
-            </GeometryDrawing>
-          </DrawingBrush.Drawing>
-        </DrawingBrush>
-      </Rectangle.Fill>
-    </Rectangle>
     <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="4">
       <StackPanel Orientation="Horizontal">
         <RadioButton Name="TopView" Content="{DynamicResource Sim2D}" Classes="segment"
@@ -32,11 +19,8 @@
         <PathIcon Data="{StaticResource IconFit}" Width="18" Height="18" />
       </Button>
     </Border>
-    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="72,0,0,12" Classes="floating chip" IsHitTestVisible="False">
-      <TextBlock Name="TorchPosition" Classes="caption" FontFamily="Consolas,monospace"
-                 AutomationProperties.AutomationId="TorchPosition" />
-    </Border>
-    <Border Name="PlannedTraceLegend" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,76,12" Classes="floating chip" IsHitTestVisible="False">
+    <Border Name="PlannedTraceLegend" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12" Padding="6,3"
+            Background="{DynamicResource ThemeCanvas}" CornerRadius="4" IsHitTestVisible="False">
       <StackPanel Orientation="Horizontal">
         <Rectangle Name="PlannedTraceSwatch" Width="12" Height="2" Margin="0,0,5,0" />
         <TextBlock Classes="caption" Text="{DynamicResource SimToolpath}" />
