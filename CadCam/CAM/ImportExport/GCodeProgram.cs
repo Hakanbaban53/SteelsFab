@@ -14,11 +14,17 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 
     internal static partial class GCodeProgram
     {
+        // Many controllers write a lone percent sign before and after the program.
+        private const string TapeMarker = "%";
+
         [GeneratedRegex(@"\G([A-Z])\s*([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
         private static partial Regex Word();
 
         [GeneratedRegex(@"\([^()]*\)|;.*$", RegexOptions.CultureInvariant)]
         private static partial Regex Comments();
+
+        [GeneratedRegex(@"^N\s*[0-9]+\s*", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+        private static partial Regex LineNumber();
 
         internal static readonly CommonEnums.FileExtension[] FileTypes =
             [CommonEnums.FileExtension.ESSI, CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC];
@@ -46,8 +52,8 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 bool firstBlock = true;
                 while (lines.ReadLine() is { } raw)
                 {
-                    string block = Comments().Replace(raw, "").Trim();
-                    if (block.Length == 0)
+                    string block = LineNumber().Replace(Comments().Replace(raw, "").Trim(), "");
+                    if (block.Length == 0 || block == TapeMarker)
                     {
                         continue;
                     }
@@ -58,7 +64,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         firstBlock = false;
                     }
                     movement |= block.Length > 1 && block[0] is '+' or '-' && char.IsAsciiDigit(block[1]);
-                    if (block.ToUpperInvariant() is "M07" or "M08" or "M09" or "M10")
+                    if (block.ToUpperInvariant() is "M7" or "M07" or "M8" or "M08" or "M9" or "M09" or "M10")
                     {
                         operationWords++;
                     }
@@ -108,6 +114,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 : job;
         }
 
+        /// <summary>Whether both radii, in millimetres, are close enough to describe one arc.</summary>
+        internal static bool IsArc(double startRadius, double endRadius, bool ajan, double units = 1)
+        {
+            double tolerance = ajan ? Math.Min(.2 * units, startRadius * .05) : Math.Max(.000002, startRadius * 1e-8);
+            return startRadius > 0 && endRadius > 0 && Math.Abs(startRadius - endRadius) <= tolerance;
+        }
+
         internal static EssiSimulationJob Read(string contents, bool ajan)
         {
             using StringReader input = new(contents);
@@ -126,7 +139,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             {
                 lineNumber++;
                 string block = Comments().Replace(raw, "").Trim();
-                if (block.Length == 0)
+                if (block.Length == 0 || block == TapeMarker)
                 {
                     continue;
                 }
@@ -266,8 +279,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     center = new UnitPoint(Axis('I', position.XWhole, !absoluteCenter), Axis('J', position.YWhole, !absoluteCenter));
                     double startRadius = PointHelper.Distance(position, center.Value);
                     double endRadius = PointHelper.Distance(end, center.Value);
-                    double tolerance = ajan ? Math.Min(.2 * units, startRadius * .05) : Math.Max(.000002, startRadius * 1e-8);
-                    if (startRadius <= 0 || endRadius <= 0 || Math.Abs(startRadius - endRadius) > tolerance)
+                    if (!IsArc(startRadius, endRadius, ajan, units))
                     {
                         throw Error(block, "Program.InvalidArc");
                     }
