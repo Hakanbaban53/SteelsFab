@@ -353,6 +353,7 @@ namespace SteelsFab.Desktop.Windows
         {
             sideTools.ApplyCadCorrection.IsVisible = sideTools.CancelCadCorrection.IsVisible = active;
             sideTools.SendDrawingToCam.IsVisible = !active;
+            drawingSurface.CadDrawer.ShowCorrection(active);
         }
 
         private bool transferringParts;

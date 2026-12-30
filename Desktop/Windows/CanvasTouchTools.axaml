@@ -1,0 +1,109 @@
+<UserControl x:Class="SteelsFab.Desktop.Windows.CanvasTouchTools"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsFab.Appearance" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Border.floating :is(Button).round">
+      <Setter Property="Width" Value="40" />
+      <Setter Property="Height" Value="40" />
+    </Style>
+    <Style Selector="Button.selection">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="52" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.selection icons|AvaloniaCommandIcon">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    </Style>
+    <Style Selector="Button.selection:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="8">
+    <!-- One card for the task at hand: what is selected and what to do with it, or the running command's next step. -->
+    <Border Name="TaskCard" Classes="floating" CornerRadius="16" MaxWidth="400" IsVisible="False">
+      <StackPanel>
+        <Grid ColumnDefinitions="*,Auto" MinHeight="40">
+          <StackPanel Margin="14,6,4,6" VerticalAlignment="Center">
+            <TextBlock Name="TaskText" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Name="TaskDetail" Classes="caption" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Name="CancelButton" Grid.Column="1" Classes="round" VerticalAlignment="Center"
+                  AutomationProperties.AutomationId="TouchCancelCommand"
+                  AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}">
+            <icons:AvaloniaCommandIcon IconName="close" Width="20" Height="20" Foreground="{DynamicResource ThemeMuted}" />
+          </Button>
+        </Grid>
+        <UniformGrid Name="SelectionBar" Rows="1" Margin="4,0,4,4">
+            <Button Name="ValuesButton" Classes="selection" IsVisible="False" AutomationProperties.AutomationId="TouchSelectionValues">
+              <StackPanel Spacing="3">
+                <icons:AvaloniaCommandIcon IconName="shape-properties" Width="20" Height="20" />
+                <TextBlock Text="{DynamicResource CadPanel.Size}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          <Button Name="MoveButton" Classes="selection" AutomationProperties.AutomationId="TouchSelectionMove">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="move" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_MoveShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="RotateButton" Classes="selection" AutomationProperties.AutomationId="TouchSelectionRotate">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="rotate" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_RotateShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="CopyButton" Classes="selection" AutomationProperties.AutomationId="TouchSelectionCopy">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="copy-shape" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_CopyShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="MirrorButton" Classes="selection" AutomationProperties.AutomationId="TouchSelectionMirror">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="mirror-h" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_Mirror}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="DeleteButton" Classes="selection" AutomationProperties.AutomationId="TouchSelectionDelete">
+            <StackPanel Spacing="3">
+              <icons:AvaloniaCommandIcon IconName="deletered" Width="20" Height="20" />
+              <TextBlock Text="{DynamicResource LPB_DeleteShape}" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+    <Border Name="ModePill" Classes="floating" HorizontalAlignment="Right" Padding="4,2">
+      <StackPanel Orientation="Horizontal">
+        <ToggleButton Name="SnapToggle" Classes="round" AutomationProperties.Name="{DynamicResource ObjectSnap}">
+          <icons:AvaloniaCommandIcon IconName="object-snap" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+        </ToggleButton>
+        <ToggleButton Name="OrthoToggle" Classes="round" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}">
+          <icons:AvaloniaCommandIcon IconName="orthogonal" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+        </ToggleButton>
+        <ToggleButton Name="TrackingToggle" Classes="round" IsVisible="False" AutomationProperties.Name="{DynamicResource TemporaryTrackingPointAcquisition}">
+            <icons:AvaloniaCommandIcon IconName="tracking" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+          </ToggleButton>
+        <ToggleButton Name="RapidToggle" Classes="round" AutomationProperties.Name="{DynamicResource Cam.ShowRapidMoves}">
+          <icons:AvaloniaCommandIcon IconName="rapid-moves" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+        </ToggleButton>
+        <Button Name="FitButton" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}">
+          <icons:AvaloniaCommandIcon IconName="fit-window" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
+        </Button>
+        <!-- The status bar shows this one on wide screens. -->
+        <Button Name="RepeatButton" Classes="round" IsVisible="False" AutomationProperties.AutomationId="TouchRepeatCommand">
+          <icons:AvaloniaCommandIcon IconName="repeat-command" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
+        </Button>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

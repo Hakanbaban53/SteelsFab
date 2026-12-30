@@ -11,10 +11,7 @@
                       HorizontalContentAlignment="Stretch" ClipToBounds="True" />
       <ContentControl Name="VerticalRuler" Grid.RowSpan="2"
                       VerticalContentAlignment="Stretch" ClipToBounds="True" />
-      <Border Name="CadBottomSheet" Grid.ColumnSpan="2" VerticalAlignment="Bottom"
-              IsVisible="False" ClipToBounds="True" CornerRadius="14,14,0,0"
-              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
-              BorderThickness="1,1,1,0" />
+      <local:CanvasTouchTools x:Name="CadTouchTools" Grid.Column="1" Margin="10" VerticalAlignment="Bottom" IsVisible="False" />
     </Grid>
     <ContentControl Name="CamSurface" IsVisible="False"
                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
@@ -29,6 +26,7 @@
             BorderThickness="0,1,0,0">
       <Grid RowDefinitions="Auto,Auto">
         <ContentControl Name="CamTools" IsVisible="False" HorizontalContentAlignment="Stretch" />
+        <local:CadDrawer x:Name="CadDrawer" IsVisible="False" />
         <local:DrawingStatusBar Name="StatusBar" Grid.Row="1" />
       </Grid>
     </Border>

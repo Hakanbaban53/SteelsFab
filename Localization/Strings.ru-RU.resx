@@ -8128,10 +8128,4 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="CadRelation.Across" xml:space="preserve"><value>По горизонтали</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>По вертикали</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Для изменения шага выберите отверстия одинакового диаметра в равномерном ряду, столбце или полной сетке.</value></data>
-  <data name="CadPanel.Expand" xml:space="preserve">
-    <value>Показать все свойства</value>
-  </data>
-  <data name="CadPanel.Collapse" xml:space="preserve">
-    <value>Показать меньше свойств</value>
-  </data>
 </root>

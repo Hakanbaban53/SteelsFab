@@ -10,7 +10,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
@@ -41,26 +40,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private int? readDrawing;
         private bool idle = true;
         private bool reading;
-        private readonly Button grip = new()
-        {
-            Name = "cadSheetGrip",
-            Height = 28,
-            Padding = new Thickness(0),
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Center
-        };
         private readonly ScrollViewer scroll = new() { HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         private readonly StackPanel body = new();
         private bool phone;
-        private bool expanded;
-        private double phoneHeight = 500;
-        private double? gripStart;
-        private bool dragged;
-
-        internal event EventHandler? ExpandedChanged;
-        internal event EventHandler<string>? SelectionAction;
-        private readonly StackPanel actions = new() { Orientation = Orientation.Horizontal, IsVisible = false };
-
         internal bool IsPhone
         {
             get => phone;
@@ -71,7 +53,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     return;
                 }
                 phone = value;
-                grip.IsVisible = phone;
+                _ = this.Bind(BackgroundProperty, new DynamicResourceExtension(phone ? "ThemeSurface" : "ThemeRaised"));
                 body.Margin = new Thickness(phone ? 8 : 12, phone ? 0 : 10, phone ? 8 : 12, 10);
                 list.Children[0].IsVisible = !phone;
                 readDrawing = null;
@@ -79,37 +61,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     Follow(canvas);
                 }
-                FitPhoneHeight(phoneHeight);
             }
-        }
-
-        internal bool IsExpanded
-        {
-            get => expanded;
-            set
-            {
-                expanded = value;
-                DescribeGrip();
-                FitPhoneHeight(phoneHeight);
-                ExpandedChanged?.Invoke(this, EventArgs.Empty);
-            }
-        }
-
-        /// <summary>Uses the remaining safe viewport, including after Android resizes above its keyboard.</summary>
-        internal void FitPhoneHeight(double height)
-        {
-            phoneHeight = height;
-            bool editingTool = Tool.Child != null;
-            double limit = expanded || editingTool ? height * 0.68 : idle ? 190 : 156;
-            scroll.MaxHeight = phone ? Math.Max(0, Math.Min(limit, height - 64)) : double.PositiveInfinity;
-            check.IsVisible = !phone || expanded;
-        }
-
-        private void DescribeGrip()
-        {
-            string? text = LocalizedText.Get(expanded ? "CadPanel.Collapse" : "CadPanel.Expand", CultureInfo.CurrentUICulture);
-            AutomationProperties.SetName(grip, text);
-            ToolTip.SetTip(grip, text);
         }
 
         protected override Type StyleKeyOverride => typeof(UserControl);
@@ -126,65 +78,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
             _ = hint.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
             rows.ItemsPanel = new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
             rows.ItemTemplate = new FuncDataTemplate<DrawingPartGroup>((group, _) => group == null ? null : Row(group));
-            DockPanel title = new() { Margin = new Thickness(4, 2, 4, 4), Children = { actions, size, name } };
-            DockPanel.SetDock(actions, Dock.Right);
+            DockPanel title = new() { Margin = new Thickness(4, 2, 4, 4), Children = { size, name } };
             DockPanel.SetDock(size, Dock.Right);
             name.VerticalAlignment = size.VerticalAlignment = VerticalAlignment.Center;
-            foreach ((string key, string icon) in new[] { ("LPB_MoveShape", "move"), ("LPB_CopyShape", "copy-shape"), ("LPB_DeleteShape", "deletered") })
-            {
-                Button action = new()
-                {
-                    Name = "cadSheet" + key,
-                    Width = 40,
-                    Height = 40,
-                    Padding = new Thickness(8),
-                    Background = Brushes.Transparent,
-                    Content = new AvaloniaCommandIcon { IconName = icon, Width = 18, Height = 18 }
-                };
-                _ = ((AvaloniaCommandIcon)action.Content).Bind(AvaloniaCommandIcon.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
-                string? text = LocalizedText.Get("Wpf.mainwindow." + key, CultureInfo.CurrentUICulture);
-                AutomationProperties.SetName(action, text);
-                ToolTip.SetTip(action, text);
-                action.Click += (_, _) => SelectionAction?.Invoke(this, key);
-                actions.Children.Add(action);
-            }
             list.Children.AddRange([Heading("CadPanel.Parts"), rows, check]);
             Border line = new() { Height = 1 };
             _ = line.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
             body.Margin = new Thickness(12, 10);
             body.Children.AddRange([title, line, hint, Values, Tool, list]);
             scroll.Content = body;
-            Border handle = new() { Width = 32, Height = 3, CornerRadius = new CornerRadius(2) };
-            _ = handle.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeMuted"));
-            grip.Content = handle;
-            grip.Background = Brushes.Transparent;
-            grip.IsVisible = false;
-            grip.Click += (_, _) =>
-            {
-                if (!dragged)
-                {
-                    IsExpanded = !IsExpanded;
-                }
-                dragged = false;
-            };
-            grip.AddHandler(PointerPressedEvent, (_, e) =>
-            {
-                gripStart = e.GetPosition(TopLevel.GetTopLevel(this)).Y;
-                dragged = false;
-            }, RoutingStrategies.Tunnel);
-            grip.AddHandler(PointerReleasedEvent, (_, e) =>
-            {
-                if (gripStart is { } start && Math.Abs(e.GetPosition(TopLevel.GetTopLevel(this)).Y - start) > 24)
-                {
-                    IsExpanded = e.GetPosition(TopLevel.GetTopLevel(this)).Y < start;
-                    dragged = true;
-                    e.Handled = true;
-                    e.Pointer.Capture(null);
-                }
-                gripStart = null;
-            }, RoutingStrategies.Tunnel);
-            Content = new DockPanel { Children = { grip, scroll } };
-            DockPanel.SetDock(grip, Dock.Top);
+            Content = scroll;
             refresh.Tick += (_, _) => ReadParts();
             RefreshText();
         }
@@ -218,14 +121,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
         internal void RefreshText()
         {
             ((TextBlock)list.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", CultureInfo.CurrentUICulture);
-            DescribeGrip();
-            string[] keys = ["LPB_MoveShape", "LPB_CopyShape", "LPB_DeleteShape"];
-            for (int i = 0; i < keys.Length; i++)
-            {
-                string? text = LocalizedText.Get("Wpf.mainwindow." + keys[i], CultureInfo.CurrentUICulture);
-                AutomationProperties.SetName(actions.Children[i], text);
-                ToolTip.SetTip(actions.Children[i], text);
-            }
             readDrawing = null;
             if (canvas != null)
             {
@@ -237,15 +132,24 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
+        /// <summary>What is selected, or null while nothing is.</summary>
+        internal (string Name, string? Size)? Selection => idle || Tool.Child != null || name.Text is not { } text ? null : (text, size.Text);
+
+        /// <summary>Reads the drawing again after the panel came into view.</summary>
+        internal void Refresh()
+        {
+            if (canvas != null)
+            {
+                Follow(canvas);
+            }
+        }
+
         internal void Follow(CadCanvas source)
         {
             canvas = source;
             IReadOnlyList<IDrawObject> selected = [.. source.DataModel.SelectedObjects];
             CadToolSettings? tool = Tool.Child as CadToolSettings;
             idle = selected.Count == 0 && tool == null;
-            actions.IsVisible = phone && selected.Count > 0 && tool == null
-                && source.CurrentCommand is SelectCommand or NoneCommand;
-            FitPhoneHeight(phoneHeight);
             Values.IsVisible = !idle && tool == null;
             if (tool != null)
             {

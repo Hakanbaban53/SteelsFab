@@ -12,28 +12,14 @@ namespace SteelsFab.Desktop.Windows
     /// <summary>The controls floating over the CAM canvas: sheet switcher, job chips, view modes and selection actions.</summary>
     internal partial class CamCanvasOverlay : UserControl
     {
-        private CamSelection? selection;
-        private string? step;
-        private bool commandCanCancel;
-
         public CamCanvasOverlay()
         {
             InitializeComponent();
             PreviousSheet.Click += (_, _) => SheetStepRequested?.Invoke(-1);
             NextSheet.Click += (_, _) => SheetStepRequested?.Invoke(1);
             RapidPill.Click += (_, _) => RapidMovesRequested?.Invoke(RapidPill.IsChecked == true);
-            RapidToggle.Click += (_, _) => RapidMovesRequested?.Invoke(RapidToggle.IsChecked == true);
-            FitButton.Click += (_, _) => FitRequested?.Invoke();
-            RepeatButton.Click += (_, _) => RepeatRequested?.Invoke();
-            CancelButton.Click += (_, _) => CancelRequested?.Invoke();
-            SnapToggle.Click += (_, _) => SnapToggleRequested?.Invoke();
-            OrthoToggle.Click += (_, _) => OrthogonalToggleRequested?.Invoke();
+            TouchTools.RapidMovesRequested += show => RapidMovesRequested?.Invoke(show);
             StrategyChip.Click += (_, _) => CuttingStrategyRequested?.Invoke();
-            MoveButton.Click += (_, _) => MoveRequested?.Invoke();
-            RotateButton.Click += (_, _) => RotateRequested?.Invoke();
-            CopyButton.Click += (_, _) => CopyRequested?.Invoke();
-            MirrorButton.Click += (_, _) => MirrorRequested?.Invoke();
-            DeleteButton.Click += (_, _) => DeleteRequested?.Invoke();
             CamPartSpacing.LostFocus += (_, _) => PartSpacingCommitRequested?.Invoke(CamPartSpacing);
             CamPartSpacing.KeyDown += (_, args) =>
             {
@@ -48,18 +34,8 @@ namespace SteelsFab.Desktop.Windows
 
         internal event Action<int>? SheetStepRequested;
         internal event Action<bool>? RapidMovesRequested;
-        internal event Action? FitRequested;
-        internal event Action? RepeatRequested;
-        internal event Action? CancelRequested;
-        internal event Action? SnapToggleRequested;
-        internal event Action? OrthogonalToggleRequested;
         internal event Action? CuttingStrategyRequested;
         internal event Action<TextBox>? PartSpacingCommitRequested;
-        internal event Action? MoveRequested;
-        internal event Action? RotateRequested;
-        internal event Action? CopyRequested;
-        internal event Action? MirrorRequested;
-        internal event Action? DeleteRequested;
 
         /// <summary>The job chips. Touch screens show them in the drawer, so they do not cover the sheet.</summary>
         internal Control DetachChips(bool toDrawer)
@@ -112,42 +88,14 @@ namespace SteelsFab.Desktop.Windows
 
         internal void ShowModes(bool snap, bool orthogonal, bool rapidMoves)
         {
-            SnapToggle.IsChecked = snap;
-            OrthoToggle.IsChecked = orthogonal;
-            RapidToggle.IsChecked = RapidPill.IsChecked = rapidMoves;
-        }
-
-        /// <param name="repeatLabel">What the repeat button repeats, or null without one.</param>
-        /// <param name="canCancel">Whether a command runs that can be cancelled.</param>
-        /// <param name="hint">The running command's next step, or null when there is nothing to tell.</param>
-        internal void ShowCommands(string? repeatLabel, bool canCancel, string? hint)
-        {
-            commandCanCancel = canCancel;
-            step = canCancel && !string.IsNullOrEmpty(hint) ? hint : null;
-            RepeatButton.IsVisible = repeatLabel != null;
-            ToolTip.SetTip(RepeatButton, repeatLabel);
-            Avalonia.Automation.AutomationProperties.SetName(RepeatButton, repeatLabel);
-            ShowTask();
+            TouchTools.ShowModes(snap, orthogonal, rapidMoves);
+            RapidPill.IsChecked = rapidMoves;
         }
 
         internal void ShowSelection(CamSelection? selected)
         {
-            selection = selected;
-            CopyButton.IsEnabled = selected?.CanCopy == true;
-            ShowTask();
-        }
-
-        // The step of a running command comes before the selection: its actions would only start another command.
-        private void ShowTask()
-        {
-            bool choosing = step == null && selection != null;
-            TaskCard.IsVisible = step != null || selection != null || commandCanCancel;
-            SelectionBar.IsVisible = choosing;
-            // The view modes help while drawing or moving; beside the actions they would only cover the sheet.
-            ModePill.IsVisible = !choosing;
-            TaskText.Text = step ?? (selection is { } selected ? Describe(selected) : null);
-            TaskDetail.Text = choosing && selection is { CanCopy: false } ? LocalizedText.GetRequired("Cam.NoCopiesLeft") : null;
-            TaskDetail.IsVisible = TaskDetail.Text != null;
+            TouchTools.ShowSelection(selected is { } parts
+                ? new TouchSelection(Describe(parts), parts.CanCopy ? null : LocalizedText.GetRequired("Cam.NoCopiesLeft"), parts.CanCopy) : null);
         }
 
         private static string Describe(CamSelection selected)

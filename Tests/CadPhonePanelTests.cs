@@ -6,7 +6,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsFab.CadCam.CAD.Canvases;
@@ -27,103 +26,110 @@ namespace SteelsFab.Tests
         [Theory]
         [InlineData(320)]
         [InlineData(412)]
-        public Task PhoneLeadsWithDiameterLeftAndTopAndExpandsWithoutReplacingInputs(int width)
+        public Task PhoneShowsAllValuesOfAHoleSideBySide(int width)
         {
-            return OnPhone(width, (canvas, surface, window) =>
+            return OnPhone(width, (canvas, _, host, window) =>
             {
-                TextBox diameter = Box(window, "inspectorDiameter");
+                host.CadDrawer.Open();
+                window.UpdateLayout();
+                Assert.Equal(["inspectorAcross", "inspectorBottom", "inspectorDiameter", "inspectorDown", "inspectorLeft", "inspectorRight", "inspectorTop", "inspectorX", "inspectorY"],
+                    VisibleBoxes(window).Union(["inspectorAcross", "inspectorDown"]).Order(StringComparer.Ordinal));
                 TextBox left = Box(window, "inspectorLeft");
-                TextBox top = Box(window, "inspectorTop");
-                Assert.Equal(["inspectorDiameter", "inspectorLeft", "inspectorTop"], VisibleBoxes(window));
-                Assert.Equal("20", diameter.Text);
-                Assert.Equal("30", left.Text);
-                Assert.Equal("30", top.Text);
-                Assert.True(diameter.Bounds.Width > 60);
+                Assert.True(left.Bounds.Width > 60);
+                Assert.Equal(Box(window, "inspectorBottom").TranslatePoint(default, window)!.Value.Y, left.TranslatePoint(default, window)!.Value.Y);
                 CadInspectorTests.Enter(window, left, "40");
                 Assert.Equal(40, ((CircleParameter)canvas.DataModel.SelectedObjects.Single().ShapeParam).CenterPoint.X, 6);
-
-                _ = left.Focus();
-                surface.SidePanel.IsExpanded = true;
-                window.UpdateLayout();
-                Assert.Same(left, Box(window, "inspectorLeft"));
-                Assert.True(left.IsFocused);
-                Assert.Contains("inspectorRight", VisibleBoxes(window));
-                Assert.Contains("inspectorX", VisibleBoxes(window));
-                Assert.True(Box(window, "inspectorRight").IsEffectivelyVisible);
-                Assert.True(surface.SidePanel.Bounds.Width <= width);
-
-                surface.SidePanel.IsExpanded = false;
-                Assert.Equal(["inspectorDiameter", "inspectorLeft", "inspectorTop"], VisibleBoxes(window));
-                _ = canvas.DataModel.DoUndo(canvas);
+                Assert.True(canvas.DataModel.DoUndo(canvas));
                 Assert.Equal(30, ((CircleParameter)canvas.DataModel.SelectedObjects.Single().ShapeParam).CenterPoint.X, 6);
             });
         }
 
         [Fact]
-        public Task GripCanBeTappedAndDraggedInBothDirections()
+        public Task DrawerStandsBelowTheRulerAndOpensAndClosesByItsHandle()
         {
-            return OnPhone(412, (_, surface, window) =>
+            return OnPhone(412, (_, surface, host, window) =>
             {
-                Button grip = window.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "cadSheetGrip");
-                grip.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.True(surface.SidePanel.IsExpanded);
-                window.UpdateLayout();
-                Point at = grip.TranslatePoint(new Point(20, 14), window)!.Value;
-                window.MouseDown(at, MouseButton.Left);
-                window.MouseMove(at + new Vector(0, 60));
-                window.MouseUp(at + new Vector(0, 60), MouseButton.Left);
-                Assert.False(surface.SidePanel.IsExpanded);
-                Dispatcher.UIThread.RunJobs();
-                window.UpdateLayout();
-                at = grip.TranslatePoint(new Point(20, 14), window)!.Value;
-                window.MouseDown(at, MouseButton.Left);
-                window.MouseMove(at - new Vector(0, 60));
-                window.MouseUp(at - new Vector(0, 60), MouseButton.Left);
-                Assert.True(surface.SidePanel.IsExpanded);
+                CadDrawer drawer = host.CadDrawer;
+                Assert.False(drawer.IsOpen);
+                Assert.False(host.StatusBar.IsVisible);
+                Assert.True(host.CadTouchTools.IsVisible);
+                double closed = drawer.Bounds.Height;
+                double drawing = surface.Bounds.Height;
+
+                Tap(window, drawer.DrawerHandle);
+                Assert.True(drawer.IsOpen);
+                Assert.True(drawer.Bounds.Height > closed + 100);
+                // The drawing gives way instead of being covered, and its ruler stays in sight.
+                Assert.Equal(drawing - (drawer.Bounds.Height - closed), surface.Bounds.Height, 1.0);
+                double ruler = host.HorizontalRuler.TranslatePoint(new Point(0, host.HorizontalRuler.Bounds.Height), window)!.Value.Y;
+                Assert.True(ruler <= drawer.TranslatePoint(default, window)!.Value.Y);
+
+                Tap(window, drawer.DrawerHandle);
+                Assert.False(drawer.IsOpen);
+                Assert.Equal(drawing, surface.Bounds.Height, 1.0);
             });
         }
 
         [Fact]
-        public Task ToolValuesShareThePhoneSheetAndTheAvailableKeyboardViewport()
+        public Task AToolBringsItsValuesUpAndTakesThemDownAgain()
         {
-            return OnPhone(412, (canvas, surface, window) =>
+            return OnPhone(412, (canvas, surface, host, window) =>
             {
-                IDrawObject selected = canvas.DataModel.SelectedObjects.Single();
                 OffsetCadCommand offset = new();
                 canvas.SetCommand(offset);
                 offset.Execute();
                 Dispatcher.UIThread.RunJobs();
-                Assert.NotNull(surface.SidePanel.Tool.Child);
-                Assert.False(surface.FindControl<Border>("toolFrame")!.IsVisible);
-                Assert.True(Box(window, "toolDistance").IsEffectivelyVisible);
-                surface.SidePanel.FitPhoneHeight(220);
-                window.Height = 300;
                 window.UpdateLayout();
-                ScrollViewer scroll = surface.SidePanel.GetVisualDescendants().OfType<ScrollViewer>().First();
-                Assert.True(scroll.MaxHeight <= 156);
+                Assert.True(host.CadDrawer.IsOpen);
+                Assert.False(surface.FindControl<Border>("toolFrame")!.IsVisible);
                 CadInspectorTests.Enter(window, Box(window, "toolDistance"), "10");
-                Assert.Contains(selected, canvas.DataModel.ActiveDrawingObjects);
                 Assert.Equal(3, canvas.DataModel.ActiveDrawingObjects.Count);
+
+                canvas.SetCommand(new SelectCommand());
+                canvas.DoInvalidate();
+                Dispatcher.UIThread.RunJobs();
+                Assert.False(host.CadDrawer.IsOpen);
             });
         }
 
         [Fact]
-        public Task IdlePhoneShowsItsPartsAndASelectionActionKeepsTheExistingCommandRoute()
+        public Task PanelNamesTheSelectionForTheTaskCard()
         {
-            return OnPhone(412, (canvas, surface, window) =>
+            return OnPhone(412, (canvas, surface, _, _) =>
             {
-                string? action = null;
-                surface.SidePanel.SelectionAction += (_, key) => action = key;
-                Button move = window.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "cadSheetLPB_MoveShape");
-                move.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.Equal("LPB_MoveShape", action);
+                Assert.Contains("20", surface.SidePanel.Selection!.Value.Size, StringComparison.Ordinal);
                 canvas.DeselectShapes();
                 canvas.DoInvalidate();
                 Dispatcher.UIThread.RunJobs();
-                Assert.Empty(VisibleBoxes(window));
-                Assert.False(move.IsEffectivelyVisible);
-                Assert.True(surface.SidePanel.IsVisible);
+                Assert.Null(surface.SidePanel.Selection);
             });
+        }
+
+        [Fact]
+        public async Task CadCardOffersValuesAndTracking()
+        {
+            await CadToolTests.Run(() =>
+            {
+                CanvasTouchTools tools = new();
+                tools.UseForCad();
+                Window window = new() { Content = tools, Width = 360, Height = 300 };
+                window.Show();
+                tools.ShowSelection(new TouchSelection("Circle", "Ø 20", CanCopy: true));
+                window.UpdateLayout();
+                Assert.True(tools.ValuesButton.IsVisible);
+                Assert.True(tools.TrackingToggle.IsVisible);
+                Assert.False(tools.RapidToggle.IsVisible);
+                Assert.True(tools.SelectionBar.IsVisible);
+                Assert.True(tools.DeleteButton.TranslatePoint(new Point(tools.DeleteButton.Bounds.Width, 0), window)!.Value.X <= 360);
+
+                // An open drawer leaves little room, so the step of a tool replaces the view modes.
+                tools.IsCompact = true;
+                tools.ShowSelection(null);
+                Assert.True(tools.ModePill.IsVisible);
+                tools.ShowCommands(null, canCancel: true, "Select offset side");
+                Assert.False(tools.ModePill.IsVisible);
+                window.Close();
+            }).ConfigureAwait(true);
         }
 
         [Theory]
@@ -149,34 +155,39 @@ namespace SteelsFab.Tests
         [Fact]
         public Task WorkspaceKeepsPhoneInputFocusedAboveKeyboardAndReturnsThePanelToTheSide()
         {
-            return OnPhone(412, (canvas, surface, window) =>
+            return OnPhone(412, (_, surface, host, window) =>
             {
-                ((Grid)window.Content!).Children.Clear();
-                DrawingWorkspaceSurface host = new();
-                host.SetSurfaces(surface, new CamCanvasControl(),
-                    new RulerControl(surface.CanvasD2D, RulerOrientation.orHorizontal, FontFamily.Default),
-                    new RulerControl(surface.CanvasD2D, RulerOrientation.orVertical, FontFamily.Default));
-                window.Content = host;
-                host.PlaceCadPanel(false, 240);
+                host.CadDrawer.Open();
                 window.UpdateLayout();
-                Dispatcher.UIThread.RunJobs();
                 TextBox left = Box(window, "inspectorLeft");
-                _ = left.Focus();
-                window.Height = 420;
+                Assert.True(left.Focus());
+                window.Height = 400;
                 window.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
                 Assert.True(left.IsFocused);
                 Assert.Same(left, Box(window, "inspectorLeft"));
-                Assert.Same(host.FindControl<Border>("CadBottomSheet"), surface.SidePanel.Parent);
-                Assert.True(surface.SidePanel.Bounds.Height <= host.Bounds.Height);
+                Assert.Same(host.CadDrawer.Panel, surface.SidePanel);
+                Assert.True(left.TranslatePoint(new Point(0, left.Bounds.Height), window)!.Value.Y <= 400);
 
                 window.Width = 900;
                 host.PlaceCadPanel(true, 240);
                 window.UpdateLayout();
                 Assert.False(surface.SidePanel.IsPhone);
+                Assert.False(host.CadTouchTools.IsVisible);
+                Assert.True(host.StatusBar.IsVisible);
                 Assert.Same(host.FindControl<Border>("CadSidePanel"), surface.SidePanel.Parent);
                 Assert.True(Box(window, "inspectorRight").IsEffectivelyVisible);
             });
+        }
+
+        private static void Tap(Window window, Control control)
+        {
+            Point at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
+            window.MouseDown(at, MouseButton.Left);
+            window.MouseUp(at, MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
         }
 
         private static string[] VisibleBoxes(Window window)
@@ -189,7 +200,7 @@ namespace SteelsFab.Tests
             return window.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == name);
         }
 
-        private static async Task OnPhone(int width, Action<CadCanvas, CadCanvasControl, Window> test)
+        private static async Task OnPhone(int width, Action<CadCanvas, CadCanvasControl, DrawingWorkspaceSurface, Window> test)
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
@@ -203,12 +214,13 @@ namespace SteelsFab.Tests
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, hole);
                 CadCanvasControl surface = new() { CurrentCanvas = canvas };
                 canvas.DirectXCanvas = surface;
-                surface.DockInspector(true, true);
-                Grid root = new();
-                root.Children.Add(surface);
-                surface.SidePanel.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom;
-                root.Children.Add(surface.SidePanel);
-                Window window = new() { Content = root, Width = width, Height = 740 };
+                DrawingWorkspaceSurface host = new();
+                host.SetSurfaces(surface, new CamCanvasControl(),
+                    new RulerControl(surface.CanvasD2D, RulerOrientation.orHorizontal, FontFamily.Default),
+                    new RulerControl(surface.CanvasD2D, RulerOrientation.orVertical, FontFamily.Default));
+                host.SetRulerSize(24);
+                host.PlaceCadPanel(false, 240);
+                Window window = new() { Content = host, Width = width, Height = 740 };
                 window.Show();
                 Dispatcher.UIThread.RunJobs();
                 _ = window.CaptureRenderedFrame();
@@ -217,7 +229,7 @@ namespace SteelsFab.Tests
                 canvas.DoInvalidate();
                 Dispatcher.UIThread.RunJobs();
                 window.UpdateLayout();
-                test(canvas, surface, window);
+                test(canvas, surface, host, window);
                 window.Close();
                 return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
