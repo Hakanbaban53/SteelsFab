@@ -1,0 +1,308 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
+using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Media;
+using Avalonia.Threading;
+using SteelsFab.Appearance;
+using SteelsFab.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.Localization;
+
+namespace SteelsFab.CadCam.CAD.Canvases
+{
+    /// <summary>
+    /// The panel beside the drawing: what is selected with its values, or the plates and holes of the drawing when nothing is.
+    /// </summary>
+    internal sealed class CadSidePanel : UserControl
+    {
+        private readonly TextBlock name = new() { FontSize = 14, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock size = new() { FontSize = 14, Margin = new Thickness(8, 0, 0, 0) };
+        private readonly TextBlock hint = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 10) };
+        private readonly StackPanel list = new();
+        private readonly ItemsControl rows = new();
+        private readonly StackPanel check = new();
+        private readonly DispatcherTimer refresh = new() { Interval = TimeSpan.FromMilliseconds(150) };
+        private CadCanvas? canvas;
+        private DrawingParts parts = new();
+        private int? readDrawing;
+        private bool idle = true;
+
+        protected override Type StyleKeyOverride => typeof(UserControl);
+
+        public CadSidePanel()
+        {
+            Styles.Add(new StyleInclude(new Uri("avares://SteelsFab.CadCam/"))
+            {
+                Source = new Uri("avares://SteelsFab.CadCam/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml")
+            });
+            _ = this.Bind(BackgroundProperty, new DynamicResourceExtension("ThemeRaised"));
+            _ = name.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
+            _ = size.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
+            _ = hint.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
+            rows.ItemsPanel = new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
+            rows.ItemTemplate = new FuncDataTemplate<DrawingPartGroup>((group, _) => group == null ? null : Row(group));
+            DockPanel title = new() { Margin = new Thickness(4, 2, 4, 8), Children = { name, size } };
+            DockPanel.SetDock(name, Dock.Left);
+            list.Children.AddRange([Heading("CadPanel.Parts"), rows, check]);
+            Border line = new() { Height = 1 };
+            _ = line.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
+            Content = new ScrollViewer
+            {
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = new StackPanel { Margin = new Thickness(12, 10), Children = { title, line, hint, Values, list } }
+            };
+            refresh.Tick += (_, _) => ReadParts();
+            RefreshText();
+        }
+
+        /// <summary>Raised after a row selected its shapes, so that the drawing takes the keys again.</summary>
+        internal event EventHandler? PartsChosen;
+
+        /// <summary>Where the values of the selection stand.</summary>
+        internal Decorator Values { get; } = new();
+
+        internal static TextBlock Heading(string key)
+        {
+            TextBlock heading = new()
+            {
+                Text = LocalizedText.Get(key, CultureInfo.CurrentUICulture),
+                FontSize = 12,
+                FontWeight = FontWeight.SemiBold,
+                Margin = new Thickness(4, 12, 4, 4)
+            };
+            _ = heading.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
+            return heading;
+        }
+
+        /// <summary>Writes the texts again after the language changed.</summary>
+        internal void RefreshText()
+        {
+            ((TextBlock)list.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", CultureInfo.CurrentUICulture);
+            readDrawing = null;
+            if (canvas != null)
+            {
+                Follow(canvas);
+            }
+            else
+            {
+                ShowDrawing();
+            }
+        }
+
+        internal void Follow(CadCanvas source)
+        {
+            canvas = source;
+            IReadOnlyList<IDrawObject> selected = [.. source.DataModel.SelectedObjects];
+            idle = selected.Count == 0;
+            Values.IsVisible = !idle;
+            if (idle)
+            {
+                // The canvas reports every pointer move, so the drawing is read a little later and only when it changed.
+                refresh.Start();
+                ShowDrawing();
+                return;
+            }
+
+            refresh.Stop();
+            list.IsVisible = hint.IsVisible = false;
+            CultureInfo culture = source.CurrentUICulture;
+            if (CadInspector.EqualDiameter(selected) is { } diameter)
+            {
+                name.Text = CadInspector.EqualHolesText(selected.Count, diameter, culture);
+                name.FlowDirection = FlowDirection.LeftToRight;
+                size.Text = null;
+                return;
+            }
+
+            name.ClearValue(FlowDirectionProperty);
+            RectangleF bounds = selected[0].GetBoundingRectWOThreshold();
+            foreach (IDrawObject shape in selected.Skip(1))
+            {
+                bounds = RectangleF.Union(bounds, shape.GetBoundingRectWOThreshold());
+            }
+
+            name.Text = selected.Count == 1 ? ShapeName(selected[0])
+                : OutlineName(selected) ?? string.Format(culture, LocalizedText.GetRequired("CadPanel.ShapeCount", culture), selected.Count);
+            size.Text = CadCanvasControl.SelectionSizeText(selected, bounds, culture);
+        }
+
+        /// <summary>What the list calls the one outline that the selected shapes make up together.</summary>
+        private string? OutlineName(IReadOnlyList<IDrawObject> selected)
+        {
+            return parts.Groups.FirstOrDefault(group => group.Count == 1 && group.Shapes.Count == selected.Count &&
+                selected.All(group.Shapes.Contains)) is { } outline ? KindName(outline) : null;
+        }
+
+        private static string? KindName(DrawingPartGroup group)
+        {
+            return LocalizedText.Get(group.Kind == DrawingPartKind.Plate ? "CadPanel.Plate" : "CadPanel.Contour", CultureInfo.CurrentUICulture);
+        }
+
+        private static string ShapeName(IDrawObject shape)
+        {
+            CommonEnums.EShape kind = shape.ObjectType;
+            string? tool = RoundedRectangle.TryRead(shape, out _, out _) ? "Rectangle"
+                : kind is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 ? "Arc"
+                : kind == CommonEnums.EShape.Oval ? "Capsule"
+                : kind is CommonEnums.EShape.Text or CommonEnums.EShape.MText ? "TopText"
+                : kind is CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Polygon
+                    or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Spline or CommonEnums.EShape.Point or CommonEnums.EShape.RadiusSlot
+                    ? kind.ToString() : null;
+            return LocalizedText.GetRequired(tool == null ? "CadPanel.Contour" : $"Wpf.mainwindow.{tool}", CultureInfo.CurrentUICulture);
+        }
+
+        private void ShowDrawing()
+        {
+            name.ClearValue(FlowDirectionProperty);
+            name.Text = LocalizedText.Get("CadPanel.Drawing", CultureInfo.CurrentUICulture);
+            size.Text = null;
+            hint.Text = LocalizedText.Get("CadPanel.Empty", CultureInfo.CurrentUICulture);
+            bool empty = parts.Groups.Count == 0 && parts.OpenContours.Count == 0;
+            hint.IsVisible = empty;
+            list.IsVisible = !empty;
+            list.Children[0].IsVisible = rows.IsVisible = parts.Groups.Count > 0;
+        }
+
+        private void ReadParts()
+        {
+            refresh.Stop();
+            if (canvas is not { } source || !idle || !IsEffectivelyVisible)
+            {
+                return;
+            }
+
+            List<IDrawObject> drawing = source.DataModel.ActiveDrawingObjects;
+            int state = State(drawing);
+            if (state == readDrawing)
+            {
+                return;
+            }
+
+            readDrawing = state;
+            parts = DrawingParts.Read(drawing);
+            rows.ItemsSource = parts.Groups;
+            ShowCheck();
+            ShowDrawing();
+        }
+
+        /// <summary>A number that changes with every edit of the drawing.</summary>
+        private static int State(List<IDrawObject> drawing)
+        {
+            HashCode state = new();
+            state.Add(drawing.Count);
+            foreach (IDrawObject shape in drawing)
+            {
+                RectangleF bounds = shape.GetBoundingRectWOThreshold();
+                state.Add(shape);
+                state.Add(shape.OperationMode.Mode);
+                state.Add(bounds.X);
+                state.Add(bounds.Y);
+                state.Add(bounds.Width);
+                state.Add(bounds.Height);
+            }
+
+            return state.ToHashCode();
+        }
+
+        private void ShowCheck()
+        {
+            check.Children.Clear();
+            check.Children.Add(Heading("CadPanel.Check"));
+            int open = parts.OpenContours.Count;
+            string text = open == 0 ? LocalizedText.GetRequired("CadPanel.AllClosed", CultureInfo.CurrentUICulture)
+                : string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("CadPanel.OpenContours", CultureInfo.CurrentUICulture), open);
+            if (open == 0)
+            {
+                check.Children.Add(Line(null, text, 0));
+                return;
+            }
+
+            check.Children.Add(Choice("openshape", text, 0, [.. parts.OpenContours.SelectMany(contour => contour)]));
+        }
+
+        private Button Row(DrawingPartGroup group)
+        {
+            string text = group.SizeText(CultureInfo.CurrentUICulture);
+            if (group.Kind != DrawingPartKind.Hole)
+            {
+                text = $"{KindName(group)} {text}";
+            }
+
+            // A plate that stands alone needs no count.
+            if (group.Count > 1 || group.Depth > 0 || group.Kind == DrawingPartKind.Hole)
+            {
+                text = $"{group.Count} × {text}";
+            }
+
+            return Choice(group.Kind == DrawingPartKind.Hole ? "circle" : group.IsRectangle ? "rectangle" : "polygon", text, group.Depth, group.Shapes);
+        }
+
+        private static StackPanel Line(string? icon, string text, int depth)
+        {
+            StackPanel line = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(4 + (depth * 16), 0, 0, 0) };
+            if (icon != null)
+            {
+                AvaloniaCommandIcon picture = new() { IconName = icon, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
+                _ = picture.Bind(AvaloniaCommandIcon.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
+                line.Children.Add(picture);
+            }
+
+            TextBlock label = new() { Text = text, FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
+            _ = label.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
+            if (text.Contains('Ø', StringComparison.Ordinal))
+            {
+                // A count with a diameter keeps its order in right-to-left languages.
+                label.FlowDirection = FlowDirection.LeftToRight;
+            }
+
+            line.Children.Add(label);
+            return line;
+        }
+
+        private Button Choice(string icon, string text, int depth, IReadOnlyList<IDrawObject> shapes)
+        {
+            Button choice = new()
+            {
+                Content = Line(icon, text, depth),
+                MinHeight = 32,
+                Padding = new Thickness(0),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                VerticalContentAlignment = VerticalAlignment.Center,
+                Classes = { "part-row" }
+            };
+            AutomationProperties.SetName(choice, text);
+            choice.Click += (_, _) => Select(shapes);
+            return choice;
+        }
+
+        private void Select(IReadOnlyList<IDrawObject> shapes)
+        {
+            if (canvas is not { } source)
+            {
+                return;
+            }
+
+            source.SetCommand(new SelectCommand());
+            source.DeselectShapes();
+            foreach (IDrawObject shape in shapes)
+            {
+                source.DataModel.AddObjectToSelectedList(shape);
+            }
+
+            source.DoInvalidate();
+            Follow(source);
+            PartsChosen?.Invoke(this, EventArgs.Empty);
+        }
+    }
+}

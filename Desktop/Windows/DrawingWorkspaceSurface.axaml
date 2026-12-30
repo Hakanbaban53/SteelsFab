@@ -19,6 +19,8 @@
     <local:CamEmptyJob x:Name="EmptyJobView" IsVisible="False" />
     <Border Name="SidePanel" Grid.Column="1" Grid.RowSpan="2" IsVisible="False" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="1,0,0,0" />
+    <Border Name="CadSidePanel" Grid.Column="1" Grid.RowSpan="2" IsVisible="False" BorderBrush="{DynamicResource ThemeBorder}"
+            BorderThickness="1,0,0,0" />
     <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
             BorderThickness="0,1,0,0">
       <Grid RowDefinitions="Auto,Auto">

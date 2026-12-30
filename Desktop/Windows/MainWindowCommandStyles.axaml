@@ -122,13 +122,30 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="TextAlignment" Value="Center" />
     </Style>
-    <!-- CAD tool strip: long names take a second line instead of being cut off. -->
-    <Style Selector="local|CommandToolButton.bottom-command.rail">
-      <Setter Property="Height" Value="NaN" />
-      <Setter Property="MinHeight" Value="48" />
+    <!-- The tools of the CAD row: the arrow of a menu stands beside its name. -->
+    <Style Selector="local|CommandToolButton.cad-tool">
+      <Setter Property="Height" Value="48" />
+      <Setter Property="MinWidth" Value="44" />
+      <Setter Property="Padding" Value="2,1" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="surface" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+                  BorderBrush="Transparent" BorderThickness="1" CornerRadius="5">
+            <StackPanel VerticalAlignment="Center" Spacing="3">
+              <icons:AvaloniaCommandIcon Width="18" Height="18" IconName="{TemplateBinding IconName}"
+                                         Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" />
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Name="label" Text="{TemplateBinding Header}" MaxWidth="80" TextTrimming="CharacterEllipsis" />
+                <PathIcon Name="arrow" Width="7" Height="4" Data="M0,0 L7,0 L3.5,4 Z" Margin="4,1,0,0" VerticalAlignment="Center"
+                          Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
     </Style>
-    <Style Selector="local|CommandToolButton.rail /template/ TextBlock#label">
-      <Setter Property="TextWrapping" Value="Wrap" />
-      <Setter Property="TextAlignment" Value="Center" />
+    <Style Selector="local|CommandToolButton.cad-tool.menu /template/ PathIcon#arrow">
+      <Setter Property="IsVisible" Value="True" />
     </Style>
 </Styles>

@@ -7,7 +7,7 @@
   <local:DrawingCanvasControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
   </local:DrawingCanvasControl.Styles>
-  <Grid>
+  <Grid Name="Overlay">
     <Decorator Name="host" />
     <Canvas IsHitTestVisible="False" ClipToBounds="True">
       <cursor:UcCursorImage Name="cursorImage" />

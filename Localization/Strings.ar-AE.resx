@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>العناصر حسب الربع</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>الخصائص والأجزاء</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>الرسم</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>الأجزاء</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>لوح</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>محيط</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>المقاس</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>الموضع</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>الفحص</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>لا توجد محيطات مفتوحة</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>المحيطات المفتوحة: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>الأشكال: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>ارسم شكلاً أو افتحه. تظهر أجزاؤه ومقاساته هنا.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>الكمية المتاحة: {0}</value>
   </data>
@@ -4299,6 +4335,9 @@ English to Arabic translation
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>التحقق</value>
   </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>الزاوية</value>
+  </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>تفاصيل القطع</value>
   </data>
@@ -4311,11 +4350,17 @@ English to Arabic translation
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>مداخل ومخارج القطع</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>المكتبة</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>حلقات</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>الإدارة</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>خيارات التعليم</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>وصلة دقيقة</value>
@@ -4326,11 +4371,8 @@ English to Arabic translation
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>تحريرات أخرى</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>أشكال أخرى</value>
+    <value>الأشكال</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>بقايا الصفيحة</value>
@@ -5360,6 +5402,9 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.Top" xml:space="preserve">
     <value>أعلى</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>نص</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>تقليم</value>

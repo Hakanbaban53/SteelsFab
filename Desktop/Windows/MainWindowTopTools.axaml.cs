@@ -12,6 +12,7 @@ namespace SteelsFab.Desktop.Windows
     internal sealed partial class MainWindowTopTools : UserControl
     {
         private readonly CommandToolButton[] menus;
+        private readonly CommandToolButton[] cadCommands;
         private readonly List<CommandToolButton> commands = [];
         private readonly Dictionary<string, CommandToolButton> selectedCommands = new(StringComparer.Ordinal);
         private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
@@ -26,8 +27,8 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
             menus =
             [
-                TopArc, TopShapes, TopEdit, TopText,
-                TopCheck, btnToolPath, TopLeadMenu, btnConnectPart,
+                TopArc, TopShapes, TopCorner, TopText,
+                TopMark, TopCheck, btnToolPath, TopLeadMenu, btnConnectPart,
                 btnCommonCuts, btnRemnantTools, btnMicroJoints,
                 btnLoops, btnBevelOperations, TopCamManagement,
             ];
@@ -55,6 +56,9 @@ namespace SteelsFab.Desktop.Windows
                     }
                 };
             }
+            cadCommands = [.. TopCadTools.GetLogicalDescendants().OfType<CommandToolButton>()
+                .Where(command => command.Classes.Contains("top-command"))];
+            PlaceCadTools();
             TopToolsPopup.Opened += (_, _) => MenuOpened?.Invoke(TopToolsPopup, EventArgs.Empty);
         }
 
@@ -110,6 +114,7 @@ namespace SteelsFab.Desktop.Windows
             isCam = cam;
             TopCadTools.IsVisible = !cam;
             grpCamTools.IsVisible = cam;
+            UpdateStrips();
             RefreshTouchLabels();
         }
 
@@ -142,7 +147,8 @@ namespace SteelsFab.Desktop.Windows
             }
             desktop = isDesktop;
             phone = isPhone;
-            TopTouchStrip.IsVisible = !desktop;
+            PlaceCadTools();
+            UpdateStrips();
             TopFullTools.Classes.Set("touch-tools", !desktop);
             foreach (CommandToolButton button in commands)
             {
@@ -155,6 +161,32 @@ namespace SteelsFab.Desktop.Windows
             }
 
             RefreshTouchLabels();
+        }
+
+        /// <summary>The CAD tools stand in one row; only a phone keeps them in its popup.</summary>
+        private void PlaceCadTools()
+        {
+            CadRowHost.Child = null;
+            _ = TopFullTools.Children.Remove(TopCadTools);
+            if (phone)
+            {
+                TopFullTools.Children.Add(TopCadTools);
+            }
+            else
+            {
+                CadRowHost.Child = TopCadTools;
+            }
+
+            foreach (CommandToolButton command in cadCommands)
+            {
+                command.Classes.Set("top-command", phone);
+                command.Classes.Set("cad-tool", !phone);
+            }
+        }
+
+        private void UpdateStrips()
+        {
+            TopTouchStrip.IsVisible = !desktop && (isCam || phone);
         }
 
         internal void CloseMenus()
@@ -183,13 +215,13 @@ namespace SteelsFab.Desktop.Windows
 
         internal void RefreshTouchLabels()
         {
-            if (desktop)
+            TopTouchStrip.Children.Clear();
+            if (desktop || (!isCam && !phone))
             {
                 return;
             }
 
-            TopTouchStrip.Children.Clear();
-            // Fingers have no Ctrl+Z, so undo and redo stay one tap away in every touch layout.
+            // Fingers have no Ctrl+Z, so undo and redo stay one tap away; beside the CAD row the left menu has them.
             AddTouchCommands(History);
             if (isCam && phone)
             {
@@ -202,14 +234,6 @@ namespace SteelsFab.Desktop.Windows
                 AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
                 AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                 AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
-            }
-            else if (!phone)
-            {
-                AddTouchCommand(btnLine, "Line", "line");
-                AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
-                AddTouchCommand(btnCircle, "Circle", "circle");
-                AddTouchMenu(TopArc, "Arc", "arc");
-                AddTouchCommand(btnTrim, "Trim", "trim");
             }
             CommandToolButton allTools = isCam && phone
                 ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "setting");

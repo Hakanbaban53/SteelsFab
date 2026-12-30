@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Объекты по квадрантам</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>Свойства и детали</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>Чертёж</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>Детали</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>Лист</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>Контур</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>Положение</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>Открытых контуров нет</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>Открытые контуры: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>Фигуры: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>Нарисуйте или откройте фигуру. Здесь появятся её детали и размеры.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Доступное количество: {0}</value>
   </data>
@@ -4619,6 +4655,9 @@
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Проверка</value>
   </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>Угол</value>
+  </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Параметры резки</value>
   </data>
@@ -4631,11 +4670,17 @@
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>Подводы и отводы</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>Библиотека</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Петли</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Управление</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>Параметры маркировки</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Микроперемычка</value>
@@ -4646,11 +4691,8 @@
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-код</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>Другие операции</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>Другие фигуры</value>
+    <value>Фигуры</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Остаток листа</value>
@@ -5674,6 +5716,9 @@
   </data>
   <data name="Wpf.mainwindow.Top" xml:space="preserve">
     <value>Верх</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>Текст</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>Обрезать</value>

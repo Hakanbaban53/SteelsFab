@@ -5,7 +5,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.LogicalTree;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -169,6 +171,7 @@ namespace SteelsFab.Desktop.Windows
                 UpdateRailWidth();
             }
             btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;
+            UpdateMark();
             LeftToolScroll.Offset = default;
         }
 
@@ -212,7 +215,14 @@ namespace SteelsFab.Desktop.Windows
             {
                 applyingLayout = false;
             }
+            UpdateMark();
             UpdateRailWidth();
+        }
+
+        /// <summary>The CAD row has Mark with its options, so the CAD rail leaves it out.</summary>
+        private void UpdateMark()
+        {
+            qabtnMark.IsVisible = camMode || phone;
         }
 
         private void UpdateRailWidth()
@@ -241,12 +251,25 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>Adds the phone's CAD drawing tools to its bottom bar, next to selection.</summary>
         internal void AddPhoneDrawTools(params CommandToolButton[] sources)
         {
-            phoneDrawTools = [.. sources.Select(CadToolRail.Mirror)];
+            phoneDrawTools = [.. sources.Select(Mirror)];
             for (int i = 0; i < phoneDrawTools.Length; i++)
             {
-                phoneDrawTools[i].Classes.Replace(["bottom-command", "tall"]);
                 BottomBar.Children.Insert(i + 1, phoneDrawTools[i]);
             }
+        }
+
+        /// <summary>A button that presses <paramref name="source"/>, so a command behaves the same from either place.</summary>
+        internal static CommandToolButton Mirror(CommandToolButton source)
+        {
+            CommandToolButton button = new() { Name = $"rail_{source.Name}", Classes = { "bottom-command", "tall" }, IsMomentary = true };
+            // By key, because a button that waits inside a closed menu has not resolved its own header yet.
+            _ = button.Bind(CommandToolButton.HeaderProperty, new DynamicResourceExtension(source.HeaderResourceKey));
+            _ = button.Bind(CommandToolButton.IconNameProperty, source.GetObservable(CommandToolButton.IconNameProperty));
+            _ = button.Bind(ToolTip.TipProperty, button.GetObservable(CommandToolButton.HeaderProperty));
+            _ = button.Bind(ToggleButton.IsCheckedProperty, source.GetObservable(ToggleButton.IsCheckedProperty), BindingPriority.Style);
+            _ = button.Bind(IsEnabledProperty, source.GetObservable(IsEnabledProperty));
+            button.Click += (_, _) => source.InvokeClick();
+            return button;
         }
 
         /// <summary>Puts selection in the phone's bottom bar.</summary>

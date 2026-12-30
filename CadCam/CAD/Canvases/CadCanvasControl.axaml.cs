@@ -83,13 +83,52 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (Dispatcher.UIThread.CheckAccess() && CurrentCanvas is CadCanvas canvas)
             {
                 inspector.Follow(canvas);
+                if (inspector.IsDocked)
+                {
+                    SidePanel.Follow(canvas);
+                }
             }
+        }
+
+        /// <summary>The panel beside the drawing: the values of the selection, or the parts when nothing is selected.</summary>
+        internal CadSidePanel SidePanel { get; } = new();
+
+        /// <summary>Moves the values of the selection into the side panel, or back over the drawing.</summary>
+        internal void DockInspector(bool docked)
+        {
+            if (inspector.IsDocked == docked)
+            {
+                return;
+            }
+
+            if (docked)
+            {
+                _ = Overlay.Children.Remove(inspector);
+                inspector.IsDocked = true;
+                SidePanel.Values.Child = inspector;
+            }
+            else
+            {
+                SidePanel.Values.Child = null;
+                inspector.IsDocked = false;
+                Overlay.Children.Add(inspector);
+                PlaceInspector(Bounds.Width);
+            }
+            FollowSelection();
         }
 
         /// <summary>A narrow drawing gets the panel along the bottom, out of the way of the shape.</summary>
         private void PlaceInspector(object? sender, SizeChangedEventArgs e)
         {
-            bool narrow = e.NewSize.Width < 600;
+            if (!inspector.IsDocked)
+            {
+                PlaceInspector(e.NewSize.Width);
+            }
+        }
+
+        private void PlaceInspector(double width)
+        {
+            bool narrow = width < 600;
             inspector.HorizontalAlignment = narrow ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
             inspector.VerticalAlignment = narrow ? VerticalAlignment.Bottom : VerticalAlignment.Top;
             inspector.MaxWidth = narrow ? double.PositiveInfinity : 190;
@@ -122,6 +161,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Loaded -= CadCanvasControl_Loaded;
             Loaded += CadCanvasControl_Loaded;
             SizeChanged += PlaceInspector;
+            SidePanel.PartsChosen += (_, _) => _ = CanvasD2D.Focus();
             inspector.GotFocus += (_, _) => UpdatePointerFocus();
             inspector.LostFocus += (_, _) => UpdatePointerFocus();
         }

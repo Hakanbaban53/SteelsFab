@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objektumok negyedenként</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>Tulajdonságok és alkatrészek</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>Rajz</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>Alkatrészek</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>Lemez</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>Kontúr</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>Helyzet</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>Ellenőrzés</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>Nincs nyitott kontúr</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>Nyitott kontúrok: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>Alakzatok: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>Rajzoljon vagy nyisson meg egy alakzatot. Az alkatrészei és méretei itt jelennek meg.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Elérhető mennyiség: {0}</value>
   </data>
@@ -4560,6 +4596,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Ellenőrzés</value>
   </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>Sarok</value>
+  </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Vágási részletek</value>
   </data>
@@ -4572,11 +4611,17 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>Be- és kivezetések</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>Könyvtár</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Hurkok</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Kezelés</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>Jelölési beállítások</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikrohíd</value>
@@ -4587,11 +4632,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-kód</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>Egyéb szerkesztések</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>Egyéb alakzatok</value>
+    <value>Alakzatok</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Maradéklemez</value>
@@ -5621,6 +5663,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.Top" xml:space="preserve">
     <value>Felső</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>Szöveg</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>Levágás</value>

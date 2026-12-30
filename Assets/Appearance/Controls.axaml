@@ -32,6 +32,27 @@
   <Style Selector="Button.panel-edge:focus-visible /template/ Border#Tab">
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
   </Style>
+  <!-- A line of a list that selects what it names. -->
+  <Style Selector="Button.part-row">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.part-row:pointerover /template/ Border#Row">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="Button.part-row:pressed /template/ Border#Row">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+  </Style>
+  <Style Selector="Button.part-row:focus-visible /template/ Border#Row">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
   <Style Selector="Button.application-dialog">
     <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />

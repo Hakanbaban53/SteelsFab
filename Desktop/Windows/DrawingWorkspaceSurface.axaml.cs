@@ -15,11 +15,18 @@ namespace SteelsFab.Desktop.Windows
         private bool emptyJob;
         private Control? camTools;
         private readonly PanelEdge edge;
+        private readonly PanelEdge cadEdge;
+        private CadCanvasControl? cadCanvas;
+        private bool cadBeside;
+        private double cadPanelWidth;
 
         public DrawingWorkspaceSurface()
         {
             InitializeComponent();
             edge = new PanelEdge(Root, viewColumn: 0, panelColumn: 1);
+            cadEdge = new PanelEdge(Root, viewColumn: 0, panelColumn: 1);
+            cadEdge.Changed += UpdateCamPlacement;
+            UpdateCamPlacement();
             SizeChanged += (_, _) => UpdateCamPlacement();
             CamSurface.SizeChanged += (_, _) => ShowCamOverlay();
             edge.Changed += () =>
@@ -48,12 +55,32 @@ namespace SteelsFab.Desktop.Windows
             edge.Describe(name);
         }
 
+        internal void DescribeCadPanel(string name)
+        {
+            cadEdge.Describe(name);
+        }
+
+        /// <summary>Puts the CAD panel beside the drawing, or takes it away where there is no room.</summary>
+        internal void PlaceCadPanel(bool beside, double width)
+        {
+            if (cadBeside == beside && cadPanelWidth == width)
+            {
+                return;
+            }
+
+            cadBeside = beside;
+            cadPanelWidth = width;
+            UpdateCamPlacement();
+        }
+
         internal void SetSurfaces(CadCanvasControl cad, CamCanvasControl cam,
             RulerControl horizontalRuler, RulerControl verticalRuler)
         {
             AutomationProperties.SetAutomationId(cad, "cadCanvasDx");
             AutomationProperties.SetAutomationId(cam, "camCanvasDx");
             CadSurface.Content = cad;
+            cadCanvas = cad;
+            CadSidePanel.Child = cad.SidePanel;
             CamSurface.Content = cam;
             HorizontalRuler.Content = horizontalRuler;
             VerticalRuler.Content = verticalRuler;
@@ -94,10 +121,16 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateCamPlacement()
         {
             bool beside = cam && sidePanel;
+            bool cadPanel = !cam && cadBeside;
             edge.IsVisible = beside;
+            cadEdge.IsVisible = cadPanel;
             if (beside)
             {
                 edge.Apply(CamWorkspacePanel.SideWidth, Bounds.Width);
+            }
+            else if (cadPanel)
+            {
+                cadEdge.Apply(cadPanelWidth, Bounds.Width);
             }
             else
             {
@@ -105,6 +138,9 @@ namespace SteelsFab.Desktop.Windows
             }
 
             SidePanel.IsVisible = beside && edge.IsOpen;
+            CadSidePanel.IsVisible = cadPanel && cadEdge.IsOpen;
+            // With the panel closed, the values of the selection float over the drawing as on a phone.
+            cadCanvas?.DockInspector(cadBeside && cadEdge.IsOpen);
             CamTools.IsVisible = cam && !sidePanel;
             // On touch screens the floating canvas tools do the work of the status bar.
             StatusBar.IsVisible = !CamTools.IsVisible;
