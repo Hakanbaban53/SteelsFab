@@ -18,6 +18,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
+    /// <summary>The job options for pipe cutting, planned for a later version; see <see cref="CommonEnums.EApplicationMode.PipeCam"/>.</summary>
     internal partial class UcPipeOptionDialog : UserControl, INotifyPropertyChanged
     {
         public delegate void CloseWindowDelegate();

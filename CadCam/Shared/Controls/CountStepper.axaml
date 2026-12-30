@@ -1,0 +1,37 @@
+<UserControl x:Class="SteelsFab.CadCam.Shared.Controls.CountStepper" x:ClassModifier="internal"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="LeftToRight" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="TextBox#Field">
+      <Setter Property="Width" Value="42" />
+      <Setter Property="Height" Value="23" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="RepeatButton.round">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox#Field">
+      <Setter Property="Width" Value="48" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style Selector=":is(UserControl).touch RepeatButton.round">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Orientation="Horizontal" Spacing="4">
+    <RepeatButton Name="Fewer" Classes="round" Focusable="False" Delay="450" Interval="110" Click="Fewer_Click"
+                  AutomationProperties.Name="−1">
+      <PathIcon Data="{DynamicResource IconMinus}" Width="14" Height="3" />
+    </RepeatButton>
+    <TextBox Name="Field" Classes="application-dialog" MinWidth="0" MinHeight="0" Padding="3,0" TextAlignment="Center"
+             VerticalContentAlignment="Center" TextInputOptions.ContentType="Number"
+             GotFocus="Field_GotFocus" LostFocus="Field_LostFocus" />
+    <RepeatButton Name="More" Classes="round" Focusable="False" Delay="450" Interval="110" Click="More_Click"
+                  AutomationProperties.Name="+1">
+      <PathIcon Data="{DynamicResource IconPlus}" Width="14" Height="14" />
+    </RepeatButton>
+  </StackPanel>
+</UserControl>

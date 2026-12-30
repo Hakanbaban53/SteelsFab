@@ -3385,6 +3385,8 @@ namespace SteelsFab.Desktop.Windows
                 ucSheetInfo.SheetDragEnter += SheetDraggedOver;
                 ucSheetInfo.SheetDragDrop += SheetDropped;
                 ucSheetInfo.SheetRepeatCountChanged += ChangeSheetRepeatCount;
+                ucSheetInfo.ActionsRequested += camWorkspacePanel!.OpenSheetMenu;
+                ucSheetInfo.DeleteRequested += () => _ = DeleteSelectedCamSheets();
             }
         }
 

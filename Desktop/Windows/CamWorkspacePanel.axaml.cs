@@ -19,6 +19,7 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>Below this height the drawer leaves the sheet figures out, so its list and Export fit.</summary>
         private const double ShortHeight = 420;
         private readonly ContextMenu partSortMenu;
+        private readonly ContextMenu sheetMenu;
         private bool side;
         private bool phone;
         private bool arranged;
@@ -29,9 +30,13 @@ namespace SteelsFab.Desktop.Windows
         {
             InitializeComponent();
             partSortMenu = (ContextMenu)Resources["CamPartSortMenu"]!;
-            SegmentParts.IsCheckedChanged += (_, _) => UpdateSelectedTab();
-            SegmentParts.Click += (_, _) => OpenIfClosed();
-            SegmentSheets.Click += (_, _) => OpenIfClosed();
+            sheetMenu = (ContextMenu)Resources["CamSheetMenu"]!;
+            foreach (RadioButton segment in new[] { SegmentParts, SegmentSheets, SegmentSettings })
+            {
+                segment.IsCheckedChanged += (_, _) => UpdateSelectedTab();
+                segment.Click += (_, _) => OpenIfClosed();
+            }
+
             ExportButton.ExportRequested += format => ExportRequested?.Invoke(format);
             camPartStrip.SortRequested += () => OpenPartSortMenu(camPartStrip, PlacementMode.Pointer);
             SizeChanged += (_, args) => ArrangeCards(args.NewSize.Width);
@@ -158,16 +163,27 @@ namespace SteelsFab.Desktop.Windows
         {
             int columns = side || width <= 0 ? 1 : Math.Max(1, (int)(width / 260));
             camPartStrip.SetColumns(columns);
-            camSheetStrip.SetLayout(columns, touch: !side);
+            camSheetStrip.SetLayout(width - Cards.Margin.Left - Cards.Margin.Right, touch: !side);
         }
 
         private void UpdateSelectedTab()
         {
+            // Touch screens keep the job settings on a page of their own, so they do not push the lists out of the drawer.
+            SegmentSettings.IsVisible = !side;
+            if (side && SegmentSettings.IsChecked == true)
+            {
+                SegmentParts.IsChecked = true;
+            }
+
             bool parts = SegmentParts.IsChecked == true;
+            bool sheets = SegmentSheets.IsChecked == true;
+            ChipsHost.IsVisible = SegmentSettings.IsChecked == true;
             camPartStrip.IsVisible = CamSortParts.IsVisible = parts;
             // A drawer can be closed, so narrow layouts add parts from the tool bars instead.
             CamAddPart.IsVisible = parts && side;
-            camSheetStrip.IsVisible = CamAddSheet.IsVisible = CamSheetActions.IsVisible = CamDeleteSheet.IsVisible = !parts;
+            camSheetStrip.IsVisible = CamAddSheet.IsVisible = sheets;
+            // On touch screens these are on the selected card.
+            CamSheetActions.IsVisible = CamDeleteSheet.IsVisible = sheets && side;
         }
 
         private void Simulate_Click(object? sender, RoutedEventArgs e)
@@ -207,8 +223,14 @@ namespace SteelsFab.Desktop.Windows
 
         private void CamSheetActions_Click(object? sender, RoutedEventArgs e)
         {
-            CamSheetActions.ContextMenu!.FlowDirection = FlowDirection;
-            CamSheetActions.ContextMenu.Open(CamSheetActions);
+            OpenSheetMenu(CamSheetActions);
+        }
+
+        internal void OpenSheetMenu(Control anchor)
+        {
+            sheetMenu.FlowDirection = FlowDirection;
+            sheetMenu.Placement = PlacementMode.Bottom;
+            sheetMenu.Open(anchor);
         }
 
         private void CamSortParts_Click(object? sender, RoutedEventArgs e)

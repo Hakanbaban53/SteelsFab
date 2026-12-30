@@ -126,6 +126,7 @@ namespace SteelsFab.Desktop.Windows
             camOverlay.ShowModes(camCanvas.ConfigurationSettings?.SnapPointSettings?.SnapPointEnable == true,
                 camCanvas.CanDrawStraight, Configuration.GetConfiguration().ShowRapidMoves);
             drawingSurface.ShowEmptyJob(CamSheetsCount == 0 && !IsCamBusy, canAddSheet: CamPartsCount > 0);
+            camSheetStrip!.ShowTitles();
             RefreshSheetFigures(sheet);
         }
 
@@ -164,6 +165,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             figuresKey = key;
+            sheet?.ShowContents([.. camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()]);
             SheetFigures? figures = null;
             try
             {

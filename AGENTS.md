@@ -33,6 +33,7 @@ A zero reference count in the IDE or analyzer is the starting point, not proof. 
 - Framework hooks on controls, such as `Render`, `OnPropertyChanged`, `StyleKeyOverride`, and `OnApplyTemplate`. They are called by the framework, not by C# code.
 - Public parameterless constructors on Avalonia windows and controls. The XAML loader and previewer call them, and removing one breaks `-warnaserror` (AVLN3001).
 - Protobuf members and callbacks: `[ProtoMember]`, `[ProtoContract]`, `[ProtoBeforeSerialization]`, `[ProtoAfterDeserialization]`, `[ProtoBeforeDeserialization]`, and the fields they read. Removing them changes the file format, so they are removed only as part of a documented format change.
+- Pipe cutting (`EApplicationMode.PipeCam`, `UcPipeOptionDialog`, `FrmPipeOptionDialog`, and the branches that check for the mode). It is planned for a later version and nothing opens it yet, so keep it.
 
 If one of these callers exists, the member is in use. Keep it and record the caller in the hand-off.
 

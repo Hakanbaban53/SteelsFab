@@ -23,6 +23,11 @@
       <Separator Margin="6,3" />
       <MenuItem Header="{DynamicResource CustomSort}" Click="CustomPartSort_Click" />
     </ContextMenu>
+    <ContextMenu x:Key="CamSheetMenu" MinWidth="190" Background="{DynamicResource ThemeSurface}"
+                 BorderBrush="{DynamicResource ThemeBorder}" Foreground="{DynamicResource ThemeText}">
+      <MenuItem Header="{DynamicResource CamSelectedSheetSize}" Click="CamSheetSize_Click" />
+      <MenuItem Header="{DynamicResource CamSelectedSheetMargins}" Click="CamSheetMargins_Click" />
+    </ContextMenu>
   </UserControl.Resources>
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
@@ -88,13 +93,6 @@
               Click="CamSheetActions_Click" IsVisible="False" ToolTip.Tip="{DynamicResource CamSheetActions}"
               AutomationProperties.AutomationId="CamSheetActions" AutomationProperties.Name="{DynamicResource CamSheetActions}">
         <PathIcon Data="{DynamicResource IconMore}" Width="16" Height="4" />
-        <Button.ContextMenu>
-          <ContextMenu Placement="Bottom" MinWidth="190" Background="{DynamicResource ThemeSurface}"
-                       BorderBrush="{DynamicResource ThemeBorder}" Foreground="{DynamicResource ThemeText}">
-            <MenuItem Header="{DynamicResource CamSelectedSheetSize}" Click="CamSheetSize_Click" />
-            <MenuItem Header="{DynamicResource CamSelectedSheetMargins}" Click="CamSheetMargins_Click" />
-          </ContextMenu>
-        </Button.ContextMenu>
       </Button>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="4">
         <RadioButton Name="SegmentParts" Classes="segment" IsChecked="True"
@@ -105,10 +103,12 @@
                      AutomationProperties.AutomationId="tabSheets" AutomationProperties.Name="{DynamicResource Sheets}">
           <TextBlock><Run Text="{DynamicResource Sheets}" /><Run Text=" · " /><Run Text="{ReflectionBinding CamSheetsCount, Mode=OneWay}" /></TextBlock>
         </RadioButton>
+        <RadioButton Name="SegmentSettings" Classes="segment" Content="{DynamicResource Settings}"
+                     AutomationProperties.AutomationId="tabJobSettings" />
       </StackPanel>
     </DockPanel>
     <ScrollViewer Name="Body" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="10,4,10,10" Spacing="8" IsEnabled="{Binding !IsCamBusy}">
+      <StackPanel Name="Cards" Margin="10,4,10,10" Spacing="8" IsEnabled="{Binding !IsCamBusy}">
         <ContentControl Name="ChipsHost" HorizontalContentAlignment="Stretch" IsVisible="False" />
         <desktop:CamPartStrip Name="camPartStrip" />
         <desktop:CamSheetStrip Name="camSheetStrip" IsVisible="False" />
