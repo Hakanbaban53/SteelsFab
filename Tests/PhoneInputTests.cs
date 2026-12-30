@@ -145,6 +145,11 @@ namespace SteelsFab.Tests
                 Assert.False(tools.qabtnNew.IsVisible);
                 Assert.False(tools.qabtnSave.IsVisible);
                 Assert.False(tools.LeftHistoryGrid.IsVisible);
+                // An upright tablet has undo and redo above the drawing too.
+                TopLevel.GetTopLevel(workspace)!.Width = 800;
+                Settle();
+                Assert.True(tools.qabtnSave.IsVisible);
+                Assert.False(tools.LeftHistoryGrid.IsVisible);
                 TopLevel.GetTopLevel(workspace)!.Width = 1300;
                 Settle();
                 Assert.True(tools.qabtnNew.IsVisible);

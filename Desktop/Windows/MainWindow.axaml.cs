@@ -2054,6 +2054,7 @@ namespace SteelsFab.Desktop.Windows
                 }
             };
             sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
+            topTools.HistoryPlaced += sideTools.ShowHistory;
             topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
             topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
             topTools.PhoneFileCommands = [sideTools.qabtnNew, sideTools.qabtnSave];
