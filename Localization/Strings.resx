@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>Canvas not found.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Contour = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>Parallel lines do not intersect.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>The cursor position does not match a quadrant.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objects by quadrant</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>Could not change the cutting direction.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Create and edit sheet stock</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>Type 2 (add difference to last line)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>Type 1 (even interpolation)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>ESSI generation type</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Fly cutting settings</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Invalid lead</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>Part does not fit on the sheet</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>CAM shape viewer</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Stock sheet</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>Failed to generate the toolpath automatically.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Use a larger sheet. Check the dimensions of the largest part selected for nesting to determine the required sheet size.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Used stock sheet</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Desktop</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>The graphics hardware could not draw the view.
-
-Update the graphics driver or check the graphics hardware.
-
-On Windows 7, Service Pack 1 and the Platform Update are required.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Invalid input text</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*VARIES*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>Not available</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>OK</value>
@@ -220,59 +186,8 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="Common.Properties" xml:space="preserve">
     <value>Properties</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Selection error.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Draw</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Enter the window handle as a decimal number.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Lock data</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>Max. D-angle</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>Max. D-angle difference</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>Max. line angle</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>Max. line angle difference</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>Max. line length</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>Min. D-angle</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>Min. D-angle difference</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>Min. line angle</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>Min. line angle difference</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>Min. line length</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Pipe D-angle test</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Finished. Failed: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Refresh data</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Reset line index</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Saved file: {0}</value>
@@ -286,12 +201,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.ADD_FILE" xml:space="preserve">
     <value>Please Add Files First</value>
   </data>
-  <data name="LegacyMessages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Material Type Add failed.</value>
-  </data>
-  <data name="LegacyMessages.ALPHABETICMATERIALNAME" xml:space="preserve">
-    <value>Please enter alphabetic characters only for Material Name.</value>
-  </data>
   <data name="LegacyMessages.ANGLE_VALUE_MESSAGE" xml:space="preserve">
     <value>Angle value should be between 0 to 360</value>
   </data>
@@ -300,15 +209,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="LegacyMessages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
-  </data>
-  <data name="LegacyMessages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Flip</value>
-  </data>
-  <data name="LegacyMessages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotation</value>
-  </data>
-  <data name="LegacyMessages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Shape is not closed. Do you edit the shape?</value>
   </data>
   <data name="LegacyMessages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Error in shape</value>
@@ -331,9 +231,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="LegacyMessages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM File Import</value>
-  </data>
   <data name="LegacyMessages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Check Closed Shape</value>
   </data>
@@ -343,32 +240,14 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.CONTINUE" xml:space="preserve">
     <value>Continue</value>
   </data>
-  <data name="LegacyMessages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>This could take a very long time.\n\n" + "Do you want to continue?</value>
-  </data>
   <data name="LegacyMessages.CUTTING_PATH" xml:space="preserve">
     <value>Cutting Path</value>
-  </data>
-  <data name="LegacyMessages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>The Cutting path of the selected parts will be deleted, Continue?</value>
   </data>
   <data name="LegacyMessages.CorrectContoursSelectObjects" xml:space="preserve">
     <value>Correct Contours: Select Shape(s), Press Ctrl + D to Finish Selection, Esc to Cancel operation  </value>
   </data>
-  <data name="LegacyMessages.DATADELETEFAILED" xml:space="preserve">
-    <value>Data delete failed.</value>
-  </data>
-  <data name="LegacyMessages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Data Add failed.</value>
-  </data>
-  <data name="LegacyMessages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Data Update failed.</value>
-  </data>
   <data name="LegacyMessages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Untitled</value>
-  </data>
-  <data name="LegacyMessages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Please check the LeadIn and LeadOut Leangth it should not be greater than DistanceBetweenShapes</value>
   </data>
   <data name="LegacyMessages.DO_YOU_WANT_TO_SAVE_FILE" xml:space="preserve">
     <value>Do you want to save this File ?</value>
@@ -379,14 +258,8 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="LegacyMessages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF Files .DXF|*.DXF</value>
-  </data>
   <data name="LegacyMessages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>DXF File Import</value>
-  </data>
-  <data name="LegacyMessages.DarwRemnant" xml:space="preserve">
-    <value>Draw Remnamt: </value>
   </data>
   <data name="LegacyMessages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Delete LeadIn: Click on shape to delete leadin and Auto Generate </value>
@@ -400,26 +273,11 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
   </data>
-  <data name="LegacyMessages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI Files .ESSI|*.ESSI</value>
-  </data>
-  <data name="LegacyMessages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Feature development error</value>
-  </data>
-  <data name="LegacyMessages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>This feature is under development</value>
-  </data>
   <data name="LegacyMessages.FILE_FORMAT" xml:space="preserve">
     <value>Please Enter Valid File Format</value>
   </data>
   <data name="LegacyMessages.FILE_NOT_FOUND" xml:space="preserve">
     <value>FILFile does not exist</value>
-  </data>
-  <data name="LegacyMessages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
-  </data>
-  <data name="LegacyMessages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Only boolean values (true / false) are allowed</value>
   </data>
   <data name="LegacyMessages.INVALID_OFFSET" xml:space="preserve">
     <value>Invalid Offset</value>
@@ -433,17 +291,8 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Shape can not be offsetted!</value>
   </data>
-  <data name="LegacyMessages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
-  <data name="LegacyMessages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>LeadInLeadOut Validation</value>
-  </data>
   <data name="LegacyMessages.LineToArcSelectObjects" xml:space="preserve">
     <value>Line To Arc: Select Object(s), Press Ctrl + D to Finish Selection, Esc to Cancel operation </value>
-  </data>
-  <data name="LegacyMessages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Material Management</value>
   </data>
   <data name="LegacyMessages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>Please select single line</value>
@@ -460,14 +309,8 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.MoveLeadInLeadOut" xml:space="preserve">
     <value>Move LeadIn and LeadOut: </value>
   </data>
-  <data name="LegacyMessages.NC_FILE_EXT" xml:space="preserve">
-    <value>.NC</value>
-  </data>
   <data name="LegacyMessages.NESTING_IN_PROGRESS" xml:space="preserve">
     <value>Nesting operation is already running, please try again later!</value>
-  </data>
-  <data name="LegacyMessages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>No Closed Shape found</value>
   </data>
   <data name="LegacyMessages.OUT_OF_SHEET" xml:space="preserve">
     <value>Out of Sheet</value>
@@ -490,20 +333,11 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset Shape: Select Offset Value, Esc to Cancel operation </value>
   </data>
-  <data name="LegacyMessages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Shape offsetting failed, do you want to continue without offsetting?</value>
-  </data>
   <data name="LegacyMessages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset failed!</value>
   </data>
   <data name="LegacyMessages.PIPE_FILE_EXT" xml:space="preserve">
     <value>.PIPE</value>
-  </data>
-  <data name="LegacyMessages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Please Select only one Object to view Property</value>
-  </data>
-  <data name="LegacyMessages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Problem in Creating CAM Shape</value>
   </data>
   <data name="LegacyMessages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>The value should be between -36000 to 36000</value>
@@ -513,9 +347,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="LegacyMessages.SAVE_FILE" xml:space="preserve">
     <value>Save File</value>
-  </data>
-  <data name="LegacyMessages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Scaling Factor For X &amp; Y Should Be Same</value>
   </data>
   <data name="LegacyMessages.SCALLING_NOTE" xml:space="preserve">
     <value>For Arc, Circle and Polygon minimum value from X and Y will considered.</value>
@@ -531,9 +362,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="LegacyMessages.SELECT_SHAPE" xml:space="preserve">
     <value>Select Shape</value>
-  </data>
-  <data name="LegacyMessages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes are out of Sheet do you want to arrange shpes that are fit to sheet?</value>
   </data>
   <data name="LegacyMessages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>The Shape is Closed</value>
@@ -553,33 +381,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="LegacyMessages.TrimExtendSelectTrimToLine" xml:space="preserve">
     <value>Trim/Extend: Select Reference Line, Esc to Cancel operation </value>
   </data>
-  <data name="LegacyMessages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a unique value for material type name.</value>
-  </data>
-  <data name="LegacyMessages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter a unique value for material name.</value>
-  </data>
-  <data name="LegacyMessages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Please enter a unique value for thickness for a given material.</value>
-  </data>
-  <data name="LegacyMessages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Please select a valid closed shape as a Cutting tool</value>
-  </data>
-  <data name="LegacyMessages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a valid material type name.</value>
-  </data>
-  <data name="LegacyMessages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter a valid material name.</value>
-  </data>
-  <data name="LegacyMessages.VALMATERIALDELETE" xml:space="preserve">
-    <value>Please delete all the child records for the Material first.</value>
-  </data>
-  <data name="LegacyMessages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a alphanumeric entry for Material Type.</value>
-  </data>
-  <data name="LegacyMessages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Please use a valid numeric value ranging from 1 to 999 for thickness/offset.</value>
-  </data>
   <data name="LegacyMessages.Warning" xml:space="preserve">
     <value>Warning!</value>
   </data>
@@ -591,18 +392,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Please Add Files First</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Material Type Add failed.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter alphabetic characters only for Material Name.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Alternate Lead settings</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Alternate Lead Settings are not found for selected material.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Angle</value>
@@ -621,9 +410,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Auto common cut lead generation failed for the selected object.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Auto remnant is already exist. Do you want to update it?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Autotoolpath Generated</value>
@@ -661,15 +447,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Flip</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotation</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Shape is not closed. Do you edit the shape?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Error in creating CAM shape</value>
   </data>
@@ -678,12 +455,6 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Shape is invalid for cutting because it contains length less than 0.01. Do you want to edit the shape?</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ROTATION_FAILED" xml:space="preserve">
-    <value>Either shape intersects with other shape(s) or Is Out of Sheet.</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Cancelling Nesting </value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>CCA File Export</value>
@@ -700,24 +471,8 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM File Import</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Center Point</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>You have changed the cutting sequence and existing toolpath cutting sequence (#EXISTINGSEQUENCE#) is not matching with choosen cutting sequence(#NEWSEQUENCE#).
-Do you want to regenerate existing toolapth?
-
-
-Note: Feedrate will always be calculated based on choosen cutting sequence(#NEWSEQUENCE#) from bevel menu.
-If you click [YES], generated toolpath will be lost and new toolpath will be generated automatically.
-If you click [NO], existing toolpath will not be regenerate but existing toolpath feedrate will be calculated based on new cutting sequence.
-If you click [CANCEL], it will not perform any operation.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Check Closed Shape</value>
@@ -725,17 +480,11 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Circle</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Clear All</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Closed Shape</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Error in creating close shape</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Coming Soon</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>Explode Common Cut Shapes</value>
@@ -773,9 +522,6 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>Conversion in progress</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Object has been converted from text to vector.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Convert To Arcs</value>
   </data>
@@ -785,26 +531,14 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Correct Contour Operation Failed.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Correct Contour Operation Completed Successfully.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>This could take a very long time.\n\n" + "Do you want to continue?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Counting nodes and contours</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>Cutting Path</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>The Cutting path of the selected parts will be deleted, Continue?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>Cut Edge</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>Lead is not generated/modified on some parts due to c-axis failure.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -818,9 +552,6 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>Chamfer Lines</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Calculating contour and nodes</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>Control Points</value>
   </data>
@@ -833,14 +564,8 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>Database</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Data Add failed.</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Data delete failed.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Data Update failed.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Untitled</value>
@@ -881,10 +606,6 @@ If you click [CANCEL], it will not perform any operation.</value>
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Directory Path Error</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Please check the LeadIn and LeadOut Length it should not be greater than DistanceBetweenShapes.
-Are you sure that you want to continue?</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>Distance is too large for selected shape(s).</value>
   </data>
@@ -921,23 +642,14 @@ Are you sure that you want to continue?</value>
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF Files .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>Import DXF</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Draw Remnamt: </value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Delete LeadIn: Click on shape to delete leadin and Auto Generate </value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Detecting overlapping, intersection and connection.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>Start Point</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>End Point</value>
@@ -951,12 +663,6 @@ Are you sure that you want to continue?</value>
   <data name="Messages.ELLIPSE" xml:space="preserve">
     <value>Ellipse</value>
   </data>
-  <data name="Messages.EMPTY_MATERIAL" xml:space="preserve">
-    <value>Please select valid Material.</value>
-  </data>
-  <data name="Messages.EMPTY_MATERIAL_TYPE" xml:space="preserve">
-    <value>Please select valid Material Type.</value>
-  </data>
   <data name="Messages.END_POINT" xml:space="preserve">
     <value>End Point</value>
   </data>
@@ -969,9 +675,6 @@ Are you sure that you want to continue?</value>
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>Errors are highlighted. Please correct errors.</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Error has been detected in shape</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Error in Shape</value>
   </data>
@@ -980,12 +683,6 @@ Are you sure that you want to continue?</value>
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI Files .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>Failed to log exception! Please check if you have sufficient rights to log exception at following location: %installation directory%/Temp/Logs</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>Export Error</value>
@@ -1011,12 +708,6 @@ Are you sure that you want to continue?</value>
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Failed to save sheet.</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Feature development error</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>This feature is under development</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>File(s) saved.</value>
   </data>
@@ -1041,9 +732,6 @@ Are you sure that you want to continue?</value>
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Folder Name</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>For Commoncut parts, Lead can only be generated on common objects of part.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>File with same name is already added</value>
   </data>
@@ -1052,9 +740,6 @@ Are you sure that you want to continue?</value>
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>First</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH" xml:space="preserve">
     <value>ToolPath not found </value>
@@ -1089,20 +774,11 @@ Are you sure that you want to continue?</value>
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>Invalid Grouping</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Only boolean values (true / false) are allowed</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>Invalid Lead Generation</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>For one or more selected holes, lead has already been generated. The operation will not be performed on these parts. Do you want to continue? </value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>For one or more selected holes, lead has already been generated. The operation will not be performed on these parts.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Please enter material type having valid amperage</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Invalid Offset</value>
@@ -1137,12 +813,6 @@ Are you sure that you want to continue?</value>
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Shape can not be offsetted!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Invalid Url</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Input string was not in correct format</value>
   </data>
@@ -1157,9 +827,6 @@ Are you sure that you want to continue?</value>
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Last cut edge can not be performed on a shape has micro join</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>LeadInLeadOut Validation</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>Lead can not be generated due to intersection.</value>
@@ -1176,17 +843,11 @@ Are you sure that you want to continue?</value>
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>Lead is already exist for a selected edge.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>Lead is not generated for all inner shapes. Do you stil want to continue?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>Lead is required on a shape to perform this operation</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Lead settings</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Lead settings saved.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Lead settings saving failed.</value>
@@ -1205,10 +866,6 @@ Are you sure that you want to continue?</value>
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Line To Arc: Select Object(s), Press Ctrl + D to Finish Selection, Esc to Cancel operation </value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Do you really want to load selected Job?
-Loading selected Job will clear current Grid.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>Do you want to load shapes from last nesting operation?</value>
@@ -1231,26 +888,17 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>Marking Text does not fit inside the part !</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Material Management</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Measure Dimension</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>Cannot perform microjoint on a bevel cut edge(s)</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>Cannot perform microjoint on a common cut shape(s)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Micro joint can not be generated at this point</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>Mirror</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Mouse CoOrdi</value>
   </data>
   <data name="Messages.MPG_SAVED_PDF_FAILED" xml:space="preserve">
     <value>The MPG files were saved. The PDF report could not be created.</value>
@@ -1306,9 +954,6 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Data not found</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>No Closed Shape found</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>No part(s) are available on the sheet.</value>
   </data>
@@ -1339,9 +984,6 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>Operation Failed</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>Cannot perform current operation due to pattern is already generated for selected shape(s)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Reference Point</value>
   </data>
@@ -1369,9 +1011,6 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset Shape: Select Offset Value, Esc to Cancel operation </value>
   </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Shape offsetting failed, do you want to continue without offsetting?</value>
-  </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset failed!</value>
   </data>
@@ -1380,9 +1019,6 @@ Loading selected Job will clear current Grid.</value>
   </data>
   <data name="Messages.OperationCompleteSuccuess" xml:space="preserve">
     <value>Operation Completed Successfully.</value>
-  </data>
-  <data name="Messages.OperationIsCancelled" xml:space="preserve">
-    <value>Operation is cancelled</value>
   </data>
   <data name="Messages.OriginSnapPoint" xml:space="preserve">
     <value>Origin Point</value>
@@ -1402,17 +1038,8 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Please increase the tolerance value.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Please Select only one Object to view Property</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>Please try again by increasing value of tolerance.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Please Wait</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Please wait, while program is calculating nesting</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Point</value>
@@ -1422,9 +1049,6 @@ Loading selected Job will clear current Grid.</value>
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>PolyLine</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Problem in Creating CAM Shape</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>Property window is not supported for selected type.</value>
@@ -1465,14 +1089,8 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>Invalid Remnant sheet to generate text mark</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Updating part spacing will re-nest fitted parts on sheet.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>Resolveing NotConnected Points</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Resolveing Overlapping</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Resolving Intersection</value>
@@ -1482,18 +1100,6 @@ Loading selected Job will clear current Grid.</value>
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>The value should be between -36000 to 36000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>Reducing Points of Object</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Removing Overlapping Objects</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Resolving connection.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Resolving intersections.</value>
   </data>
   <data name="Messages.RotateWithMouse" xml:space="preserve">
     <value>Rotate CAM Shape: </value>
@@ -1510,9 +1116,6 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Save File</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Scaling Factor For X &amp; Y Should Be Same</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>For Arc, Circle and Polygon minimum value from X and Y will considered.</value>
   </data>
@@ -1524,9 +1127,6 @@ Loading selected Job will clear current Grid.</value>
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>Please select shape</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Select Any Edge of Part to Start CommonCut.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>Please, select bevel objects from a same part</value>
@@ -1576,14 +1176,8 @@ Loading selected Job will clear current Grid.</value>
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Please select text shape.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>Existing Toolpath Cutting Sequence is not matching</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Shape(s) are already exploded</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes are out of Sheet do you want to arrange shpes that are fit to sheet?</value>
   </data>
   <data name="Messages.SHAPE_HAS_NO_LEAD" xml:space="preserve">
     <value>Selected shape has no lead generated. Please generate toolpath first to perform this operation</value>
@@ -1602,15 +1196,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Sheet information saved</value>
   </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Sheet Margin can not be less that zero</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Sheet Margin Error</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>Sheet Name To Save</value>
-  </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Saved to Sheet Stock.</value>
   </data>
@@ -1628,9 +1213,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>The value should be between 3 to 360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Slant must be between -90 to 90.</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Warning: certain contours have not been cut. Continue to generate the program?</value>
@@ -1671,9 +1253,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Select Start Point</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>Set Options For PDF Export</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Shape Deleted</value>
   </data>
@@ -1685,9 +1264,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Text</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Text To Vector</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>There are no eligible objects found for conversion</value>
@@ -1728,41 +1304,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Select Segments to trim</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a unique value for material type name.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter a unique value for material name.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Please enter a unique value for thickness for a given material.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Update Sheet Stock</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Please select a valid closed shape as a Cutting tool</value>
-  </data>
-  <data name="Messages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a valid material type name.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Please enter numeric material density.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter a valid material name / material density.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Please select valid text shape.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Please enter a alphanumeric entry for Material Type.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Please enter a valid numeric value greater than zero and upto 999 for thickness/offset.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Please enter a valid numeric value for thickness/offset/cutting speed.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} with Machine ID ({1}) is not found in database, please verify database.</value>
@@ -1782,17 +1328,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Material types are not found in database based on Material - {0} and Thickness - {1},  please verify database.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Please delete all the child records for the Material first.</value>
-  </data>
-  <data name="Messages.VAL_MATERIAL_TYPE_DELETE" xml:space="preserve">
-    <value>Please delete all the child records for the Material Type first.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Vertex Point</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>Are you sure that you want to remove all the objects?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>Width</value>
@@ -1802,9 +1339,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In/Out: Hold Ctrl key to Zoom In, Hold Shift key to Zoom out, Esc to Cancel operation </value>
-  </data>
-  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
-    <value>SteelsFab</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Amperage</value>
@@ -1824,29 +1358,17 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pdf.COMMON_LINES" xml:space="preserve">
     <value>Common lines</value>
   </data>
-  <data name="Pdf.COMPANY_NAME" xml:space="preserve">
-    <value>COMPANY NAME</value>
-  </data>
   <data name="Pdf.CUSTOMER_NAME" xml:space="preserve">
     <value>Customer Name</value>
   </data>
   <data name="Pdf.CUTTING_COST" xml:space="preserve">
     <value>Cutting Cost</value>
   </data>
-  <data name="Pdf.CUTTING_LENGTH" xml:space="preserve">
-    <value>CUTTING LENGTH</value>
-  </data>
   <data name="Pdf.CUTTING_PATH_LENGTH" xml:space="preserve">
     <value>Cutting Path Length</value>
   </data>
   <data name="Pdf.CUTTING_TIME" xml:space="preserve">
     <value>Cutting Time</value>
-  </data>
-  <data name="Pdf.CYCLE_TIME_TO_START_THE_PROGRAM" xml:space="preserve">
-    <value>CYCLE TIME TO START THE PROGRAM</value>
-  </data>
-  <data name="Pdf.DISTANCE_BETWEEN_PARTS" xml:space="preserve">
-    <value>DISTANCE BETWEEN PARTS</value>
   </data>
   <data name="Pdf.EXTRA_CUTTING" xml:space="preserve">
     <value>Extra Cutting</value>
@@ -1875,9 +1397,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pdf.MARKING_PATH_LENGTH" xml:space="preserve">
     <value>Marking Path Length</value>
   </data>
-  <data name="Pdf.MARKING_TIME" xml:space="preserve">
-    <value>Marking Time</value>
-  </data>
   <data name="Pdf.MATERIAL" xml:space="preserve">
     <value>Material</value>
   </data>
@@ -1887,9 +1406,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pdf.MICROJOINT" xml:space="preserve">
     <value>Microjoint</value>
   </data>
-  <data name="Pdf.NET_WEIGHT" xml:space="preserve">
-    <value>NET WEIGHT</value>
-  </data>
   <data name="Pdf.PAGE" xml:space="preserve">
     <value>Page</value>
   </data>
@@ -1898,9 +1414,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pdf.PART_CUTTING_TIME" xml:space="preserve">
     <value>Part Cutting Time</value>
-  </data>
-  <data name="Pdf.PART_MEASUREMENTS" xml:space="preserve">
-    <value>PART MEASUREMENTS</value>
   </data>
   <data name="Pdf.PART_NAME" xml:space="preserve">
     <value>Part Name</value>
@@ -1925,15 +1438,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pdf.PART_WEIGHT" xml:space="preserve">
     <value>Part Weight</value>
-  </data>
-  <data name="Pdf.PERCENTAGEUSED" xml:space="preserve">
-    <value>%Used</value>
-  </data>
-  <data name="Pdf.PERCENTAGEWASTAGE" xml:space="preserve">
-    <value>%Wastage</value>
-  </data>
-  <data name="Pdf.PIERCING_NUMBER" xml:space="preserve">
-    <value>PIERCING NUMBER</value>
   </data>
   <data name="Pdf.QNTY" xml:space="preserve">
     <value>Qnty.</value>
@@ -1977,12 +1481,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pdf.THICKNESS" xml:space="preserve">
     <value>Thickness</value>
   </data>
-  <data name="Pdf.TIME_LEADIN" xml:space="preserve">
-    <value>Time Lead-in</value>
-  </data>
-  <data name="Pdf.TIME_MARKING" xml:space="preserve">
-    <value>TIME MARKING</value>
-  </data>
   <data name="Pdf.TOP_EDGE" xml:space="preserve">
     <value>Top Edge</value>
   </data>
@@ -1991,9 +1489,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pdf.TOTAL_COST" xml:space="preserve">
     <value>Total Cost</value>
-  </data>
-  <data name="Pdf.TOTAL_CUTTING_COST" xml:space="preserve">
-    <value>Total Cutting Cost</value>
   </data>
   <data name="Pdf.TOTAL_CUTTING_TIME" xml:space="preserve">
     <value>Total Cutting Time </value>
@@ -2013,26 +1508,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pdf.TOTAL_PIERCING_TIME" xml:space="preserve">
     <value>Total Piercing Time</value>
   </data>
-  <data name="Pdf.TOTAL_REUSABLE_WEIGHT" xml:space="preserve">
-    <value>Total Reusable Sheet Weight</value>
-  </data>
-  <data name="Pdf.TOTAL_SCRAP_WEIGHT" xml:space="preserve">
-    <value>Total Scrap Metal Weight</value>
-  </data>
   <data name="Pdf.TOTAL_SHEET_WEIGHT" xml:space="preserve">
     <value>Total Sheet Weight</value>
   </data>
   <data name="Pdf.TOTAL_USED_SHEET" xml:space="preserve">
     <value>Total Number Of Used Sheets</value>
-  </data>
-  <data name="Pdf.TOTAL_WASTE_WEIGHT" xml:space="preserve">
-    <value>Total Waste Weight</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_PARTS" xml:space="preserve">
-    <value>TOTAL WEIGHT PARTS</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_WASTE" xml:space="preserve">
-    <value>TOTAL WEIGHT WASTE</value>
   </data>
   <data name="Pdf.Top_Bevel_Angle" xml:space="preserve">
     <value>Top Angle</value>
@@ -2042,12 +1522,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pdf.Total_Cut_List" xml:space="preserve">
     <value>Total Part Cut List</value>
-  </data>
-  <data name="Pdf.USED_LENGTH" xml:space="preserve">
-    <value>Used Length</value>
-  </data>
-  <data name="Pdf.USED_WIDTH" xml:space="preserve">
-    <value>Used Width</value>
   </data>
   <data name="Pipe.2DDevelopment" xml:space="preserve">
     <value>2D development</value>
@@ -2156,9 +1630,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>Branch length must extend beyond the cut</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>B wall thickness</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Count</value>
@@ -2325,9 +1796,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>K2 must be nonnegative.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Offset (mm)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Extension (mm)</value>
   </data>
@@ -2369,9 +1837,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Length (mm)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>Length {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Length</value>
@@ -2544,9 +2009,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · Branch 2 angle (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Axial angle (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Wall</value>
   </data>
@@ -2574,203 +2036,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="PleaseWait.$this.Text" xml:space="preserve">
     <value>Please Wait...</value>
   </data>
-  <data name="Print.AbortButtonCaption" xml:space="preserve">
-    <value>Abort</value>
-  </data>
-  <data name="Print.AbortingMessage" xml:space="preserve">
-    <value>Aborting. Please wait...</value>
-  </data>
-  <data name="Print.ActiveSlideToolTip" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Print.AddPTTooltip" xml:space="preserve">
-    <value>Add Payment Transaction</value>
-  </data>
-  <data name="Print.AddSlideButtonCaption" xml:space="preserve">
-    <value>Add Slide</value>
-  </data>
-  <data name="Print.AddSlideToolTip" xml:space="preserve">
-    <value>Add Slide</value>
-  </data>
-  <data name="Print.AlignBottomToolTip" xml:space="preserve">
-    <value>Align Bottom</value>
-  </data>
-  <data name="Print.AlignCenterTextPropertiesToolTip" xml:space="preserve">
-    <value>Align Center</value>
-  </data>
-  <data name="Print.AlignCenterToolTip" xml:space="preserve">
-    <value>Align Center</value>
-  </data>
-  <data name="Print.AlignLeftNodePlacerToolTip" xml:space="preserve">
-    <value>Align Left</value>
-  </data>
-  <data name="Print.AlignLeftTextPropertiesToolTip" xml:space="preserve">
-    <value>Align Left</value>
-  </data>
-  <data name="Print.AlignLeftToolTip" xml:space="preserve">
-    <value>Align Left</value>
-  </data>
-  <data name="Print.AlignMiddleToolTip" xml:space="preserve">
-    <value>Align Middle</value>
-  </data>
-  <data name="Print.AlignResizeToolTip" xml:space="preserve">
-    <value>Align/Resize Properties</value>
-  </data>
-  <data name="Print.AlignRightTextPropertiesToolTip" xml:space="preserve">
-    <value>Align Right</value>
-  </data>
-  <data name="Print.AlignRightToolTip" xml:space="preserve">
-    <value>Align Right</value>
-  </data>
-  <data name="Print.AlignTopToolTip" xml:space="preserve">
-    <value>Align Top</value>
-  </data>
-  <data name="Print.AntiAvoidanceDescription" xml:space="preserve">
-    <value>Find a summary of key anti-avoidance information of each country</value>
-  </data>
-  <data name="Print.AntiAvoidanceHeader" xml:space="preserve">
-    <value>Anti-Avoidance</value>
-  </data>
-  <data name="Print.AntiAvoidancePrintSelectionHeader" xml:space="preserve">
-    <value>Select what you want to print</value>
-  </data>
-  <data name="Print.ApplyButtonCaption" xml:space="preserve">
-    <value>Apply</value>
-  </data>
-  <data name="Print.ApplyToAllCheckBoxCaption" xml:space="preserve">
-    <value>Apply to all entities</value>
-  </data>
-  <data name="Print.ApplyToCurrentItems" xml:space="preserve">
-    <value>Apply to current items</value>
-  </data>
-  <data name="Print.ArcToolTip" xml:space="preserve">
-    <value>Arc</value>
-  </data>
-  <data name="Print.ArrowHeadBothFillToolTip" xml:space="preserve">
-    <value>Both Filled</value>
-  </data>
-  <data name="Print.ArrowHeadBothToolTip" xml:space="preserve">
-    <value>Both</value>
-  </data>
-  <data name="Print.ArrowHeadLeftFillToolTip" xml:space="preserve">
-    <value>Left Filled</value>
-  </data>
-  <data name="Print.ArrowHeadLeftToolTip" xml:space="preserve">
-    <value>Left</value>
-  </data>
-  <data name="Print.ArrowHeadNoneToolTip" xml:space="preserve">
-    <value>None</value>
-  </data>
-  <data name="Print.ArrowHeadRightFillToolTip" xml:space="preserve">
-    <value>Right Filled</value>
-  </data>
-  <data name="Print.ArrowHeadRightToolTip" xml:space="preserve">
-    <value>Right</value>
-  </data>
-  <data name="Print.ArrowLineToolTip" xml:space="preserve">
-    <value>Arrow</value>
-  </data>
-  <data name="Print.ArrowToolTip" xml:space="preserve">
-    <value>Arrow</value>
-  </data>
-  <data name="Print.AutoArrangeToolTip" xml:space="preserve">
-    <value>Auto Arrange On/Off</value>
-  </data>
-  <data name="Print.BalloonTreeArcLayoutToolTip" xml:space="preserve">
-    <value>Balloon Tree Arc Layout</value>
-  </data>
-  <data name="Print.BalloonTreeLayoutToolTip" xml:space="preserve">
-    <value>Balloon Tree Layout</value>
-  </data>
-  <data name="Print.BoldToolTip" xml:space="preserve">
-    <value>Bold</value>
-  </data>
-  <data name="Print.BorderColorToolTip" xml:space="preserve">
-    <value>Border Color</value>
-  </data>
-  <data name="Print.BranchMastHaveAParent" xml:space="preserve">
-    <value>Branch must have a parent</value>
-  </data>
-  <data name="Print.BranchToolTip" xml:space="preserve">
-    <value>Branch or Individual</value>
-  </data>
-  <data name="Print.BulletsTextPropertiesToolTip" xml:space="preserve">
-    <value>Bullets</value>
-  </data>
-  <data name="Print.CSBookDefaultFileName" xml:space="preserve">
-    <value>Corporate Structure Book</value>
-  </data>
-  <data name="Print.CSBookDefaultPageTitle" xml:space="preserve">
-    <value>CORPORATE STRUCTURE BOOK</value>
-  </data>
-  <data name="Print.CSBookFilterStartString" xml:space="preserve">
-    <value>Generated CS Book</value>
-  </data>
-  <data name="Print.CSBookOpenSaveDialogTitle" xml:space="preserve">
-    <value>Create CS Book</value>
-  </data>
-  <data name="Print.CTBMastHaveAParent" xml:space="preserve">
-    <value>CTB must have a parent</value>
-  </data>
-  <data name="Print.CTBToolTip" xml:space="preserve">
-    <value>CTB</value>
-  </data>
-  <data name="Print.CalendarMonthViewEditorTitle" xml:space="preserve">
-    <value>Calendar Item</value>
-  </data>
   <data name="Print.Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Print.CancelButtonCaption" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Print.CenterNodePlacerToolTip" xml:space="preserve">
-    <value>Center</value>
-  </data>
-  <data name="Print.ChangeButtonCaption" xml:space="preserve">
-    <value>Change</value>
-  </data>
-  <data name="Print.ChangeSlideButtonCaption" xml:space="preserve">
-    <value>Change Slide</value>
-  </data>
-  <data name="Print.ChangeSlideComboTitle" xml:space="preserve">
-    <value>Change Slide</value>
-  </data>
-  <data name="Print.ChartControlToolTip" xml:space="preserve">
-    <value>Chart Options</value>
-  </data>
-  <data name="Print.ChooseAnEntityCaption" xml:space="preserve">
-    <value>Choose an entity</value>
-  </data>
-  <data name="Print.CollapseError" xml:space="preserve">
-    <value>Collapse operation is not successful due to circular ownership</value>
-  </data>
-  <data name="Print.CollapseErrorTitle" xml:space="preserve">
-    <value>Error in Collapse</value>
-  </data>
-  <data name="Print.CollapseToolTip" xml:space="preserve">
-    <value>Collapse</value>
-  </data>
-  <data name="Print.ColorPickerToolTip" xml:space="preserve">
-    <value>Color Picker</value>
-  </data>
-  <data name="Print.ColorPropertiesToolTip" xml:space="preserve">
-    <value>Color Properties</value>
-  </data>
-  <data name="Print.CompactTreeArcLayoutToolTip" xml:space="preserve">
-    <value>Compact Tree Arc Layout</value>
-  </data>
-  <data name="Print.CompactTreeLayoutToolTip" xml:space="preserve">
-    <value>Compact Tree Layout</value>
-  </data>
-  <data name="Print.CompareReportToolTip" xml:space="preserve">
-    <value>Create report comparing multiple slides.</value>
-  </data>
-  <data name="Print.CompareSlideToolTip" xml:space="preserve">
-    <value>Compare Slides</value>
-  </data>
-  <data name="Print.ConfigureEntityLabelToolTip" xml:space="preserve">
-    <value>Configure Entity Label</value>
   </data>
   <data name="Print.ConfirmDelete" xml:space="preserve">
     <value>Are you sure you want to delete?</value>
@@ -2778,647 +2045,20 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Print.CopyToolTip" xml:space="preserve">
     <value>Copy</value>
   </data>
-  <data name="Print.CorpRatePrintHeader" xml:space="preserve">
-    <value>Corporate Tax Rate</value>
-  </data>
-  <data name="Print.CorporateTaxHeader" xml:space="preserve">
-    <value>Corporate tax rate: </value>
-  </data>
-  <data name="Print.CorporateTaxNonSupportedMessage" xml:space="preserve">
-    <value>TME does not maintain income tax rates for individuals and unincorporated entities (a default rate equal to the rate that applies to corporations is assumed) and certain foreign countries (a default rate of 0% is assumed). Click here to edit this rate.</value>
-  </data>
-  <data name="Print.CorporateTaxSubHeader" xml:space="preserve">
-    <value>Click the Find Corporate Rates button and choose entities to view their rates.</value>
-  </data>
-  <data name="Print.CorporationToolTip" xml:space="preserve">
-    <value>Corporation</value>
-  </data>
-  <data name="Print.CrossBorderTaxHeader" xml:space="preserve">
-    <value>Withholding tax rate: </value>
-  </data>
-  <data name="Print.CrossBorderTaxInputPanelText" xml:space="preserve">
-    <value>Choose The paying entity, one or more receiving countries, a payment stream, then click on the search button.</value>
-  </data>
-  <data name="Print.CrossBorderTaxNonSuportedToolTip" xml:space="preserve">
-    <value>TME does not maintain withholding tax rates for transactions between domestic entities (a default rate of 0% is assumed), individuals and unincorporated entities (a default rate equal to the rate that applies to corporations is assumed) and certain foreign countries (a default rate of 0% is assumed). Click here to edit this rate.</value>
-  </data>
-  <data name="Print.CrossBorderTaxSubHeader" xml:space="preserve">
-    <value>Click Find Withholding Rates button to choose paying entity, one or more receiving entity(ies) and payment stream for the withholding rates.</value>
-  </data>
-  <data name="Print.CurrentLayoutToolTip" xml:space="preserve">
-    <value>Apply layout style for entire chart.</value>
-  </data>
-  <data name="Print.CurrentNodePlacerToolTip" xml:space="preserve">
-    <value>Apply layout style for children of selected parent.</value>
-  </data>
-  <data name="Print.CustomColumnEmptyMessage" xml:space="preserve">
-    <value>Column name cannot be empty</value>
-  </data>
-  <data name="Print.CustomColumnExistingMessage" xml:space="preserve">
-    <value>Same column name already exists</value>
-  </data>
-  <data name="Print.CustomColumnWindowText" xml:space="preserve">
-    <value>Please select or type your custom column name</value>
-  </data>
-  <data name="Print.CustomColumnWindowTextForTaskAndRepository" xml:space="preserve">
-    <value>Please type your custom column name</value>
-  </data>
   <data name="Print.CutToolTip" xml:space="preserve">
     <value>Cut</value>
-  </data>
-  <data name="Print.DataSurveyCancelSurveyButtonText" xml:space="preserve">
-    <value>Cancel Survey</value>
-  </data>
-  <data name="Print.DataSurveyContextMenuDeselectAllCells" xml:space="preserve">
-    <value>Deselect</value>
-  </data>
-  <data name="Print.DataSurveyContextMenuSelectAllCells" xml:space="preserve">
-    <value>Select the entire sheet</value>
-  </data>
-  <data name="Print.DataSurveyContextMenuSelectCells" xml:space="preserve">
-    <value>Select</value>
-  </data>
-  <data name="Print.DataSurveyContinueSurveyButtonText" xml:space="preserve">
-    <value>Continue Survey</value>
-  </data>
-  <data name="Print.DataSurveyMaxRowColumnExcededMessage" xml:space="preserve">
-    <value>Some of your selection is outside the valid range for the TME survey. TME supports $A$1:$Z$200.</value>
-  </data>
-  <data name="Print.DeleteToolTip" xml:space="preserve">
-    <value>Delete</value>
-  </data>
-  <data name="Print.DesignerPreferenceTextStyleComment" xml:space="preserve">
-    <value>Text properties cannot be altered here</value>
-  </data>
-  <data name="Print.DesignerPreferenceToolTip" xml:space="preserve">
-    <value>Edit Designer Preferences</value>
-  </data>
-  <data name="Print.DisregardedMastHaveAParent" xml:space="preserve">
-    <value>Disregarded must have a parent</value>
-  </data>
-  <data name="Print.DisregardedToolTip" xml:space="preserve">
-    <value>Disregarded</value>
   </data>
   <data name="Print.Done" xml:space="preserve">
     <value>Done</value>
   </data>
-  <data name="Print.DoneButtonCaption" xml:space="preserve">
-    <value>Done</value>
-  </data>
-  <data name="Print.DoubleAlignLeftNodePlacerToolTip" xml:space="preserve">
-    <value>Double Align Left</value>
-  </data>
-  <data name="Print.DoubleSideNodePlacerToolTip" xml:space="preserve">
-    <value>Double Side</value>
-  </data>
-  <data name="Print.EllipseToolTip" xml:space="preserve">
-    <value>Ellipse</value>
-  </data>
-  <data name="Print.EntityLabelConfiguratorDescription" xml:space="preserve">
-    <value>Use the space below to set what shows up in the entity boxes. Add data elements that automatically fill up for that entity by clicking "Insert Entity Data" (these connected fields are highlighted in yellow), or put in your own. By editing the fields below you can also arrange the way the data is shown along with its formatting. </value>
-  </data>
-  <data name="Print.EntityLabelMode" xml:space="preserve">
-    <value>Show minimum information in the entity box to speed up the charting</value>
-  </data>
-  <data name="Print.EntityNameErrorToolTip" xml:space="preserve">
-    <value>Name of an entity cannot be empty</value>
-  </data>
-  <data name="Print.EntityShortNameErrorToolTip" xml:space="preserve">
-    <value>Short name of an entity cannot be empty</value>
-  </data>
-  <data name="Print.ErrorTitle" xml:space="preserve">
-    <value>Error</value>
-  </data>
-  <data name="Print.ErrorToolTipTitle" xml:space="preserve">
-    <value>Validation Required</value>
-  </data>
-  <data name="Print.ExceptionHeaderText" xml:space="preserve">
-    <value>Sorry, TME has encountered an error.</value>
-  </data>
-  <data name="Print.ExceptionLabel1Text1" xml:space="preserve">
-    <value>View technical data</value>
-  </data>
-  <data name="Print.ExceptionLabel1Text2" xml:space="preserve">
-    <value>Hide technical data</value>
-  </data>
-  <data name="Print.ExceptionLabel2Text1" xml:space="preserve">
-    <value>sent if you wish to report this problem</value>
-  </data>
-  <data name="Print.ExceptionLabel2Text2" xml:space="preserve">
-    <value>Sent</value>
-  </data>
-  <data name="Print.ExceptionSendButtonTextCompact" xml:space="preserve">
-    <value>Send feedback</value>
-  </data>
-  <data name="Print.ExceptionSendButtonTextNormal" xml:space="preserve">
-    <value>Report this problem</value>
-  </data>
-  <data name="Print.ExceptionTitleText" xml:space="preserve">
-    <value>There was an error in TME, please help us fix it by reporting this to us.</value>
-  </data>
-  <data name="Print.ExpandToolTip" xml:space="preserve">
-    <value>Expand</value>
-  </data>
-  <data name="Print.ExportButtonCaption" xml:space="preserve">
-    <value>Export</value>
-  </data>
-  <data name="Print.ExportCommonWaitMsg" xml:space="preserve">
-    <value>Exporting spreadsheet please wait...</value>
-  </data>
-  <data name="Print.ExportDocButtonCaption" xml:space="preserve">
-    <value>Export to Doc</value>
-  </data>
-  <data name="Print.ExportJustCurrenteSlide" xml:space="preserve">
-    <value>Export just current slide</value>
-  </data>
-  <data name="Print.ExportPdfButtonCaption" xml:space="preserve">
-    <value>Export to PDF</value>
-  </data>
-  <data name="Print.ExportTitleCaption" xml:space="preserve">
-    <value>Export</value>
-  </data>
-  <data name="Print.ExportTo2003" xml:space="preserve">
-    <value>Office 2003</value>
-  </data>
-  <data name="Print.ExportTo2007" xml:space="preserve">
-    <value>Office 2007</value>
-  </data>
-  <data name="Print.ExportToExcelCommonDialogTitle" xml:space="preserve">
-    <value>Export to Excel</value>
-  </data>
-  <data name="Print.FileOpeningFailedMessage" xml:space="preserve">
-    <value>The file does not exist, or has been deleted</value>
-  </data>
-  <data name="Print.FillColorToolTip" xml:space="preserve">
-    <value>Fill Color</value>
-  </data>
-  <data name="Print.FitEntitySizeLabel" xml:space="preserve">
-    <value>Fit Entity Size</value>
-  </data>
-  <data name="Print.FitEntitySizeTooltip" xml:space="preserve">
-    <value>Fit Entity Size</value>
-  </data>
-  <data name="Print.FontSizeTextPropertiesToolTip" xml:space="preserve">
-    <value>Font Size</value>
-  </data>
-  <data name="Print.FontStyleTextPropertiesToolTip" xml:space="preserve">
-    <value>Select Font</value>
-  </data>
-  <data name="Print.FullscreenModeOffTooltip" xml:space="preserve">
-    <value>Full-screen Off</value>
-  </data>
-  <data name="Print.FullscreenModeOnTooltip" xml:space="preserve">
-    <value>Full-screen</value>
-  </data>
-  <data name="Print.GeneratingPrintPreviewStatusMessage" xml:space="preserve">
-    <value>Generating Print Preview</value>
-  </data>
-  <data name="Print.GetStartedButtonContent" xml:space="preserve">
-    <value>GET STARTED</value>
-  </data>
-  <data name="Print.HiddenTransactionTitle" xml:space="preserve">
-    <value>Hidden Transaction(s)</value>
-  </data>
-  <data name="Print.HierarchicalArcLayoutToolTip" xml:space="preserve">
-    <value>Hierarchical Arc Layout</value>
-  </data>
-  <data name="Print.HierarchicalLayoutToolTip" xml:space="preserve">
-    <value>Hierarchical Layout</value>
-  </data>
-  <data name="Print.HomeAdvanceCalculatorHeader" xml:space="preserve">
-    <value>WW Tax Calculator and Optimizer</value>
-  </data>
-  <data name="Print.HomeAdvanceCalculatorText" xml:space="preserve">
-    <value>Calculate worldwide tax for current and future years and analyze repatriation and tax minimization strategies.</value>
-  </data>
-  <data name="Print.HomeCollaborationHeader" xml:space="preserve">
-    <value>Collaboration</value>
-  </data>
-  <data name="Print.HomeCollaborationText" xml:space="preserve">
-    <value>Organize and store documents online, automatically collect data from around the world and keep track of tax returns and other due dates. </value>
-  </data>
-  <data name="Print.HomeEntityChart" xml:space="preserve">
-    <value>Entity Chart</value>
-  </data>
-  <data name="Print.HomeEntityChartPara" xml:space="preserve">
-    <value>Visually build and maintain your entity chart. Create reports and presentations.</value>
-  </data>
-  <data name="Print.HomeResearchandComplianceHeader" xml:space="preserve">
-    <value>Research and Compliance</value>
-  </data>
-  <data name="Print.HomeWelComeHeader" xml:space="preserve">
-    <value>Welcome to Tax Management Expert</value>
-  </data>
-  <data name="Print.HomeWelComePara" xml:space="preserve">
-    <value>Tax Management Expert (TME) is your one-stop shop for all your tax management needs. Please visit www.orbitax.com for information about other international tax products and services by Orbitax.</value>
-  </data>
-  <data name="Print.HorVertTreeArcLayoutToolTip" xml:space="preserve">
-    <value>HV Tree Arc Layout</value>
-  </data>
-  <data name="Print.HorVertTreeLayoutToolTip" xml:space="preserve">
-    <value>HV Tree Layout</value>
-  </data>
-  <data name="Print.IgnoreButtonCaption" xml:space="preserve">
-    <value>Ignore</value>
-  </data>
-  <data name="Print.ImportButtonCaption" xml:space="preserve">
-    <value>Import</value>
-  </data>
-  <data name="Print.ImportEntityChartIntoCalculatorConfirmationMessage" xml:space="preserve">
-    <value>The scenario hasn't been created with the current slide. Do you still want to import entities from current slide?</value>
-  </data>
-  <data name="Print.ImportTransactionsIntoCalculatorConfirmationMessage" xml:space="preserve">
-    <value>The scenario hasn't been created with the current slide. Do you still want to import transactions from current slide?</value>
-  </data>
-  <data name="Print.InActiveSlideToolTip" xml:space="preserve">
-    <value>Double click to see the slide contents</value>
-  </data>
-  <data name="Print.InsertKeywordButtonToolTip" xml:space="preserve">
-    <value>Insert Keyword</value>
-  </data>
-  <data name="Print.InternetErrorDetail" xml:space="preserve">
-    <value>You are not connected to internet. Please connect to internet and try again.</value>
-  </data>
-  <data name="Print.InternetErrorHeader" xml:space="preserve">
-    <value>Failed to connect to server</value>
-  </data>
-  <data name="Print.InternetErrorTitle" xml:space="preserve">
-    <value>Internet connection problem</value>
-  </data>
-  <data name="Print.InvalidBranchChild" xml:space="preserve">
-    <value>Branch cannot have any child</value>
-  </data>
-  <data name="Print.InvalidBranchParent" xml:space="preserve">
-    <value>Branch can have only one parent</value>
-  </data>
-  <data name="Print.InvalidDisregardedParent" xml:space="preserve">
-    <value>Disregarded can have only one parent</value>
-  </data>
-  <data name="Print.InvalidEmailAddressForAssignment" xml:space="preserve">
-    <value>Please provide valid email to assign. Each Email addreses must be valid and less than 255 characters</value>
-  </data>
-  <data name="Print.InvalidEmailAddressOrCellsForAssignmen" xml:space="preserve">
-    <value>Please provide valid email to assign. Each Email addreses must be valid and less than 255 characters. Also Please select Excel cells.</value>
-  </data>
-  <data name="Print.InvalidEmainAddressErrorToolTip" xml:space="preserve">
-    <value>Email address is not valid</value>
-  </data>
-  <data name="Print.InvalidLiquidatePercentage" xml:space="preserve">
-    <value>Receiving percentage not 100%</value>
-  </data>
-  <data name="Print.InvalidOwnershipForDeletingEntity" xml:space="preserve">
-    <value>Deleting entity cannot be a parent or child of any entity</value>
-  </data>
-  <data name="Print.InvalidPartnership" xml:space="preserve">
-    <value>Partnership must have minimum two parents</value>
-  </data>
-  <data name="Print.InvalidRCTB" xml:space="preserve">
-    <value>RCTB must have minimum two parents</value>
-  </data>
-  <data name="Print.InvalidThirdpartyOwnership" xml:space="preserve">
-    <value>Third-party entity cannot own 100%</value>
-  </data>
-  <data name="Print.ItalicToolTip" xml:space="preserve">
-    <value>Italic</value>
-  </data>
-  <data name="Print.LayoutAllSlideMessage" xml:space="preserve">
-    <value>Layouting all slides to {0}</value>
-  </data>
-  <data name="Print.LayoutAllSlideProgressTitle" xml:space="preserve">
-    <value>Layout Slides</value>
-  </data>
-  <data name="Print.LegendToolTip" xml:space="preserve">
-    <value>Legend</value>
-  </data>
-  <data name="Print.LinePatternDashDotDot" xml:space="preserve">
-    <value>Dot Dot Dash</value>
-  </data>
-  <data name="Print.LinePatternDashDotDotDot" xml:space="preserve">
-    <value>Dot Dash Dash</value>
-  </data>
-  <data name="Print.LinePatternDashDotToolTip" xml:space="preserve">
-    <value>Dot Dash</value>
-  </data>
-  <data name="Print.LinePatternDashedToolTip" xml:space="preserve">
-    <value>Dashed</value>
-  </data>
-  <data name="Print.LinePatternDottedToolTip" xml:space="preserve">
-    <value>Dotted</value>
-  </data>
-  <data name="Print.LinePatternSolidToolTip" xml:space="preserve">
-    <value>Solid</value>
-  </data>
-  <data name="Print.LinePropertiesToolTip" xml:space="preserve">
-    <value>Line Properties</value>
-  </data>
-  <data name="Print.LineToolTip" xml:space="preserve">
-    <value>Line</value>
-  </data>
-  <data name="Print.LineWidth1ToolTip" xml:space="preserve">
-    <value>Width 1</value>
-  </data>
-  <data name="Print.LineWidth2ToolTip" xml:space="preserve">
-    <value>Width 2</value>
-  </data>
-  <data name="Print.LineWidth3ToolTip" xml:space="preserve">
-    <value>Width 3</value>
-  </data>
-  <data name="Print.LineWidth4ToolTip" xml:space="preserve">
-    <value>Width 4</value>
-  </data>
-  <data name="Print.LineWidth5ToolTip" xml:space="preserve">
-    <value>Width 5</value>
-  </data>
-  <data name="Print.LineWidth6ToolTip" xml:space="preserve">
-    <value>Width 6</value>
-  </data>
-  <data name="Print.MagnifyToolTip" xml:space="preserve">
-    <value>Magnifier</value>
-  </data>
-  <data name="Print.MakeSameHeightToolTip" xml:space="preserve">
-    <value>Make Same Height</value>
-  </data>
-  <data name="Print.MakeSameSizeBothToolTip" xml:space="preserve">
-    <value>Make Same Height-Width</value>
-  </data>
-  <data name="Print.MakeSameSizeToolTip" xml:space="preserve">
-    <value>Make Same Size</value>
-  </data>
-  <data name="Print.MakeSameWidthToolTip" xml:space="preserve">
-    <value>Make Same Width</value>
-  </data>
-  <data name="Print.NavigationToolTip" xml:space="preserve">
-    <value>Navigation</value>
-  </data>
-  <data name="Print.NegativePercentageError" xml:space="preserve">
-    <value>Percentage cannot be negative</value>
-  </data>
-  <data name="Print.NewEntityMustHaveAParent" xml:space="preserve">
-    <value>New entity must have a parent</value>
-  </data>
-  <data name="Print.NoButtonCaption" xml:space="preserve">
-    <value>No</value>
-  </data>
-  <data name="Print.NonSuportedCountryToolTip" xml:space="preserve">
-    <value>This country's tax rates are not currently maintained in the TME database</value>
-  </data>
-  <data name="Print.NoteToolTip" xml:space="preserve">
-    <value>Note</value>
-  </data>
-  <data name="Print.OkButtonCaption" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Print.OnlineRepositoryLinkTooltipPrefix" xml:space="preserve">
-    <value>&lt;Online Share&gt; </value>
-  </data>
-  <data name="Print.OpenButtonCaption" xml:space="preserve">
-    <value>Open</value>
-  </data>
-  <data name="Print.OrCaption" xml:space="preserve">
-    <value>or</value>
-  </data>
-  <data name="Print.OrthogonalArcLayoutToolTip" xml:space="preserve">
-    <value>Orthogonal Arc Layout</value>
-  </data>
-  <data name="Print.OrthogonalLayoutToolTip" xml:space="preserve">
-    <value>Orthogonal Layout</value>
-  </data>
-  <data name="Print.OverflowPercentageError" xml:space="preserve">
-    <value>Percentage cannot be greater than 100</value>
-  </data>
-  <data name="Print.OwnershipPercentageGeaterThan100" xml:space="preserve">
-    <value>The total holding percentage cannot be greater than 100</value>
-  </data>
-  <data name="Print.OwnershipPercentageLessThan100" xml:space="preserve">
-    <value>The total holding percentage cannot be less than 100</value>
-  </data>
-  <data name="Print.OwnershipToolTip" xml:space="preserve">
-    <value>{0} owns {1}% of {2}</value>
-  </data>
-  <data name="Print.PTToolTip" xml:space="preserve">
-    <value>{0}: {1}, WHT: {2}</value>
-  </data>
-  <data name="Print.PartnershipToolTip" xml:space="preserve">
-    <value>Partnership or Trust</value>
-  </data>
   <data name="Print.PasteToolTip" xml:space="preserve">
     <value>Paste</value>
-  </data>
-  <data name="Print.PenToolTip" xml:space="preserve">
-    <value>Pen</value>
-  </data>
-  <data name="Print.PolygonToolTip" xml:space="preserve">
-    <value>Polygon</value>
-  </data>
-  <data name="Print.PrintButtonCaption" xml:space="preserve">
-    <value>Print</value>
-  </data>
-  <data name="Print.PrintFooterText" xml:space="preserve">
-    <value>Report produced by Tax Management Expert (TME). www.orbitax.com</value>
-  </data>
-  <data name="Print.PrintSelectionDialogTitle" xml:space="preserve">
-    <value>Print</value>
-  </data>
-  <data name="Print.PrinterErrorToolTip" xml:space="preserve">
-    <value>The Selected Printer Is In Error</value>
-  </data>
-  <data name="Print.ProtectedCellEditError" xml:space="preserve">
-    <value>The cell is not editable.</value>
-  </data>
-  <data name="Print.RCTBToolTip" xml:space="preserve">
-    <value>RCTB</value>
-  </data>
-  <data name="Print.RectangleToolTip" xml:space="preserve">
-    <value>Rectangle</value>
-  </data>
-  <data name="Print.RefreshCalculatorScenerioConfirmationMessage" xml:space="preserve">
-    <value>The scenario hasn't been created with the current slide. Do you want to refresh with current slide?</value>
-  </data>
-  <data name="Print.RemoveSlideToolTip" xml:space="preserve">
-    <value>Remove Slide</value>
-  </data>
-  <data name="Print.RepositoryHeader" xml:space="preserve">
-    <value>Repository</value>
-  </data>
-  <data name="Print.RepositoryPrintHeader" xml:space="preserve">
-    <value>Repository</value>
-  </data>
-  <data name="Print.RepositorySubHeader" xml:space="preserve">
-    <value>Create, delete and modify your attachments.</value>
-  </data>
-  <data name="Print.ReservedComunNameErrorMessage" xml:space="preserve">
-    <value>Column name is reserved</value>
-  </data>
-  <data name="Print.ResizeDecreaseSizeToolTip" xml:space="preserve">
-    <value>Decrease Size</value>
-  </data>
-  <data name="Print.ResizeExportedChartToFitSlide" xml:space="preserve">
-    <value>Resize chart to fit slide</value>
-  </data>
-  <data name="Print.ResizeIncreaseSizeToolTip" xml:space="preserve">
-    <value>Increase Size</value>
-  </data>
-  <data name="Print.RetryButtonCaption" xml:space="preserve">
-    <value>Retry</value>
-  </data>
-  <data name="Print.RuleDetailsPrintRadioText" xml:space="preserve">
-    <value>Rule details</value>
-  </data>
-  <data name="Print.RuleSummaryPrintRadioText" xml:space="preserve">
-    <value>Rule summaries</value>
-  </data>
-  <data name="Print.SSTPrintHeader" xml:space="preserve">
-    <value>Entity Data</value>
-  </data>
-  <data name="Print.SaveButtonCaption" xml:space="preserve">
-    <value>Save</value>
-  </data>
-  <data name="Print.SaveConfirmHeader" xml:space="preserve">
-    <value>Save project</value>
-  </data>
-  <data name="Print.SaveConfirmMessage" xml:space="preserve">
-    <value>You have unsaved data, do you want to save project?</value>
-  </data>
-  <data name="Print.SaveSurveyAsTemplateMessage" xml:space="preserve">
-    <value>Survey has saved as template.</value>
-  </data>
-  <data name="Print.SearchNextToolTip" xml:space="preserve">
-    <value>Search Next</value>
-  </data>
-  <data name="Print.SearchNoMatch" xml:space="preserve">
-    <value>No match</value>
-  </data>
-  <data name="Print.SearchOptionCollapsedButtonCaption" xml:space="preserve">
-    <value>Show search option</value>
-  </data>
-  <data name="Print.SearchOptionExpandedButtonCaption" xml:space="preserve">
-    <value>Hide search option</value>
-  </data>
-  <data name="Print.SearchOptionExpanderHeader" xml:space="preserve">
-    <value>Search option</value>
-  </data>
-  <data name="Print.SearchPreviousToolTip" xml:space="preserve">
-    <value>Search Previous</value>
-  </data>
-  <data name="Print.SearchResultCollapsedButtonCaption" xml:space="preserve">
-    <value>Show search result</value>
-  </data>
-  <data name="Print.SearchResultExpandedButtonCaption" xml:space="preserve">
-    <value>Hide search result</value>
-  </data>
-  <data name="Print.SearchResultHeader" xml:space="preserve">
-    <value>Search result</value>
-  </data>
-  <data name="Print.SearchToolTip" xml:space="preserve">
-    <value>Search</value>
   </data>
   <data name="Print.SelectAllToolTip" xml:space="preserve">
     <value>Select All</value>
   </data>
-  <data name="Print.SelectLayoutToolTip" xml:space="preserve">
-    <value>Select layout style for entire chart.</value>
-  </data>
-  <data name="Print.SelectNodePlacerToolTip" xml:space="preserve">
-    <value>Select layout style for children of selected parent.</value>
-  </data>
-  <data name="Print.SetAsDefaultButtonCaption" xml:space="preserve">
-    <value>Set as default</value>
-  </data>
-  <data name="Print.SharepointServerNotFound" xml:space="preserve">
-    <value>Problem connecting to online share, TME will start without the collaboration feature now.</value>
-  </data>
-  <data name="Print.ShowHidePTToolTip" xml:space="preserve">
-    <value>Show/Hide Payment Transactions</value>
-  </data>
-  <data name="Print.ShowingTransactionTitle" xml:space="preserve">
-    <value>Showing Transaction(s)</value>
-  </data>
-  <data name="Print.SingleTopNodePlacerToolTip" xml:space="preserve">
-    <value>Single Top</value>
-  </data>
-  <data name="Print.SlideLabelToolTip" xml:space="preserve">
-    <value>Click here to edit slide title.</value>
-  </data>
-  <data name="Print.SlideSelectorHeading" xml:space="preserve">
-    <value>Change Slide for All Tabs</value>
-  </data>
-  <data name="Print.SmoothPolygonToolTip" xml:space="preserve">
-    <value>Smooth Polygon</value>
-  </data>
-  <data name="Print.SortSlidesToolTip" xml:space="preserve">
-    <value>Sort slides</value>
-  </data>
-  <data name="Print.SplitedNumberEditorAddItem" xml:space="preserve">
-    <value>+ Add Item</value>
-  </data>
-  <data name="Print.StaggerNodePlacerToolTip" xml:space="preserve">
-    <value>Stagger</value>
-  </data>
-  <data name="Print.SurveyDeleteConfirmMsg" xml:space="preserve">
-    <value>Survey record will be deleted. To delete associated files and folders please delete from repository.</value>
-  </data>
-  <data name="Print.SurveyEditorCloseConfirmMessage" xml:space="preserve">
-    <value>Are you sure you want to cancel the survey?</value>
-  </data>
-  <data name="Print.SurveyEditorCloseConfirmTitle" xml:space="preserve">
-    <value>Cancel Survey</value>
-  </data>
-  <data name="Print.SurveyTemplateDeleteConfirmMsg" xml:space="preserve">
-    <value>Survey Templete record will be deleted. To delete associated files and folders please delete from repository</value>
-  </data>
-  <data name="Print.TCInterCompanyPaymentLabel" xml:space="preserve">
-    <value>Assuming you can make an intercompany payment, select the payment stream and the receiving entity</value>
-  </data>
-  <data name="Print.TSSTLabelConfiguratorDescription" xml:space="preserve">
-    <value>Use the space below to set what shows up in the entity boxes. Add data elements that automatically fill up for that entity by clicking "Insert Entity Data" (these connected fields are highlighted in yellow), or put in your own. By editing the fields below you can also arrange the way the data is shown along with its formatting. </value>
-  </data>
-  <data name="Print.TaskExportWaitMsg" xml:space="preserve">
-    <value>Exporting spreadsheet please wait...</value>
-  </data>
-  <data name="Print.TaskHeader" xml:space="preserve">
-    <value>Task Manager</value>
-  </data>
-  <data name="Print.TaskManagerPrintHeader" xml:space="preserve">
-    <value>Task manager</value>
-  </data>
-  <data name="Print.TaskSubHeader" xml:space="preserve">
-    <value>Create, delete and modify your tasks.</value>
-  </data>
-  <data name="Print.TextPropertiesToolTip" xml:space="preserve">
-    <value>Text Properties</value>
-  </data>
-  <data name="Print.ThirdPartyCannotBeOwnedByOthers" xml:space="preserve">
-    <value>A third party cannot be owned by another entity</value>
-  </data>
-  <data name="Print.ThirdPartyToolTip" xml:space="preserve">
-    <value>Third Party</value>
-  </data>
   <data name="Print.Total" xml:space="preserve">
     <value>Total</value>
-  </data>
-  <data name="Print.TreeArcLayoutToolTip" xml:space="preserve">
-    <value>Tree Arc Layout</value>
-  </data>
-  <data name="Print.TreeLayoutToolTip" xml:space="preserve">
-    <value>Tree Layout</value>
-  </data>
-  <data name="Print.UnderlinedToolTip" xml:space="preserve">
-    <value>Underlined</value>
-  </data>
-  <data name="Print.WaitScreenMessage" xml:space="preserve">
-    <value>Please wait...</value>
-  </data>
-  <data name="Print.WithHoldingPrintHeader" xml:space="preserve">
-    <value>Withholding Tax Rate</value>
-  </data>
-  <data name="Print.WithHoldingRateDetailText" xml:space="preserve">
-    <value>Withholding tax rate details for {0} paying {1}</value>
-  </data>
-  <data name="Print.YesButtonCaption" xml:space="preserve">
-    <value>Yes</value>
-  </data>
-  <data name="Print.ZoomControlToolTip" xml:space="preserve">
-    <value>Zoom</value>
   </data>
   <data name="PrintPreview.Close" xml:space="preserve">
     <value>Close</value>
@@ -3555,41 +2195,17 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.Degree" xml:space="preserve">
     <value>Degree</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Delete Group</value>
-  </data>
-  <data name="Properties.DeleteGroup1" xml:space="preserve">
-    <value>Delete Group</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Diameter</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Direction</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>Distance to Chamfer in X Direction.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Distance to Chamfer in Y Direction.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>Distance to Step in X Direction.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Distance to Step in Y Direction.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Distance Between</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>Do Partial Offset</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>Enter bottom margin</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>Enter Chamfer Length in +XY.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>Enter left margin</value>
@@ -3603,26 +2219,14 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>Enter right margin</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Enter Rotation Angle.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Enter Sheet FileName.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Enter Sheet Size.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Enter Step Line Length.</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Enter the size of the ellipse.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>Enter top margin</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Edit Quantity</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>Ellipse</value>
@@ -3641,12 +2245,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Enter Text</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>Enter distance for first line.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>Enter distance for second line.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>Exclude</value>
@@ -3689,12 +2287,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Is Lead In</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Is Default Value</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Specify if this OffsetBy value should be used for all selected objects</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>Keep Original Shape</value>
@@ -3783,9 +2375,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Rotation</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>SaveAll Files</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Scale</value>
   </data>
@@ -3795,20 +2384,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Select Text Font Settings</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>Sheet Code</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>Sheet Name</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Slant</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>X-Axis</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Y-Axis</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Stock Management</value>
@@ -3879,9 +2456,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Text Height</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Text Size</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Text Style</value>
   </data>
@@ -3897,26 +2471,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Tolerance</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Specıfıes tolerance value to check for closed shape</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>Top</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Units</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>User Data</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Ungroup all the groups</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Ungroup selected Shape</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Ungroup selected group</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Width</value>
@@ -3929,9 +2488,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>XWhole</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>X-Axis</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-Radius of Ellipse</value>
@@ -3951,9 +2507,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Properties.YWhole" xml:space="preserve">
     <value>YWhole</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Y-Axis</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-Radius of Ellipse</value>
   </data>
@@ -3968,9 +2521,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Specify if it is inside or outside offset</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>Specify if it should do partial offset, in case full offset is failed</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Specify if it should keep original shape or replace with offsetted one</value>
@@ -4074,9 +2624,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>This image couldn’t be read.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Change rotation</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>Unable to open the simulation job.</value>
   </data>
@@ -4103,12 +2650,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>Circle</value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Click Detect error to see the errors/Click fix error to correct the drawing</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Click on an object to delete bevel.</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>Click the arrows to join any two sides</value>
@@ -4257,17 +2798,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Input tolerance value. Select REDUCE NODES box.</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Input tolerance value. Select APPLY box.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Input variables</value>
   </data>
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>Line</value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Select start point (Press F8 for orthogonal lines)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>Mirror</value>
@@ -4307,12 +2842,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>Press enter to end</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Click on an object to apply bevel. Press F9 to preview bevel</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Press 'i' to select a new object</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Press 'i' to start new pattern</value>
@@ -4536,12 +3065,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>There is error in loading DXF File</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>Job Name:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>Length</value>
   </data>
@@ -4572,9 +3095,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Quick Nesting</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>Saved Nesting</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Select Shapes</value>
   </data>
@@ -4586,9 +3106,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>Shape Name</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Spline is not supported</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>Width</value>
@@ -4607,9 +3124,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>Can not create shape</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Circle</value>
@@ -4677,9 +3191,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Standard Parts Gallery</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>Value cannot be null or zero</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Width</value>
   </data>
@@ -4724,9 +3235,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Y axis cutting direction</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Select cutting direction priority</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>Amperage</value>
@@ -4820,12 +3328,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>Intersection</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Please, make bridges as shown in the example. So the inner shapes doesn't fall out. Do you want to edit the shape?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>No</value>
@@ -5103,23 +3605,14 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Round Corner</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>RoundCorner Cut Setting Dialog</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>Select Loop Cutting Strategy</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Select Round Corner Cutting Strategy</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Triangular Corner</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Manual Commoncut Input Dialog</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Mirror First</value>
@@ -5135,12 +3628,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Rotation First</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Select Manual Commoncut Level</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Select Manual Commoncut Strategy</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Single Line</value>
@@ -5799,9 +4286,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Microjoint</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Details</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
@@ -5862,9 +4346,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Arc: 3 points</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>Are you sure you want to exit the program?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>Ascending</value>
   </data>
@@ -5879,9 +4360,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Auto Remnant</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Auto Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Auto ToolPath</value>
@@ -5981,9 +4459,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Circle</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Circle With InputDialog</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Clean ToolPath</value>
@@ -6102,9 +4577,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>Descending</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>Online Help</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Detect Error</value>
   </data>
@@ -6132,29 +4604,14 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>Edge</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>EDIT NESTING</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Edit Sheet Margin</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Edit Sheet Size</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>Elapsed Time</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Ellipse</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Ellipse With InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>End Selection</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>End Selection and redirect to %PRODUCT%</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -6171,9 +4628,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>EXPORT NESTING</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Export DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Export DXF</value>
   </data>
@@ -6185,12 +4639,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>ExportFileNumber</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Export File Setting</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>Export Formates</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Export PDF</value>
@@ -6212,9 +4660,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>Fit to Window</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Fly Cut</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>Cutting Path Strategy</value>
@@ -6246,9 +4691,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>Import DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>Import Dwg</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>ImportEssi</value>
   </data>
@@ -6258,9 +4700,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Invalid Sheet Margin</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>JOB</value>
   </data>
@@ -6269,9 +4708,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Join</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>LEAD TOOLS</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>LOOPS</value>
@@ -6294,9 +4730,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Cut Edge</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>Change Cutting Direction</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Delete</value>
   </data>
@@ -6305,9 +4738,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Dimension</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Exit</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Horizontal</value>
@@ -6342,9 +4772,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>Open</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>Polar</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Print</value>
   </data>
@@ -6353,9 +4780,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Rotate</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Rotate By Angle</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Save</value>
@@ -6405,17 +4829,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Line-arc</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Line With InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>Linear Dimension</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Machine</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Magnifier</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Make Group</value>
@@ -6440,9 +4858,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Manual Remnant</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Manual Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>Margin</value>
@@ -6483,14 +4898,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Mirror V</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Modify All Identical Parts</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>Modify Loop</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Modify Same Position Parts</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Modifying Tools</value>
@@ -6546,9 +4955,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>OpenShape</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Open Sheet Stockholding</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Options</value>
   </data>
@@ -6600,17 +5006,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Polygon</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Polygon With InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>Polyline</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Press enter to apply</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Print</value>
@@ -6630,14 +5030,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Rectangle</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Rectangle With InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Rectangular Common Cut</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Redefine sheet size</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>Redo</value>
@@ -6696,9 +5090,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Save Remnant</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Save Sheet Stockholding</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Scale</value>
   </data>
@@ -6716,9 +5107,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Selection Mode</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Send To Machine</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>Setting</value>
@@ -6747,17 +5135,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>Sheet Size</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Sheet Tools</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Sheet Width</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>Sheets</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Show/Hide</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>Show Ruler</value>
@@ -6770,9 +5152,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>Silver</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>Simulate MPG File</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Simulation</value>
@@ -6815,9 +5194,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
     <value>Text</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
-    <value>Text Cut</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
     <value>Text Mark</value>
@@ -7119,9 +5495,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Save As</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>You don't have permission to save in this location.</value>
   </data>
@@ -7173,9 +5546,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Close</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Control Simulation</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Cutting Speed:</value>
   </data>
@@ -7196,9 +5566,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Play</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Press Enter To Apply</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>Real</value>
@@ -7305,9 +5672,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Simulation</value>
   </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Simulation Speed:</value>
-  </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Smoothness:</value>
   </data>
@@ -7323,9 +5687,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.test.Password" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="Wpf.test.UserName" xml:space="preserve">
-    <value>User Name</value>
-  </data>
   <data name="Wpf.test.close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -7334,12 +5695,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.test.login" xml:space="preserve">
     <value>Login</value>
-  </data>
-  <data name="Wpf.test.successkey" xml:space="preserve">
-    <value>Authentication Successful</value>
-  </data>
-  <data name="Wpf.test.unsuccesskey" xml:space="preserve">
-    <value>Authentication Failed</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.AllShapesMarkingThenCut" xml:space="preserve">
     <value>All shapes marking then cut</value>
@@ -7485,12 +5840,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>Number of contours</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>Convert Arcs to Arcs?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>Process and merge existing arcs</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>Lines</value>
   </data>
@@ -7587,20 +5936,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>Minor Diameter</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Minor Radius</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>Create New Folder</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>Remove</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Graphics acceleration unavailable</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>Don’t show this again</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Close</value>
@@ -7728,9 +6065,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Add Symbol Between File Name and Numbers</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>Additional angles</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Admin Use Only</value>
   </data>
@@ -7748,9 +6082,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Apply</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Apply bevel on corner arcs and loops</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -7796,9 +6127,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Browse</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>CAM Distance</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Calculation settings</value>
@@ -7971,23 +6299,14 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>Increment angle</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>Inner Cutting Path Strategy</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>Inner Shape</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>Intersection</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Invalid Password!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>Invalid Remnant</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Kerf Width in the simulation</value>
@@ -8043,9 +6362,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>Amperage</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>Interpolation Angle can not be less than min interpolation angle</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Interpolation Angle Max</value>
   </data>
@@ -8057,9 +6373,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>Midpoint</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>Interpolation Angle can not be less than 1.2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Interpolation Angle Min</value>
@@ -8102,9 +6415,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>OpenShape</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>Outer Cutting Path Strategy</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>Outer Shape</value>
@@ -8186,18 +6496,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>Right Margin</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Rotation 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Rotation 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Rotation 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Rotation 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Rotation Angle</value>
@@ -8397,9 +6695,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>Use Lead Settings From Database</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>UseNoOfRotations</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Use Offset From Database</value>
   </data>
@@ -8490,14 +6785,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Actual Size</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>Used Size</value>
@@ -8739,9 +7028,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Pick location</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>Select Text Font Settings</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>Slant</value>
   </data>
@@ -8778,12 +7064,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Detect Error</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Error Value</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Error Value &lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Fix Error</value>
   </data>
@@ -8804,9 +7084,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Close</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Control Simulation</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Cutting Speed:</value>
@@ -8829,9 +7106,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Play</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Press Enter To Apply</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>Real</value>
   </data>
@@ -8846,9 +7120,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Simulation</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Simulation Speed:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Sound</value>

@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>Çizim alanı bulunamadı.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Kontur = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>Paralel çizgiler kesişmez.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>İmlecin konumu bir çeyreğe denk gelmiyor.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Çeyreğe göre nesneler</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>Kesim yönü değiştirilemedi.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Sac stoğu oluştur ve düzenle</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>Tür 2 (farkı son satıra ekle)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>Tür 1 (eşit aralıklı enterpolasyon)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>ESSI oluşturma türü</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Uçar kesim ayarları</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Geçersiz giriş veya çıkış</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>Parça saca sığmıyor</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>CAM şekil görüntüleyici</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Stok sacı</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>Takım yolu otomatik oluşturulamadı.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Daha büyük bir sac kullanın. Gereken sac boyutunu belirlemek için yerleştirmeye seçilen en büyük parçanın ölçülerine bakın.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Kullanılmış stok sacı</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Masaüstü</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>Grafik donan?m? g?r?n?m? ?izemedi.
-
-Ekran kart? s?r?c?s?n? g?ncelleyin veya grafik donan?m?n? kontrol edin.
-
-Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Geçersiz giriş metni</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*FARKLI*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>Kullanılamıyor</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>Tamam</value>
@@ -220,59 +186,8 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   <data name="Common.Properties" xml:space="preserve">
     <value>Özellikler</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Seçim hatası.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Çiz</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Pencere tanıtıcısını ondalık sayı olarak girin.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Verileri kilitle</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>En büyük D açısı</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>En büyük D açısı farkı</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>En büyük çizgi açısı</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>En büyük çizgi açısı farkı</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>En uzun çizgi</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>En küçük D açısı</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>En küçük D açısı farkı</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>En küçük çizgi açısı</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>En küçük çizgi açısı farkı</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>En kısa çizgi</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Boru D açısı testi</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Tamamlandı. Başarısız: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Verileri yenile</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Çizgi dizinini sıfırla</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Kaydedilen dosya: {0}</value>
@@ -288,18 +203,6 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Lütfen dosyaları ekle</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Malzeme Tipi Ekleme başarısız.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Lütfen Malzeme Adı sadece alfabetik karakterler girin.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Alternatif giriş/çıkış ayarları</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Seçilen malzeme için alternatif giriş/çıkış ayarı bulunamadı.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Açı</value>
@@ -318,9 +221,6 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Seçilen nesne için otomatik ortak kesim girişi oluşturulamadı.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Otomatik kalıntısı zaten var. Bunu güncellemek istiyor musunuz?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Otomatik Takımyolu Jeneratör</value>
@@ -358,15 +258,6 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Flip</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotation</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Şekil yerleşime uygun değil. Düzenleme yapmak ister misiniz?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Hata şekli</value>
   </data>
@@ -375,9 +266,6 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Bu uzunluk 0.01 azdır içerdiğinden şekil kesme için geçersiz. Eğer şekil düzenlerim?</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Yuvalama iptal</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>CCA Dosya Export</value>
@@ -394,24 +282,8 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM Dosya İthalat</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Merkezi Noktası</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>Kesme sırasını değiştirdiniz ve mevcut takım yolu kesme sırasını (#EXISTINGSEQUENCE#) seçilen kesim sırasına (#NEWSEQUENCE#) uygun değil.
-Mevcut toolapth'ı yeniden oluşturmak ister misiniz?
-
-
-Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE#) göre hesaplanacaktır.
-[YES] üzerine tıklarsanız, oluşturulan takım yolu kaybolur ve yeni takım yolu otomatik olarak oluşturulur.
-[NO] 'ı tıklarsanız, mevcut takım yolu yenilenmeyecek, ancak mevcut takım yolu besleme hızı yeni kesme sırasına göre hesaplanacaktır.
-[CANCEL] üzerine tıklarsanız, herhangi bir işlem gerçekleştirilmez.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Hata Denetimi</value>
@@ -419,17 +291,11 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Daire</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Tümünü Temizle</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Closed Shape</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Yakın şekil oluşturma hatası</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Yakında</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>Ortak kesim Patlat</value>
@@ -467,9 +333,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>Dönüşüm devam ediyor</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Seçilen obje Vectöre Dönüştürülmüştür</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Yaylara Dönüştür</value>
   </data>
@@ -479,26 +342,14 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Doğru Kontur İşlem Başarısız.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Doğru Kontur Operasyon başarıyla tamamlandı.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>Bu çok uzun zaman alabilir. \ N \ n "+" Devam etmek istiyor musunuz?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Çizim kontur ve nokta sayısı hesaplanmaktadır</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>Yol Kesme</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>Seçilen parçaların Kesme yolu, Devam silinir?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>Kenarı Kes</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>C ekseni nedeniyle bazı parçalarda giriş/çıkış oluşturulamadı veya değiştirilemedi.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Iptal</value>
@@ -512,9 +363,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>PAHKIRMA</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Hesaplanması kontur ve düğümleri</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>kontrol Noktaları</value>
   </data>
@@ -527,14 +375,8 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>Veri tabanı</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Veri ekleme başarısız oldu</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Veri silmek başarısız oldu.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Veri güncelleme başarısız oldu.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Untitled</value>
@@ -575,9 +417,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Dizin Yolu Hata</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Lütfen Kontrol Ediniz.Sac kenar mesafeleriniz ve iki parça arası mesafelerinizi kontrol ediniz. Kerf ve giriş-çıkış ayarlarınızdan küçük olmamalıdır!</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>Uzaklık seçili şeklin (ler) için çok büyük.</value>
   </data>
@@ -614,23 +453,14 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF Files .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>DXF içe aktarma</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Remnamt Beraberlik:</value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Sil LeadIn: şekil tıklayın leadin ve Auto oluşturun silmek için</value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Örtüşen, kesişim ve bağlantıyı algılama.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>Başlangıç ​​Noktası</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>Bitiş Noktası</value>
@@ -656,9 +486,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>Seklinizde hatalar isaretlenmistir .Lütfen hatalari düzeltiniz.</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Hata şeklinde algılandı</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>ŞEKIL HATASI</value>
   </data>
@@ -667,12 +494,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI Files .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>Failed to log exception! Please check if you have sufficient rights to log exception at following location: %installation directory%/Temp/Logs</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>Kayıt Hatası</value>
@@ -698,12 +519,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Sayfası kaydedilemedi.</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Kullanım Dışı</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>Bu Özellik Ar-ge Aşamasındadır</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>Kayıt İşlemi Gerçekleşmiştir.</value>
   </data>
@@ -728,9 +543,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Klasör adı</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>Ortak kesimli parçalarda giriş/çıkış yalnızca parçanın ortak nesnelerine eklenebilir.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>Aynı adı taşıyan dosya zaten eklenir</value>
   </data>
@@ -739,9 +551,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>ilk</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>Yerleşime takımyolu veriniz ve sonra kayıt ediniz.</value>
@@ -773,20 +582,11 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>geçersiz Gruplandırma</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Sadece boolean değerler (doğru / yanlış) izin verilir</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>Geçersiz giriş/çıkış</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>Seçilen deliklerin bir veya daha fazlasında giriş/çıkış zaten var. İşlem bu parçalara uygulanmayacak. Devam edilsin mi?</value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>Seçilen deliklerin bir veya daha fazlasında giriş/çıkış zaten var. İşlem bu parçalara uygulanmayacak.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Geçerli amper olan malzeme türünü girin</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Geçersiz Ofset</value>
@@ -821,12 +621,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Şekil ölçüleri kerf değerinden küçük,şekil offsetlenemez !</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Geçersiz URL</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Giriş dizesi doğru biçimde değildi</value>
   </data>
@@ -841,9 +635,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Son kesik kenarı şekli yapılamaz mikro katılmak vardır</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>Giriş-çıkış kontrolü</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>Giriş/çıkışlar parçalar ile kesişmektedir.</value>
@@ -860,17 +651,11 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>Seçilen kenarda giriş/çıkış zaten var.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>Tüm iç şekillere giriş/çıkış eklenmemiş. Yine de devam edilsin mi?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>Şeklinize takımyolu veriniz ve sonra komutu uygulayınız</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Giriş/çıkış ayarları</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Giriş/çıkış ayarları kaydedildi.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Giriş/çıkış ayarları kaydedilemedi.</value>
@@ -889,10 +674,6 @@ Not: Besleme hızı daima konik menüden seçilen kesim sırasına (#NEWSEQUENCE
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Line Arc için: seçin Nesne (ler), Ctrl + D Seçimi İptal için Finish, Esc için operasyon</value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Gerçekten seçilen İş yüklemek istiyor musunuz?
-Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>Son kesım lıstesını yüklemek ıster mısınız?</value>
@@ -915,26 +696,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>Metin İşaretleme parçanın içine sığmıyor!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Malzeme Yönetimi</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Ölçü Boyut</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>Eğimli kesim kenarı / kenarları üzerinde mikro bağlantı yapılamaz</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>Ortak bir kesim şekli üzerinde mikro eklemi yapamazsınız (ler)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Mikro ortak bu noktada elde edilemez</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>Aynalama</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Mouse Koordi</value>
   </data>
   <data name="Messages.MPG_SAVED_PDF_FAILED" xml:space="preserve">
     <value>MPG dosyalar? kaydedildi. PDF raporu olu?turulamad?.</value>
@@ -990,9 +762,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Veri bulunamadı</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>No Kapalı Shape bulundu</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>Hiçbir parça (lar) kağıda mevcuttur.</value>
   </data>
@@ -1023,9 +792,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>İşlem başarısız oldu.</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>Geçerli işlemi gerçekleştiremiyor desen zaten seçilen şekil için oluşturulan nedeniyle (ler)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Referans noktası</value>
   </data>
@@ -1052,9 +818,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset Şekli: Select Ofset Fiyat, Esc İptal işlemi</value>
-  </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Şekil mahsup başarısız, sen mahsup olmadan devam etmek istiyorsunuz?</value>
   </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset başarısız!</value>
@@ -1083,17 +846,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Tolerans değerini artırın.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Lütfen seçin sadece bir nesne özelliği görüntülemek için</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>Sekil Düzeltilemedi.Lütfen tolerans ölçüsünü arttirip tekrar deneyiniz.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Lütfen Bekleyiniz</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Program şuan en iyi yerleşimi hesaplamaktadır.Lütfen bekleyiniz</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Point</value>
@@ -1103,9 +857,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>PolyLine</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Sorun CAM Şekil oluşturmak</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>Seçilen tür için özellik penceresi desteklenmiyor.</value>
@@ -1146,14 +897,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>REMNANT_MARKING_NOT_ALLOW</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Bölüm Aralığı güncelleniyor kağıda takılan parçalar-yuva re.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>NotConnected Puanlar Resolveing</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Örtüşen Resolveing</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Kavşak çözümleniyor</value>
@@ -1163,18 +908,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>Değeri -36.000 36.000 arasında olmalıdır</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>Nesne Nokta Azaltılması</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Çakışan nesneler kaldırılıyor</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Bağlantıyı özümleme.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Kavşakların çözümlenmesi.</value>
   </data>
   <data name="Messages.ResolvingOverlapping" xml:space="preserve">
     <value>Örtüşme çözülüyor.</value>
@@ -1194,9 +927,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Dosyayı Kaydet</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>X &amp; Y için Ölçekleme faktörü aynı olmalıdır</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>Ark için, Daire ve X ve Y den Poligon minimum değer olarak kabul edecektir.</value>
   </data>
@@ -1208,9 +938,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>Lütfen bir şekil seçin.</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Ortak Kes Başlat Bölüm Herhangi Kenar seçin.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>, Aynı kısmından konik nesneleri seçiniz</value>
@@ -1260,14 +987,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Lütfen seçin metin şekli.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>Mevcut Takımyolu Kesme Sırası eşleşmiyor</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Shape (lar) zaten sökülmüş</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes fikstür o sayfaya uygun olmalarını shpes düzenlemek istiyorsunuz dışında?</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>Şekil Hataları Giderilmiştir.</value>
@@ -1280,15 +1001,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Kaydedilir Sayfası bilgiler</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Sayfalık Marjı daha az olamaz sıfır</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Sac Marj Hata</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>Yerleşimi Kaydet</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Sac stokuna kaydedildi.</value>
@@ -1307,9 +1019,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>Değeri arasındaki 3-360 olmalıdır</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Eğimli 90 -90 arasında olmalıdır.</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Uyarı: Yerleşimde kesilmeyen konturlar var kontrol ediniz.Devam etmek ister misiniz?</value>
@@ -1350,9 +1059,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Başlangıç Noktası Seç</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>PDF İhracat için Seçeneklerini Ayarlama</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Şekil silindi</value>
   </data>
@@ -1364,9 +1070,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Metin</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Metini Vectöre Dönüştürme</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>Dönüşüm için uygun bir nesne bulunamadı</value>
@@ -1407,15 +1110,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Döşeme Kesimleri seçin.</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Lütfen malzeme tipi adı için benzersiz bir değer girin.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Lütfen malzeme adı için benzersiz bir değer girin.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Lütfen belirli bir malzeme kalınlığı için benzersiz bir değer girin.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Stok Yönetimi Güncellemesi</value>
   </data>
@@ -1428,26 +1122,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.Ungroup_selected_group" xml:space="preserve">
     <value>Ungroup grup seçilmiş</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Lütfen bir kesme aracı olarak geçerli bir kapalı şekli seçin</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Please enter numeric material density.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Please enter a valid material name or density.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Lütfen seçin geçerli metin şekli.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Lütfen Malzeme Türü bir alfasayısal girişi girin.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Lütfen geçerli bir sayısal değer 1 ile 999 arasında değişen kalınlığı için / ofset kullanın.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Please enter a valid numeric value for thickness/offset/cutting speed.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>Makine Kimliği ({1}) olan {0} veritabanında bulunamadı, lütfen veritabanını doğrulayın.</value>
@@ -1467,14 +1143,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Malzeme türleri, Malzeme - {0} ve Kalınlık - {1} bazında veritabanında bulunamadı, lütfen veritabanını doğrulayın.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Lütfen Malzeme ilk çocuk için tüm kayıtları silin.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Vertex Noktası</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>Tüm nesneleri kaldırmak istediğinizden emin misin?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>En</value>
@@ -1484,9 +1154,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / out: Tut Ctrl tuşunu Zoom yılında Tut Uzaklaştır Zoom tuşu Shift, Esc İptal işlemi</value>
-  </data>
-  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
-    <value>SteelsFab YAZILIM </value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Kesim Amperi </value>
@@ -1506,29 +1173,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pdf.COMMON_LINES" xml:space="preserve">
     <value>Ortak Kesim</value>
   </data>
-  <data name="Pdf.COMPANY_NAME" xml:space="preserve">
-    <value>Firma Adı </value>
-  </data>
   <data name="Pdf.CUSTOMER_NAME" xml:space="preserve">
     <value>Firma Adı</value>
   </data>
   <data name="Pdf.CUTTING_COST" xml:space="preserve">
     <value>Kesim Maliyeti</value>
   </data>
-  <data name="Pdf.CUTTING_LENGTH" xml:space="preserve">
-    <value>Kesme Boyu </value>
-  </data>
   <data name="Pdf.CUTTING_PATH_LENGTH" xml:space="preserve">
     <value>Kesme Yolu Uzunluğu</value>
   </data>
   <data name="Pdf.CUTTING_TIME" xml:space="preserve">
     <value>Kesim Süresi </value>
-  </data>
-  <data name="Pdf.CYCLE_TIME_TO_START_THE_PROGRAM" xml:space="preserve">
-    <value>Başlama Süresı </value>
-  </data>
-  <data name="Pdf.DISTANCE_BETWEEN_PARTS" xml:space="preserve">
-    <value>Parçalar Arasi Mesafe </value>
   </data>
   <data name="Pdf.EXTRA_CUTTING" xml:space="preserve">
     <value>ekstra Kesme</value>
@@ -1557,9 +1212,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pdf.MARKING_PATH_LENGTH" xml:space="preserve">
     <value>Yol Uzunluğunu İşaretleme</value>
   </data>
-  <data name="Pdf.MARKING_TIME" xml:space="preserve">
-    <value>Markalama Süresi </value>
-  </data>
   <data name="Pdf.MATERIAL" xml:space="preserve">
     <value>Malzeme Cinsi </value>
   </data>
@@ -1569,9 +1221,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pdf.MICROJOINT" xml:space="preserve">
     <value>Punta</value>
   </data>
-  <data name="Pdf.NET_WEIGHT" xml:space="preserve">
-    <value>Parça Ağirlik </value>
-  </data>
   <data name="Pdf.PAGE" xml:space="preserve">
     <value>Sayfa</value>
   </data>
@@ -1580,9 +1229,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pdf.PART_CUTTING_TIME" xml:space="preserve">
     <value>Kesim Süresi</value>
-  </data>
-  <data name="Pdf.PART_MEASUREMENTS" xml:space="preserve">
-    <value>Parça Ebati </value>
   </data>
   <data name="Pdf.PART_NAME" xml:space="preserve">
     <value>Parça Adı </value>
@@ -1607,15 +1253,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pdf.PART_WEIGHT" xml:space="preserve">
     <value>Parça Ağırlık</value>
-  </data>
-  <data name="Pdf.PERCENTAGEUSED" xml:space="preserve">
-    <value>%Kullanılan</value>
-  </data>
-  <data name="Pdf.PERCENTAGEWASTAGE" xml:space="preserve">
-    <value>%Fire</value>
-  </data>
-  <data name="Pdf.PIERCING_NUMBER" xml:space="preserve">
-    <value>Patlatma Sayisi </value>
   </data>
   <data name="Pdf.QNTY" xml:space="preserve">
     <value>Adet</value>
@@ -1659,12 +1296,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pdf.THICKNESS" xml:space="preserve">
     <value>Kalınlık </value>
   </data>
-  <data name="Pdf.TIME_LEADIN" xml:space="preserve">
-    <value>Takımyolu Süresi </value>
-  </data>
-  <data name="Pdf.TIME_MARKING" xml:space="preserve">
-    <value>Markalama Süresı </value>
-  </data>
   <data name="Pdf.TOP_EDGE" xml:space="preserve">
     <value>Üst Kenar </value>
   </data>
@@ -1673,9 +1304,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pdf.TOTAL_COST" xml:space="preserve">
     <value>Toplam Maliyeti</value>
-  </data>
-  <data name="Pdf.TOTAL_CUTTING_COST" xml:space="preserve">
-    <value>Toplam Kesme Maliyeti</value>
   </data>
   <data name="Pdf.TOTAL_CUTTING_TIME" xml:space="preserve">
     <value>Toplam Kesim Süresi </value>
@@ -1695,26 +1323,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pdf.TOTAL_PIERCING_TIME" xml:space="preserve">
     <value>Toplam Piercing Zaman</value>
   </data>
-  <data name="Pdf.TOTAL_REUSABLE_WEIGHT" xml:space="preserve">
-    <value>Toplam Yeniden Kullanılabilir Sac Ağırlığı</value>
-  </data>
-  <data name="Pdf.TOTAL_SCRAP_WEIGHT" xml:space="preserve">
-    <value>Toplam Hurda Metal Ağırlığı</value>
-  </data>
   <data name="Pdf.TOTAL_SHEET_WEIGHT" xml:space="preserve">
     <value>Toplam Levha Ağırlığı </value>
   </data>
   <data name="Pdf.TOTAL_USED_SHEET" xml:space="preserve">
     <value>Toplam Kullanılan Sayfa Sayısı</value>
-  </data>
-  <data name="Pdf.TOTAL_WASTE_WEIGHT" xml:space="preserve">
-    <value>Toplam Fire Ağırlığı </value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_PARTS" xml:space="preserve">
-    <value>Toplam Parça Ağirlik </value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_WASTE" xml:space="preserve">
-    <value>Toplam boş Alan Ağirlik </value>
   </data>
   <data name="Pdf.Top_Bevel_Angle" xml:space="preserve">
     <value>Üst Açı</value>
@@ -1724,12 +1337,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pdf.Total_Cut_List" xml:space="preserve">
     <value>Toplam Parça Kesme Listesi</value>
-  </data>
-  <data name="Pdf.USED_LENGTH" xml:space="preserve">
-    <value>Kullanılan sac yüksekliği</value>
-  </data>
-  <data name="Pdf.USED_WIDTH" xml:space="preserve">
-    <value>Kullanılan sac genişliği</value>
   </data>
   <data name="Pipe.2DDevelopment" xml:space="preserve">
     <value>2B açınım</value>
@@ -1838,9 +1445,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>Kol boyu kesim ağzını aşmalı</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>B et kalınlığı</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Adet</value>
@@ -2007,9 +1611,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>K2 sıfır veya pozitif olmalı.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Konum (mm)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Uzantı (mm)</value>
   </data>
@@ -2051,9 +1652,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Boy (mm)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>Boy {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Boy</value>
@@ -2226,9 +1824,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · Kol 2 açısı (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Eksen açısı (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Et</value>
   </data>
@@ -2391,38 +1986,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.Degree" xml:space="preserve">
     <value>Dönüs Açisi</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Grubu Sil</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Çap</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Yön</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>X Yönünde zımparalayın uzaklık.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Y Yönü yılında zımparalayın uzaklık.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>X Yönünde Adım mesafe.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Y Yönünde Adım mesafe.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Ara Mesafe</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>Öteleme Seçenekleri</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>Alt kenar boşluğu girin</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>+XY Pah ölçüsünü giriniz.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>Sol kenar boşluğu girin</value>
@@ -2436,26 +2010,14 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>Sağ kenar boşluğunu girin</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Dönüş  açısını giriniz.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Yerleşim İsmini Düzenleyiniz.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Sac ölçüsünü giriniz.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Basamak ölçülerini giriniz.</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Elips Ölçüsünü giriniz.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>Üst kenar boşluğu girin</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Miktar Düzenle</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>elips</value>
@@ -2474,12 +2036,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Metini Girin</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>İlk satır için mesafe girin.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>İkinci satırın uzaklığı girin.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>Dışlama</value>
@@ -2522,12 +2078,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Önde mi</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Öteleme Ayarları</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Ölçü Girışi sonrasi öteleme Yapılacak Yönü Belirtiniz</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>Orjinal Şekil Ayarları</value>
@@ -2616,9 +2166,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Döndürme</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>Tüm dosyaları kaydet</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Ölçeklendirme</value>
   </data>
@@ -2628,20 +2175,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Markalama için aşağıdaki kutucuğu işaretleyiniz.</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>Sac Kodu</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>Yerleşim Adı</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Duruş Açısı</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>X-Ekseni</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Y-Ekseni</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Stok Yönetimi</value>
@@ -2712,9 +2247,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Metin Yükseklik</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Yazı Tipi Boyutu</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Yazı Stili</value>
   </data>
@@ -2730,26 +2262,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Tolerans</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Çizimde açik kontur, fazlalık çizgi, üst üste çizgi olmamasına dıkkat edınız</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>Üst</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Birimler</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>Kullanıcı Verileri</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Çöz tüm gruplar</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Ungroup Shape seçili</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Ungroup grup seçilmiş</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Genişlik</value>
@@ -2762,9 +2279,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>X-Ölçüsü</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>X-Ekseni</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-Elips yarıçapı</value>
@@ -2784,9 +2298,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Properties.YWhole" xml:space="preserve">
     <value>Y-Ölçüsü</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Y-Ekseni</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-Elips yarıçapı</value>
   </data>
@@ -2801,9 +2312,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Öteleme Seçeneklerinı Belırtınız</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>Bu kısmi yapmalıyım belirtin ofset,başarısız olması durumunda tam ofset</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Belirtmek, orijinal şekli tutmalı veya offsetted biriyle değiştirin eğer</value>
@@ -2907,9 +2415,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>Bu görsel okunamadı.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Dönüşü değiştir</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>Simülasyon işi açılamadı.</value>
   </data>
@@ -2936,12 +2441,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>DAİRE</value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Hataları göster yada hataları düzelt seçiniz</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Konik silmek için bir nesne üzerine tıklayın</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>İki kenarı OKLARI tıklayarak birleştiriniz.</value>
@@ -3090,17 +2589,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Tolerans ölçüsünü giriniz.NOKTA SAYISI AZALTMA kutucuğunu seçiniz</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Giriş tolerans değeri. kutusunu UYGULA seçin.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Değişkenleri giriniz</value>
   </data>
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>ÇİZGİ</value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Başlangıç noktasını seçiniz(Dik çizgiler için F8 e basınız)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>AYNALAMA</value>
@@ -3140,12 +2633,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>Enter ile sonlandırınız</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Eğim uygulanacak bir nesne üzerinde tıklayın. Önizleme konik için F9 tuşuna basın</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Basın 'i' yeni bir nesne seçmek için</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Basın 'i' yeni model başlatmak için</value>
@@ -3367,12 +2854,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>Orada DXF Dosya yükleme hatası</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>İş Adı</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>Uzunluk</value>
   </data>
@@ -3403,9 +2884,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Hızlı yerleşim</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>Kayıtlı Yerleşimler</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Kayıt Adresi</value>
   </data>
@@ -3417,9 +2895,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>Şekil Adı</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Makara desteklenmez</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>Genişlik</value>
@@ -3438,9 +2913,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>İptal</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>Şekil oluşturulamıyor</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Daire</value>
@@ -3508,9 +2980,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Standart Şekil Kütüphanesi</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>Değer null veya sıfır olamaz</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Genişlik</value>
   </data>
@@ -3555,9 +3024,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Y ekseni kesme yönü</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Kesme yönü önceliğini seçin</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>Amper</value>
@@ -3651,12 +3117,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>VEKTÖREL KESİŞME</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Lütfen örnekteki gibi harf ve rakam düzenlemelerini yapınız. Düzenleme yapmak ister misiniz?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>Hayır</value>
@@ -3934,23 +3394,14 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Dairesel köşe</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>Köşe Soğutma Ayarlari</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>Dönüş Stilini Seçiniz</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Uygulamak İstediğiniz Geçisi Seçiniz</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Üçgen köşe</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Kapat</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Manuel Ortak Kesim Ayarları</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Aynalama ile</value>
@@ -3966,12 +3417,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Döndürme ile</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Ortak Kesim Uygulanacak Yüzeyleri Seçiniz</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Şekliniz İçin Uygun Olan Ortak Kesim Uygulamasını Seçiniz</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Tek Hat</value>
@@ -4585,9 +4030,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Ark: 3 nokta</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>Programdan çıkmak istediğinize emin misiniz?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>Artan</value>
   </data>
@@ -4602,9 +4044,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Otomatik Fire Kesim</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Otomatik Köşe Soğutma</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Otomatik Takımyolu</value>
@@ -4704,9 +4143,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Daire</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Ölcu ıle daire</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Takımyolu Sil</value>
@@ -4825,9 +4261,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>Azalan</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>Online Yardım</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Hata Düzeltme</value>
   </data>
@@ -4855,29 +4288,14 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>kenar</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>YERLESIMDÜZENLEME</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Sac Marj Düzenleme</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Sac Boyutu Düzenleme</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>geçen Süre</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Elips</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Ölcu ıle elips</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>Seçimi Sonlandır</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>Seçimi Sonlandır ve %PRODUCT%'a yönlendir</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -4894,9 +4312,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>YERLESIMKAYDETME</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Kaydet DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Kaydet DXF</value>
   </data>
@@ -4908,12 +4323,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>Kayıt No</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Yerleşım Kayıt Ayarları</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>Cam Uzantı Seçeneklerı</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Kaydet PDF</value>
@@ -4935,9 +4344,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>Tam Ekran</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Sinek Kesim</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>Kesim Yolu Strateji</value>
@@ -4966,9 +4372,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>Aç DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>Aç DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>Aç MPG</value>
   </data>
@@ -4978,9 +4381,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Geçersiz Sac Marjı</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>SEKILSEÇIMI</value>
   </data>
@@ -4989,9 +4389,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Birleştir</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>TAKIMYOLU AYARLARI</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>DÖNÜŞ AYARLARI</value>
@@ -5014,9 +4411,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Kenarı Kes</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>Kesim Yönü Değiştir</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Sil</value>
   </data>
@@ -5025,9 +4419,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Ölçüler</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Çıkış</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Yatay</value>
@@ -5062,9 +4453,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>Aç</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>Eğik</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Yazdır</value>
   </data>
@@ -5073,9 +4461,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Döndür</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Açı ile Döndür</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Kaydet</value>
@@ -5167,17 +4552,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Çizgi-Yay</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Ölcu ıle Çizgi</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>doğrusal</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Makine</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Büyütmek</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Grup Yap</value>
@@ -5202,9 +4581,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Manuel Fire Kesim</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Manuel Köşe Soğutma</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>Sac Kenar Mesafeleri</value>
@@ -5248,14 +4624,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Dikey Aynalama</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Aynı parçalarda/Giriş-Çıkış Taşı</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>Dönüş Düzelt</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Aynı pozisyonda/Giriş-Çıkış Taşı</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Değiştirme Araçları</value>
@@ -5311,9 +4681,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>Açıkkontur</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Yerleşim Aç</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Seçenekler</value>
   </data>
@@ -5365,17 +4732,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Çokgen</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Ölcu ıle Çokgen</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>Devamlı Çizgi</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Basın Uygula girmek</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Yazdır</value>
@@ -5395,14 +4756,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Dikdörtgen</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Ölcu ıle Dikdörtgen</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Dikdörtgen Ortak Kesim</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Yerleşim Alanı Görüntüleme</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>İleri</value>
@@ -5461,9 +4816,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Fire Kesim Kaydet</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Yerleşim Kaydet</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Ölçek</value>
   </data>
@@ -5481,9 +4833,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Seçim Modu</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Kaydet NC</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>Ayarlama</value>
@@ -5512,17 +4861,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>Sac boyutu</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Sac Ayarları</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Sac Genişliği</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>Yerleşimler</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Göster/Gizle</value>
   </data>
   <data name="Wpf.mainwindow.ShowRibbonToolTip" xml:space="preserve">
     <value>Şeridi göster</value>
@@ -5538,9 +4881,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>gümüş</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>MPG Dosyasını Simüle Et</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Simülasyon</value>
@@ -5583,9 +4923,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
     <value>Metin</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
-    <value>Kesim İçin Yazı</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
     <value>Markalama İçin Yazı</value>
@@ -5658,9 +4995,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikro bağ</value>
-  </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Ayrıntılar</value>
   </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
@@ -5950,9 +5284,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Kaydet</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Farklı kaydet</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>Bu yere kaydetme izniniz yok</value>
   </data>
@@ -6004,9 +5335,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Kesim Kontrolü</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Kesme Hızı:</value>
   </data>
@@ -6027,9 +5355,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Başlat</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Basın Başvuruya Enter</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>Gerçek</value>
@@ -6136,9 +5461,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Yerleşim Simülasyonu</value>
   </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Simülasyon Hız:</value>
-  </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Pürüzsüzlük:</value>
   </data>
@@ -6154,9 +5476,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.test.Password" xml:space="preserve">
     <value>parola</value>
   </data>
-  <data name="Wpf.test.UserName" xml:space="preserve">
-    <value>kullanıcı</value>
-  </data>
   <data name="Wpf.test.UserName.Content" xml:space="preserve">
     <value>User Name</value>
   </data>
@@ -6168,12 +5487,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.test.login" xml:space="preserve">
     <value>giriş</value>
-  </data>
-  <data name="Wpf.test.successkey" xml:space="preserve">
-    <value>Kimlik Doğrulama Başarılı</value>
-  </data>
-  <data name="Wpf.test.unsuccesskey" xml:space="preserve">
-    <value>Kimlik Doğrulaması Başarısız Oldu</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.AllShapesMarkingThenCut" xml:space="preserve">
     <value>Tüm şekiller işaretlenir ve kesilir</value>
@@ -6316,12 +5629,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>hatlarına sayısı</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>Yaylar Yaylar'a Dönüştürülecek?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>Mevcut yayları işleme ve birleştirme</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>Çizgi</value>
   </data>
@@ -6418,20 +5725,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>Minör Çap</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Minör Radius</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>Yeni Klasör Oluştur</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>kaldır</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Grafik hızlandırma kullanılamıyor</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>Bu Mesajı Tekrar Gösterme</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Kapat</value>
@@ -6559,9 +5854,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Dosya Adı ve Sayaç Numarası Sembol Ekle</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>Ek açılar</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Yönetici Girişi</value>
   </data>
@@ -6579,9 +5871,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Uygula</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Köşe yaylar ve döngüler eğim uygulayın</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6627,9 +5916,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Gözat</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>Sac ayarı</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Hesaplama ayarları</value>
@@ -6802,23 +6088,14 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>Arttırmalı Açı</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>İç Kontur Kesim Stratejisi</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>İç şekil</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>Kesişim</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Geçersiz Parola!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>Geçersiz Fire</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Simülasyonda kerf genişliği</value>
@@ -6874,9 +6151,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>Kesim Amperi</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>Enterpolasyon açısı min enterpolasyon açısından daha az olamaz</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Enterpolasyon Açısı Max</value>
   </data>
@@ -6888,9 +6162,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>Orta</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>Enterpolasyon açısı 1,2'den az olamaz</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Enterpolasyon Açısı Min</value>
@@ -6933,9 +6204,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>Açık Kontur</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>Dış Kontur Kesim Stratejisi</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>Dış şekil</value>
@@ -7017,18 +6285,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>Sağ Kenar Boşluğu</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Döndür1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Döndür2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Döndür3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Döndür4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Döndürme Açısı</value>
@@ -7228,9 +6484,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>Veritabanı Ayarlarını Kullan</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>Döndürme açısını seç</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Standart Kerf Kullan</value>
   </data>
@@ -7321,14 +6574,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Gerçek boyutu</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>İkinci Boyutu</value>
@@ -7570,9 +6817,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Konum seç</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>Markalama için aşağıdaki kutucuğu işaretleyiniz.</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>Duruş Açısı</value>
   </data>
@@ -7609,12 +6853,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Hataları Göster</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Hata Değeri</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Hata Değeri &lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Hataları Düzelt</value>
   </data>
@@ -7635,9 +6873,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Kapat</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Kesim Kontrolü</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Kesme Hızı:</value>
@@ -7660,9 +6895,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Başlat</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Basın Başvuruya Enter</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>Gerçek</value>
   </data>
@@ -7677,9 +6909,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Yerleşim Simülasyonu</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Simülasyon Hız:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Ses</value>
@@ -8072,32 +7301,11 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Takım yolu</value>
   </data>
-  <data name="Messages.CAM_SHAPE_ROTATION_FAILED" xml:space="preserve">
-    <value>Şekil başka bir şekille çakışıyor veya sacın dışında kalıyor.</value>
-  </data>
-  <data name="Messages.EMPTY_MATERIAL" xml:space="preserve">
-    <value>Lütfen geçerli bir malzeme seçin.</value>
-  </data>
-  <data name="Messages.EMPTY_MATERIAL_TYPE" xml:space="preserve">
-    <value>Lütfen geçerli bir malzeme türü seçin.</value>
-  </data>
   <data name="Messages.GENERATE_TOOLPATH" xml:space="preserve">
     <value>Takım yolu bulunamadı.</value>
   </data>
-  <data name="Messages.OperationIsCancelled" xml:space="preserve">
-    <value>İşlem iptal edildi.</value>
-  </data>
   <data name="Messages.SHAPE_HAS_NO_LEAD" xml:space="preserve">
     <value>Seçilen şekilde giriş/çıkış yok. Önce takım yolu oluşturun.</value>
-  </data>
-  <data name="Messages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Lütfen geçerli bir malzeme türü adı girin.</value>
-  </data>
-  <data name="Messages.VAL_MATERIAL_TYPE_DELETE" xml:space="preserve">
-    <value>Önce bu malzeme türüne bağlı kayıtları silin.</value>
-  </data>
-  <data name="Properties.DeleteGroup1" xml:space="preserve">
-    <value>Grubu Sil</value>
   </data>
   <data name="StatusBar.SELECT_EDGE_FOR_CUTTING_DIRECTION" xml:space="preserve">
     <value>Giriş/çıkış yönünü değiştirmek için iç veya dış bir kenar seçin.</value>

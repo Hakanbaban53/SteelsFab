@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>Область чертежа не найдена.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Контур = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>Параллельные линии не пересекаются.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>Курсор не находится ни в одном квадранте.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Объекты по квадрантам</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>Не удалось изменить направление резки.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Создание и изменение запасов листов</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>Тип 2 (добавление разницы к последней строке)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>Тип 1 (равномерная интерполяция)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>Тип генерации ESSI</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Параметры резки на лету</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Недопустимый врез или отвод</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>Деталь не помещается на листе</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>Просмотр фигур CAM</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Складской лист</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>Не удалось автоматически создать траекторию инструмента.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Используйте лист большего размера. Чтобы определить нужный размер листа, проверьте габариты самой большой детали, выбранной для раскладки.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Использованный складской лист</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Рабочий стол</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>Графическое оборудование не смогло отрисовать вид.
-
-Обновите драйвер графики или проверьте оборудование.
-
-Для Windows 7 требуются Service Pack 1 и обновление платформы.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Недопустимый текст</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*РАЗНЫЕ ЗНАЧЕНИЯ*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>Недоступно</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>ОК</value>
@@ -220,59 +186,8 @@
   <data name="Common.Properties" xml:space="preserve">
     <value>Свойства</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Ошибка выбора.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Чертить</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Введите дескриптор окна десятичным числом.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Заблокировать данные</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>Макс. угол D</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>Макс. разность углов D</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>Макс. угол линии</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>Макс. разность углов линий</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>Макс. длина линии</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>Мин. угол D</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>Мин. разность углов D</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>Мин. угол линии</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>Мин. разность углов линий</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>Мин. длина линии</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Проверка угла D трубы</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Завершено. Ошибок: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Обновить данные</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Сбросить индекс линии</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Сохранённый файл: {0}</value>
@@ -288,18 +203,6 @@
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Пожалуйста добавьте файлы Первый</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Добавить тип материала не удалось.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите буквенные символы только название материала.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Альтернативные настройки Свинцовые</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Альтернативные Настройки свинца не найдено для выбранной материала.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Угол</value>
@@ -318,9 +221,6 @@
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Авто общего поколение сечение жилы не удалось для выбранного объекта.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Авто остаток уже существует. Вы хотите обновить его?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Авто траекторий генератора</value>
@@ -358,15 +258,6 @@
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Флип</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Вращение</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Форма не является закрытым. Вы измените форму?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Ошибка в контуре</value>
   </data>
@@ -375,9 +266,6 @@
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Форма является недопустимым для резки, поскольку она содержит длина меньше 0,01. Вы изменить форму?</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Отмена вложенности</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>CCA файла экспорта</value>
@@ -394,24 +282,8 @@
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM Импорт файлов</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Центр Поинт</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>Вы изменили последовательность резки, и существующая последовательность резки траектории (#EXISTINGSEQUENCE#) не соответствует выбранной последовательности резки (#NEWSEQUENCE#).
-Вы хотите восстановить существующий инструмент?
-
-
-Примечание. Скорость подачи всегда рассчитывается на основе выбранной последовательности резки (#NEWSEQUENCE#) из меню скоса.
-Если вы нажмете [YES], сгенерированный траектория будет потеряна, а новый траектория будет сгенерирована автоматически.
-Если вы нажмете [NO], существующая траектория не будет регенерирована, но существующая подача траектории будет рассчитана на основе новой последовательности резки.
-Если вы нажмете [CANCEL], он не будет выполнять никаких операций.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Проверить замкнутую фигуру</value>
@@ -419,17 +291,11 @@
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Круг</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Очистить все</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Закрытая форма</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Ошибка при создании близкой формы</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Скоро</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>удалить общий рез</value>
@@ -467,9 +333,6 @@
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>Выполняется конверсия</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Объект был преобразован в текст в векторные.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Yaylara Dönüştür</value>
   </data>
@@ -479,26 +342,14 @@
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Правильная работа Контур не удалось.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Упрощение контура успешно завершено.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>Это может занять очень много времени. \ П \ п "+" Вы хотите продолжить?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Подсчет узлов и контуров</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>Реза</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>Реза выбранной части будут удалены, Продолжить?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>обрезанный край</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>Свинец не генерируется / изменение некоторых частей в связи с недостаточностью оси с.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -512,9 +363,6 @@
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>фаска</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Расчет контура и узлы</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>Контрольная точка</value>
   </data>
@@ -527,14 +375,8 @@
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>База данных</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Данные Добавить неудачу.</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Данные удалить не удалось.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Обновление данных не удалось.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Без названия</value>
@@ -575,10 +417,6 @@
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Ошибка Путь к каталогу</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Пожалуйста, проверьте Leadin и LeadOut Leangth она не должна быть больше, чем DistanceBetweenShapes.
-Вы уверены, что хотите продолжить?</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>Расстояние слишком велико для выбранной формы (ы).</value>
   </data>
@@ -615,23 +453,14 @@
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF Files .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>Импорт DXF</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Ничья Remnamt:</value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Удалить Leadin: Нажмите на форму для удаления Leadin и Auto Generate</value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Обнаружение перекрытия, пересечения и соединения.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>Начальный пункт</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>конечная точка</value>
@@ -657,9 +486,6 @@
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>Ошибки в контуре выделены. Пожалуйста, исправьте ошибки.</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Ошибка была обнаружена в форме</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Ошибка в форме</value>
   </data>
@@ -668,12 +494,6 @@
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI Files .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>Failed to log exception! Please check if you have sufficient rights to log exception at following location: %installation directory%/Temp/Logs</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>Экспорт ошибке</value>
@@ -699,12 +519,6 @@
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Не удалось сохранить листа.</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Feature развития ошибке</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>Эта функция находится в стадии разработки</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>Файл сохранен.</value>
   </data>
@@ -729,9 +543,6 @@
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Имя папки</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>Для commoncut частей, свинца могут быть созданы только на общих объектов частью.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>Файл с таким же названием уже добавлен</value>
   </data>
@@ -740,9 +551,6 @@
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>Первый</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>Пожалуйста, создания траекторий перед экспортом файлов.</value>
@@ -774,20 +582,11 @@
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>Недопустимые Группировка</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Только логические значения (истина / ложь) допускаются</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>Неверный Поколение</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>Для одного или нескольких выбранных отверстий свинец уже сформирован. Операция над этими частями не будет выполнена. Продолжить?</value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>Для одного или нескольких выбранных отверстий свинец уже сформирован. Операция не будет выполняться на этих частях.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Пожалуйста, введите тип материала, имеющего действительный силу тока</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Неверное Offset</value>
@@ -822,12 +621,6 @@
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Форму, не может быть offsetted!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Неправильный URL</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Входная строка была не в правильном формате</value>
   </data>
@@ -842,9 +635,6 @@
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Последнее отрезанный край не может быть выполнена на формы имеет микро присоединиться</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>LeadInLeadOut проверки</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>Ведущий не может быть сгенерирован в результате пересечения.</value>
@@ -861,17 +651,11 @@
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>Свинец уже существуют для выбранной кромки.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>Свинец не созданы для всех внутренней формы.Вы стил хотите продолжить?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>Для выполнения операции необходим заход на контур</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Ведущие настройки</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Свинец настроек, сохраненных.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Ведущие Сохранение настроек не удалось.</value>
@@ -890,10 +674,6 @@
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Линия для дуги: Выберите объект (ы), нажмите Ctrl + D. Готово выбора, Esc, чтобы отменить операцию</value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Вы действительно хотите, чтобы загрузить выбранную работу?
-Загрузка выбранного задания очистит текущий Grid.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>Вы хотите использовать детали из предыдущего проекта?</value>
@@ -916,26 +696,17 @@
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>Текст маркировки не помещается внутри детали!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Управление материалами</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Мера измерения</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>Невозможно выполнить микросоединение на кромке (ах) со скосом</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>Невозможно выполнить микро сустав на общей вырезать формы (ы)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Микро совместное не может быть сгенерирован в этой точке</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>Зеркальное отображение</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Мышь координаты</value>
   </data>
   <data name="Messages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>Пожалуйста, выберите одну линию</value>
@@ -988,9 +759,6 @@
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Данные не найдены</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>Не нашли замкнутую фигуру</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>Никакая часть (ы) не доступны на листе.</value>
   </data>
@@ -1021,9 +789,6 @@
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>Операция не удалась!</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>Невозможно выполнить текущую операцию из-за образец уже создается для выбранной формы (ов)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Ориентир</value>
   </data>
@@ -1050,9 +815,6 @@
   </data>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Офсетные формы: выберите Смещение Значение, Esc, чтобы отменить операцию</value>
-  </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Форма компенсировать неудачу, вы хотите продолжить без компенсации?</value>
   </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Офсетная не удалась!</value>
@@ -1081,17 +843,8 @@
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Пожалуйста, увеличьте значение допуска.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Выберите только один объект недвижимости для просмотра</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>Пожалуйста, попробуйте еще раз, увеличив величину погрешности.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Пожалуйста, подождите</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Пожалуйста, подождите, пока программа расчета вложения</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Точка</value>
@@ -1101,9 +854,6 @@
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>Полилиний</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Проблема в создании CAM форма</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>Окно свойств не поддерживается для выбранного типа.</value>
@@ -1144,14 +894,8 @@
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>REMNANT_MARKING_NOT_ALLOW</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Обновление Часть интервалов повторно гнездо посадками на листе.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>Resolveing ​​NotConnected очки</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Перекрытие Resolveing</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Решение Пересечение</value>
@@ -1161,18 +905,6 @@
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>Значение должно быть от -36000 до +36000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>Сокращение точках объекта</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Удаление перекрывающихся объектов</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Разрешение соединения.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Разрешение пересечений.</value>
   </data>
   <data name="Messages.ResolvingOverlapping" xml:space="preserve">
     <value>Разрешение перекрытия.</value>
@@ -1192,9 +924,6 @@
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Сохранить файл</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Коэффициент масштабирования Для X &amp; Y должен быть таким же</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>Дуги, окружности и полигонов минимального значения из X и Y будут рассматриваться.</value>
   </data>
@@ -1206,9 +935,6 @@
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>Пожалуйста, выберите контур.</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Выберите любого края Часть начать Общие Cut.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>Пожалуйста, выберите конических объекты из одной и той же части</value>
@@ -1258,14 +984,8 @@
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Пожалуйста, выберите форму текста.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>Существующая последовательность резки траектории не соответствует</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Форма (ы) уже взорвалась</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes вышли из листа вы хотите организовать shpes, пригодных к листу?</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>Контур замкнутый</value>
@@ -1280,15 +1000,6 @@
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Лист информации, сохраняемой</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Лист маржа не может быть меньше нуля</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Ошибка лист Маржа</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>Сохранение названия проекта</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Сохранено в запасе листов.</value>
@@ -1307,9 +1018,6 @@
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>Значение должно быть от 3 до 360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Slant должно быть между -90 до 90 .</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Внимание: некоторые контуры не были сокращены. Продолжить для создания программы?</value>
@@ -1350,9 +1058,6 @@
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Выбрать точку старта</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>Настройка параметров для экспорта PDF</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Форма Удаленные</value>
   </data>
@@ -1364,9 +1069,6 @@
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Текст</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Текст в векторные</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>Не найдено подходящих объектов для конверсии</value>
@@ -1407,15 +1109,6 @@
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Выберите сегменты, чтобы урезать.</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите уникальное значение для материального имя типа.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите уникальное значение для материального имя.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Пожалуйста, введите уникальное значение толщины для данного материала.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Обновить деловой остаток</value>
   </data>
@@ -1428,29 +1121,8 @@
   <data name="Messages.Ungroup_selected_group" xml:space="preserve">
     <value>Разгруппировать выбранной группы</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Пожалуйста, выберите правильный закрытой формы в качестве режущего инструмента</value>
-  </data>
-  <data name="Messages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите название материала или плотности.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Пожалуйста, введите числовой плотности материала.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите правильное название материала.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Пожалуйста, выберите действительный вид текста.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Пожалуйста, введите буквенно-цифровой записью материала типа.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Пожалуйста, используйте допустимое числовое значение в диапазоне от 1 до 999 для толщины / смещение.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Пожалуйста, введите допустимое числовое значение толщины / смещение / скорость резки.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} с идентификатором компьютера ({1}) не найден в базе данных, проверьте базу данных.</value>
@@ -1470,14 +1142,8 @@
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Типы материалов не найдены в базе данных на основе материала - {0} и толщины - {1}, пожалуйста, проверьте базу данных.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Пожалуйста, удалите все записи ребенка в первый материал.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Vertex Пойнт</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>Вы уверены, что хотите удалить все объекты?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>Ширина</value>
@@ -1487,9 +1153,6 @@
   </data>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / Out: держите клавишу CTRL для увеличения, держите Shift Key, чтобы уменьшить масштаб, Esc, чтобы отменить операцию</value>
-  </data>
-  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
-    <value>Software Name</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Сила тока</value>
@@ -1509,29 +1172,17 @@
   <data name="Pdf.COMMON_LINES" xml:space="preserve">
     <value>Общий рез</value>
   </data>
-  <data name="Pdf.COMPANY_NAME" xml:space="preserve">
-    <value>НАИМЕНОВАНИЕ ПРОГРАМНОГО ОБЕСПЕЧЕНИЯ</value>
-  </data>
   <data name="Pdf.CUSTOMER_NAME" xml:space="preserve">
     <value>Имя клиента</value>
   </data>
   <data name="Pdf.CUTTING_COST" xml:space="preserve">
     <value>Стоимость резки</value>
   </data>
-  <data name="Pdf.CUTTING_LENGTH" xml:space="preserve">
-    <value>ОБЩАЯ ДЛИНА РЕЗА</value>
-  </data>
   <data name="Pdf.CUTTING_PATH_LENGTH" xml:space="preserve">
     <value>Длина пути резки</value>
   </data>
   <data name="Pdf.CUTTING_TIME" xml:space="preserve">
     <value>ВРЕМЯ РЕЗКИ</value>
-  </data>
-  <data name="Pdf.CYCLE_TIME_TO_START_THE_PROGRAM" xml:space="preserve">
-    <value>ВРЕМЯ ОБРАБОТКИ ПРОГРАММЫ</value>
-  </data>
-  <data name="Pdf.DISTANCE_BETWEEN_PARTS" xml:space="preserve">
-    <value>РАССТОЯНИЕ МЕЖДУ ДЕТЯЛЯМИ</value>
   </data>
   <data name="Pdf.EXTRA_CUTTING" xml:space="preserve">
     <value>Дополнительное резки</value>
@@ -1560,9 +1211,6 @@
   <data name="Pdf.MARKING_PATH_LENGTH" xml:space="preserve">
     <value>Длина пути маркировки</value>
   </data>
-  <data name="Pdf.MARKING_TIME" xml:space="preserve">
-    <value>МАРКИРОВКА ВРЕМЯ</value>
-  </data>
   <data name="Pdf.MATERIAL" xml:space="preserve">
     <value>Материал</value>
   </data>
@@ -1572,9 +1220,6 @@
   <data name="Pdf.MICROJOINT" xml:space="preserve">
     <value>Перемычки</value>
   </data>
-  <data name="Pdf.NET_WEIGHT" xml:space="preserve">
-    <value>МАССА ДЕТАЛИ</value>
-  </data>
   <data name="Pdf.PAGE" xml:space="preserve">
     <value>Лист</value>
   </data>
@@ -1583,9 +1228,6 @@
   </data>
   <data name="Pdf.PART_CUTTING_TIME" xml:space="preserve">
     <value>Время резки деталей</value>
-  </data>
-  <data name="Pdf.PART_MEASUREMENTS" xml:space="preserve">
-    <value>ГАБАРИТНЫЕ РАЗМЕРЫ</value>
   </data>
   <data name="Pdf.PART_NAME" xml:space="preserve">
     <value>Название детали</value>
@@ -1610,15 +1252,6 @@
   </data>
   <data name="Pdf.PART_WEIGHT" xml:space="preserve">
     <value>Вес детали</value>
-  </data>
-  <data name="Pdf.PERCENTAGEUSED" xml:space="preserve">
-    <value>%Используется</value>
-  </data>
-  <data name="Pdf.PERCENTAGEWASTAGE" xml:space="preserve">
-    <value>%Потери</value>
-  </data>
-  <data name="Pdf.PIERCING_NUMBER" xml:space="preserve">
-    <value>КОЛИЧЕСТВО ПРОКОЛОВ ЛИСТА</value>
   </data>
   <data name="Pdf.QNTY" xml:space="preserve">
     <value>Кол-во</value>
@@ -1662,12 +1295,6 @@
   <data name="Pdf.THICKNESS" xml:space="preserve">
     <value>Толщина</value>
   </data>
-  <data name="Pdf.TIME_LEADIN" xml:space="preserve">
-    <value>ОБЩЕЕ ВРЕМЯ ЗАХОДА НА КОНТУР</value>
-  </data>
-  <data name="Pdf.TIME_MARKING" xml:space="preserve">
-    <value>ВРЕМЯ МАРКИРОВКИ КОНТУРОВ</value>
-  </data>
   <data name="Pdf.TOP_EDGE" xml:space="preserve">
     <value>Верхний отступ</value>
   </data>
@@ -1675,9 +1302,6 @@
     <value>Итого</value>
   </data>
   <data name="Pdf.TOTAL_COST" xml:space="preserve">
-    <value>Общая стоимость</value>
-  </data>
-  <data name="Pdf.TOTAL_CUTTING_COST" xml:space="preserve">
     <value>Общая стоимость</value>
   </data>
   <data name="Pdf.TOTAL_CUTTING_TIME" xml:space="preserve">
@@ -1698,26 +1322,11 @@
   <data name="Pdf.TOTAL_PIERCING_TIME" xml:space="preserve">
     <value>Время на проколы</value>
   </data>
-  <data name="Pdf.TOTAL_REUSABLE_WEIGHT" xml:space="preserve">
-    <value>Общий вес листа многоразового использования</value>
-  </data>
-  <data name="Pdf.TOTAL_SCRAP_WEIGHT" xml:space="preserve">
-    <value>Общий вес металлолома</value>
-  </data>
   <data name="Pdf.TOTAL_SHEET_WEIGHT" xml:space="preserve">
     <value>Вес листа </value>
   </data>
   <data name="Pdf.TOTAL_USED_SHEET" xml:space="preserve">
     <value>Общее количество использованных листов</value>
-  </data>
-  <data name="Pdf.TOTAL_WASTE_WEIGHT" xml:space="preserve">
-    <value>ОБЩАЯ МАССА ОТХОДОВ</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_PARTS" xml:space="preserve">
-    <value>Итого ВЕС ДЕТАЛЕЙ</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_WASTE" xml:space="preserve">
-    <value>Итого ВЕС ОТХОДА</value>
   </data>
   <data name="Pdf.Top_Bevel_Angle" xml:space="preserve">
     <value>Верхний угол</value>
@@ -1727,12 +1336,6 @@
   </data>
   <data name="Pdf.Total_Cut_List" xml:space="preserve">
     <value>Полный список сокращений</value>
-  </data>
-  <data name="Pdf.USED_LENGTH" xml:space="preserve">
-    <value>Б ДЛИНА</value>
-  </data>
-  <data name="Pdf.USED_WIDTH" xml:space="preserve">
-    <value>Б ширина</value>
   </data>
   <data name="Pipe.2DDevelopment" xml:space="preserve">
     <value>Развёртка 2D</value>
@@ -1841,9 +1444,6 @@
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>Ответвление должно выходить за линию реза</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>Толщина стенки B</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Количество</value>
@@ -2010,9 +1610,6 @@
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>K2 должен быть неотрицательным.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Смещение (мм)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Удлинение (мм)</value>
   </data>
@@ -2054,9 +1651,6 @@
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Длина (мм)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>Длина {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Длина</value>
@@ -2229,9 +1823,6 @@
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · Угол ответвления 2 (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Осевой угол (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Толщина стенки</value>
   </data>
@@ -2394,38 +1985,17 @@
   <data name="Properties.Degree" xml:space="preserve">
     <value>Степень</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Удалить группу</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Диаметр</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Направление</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>Расстояние до фаски в направлении х.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Расстояние до фаски в направлении у.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>Расстояние до шаг в направлении X.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Расстояние до шаг в направлении Y.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Расстояние</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>У частичное смещение</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>Введите нижний предел</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>Ввод длины фаски по осям Х и Y.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>Введите левую границу</value>
@@ -2439,26 +2009,14 @@
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>Введите правый край</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Введите угол поворота.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Введите название проекта.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Введите новые размеры листа.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Ввод размеров ступеньки.</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Введите размер эллипса.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>Введите верхнее поле</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Изменить количество</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>эллипс</value>
@@ -2477,12 +2035,6 @@
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Ввести текст</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>Введите расстояние для первой линии.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>Введите расстояние для второй линии.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>Исключить</value>
@@ -2525,12 +2077,6 @@
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Является ведущим в</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Значение по умолчанию</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Используется если отступ одинаковый для всех выделенных объектов</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>Оставить исходный контур</value>
@@ -2619,9 +2165,6 @@
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Вращения</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>Сохранить все файлы</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Масштаб</value>
   </data>
@@ -2631,20 +2174,8 @@
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Установите настройки текста</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>код остатка</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>Название проекта</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Курсив</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>Длина ступеньки по оси Х</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Длина ступеньки по оси Y</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Деловой остаток</value>
@@ -2715,9 +2246,6 @@
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Высота текста</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Размер</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Стиль текста</value>
   </data>
@@ -2733,26 +2261,11 @@
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Погрешность</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Определяет значение терпимости для проверки замкнутый контур</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>верхний</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Единица измерения</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>пользовательские данные</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Разгруппировать всех групп</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Разгруппировать выбранной фигуры</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Разгруппировать выбранной группы</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Ширина</value>
@@ -2765,9 +2278,6 @@
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>XВсего</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>Длина по оси Х</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-Радиус Эллипс</value>
@@ -2787,9 +2297,6 @@
   <data name="Properties.YWhole" xml:space="preserve">
     <value>YВсего</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Длина по оси Y</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-Радиус Эллипс</value>
   </data>
@@ -2804,9 +2311,6 @@
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Укажите, если он внутри или снаружи смещение</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>Укажите, если он должен делать частичные компенсации, в случае полного смещения не удалось</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Указывается если исходный контур остается или перемещается с отступом</value>
@@ -2910,9 +2414,6 @@
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>Не удалось прочитать это изображение.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Изменить вращение</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>Не удалось открыть задание симуляции.</value>
   </data>
@@ -2943,13 +2444,6 @@
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>Окружность
 </value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Нажмите "Найти ошибку" для обнаружения ошибок в контуре/Нажмите "Исправить" для исправления ошибки&#9;&#9;&#9;
-</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Нажмите на объект, чтобы удалить скос</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>Выберите направление общего реза смежных сторон контуров</value>
@@ -3116,9 +2610,6 @@
     <value>Введите величину погрешности (рекомендуемая величина 0,1 мм). Нажмите "Упростить контур"&#9;&#9;&#9;
 </value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Введенное значение допуска. Выберите применяется окно.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Введите параметры&#32;
 </value>
@@ -3126,9 +2617,6 @@
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>Линия
 </value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Выберите начальную точку (Нажмите F8 для ортогональной линии)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>Зеркальное отображение
@@ -3174,12 +2662,6 @@
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>нажмите Enter для завершения</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Нажмите на объект, чтобы применить скос. Нажмите клавишу F9, чтобы просмотреть фаски</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Нажмите 'я', чтобы выбрать новый объект</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Нажмите 'я', чтобы начать новую модель</value>
@@ -3427,12 +2909,6 @@
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>Существует ошибка при загрузке файла DXF</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>Название проекта:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>Длина</value>
   </data>
@@ -3463,9 +2939,6 @@
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Быстрый Верстка</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>Сохраненный раскрой</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Выбор деталей</value>
   </data>
@@ -3477,9 +2950,6 @@
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>Название детали</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Сплайн не поддерживается</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>Ширина</value>
@@ -3498,9 +2968,6 @@
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>Отмена</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>Невозможно создать форму</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Окружность</value>
@@ -3568,9 +3035,6 @@
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Библиотека стандартных деталей</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>Значение не может быть неопределенным или нулевым</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Ширина</value>
   </data>
@@ -3609,9 +3073,6 @@
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Направление резания по оси Y</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Выберите приоритет направления резки</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>Сила тока</value>
@@ -3705,12 +3166,6 @@
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>Пересечение</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Пожалуйста, убедитесь, мосты, как показано в примере. Таким образом, внутренние формы не выпадает. Хотите изменить форму?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>Нет</value>
@@ -3988,23 +3443,14 @@
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Скруглённый угол</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>RoundCorner Cut диалогового окна настройки</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>Выберите вид петли</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Круглый Выберите стратегию режущий угол</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Треугольный угол</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Отмена</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Варианты совмещенного реза деталей</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Зеркало</value>
@@ -4020,12 +3466,6 @@
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Поворот</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Выберите Ручная Commoncut уровень</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Выберите способ</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Одна линия</value>
@@ -4684,9 +4124,6 @@
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Микроперемычка</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Подробности</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-код</value>
   </data>
@@ -4747,9 +4184,6 @@
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Дуга: 3 точки</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>Вы уверены, что хотите выйти из программы?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>Восходящий</value>
   </data>
@@ -4764,9 +4198,6 @@
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Автоматически обрезать остаток</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Auto Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Автоматическая траектория инструмента</value>
@@ -4860,9 +4291,6 @@
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Окружность</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Окружность По Радиусу</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Удалить траекторию</value>
@@ -4981,9 +4409,6 @@
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>нисходящий</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>Помощь Он-Лайн</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Найти ошибку</value>
   </data>
@@ -5011,29 +4436,14 @@
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>край</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>CAM формы</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Изменить размеры листа</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Изменить размеры листа</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>затраченное время</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Эллипс</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Эллипс По 3 Вершинам Параллелограмма</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>Конец выбора</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>Завершить выбор и перенаправить на %PRODUCT%</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -5050,9 +4460,6 @@
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>экспорт</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Сохранить DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Сохранить DXF</value>
   </data>
@@ -5064,12 +4471,6 @@
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>Экспорт номер файла</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Экспорт файлов Настройка</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>экспорт форматы</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Сохранить PDF</value>
@@ -5091,9 +4492,6 @@
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>В размер экрана</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Fly Cut</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>Порядок резки</value>
@@ -5119,9 +4517,6 @@
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>Открыть DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>Открыть Dwg</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>Открыть ESSI</value>
   </data>
@@ -5131,9 +4526,6 @@
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Неверный лист маржа</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>Иов</value>
   </data>
@@ -5142,9 +4534,6 @@
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Присоединиться</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>Параметры захода/выхода</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>Петли</value>
@@ -5167,9 +4556,6 @@
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Вырезать кромку</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>Изменить направление резания</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Удалить</value>
   </data>
@@ -5178,9 +4564,6 @@
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Измерить</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Выход</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Горизонтальный</value>
@@ -5215,9 +4598,6 @@
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>открыто</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>По точкам</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Печать</value>
   </data>
@@ -5226,9 +4606,6 @@
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Поворот</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Поворот на угол</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Сохранить</value>
@@ -5278,17 +4655,11 @@
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Линия-дуга</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Отрезок По Углу И Длине</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>Линейное измерение</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Тип резки</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Масштаб</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Группировать</value>
@@ -5313,9 +4684,6 @@
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Остаток вручную</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Руководство Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>Отступы</value>
@@ -5356,14 +4724,8 @@
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Вертикальная симметрия</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Изменить все одинаковые части</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>Изменить петлю</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Изменить же положение части</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Изменение Tools</value>
@@ -5419,9 +4781,6 @@
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>Откройте форму</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Открыть раскрой</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Настройки</value>
   </data>
@@ -5473,17 +4832,11 @@
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Многоугольник</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Многоугольник По Описанной Окружности</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>Полилиния</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Нажмите, чтобы применить введите</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Печать</value>
@@ -5503,14 +4856,8 @@
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Прямоугольник</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Прямоугольник По Двум Сторонам И Углу</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Общий рез прямоугольников</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Определить размер заготовки</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>Повторить</value>
@@ -5569,9 +4916,6 @@
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Сохранить остаток</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Сохранить раскрой</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Масштаб</value>
   </data>
@@ -5589,9 +4933,6 @@
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Выбор режима</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Сохранить в G кодах</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>установка</value>
@@ -5620,17 +4961,11 @@
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>Размер листа</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Лист Инструменты</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Ширина листа</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>Листы</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Показать / Скрыть</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>Показать линейки</value>
@@ -5643,9 +4978,6 @@
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>серебро</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>Симуляция MPG</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Симуляция резки</value>
@@ -5687,9 +5019,6 @@
     <value>Проверить файл симуляции</value>
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
-    <value>Ввод текста</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
     <value>Ввод текста</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
@@ -5992,9 +5321,6 @@
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Сохранить</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Сохранить как</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>У вас нет разрешения на сохранение в этом месте</value>
   </data>
@@ -6046,9 +5372,6 @@
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Закрыть</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Контроль Моделирование</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Скорость резания:</value>
   </data>
@@ -6069,9 +5392,6 @@
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Старт</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Нажмите клавишу Enter чтобы применить</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>реальный</value>
@@ -6177,9 +5497,6 @@
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Моделирование</value>
-  </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Моделирование Speed:</value>
   </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Плавность:</value>
@@ -6334,12 +5651,6 @@
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>Количество контуров</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>Преобразовать дуги в дуги?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>Обработать и слить существующие дуги</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>линии</value>
   </data>
@@ -6436,20 +5747,8 @@
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>Незначительный диаметр</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Малый радиус</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>создать новую папку</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>Удалить</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Ошибка видеокарты!</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>Не показывать это снова</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Закрыть</value>
@@ -6577,9 +5876,6 @@
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Добавить символ между именем файла и Numbers</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>Дополнительные углы</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Использование только администратором</value>
   </data>
@@ -6597,9 +5893,6 @@
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Подтвердить</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Применить скос на угловых дуг и петель</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6645,9 +5938,6 @@
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Выбрать</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>CAM Расстояние</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Настройки расчёта</value>
@@ -6820,23 +6110,14 @@
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>выбор угла привязки</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>порядок резки внутренних контуров</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>внутренний контур</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>пересечение</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Неверный пароль!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>недействительный остаток</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Ширина реза в симуляции</value>
@@ -6892,9 +6173,6 @@
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>Сила тока</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>Interpolation Angle can not be less than min interpolation angle</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Максимальный угол интерполяции</value>
   </data>
@@ -6906,9 +6184,6 @@
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>середина</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>Interpolation Angle can not be less than 1.2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Угол интерполяции Мин.</value>
@@ -6951,9 +6226,6 @@
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>Открытый контур</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>порядок резки внешних контуров</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>внешний контур</value>
@@ -7035,18 +6307,6 @@
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>Правый отступ</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Вращение 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Вращение 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Вращение 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Вращение 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Угол поворота</value>
@@ -7246,9 +6506,6 @@
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>использовать заходы и выходы по умолчанию</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>Используйте Количество вращений</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Припуск из базы данных</value>
   </data>
@@ -7339,14 +6596,8 @@
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Фактический размер</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>Б Размер</value>
@@ -7588,9 +6839,6 @@
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Выбрать положение</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>Установите настройки текста</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>Курсив</value>
   </data>
@@ -7627,12 +6875,6 @@
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Найти ошибку</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Значение ошибки</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Значение ошибки &lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Исправить ошибку</value>
   </data>
@@ -7653,9 +6895,6 @@
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Закрыть</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Контроль Моделирование</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Скорость резания:</value>
@@ -7678,9 +6917,6 @@
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Старт</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Нажмите клавишу Enter чтобы применить</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>реальный</value>
   </data>
@@ -7695,9 +6931,6 @@
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Моделирование</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Моделирование Speed:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Вкл. звук</value>

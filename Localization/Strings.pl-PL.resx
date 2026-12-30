@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>Nie znaleziono obszaru rysunku.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Kontur = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>Linie równoległe się nie przecinają.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>Kursor nie znajduje się w żadnej ćwiartce.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Obiekty wed?ug ?wiartek</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>Nie udało się zmienić kierunku cięcia.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Utw?rz i edytuj zapasy blach</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>Typ 2 (dodanie r??nicy do ostatniego wiersza)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>Typ 1 (interpolacja r?wnomierna)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>Typ generowania ESSI</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Ustawienia ci?cia w locie</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Nieprawidłowe najście lub zejście</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>Część nie mieści się na arkuszu</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>Podgl?d kszta?t?w CAM</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Arkusz magazynowy</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>Nie udało się automatycznie wygenerować ścieżki narzędzia.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Użyj większego arkusza. Sprawdź wymiary największej części wybranej do rozmieszczenia, aby ustalić wymagany rozmiar arkusza.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Używany arkusz magazynowy</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Pulpit</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>Sprz?t graficzny nie m?g? narysowa? widoku.
-
-Zaktualizuj sterownik graficzny lub sprawd? sprz?t graficzny.
-
-System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Nieprawid?owy tekst wej?ciowy</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*R??NE*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>Niedostępne</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>OK</value>
@@ -220,59 +186,8 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   <data name="Common.Properties" xml:space="preserve">
     <value>Właściwości</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Błąd wyboru.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Rysuj</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Podaj uchwyt okna jako liczbę dziesiętną.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Zablokuj dane</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>Maks. k?t D</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>Maks. r??nica k?ta D</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>Maks. k?t linii</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>Maks. r??nica k?ta linii</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>Maks. d?ugo?? linii</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>Min. k?t D</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>Min. r??nica k?ta D</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>Min. k?t linii</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>Min. r??nica k?ta linii</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>Min. d?ugo?? linii</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Test k?ta D rury</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Zakończono. Niepowodzenia: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Od?wie? dane</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Wyzeruj indeks linii</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Zapisany plik: {0}</value>
@@ -285,18 +200,6 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Dodaj pliki Pierwszej</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Rodzaj materiału Dodaj powiodła się.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Proszę wprowadzić litery tylko Nazwa materiału.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Alternatywne ustawienia Ołów</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Alternatywne Ustawienia Ołów nie znaleziono dla wybranego materiału.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Kąt</value>
@@ -315,9 +218,6 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Auto powszechne cięcia ołowiu generacji nie udało do wybranego obiektu.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Auto pozostałością jest już istnieją. Czy chcesz go zaktualizować?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Auto Generator Ścieżki Narzędzia</value>
@@ -355,15 +255,6 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>Pliki CAM .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Flip</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotation</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Forma nie jest zamknięty. Czy zmienić kształt?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Błąd w kształcie</value>
   </data>
@@ -372,9 +263,6 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Kształt jest nieprawidłowy do cięcia, ponieważ zawiera długość jest mniejsza niż 0,01. Czy można edytować kształtu?</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Anulowanie Zagnieżdżanie</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>Eksportuj plik CCA</value>
@@ -391,24 +279,8 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>Import plików CCM</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Punkt Środkowy</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>Zmieniono sekwencję cięcia i istniejąca sekwencja cięcia ścieżki narzędzia (#EXISTINGSEQUENCE#) nie pasuje do wybranej sekwencji cięcia (#NEWSEQUENCE#).
-Czy chcesz zregenerować istniejącą narzędzię?
-
-
-Uwaga: Prędkość posuwu będzie zawsze obliczana na podstawie wybranej sekwencji cięcia (#NEWSEQUENCE#) z menu fazowania.
-Jeśli klikniesz [YES], wygenerowana ścieżka narzędzia zostanie utracona, a nowa ścieżka narzędzia zostanie wygenerowana automatycznie.
-Jeśli klikniesz [NO], istniejąca ścieżka narzędzia nie zostanie zregenerowana, ale istniejąca prędkość posuwu ścieżki narzędzia zostanie obliczona na podstawie nowej sekwencji cięcia.
-Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Sprawdź kształt zamknięty</value>
@@ -416,17 +288,11 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Okrąg</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Wyczyść wszystko</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Zamknięty kształt</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Błąd podczas tworzenia zbliżonego kształtu</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Coming Soon</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>Eksplodować typowych kształtów ciętych</value>
@@ -464,9 +330,6 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>Konwersja w toku</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Obiekt został przekształcony z tekstem do wektora.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Wymieniać Do łuki</value>
   </data>
@@ -476,26 +339,14 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Prawidłowe działanie Contour Failed.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Korekcja Konturu Zakończona Pomyślnie.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>To może trwać bardzo długo. \ n \ n "+"Czy chcesz kontynuować?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Liczenie węzłów i konturów</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>Ścieżka cięcia</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>Cięcie ścieżki wybrane części zostaną usunięte, kontynuować?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>cięcie krawędzi</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>Ołów nie jest generowany / modyfikacji niektórych części w związku z niewydolnością osi c.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Anuluj</value>
@@ -509,9 +360,6 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>ścięcie</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Obliczanie konturu i węzły</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>Punkty kontrolne</value>
   </data>
@@ -524,14 +372,8 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>Baza danych</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Dodaj danych nie powiodło się.</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Dane usunąć się nie powiodła.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Aktualizacji danych nie powiodło się.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Untitled</value>
@@ -572,10 +414,6 @@ Jeśli klikniesz [CANCEL], nie wykona żadnej operacji.</value>
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Błąd ścieżka do katalogu</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Sprawdź LeadIn i LeadOut Leangth nie powinna być większa niż DistanceBetweenShapes.
-Czy na pewno chcesz kontynuować?</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>Odległość jest zbyt duża dla wybranego kształtu (ów).</value>
   </data>
@@ -612,23 +450,14 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>Pliki DXF .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>Import DXF</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Remis Remnamt:</value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Usuń LeadIn: Kliknij kształt, aby usunąć leadin Auto generowanie i</value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Wykrywanie nakładania, przecięcia i połączenia.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>Punkt początkowy</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>Punkt końcowy</value>
@@ -654,9 +483,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>Błędy są podświetlone. Proszę poprawić błędy.</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Wykryto błąd kształtu</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Błąd w kształcie</value>
   </data>
@@ -665,12 +491,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>Pliki ESSI .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>Nem sikerült bejelentkezni kivétel! Kérjük, ellenőrizze, hogy rendelkezik megfelelő jogokkal, hogy jelentkezzen be, kivéve a következő helyen található:% telepítési könyvtár% / Temp / Naplók</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>Błąd eksportu</value>
@@ -696,12 +516,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Nie udało się zapisać arkusz .</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Błąd rozwoju funkcji</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>Ta funkcja jest w fazie rozwoju</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>Zapisane.</value>
   </data>
@@ -726,9 +540,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Nazwa folderu</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>Dla commoncut części, ołowiu mogą być generowane jedynie na wspólnych obiektów strony.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>Plik o tej samej nazwie znajduje się już</value>
   </data>
@@ -737,9 +548,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>Pierwszy</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>Pliki NC .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>Proszę wygenerować ścieżkę narzędzia przed eksportem pliku.</value>
@@ -771,20 +579,11 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>Nieprawidłowy Grupowanie</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Tylko wartości logicznych (prawda / fałsz) mogą</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>Invalid Lead Generation</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>Dla jednego lub więcej wybranych otworów, ołów został już wygenerowany. Operacja nie zostanie wykonana na tych częściach.Czy chcesz kontynuować?</value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>Dla jednego lub więcej wybranych otworów, ołów został już wygenerowany. Operacja nie zostanie wykonana na tych częściach.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Proszę podać rodzaj materiału o prawidłowych natężenie</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Nieprawidłowy Offset</value>
@@ -819,12 +618,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Kształt nie może być offsetted!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Nieprawidłowy adres URL</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Ciąg wejściowy nie był w odpowiednim formacie</value>
   </data>
@@ -839,9 +632,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Ostatni krawędź cięcia nie może być wykonana w kształcie posiada mikro przyłączyć</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>Walidacja LeadOut LeadIn</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>Ołów nie może być wygenerowany z powodu przecięcia.</value>
@@ -858,17 +648,11 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>Ołów jest już istnieją na wybranej krawędzi.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>Lead nie jest generowany dla wszystkich wewnętrznych kształtów.Czy stil chcesz kontynuować?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>Wymagane jest “wejście”, aby wykonać operację.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Ustawienia Ołów</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Lead ustawienia zapisane.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Lead zapisywanie ustawień nie udało.</value>
@@ -887,10 +671,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Linia Łuk: Wybierz Object (s), naciśnij Ctrl + D Finish wyboru, Esc, aby anulować operację</value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Czy na pewno chcesz załadować wybrane zadanie?
-Ładowanie wybrane zadanie wyczyści aktualną siatkę.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>Załadować pliki z poprzedniego rozmieszczania?</value>
@@ -913,26 +693,17 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>Oznaczanie tekstu nie mieści się w części!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Gospodarka Materiałowa</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Wymiary pomiaru</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>Nie można wykonać mikropołączenia na ukośnej krawędzi (ach)</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>Nie można wykonać mikro złącze na kształt wspólnego cięcia (s)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Micro wspólne nie mogą być generowane w tym miejscu</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>Lustrzane Odbicie</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Mysz koordynacji</value>
   </data>
   <data name="Messages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>Proszę wybrać jedną linię</value>
@@ -985,9 +756,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Dane nieodnalezione</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>Nie znaleziono kształt zamknięty</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>Żadna z części (a) są dostępne w arkuszu.</value>
   </data>
@@ -1018,9 +786,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>Operacja nie powiodła się</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>Nie można wykonać operacji ze względu na aktualny wzór jest już generowany dla wybranego kształtu (s)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Punkt odniesienia</value>
   </data>
@@ -1047,9 +812,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset Kształt: Wybierz Offset Value, Esc, aby anulować operację</value>
-  </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Kształt potrącenie nie, czy chcesz, aby kontynuować bez potrącenia?</value>
   </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset nie powiodło się!</value>
@@ -1078,17 +840,8 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Należy zwiększyć wartość tolerancji.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Proszę wybrać tylko jeden obiekt, aby wyświetlić właściwości</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>Proszę zmienić wartość tolerancji i spróbować ponownie.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Proszę czekać</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Proszę czekać, podczas gdy program jest obliczenie gniazdowania</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Pont</value>
@@ -1098,9 +851,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>Łamana</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Problem w tworzeniu kształtu krzywki</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>Okno właściwości nie jest obsługiwane dla wybranego typu.</value>
@@ -1141,14 +891,8 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>REMNANT_MARKING_NOT_ALLOW</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Aktualizacja Część Rozstaw ponownie gniazdo zamontowane części na arkuszu.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>Resolveing ​​NotConnected Punkty</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Resolveing ​​Nakładające</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Rozwiązywanie Intersection</value>
@@ -1158,18 +902,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>Wartość powinna być między -36000 do 36000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>Zmniejszenie Punkty Obiekt</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Usuwanie obiektów nakładających</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Rozwiązanie połączenia.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Rozwiązywanie skrzyżowań.</value>
   </data>
   <data name="Messages.ResolvingOverlapping" xml:space="preserve">
     <value>Rozwiązywanie pokryw.</value>
@@ -1189,9 +921,6 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Zapisz Plik</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Współczynnik skalowania X &amp; Y powinien być taki sam</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>Dla łuków, okręgów i Polygon minimalnej wartości z X i Y będą rozpatrywane.</value>
   </data>
@@ -1203,9 +932,6 @@ Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>Proszę zaznaczyć kształt.</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Wybierz brzeg części Aby rozpocząć wspólne Cut.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>Proszę wybrać obiekty ze skośnego samej części</value>
@@ -1255,14 +981,8 @@ Czy na pewno chcesz kontynuować?</value>
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Proszę wybrać kształt tekstu.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>Istniejąca sekwencja cięcia ścieżki narzędzia nie pasuje</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Kształt (s) są już eksplodował</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes są z blachy chcesz zorganizować shpes, które nadają się do arkusza?</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>Kształt jest zamknięty.</value>
@@ -1277,15 +997,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Arkusz zapisane informacje</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Margines Karta nie może być mniejsza, że zero</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Margines błędu arkusza</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>Zapisywanie Nazwy Zlecenia</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Zapisano w magazynie arkuszy.</value>
@@ -1304,9 +1015,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>Wartość ta powinna wynosić od 3 do 360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Skos musi być pomiędzy -90 do 90 lat.</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Ostrzeżenie: niektóre kontury nie zostały zredukowane. Nadal generować program?</value>
@@ -1347,9 +1055,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Wybierz Start Point</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>Ustawianie opcji PDF Eksportuj</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Kształt Deleted</value>
   </data>
@@ -1361,9 +1066,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Tekst</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Tekst do wektora</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>Nie znaleziono odpowiednich obiektów do konwersji</value>
@@ -1404,15 +1106,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Wybierz Segmenty przyciąć.</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Prosimy wprowadzić unikalną wartość dla nazwy typu materiału.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Prosimy wprowadzić unikalną wartość dla nazwy materiału.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Wybierz unikalną wartość dla grubości dla danego materiału.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Aktualizować blachę</value>
   </data>
@@ -1425,26 +1118,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Messages.Ungroup_selected_group" xml:space="preserve">
     <value>Rozgrupuj wybrane grupy</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Wybierz prawidłowy kształt zamknięty, jako narzędzia do cięcia</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Wpisz numeryczne gęstości materiału.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Proszę podać nazwę materiału lub gęstości.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Wybierz prawidłowy kształt tekstu.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Wpisz alfanumeryczne na Rodzaj materiału.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Proszę używać poprawnej wartości liczbowej wartości od 1 do 999 za grubość / offset.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Proszę podać wartość liczbową za grubość / offset / prędkość cięcia.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} z identyfikatorem komputera ({1}) nie został znaleziony w bazie danych, sprawdź bazę danych.</value>
@@ -1464,14 +1139,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Nie znaleziono typów materiałów w bazie danych na podstawie Materiał - {0} i Grubość - {1}, proszę zweryfikować bazę danych.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Proszę usunąć wszystkie rekordy dziecka pierwszy materiał.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Punkt Vertex</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>Czy na pewno chcesz usunąć wszystkie obiekty?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>Szerokość</value>
@@ -1481,9 +1150,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / Out: Przytrzymaj klawisz Ctrl, aby powiększyć, Przytrzymaj klawisz Shift, aby pomniejszyć, Esc, aby anulować operację</value>
-  </data>
-  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
-    <value>SteelsFab OPROGRAMOWANIE</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Amperaż</value>
@@ -1503,29 +1169,17 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pdf.COMMON_LINES" xml:space="preserve">
     <value>Wspólna Krawędź</value>
   </data>
-  <data name="Pdf.COMPANY_NAME" xml:space="preserve">
-    <value>COMPANY NAME</value>
-  </data>
   <data name="Pdf.CUSTOMER_NAME" xml:space="preserve">
     <value>Nazwa Użytkownika</value>
   </data>
   <data name="Pdf.CUTTING_COST" xml:space="preserve">
     <value>Koszt Cięcia</value>
   </data>
-  <data name="Pdf.CUTTING_LENGTH" xml:space="preserve">
-    <value>CUTTING LENGTH</value>
-  </data>
   <data name="Pdf.CUTTING_PATH_LENGTH" xml:space="preserve">
     <value>Długość ścieżki cięcia</value>
   </data>
   <data name="Pdf.CUTTING_TIME" xml:space="preserve">
     <value>Czas Cięcia</value>
-  </data>
-  <data name="Pdf.CYCLE_TIME_TO_START_THE_PROGRAM" xml:space="preserve">
-    <value>CYCLE TIME TO START THE PROGRAM</value>
-  </data>
-  <data name="Pdf.DISTANCE_BETWEEN_PARTS" xml:space="preserve">
-    <value>DISTANCE BETWEEN PARTS</value>
   </data>
   <data name="Pdf.EXTRA_CUTTING" xml:space="preserve">
     <value>extra cięcia</value>
@@ -1554,9 +1208,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pdf.MARKING_PATH_LENGTH" xml:space="preserve">
     <value>Długość ścieżki znakowania</value>
   </data>
-  <data name="Pdf.MARKING_TIME" xml:space="preserve">
-    <value>Czas Trasowania</value>
-  </data>
   <data name="Pdf.MATERIAL" xml:space="preserve">
     <value>Materiał</value>
   </data>
@@ -1566,9 +1217,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pdf.MICROJOINT" xml:space="preserve">
     <value>Mikromostki</value>
   </data>
-  <data name="Pdf.NET_WEIGHT" xml:space="preserve">
-    <value>NET WEIGHT</value>
-  </data>
   <data name="Pdf.PAGE" xml:space="preserve">
     <value>Strona</value>
   </data>
@@ -1577,9 +1225,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pdf.PART_CUTTING_TIME" xml:space="preserve">
     <value>Czas Cięcia Części</value>
-  </data>
-  <data name="Pdf.PART_MEASUREMENTS" xml:space="preserve">
-    <value>PART MEASUREMENTS</value>
   </data>
   <data name="Pdf.PART_NAME" xml:space="preserve">
     <value>Nazwa Cęści</value>
@@ -1604,15 +1249,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pdf.PART_WEIGHT" xml:space="preserve">
     <value>Waga Części</value>
-  </data>
-  <data name="Pdf.PERCENTAGEUSED" xml:space="preserve">
-    <value>%Użyte</value>
-  </data>
-  <data name="Pdf.PERCENTAGEWASTAGE" xml:space="preserve">
-    <value>%Odpad</value>
-  </data>
-  <data name="Pdf.PIERCING_NUMBER" xml:space="preserve">
-    <value>PIERCING NUMBER</value>
   </data>
   <data name="Pdf.QNTY" xml:space="preserve">
     <value>Ilość</value>
@@ -1656,12 +1292,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pdf.THICKNESS" xml:space="preserve">
     <value>Grubość</value>
   </data>
-  <data name="Pdf.TIME_LEADIN" xml:space="preserve">
-    <value>Czas Wejścia</value>
-  </data>
-  <data name="Pdf.TIME_MARKING" xml:space="preserve">
-    <value>TIME MARKING</value>
-  </data>
   <data name="Pdf.TOP_EDGE" xml:space="preserve">
     <value>Górna Krawędź</value>
   </data>
@@ -1670,9 +1300,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pdf.TOTAL_COST" xml:space="preserve">
     <value>Koszt Całkowity</value>
-  </data>
-  <data name="Pdf.TOTAL_CUTTING_COST" xml:space="preserve">
-    <value>Koszt Cięcia</value>
   </data>
   <data name="Pdf.TOTAL_CUTTING_TIME" xml:space="preserve">
     <value>Całkowity Czas Cięcia </value>
@@ -1692,26 +1319,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pdf.TOTAL_PIERCING_TIME" xml:space="preserve">
     <value>Czas Przebić</value>
   </data>
-  <data name="Pdf.TOTAL_REUSABLE_WEIGHT" xml:space="preserve">
-    <value>Całkowita waga arkusza wielokrotnego użytku</value>
-  </data>
-  <data name="Pdf.TOTAL_SCRAP_WEIGHT" xml:space="preserve">
-    <value>Całkowita waga złomu</value>
-  </data>
   <data name="Pdf.TOTAL_SHEET_WEIGHT" xml:space="preserve">
     <value>Całkowita Waga Arkusza</value>
   </data>
   <data name="Pdf.TOTAL_USED_SHEET" xml:space="preserve">
     <value>Łączna liczba używanych arkuszy</value>
-  </data>
-  <data name="Pdf.TOTAL_WASTE_WEIGHT" xml:space="preserve">
-    <value>Całkowita Waga Odpadu</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_PARTS" xml:space="preserve">
-    <value>TOTAL WEIGHT PARTS</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_WASTE" xml:space="preserve">
-    <value>TOTAL WEIGHT WASTE</value>
   </data>
   <data name="Pdf.Top_Bevel_Angle" xml:space="preserve">
     <value>Kąt górnej fazy</value>
@@ -1721,12 +1333,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pdf.Total_Cut_List" xml:space="preserve">
     <value>Całkowita lista cięć części</value>
-  </data>
-  <data name="Pdf.USED_LENGTH" xml:space="preserve">
-    <value>Użyta Szerokość</value>
-  </data>
-  <data name="Pdf.USED_WIDTH" xml:space="preserve">
-    <value>Użyta Długość</value>
   </data>
   <data name="Pipe.2DDevelopment" xml:space="preserve">
     <value>Rozwinięcie 2D</value>
@@ -1835,9 +1441,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>Odgałęzienie musi wystawać poza cięcie</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>Grubość ścianki B</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Liczba</value>
@@ -2004,9 +1607,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>K2 nie może być ujemne.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Przesunięcie (mm)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Przedłużenie (mm)</value>
   </data>
@@ -2048,9 +1648,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Długość (mm)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>Długość {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Długość</value>
@@ -2223,9 +1820,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · Kąt odgałęzienia 2 (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Kąt osiowy (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Grubość ścianki</value>
   </data>
@@ -2388,38 +1982,17 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.Degree" xml:space="preserve">
     <value>Stopień</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Usuń grupę</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Średnica</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Kierunku</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>Odległość do fazki w kierunku X.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Odległość do fazki w kierunku Y.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>Odległość do punktu w kierunku X.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Odległość do punktu w kierunku Y.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Odległość Pomiędzy</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>KOMPENSACJA CZĘŚCIOWA</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>Wprowadź margines dolny</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>Wpisz fazka długość w XY.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>Wprowadź lewy margines</value>
@@ -2433,26 +2006,14 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>Wprowadź prawego marginesu</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Wprowadź kąt Obrotu.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Wprowadź Nazwę.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Podaj Rozmiar arkusza.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Wprowadź długość linii Step .</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Wprowadź rozmiar elipsy.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>Wprowadź górny margines</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Ilosc Edytuj</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>elipsa</value>
@@ -2471,12 +2032,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Wprowadź Tekst</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>Wprowadź odległość do pierwszej linii.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>Wprowadź odległość do drugiej linii.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>wyklucza</value>
@@ -2519,12 +2074,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Czy prowadzenie w</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Domyślna wartość</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Określić, czy ten OffsetBy wartość powinna być używana do wszystkich wybranych obiektów</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>Zachowaj Oryginalny Kształt</value>
@@ -2613,9 +2162,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Obrót</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>Zapisz wszystkie pliki</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Skala</value>
   </data>
@@ -2625,20 +2171,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Wybierz Ustawienia Czcionki</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>Kod Sheet</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>Nazwa Arkusza</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Pochylenie</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>Oś-X</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Oś-Y</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Magazyn Arkuszy</value>
@@ -2709,9 +2243,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Wysokość Tekstu</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Rozmiar tekstu</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Styl Tekstu</value>
   </data>
@@ -2727,26 +2258,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Tolerancja</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Tolerancja Określa wartość, aby sprawdzić zamkniętego kształtu</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>Góra</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Jednostki</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>Dane użytkownika</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Rozgrupuj wszystkich grup</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Rozgrupuj wybrane Shape</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Rozgrupuj wybrane grupy</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Szerokość</value>
@@ -2759,9 +2275,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>XCałkowite</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>Oś-X</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-Promień Elipsa</value>
@@ -2781,9 +2294,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Properties.YWhole" xml:space="preserve">
     <value>Ycałkowite</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Oś-Y</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-Promień Elipsa</value>
   </data>
@@ -2798,9 +2308,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Podać, czy jest wewnątrz lub na zewnątrz offset</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>CZY MA WYKONAĆ CZĘŚCIOWĄ KOMPENSACJI , GDY PEŁNA KOMPENSACJA SIĘ NIE POWIODŁA?</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Określ, czy należy zachować pierwotny kształt lub wymienić jeden z offsetted</value>
@@ -2904,9 +2411,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>Nie udało się odczytać tego obrazu.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Zmień obrót</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>Nie można otworzyć zadania symulacji.</value>
   </data>
@@ -2937,13 +2441,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>OKRĄG
 </value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Kliknij WYKRYJ BLĄD aby sprawdzić/Kliknij NAPRAW BŁĄD aby poprawić rysunek
-</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Kliknij obiekt, aby usunąć skos</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>Kliknij na strzałki, aby połączyć dwie krawędzie</value>
@@ -3108,9 +2605,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Wprowadź wartość tolerancji. Wybierz REDUKCJA WĘZŁÓW aby poprawic rysunek.</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Wejście wartość tolerancji. Zaznacz pole Zastosuj.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Wprowadź zmienne
 </value>
@@ -3118,9 +2612,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>LINIA
 </value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Wybierz Punkt Początkowy (F8 - Linie Prostopadłe)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>ODBICIE
@@ -3168,12 +2659,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>Enter - zakończ</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Kliknij obiekt, aby zastosować skos. Naciśnij klawisz F9, aby podglądu skos</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Naciśnij przycisk "i", aby wybrać nowy obiekt</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Naciśnij przycisk "i", aby rozpocząć nowy wzór</value>
@@ -3420,12 +2905,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>Anuluj</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>Jest błąd podczas ładowania pliku DXF</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>Nazwa Zlecenia:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>Długość</value>
   </data>
@@ -3456,9 +2935,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Quick Nesting</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>Zapisane Rozmieszczania</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Wybierz Kształt</value>
   </data>
@@ -3470,9 +2946,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>Nazwa</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Spline nie jest obsługiwana</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>Szerokość</value>
@@ -3491,9 +2964,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>Anuluj</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>Nie można utworzyć kształt</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Okrąg</value>
@@ -3561,9 +3031,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Biblioteka Kształtów</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>Wartość nie może być null lub zero</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Szerokość</value>
   </data>
@@ -3602,9 +3069,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Kierunek skrawania w osi Y</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Wybierz priorytet kierunku skrawania</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>Natężenie</value>
@@ -3698,12 +3162,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>Przecięcie</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Proszę budowy mostów, jak pokazano w tym przykładzie. Więc wewnętrzne kształty nie wypadają. Czy chcesz zmienić kształt?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>Nie</value>
@@ -3981,23 +3439,14 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Zaokrąglony narożnik</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>Pętle</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>Rodzaj Pętli</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Wybierz Rodzaj Pętli</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Trójkątny narożnik</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Anuluj</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Ustawienie Wspólnej Krawędzi- Strategia</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Lustro</value>
@@ -4013,12 +3462,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Rotacja</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Wybierz Obsługi Poziom Commoncut</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Wybór Strategii</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Single Line</value>
@@ -4677,9 +4120,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikromostek</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Szczegóły</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
@@ -4740,9 +4180,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Łuk: 3 punkty</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>Czy na pewno chcesz zamknąć program?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>rosnąco</value>
   </data>
@@ -4757,9 +4194,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Linia odpadu automatycznie</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Auto okrągła Corner</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Obróbka automatyczna</value>
@@ -4856,9 +4290,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Okrąg</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Okrąg o Input Dialog</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Usuń obróbkę</value>
@@ -4977,9 +4408,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>malejący</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>Pomoc online</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Weryfikacja kształtów</value>
   </data>
@@ -5007,29 +4435,14 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>Krawędź</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>CAM Kształty</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Edytuj Margin arkusza</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Edytuj wymiary arkusza</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>Upływający czas</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Elipsa</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Elipsa z inputdialog</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>Zakończ wybór</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>Zakończ wybór i przekieruj do %PRODUCT%</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -5046,9 +4459,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>Eksport</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Eksport DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Eksport DXF</value>
   </data>
@@ -5060,12 +4470,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>Eksport numeru pliku</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Eksport ustawień pliku</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>Eksport formaty</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Eksport PDF</value>
@@ -5087,9 +4491,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>Dopasuj do ekranu</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Fly Cut</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>Strategia wspólnej krawędzi</value>
@@ -5115,9 +4516,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>importować DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>importować Dwg</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>importować Essi</value>
   </data>
@@ -5127,9 +4525,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Nieprawidłowy Arkusz Margines</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>ZDANIE</value>
   </data>
@@ -5138,9 +4533,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Przyłącz</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>Ustawienia we/wy</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>PĘTLE</value>
@@ -5163,9 +4555,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Tnij krawędź</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>Zmień kierunek cięcia</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Usuń obiekt</value>
   </data>
@@ -5174,9 +4563,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Wymiarowanie</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Wyjście</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Wymiar Poziomy</value>
@@ -5211,9 +4597,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>Otwórz</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>Wymiar liniowy</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Drukuj</value>
   </data>
@@ -5222,9 +4605,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Obróć</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Obróć o kąt</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Zapisz</value>
@@ -5274,17 +4654,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Line łuku</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Linia Z dialogowe,</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>Wymiar liniowy</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Technologia</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Powiekszenie</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Utwórz grupę</value>
@@ -5309,9 +4683,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Linia odpadu ręcznie</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Instrukcja Zaokrąglona</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>margines</value>
@@ -5352,14 +4723,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Lustro Poziom</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Modyfikować wszystkie identyczne części</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>Modyfikuj pętle</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Część modyfikować samej pozycji</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Modyfikowanie Narzędzia</value>
@@ -5415,9 +4780,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>Otwórz kształt</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Otwórz blachy</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Opcje</value>
   </data>
@@ -5469,17 +4831,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Wielobok</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Polygon Z dialogowe,</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>ŁAMANA</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Naciśnij klawisz Enter, aby zastosować</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Drukuj</value>
@@ -5499,14 +4855,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Prostokąt</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Prostokąt z Input Dialog</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Wspólna krawędź Półautomatycznie</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Edytuj rozmiar arkusza</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>Następny</value>
@@ -5568,9 +4918,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Zapisz odpad</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Zapisz na blachy</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Skala</value>
   </data>
@@ -5588,9 +4935,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Tryb wyboru</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Wyślij do Machine</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>Ustawienia</value>
@@ -5619,17 +4963,11 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>Edytuj wymiary arkusza</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Narzędzia arkuszy</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Szerokość Arkusza</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>Arkusze</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Pokaż / Ukryj</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>Pokaż linijkę</value>
@@ -5642,9 +4980,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>Srebrny</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>Symulacja pliku MPG</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Symulacja</value>
@@ -5687,9 +5022,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
     <value>Tekst</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
-    <value>Cut Text</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
     <value>Tekst Trasowany</value>
@@ -5991,9 +5323,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Zapisać</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Zapisz jako</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>Nie masz uprawnień do zapisywania w tej lokalizacji</value>
   </data>
@@ -6045,9 +5374,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Zamknij</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Symulacja sterowania</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Szybkość Cięcia:</value>
   </data>
@@ -6068,9 +5394,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Start</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Naciśnij klawisz Enter, aby zastosować</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>Real</value>
@@ -6176,9 +5499,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Symulacja</value>
-  </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Prędkość symulacji:</value>
   </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Gładkość:</value>
@@ -6333,12 +5653,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>Ilość konturów</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>Konwertuj łuki na łuki?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>Przetwarzanie i scalanie istniejących łuków</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>Linie</value>
   </data>
@@ -6435,20 +5749,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>Mniejsza Średnica</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Minor Radius</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>Utwórz Nowy Folder</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>Usuń</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Błąd karty graficznej!</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>Nie pokazuj tego ponownie</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Blisko</value>
@@ -6576,9 +5878,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Dodaj symbol pomiędzy nazwą pliku i numerem</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>Dodatkowe kąty</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Tylko dla Administratora</value>
   </data>
@@ -6596,9 +5895,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Zatwierdź</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Zastosuj skos na łukach narożnych i pętli</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6644,9 +5940,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Przeglądaj</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>CAM Odległość</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Ustawienia obliczeń</value>
@@ -6819,23 +6112,14 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>Przyrostowa Kąta</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>Strategia Cięcia Konturów Wewnętrznych</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>Kształt Wewnętrzny</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>Przecięcie</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Nieprawidłowe hasło!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>Niewłaściwy Odpad</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Szczelina Cięcia w Symulacji</value>
@@ -6891,9 +6175,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>Natężenie</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>Kąt interpolacji nie może być mniejszy niż minimalny kąt interpolacji</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Kąt interpolacji maks</value>
   </data>
@@ -6905,9 +6186,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>Punkt Środkowy</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>Kąt interpolacji nie może być mniejszy niż 1,2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Kąt interpolacji min</value>
@@ -6950,9 +6228,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>Kontur Otwarty</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>Strategia Cięcia Konturów Zewnętrznych</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>Kształt Zewnętrzny</value>
@@ -7034,18 +6309,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>Prawy Margines</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Obroty 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Obroty 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Obroty 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Obroty 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Kąt obrotu</value>
@@ -7245,9 +6508,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>Wejścia/Wyjścia z Bazy Danych</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>No Korzystanie z obrotów</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Użyj Szczeliny z Bazy Danych</value>
   </data>
@@ -7338,14 +6598,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Actual Size</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>Używane Rozmiar</value>
@@ -7587,9 +6841,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Wybierz położenie</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>Wybierz ustawienia czcionki</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>Pochylenie</value>
   </data>
@@ -7626,12 +6877,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Znajdź Błąd</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Wartość Błąd</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Wartość błędu &lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Napraw Błąd</value>
   </data>
@@ -7652,9 +6897,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Zamknij</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Symulacja sterowania</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Szybkość Cięcia:</value>
@@ -7677,9 +6919,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Start</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Naciśnij klawisz Enter, aby zastosować</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>Real</value>
   </data>
@@ -7694,9 +6933,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Symulacja</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Prędkość symulacji:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Głośność</value>

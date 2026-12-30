@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>لم يتم العثور على مساحة الرسم.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>المحيط = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>الخطوط المتوازية لا تتقاطع.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>لا يقع المؤشر في أي ربع.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>العناصر حسب الربع</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>تعذّر تغيير اتجاه القطع.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>إنشاء مخزون الصفائح وتعديله</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>النوع 2 (إضافة الفرق إلى السطر الأخير)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>النوع 1 (استيفاء متساوي الفواصل)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>نوع توليد ESSI</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>إعدادات القطع الطائر</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>مسار الدخول أو الخروج غير صالح</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>القطعة لا تتسع في الصفيحة</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>عارض أشكال CAM</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>صفيحة مخزون</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>تعذّر إنشاء مسار الأداة تلقائيًا.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>استخدم صفيحة أكبر. تحقّق من أبعاد أكبر قطعة محددة للتعشيق لتحديد مقاس الصفيحة المطلوب.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>صفيحة مخزون مستخدمة</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>سطح المكتب</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>تعذّر على عتاد الرسوميات رسم العرض.
-
-حدّث برنامج تشغيل الرسوميات أو تحقّق من العتاد.
-
-يتطلّب Windows 7 حزمة الخدمة Service Pack 1 وتحديث النظام الأساسي.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>نص الإدخال غير صالح</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*قيم مختلفة*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>غير متاح</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>موافق</value>
@@ -220,59 +186,8 @@
   <data name="Common.Properties" xml:space="preserve">
     <value>الخصائص</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>خطأ في التحديد.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>رسم</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>أدخل معرّف النافذة بصيغة عشرية.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>قفل البيانات</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>أقصى زاوية D</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>أقصى فرق في زاوية D</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>أقصى زاوية للخط</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>أقصى فرق في زاوية الخط</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>أقصى طول للخط</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>أدنى زاوية D</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>أدنى فرق في زاوية D</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>أدنى زاوية للخط</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>أدنى فرق في زاوية الخط</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>أدنى طول للخط</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>اختبار زاوية D للأنبوب</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>اكتمل. حالات الفشل: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>تحديث البيانات</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>إعادة ضبط فهرس الخط</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>الملف المحفوظ: {0}</value>
@@ -288,18 +203,6 @@
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>الرجاء إضافة الملفات أولًا</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>فشل المواد اكتب إضافة.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>الرجاء إدخال الأحرف الأبجدية فقط عن اسم المواد.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>إعدادات مدخل القطع البديلة</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>لم يتم العثور على إعدادات مدخل القطع البديلة للمادة المحددة.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>زاوية</value>
@@ -318,9 +221,6 @@
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>فشل إنشاء مدخل القطع المشترك تلقائيًا للعنصر المحدد.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>توجد بقايا تلقائية من قبل. هل تريد تحديثها؟</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>تم إنشاء مسار القطع تلقائيًا</value>
@@ -358,15 +258,6 @@
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>كام فليب</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>كام دوران</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>لم يتم إغلاق الشكل. هل تحرير الشكل؟</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>خطأ في إنشاء شكل CAM</value>
   </data>
@@ -375,9 +266,6 @@
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>الشكل غير صالح للقطع لأنه يحتوي على طول أقل من 0.01. هل تريد تحرير الشكل؟</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>جارٍ إلغاء ترتيب القطع </value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>تصدير ملف CCA</value>
@@ -394,24 +282,8 @@
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM ملف استيراد</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>نقطة المركز</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>لقد غيرت تسلسل القطع وتسلسل قطع مسار الأدوات الموجود (#EXISTINGSEQUENCE#) لا يتوافق مع تسلسل القطع المختار (#NEWSEQUENCE#).
-هل ترغب في تجديد toolapth الموجودة؟
-
-
-ملاحظة: سيتم احتساب Feedrate دائمًا بناءً على تسلسل القطع المختار (#NEWSEQUENCE#) من القائمة المائلة.
-إذا قمت بالنقر فوق [YES] ، فسوف تفقد مسار الأدوات الذي تم إنشاؤه وسيتم إنشاء مسار أدوات جديد تلقائيًا.
-إذا قمت بالنقر فوق [NO] ، فلن يتم إعادة إنشاء مسار الأدوات الحالي ولكن سيتم احتساب موجز مسار الأدوات الحالي استنادًا إلى تسلسل قطع جديد.
-إذا قمت بالنقر فوق [CANCEL] ، فلن تقوم بأي عملية.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>فحص الشكل المغلق</value>
@@ -419,17 +291,11 @@
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>دائرة</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>مسح الكل</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>شكل مغلق</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>خطأ في إنشاء الشكل المغلق</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>قريبا</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>تفكيك أشكال القطع المشترك</value>
@@ -467,9 +333,6 @@
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>التحويل قيد التقدم</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>وقد تم تحويل الكائن من النص لناقلات.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>تحويل إلى أقواس</value>
   </data>
@@ -479,26 +342,14 @@
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>فشلت عملية تصحيح المحيط.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>اكتمل تصحيح المحيط بنجاح.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>وهذا يمكن أن يستغرق وقتا طويلا جدا. \n\n "+" هل تريد الاستمرار؟</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>جارٍ عدّ العقد والمحيطات</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>قطع الطريق</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>سيتم حذف مسار قطع من أجزاء مختارة، متابعة؟</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>حافة تُقطع</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>لم يتم إنشاء أو تعديل مدخل القطع لبعض القطع بسبب خطأ في المحور C.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -512,9 +363,6 @@
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>شطب الحافة</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>جارٍ حساب المحيطات والعقد</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>نقاط التحكم</value>
   </data>
@@ -527,14 +375,8 @@
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>قاعدة البيانات</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>فشلت البيانات إضافة.</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>فشل حذف البيانات.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>فشل تحديث البيانات.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>بدون عنوان</value>
@@ -575,9 +417,6 @@
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>خطأ في مسار المجلد</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>يرجى التحقق من طول مدخل ومخرج القطع، يجب ألا يتجاوز المسافة بين الأشكال</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>المسافة كبيرة جدًا للأشكال المحددة.</value>
   </data>
@@ -614,20 +453,11 @@
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF الملفات .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>استيراد DXF</value>
   </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>:رسم بقايا ا</value>
-  </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>حذف المدخل: انقر على الشكل لحذف مدخل القطع وإنشائه تلقائيًا </value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>نقطة البداية</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>نقطة النهاية</value>
@@ -650,9 +480,6 @@
   <data name="Messages.ERROR" xml:space="preserve">
     <value>خطأ</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>تم الكشف عن خطأ في الشكل</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>خطأ في الشكل</value>
   </data>
@@ -661,12 +488,6 @@
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI الملفات  .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>فشل تسجيل استثناء! يرجى التحقق من إذا كان لديك الحقوق الكافية لتسجيل استثناء في الموقع التالي :%installation directory%/Temp/Logs</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>خطأ في التصدير</value>
@@ -692,12 +513,6 @@
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>فشل حفظ اللوح.</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>ميزة التنمية خطأ</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>هذه الميزة هي قيد التطوير</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>تم حفظ الملفات.</value>
   </data>
@@ -722,17 +537,11 @@
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>اسم المجلد</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>في قطع القطع المشترك لا يمكن إنشاء مدخل القطع إلا على العناصر المشتركة للقطعة.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>تمت إضافة ملف بالاسم نفسه من قبل</value>
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>الأول</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC  الملفات  .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>يرجى إنشاء مسار القطع قبل تصدير الملف.</value>
@@ -764,20 +573,11 @@
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>تجميع غير صالح</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>ويسمح فقط قيم منطقية (صح / خطأ)</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>غير صالح يؤدي جيل</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>يوجد مدخل قطع لواحد أو أكثر من الثقوب المحددة. لن تُنفذ العملية على هذه القطع. هل تريد المتابعة؟ </value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>يوجد مدخل قطع لواحد أو أكثر من الثقوب المحددة. لن تُنفذ العملية على هذه القطع.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>الرجاء إدخال نوع المادة وجود التيار صالحة</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>إزاحة غير صالحة</value>
@@ -812,12 +612,6 @@
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>لا يمكن إزاحة الشكل!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>عنوان URL غير صالح</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>تنسيق النص المُدخل غير صحيح</value>
   </data>
@@ -832,24 +626,6 @@
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>لا يمكن تحديد آخر حافة تُقطع على شكل فيه وصلة دقيقة</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>From:
-English
-▼
-To:
-Arabic
-▼
-Translate text or webpage
-CoOrdi
-Did you mean: Lead In Lead Out Validation
-Allow phonetic typing
-Type text or a website address or translate a document.
-Cancel
-Listen
-Read phonetically
-English to Arabic translation
-قيادي في التحقق من صحة تؤدي للخروج</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>لا يمكن إنشاء مدخل القطع بسبب التقاطع.</value>
@@ -866,17 +642,11 @@ English to Arabic translation
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>يوجد مدخل قطع للحافة المحددة من قبل.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>لم يتم إنشاء مدخل القطع لجميع الأشكال الداخلية. هل تريد المتابعة؟</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>يلزم وجود مدخل قطع على الشكل لتنفيذ هذه العملية</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>إعدادات مدخل ومخرج القطع</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>تم حفظ إعدادات مدخل ومخرج القطع.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>فشل حفظ إعدادات مدخل ومخرج القطع.</value>
@@ -895,10 +665,6 @@ English to Arabic translation
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>تحويل الخط إلى قوس: حدد العناصر، Ctrl + D لإنهاء التحديد، Esc لإلغاء العملية </value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>هل تريد حقا لتحميل وظيفة المختار؟
-وسوف تحميل الوظيفة المحددة مسح الشبكة الحالية.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>هل تريد تحميل الأشكال من آخر عملية ترتيب؟</value>
@@ -921,26 +687,17 @@ English to Arabic translation
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>لا تتسع القطعة لنص الوسم!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>إدارة المواد</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>قياس البعد</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>لا يمكن إنشاء وصلة دقيقة على حواف القطع المائل</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>لا يمكن أن تؤدي المشتركة الصغيرة على شكل قطع المشترك (ق)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>لا يمكن إنشاء وصلة دقيقة عند هذه النقطة</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>مرآة</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>الماوس بتنسيق</value>
   </data>
   <data name="Messages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>الرجاء اختيار خط واحد</value>
@@ -993,9 +750,6 @@ English to Arabic translation
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>لم يتم العثور على بيانات</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>لم يتم العثور على شكل مغلق</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>لا توجد قطع على اللوح.</value>
   </data>
@@ -1026,9 +780,6 @@ English to Arabic translation
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>فشلت العملية</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>لا يمكن إجراء العملية الحالية نظرا ليتم إنشاء نمط بالفعل لشكل محدد (ق)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>نقطة مرجعية</value>
   </data>
@@ -1055,9 +806,6 @@ English to Arabic translation
   </data>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>إزاحة الشكل: حدد قيمة الإزاحة، Esc لإلغاء العملية </value>
-  </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>تعويض فشل الشكل، هل تريد أن تستمر دون تعويض؟</value>
   </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>فشلت الإزاحة!</value>
@@ -1086,14 +834,8 @@ English to Arabic translation
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>يرجى زيادة قيمة التفاوت.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>الرجاء اختيار واحد فقط لعرض كائن الملكية</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>الرجاء الانتظار</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>يرجى الانتظار، يجري حساب ترتيب القطع</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>نقطة</value>
@@ -1103,9 +845,6 @@ English to Arabic translation
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>شكل متعدد الخطوط</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>مشكلة في إنشاء الشكل كام</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>نافذة الخصائص غير مدعومة للنوع المحدد.</value>
@@ -1146,14 +885,8 @@ English to Arabic translation
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>لوح البقايا غير صالح لإنشاء وسم نصي</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>سيؤدي تغيير المسافة بين القطع إلى إعادة ترتيب القطع الموضوعة على اللوح.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>جارٍ معالجة النقاط غير المتصلة</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Resolveing ​​تداخل</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>جارٍ معالجة التقاطعات</value>
@@ -1163,12 +896,6 @@ English to Arabic translation
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>يجب أن تكون القيمة بين ‎-36000‎ و36000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>الحد من نقاط كائن</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>إزالة الأجسام المتراكبة</value>
   </data>
   <data name="Messages.RotateWithMouse" xml:space="preserve">
     <value>تدوير شكل CAM: </value>
@@ -1185,9 +912,6 @@ English to Arabic translation
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>حفظ الملف</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>عامل القياس للحصول على س و ص يجب أن يكون نفسه</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>للقوس والدائرة والمضلع تُستخدم أصغر قيمة من X وY.</value>
   </data>
@@ -1199,9 +923,6 @@ English to Arabic translation
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>الرجاء اختيار الشكل</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>اختر أي حافة من الباب إلى ابدأ قص المشتركة.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>يرجى تحديد عناصر قطع مائل من القطعة نفسها</value>
@@ -1251,14 +972,8 @@ English to Arabic translation
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>الرجاء اختيار شكل النص.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>تسلسل قطع Toolpath الحالي غير مطابق</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>الأشكال مفككة من قبل</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>بعض الأشكال خارج اللوح. هل تريد ترتيب الأشكال التي يتسع لها اللوح؟</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>الشكل مغلق</value>
@@ -1273,15 +988,6 @@ English to Arabic translation
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>تم حفظ معلومات اللوح</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>لا يمكن أن يكون هامش اللوح أقل من الصفر</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>خطأ في هامش اللوح</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>اسم اللوح المراد حفظه</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>تم الحفظ في مخزون الألواح.</value>
@@ -1300,9 +1006,6 @@ English to Arabic translation
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>يجب أن تكون القيمة بين 3 و360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>يجب أن يكون الميل بين -90 إلى 90 .</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>تحذير: بعض المحيطات لم تُقطع. هل تريد متابعة إنشاء البرنامج؟</value>
@@ -1343,9 +1046,6 @@ English to Arabic translation
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>تحديد نقطة البداية</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>PDF تعيين خيارات تصدير</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>تم حذف الشكل</value>
   </data>
@@ -1357,9 +1057,6 @@ English to Arabic translation
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>النص</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>تحويل النص إلى متجهات</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>لم يتم العثور على عناصر قابلة للتحويل</value>
@@ -1400,41 +1097,11 @@ English to Arabic translation
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>حدد المقاطع المراد قصها</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>الرجاء إدخال قيمة فريدة لاسم نوع المواد.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>الرجاء إدخال قيمة فريدة لاسم المادة.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>الرجاء إدخال قيمة فريدة للسمك لمادة معينة.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>تحديث مخزون الألواح</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>يرجى تحديد شكل صالح مغلقة كأداة قطع</value>
-  </data>
-  <data name="Messages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>الرجاء إدخال نوع المواد صالحة الاسم.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>الرجاء إدخال رقمية كثافة المواد.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>الرجاء إدخال اسم صالح أو كثافة المادة.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>الرجاء تحديد شكل نص صالح.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>الرجاء إدخال إدخال الأحرف الأبجدية لنوع المادة.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>الرجاء استخدام قيمة رقمية تتراوح 1 حتي 999 لسمك / الإزاحة.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>الرجاء إدخال قيمة رقمية صالحة من سمك / النزوح / خفض السرعة.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} مع معرف الجهاز ({1}) غير موجود في قاعدة البيانات ، يرجى التحقق من قاعدة البيانات.</value>
@@ -1454,14 +1121,8 @@ English to Arabic translation
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>لم يتم العثور على أنواع المواد في قاعدة البيانات بناءً على المادة - {0} والسمك - {1} ، يرجى التحقق من قاعدة البيانات.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>يرجى حذف جميع السجلات التابعة للمادة الأولى.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>نقطة الرأس</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد إزالة جميع الكائنات؟</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>عرض</value>
@@ -1579,9 +1240,6 @@ English to Arabic translation
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>يجب أن يمتد الفرع إلى ما بعد القطع</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>سماكة جدار B</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · العدد</value>
@@ -1748,9 +1406,6 @@ English to Arabic translation
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>يجب ألا تقل قيمة K2 عن الصفر.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · الإزاحة (مم)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · الامتداد (مم)</value>
   </data>
@@ -1792,9 +1447,6 @@ English to Arabic translation
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · الطول (مم)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>الطول {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>الطول</value>
@@ -1967,9 +1619,6 @@ English to Arabic translation
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · زاوية الفرع 2 (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · الزاوية المحورية (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>سماكة الجدار</value>
   </data>
@@ -2132,38 +1781,17 @@ English to Arabic translation
   <data name="Properties.Degree" xml:space="preserve">
     <value>درجة</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>حذف مجموعة</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>القطر</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>اتجاه</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>المسافة إلى الشطب في اتجاه X.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>المسافة إلى الشطب في اتجاه Y.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>المسافة إلى الخطوة في اتجاه X.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>المسافة إلى الخطوة في اتجاه Y.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>المسافة بين</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>لا إزاحة جزئية</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>أدخل الهامش السفلي</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>أدخل الشطب في طول XY.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>أدخل الهامش الأيسر</value>
@@ -2177,26 +1805,14 @@ English to Arabic translation
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>أدخل الهامش الأيمن</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>أدخل زاوية دوران.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>أدخل اسم ملف اللوح.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>أدخل مقاس اللوح.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>أدخل الخطوة طول الخط.</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>أدخل مقاس القطع الناقص.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>أدخل الهامش العلوي</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>تحرير الكمية</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>القطع الناقص</value>
@@ -2215,12 +1831,6 @@ English to Arabic translation
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>إدخال نص</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>أدخل المسافة للخط الأول.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>أدخل المسافة للخط الثاني.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>استبعاد</value>
@@ -2263,12 +1873,6 @@ English to Arabic translation
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>مدخل قطع</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>هي القيمة الافتراضية</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>تحديد ما إذا كان ينبغي استخدام هذه القيمة OffsetBy لجميع الكائنات المحددة</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>الحفاظ على الشكل الأصلي</value>
@@ -2357,9 +1961,6 @@ English to Arabic translation
   <data name="Properties.Rotation" xml:space="preserve">
     <value>الدوران</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>حفظ جميع الملفات</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>مقياس</value>
   </data>
@@ -2369,20 +1970,8 @@ English to Arabic translation
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>تحديد إعدادات خط النص</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>رمز اللوح</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>اسم اللوح</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>الميل</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>X-المحور</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Y-المحور</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>إدارة المخزون</value>
@@ -2453,9 +2042,6 @@ English to Arabic translation
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>ارتفاع النص</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>حجم النص</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>نمط النص</value>
   </data>
@@ -2471,26 +2057,11 @@ English to Arabic translation
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>التفاوت</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>يحدد قيمة التفاوت لفحص الشكل المغلق</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>أعلى</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>وحدات</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>بيانات المستخدم</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>فك تجميع كافة المجموعات</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>فك تجميع الشكل المحدد</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>فك تجميع مجموعة مختارة</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>عرض</value>
@@ -2503,9 +2074,6 @@ English to Arabic translation
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>X الكامل</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>X-المحور</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>نصف القطر X للقطع الناقص</value>
@@ -2525,9 +2093,6 @@ English to Arabic translation
   <data name="Properties.YWhole" xml:space="preserve">
     <value>Y الكامل</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Y-المحور</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>نصف القطر Y للقطع الناقص</value>
   </data>
@@ -2542,9 +2107,6 @@ English to Arabic translation
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>حدد ما إذا كانت الإزاحة إلى الداخل أو الخارج</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>تحديد ما إذا كان ينبغي القيام به تعويض جزئي، في حالة فشل كامل الإزاحة</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>حدد ما إذا كان سيُحتفظ بالشكل الأصلي أو يُستبدل بالشكل المُزاح</value>
@@ -2648,9 +2210,6 @@ English to Arabic translation
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>تعذّر قراءة هذه الصورة.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>تغيير الدوران</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>تعذر فتح مهمة المحاكاة.</value>
   </data>
@@ -2677,12 +2236,6 @@ English to Arabic translation
   </data>
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>دائرة</value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>انقر فوق كشف الخطأ أن نرى أخطاء / انقر الخطأ الإصلاح لتصحيح الرسم</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>انقر على عنصر لحذف القطع المائل.</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>انقر على الأسهم لوصل أي جانبين</value>
@@ -2831,17 +2384,11 @@ English to Arabic translation
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>أدخل قيمة التفاوت. حدد مربع تقليل العقد.</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>أدخل قيمة التفاوت. حدد خانة التطبيق.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>أدخل المتغيرات</value>
   </data>
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>خط</value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>حدد نقطة البداية (اضغط F8 لخط متعامد)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>مرآة</value>
@@ -2881,12 +2428,6 @@ English to Arabic translation
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>اضغط ENTER للإنهاء</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>انقر على عنصر لتطبيق القطع المائل. اضغط F9 لمعاينته</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>اضغط على 'ط' لاختيار وجوه جديدة</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>اضغط 'i' لبدء نمط جديد</value>
@@ -3107,12 +2648,6 @@ English to Arabic translation
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>هناك خطأ في تحميل ملف دكسف</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>وظيفة اسم:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>طول</value>
   </data>
@@ -3143,9 +2678,6 @@ English to Arabic translation
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>ترتيب سريع</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>الترتيب المحفوظ</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>تحديد أشكال</value>
   </data>
@@ -3157,9 +2689,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>اسم الشكل</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>غير معتمد المفتاح</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>عرض</value>
@@ -3178,9 +2707,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>إلغاء</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>لا يمكن إنشاء شكل</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>دائرة</value>
@@ -3248,9 +2774,6 @@ English to Arabic translation
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>معرض القطع القياسية</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>يمكن ألا تكون القيمة فارغة أو صفر</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>عرض</value>
   </data>
@@ -3289,9 +2812,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>اتجاه القطع على المحور Y</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>حدد أولوية اتجاه القطع</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>شدة التيار</value>
@@ -3385,12 +2905,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>تقاطع</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>يرجى، وجعل الجسور كما هو موضح في المثال. وبالتالي فإن الأشكال الداخلية لا تسقط. هل تريد تحرير الشكل؟</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>لا</value>
@@ -3668,23 +3182,14 @@ English to Arabic translation
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>زاوية مستديرة</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>RoundCorner قص إعداد حوار</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>حدد استراتيجية قطع الحلقة</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>اختر الجولة استراتيجية قطع الزاوية</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>زاوية مثلثة</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>إلغاء</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>الإدخال اليدوي قطع الحوار العامة</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>المرآة أولًا</value>
@@ -3700,12 +3205,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>التدوير أولًا</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>اختر يدوي المستوى Commoncut</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>حدد يدوي استراتيجية خفض المشتركة</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>خط واحد</value>
@@ -4364,9 +3863,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>وصلة دقيقة</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>التفاصيل</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
@@ -4427,9 +3923,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>قوس: 3 نقاط</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد الخروج من البرنامج؟</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>تصاعدي</value>
   </data>
@@ -4444,9 +3937,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>بقايا تلقائية</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>زاوية مستديرة تلقائية</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>مسار قطع تلقائي</value>
@@ -4543,9 +4033,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>دائرة</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>دائرة حوار مع الإدخال</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>مسح مسار القطع</value>
@@ -4664,9 +4151,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>تنازلي</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>مكتب الاسهم</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>كشف الأخطاء</value>
   </data>
@@ -4694,29 +4178,14 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>حافة</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>CAM الشكل</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>تعديل هامش اللوح</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>تعديل مقاس اللوح</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>الوقت المنقضي</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>قطع ناقص</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>القطع الناقص مع حوار الإدخال</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>إنهاء التحديد</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>إنهاء التحديد وإعادة التوجيه إلى %PRODUCT%</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -4733,9 +4202,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>تصدير الترتيب</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>تصدير DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>تصدير DXF</value>
   </data>
@@ -4747,12 +4213,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>رقم ملف التصدير</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>تصدير إعداد ملف</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>تصدير تنسيقات</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>تصدير PDF</value>
@@ -4774,9 +4234,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>ملاءمة للنافذة</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>ذبابة قطع</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>استراتيجية مسار القطع</value>
@@ -4802,9 +4259,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>استيراد DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>استيراد Dwg</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>استيراد Essi</value>
   </data>
@@ -4814,9 +4268,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>هامش اللوح غير صالح</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>المهمة</value>
   </data>
@@ -4825,9 +4276,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>وصل</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>تؤدي أدوات</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>حلقات</value>
@@ -4850,9 +4298,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>حافة تُقطع</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>تغيير اتجاه القطع</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>حذف</value>
   </data>
@@ -4861,9 +4306,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>بُعد</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>خروج</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>أفقي</value>
@@ -4898,9 +4340,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>فتح</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>قطبي</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>طباعة</value>
   </data>
@@ -4909,9 +4348,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>تدوير</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>تدوير بواسطة زاوية</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>حفظ</value>
@@ -4961,17 +4397,11 @@ English to Arabic translation
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>خط و قوس</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>تماشيا مع حوار الإدخال</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>بُعد خطي</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>آلة</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>عظم</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>تجميع</value>
@@ -4996,9 +4426,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>بقايا يدوية</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>ركن جولة دليل</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>هامش</value>
@@ -5039,14 +4466,8 @@ English to Arabic translation
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>مرآة عمودية</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>تعديل جميع أجزاء متطابقة</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>تعديل الحلقة</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>تعديل أجزاء نفس الموقف</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>أدوات التعديل</value>
@@ -5102,9 +4523,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>شكل مفتوح</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>افتح الترتيب</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>خيارات</value>
   </data>
@@ -5156,17 +4574,11 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>مضلع</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>المضلع مع حوار الإدخال</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>خط متعدد</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>دخول الصحافة إلى تطبيق</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>طباعة</value>
@@ -5186,14 +4598,8 @@ English to Arabic translation
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>مستطيل</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>مستطيل مع حوار الإدخال</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>قطع مشترك مستطيل</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>مساحة الترتيب</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>إعادة</value>
@@ -5255,9 +4661,6 @@ English to Arabic translation
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>حفظ البقايا</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>أخزن الترتيب</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>مقياس</value>
   </data>
@@ -5275,9 +4678,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>وضع التحديد</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>أرسل إلى آلة</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>إعداد</value>
@@ -5306,17 +4706,11 @@ English to Arabic translation
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>مقاس اللوح</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>أدوات اللوح</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>عرض اللوح</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>الألواح</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>إظهار / إخفاء</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>إظهار المسطرة</value>
@@ -5329,9 +4723,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>فضة</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>محكاة mpg</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>محاكاة</value>
@@ -5374,9 +4765,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
     <value>نص</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
-    <value>النص قص</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
     <value>وسم نصي</value>
@@ -5678,9 +5066,6 @@ English to Arabic translation
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>حفظ</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>حفظ باسم</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>ليس لديك إذن للحفظ في هذا الموقع</value>
   </data>
@@ -5732,9 +5117,6 @@ English to Arabic translation
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>محاكاة التحكم</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>سرعة القطع:</value>
   </data>
@@ -5755,9 +5137,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>تشغيل</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>اضغط على Enter لتطبيق</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>حقيقي</value>
@@ -5864,9 +5243,6 @@ English to Arabic translation
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>المحاكاة</value>
   </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>:محاكاة السرعة</value>
-  </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>النعومة:</value>
   </data>
@@ -5882,9 +5258,6 @@ English to Arabic translation
   <data name="Wpf.test.Password" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="Wpf.test.UserName" xml:space="preserve">
-    <value>User Name</value>
-  </data>
   <data name="Wpf.test.close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -5896,12 +5269,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.test.login" xml:space="preserve">
     <value>Login</value>
-  </data>
-  <data name="Wpf.test.successkey" xml:space="preserve">
-    <value>Authentication Successful</value>
-  </data>
-  <data name="Wpf.test.unsuccesskey" xml:space="preserve">
-    <value>Authentication Failed</value>
   </data>
   <data name="Wpf.toolpathcuttingpathstrategywindow.AllShapesMarkingThenCut" xml:space="preserve">
     <value>وسم جميع الأشكال ثم القطع</value>
@@ -6044,12 +5411,6 @@ English to Arabic translation
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>عدد المحيطات</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>تحويل الأقواس إلى أركس؟</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>عملية ودمج الأقواس الموجودة</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>خطوط</value>
   </data>
@@ -6146,20 +5507,8 @@ English to Arabic translation
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>القطر الصغير</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>دائرة نصف قطرها طفيفة</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>إنشاء مجلد جديد</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>إزالة</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>تسريع الرسومات غير متاح</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>لا تظهر هذا مرة أخرى</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>إغلاق</value>
@@ -6287,9 +5636,6 @@ English to Arabic translation
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>إضافة رمز بين اسم الملف والأرقام</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>زوايا إضافية</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>فقط استخدام المشرف</value>
   </data>
@@ -6307,9 +5653,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>تطبيق</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>تطبيق القطع المائل على أقواس الزوايا والحلقات</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6355,9 +5698,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>تصفح</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>عن بعد CAM</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>إعدادات الحساب</value>
@@ -6530,23 +5870,14 @@ English to Arabic translation
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>زاوية الزيادة</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>استراتيجية مسار القطع الداخلي</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>الشكل الداخلي</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>تقاطع</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>غير صالحة الرمز السري!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>بقايا غير صالحة</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>عرض القطع في المحاكاة</value>
@@ -6602,9 +5933,6 @@ English to Arabic translation
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>شدة التيار</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>لا يمكن أن تكون زاوية الاستيفاء أقل من الحد الأدنى لزاوية الاستيفاء</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>أقصى زاوية استيفاء</value>
   </data>
@@ -6616,9 +5944,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>نقطة المنتصف</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>لا يمكن أن تكون زاوية الإقحام أقل من 1.2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>أدنى زاوية استيفاء</value>
@@ -6661,9 +5986,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>شكل مفتوح</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>استراتيجية مسار القطع الخارجي</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>الشكل الخارجي</value>
@@ -6745,18 +6067,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>الهامش الأيمن</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>تناوب 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>تناوب 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>تناوب 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>تناوب 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>زاوية الدوران</value>
@@ -6956,9 +6266,6 @@ English to Arabic translation
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>استخدام إعدادات مدخل ومخرج القطع من قاعدة البيانات</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>UseNoOfRotations</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>استخدام الإزاحة من قاعدة البيانات</value>
   </data>
@@ -7049,14 +6356,8 @@ English to Arabic translation
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>المقاس الفعلي</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>المقاس المستخدم</value>
@@ -7298,9 +6599,6 @@ English to Arabic translation
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>اختر الموضع</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>تحديد إعدادات خط النص</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>الميل</value>
   </data>
@@ -7337,12 +6635,6 @@ English to Arabic translation
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>كشف خطأ</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>قيمة الخطأ</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>&lt;=قيمة الخطأ</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>إصلاح خطأ</value>
   </data>
@@ -7363,9 +6655,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>إغلاق</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>محاكاة التحكم</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>سرعة القطع:</value>
@@ -7388,9 +6677,6 @@ English to Arabic translation
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>تشغيل</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>اضغط على Enter لتطبيق</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>حقيقي</value>
   </data>
@@ -7405,9 +6691,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>المحاكاة</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>:محاكاة السرعة</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>صوت</value>
