@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:parts="using:SteelsFab.CadCam.CAM.DrawingDialogs" xmlns:parts2="using:SteelsFab.CadCam.Shared.DrawingDialogs"
         xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+        xmlns:controls="using:SteelsFab.CadCam.Shared.Controls" xmlns:icons="using:SteelsFab.Appearance"
         xmlns:local="using:SteelsFab.Desktop.Windows"
         x:Class="SteelsFab.Desktop.Windows.AddPart"
         Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
@@ -10,11 +11,46 @@
   </UserControl.Resources>
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
-    <Style Selector="parts|ReportPartPreview">
-      <Setter Property="Width" Value="100" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <!-- Touch screens list the parts as cards, and until there are any they show only where to get them. -->
+    <Style Selector="StackPanel#emptyHint">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
-    <Style Selector=":is(UserControl).touch parts|ReportPartPreview">
-      <Setter Property="Width" Value="60" />
+    <Style Selector=":is(UserControl).touch.empty StackPanel#emptyHint">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector=":is(UserControl).touch Border#sourcesPanel">
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.empty Border#sourcesPanel">
+      <Setter Property="Grid.RowSpan" Value="2" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.empty Border#sourcesPanel > StackPanel">
+      <Setter Property="MaxWidth" Value="328" />
+    </Style>
+    <Style Selector=":is(UserControl).touch.empty Border#nestingShapesPanel">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.part-card">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8" />
+      <Setter Property="Margin" Value="8,0,8,8" />
+    </Style>
+    <Style Selector="Border.part-card TextBox.detail">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border#sourcesPanel">
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="5" />
     </Style>
     <Style Selector="Button.add-part-action">
       <Setter Property="Margin" Value="4" />
@@ -39,71 +75,125 @@
           <ColumnDefinition Width="0" />
         </Grid.ColumnDefinitions>
         <parts2:UcDesktopFolderBrowser Name="wPFExplorerTree1" Margin="5" />
-        <Border Margin="5,2,5,0" CornerRadius="5" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" BorderThickness="1">
-          <WrapPanel Orientation="Horizontal">
-            <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="BrowseFilesButton_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="AddShapesFromGalleryButton_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="AddStandardShapeButton_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="AddShapesButton_Click" />
-            <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" MinWidth="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="OpenNestFileButton_Click" />
-            <TextBlock Text="{DynamicResource PartTolerance}" Margin="5" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" />
-            <input:DrawingNumericTextBox Name="txtPartTolerance" IsVisible="False" Margin="0,5" TextBoxType="Double"
-                                         MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
-          </WrapPanel>
+        <Border Name="sourcesPanel" Margin="5,2,5,0" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1">
+          <StackPanel>
+            <StackPanel Name="emptyHint" Spacing="10" Margin="4,0,4,10">
+              <icons:AvaloniaCommandIcon IconName="add-part" Width="32" Height="32" Foreground="{DynamicResource ThemeAccent}" />
+              <TextBlock Text="{Binding #emptyParts.Text}" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
+            </StackPanel>
+            <WrapPanel Name="partSources" Orientation="Horizontal">
+              <Button Classes="application-dialog add-part-action" Name="btnBrowseFiles" Content="{DynamicResource BrowseFiles}" MinWidth="112" Click="BrowseFilesButton_Click" />
+              <Button Classes="application-dialog add-part-action" Name="btnAddShapesFromGallery" IsVisible="False" HorizontalAlignment="Left" Content="{DynamicResource AddShapeFromMyGallery}" Width="135" Click="AddShapesFromGalleryButton_Click" />
+              <Button Classes="application-dialog add-part-action" Name="btnAddStandardShape" HorizontalAlignment="Left" Content="{DynamicResource AddStandardShape}" MinWidth="135" Click="AddStandardShapeButton_Click" />
+              <Button Classes="application-dialog add-part-action" Name="btnAddShapes" HorizontalAlignment="Left" Content="{DynamicResource AddShape}" MinWidth="135" Click="AddShapesButton_Click" />
+              <Button Classes="application-dialog add-part-action" Name="btnOpenNestFile" MinWidth="100" HorizontalAlignment="Left" Content="{DynamicResource OpenNestFile}" Click="OpenNestFileButton_Click" />
+              <TextBlock Text="{DynamicResource PartTolerance}" Margin="5" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" />
+              <input:DrawingNumericTextBox Name="txtPartTolerance" IsVisible="False" Margin="0,5" TextBoxType="Double"
+                                           MinWidth="60" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" />
+            </WrapPanel>
+          </StackPanel>
         </Border>
         <Border Name="nestingShapesPanel" Grid.Row="2" Margin="5" BorderBrush="{DynamicResource ThemeBorder}"
                 BorderThickness="1" CornerRadius="5" Background="{DynamicResource ThemeSurface}">
           <DockPanel>
-              <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
+            <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
             <TextBlock Name="transferSummary" DockPanel.Dock="Top" IsVisible="False" Margin="8,0,8,5" TextWrapping="Wrap" />
             <TextBlock Name="emptyParts" DockPanel.Dock="Top" Margin="16,24" TextAlignment="Center" TextWrapping="Wrap"
                        Foreground="{DynamicResource ThemeMuted}" />
-            <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
-                      HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
-                      LoadingRow="NumberRow" KeyDown="ShapeDetailsGrid_KeyDown" PreparingCellForEdit="ShapeDetailsGrid_PreparingCellForEdit">
-              <DataGrid.ContextMenu>
-                <ContextMenu>
-                  <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="SetQtySelPartsMenuItem_Click" />
-                  <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="SetQtyAllPartsMenuItem_Click" />
-                </ContextMenu>
-              </DataGrid.ContextMenu>
-              <DataGrid.Columns>
-                <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                      <parts:ReportPartPreview Height="50" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+            <Panel>
+              <ScrollViewer Name="partCards" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl Name="partCardList">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:AddPartDataGrid">
+                      <Border Classes="part-card">
+                        <StackPanel Spacing="8">
+                          <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,Auto" ColumnSpacing="10" RowSpacing="6">
+                            <Border Grid.RowSpan="2" CornerRadius="8" Padding="4" VerticalAlignment="Center" Background="{DynamicResource ThemeCanvas}">
+                              <parts:ReportPartPreview Width="64" Height="64" FlowDirection="LeftToRight" DrawingShapes="{Binding DrawingShapes}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                              <TextBlock Text="{Binding ShapeName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                              <TextBlock FontSize="12" Foreground="{DynamicResource ThemeMuted}"><Run Text="{Binding Width, Mode=OneWay}" /><Run Text=" × " /><Run Text="{Binding Height, Mode=OneWay}" /><Run Text=" " /><Run Text="{x:Static local:MainWorkspace.CamPanelUnit}" /></TextBlock>
+                              <TextBlock Text="{Binding ImportChanges}" FontSize="12" Foreground="{DynamicResource ThemeWarning}" TextWrapping="Wrap"
+                                         IsVisible="{Binding ImportChanges, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                            <DockPanel Grid.Row="1" Grid.Column="1">
+                              <Button Classes="round" DockPanel.Dock="Right" Click="DeletePartCard_Click" AutomationProperties.AutomationId="btnRemovePart"
+                                      AutomationProperties.Name="{DynamicResource Delete}">
+                                <PathIcon Data="{DynamicResource IconDelete}" Width="16" Height="18" />
+                              </Button>
+                              <ToggleButton Name="editDetails" Classes="round" DockPanel.Dock="Right" AutomationProperties.AutomationId="btnPartDetails"
+                                            AutomationProperties.Name="{DynamicResource Edit}">
+                                <Path Width="16" Height="16" Stretch="Uniform" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.3"
+                                      Data="M 1,10 L 10,1 L 13,4 L 4,13 H 1 Z M 8,3 L 11,6" />
+                              </ToggleButton>
+                              <controls:CountStepper HorizontalAlignment="Left" Value="{Binding Quantity}" AutomationProperties.Name="{DynamicResource Quantity}" />
+                            </DockPanel>
+                          </Grid>
+                          <StackPanel Spacing="4" IsVisible="{Binding #editDetails.IsChecked}">
+                            <TextBlock Text="{DynamicResource ShapeName}" />
+                            <TextBox Classes="application-dialog detail" Text="{Binding ShapeName}" AutomationProperties.Name="{DynamicResource ShapeName}" />
+                            <TextBlock Text="{DynamicResource Note}" />
+                            <TextBox Classes="application-dialog detail" Text="{Binding Notes.Note}" AutomationProperties.Name="{DynamicResource Note}" />
+                            <TextBlock Text="{DynamicResource Note1}" />
+                            <TextBox Classes="application-dialog detail" Text="{Binding Notes.Note1}" AutomationProperties.Name="{DynamicResource Note1}" />
+                            <Button Classes="application-dialog add-part-action" HorizontalAlignment="Stretch" Click="UseQuantityForAll_Click"
+                                    Content="{DynamicResource SetThisQuantityToAllParts}" />
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
                     </DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="48*" MinWidth="110" SortMemberPath="ShapeName">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" /></DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                  <DataGridTemplateColumn.CellEditingTemplate>
-                    <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
-                  </DataGridTemplateColumn.CellEditingTemplate>
-                </DataGridTemplateColumn>
-                <local:PartQuantityColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
-                <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Width}" />
-                <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
-                <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" /></DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                  <DataGridTemplateColumn.CellEditingTemplate>
-                    <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
-                  </DataGridTemplateColumn.CellEditingTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note1">
-                  <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" /></DataTemplate>
-                  </DataGridTemplateColumn.CellTemplate>
-                  <DataGridTemplateColumn.CellEditingTemplate>
-                    <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
-                  </DataGridTemplateColumn.CellEditingTemplate>
-                </DataGridTemplateColumn>
-              </DataGrid.Columns>
-            </DataGrid>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+              <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
+                        HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
+                        LoadingRow="NumberRow" KeyDown="ShapeDetailsGrid_KeyDown">
+                <DataGrid.ContextMenu>
+                  <ContextMenu>
+                    <MenuItem Name="cmiSetQtySelParts" Header="{DynamicResource SetThisQuantityToAllSelectedParts}" Click="SetQtySelPartsMenuItem_Click" />
+                    <MenuItem Name="cmiSetQtyAllParts" Header="{DynamicResource SetThisQuantityToAllParts}" Click="SetQtyAllPartsMenuItem_Click" />
+                    <MenuItem Name="cmiDeletePart" Header="{DynamicResource Delete}" Click="DeletePartMenuItem_Click" />
+                  </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <parts:ReportPartPreview Width="100" Height="50" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="48*" MinWidth="110" SortMemberPath="ShapeName">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" /></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                      <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                  </DataGridTemplateColumn>
+                  <local:PartQuantityColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
+                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Width}" />
+                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
+                  <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" /></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                      <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note1">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" /></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                      <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Panel>
           </DockPanel>
         </Border>
         <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Grid.ColumnSpan="2">

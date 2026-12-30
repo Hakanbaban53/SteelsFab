@@ -7887,8 +7887,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
 Çizimde gösterilen onarım uygulansın mı?</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>{0} parça · {1} delik · {2} markalama yolu · {3} açık yol
-{4} öğe hariç tutuldu · {5} öğedeki spline dönüştürüldü</value>
+    <value>{0} parça · {1} delik · {2} markalama yolu · {3} açık yol</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>{0} blok tanımı eksik veya belirsiz. Kaynak çizimde başvuruyu düzeltip dosyayı yeniden dışa aktarın.</value>
@@ -8111,5 +8110,8 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>Henüz parça yok. Çizim dosyalarına göz atın ya da standart şekil ekleyin.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>{0} öğe hariç tutuldu · {1} öğedeki spline dönüştürüldü</value>
   </data>
 </root>

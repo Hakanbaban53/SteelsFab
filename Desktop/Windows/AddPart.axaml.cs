@@ -100,7 +100,9 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "addpart");
-            dgvShapeDetails.ItemsSource = addPartDataGrids;
+            Resources["Delete"] = LocalizedText.GetRequired("Wpf.mainwindow.LPB_DeleteShape");
+            Resources["Edit"] = LocalizedText.GetRequired("Wpf.ucpartinfo.Edit");
+            dgvShapeDetails.ItemsSource = partCardList.ItemsSource = addPartDataGrids;
             addPartDataGrids.CollectionChanged += (_, _) => ShowNextStep();
             emptyParts.Text = LocalizedText.GetRequired("Cam.AddPartsFirst");
             ShowNextStep();
@@ -113,7 +115,6 @@ namespace SteelsFab.Desktop.Windows
             AddHandler(KeyDownEvent, OnPartWindowKeyDown, RoutingStrategies.Tunnel);
             dgvShapeDetails.AddHandler(KeyDownEvent, ShapeDetailsGrid_PreviewKeyDown, RoutingStrategies.Tunnel);
             dgvShapeDetails.AddHandler(PointerPressedEvent, ShapeDetailsGrid_PreviewMouseRightButtonDown, RoutingStrategies.Tunnel);
-            dgvShapeDetails.AddHandler(TappedEvent, EditTouchQuantity, handledEventsToo: true);
             wPFExplorerTree1.CancelRequested += Cancel;
             wPFExplorerTree1.SelectedItemChanged += RefreshFileList;
             wPFExplorerTree1.FileExplorer.OnFileDoubleClick += AddSelectedFile;
@@ -134,11 +135,37 @@ namespace SteelsFab.Desktop.Windows
         private void ShowNextStep()
         {
             bool hasParts = addPartDataGrids.Count > 0;
+            bool touch = Classes.Contains("touch");
             emptyParts.IsVisible = !hasParts;
-            dgvShapeDetails.IsVisible = hasParts;
+            dgvShapeDetails.IsVisible = hasParts && !touch;
+            partCards.IsVisible = hasParts && touch;
+            if (touch)
+            {
+                // A nest file replaces the parts, so it is offered only before there are any.
+                Classes.Set("empty", !hasParts);
+                btnOpenNestFile.IsVisible = !hasParts && !IsAddPart;
+                btnManualNesting.IsVisible = btnQuickNesting.IsVisible = hasParts;
+                ArrangeTouchSources(Bounds.Width);
+            }
+
             btnQuickNesting.IsEnabled = btnManualNesting.IsEnabled = hasParts;
             btnQuickNesting.Classes.Set("primary", hasParts);
             btnBrowseFiles.Classes.Set("primary", !hasParts);
+        }
+
+        /// <summary>The ways to add parts stand below each other in the empty list, and side by side above the cards.</summary>
+        private void ArrangeTouchSources(double width)
+        {
+            if (width <= 0)
+            {
+                return;
+            }
+
+            bool empty = addPartDataGrids.Count == 0;
+            double whole = empty ? Math.Min(width - 60, 320) : width - 26;
+            btnBrowseFiles.Width = empty ? whole : Math.Floor(whole * 0.4);
+            btnAddStandardShape.Width = empty ? whole : Math.Floor(whole * 0.6);
+            btnOpenNestFile.Width = whole;
         }
 
         [Obsolete]
@@ -235,6 +262,7 @@ namespace SteelsFab.Desktop.Windows
             wPFExplorerTree1.IsVisible = false;
             btnAddShapes.IsVisible = false;
             partWorkspace.RowDefinitions[0].Height = new GridLength(0);
+            ShowNextStep();
         }
 
         private void Finish()
@@ -402,6 +430,7 @@ namespace SteelsFab.Desktop.Windows
         {
             if (Classes.Contains("touch"))
             {
+                ArrangeTouchSources(e.NewSize.Width);
                 return;
             }
 
@@ -616,22 +645,38 @@ namespace SteelsFab.Desktop.Windows
             await AddFiles(files).ConfigureAwait(true);
         }
 
-        private void ShapeDetailsGrid_PreparingCellForEdit(object? sender, DataGridPreparingCellForEditEventArgs e)
+        private void DeletePartCard_Click(object? sender, RoutedEventArgs e)
         {
-            if (Classes.Contains("touch") && e.Column == dgvShapeDetails.Columns[2] && e.EditingElement is TextBox field)
+            DeletePart((AddPartDataGrid)((Control)sender!).DataContext!);
+        }
+
+        private void DeletePartMenuItem_Click(object? sender, RoutedEventArgs e)
+        {
+            if (!FormClosed && dgvShapeDetails.CommitEdit() && (contextPart ?? dgvShapeDetails.SelectedItem as AddPartDataGrid) is { } part)
             {
-                Dispatcher.UIThread.Post(() => field.Focus(), DispatcherPriority.Input);
+                DeletePart(part);
+                contextPart = null;
             }
         }
 
-        private void EditTouchQuantity(object? sender, TappedEventArgs e)
+        private void DeletePart(AddPartDataGrid part)
         {
-            if (Classes.Contains("touch") && e.Source is Visual source &&
-                source.FindAncestorOfType<DataGridCell>(includeSelf: true) != null &&
-                source.FindAncestorOfType<TextBox>(includeSelf: true) == null &&
-                dgvShapeDetails.CurrentColumn == dgvShapeDetails.Columns[2] && dgvShapeDetails.SelectedItem != null)
+            if (addPartDataGrids.Remove(part) && transferredFiles.Remove(part.FilePath))
             {
-                e.Handled = dgvShapeDetails.BeginEdit();
+                Directory.Delete(Path.GetDirectoryName(part.FilePath)!, recursive: true);
+            }
+        }
+
+        private void UseQuantityForAll_Click(object? sender, RoutedEventArgs e)
+        {
+            SetQuantityOfAll(((AddPartDataGrid)((Control)sender!).DataContext!).Quantity);
+        }
+
+        private void SetQuantityOfAll(int quantity)
+        {
+            foreach (AddPartDataGrid item in addPartDataGrids)
+            {
+                item.Quantity = quantity;
             }
         }
 
@@ -647,10 +692,7 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            foreach (AddPartDataGrid item in addPartDataGrids)
-            {
-                item.Quantity = part.Quantity;
-            }
+            SetQuantityOfAll(part.Quantity);
         }
 
         private void SetQtySelPartsMenuItem_Click(object? sender, RoutedEventArgs e)
@@ -930,7 +972,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 return;
             }
-            btnOpenNestFile.IsVisible = true;
+            btnOpenNestFile.IsVisible = !Classes.Contains("touch") || addPartDataGrids.Count == 0;
             if (AllShapeFilesExist(parts!))
             {
                 RemoveTemporaryFiles(parts!);
@@ -1246,19 +1288,22 @@ namespace SteelsFab.Desktop.Windows
                         throw new IOException(path);
                     }
                 }
+                excluded += expanded.Count - flattened.Count;
+                int splines = reference.Count(ContainsSpline);
+                string changes = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Cam.ImportChanges"), excluded, splines);
                 foreach ((CAMShapeTool part, CAMShapeTool offset) in prepared)
                 {
-                    AddShapeRow(part, offset, 1, null!, sourcePath);
+                    AddShapeRow(part, offset, 1, null!, sourcePath, excluded > 0 || splines > 0 ? changes : null);
                 }
 
                 transferredFiles.AddRange(paths);
                 string summary = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Workspace.TransferSummary")!,
                     parts.Count, parts.Sum(part => part.CAMShapeParam.ClosedShapeInnerObjects.Count),
                     parts.Sum(part => part.CAMShapeParam.MarkingShapes.Count),
-                    parts.Sum(part => part.CAMShapeParam.OpenShapes.Count), excluded + expanded.Count - flattened.Count,
-                    reference.Count(ContainsSpline));
+                    parts.Sum(part => part.CAMShapeParam.OpenShapes.Count)) + Environment.NewLine + changes;
                 transferSummary.Text = sourcePath == null ? summary : Path.GetFileName(sourcePath) + Environment.NewLine + summary;
-                transferSummary.IsVisible = true;
+                // The cards carry this for each part.
+                transferSummary.IsVisible = !Classes.Contains("touch");
                 return true;
             }
             catch
@@ -1592,7 +1637,7 @@ namespace SteelsFab.Desktop.Windows
         }
 
         private void AddShapeRow(CAMShapeTool part, CAMShapeTool offset, int quantity, ExtraInfo extraInfo,
-            string? sourcePath = null)
+            string? sourcePath = null, string? importChanges = null)
         {
             if (!FormClosed)
             {
@@ -1608,6 +1653,7 @@ namespace SteelsFab.Desktop.Windows
                     ShapeName = Path.GetFileNameWithoutExtension(text)!,
                     FilePath = text!,
                     SourceFilePath = sourcePath!,
+                    ImportChanges = importChanges,
                     Quantity = quantity,
                     Height = size.Height.Round(2),
                     Width = size.Width.Round(2),
@@ -1779,6 +1825,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 dgvShapeDetails.ScrollIntoView(addPartDataGrids[^1], null);
                 dgvShapeDetails.UpdateLayout();
+                partCards.ScrollToEnd();
             }
         }
 
@@ -2023,7 +2070,7 @@ namespace SteelsFab.Desktop.Windows
             wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected -= AddSelectedFiles;
             wPFExplorerTree1.SelectedItemChanged -= RefreshFileList;
             wPFExplorerTree1.Dispose();
-            dgvShapeDetails.ItemsSource = null;
+            dgvShapeDetails.ItemsSource = partCardList.ItemsSource = null;
             grdMain.Children.Clear();
         }
 
