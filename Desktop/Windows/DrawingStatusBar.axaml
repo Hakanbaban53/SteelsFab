@@ -5,14 +5,23 @@
     <StreamGeometry x:Key="FitToWindowGlyph">M 6,2 H 2 V 6 M 10,2 H 14 V 6 M 14,10 V 14 H 10 M 6,14 H 2 V 10 M 5,5 H 11 V 11 H 5 Z</StreamGeometry>
     <StreamGeometry x:Key="ZoomOutGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5</StreamGeometry>
     <StreamGeometry x:Key="ZoomInGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5 M 6.5,4.5 V 8.5</StreamGeometry>
+    <StreamGeometry x:Key="RepeatGlyph">M 13.5,8 A 5.5,5.5 0 1 1 11.6,3.8 M 12,1 V 4.2 H 8.8</StreamGeometry>
+    <StreamGeometry x:Key="CancelGlyph">M 4,4 L 12,12 M 12,4 L 4,12</StreamGeometry>
+    <StreamGeometry x:Key="SnapGlyph">M 12,8 A 4,4 0 1 1 4,8 A 4,4 0 1 1 12,8 Z M 8,1.5 V 6 M 8,10 V 14.5 M 1.5,8 H 6 M 10,8 H 14.5</StreamGeometry>
+    <StreamGeometry x:Key="OrthogonalGlyph">M 2,13.5 H 14 M 8,13.5 V 2</StreamGeometry>
+    <StreamGeometry x:Key="TrackingGlyph">M 2,14 L 6.4,9.6 M 9.6,6.4 L 14,2 M 10.2,8 A 2.2,2.2 0 1 1 5.8,8 A 2.2,2.2 0 1 1 10.2,8 Z</StreamGeometry>
   </UserControl.Resources>
   <UserControl.Styles>
-    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
-    <Style Selector="TextBlock.coordinate">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
-      <Setter Property="FontFamily" Value="Consolas" />
+    <!-- One text size on the whole bar, so labels, numbers and messages share a baseline. -->
+    <Style Selector="StackPanel#coordinates TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
       <Setter Property="FontSize" Value="12" />
-      <Setter Property="MinWidth" Value="34" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel#coordinates TextBlock.coordinate">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="FontFeatures" Value="tnum" />
+      <Setter Property="MinWidth" Value="52" />
       <Setter Property="TextAlignment" Value="Left" />
     </Style>
     <Style Selector="TextBlock#lblOperationStatus">
@@ -40,6 +49,18 @@
       <Setter Property="Grid.Column" Value="0" />
       <Setter Property="Grid.ColumnSpan" Value="4" />
     </Style>
+    <!-- Glyphs are drawn on a 16 × 16 grid without stretching: measured bounds of arcs would push them off center. -->
+    <Style Selector="Path.glyph, :is(Button).zoom-button /template/ Path.glyph">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Stretch" Value="None" />
+      <Setter Property="RenderTransform" Value="scale(1.2)" />
+      <Setter Property="StrokeThickness" Value="1.25" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
     <Style Selector=":is(Button).zoom-button">
       <Setter Property="Width" Value="32" />
       <Setter Property="Height" Value="32" />
@@ -50,9 +71,7 @@
         <ControlTemplate>
           <Border x:Name="Frame" CornerRadius="4" BorderThickness="1"
                   Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}">
-            <Path Data="{TemplateBinding Content}" Width="15" Height="15" Stretch="Uniform"
-                  HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{TemplateBinding Foreground}"
-                  StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round" />
+            <Path Classes="glyph" Data="{TemplateBinding Content}" Stroke="{TemplateBinding Foreground}" />
           </Border>
         </ControlTemplate>
       </Setter>
@@ -76,39 +95,9 @@
       <Setter Property="Width" Value="44" />
       <Setter Property="Height" Value="44" />
     </Style>
-    <Style Selector=":is(UserControl).compact Button#btnCancelCommand">
-      <Setter Property="Width" Value="44" />
-      <Setter Property="Height" Value="44" />
-    </Style>
-    <Style Selector="Button#btnCancelCommand">
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="Width" Value="32" />
-      <Setter Property="Height" Value="32" />
-      <Setter Property="Margin" Value="0,0,4,0" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
-    </Style>
-    <Style Selector="Button#btnRepeatCommand">
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="Width" Value="32" />
-      <Setter Property="Height" Value="32" />
-      <Setter Property="Margin" Value="0,0,4,0" />
-      <Setter Property="FontSize" Value="17" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
-    </Style>
-    <Style Selector="Button#btnRepeatCommand:pointerover">
-      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
-    </Style>
-    <Style Selector=":is(UserControl).compact Button#btnRepeatCommand">
-      <Setter Property="Width" Value="44" />
-      <Setter Property="Height" Value="44" />
-    </Style>
     <Style Selector="Border.mode-badge">
-      <Setter Property="Width" Value="26" />
-      <Setter Property="Height" Value="24" />
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
       <Setter Property="Margin" Value="0,0,4,0" />
       <Setter Property="CornerRadius" Value="4" />
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
@@ -121,36 +110,32 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
       <Setter Property="Opacity" Value="1" />
     </Style>
-    <Style Selector="Border.mode-badge TextBlock">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
-      <Setter Property="FontSize" Value="14" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="VerticalAlignment" Value="Center" />
+    <Style Selector="Border.mode-badge Path">
+      <Setter Property="Stroke" Value="{DynamicResource ThemeMuted}" />
     </Style>
-    <Style Selector="Border.mode-badge.active TextBlock">
-      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    <Style Selector="Border.mode-badge.active Path">
+      <Setter Property="Stroke" Value="{DynamicResource ThemeAccent}" />
     </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
     <Grid Name="gridStatusBar" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,*,Auto">
       <StackPanel Name="coordinates" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"
                   FlowDirection="LeftToRight">
-        <TextBlock Text="X" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Text="X" />
         <TextBlock Name="lblCanvasCordX" Text="0" Margin="5,0,10,0" Classes="coordinate" />
-        <TextBlock Text="Y" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Text="Y" />
         <TextBlock Name="lblCanvasCordY" Text="0" Margin="5,0,6,0" Classes="coordinate" />
-        <TextBlock Name="CanvasCoordinateUnit" Text="mm" Foreground="{DynamicResource ThemeMuted}" VerticalAlignment="Center" />
+        <TextBlock Name="CanvasCoordinateUnit" Text="mm" />
       </StackPanel>
       <StackPanel Name="interactionModes" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
         <Border Name="snapMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="snapMode" AutomationProperties.Name="{DynamicResource ObjectSnap}" ToolTip.Tip="{DynamicResource ObjectSnap}">
-          <TextBlock Text="⌖" />
+          <Path Classes="glyph" Data="{StaticResource SnapGlyph}" />
         </Border>
         <Border Name="orthogonalMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="orthogonalMode" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}" ToolTip.Tip="{DynamicResource TrackOrthogonallyOnly}">
-          <TextBlock Text="⊥" />
+          <Path Classes="glyph" Data="{StaticResource OrthogonalGlyph}" />
         </Border>
         <Border Name="trackingMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="trackingMode" AutomationProperties.Name="{DynamicResource TemporaryTrackingPointAcquisition}" ToolTip.Tip="{DynamicResource TemporaryTrackingPointAcquisition}">
-          <TextBlock Text="⌁" />
+          <Path Classes="glyph" Data="{StaticResource TrackingGlyph}" />
         </Border>
       </StackPanel>
       <TextBlock Name="lblOperationStatus" AutomationProperties.AutomationId="lblOperationStatus" IsVisible="False" Classes="application-dialog"
@@ -159,14 +144,12 @@
                Foreground="{DynamicResource ThemeMuted}" FontSize="12"
                />
       <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-        <Button Name="btnRepeatCommand" Grid.Column="0" IsVisible="False" Classes="application-dialog" Content="↻" FontSize="17"
+        <Button Name="btnRepeatCommand" Grid.Column="0" IsVisible="False" Classes="zoom-button" Content="{StaticResource RepeatGlyph}"
                 AutomationProperties.AutomationId="btnRepeatCommand" AutomationProperties.Name="{DynamicResource Repeat}" ToolTip.Tip="{DynamicResource Repeat}" Click="RepeatCommand_Click" />
-        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="application-dialog"
-                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click">
-          <PathIcon Data="{DynamicResource IconClose}" Width="12" Height="12" />
-        </Button>
-        <TextBlock Name="CanvasZoomReadout" Grid.Column="2" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="0,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
-                   VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Text="100%" />
+        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="zoom-button" Content="{StaticResource CancelGlyph}"
+                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click" />
+        <TextBlock Name="CanvasZoomReadout" Grid.Column="2" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="4,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
+                   VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="12" Text="100%" />
         <Button Name="stbtnZoomWindow" Grid.Column="3" Classes="zoom-button"
                 AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}"
                 Content="{StaticResource ZoomWindowGlyph}" />
