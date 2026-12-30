@@ -227,7 +227,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 bool flag = AreDifferent(scale, BitmapScaling);
                 bool activeLayerNeedsRedraw = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
                 Bitmap? activeLayerBitmap = bitmaps.ActiveLayerBitmap;
-                if (flag || activeLayerNeedsRedraw || _IsBitmapRefreshRequired || activeLayerBitmap == null)
+                bool moved = BitmapTranslation != renderTarget.Transform.Translation;
+                if (flag || moved || activeLayerNeedsRedraw || _IsBitmapRefreshRequired || activeLayerBitmap == null)
                 {
                     Avalonia.Media.Imaging.RenderTargetBitmap snapshot = renderTarget.Capture(() =>
                     {
