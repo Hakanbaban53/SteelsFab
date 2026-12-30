@@ -14,15 +14,10 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("OffsetInside")]
         public bool OffsetInside { get; set; }
 
-        [LocalizedDescription("should_keep_original_shape_or_replace")]
-        [LocalizedDisplayName("KeepOriginalShape")]
-        public bool KeepOriginalShape { get; set; }
-
         public bool CanResolveLoop { get; set; }
 
         public OffsetShape()
         {
-            KeepOriginalShape = true;
             OffsetInside = false;
             OffsetBy = 5.0;
             CanResolveLoop = true;

@@ -5,17 +5,24 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
     /// <summary>Cuts two picked edges back from their corner by two distances and joins them with new lines.</summary>
-    internal abstract class TwoEdgeCutCommand : BaseCommand
+    internal abstract class TwoEdgeCutCommand : BaseCommand, IToolWithSettings
     {
         private LineTool? pickedFirst;
 
-        private (double First, double Second)? distances;
+        private CadToolSettings? settings;
+
+        private DrawingNumericTextBox? firstDistance;
+
+        private DrawingNumericTextBox? secondDistance;
+
+        public CadToolSettings Settings => settings ??= CreateSettings();
 
         private List<IDrawObject> explodedShapes = [];
 
@@ -28,7 +35,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         protected abstract string StatusTitle { get; }
 
-        protected abstract CommonEnums.PropertyGridUserControlType DistanceDialog { get; }
+        /// <summary>The resource with the name of the tool.</summary>
+        protected abstract string TitleResource { get; }
 
         /// <summary>The distances used last time.</summary>
         protected abstract (double First, double Second) SavedDistances { get; }
@@ -36,7 +44,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected abstract void SaveDistances(double first, double second);
 
         /// <summary>Shortens the two edges and returns the lines that join them, or null if they cannot be joined.</summary>
-        protected abstract Task<List<LineTool>?> JoinEdges(LineParameter first, LineParameter second);
+        protected abstract List<LineTool>? JoinEdges(LineParameter first, LineParameter second, (double First, double Second) cut);
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
@@ -47,13 +55,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                await PickEdge(hitList, mousePoint).ConfigureAwait(true);
+                PickEdge(hitList, mousePoint);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -64,11 +72,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             ShowStepStatus(StatusTitle,
                 (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
                 (CommandEnums.CommandStatusExtended.Step1, "SELECT_FIRST_EDGE"),
-                (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_EDGE"),
-                (CommandEnums.CommandStatusExtended.Step3, "INPUT_THE_DIMENSION"));
+                (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_EDGE"));
+            Settings.Hint = CurrentCanvas.GetStatusBarMessage(CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2
+                ? "SELECT_SECOND_EDGE" : "SELECT_FIRST_EDGE");
         }
 
-        private async Task PickEdge(List<IDrawObject> hitList, UnitPoint mousePoint)
+        private void PickEdge(List<IDrawObject> hitList, UnitPoint mousePoint)
         {
             if (hitList.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
             {
@@ -85,16 +94,17 @@ namespace SteelsFab.CadCam.CAD.Commands
                 line.LineParam, mousePoint, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth))];
             if (hits.Count > 1)
             {
-                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
+                _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
             }
             else if (hits.Count == 1)
             {
-                await UseEdge(hits[0]).ConfigureAwait(true);
+                UseEdge(hits[0]);
             }
         }
 
-        private async Task UseEdge(LineTool pickedLine)
+        private void UseEdge(LineTool pickedLine)
         {
+            Settings.ShowError(null);
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
@@ -115,9 +125,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 return;
             }
+            if (!Settings.TryRead(firstDistance!, out double first) || !Settings.TryRead(secondDistance!, out double second))
+            {
+                return;
+            }
+
             List<IDrawObject> originals = [firstLine.CloneDrawingObjectWithSameId(), pickedLine.CloneDrawingObjectWithSameId()];
-            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            if (await JoinEdges(firstLine.LineParam, pickedLine.LineParam).ConfigureAwait(true) is { } newLines)
+            KeepDistances(first, second);
+            if (JoinEdges(firstLine.LineParam, pickedLine.LineParam, (first, second)) is { } newLines)
             {
                 AddWithUndo(originals, [firstLine, pickedLine], newLines);
             }
@@ -142,30 +157,31 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(changes);
         }
 
-        /// <summary>Asks for the distances once; they are kept until the command ends. Null if the dialog was cancelled.</summary>
-        protected async Task<(double First, double Second)?> AskDistances()
+        private CadToolSettings CreateSettings()
         {
-            if (distances is null)
-            {
-                (double first, double second) = SavedDistances;
-                DistanceInputParam input = new() { Distance1 = first, Distance2 = second };
-                if (!await CurrentCanvas.EditProperties(DistanceDialog, input).ConfigureAwait(true))
-                {
-                    return null;
-                }
-
-                distances = (input.Distance1, input.Distance2);
-                SaveDistances(input.Distance1, input.Distance2);
-                Configuration.Save(CurrentCanvas.ConfigurationSettings);
-                Configuration.ReadAndUpdateLastJobConfig();
-                CurrentCanvas.UpdateConfiguration();
-            }
-            return distances;
+            CadToolSettings created = new(CadToolSettings.Text(TitleResource));
+            Avalonia.Controls.Primitives.UniformGrid values = created.AddGroup();
+            firstDistance = created.AddNumber(values, "toolFirstDistance", CadToolSettings.Text("CadPanel.FirstDistance"), SavedDistances.First);
+            secondDistance = created.AddNumber(values, "toolSecondDistance", CadToolSettings.Text("CadPanel.SecondDistance"), SavedDistances.Second);
+            return created;
         }
 
-        protected async Task ShowTooLarge()
+        private void KeepDistances(double first, double second)
         {
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
+            if (SavedDistances == (first, second))
+            {
+                return;
+            }
+
+            SaveDistances(first, second);
+            Configuration.Save(CurrentCanvas.ConfigurationSettings);
+            Configuration.ReadAndUpdateLastJobConfig();
+            CurrentCanvas.UpdateConfiguration();
+        }
+
+        protected void ShowTooLarge()
+        {
+            Settings.ShowError(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"));
         }
 
         /// <summary>Gives a line a new length by moving one of its ends along it.</summary>

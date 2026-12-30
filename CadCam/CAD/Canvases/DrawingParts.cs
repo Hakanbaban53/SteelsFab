@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
@@ -43,6 +44,28 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         /// <summary>Pieces that should be cut but do not close, each a run of connected shapes.</summary>
         public IReadOnlyList<IReadOnlyList<IDrawObject>> OpenContours { get; private init; } = [];
+
+        /// <summary>Reads copies of the shapes on another thread, so that a large drawing can be edited meanwhile.</summary>
+        public static async Task<DrawingParts> ReadAsync(IReadOnlyList<IDrawObject> drawing)
+        {
+            Dictionary<IDrawObject, IDrawObject> originals = new(ReferenceEqualityComparer.Instance);
+            foreach (IDrawObject shape in drawing.Where(IsContour))
+            {
+                originals.Add(shape.Clone(), shape);
+            }
+
+            DrawingParts parts = await Task.Run(() => Read(originals.Keys)).ConfigureAwait(false);
+            IReadOnlyList<IDrawObject> Originals(IReadOnlyList<IDrawObject> copies)
+            {
+                return [.. copies.Select(copy => originals[copy])];
+            }
+
+            return new DrawingParts
+            {
+                Groups = [.. parts.Groups.Select(group => group with { Shapes = Originals(group.Shapes) })],
+                OpenContours = [.. parts.OpenContours.Select(Originals)]
+            };
+        }
 
         public static DrawingParts Read(IEnumerable<IDrawObject> drawing)
         {

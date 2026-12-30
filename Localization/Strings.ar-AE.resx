@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>ارسم شكلاً أو افتحه. تظهر أجزاؤه ومقاساته هنا.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>المسافة</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>الجانب</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>الخارج</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>الداخل</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>الاحتفاظ بالأصل</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>اضغط على تطبيق أو انقر على أحد الجانبين في الرسم.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>المسافة الأولى</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>المسافة الثانية</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>شبكة</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>دائرية</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>الأعمدة</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>المسافة بين الأعمدة</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>الصفوف</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>المسافة بين الصفوف</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>العدد الكلي</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>مركز X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>مركز Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>تدوير النسخ</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>انقر على المركز في الرسم أو اكتبه.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>الكمية المتاحة: {0}</value>
   </data>
@@ -2772,9 +2829,6 @@ English to Arabic translation
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>إدخال البعد</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>إدخال قيمة إزاحة</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>قيمة التسامح الإدخال. اختر تقليص مربع العقد.</value>
   </data>
@@ -3432,48 +3486,6 @@ English to Arabic translation
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>الدولار الأمريكي</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>إحداثي المركز X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>إحداثي المركز Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>كمية المحور X:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>مسافة المحور X:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>طيب</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>عناصر توجيه حول محور</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>جزء الكمية:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>اختر نقطة المركز</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>صفيف القطبي</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>صفيف مستطيل</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>كمية المحور ص:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>استنساخ</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>مسافة المحور ص:</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>جميع</value>
   </data>
@@ -3900,9 +3912,6 @@ English to Arabic translation
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>شطب الحافة</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>ربط الجزء</value>
   </data>
@@ -3914,9 +3923,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>تغيير المرجعي</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>عوض</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>طيب</value>
@@ -3933,9 +3939,6 @@ English to Arabic translation
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>تدوير بزاوية</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>حافة قوسية</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>اسم الورقة لحفظ</value>
   </data>
@@ -3944,9 +3947,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>ورقة الحجم</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>خطوة</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>إعدادات النص</value>
@@ -6018,15 +6018,6 @@ English to Arabic translation
   <data name="Wpf.ucbuttonscontrol.Ok" xml:space="preserve">
     <value>فمن المعروف جيدا</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>أدخل أبعاد الشطب</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>القطر الأولى</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>القطر الثانية</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>سنتر بوينت</value>
   </data>
@@ -6281,18 +6272,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>نقطة البداية</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>الحفاظ على الشكل الأصلي</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>تحديد ما إذا ينبغي أن تبقي الشكل الأصلي أو استبدال واحدة مع تعويض</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>يقابله</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>تحديد قيمة إزاحة</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>متلازمة التقط نقطة</value>
@@ -7149,12 +7128,6 @@ English to Arabic translation
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>نقطة مرجعية</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>نصف القطر</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>دائرة نصف قطرها لتطبيق في الزاوية المستديرة.</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>اسم ورقة</value>
   </data>
@@ -7289,15 +7262,6 @@ English to Arabic translation
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>نقطة البداية</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>القطر الأولى</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>القطر الثانية</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>أدخل الخطوة الحجم</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>إلغاء</value>

@@ -1,13 +1,9 @@
 using SteelsFab.CadCam.CAM.Parts;
-using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
@@ -20,31 +16,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             StartEnd,
             EndStart,
             EndEnd
-        }
-
-        public static void ProcessOffsetSharpCorner(CommonCanvas commonCanvas, CAMShapeTool camShapeTool, OffsetShape? offsetShape)
-        {
-            if (offsetShape == null)
-            {
-                return;
-            }
-            if (camShapeTool == null)
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                return;
-            }
-            CAMShapeTool? offsetCopy = OffsetShapeCopy(camShapeTool, offsetShape.OffsetBy, offsetShape.OffsetInside);
-            if (offsetCopy == null)
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"));
-                return;
-            }
-            ArgumentNullException.ThrowIfNull(commonCanvas);
-            commonCanvas.DataModel.AddObjects(commonCanvas.DataModel.ActiveLayer, offsetCopy.GetDrawingObjects());
-            if (!offsetShape.KeepOriginalShape)
-            {
-                commonCanvas.DataModel.DeleteObjects(commonCanvas.DataModel.SelectedObjects);
-            }
         }
 
         /// <summary>The shape with all its contours offset, or null when any contour cannot be offset.</summary>

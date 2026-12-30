@@ -4,16 +4,21 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal class RoundCornerCommand : BaseCommand
+    internal class RoundCornerCommand : BaseCommand, IToolWithSettings
     {
-        private RoundCornerLinesInputValues? radiusSettings;
+        private CadToolSettings? settings;
+
+        private DrawingNumericTextBox? radiusBox;
+
+        public CadToolSettings Settings => settings ??= CreateSettings();
 
         private List<IDrawObject> explodedOriginals = [];
 
@@ -36,13 +41,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
                 MousePoint = mousePoint;
-                await PickEdge(hitList, mousePoint).ConfigureAwait(true);
+                PickEdge(hitList, mousePoint);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -53,11 +58,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             ShowStepStatus("ROUNDCORNER",
                 (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
                 (CommandEnums.CommandStatusExtended.Step1, "SELECT_FIRST_EDGE"),
-                (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_EDGE"),
-                (CommandEnums.CommandStatusExtended.Step3, "INPUT_RADIUS"));
+                (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_EDGE"));
+            Settings.Hint = CurrentCanvas.GetStatusBarMessage(CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2
+                ? "SELECT_SECOND_EDGE" : "SELECT_FIRST_EDGE");
         }
 
-        private async Task PickEdge(List<IDrawObject> drawObjects, UnitPoint unitPoint)
+        private void PickEdge(List<IDrawObject> drawObjects, UnitPoint unitPoint)
         {
             if (drawObjects.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
             {
@@ -77,7 +83,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else if (hits.Count == 1)
             {
-                await HandlePickedEdge(hits[0], unitPoint).ConfigureAwait(true);
+                HandlePickedEdge(hits[0], unitPoint);
             }
         }
 
@@ -86,8 +92,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return drawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3;
         }
 
-        private async Task HandlePickedEdge(IDrawObject pickedEdge, UnitPoint hitPoint)
+        private void HandlePickedEdge(IDrawObject pickedEdge, UnitPoint hitPoint)
         {
+            Settings.ShowError(null);
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
@@ -106,12 +113,17 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
+            if (!Settings.TryRead(radiusBox!, out double radius))
+            {
+                return;
+            }
+
             List<IDrawObject> originals = [firstEdge.CloneDrawingObjectWithSameId(), pickedEdge.CloneDrawingObjectWithSameId()];
-            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
             bool rounded = firstEdge is LineTool { ObjectType: CommonEnums.EShape.Line } firstLine &&
                 pickedEdge is LineTool { ObjectType: CommonEnums.EShape.Line } secondLine
-                ? await RoundLineCorner(firstLine.LineParam, secondLine.LineParam).ConfigureAwait(true)
-                : await RoundCurvedCorner(firstEdge, pickedEdge).ConfigureAwait(true);
+                ? RoundLineCorner(firstLine.LineParam, secondLine.LineParam, radius)
+                : RoundCurvedCorner(firstEdge, pickedEdge, radius);
+            SaveRadius(radius);
             if (rounded && CommandParam.RoundCornerArc is ArcTool roundedArc)
             {
                 CurrentCanvas.DataModel.AddObject(roundedArc);
@@ -132,27 +144,28 @@ namespace SteelsFab.CadCam.CAD.Commands
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
         }
 
-        private async Task<RoundCornerLinesInputValues?> ReadRadius()
+        private CadToolSettings CreateSettings()
         {
-            RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
-            DistanceInputParam distanceInputParam = new()
-            {
-                Distance1 = roundCorner.Radius
-            };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam).ConfigureAwait(true))
-            {
-                return null;
-            }
-
-            RoundCornerLinesInputValues roundCornerLinesInputValues = RoundCornerLinesInputValues.DefaultSetting();
-            roundCornerLinesInputValues.Radius = distanceInputParam.Distance1;
-            CurrentCanvas.ConfigurationSettings.RoundCorner = roundCornerLinesInputValues;
-            Configuration.Save(CurrentCanvas.ConfigurationSettings);
-            CurrentCanvas.UpdateConfiguration();
-            return roundCornerLinesInputValues;
+            CadToolSettings created = new(CadToolSettings.Text("Wpf.mainwindow.RoundCorner"));
+            radiusBox = created.AddNumber(created.AddGroup(), "toolRadius", CadToolSettings.Text("Properties.Radius"), CurrentCanvas.ConfigurationSettings.RoundCorner.Radius);
+            return created;
         }
 
-        private async Task<bool> RoundLineCorner(LineParameter firstLine, LineParameter secondLine)
+        private void SaveRadius(double radius)
+        {
+            if (CurrentCanvas.ConfigurationSettings.RoundCorner.Radius == radius)
+            {
+                return;
+            }
+
+            RoundCornerLinesInputValues used = RoundCornerLinesInputValues.DefaultSetting();
+            used.Radius = radius;
+            CurrentCanvas.ConfigurationSettings.RoundCorner = used;
+            Configuration.Save(CurrentCanvas.ConfigurationSettings);
+            CurrentCanvas.UpdateConfiguration();
+        }
+
+        private bool RoundLineCorner(LineParameter firstLine, LineParameter secondLine, double radius)
         {
             LineParameter first = (LineParameter)firstLine.CloneParameter();
             LineParameter second = (LineParameter)secondLine.CloneParameter();
@@ -194,12 +207,6 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             bool cornerAtFirstStart = PointHelper.Distance(firstEnd, corner) > PointHelper.Distance(firstStart, corner);
             bool cornerAtSecondEnd = PointHelper.Distance(secondStart, corner) > PointHelper.Distance(secondEnd, corner);
-            radiusSettings ??= await ReadRadius().ConfigureAwait(true);
-            if (radiusSettings == null)
-            {
-                return false;
-            }
-            double radius = radiusSettings.Radius;
             double cornerAngle = LineHelper.AngleBetweenTwoLines(corner, (!cornerAtFirstStart) ? first.StartPoint : first.EndPoint, corner, (!cornerAtSecondEnd) ? second.EndPoint : second.StartPoint);
             double arcSweep = 180.0 - cornerAngle;
             double centerDistance = Math.Abs(radius / Math.Sin(ConversionHelper.DegressToRadians(cornerAngle / 2.0)));
@@ -272,23 +279,22 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return true;
                 }
             }
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(true);
+            Settings.ShowError(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"));
             return false;
         }
 
-        private async Task<bool> RoundCurvedCorner(IDrawObject firstEdge, IDrawObject secondEdge)
+        private bool RoundCurvedCorner(IDrawObject firstEdge, IDrawObject secondEdge, double radius)
         {
-            radiusSettings ??= await ReadRadius().ConfigureAwait(true);
-            return radiusSettings is RoundCornerLinesInputValues settings && (firstEdge, secondEdge) switch
+            return (firstEdge, secondEdge) switch
             {
                 (LineTool { ObjectType: CommonEnums.EShape.Line } line, ArcTool { ObjectType: CommonEnums.EShape.Arc } arc) =>
-                    RoundLineArcCorner(line, arc, settings.Radius),
+                    RoundLineArcCorner(line, arc, radius),
                 (ArcTool { ObjectType: CommonEnums.EShape.Arc } arc, LineTool { ObjectType: CommonEnums.EShape.Line } line) =>
-                    RoundLineArcCorner(line, arc, settings.Radius),
+                    RoundLineArcCorner(line, arc, radius),
                 (LineTool { ObjectType: CommonEnums.EShape.Line } line, Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc) =>
-                    RoundLineArc3Corner(line, arc, settings.Radius),
+                    RoundLineArc3Corner(line, arc, radius),
                 (Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc, LineTool { ObjectType: CommonEnums.EShape.Line } line) =>
-                    RoundLineArc3Corner(line, arc, settings.Radius),
+                    RoundLineArc3Corner(line, arc, radius),
                 _ => false
             };
         }

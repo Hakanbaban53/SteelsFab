@@ -93,24 +93,6 @@ namespace SteelsFab.Desktop.Windows
                 form.FocusCancel, width: 720);
         }
 
-        private async Task ShowCopyArrayInput(CopyArrayInput form)
-        {
-            form.Classes.Add("touch");
-            Action? finish = null;
-            try
-            {
-                await ShowWorkspaceDialog(form, form.Title, handler =>
-                {
-                    finish = handler;
-                    form.Finished += handler;
-                }, form.FocusCancel, width: 620).ConfigureAwait(true);
-            }
-            finally
-            {
-                form.Finished -= finish;
-            }
-        }
-
         private async Task<bool> ShowScaleInput(ScaleInputParam draft)
         {
             DrawingInputForm form = new(draft, showMouseInput: false, inlineActions: false);

@@ -96,6 +96,23 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task ReadingBesideTheDrawingGivesTheShapesOfTheDrawingItself()
+        {
+            IDrawObject[] shapes =
+            [
+                Rectangle(0, 0, 400, 200), Circle(30, 30, 20), Circle(370, 30, 20),
+                EllipseTool.GetEllipse(new EllipseParameter(new UnitPoint(200, 100), 40, 20, 0)),
+                Line(500, 0, 600, 0), Line(600, 0, 600, 80), Line(600, 80, 500, 0), Line(700, 0, 800, 0)
+            ];
+
+            DrawingParts parts = await DrawingParts.ReadAsync(shapes).ConfigureAwait(true);
+
+            Assert.Equal(Describe(DrawingParts.Read(shapes)), Describe(parts));
+            Assert.All(parts.Groups.SelectMany(group => group.Shapes), shape => Assert.Contains(shapes, own => ReferenceEquals(own, shape)));
+            Assert.Same(shapes[^1], Assert.Single(Assert.Single(parts.OpenContours)));
+        }
+
+        [Fact]
         public Task ARowSelectsItsHolesAndOneDiameterChangesThemInOneUndoStep()
         {
             IDrawObject[] holes = [Circle(30, 30, 20), Circle(270, 30, 20), Circle(30, 170, 20), Circle(270, 170, 20)];
@@ -213,6 +230,7 @@ namespace SteelsFab.Tests
                 canvas.SetCommand(new SelectCommand());
                 canvas.DoInvalidate();
                 await Task.Delay(400).ConfigureAwait(true);
+                await surface.SidePanel.Reading.WaitAsync(System.TimeSpan.FromSeconds(30)).ConfigureAwait(true);
                 Dispatcher.UIThread.RunJobs();
                 window.UpdateLayout();
                 test(canvas, window);

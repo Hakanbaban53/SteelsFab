@@ -1,73 +1,70 @@
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.Shared.Core;
-using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Diagnostics;
+using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using SteelsFab.Appearance;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal class CopyAsArrayByOptionCadCommand : BaseCommand
+    /// <summary>Repeats the selection in rows and columns, or around a centre that can be clicked on the drawing.</summary>
+    internal class CopyAsArrayByOptionCadCommand : BaseCommand, IToolWithSettings
     {
-        private List<IDrawObject> secondDrawObjects = [];
+        private sealed record Fields(RadioButton Polar, DrawingNumericTextBox Columns, DrawingNumericTextBox StepX, DrawingNumericTextBox Rows,
+            DrawingNumericTextBox StepY, DrawingNumericTextBox Count, DrawingNumericTextBox CenterX, DrawingNumericTextBox CenterY, CheckBox Turn);
 
+        private CadToolSettings? settings;
 
-        private CopyAsArrayByOptionCadInputParam? copyAsArrayByOptionCadInputParam;
+        private Fields? fields;
 
-        private CopyArrayInput? options;
+        public CopyAsArrayByOptionCadCommand()
+        {
+            CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
+        }
 
-        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam has no value.");
+        public CadToolSettings Settings => settings ??= CreateSettings();
 
-        private CopyArrayInput Options => options ?? throw new UnreachableException("options has no value.");
-
-        private bool optionsOpen;
-        internal Task OptionsCompletion { get; private set; } = Task.CompletedTask;
-
+        private bool IsPolar => fields?.Polar.IsChecked == true;
 
         public override void Execute()
         {
-            if (!optionsOpen && CanExecute())
+            if (CanExecute())
             {
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                copyAsArrayByOptionCadInputParam = new CopyAsArrayByOptionCadInputParam();
-                options = new CopyArrayInput(copyAsArrayByOptionCadInputParam);
-                OptionsCompletion = ShowOptions();
+                CaptureSnapPoint = IsPolar;
+                ShowCommandStatus(IsPolar ? CommandEnums.CommandStatusExtended.Step2 : CommandEnums.CommandStatusExtended.Step1);
+                CurrentCanvas.DoInvalidate();
             }
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (optionsOpen || copyAsArrayByOptionCadInputParam?.IsPcikCenterPoint != true || !CanExecute())
+            if (!IsPolar || !CanExecute())
             {
                 return;
             }
+
             MousePoint = mousePoint;
-            switch (commandSenderType)
+            if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                case CommandEnums.CommandSenderType.MouseDown:
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    PickCenter(mousePoint);
-                    break;
-                case CommandEnums.CommandSenderType.MouseMove:
-                    CurrentCanvas.DoInvalidate();
-                    break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseUp:
-                case CommandEnums.CommandSenderType.MouseDownRight:
-                default:
-                    break;
+                fields!.CenterX.Text = CadToolSettings.Format(mousePoint.X);
+                fields.CenterY.Text = CadToolSettings.Format(mousePoint.Y);
             }
+
+            CurrentCanvas.DoInvalidate();
         }
 
         public override void ShowCommandStatus()
         {
             ShowStepStatus("COPYARRAY",
-                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
                 (CommandEnums.CommandStatusExtended.Step1, "INPUT_VARIABLES"),
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_CENTER_POINT"));
+            Settings.Hint = IsPolar ? CadToolSettings.Text("CadPanel.ArrayCenterHint") : null;
         }
 
         public override bool CanExecute()
@@ -86,176 +83,125 @@ namespace SteelsFab.CadCam.CAD.Commands
             return false;
         }
 
-        public CopyAsArrayByOptionCadCommand()
+        private CadToolSettings CreateSettings()
         {
-            CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
+            const int quantity = 4;
+            // Copies that do not touch each other to start with.
+            RectangleF size = RectangleHelper.GetBoundingRectangle(SelectedShapes());
+            double gap = 10 * CommonConstants.MMScan;
+            CadToolSettings created = new(CadToolSettings.Text("Wpf.mainwindow.CopyAsArray"));
+            (_, _, RadioButton polar) = created.AddChoice("toolArray", CadToolSettings.Text("CadPanel.ArrayGrid"), CadToolSettings.Text("CadPanel.ArrayPolar"));
+            AvaloniaCommandIcon picture = created.AddPicture();
+            UniformGrid grid = created.AddGroup();
+            UniformGrid circle = created.AddGroup();
+            fields = new Fields(polar,
+                created.AddNumber(grid, "toolColumns", CadToolSettings.Text("CadPanel.Columns"), quantity, whole: true),
+                created.AddNumber(grid, "toolStepX", CadToolSettings.Text("CadPanel.ColumnStep"), Math.Abs(size.Width) + gap, positive: false),
+                created.AddNumber(grid, "toolRows", CadToolSettings.Text("CadPanel.Rows"), quantity, whole: true),
+                created.AddNumber(grid, "toolStepY", CadToolSettings.Text("CadPanel.RowStep"), Math.Abs(size.Height) + gap, positive: false),
+                created.AddNumber(circle, "toolCount", CadToolSettings.Text("CadPanel.Count"), quantity, whole: true),
+                created.AddNumber(circle, "toolCenterX", CadToolSettings.Text("CadPanel.CenterX"), 0, positive: false),
+                created.AddNumber(circle, "toolCenterY", CadToolSettings.Text("CadPanel.CenterY"), 0, positive: false),
+                created.AddCheck("toolTurn", CadToolSettings.Text("CadPanel.TurnCopies"), on: true));
+            _ = created.AddApply(Apply);
+
+            void ShowKind()
+            {
+                bool around = polar.IsChecked == true;
+                grid.IsVisible = !around;
+                circle.IsVisible = fields.Turn.IsVisible = around;
+                picture.IconName = around ? "preview-polar-array" : "preview-rectangular-array";
+                created.ShowError(null);
+            }
+
+            polar.IsCheckedChanged += (_, _) =>
+            {
+                ShowKind();
+                Execute();
+            };
+            ShowKind();
+            return created;
         }
 
-        private async Task ShowOptions()
+        private List<IDrawObject> SelectedShapes()
         {
-            CadCanvas canvas = (CadCanvas)CurrentCanvas;
-            CaptureSnapPoint = false;
-            optionsOpen = true;
-            try
-            {
-                if (canvas.PresentCopyArrayInput is { } present)
-                {
-                    await present(Options).ConfigureAwait(true);
-                }
-                else
-                {
-                    DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmCopyAsArrayDialog(Options));
-                }
-            }
-            finally
-            {
-                optionsOpen = false;
-            }
-            if (canvas.CurrentCommand != this)
+            return [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image)];
+        }
+
+        private void Apply()
+        {
+            Settings.ShowError(null);
+            if ((IsPolar ? PolarCopies(SelectedShapes()) : GridCopies(SelectedShapes())) is not { } copies)
             {
                 return;
             }
 
-            if (Options.Accepted)
-            {
-                if (InputParam.IsPcikCenterPoint)
-                {
-                    CaptureSnapPoint = true;
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                    CurrentCanvas.DoInvalidate();
-                    return;
-                }
-                if (InputParam.IsRectangularArray)
-                {
-                    CopyAsPolarArray();
-                }
-                else
-                {
-                    CopyAsGridArray();
-                }
-                canvas.DataModel.RemoveSelectedObjects();
-            }
-            canvas.SetCommand(new NoneCommand());
-            canvas.DoInvalidate();
-        }
-
-        private void PickCenter(UnitPoint point)
-        {
-            InputParam.IsPcikCenterPoint = false;
-            InputParam.CenterPointX = point.X;
-            InputParam.CenterPointY = point.Y;
-            Options.UpdatePickedCenter();
-            OptionsCompletion = ShowOptions();
-        }
-
-        private void CopyAsPolarArray()
-        {
-            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes())];
-            ArrangeGridCopies(drawObjects);
+            copies.ForEach(copy => copy.IsSelected = false);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, secondDrawObjects);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, copies);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            secondDrawObjects.Clear();
-            secondDrawObjects = [];
+            CurrentCanvas.DataModel.RemoveSelectedObjects();
+            CurrentCanvas.SetCommand(new NoneCommand());
+            CurrentCanvas.SetStatusBarMessage(string.Empty);
+            CurrentCanvas.DoInvalidate();
         }
 
-        private void CopyAsGridArray()
+        private List<IDrawObject>? PolarCopies(List<IDrawObject> shapes)
         {
-            List<IDrawObject> drawObjects = [.. CurrentCanvas.DataModel.GetSelectedObjects(ExcludedShapeTypes())];
-            ArrangePolarCopies(drawObjects);
-            CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, secondDrawObjects);
-            CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            secondDrawObjects.Clear();
-            secondDrawObjects = [];
-        }
-
-        private void ArrangePolarCopies(List<IDrawObject> drawObjects)
-        {
-            decimal d = 360.0m;
-            decimal d2 = InputParam.PartsQty;
-            decimal num = decimal.Divide(d, d2);
-            _ = 360 / InputParam.PartsQty;
-            double stepAngle = num.ConvertToDoubleSafe();
-            UnitPoint unitPoint = new(InputParam.CenterPointX, InputParam.CenterPointY);
-            if (InputParam.IsOrientElementsAboutAxis)
+            if (!Settings.TryRead(fields!.Count, out double count) || !Settings.TryRead(fields.CenterX, out double x) ||
+                !Settings.TryRead(fields.CenterY, out double y))
             {
-                for (int i = 0; i < InputParam.PartsQty; i++)
-                {
-                    if (i == 0)
-                    {
-                        continue;
-                    }
-                    List<IDrawObject> list = [];
-                    for (int j = 0; j < drawObjects.Count; j++)
-                    {
-                        IDrawObject drawObject = drawObjects[j];
-                        IDrawObject otherDrawObject = drawObject.Clone();
-                        otherDrawObject.IsSelected = false;
-                        otherDrawObject.RotateShape(i * stepAngle, unitPoint);
-                        list.Add(otherDrawObject);
-                    }
-                    secondDrawObjects.AddRange(list);
-                    list.Clear();
-                }
-                return;
+                return null;
             }
-            UnitPoint otherUnitPoint = new(RectangleHelper.GetBoundingRectangle(drawObjects).Location);
-            for (int l = 0; l < InputParam.PartsQty; l++)
-            {
-                if (l == 0)
-                {
-                    continue;
-                }
-                List<IDrawObject> otherDrawObjects = [];
-                UnitPoint firstUnitPoint = new(otherUnitPoint.X, otherUnitPoint.Y);
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, unitPoint, l * stepAngle);
-                UnitPoint offSet = rotatedPoint - otherUnitPoint;
-                for (int m = 0; m < drawObjects.Count; m++)
-                {
-                    IDrawObject thirdDrawObject = drawObjects[m];
-                    IDrawObject fourthDrawObject = thirdDrawObject.Clone();
-                    fourthDrawObject.IsSelected = false;
-                    fourthDrawObject.Move(offSet);
-                    otherDrawObjects.Add(fourthDrawObject);
-                }
-                secondDrawObjects.AddRange(otherDrawObjects);
-                otherDrawObjects.Clear();
-            }
-        }
 
-        private void ArrangeGridCopies(List<IDrawObject> drawObjects)
-        {
-            double horizontalDistanceBetweenParts = InputParam.HorizontalDistanceBetweenParts;
-            double verticalDistanceBetweenParts = InputParam.VerticalDistanceBetweenParts;
-            for (int i = 0; i < InputParam.RowPartsQty; i++)
+            List<IDrawObject> copies = [];
+            UnitPoint center = new(x, y);
+            UnitPoint corner = new(RectangleHelper.GetBoundingRectangle(shapes).Location);
+            for (int place = 1; place < count; place++)
             {
-                for (int j = 0; j < InputParam.ColumnPartsQty; j++)
+                double angle = place * 360.0 / count;
+                foreach (IDrawObject shape in shapes)
                 {
-                    if (i == 0 && j == 0)
+                    IDrawObject copy = shape.Clone();
+                    if (fields.Turn.IsChecked == true)
                     {
-                        continue;
+                        copy.RotateShape(angle, center);
                     }
-                    List<IDrawObject> list = [];
-                    for (int k = 0; k < drawObjects.Count; k++)
+                    else
                     {
-                        IDrawObject drawObject = drawObjects[k];
-                        IDrawObject otherDrawObject = drawObject.Clone();
-                        UnitPoint offSet = new(j * horizontalDistanceBetweenParts, i * verticalDistanceBetweenParts);
-                        otherDrawObject.Move(offSet);
-                        otherDrawObject.IsSelected = false;
-                        list.Add(otherDrawObject);
+                        copy.Move(PointHelper.GetRotatedPoint(new UnitPoint(corner.X, corner.Y), center, angle) - corner);
                     }
-                    secondDrawObjects.AddRange(list);
-                    list.Clear();
+
+                    copies.Add(copy);
                 }
             }
+
+            return copies;
         }
 
-        private static CommonEnums.EShape[] ExcludedShapeTypes()
+        private List<IDrawObject>? GridCopies(List<IDrawObject> shapes)
         {
-            List<CommonEnums.EShape> list = [CommonEnums.EShape.Dimension, CommonEnums.EShape.Image];
-            return [.. list];
+            if (!Settings.TryRead(fields!.Columns, out double columns) || !Settings.TryRead(fields.StepX, out double stepX) ||
+                !Settings.TryRead(fields.Rows, out double rows) || !Settings.TryRead(fields.StepY, out double stepY))
+            {
+                return null;
+            }
+
+            List<IDrawObject> copies = [];
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = row == 0 ? 1 : 0; column < columns; column++)
+                {
+                    foreach (IDrawObject shape in shapes)
+                    {
+                        IDrawObject copy = shape.Clone();
+                        copy.Move(new UnitPoint(column * stepX, row * stepY));
+                        copies.Add(copy);
+                    }
+                }
+            }
+
+            return copies;
         }
     }
 }

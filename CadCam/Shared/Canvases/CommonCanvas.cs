@@ -2356,8 +2356,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     }
                     else if (this is CadCanvas cadCanvas && DirectXCanvas is { } drawingCanvas)
                     {
-                        // The value panel already shows the size of the shape being drawn.
-                        bool panelShowsSize = NewDrawingObject != null && drawingCanvas is CadCanvasControl { DrawingInputControl.IsVisible: true };
+                        // The value panel already shows the point and the size of the shape being drawn.
+                        bool panelShowsSize = drawingCanvas is CadCanvasControl { InputFollowsPointer: true } ||
+                            (NewDrawingObject != null && drawingCanvas is CadCanvasControl { DrawingInputControl.IsVisible: true });
                         string? previewDetails = cadCanvas.GetDrawingPreviewDetails();
                         if (panelShowsSize)
                         {

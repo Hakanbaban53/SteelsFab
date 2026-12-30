@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>Bir şekil çizin veya açın. Parçaları ve ölçüleri burada görünür.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>Mesafe</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>Taraf</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>Dış</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>İç</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>Aslını koru</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>Uygula düğmesine basın veya çizimde bir tarafa tıklayın.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>Birinci mesafe</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>İkinci mesafe</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>Izgara</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>Dairesel</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>Sütun sayısı</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>Sütun aralığı</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>Satır sayısı</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>Satır aralığı</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>Toplam adet</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>Merkez X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>Merkez Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>Kopyaları döndür</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>Merkeze çizimde tıklayın veya değerini yazın.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Mevcut stok adedi: {0}</value>
   </data>
@@ -3030,9 +3087,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>Ölçüleri giriniz</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>Öteleme ölçüsü giriniz</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Tolerans ölçüsünü giriniz.NOKTA SAYISI AZALTMA kutucuğunu seçiniz</value>
   </data>
@@ -3697,48 +3751,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>Amerikan Doları</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>İptal</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Merkez X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Merkez Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>X Ekseni Adet:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>X Ekseni Mesafe:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>Uygula</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>Eksen Etrafında Çoğalt</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>Parça Adet:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Merkez noktası seç</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>Dairesel</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>Dikdörtgensel</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>Y Ekseni Adet:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>Çoğaltma</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>Y Ekseni Mesafe:</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>tüm</value>
   </data>
@@ -4165,9 +4177,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>PAHKIRMA</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>Bağlan Bölüm</value>
   </data>
@@ -4179,9 +4188,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>Referansı Değiştir</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>ofset baskı</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>Uygula</value>
@@ -4198,9 +4204,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>Açı ile Döndür</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>Köşe Yuvarlatma</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>Yerleşimi Kaydet</value>
   </data>
@@ -4209,9 +4212,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>Levha Boyutu</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>Basamak</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>Metin Ayarları</value>
@@ -6289,15 +6289,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucbuttonscontrol.Ok" xml:space="preserve">
     <value>Tamam</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>Kırılacak Pah Ölçüsünü Giriniz.</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>Birinci Mesafe</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>İkinci Mesafe</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>Merkezi Noktası</value>
   </data>
@@ -6552,18 +6543,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>Başlangıç Noktası</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>Orijinal Şekil Saklansın mı?</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>Ofsetleme için yukarıda belirtilen seçimleri yapınız</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>Ofset Ölçüsü</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>Istenilen Offset Ayarlarını Giriniz.</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>Yakalama Rengi Önizleme</value>
@@ -7420,12 +7399,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>Referans noktası</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>Yarıçap</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>Radüs yarıçap ölçüsünü giriniz</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>Yerleşim Adı</value>
   </data>
@@ -7560,15 +7533,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>Başlangıç Noktası</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>Birinci Mesafe</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>İkinci Mesafe</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>Basamak Ölçüsünü Giriniz.</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>Kapat</value>

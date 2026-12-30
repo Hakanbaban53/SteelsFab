@@ -105,7 +105,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private UcCursorImage? cursorOverlay;
         private UcCursorToolTip? cursorToolTipOverlay;
         private bool cursorToolTipUpdateQueued;
-        private bool cursorToolTipRequestedVisible;
+        protected bool IsCursorToolTipRequested { get; private set; }
         private Point cursorToolTipRequestedLocation;
         private string cursorToolTipRequestedText = string.Empty;
         private DateTime lastDrawErrorUtc;
@@ -164,14 +164,14 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
 
             Point location = GetCursorLocation(position);
-            if (cursorToolTipRequestedVisible && cursorToolTipRequestedLocation == location && cursorToolTipRequestedText == text)
+            if (IsCursorToolTipRequested && cursorToolTipRequestedLocation == location && cursorToolTipRequestedText == text)
             {
                 return;
             }
 
             cursorToolTipRequestedLocation = location;
             cursorToolTipRequestedText = text;
-            cursorToolTipRequestedVisible = true;
+            IsCursorToolTipRequested = true;
             QueueCursorToolTipUpdate();
         }
 
@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     return;
                 }
 
-                if (!cursorToolTipRequestedVisible)
+                if (!IsCursorToolTipRequested)
                 {
                     cursorToolTipOverlay.IsVisible = false;
                     return;
@@ -220,7 +220,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         internal void HideCursorToolTip()
         {
-            cursorToolTipRequestedVisible = false;
+            IsCursorToolTipRequested = false;
             QueueCursorToolTipUpdate();
         }
 

@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>Rajzoljon vagy nyisson meg egy alakzatot. Az alkatrészei és méretei itt jelennek meg.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>Távolság</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>Oldal</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>Kívül</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>Belül</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>Eredeti megtartása</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>Nyomja meg az Alkalmaz gombot, vagy kattintson az egyik oldalra a rajzon.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>Első távolság</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>Második távolság</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>Rács</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>Körkörös</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>Oszlopok</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>Oszloptávolság</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>Sorok</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>Sortávolság</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>Összes darab</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>Középpont X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>Középpont Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>Másolatok forgatása</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>Kattintson a középpontra a rajzon, vagy írja be.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Elérhető mennyiség: {0}</value>
   </data>
@@ -3009,9 +3066,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>Adja meg a méreteket</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>Adja meg az eltolás értékét</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Tolerancia érték megadása. Válassza ki a CSOMÓPONT CSÖKKENTÉS szövegdobozt.</value>
   </data>
@@ -3693,48 +3747,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>Amerikai dollár</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>MÉGSEM</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Középpont X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Középpont Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>X tengely mennyisége:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>X tengely távolság:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>Rendben</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>ALKOTÓELEMEK TÁJOLÁSA TENGELYRŐL</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>ALKATRÉSZ SZÁMA:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Középpont kiválasztása</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>KÖRVONALÚ KIOSZTÁS</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>NÉGYSZÖGŰ KIOSZTÁS</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>Y tengelymennyiség:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>Másolás Sorba</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>Y tengely távolsága:</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>Összes</value>
   </data>
@@ -4161,9 +4173,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>MÉGSEM</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>lesarkítás</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>Csatlakozás rész</value>
   </data>
@@ -4175,9 +4184,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>Változás Referencia</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>eltolt</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>Rendben</value>
@@ -4194,9 +4200,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>Forgatás szöggel</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>Lekerekítés</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>Lemeznév mentéshez</value>
   </data>
@@ -4205,9 +4208,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>LEMEZ MÉRETE</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>lépés</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>Szöveg beállítás</value>
@@ -6255,15 +6255,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucbuttonscontrol.Ok" xml:space="preserve">
     <value>Rendben</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>Adja meg a letörési értékeket.</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>Első távolság</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>Második Távolság</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>KÖZÉPPONT</value>
   </data>
@@ -6518,18 +6509,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>KEZDŐ PONT</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>TARTSA MEG AZ EREDETI FORMÁT</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>Ha megszeretné tartani az eredeti alakot vagy helyettesíteni az eltolttal</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>ELTOLÁS</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>Adja Offset érték</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>Szerzett kapcsolódó Pont</value>
@@ -7386,12 +7365,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>REFERENCIA PONT</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>Sugár</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>Használja a sugár értékét a lekerekítéshez.</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>Lemez név</value>
   </data>
@@ -7526,15 +7499,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>KEZDŐ PONT</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>Első távolság</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>Második távolság</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>Adja meg a becsípés méretét.</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>MÉGSEM</value>

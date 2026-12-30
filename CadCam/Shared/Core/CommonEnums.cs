@@ -619,7 +619,6 @@ namespace SteelsFab.CadCam.Shared.Core
             TextSettings,
             SheetMargins,
             SheetSize,
-            OffsetCAD,
             SaveNesting,
             RotateWithAngle,
             ConnectPartManually,
@@ -627,9 +626,6 @@ namespace SteelsFab.CadCam.Shared.Core
             ConvertToArcs,
             LeadLength,
             MoveOrigin,
-            Chamfer,
-            StepLine,
-            RoundCorner,
             PipeSheetMargins,
             PipeSheetSize
         }

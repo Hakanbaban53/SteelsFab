@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
@@ -9,7 +8,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         protected override string StatusTitle => "STEPLINE";
 
-        protected override CommonEnums.PropertyGridUserControlType DistanceDialog => CommonEnums.PropertyGridUserControlType.StepLine;
+        protected override string TitleResource => "Wpf.mainwindow.StepLines";
 
         protected override (double First, double Second) SavedDistances =>
             (CurrentCanvas.ConfigurationSettings.StepLine.XDim, CurrentCanvas.ConfigurationSettings.StepLine.YDim);
@@ -22,7 +21,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.ConfigurationSettings.StepLine = values;
         }
 
-        protected override async Task<List<LineTool>?> JoinEdges(LineParameter first, LineParameter second)
+        protected override List<LineTool>? JoinEdges(LineParameter first, LineParameter second, (double First, double Second) cut)
         {
             // Work on copies: the edges only change if the step can be made.
             LineParameter copy = (LineParameter)first.CloneParameter();
@@ -50,7 +49,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return null;
             }
-            if (corner == UnitPoint.Empty || await AskDistances().ConfigureAwait(true) is not { } cut)
+            if (corner == UnitPoint.Empty)
             {
                 return null;
             }
@@ -59,7 +58,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             double otherLength = Length(otherCopy) - cut.Second;
             if (length < 0.0 || !(otherLength >= 0.0))
             {
-                await ShowTooLarge().ConfigureAwait(true);
+                ShowTooLarge();
                 return null;
             }
 
