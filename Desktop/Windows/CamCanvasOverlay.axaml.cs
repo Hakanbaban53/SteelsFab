@@ -12,9 +12,12 @@ namespace SteelsFab.Desktop.Windows
     /// <summary>The controls floating over the CAM canvas: sheet switcher, job chips, view modes and selection actions.</summary>
     internal partial class CamCanvasOverlay : UserControl
     {
+        private ContentControl chipsPlace;
+
         public CamCanvasOverlay()
         {
             InitializeComponent();
+            chipsPlace = ChipsHost;
             PreviousSheet.Click += (_, _) => SheetStepRequested?.Invoke(-1);
             NextSheet.Click += (_, _) => SheetStepRequested?.Invoke(1);
             RapidPill.Click += (_, _) => RapidMovesRequested?.Invoke(RapidPill.IsChecked == true);
@@ -38,13 +41,22 @@ namespace SteelsFab.Desktop.Windows
         internal event Action<TextBox>? PartSpacingCommitRequested;
 
         /// <summary>The job chips. Touch screens show them in the drawer, so they do not cover the sheet.</summary>
-        internal Control DetachChips(bool toDrawer)
+        /// <param name="drawer">Where the drawer shows them, or null for over the sheet.</param>
+        internal void PlaceChips(ContentControl? drawer)
         {
-            ChipsHost.Content = toDrawer ? null : Chips;
-            ChipsFrame.IsVisible = !toDrawer;
-            Chips.Classes.Set("joined", !toDrawer);
-            Chips.ItemSpacing = Chips.LineSpacing = toDrawer ? 6 : 0;
-            return Chips;
+            // Moving them closes the spacing field, and the keyboard that opens for it changes the layout again.
+            ContentControl place = drawer ?? ChipsHost;
+            if (chipsPlace == place)
+            {
+                return;
+            }
+
+            chipsPlace.Content = null;
+            chipsPlace = place;
+            ChipsFrame.IsVisible = drawer == null;
+            Chips.Classes.Set("joined", drawer == null);
+            Chips.ItemSpacing = Chips.LineSpacing = drawer == null ? 0 : 6;
+            place.Content = Chips;
         }
 
         internal void SetLayout(bool sidePanel)

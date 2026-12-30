@@ -27,18 +27,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            _ = CommandStatus switch
+            FocusField(CommandStatus switch
             {
-                CommandEnums.CommandStatusExtended.Step2 => txtLength.Focus(),
-                CommandEnums.CommandStatusExtended.Step3 => txtRadius.Focus(),
+                CommandEnums.CommandStatusExtended.Step2 => txtLength,
+                CommandEnums.CommandStatusExtended.Step3 => txtRadius,
                 CommandEnums.CommandStatusExtended.None
                     or CommandEnums.CommandStatusExtended.Select
                     or CommandEnums.CommandStatusExtended.OperationFailed
                     or CommandEnums.CommandStatusExtended.EditProperty
                     or CommandEnums.CommandStatusExtended.Step1
-                    or CommandEnums.CommandStatusExtended.Step4 => txtStartPointX.Focus(),
-                _ => txtStartPointX.Focus(),
-            };
+                    or CommandEnums.CommandStatusExtended.Step4 => txtStartPointX,
+                _ => txtStartPointX,
+            });
         }
 
         private void TxtStartPointXLostFocus(object sender, RoutedEventArgs e)

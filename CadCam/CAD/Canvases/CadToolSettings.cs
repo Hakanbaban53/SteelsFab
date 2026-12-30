@@ -82,8 +82,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
             set
             {
                 hint.Text = value;
-                hint.IsVisible = !string.IsNullOrEmpty(value);
+                ShowHint();
             }
+        }
+
+        // The task card over a narrow drawing tells the step already.
+        private void ShowHint()
+        {
+            hint.IsVisible = !narrow && !string.IsNullOrEmpty(hint.Text);
         }
 
         /// <summary>Along the bottom of a narrow drawing the values stand in two columns.</summary>
@@ -93,6 +99,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             set
             {
                 narrow = value;
+                ShowHint();
                 foreach (UniformGrid group in groups)
                 {
                     group.Columns = narrow ? 2 : 1;
@@ -260,7 +267,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             if (!IsKeyboardFocusWithin)
             {
-                _ = (typed?.IsEffectivelyVisible == true ? typed : FirstValue())?.Focus();
+                ScreenKeyboard.FocusField(this, typed?.IsEffectivelyVisible == true ? typed : FirstValue());
             }
         }
 

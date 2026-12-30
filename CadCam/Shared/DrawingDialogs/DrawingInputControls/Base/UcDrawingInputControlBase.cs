@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
                 Control? target = preferredField is { } preferred && CanType(preferred)
                     ? preferred
                     : this.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(CanType);
-                _ = target?.Focus();
+                FocusField(target);
             }
         }
 
@@ -159,7 +159,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
         protected void SetFocus(Control? control)
         {
             preferredField = control;
-            _ = (control?.Focus());
+            FocusField(control);
+        }
+
+        /// <summary>Focuses a field that the next step asks for.</summary>
+        protected void FocusField(Control? field)
+        {
+            ScreenKeyboard.FocusField(this, field);
         }
 
         protected void MoveFocus(Control? current, Control? next, NavigationDirection direction = NavigationDirection.Next)

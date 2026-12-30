@@ -121,7 +121,7 @@ namespace SteelsFab.Desktop.Windows
             camOverlay!.ShowSelection(hasSelection
                 ? new CamSelection(selected.Count, SelectedPartName(selected), canCopy) : null);
             camOverlay.TouchTools.ShowMultiSelect(camCanvas.IsMultiSelecting,
-                camCanvas.CurrentCommand is SelectCommand or NoneCommand or MoveCommand { IsOnlyReadied: true });
+                camCanvas.CurrentCommand is SelectCommand or NoneCommand or MoveCommand { IsOnlyReadied: true }, Unselected(camCanvas));
             UcSheetInfo? sheet = SelectedPanel;
             int index = sheet == null ? -1 : pnlMultiSheet!.Children.IndexOf(sheet);
             camOverlay.ShowSheet(index, pnlMultiSheet!.Children.Count, sheet == null ? null : string.Create(CultureInfo.CurrentUICulture.NumberFormat,

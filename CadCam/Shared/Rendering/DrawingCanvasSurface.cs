@@ -114,6 +114,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
         /// <summary>Raised before a tap, which unlike a drag never moves anything.</summary>
         internal Action? TouchTapping { get; set; }
 
+        /// <summary>Raised when a finger left the drawing, so nothing is under the pointer any more.</summary>
+        internal Action? TouchLifted { get; set; }
+
         /// <summary>Finds what a finger meant within the given distance, since it is wider than a line; otherwise returns the same place.</summary>
         internal Func<Vector2, float, Vector2>? TouchAim { get; set; }
 
@@ -228,15 +231,36 @@ namespace SteelsFab.CadCam.Shared.Rendering
         /// <summary>How far from a small handle a finger still grabs it, in drawing units; zero for a mouse.</summary>
         internal double TouchReach => isTouchInput ? 20 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / ViewScale : 0;
 
-        /// <summary>Shows what the finger covers, enlarged, in the upper corner away from the finger.</summary>
+        /// <summary>How much of the top is covered by the values being typed, which the enlarged view stays below.</summary>
+        internal Func<double>? CoveredTop { get; set; }
+
+        internal const double LoupeRadius = 56;
+
+        /// <summary>
+        /// The middle of the enlarged view: just above the finger, or beside it where there is no room above, on the left
+        /// first because most people point with the right hand.
+        /// </summary>
+        internal static Point PlaceLoupe(Point finger, Size frame, double coveredTop)
+        {
+            const double edge = LoupeRadius + 8;
+            const double reach = LoupeRadius + 44;
+            double top = coveredTop + edge;
+            if (finger.Y - reach >= top)
+            {
+                return new Point(Math.Clamp(finger.X, edge, Math.Max(edge, frame.Width - edge)), finger.Y - reach);
+            }
+
+            double x = finger.X - reach >= edge ? finger.X - reach : finger.X + reach;
+            return new Point(x, Math.Clamp(finger.Y - (LoupeRadius / 2), top, Math.Max(top, frame.Height - edge)));
+        }
+
+        /// <summary>Shows what the finger covers, enlarged, beside the finger.</summary>
         private void DrawLoupe(DrawingContext context, PixelSize frame)
         {
             double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-            double radius = 56 * scaling;
-            double inset = radius + (8 * scaling);
+            double radius = LoupeRadius * scaling;
             Point finger = new(aimPosition.X, aimPosition.Y);
-            bool fingerUnderRightCorner = finger.X > frame.Width - (2 * inset) && finger.Y < 2 * inset;
-            Point center = new(fingerUnderRightCorner ? inset : frame.Width - inset, inset);
+            Point center = PlaceLoupe(finger / scaling, new Size(frame.Width / scaling, frame.Height / scaling), CoveredTop?.Invoke() ?? 0) * scaling;
             EllipseGeometry lens = new(new Rect(center.X - radius, center.Y - radius, 2 * radius, 2 * radius));
 
             using (context.PushGeometryClip(lens))
@@ -471,6 +495,12 @@ namespace SteelsFab.CadCam.Shared.Rendering
                             lifted = landing;
                         }
 
+                        if (places)
+                        {
+                            // A quick tap has not moved; the preview still has to reach the point that is placed.
+                            _ = MovePointer(landing, false);
+                        }
+
                         _ = PressPointer(landing, MouseButton.Left, pendingTouchClickCount, () => { });
                         _ = ReleasePointer(lifted, MouseButton.Left, () => { });
                     }
@@ -481,6 +511,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     }
                 }
                 pendingTouchPointer = null;
+                TouchLifted?.Invoke();
                 InvalidateVisual();
                 e.Handled = true;
                 return;

@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Avalonia;
 using Avalonia.Threading;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
@@ -10,6 +14,8 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Localization;
+using DrawingKey = Avalonia.Input.Key;
+using DrawingModifiers = Avalonia.Input.KeyModifiers;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -17,6 +23,8 @@ namespace SteelsFab.Desktop.Windows
     internal sealed partial class MainWorkspace
     {
         private CanvasTouchTools? cadTouchTools;
+        private CommandToolButton? toolAwaitingSelection;
+        private ICommand? hintedCommand;
 
         private void InitializeCadTouchTools()
         {
@@ -31,6 +39,13 @@ namespace SteelsFab.Desktop.Windows
             tools.SnapToggleRequested += () => ToggleSnapPoints(this, null!);
             tools.OrthogonalToggleRequested += ToggleOrthogonalMode;
             tools.TrackingToggleRequested += ToggleTrackingMode;
+            tools.ContinueRequested += () =>
+            {
+                CommandToolButton? tool = toolAwaitingSelection;
+                toolAwaitingSelection = null;
+                cadCanvas.StopMultiSelect();
+                tool?.InvokeClick();
+            };
             tools.ValuesRequested += drawer.Open;
             tools.MoveRequested += sideTools.qabtnMoveShape.InvokeClick;
             tools.RotateRequested += sideTools.qabtnRotateWithAngleCAD.InvokeClick;
@@ -45,27 +60,30 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>Selecting works the same in CAD and CAM: several at once, all, the menu and giving up.</summary>
         private void ConnectSelecting(CanvasTouchTools tools, Func<CommonCanvas> canvas, DrawingCanvasControl surface)
         {
-            tools.MultiSelectRequested += start =>
+            tools.MultiSelectRequested += () =>
             {
-                if (start)
-                {
-                    canvas().StartMultiSelect();
-                }
-                else
-                {
-                    canvas().StopMultiSelect();
-                }
-
+                canvas().StartMultiSelect();
                 ScheduleCamState();
             };
             tools.SelectAllRequested += () => canvas().SelectAllShapes();
+            tools.FinishRequested += () =>
+            {
+                _ = canvas().HandleDrawingKeyDown(DrawingKey.Enter, DrawingModifiers.None);
+                ScheduleCamState();
+            };
             tools.MoreRequested += surface.OpenContextMenuAtPointer;
             tools.CancelRequested += () =>
             {
+                toolAwaitingSelection = null;
                 CancelCommand(this, null!);
                 canvas().StopMultiSelect();
                 ScheduleCamState();
             };
+        }
+
+        private static int Unselected(CommonCanvas canvas)
+        {
+            return canvas.DataModel is { } drawing ? drawing.ActiveDrawingObjects.Count - drawing.SelectedCount : 0;
         }
 
         private static void SetSelectingTexts(CanvasTouchTools tools)
@@ -74,6 +92,58 @@ namespace SteelsFab.Desktop.Windows
             {
                 tools.Resources[key] = LocalizedText.GetRequired(key);
             }
+        }
+
+        private void ShowTouchCommands(CanvasTouchTools tools, CommonCanvas canvas)
+        {
+            // These steps are finished with Enter, which a screen without a keyboard replaces with a button.
+            (string? hint, bool canFinish) = canvas.CurrentCommand switch
+            {
+                ExtendCommand { CurrentCommandStatusExtended: CommandEnums.CommandStatusExtended.Step1 } =>
+                    (LocalizedText.GetRequired("TouchSelect.ExtendTo"), canvas.DataModel.SelectedCount > 0),
+                DrawCommand { CurrentCommandStatusExtended: CommandEnums.CommandStatusExtended.Step2 } when canvas.NewDrawingObject is SplineTool spline =>
+                    (canvas.GetStatusBarMessage("SELECT_NEXT_POINT"), spline.SplineParam.ControlPoints.Count >= 4),
+                DrawCommand { CurrentCommandStatusExtended: CommandEnums.CommandStatusExtended.Step1 } when canvas.CurrentShape == CommonEnums.EShape.Polygon =>
+                    (null, true),
+                RemnantCommand when canvas is CamCanvas { RemnantShape: not null } =>
+                    (LocalizedText.GetRequired("TouchSelect.RemnantPath"), true),
+                // A move readied by the selection has no step to tell: the actions for the selection say more.
+                MoveCommand { IsOnlyReadied: true } => (string.Empty, false),
+                _ => (null, false)
+            };
+            tools.ShowCommands(drawingStatusBar!.RepeatLabel, drawingStatusBar.CanCancel,
+                hint ?? drawingStatusBar.OperationStatus?.Split(" | ")[0], canFinish);
+        }
+
+        /// <summary>
+        /// A tool that works on a selection says so only in the status bar, which touch screens do not have. There it asks
+        /// for the shapes first and goes on with them.
+        /// </summary>
+        private bool AskForSelection(CommandToolButton tool)
+        {
+            if (cadTouchTools?.IsVisible != true || CurrentAppMode != CommonEnums.EApplicationMode.CAD)
+            {
+                return false;
+            }
+
+            toolAwaitingSelection = null;
+            CommandToolButton[] selectionTools =
+            [
+                topTools.btnScale, topTools.btnExplode, topTools.btnJoin, topTools.btnMarking, topTools.btnCorrectContour, topTools.btnConvertToArcs,
+                sideTools.qabtnMoveShape, sideTools.qabtnCopyShape, sideTools.qabtnDeleteShape, sideTools.qabtnRotateWithAngleCAD,
+                sideTools.qabtnVMirrorCad, sideTools.qabtnCopyAsArray
+            ];
+            if (!selectionTools.Contains(tool) || cadCanvas.DataModel.SelectedCount > 0 || Unselected(cadCanvas) == 0)
+            {
+                return false;
+            }
+
+            topTools.CloseMenus();
+            sideTools.CloseMenus();
+            cadCanvas.StartMultiSelect();
+            toolAwaitingSelection = tool;
+            ScheduleCamState();
+            return true;
         }
 
         private void RefreshCadTouchResources()
@@ -107,13 +177,28 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
+            if (!cadCanvas.IsMultiSelecting)
+            {
+                toolAwaitingSelection = null;
+            }
+
+            // A mouse shows the first step of a tool as soon as it moves over the drawing; a finger does not get there before it taps.
+            if (hintedCommand != cadCanvas.CurrentCommand)
+            {
+                hintedCommand = cadCanvas.CurrentCommand;
+                if (drawingStatusBar.CanCancel && hintedCommand is BaseCommand tool)
+                {
+                    tool.ShowCommandStatus();
+                }
+            }
+
             // The tracking part of the status line has its own button here.
-            cadTouchTools.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel,
-                drawingStatusBar.OperationStatus?.Split(" | ")[0]);
+            ShowTouchCommands(cadTouchTools, cadCanvas);
             bool selecting = cadCanvas.CurrentCommand is SelectCommand or NoneCommand;
             cadTouchTools.ShowSelection(selecting && cadCanvasDx.SidePanel.Selection is { } selected
                 ? new TouchSelection(selected.Name, selected.Size, CanCopy: true) : null);
-            cadTouchTools.ShowMultiSelect(cadCanvas.IsMultiSelecting, selecting);
+            cadTouchTools.ShowMultiSelect(cadCanvas.IsMultiSelecting, selecting, Unselected(cadCanvas),
+                toolAwaitingSelection?.Header);
             cadTouchTools.ShowModes(cadCanvas.ConfigurationSettings?.SnapPointSettings?.SnapPointEnable == true, cadCanvas.CanDrawStraight,
                 tracking: cadCanvas.ConfigurationSettings?.SnapPointSettings?.TemporaryTrackSnapPointEnable == true);
             drawingSurface.CadDrawer.ShowContents(cadCanvas.DataModel?.ActiveDrawingObjects.Count > 0, cadCanvas.DataModel?.SelectedCount > 0);

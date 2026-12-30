@@ -1,4 +1,5 @@
 using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
@@ -105,7 +106,16 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     }
                 },
                 TouchDrawsBox = () => CurrentCanvas?.IsMultiSelecting == true,
-                TouchBoxCanceled = GiveUpSelectionBox
+                TouchBoxCanceled = GiveUpSelectionBox,
+                TouchLifted = () =>
+                {
+                    // A shape that only lay under the finger would keep looking selected.
+                    if (CurrentCanvas is { DataModel: not null, CurrentCommand: SelectCommand or NoneCommand } canvas)
+                    {
+                        canvas.DataModel.ClearMouseHoverList();
+                        canvas.DoInvalidate();
+                    }
+                }
             };
             Loaded -= DrawingCanvasControl_Loaded;
             Loaded += DrawingCanvasControl_Loaded;
@@ -364,7 +374,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
         /// <summary>The place nearest to the finger that is on a shape, looked for in growing circles.</summary>
         private Vector2 AimAtShape(Vector2 finger, float reach)
         {
-            if (CurrentCanvas is not { } canvas || canvas.CurrentCommand is not (NoneCommand or SelectCommand or MoveCommand { IsOnlyReadied: true }))
+            if (CurrentCanvas is not { } canvas || canvas.CurrentCommand is not (NoneCommand or SelectCommand or MoveCommand { IsOnlyReadied: true }
+                or TrimCommand or ExtendCommand or RoundCornerCommand or TwoEdgeCutCommand))
             {
                 return finger;
             }

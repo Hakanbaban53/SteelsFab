@@ -2776,13 +2776,13 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Ellipse</value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Digite o ponto central ou selecione com o mouse</value>
+    <value>Escolha o ponto central ou introduza-o</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>Digite os valores de diâmetro ou raio</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Digite o ângulo final ou selecione com o mouse</value>
+    <value>Escolha o ângulo final ou introduza-o</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>Insira os valores de largura e altura</value>
@@ -2803,10 +2803,10 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Digite a quantidade de lados</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Digite o ângulo de início ou selecione com o mouse</value>
+    <value>Escolha o ângulo inicial ou introduza-o</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Digite o ponto inicial ou selecione com o mouse</value>
+    <value>Escolha o ponto inicial ou introduza-o</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>estender</value>
@@ -7808,9 +7808,9 @@ Aplicar a reparação apresentada no desenho?</value>
     <value>{0} elementos excluídos · Splines convertidas em {1} elementos</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>Medir</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Selecione o primeiro ponto. A captura está disponível. Escape sai.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Selecione o segundo ponto para manter o resultado. Escape sai.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Selecione um novo primeiro ponto para medir novamente. Escape sai.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Selecione o primeiro ponto</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Selecione o segundo ponto</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Selecione um novo primeiro ponto para medir novamente</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>Distância: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Ângulo: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>Círculo de parafusos</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>Diâmetro do círculo (mm)</value></data>
@@ -7819,7 +7819,7 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="CadBolt.Angle" xml:space="preserve"><value>Ângulo inicial (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>Centro X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>Centro Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>Clique para definir o centro ou introduza as coordenadas. Ângulos no sentido anti-horário a partir de +X. Aplicar cria os furos; Escape cancela.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Escolha o centro ou introduza-o. Ângulos no sentido anti-horário a partir de +X.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>Introduza valores finitos, diâmetros positivos e 1–1000 furos inteiros. O diâmetro do furo não pode exceder o do círculo nem sobrepor furos vizinhos.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>Do centro ao bordo</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>Entre furos (centros)</value></data>
@@ -7834,9 +7834,15 @@ Aplicar a reparação apresentada no desenho?</value>
     <value>Selecionar vários</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>Toque nas formas ou arraste uma caixa à volta delas.</value>
+    <value>Toque ou arraste uma caixa</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>Mais ações</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>Toque nas arestas até onde prolongar</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>Toque nos vértices da linha do remanescente</value>
   </data>
 </root>

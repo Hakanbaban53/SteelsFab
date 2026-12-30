@@ -2754,13 +2754,13 @@ English to Arabic translation
     <value>القطع الناقص</value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>أدخل نقطة المركز أو حددها بالماوس</value>
+    <value>حدد نقطة المركز على الرسم أو اكتبها</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>أدخل القطر أو نصف القطر</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>أدخل زاوية النهاية أو حددها بالماوس</value>
+    <value>حدد زاوية النهاية على الرسم أو اكتبها</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>أدخل قيم العرض والارتفاع</value>
@@ -2781,10 +2781,10 @@ English to Arabic translation
     <value>أدخل عدد الأضلاع</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>أدخل زاوية البداية أو حددها بالماوس</value>
+    <value>حدد زاوية البداية على الرسم أو اكتبها</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>أدخل نقطة البداية أو حددها بالماوس</value>
+    <value>حدد نقطة البداية على الرسم أو اكتبها</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>تمديد</value>
@@ -7816,9 +7816,9 @@ English to Arabic translation
     <value>{0} عناصر مستبعدة · {1} عناصر حُوّلت منحنياتها</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>قياس</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>اختر النقطة الأولى. الالتقاط متاح. Escape للخروج.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>اختر النقطة الثانية للاحتفاظ بالنتيجة. Escape للخروج.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>اختر نقطة أولى جديدة للقياس مجددًا. Escape للخروج.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>اختر النقطة الأولى</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>اختر النقطة الثانية</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>اختر نقطة أولى جديدة للقياس مجددًا</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>المسافة: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;الزاوية: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>دائرة المسامير</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>قطر الدائرة (mm)</value></data>
@@ -7827,7 +7827,7 @@ English to Arabic translation
   <data name="CadBolt.Angle" xml:space="preserve"><value>زاوية البداية (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>المركز X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>المركز Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>انقر لتحديد المركز أو أدخل إحداثياته. الزوايا عكس عقارب الساعة من +X. تطبيق ينشئ الثقوب؛ Escape للإلغاء.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>حدد المركز على الرسم أو اكتبه. الزوايا عكس عقارب الساعة من +X.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>أدخل قيمًا محدودة وأقطارًا موجبة وعددًا صحيحًا من 1–1000. يجب ألا يتجاوز قطر الثقب قطر الدائرة وألا تتداخل الثقوب المتجاورة.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>من مركز الثقب إلى الحافة</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>بين الثقوب (المراكز)</value></data>
@@ -7842,9 +7842,15 @@ English to Arabic translation
     <value>تحديد متعدد</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>المس الأشكال أو اسحب مربعًا حولها.</value>
+    <value>المس أو اسحب مربعًا</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>إجراءات أخرى</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>المس الحواف المراد التمديد إليها</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>المس زوايا خط البقايا</value>
   </data>
 </root>

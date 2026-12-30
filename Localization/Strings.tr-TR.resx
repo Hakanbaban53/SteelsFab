@@ -3013,13 +3013,13 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>ELİPS</value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Merkez noktası ölçülerini giriniz yada mouse ile seçiniz</value>
+    <value>Merkez noktasını çizimde seçin ya da yazın</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>Çap veya yarıçap ölçülerini giriniz</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Bitiş açısını giriniz yada mouse ile seçiniz</value>
+    <value>Bitiş açısını çizimde seçin ya da yazın</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>Genişlik ve yükseklik ölçülerini giriniz</value>
@@ -3040,10 +3040,10 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Köşe sayılarını giriniz</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Başlangıç açısını giriniz yada mouse ile seçiniz</value>
+    <value>Başlangıç açısını çizimde seçin ya da yazın</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Başlangıç noktasını giriniz yada mouse ile seçiniz</value>
+    <value>Başlangıç noktasını çizimde seçin ya da yazın</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>uzatın</value>
@@ -8124,9 +8124,9 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
     <value>{0} öğe hariç tutuldu · {1} öğedeki spline dönüştürüldü</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>Ölç</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>İlk noktayı seçin. Yakalama kullanılabilir. Escape çıkar.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Sonucu tutmak için ikinci noktayı seçin. Escape çıkar.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Yeniden ölçmek için yeni bir ilk nokta seçin. Escape çıkar.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>İlk noktayı seçin</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>İkinci noktayı seçin</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Yeniden ölçmek için yeni bir ilk nokta seçin</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>Mesafe: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Açı: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>Cıvata dairesi</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>Daire çapı (mm)</value></data>
@@ -8135,7 +8135,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="CadBolt.Angle" xml:space="preserve"><value>Başlangıç açısı (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>Merkez X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>Merkez Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>Merkez için çizime tıklayın veya koordinat girin. Açılar +X'ten saat yönünün tersinedir. Uygula delikleri oluşturur; Escape iptal eder.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Merkezi çizimde seçin ya da yazın. Açılar +X'ten saat yönünün tersinedir.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>Sonlu değerler, pozitif çaplar ve 1–1000 arası tam delik sayısı girin. Delik çapı daire çapını aşmamalı, komşu delikler örtüşmemelidir.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>Merkezden kenara</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>Delikler arası (merkezler)</value></data>
@@ -8150,9 +8150,15 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
     <value>Çoklu seç</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>Şekillere dokun ya da çevrelerine kutu çiz.</value>
+    <value>Dokun ya da kutu çiz</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>Diğer işlemler</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>Uzatmanın varacağı kenarlara dokun</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>Fire çizgisinin köşelerine dokun</value>
   </data>
 </root>

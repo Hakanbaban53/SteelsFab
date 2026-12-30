@@ -21,6 +21,7 @@ namespace SteelsFab.Desktop.Windows
         private bool phone;
         private bool camBar;
         private bool camMode;
+        private bool addPartOnRail = true;
         private bool exportOnRail = true;
         private CommandToolButton[] phoneDrawTools = [];
         private bool desktop = true;
@@ -153,10 +154,10 @@ namespace SteelsFab.Desktop.Windows
         internal void SetMode(bool isCam, bool pipeCam)
         {
             CloseMenus();
-            qabtnNew.IsVisible = SendDrawingToCam.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
+            SendDrawingToCam.IsVisible = qabtnSaveAs.IsVisible = qabtnRotateWithAngleCAD.IsVisible = qabtnVMirrorCad.IsVisible = !isCam;
             camMode = isCam;
             ShowExport(exportOnRail);
-            btnNewJob.IsVisible = LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
+            LeftRotateCam.IsVisible = LeftMirrorCam.IsVisible =
                 LeftNestingTools.IsVisible = LeftCuttingTools.IsVisible = isCam;
             // On phones the CAM bar leads with the job steps; moving and rotating sit in the selection bar.
             camBar = isCam && !pipeCam;
@@ -170,9 +171,26 @@ namespace SteelsFab.Desktop.Windows
                 PlaceBottomCommands();
                 UpdateRailWidth();
             }
+            ShowBarCommandsOnce();
             btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;
             UpdateMark();
             LeftToolScroll.Offset = default;
+        }
+
+        /// <summary>A phone keeps these in the bars above and below the drawing, so its tool list does not repeat them.</summary>
+        private void ShowBarCommandsOnce()
+        {
+            qabtnNew.IsVisible = !camMode && !phone;
+            btnNewJob.IsVisible = camMode && !phone;
+            qabtnSave.IsVisible = LeftHistoryGrid.IsVisible = !phone;
+            btnAddPart.IsVisible = addPartOnRail && !(phone && camBar);
+        }
+
+        /// <summary>Offers Add Part here unless an open panel beside the sheet has it already.</summary>
+        internal void ShowAddPart(bool onRail)
+        {
+            addPartOnRail = onRail;
+            ShowBarCommandsOnce();
         }
 
         internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
@@ -191,6 +209,7 @@ namespace SteelsFab.Desktop.Windows
             if (moveButtons)
             {
                 PlaceBottomCommands();
+                ShowBarCommandsOnce();
             }
 
             foreach (CommandToolButton command in commands)
