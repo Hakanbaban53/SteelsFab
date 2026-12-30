@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             toolFrame.MaxHeight = Math.Max(120, narrow ? size.Height * 0.6 : size.Height - 16);
             if (tool != null)
             {
-                tool.IsNarrow = narrow && !inspector.IsDocked;
+                tool.IsNarrow = SidePanel.IsPhone || (narrow && !inspector.IsDocked);
             }
         }
 
@@ -169,10 +169,19 @@ namespace SteelsFab.CadCam.CAD.Canvases
         internal CadSidePanel SidePanel { get; } = new();
 
         /// <summary>Moves the values of the selection into the side panel, or back over the drawing.</summary>
-        internal void DockInspector(bool docked)
+        internal void DockInspector(bool docked, bool phone = false)
         {
+            bool phoneChanged = SidePanel.IsPhone != phone;
+            SidePanel.IsPhone = phone;
+            inspector.IsPhone = phone;
+            inspector.IsExpanded = SidePanel.IsExpanded;
             if (inspector.IsDocked == docked)
             {
+                if (phoneChanged)
+                {
+                    PlaceTool();
+                    FollowSelection();
+                }
                 return;
             }
 
@@ -297,6 +306,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             AddHandler(PointerMovedEvent, FollowPointer, RoutingStrategies.Bubble, handledEventsToo: true);
             drawingInputHost.SizeChanged += (_, _) => PlaceDrawingInput();
             SidePanel.PartsChosen += (_, _) => _ = CanvasD2D.Focus();
+            SidePanel.ExpandedChanged += (_, _) => inspector.IsExpanded = SidePanel.IsExpanded;
             inspector.GotFocus += (_, _) => UpdatePointerFocus();
             inspector.LostFocus += (_, _) => UpdatePointerFocus();
         }

@@ -29,6 +29,7 @@ namespace SteelsFab.Desktop.Windows
             UpdateCamPlacement();
             SizeChanged += (_, _) => UpdateCamPlacement();
             CamSurface.SizeChanged += (_, _) => ShowCamOverlay();
+            CadSurface.SizeChanged += (_, _) => cadCanvas?.SidePanel.FitPhoneHeight(CadSurface.Bounds.Height);
             edge.Changed += () =>
             {
                 UpdateCamPlacement();
@@ -139,8 +140,22 @@ namespace SteelsFab.Desktop.Windows
 
             SidePanel.IsVisible = beside && edge.IsOpen;
             CadSidePanel.IsVisible = cadPanel && cadEdge.IsOpen;
-            // With the panel closed, the values of the selection float over the drawing as on a phone.
-            cadCanvas?.DockInspector(cadBeside && cadEdge.IsOpen);
+            // A phone keeps the same panel below the drawing; closing a wide panel still floats its values.
+            bool phonePanel = !cadBeside;
+            CadBottomSheet.IsVisible = !cam && phonePanel;
+            if (cadCanvas is { } cad)
+            {
+                // One panel, moved rather than copied: selection, tool values and parts keep the same state.
+                Border target = phonePanel ? CadBottomSheet : CadSidePanel;
+                if (cad.SidePanel.Parent != target)
+                {
+                    CadSidePanel.Child = null;
+                    CadBottomSheet.Child = null;
+                    target.Child = cad.SidePanel;
+                }
+                cad.DockInspector(phonePanel || cadEdge.IsOpen, phonePanel);
+                cad.SidePanel.FitPhoneHeight(CadSurface.Bounds.Height);
+            }
             CamTools.IsVisible = cam && !sidePanel;
             // On touch screens the floating canvas tools do the work of the status bar.
             StatusBar.IsVisible = !CamTools.IsVisible;
