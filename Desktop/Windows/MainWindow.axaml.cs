@@ -452,10 +452,10 @@ namespace SteelsFab.Desktop.Windows
             cadCanvas.OnCanvasInvalidated += CadCanvas_OnCanvasInvalidated;
             cadCanvasDx.OnMeasurementChange += RefreshViewAfterZoom;
             camCanvasDx.OnMeasurementChange += UpdateBottomZoom;
-            // The parts panel takes much of a phone screen; refit so opening it does not hide part of the sheet.
+            // The drawer takes much of a touch screen, and a tablet can be turned; refit so that no part of the sheet is hidden.
             camCanvasDx.SizeChanged += (_, _) =>
             {
-                if (commandLayout == CommandLayout.Phone && CurrentAppMode != CommonEnums.EApplicationMode.CAD)
+                if (commandLayout != CommandLayout.Desktop && CurrentAppMode != CommonEnums.EApplicationMode.CAD)
                 {
                     Dispatcher.UIThread.Post(FitCanvasToWindow, DispatcherPriority.Background);
                 }
