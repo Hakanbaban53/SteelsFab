@@ -133,8 +133,8 @@ namespace SteelsFab.Tests
         }
 
         [Theory]
-        [InlineData(900)]
-        [InlineData(690)]
+        [InlineData(1200)]
+        [InlineData(1000)]
         public Task TabletToolRowScrollsInsteadOfWrapping(int width)
         {
             return CadToolTests.Run(() =>
@@ -149,6 +149,50 @@ namespace SteelsFab.Tests
                 Assert.True(scroll.Extent.Height <= 60, $"CAD tool row wrapped to {scroll.Extent.Height} px");
                 Assert.NotNull(tools.FindControl<Decorator>("CadRowHost")!.Child);
                 window.Close();
+            });
+        }
+
+        [Fact]
+        public Task UprightTabletKeepsItsMainToolsInOneStrip()
+        {
+            return CadToolTests.Run(() =>
+            {
+                MainWindowTopTools tools = new();
+                tools.ApplyLayout(false, false, 800, 1200);
+                tools.SetMode(false);
+                Window window = new() { Width = 800, Height = 300, Content = tools };
+                window.Show();
+                window.UpdateLayout();
+                Panel strip = tools.FindControl<Panel>("TopTouchStrip")!;
+                Assert.True(strip.IsVisible);
+                Assert.Null(tools.FindControl<Decorator>("CadRowHost")!.Child);
+                Assert.True(strip.Bounds.Width <= 800);
+                Assert.Contains(strip.Children, child => Avalonia.Automation.AutomationProperties.GetAutomationId(child) == "RectangleShortcut");
+                Assert.Contains(strip.Children, child => Avalonia.Automation.AutomationProperties.GetAutomationId(child) == "TopAllToolsShortcut");
+                window.Close();
+            });
+        }
+
+        [Fact]
+        public Task WideTabletKeepsThePanelBesideTheDrawingWithTouchTools()
+        {
+            return OnPhone(412, (_, surface, host, window) =>
+            {
+                window.Width = 1100;
+                host.PlaceCadPanel(true, 280, touch: true);
+                window.UpdateLayout();
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+                Assert.Same(host.CadSidePanel, host.CadDrawer.Parent);
+                Assert.False(host.StatusBar.IsVisible);
+                Assert.True(host.CadTouchTools.IsVisible);
+                Assert.True(host.CadCoordinates.IsVisible);
+                // The values are on screen already, and tall enough for a finger.
+                Assert.False(host.CadTouchTools.HasValuesButton);
+                Assert.True(Box(window, "inspectorDiameter").Bounds.Height >= 40);
+                Assert.True(host.CadDrawer.Send.IsEffectivelyVisible);
+                Assert.False(host.CadDrawer.DrawerHandle.IsVisible);
+                Assert.True(surface.SidePanel.Bounds.Height > 400);
             });
         }
 
@@ -176,7 +220,8 @@ namespace SteelsFab.Tests
                 Assert.False(surface.SidePanel.IsPhone);
                 Assert.False(host.CadTouchTools.IsVisible);
                 Assert.True(host.StatusBar.IsVisible);
-                Assert.Same(host.FindControl<Border>("CadSidePanel"), surface.SidePanel.Parent);
+                Assert.Same(host.CadSidePanel, host.CadDrawer.Parent);
+                Assert.False(host.CadDrawer.Send.IsEffectivelyVisible);
                 Assert.True(Box(window, "inspectorRight").IsEffectivelyVisible);
             });
         }

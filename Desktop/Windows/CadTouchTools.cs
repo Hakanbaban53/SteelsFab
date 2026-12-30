@@ -28,7 +28,7 @@ namespace SteelsFab.Desktop.Windows
             tools.RepeatRequested += () => drawingStatusBar?.Repeat();
             tools.FitRequested += () => FitCadAboveCard(cadCanvas.GetObjectsForFitToWindow());
             cadCanvasDx.SizeChanged += (_, args) => Dispatcher.UIThread.Post(
-                () => KeepCadInView(args.PreviousSize.Height, args.NewSize.Height), DispatcherPriority.Background);
+                () => KeepCadInView(args.PreviousSize, args.NewSize), DispatcherPriority.Background);
             tools.SnapToggleRequested += () => ToggleSnapPoints(this, null!);
             tools.OrthogonalToggleRequested += ToggleOrthogonalMode;
             tools.TrackingToggleRequested += ToggleTrackingMode;
@@ -88,24 +88,24 @@ namespace SteelsFab.Desktop.Windows
         /// The drawer and the keyboard take height from the drawing. A drawing that was all in view stays so, a closer view
         /// keeps its middle, and what is selected stays above the task card.
         /// </summary>
-        private void KeepCadInView(double before, double after)
+        private void KeepCadInView(Avalonia.Size before, Avalonia.Size after)
         {
-            if (commandLayout != CommandLayout.Phone || CurrentAppMode != CommonEnums.EApplicationMode.CAD || before <= 0 || after <= 0 ||
+            if (commandLayout == CommandLayout.Desktop || CurrentAppMode != CommonEnums.EApplicationMode.CAD || before.Height <= 0 || before.Width <= 0 || after.Height <= 0 ||
                 cadCanvasDx.CanvasD2D.CanvasRenderTarget is not { IsReady: true })
             {
                 return;
             }
 
-            double free = FreeCadHeight(after);
+            double free = FreeCadHeight(after.Height);
             bool whole = ScreenBounds(cadCanvas.DataModel.ActiveDrawingObjects) is { } all &&
-                new Rect(0, 0, cadCanvasDx.Bounds.Width, before).Inflate(1).Contains(all);
+                new Rect(before).Inflate(1).Contains(all);
             if (whole)
             {
                 FitCadAboveCard(cadCanvas.DataModel.ActiveDrawingObjects);
             }
             else
             {
-                cadCanvasDx.MoveView(new Vector2(0, (float)((after - before) / 2)));
+                cadCanvasDx.MoveView(new Vector2((float)((after.Width - before.Width) / 2), (float)((after.Height - before.Height) / 2)));
             }
 
             if (ScreenBounds([.. cadCanvas.DataModel.SelectedObjects]) is { } selected && (selected.Top < 0 || selected.Bottom > free))

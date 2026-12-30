@@ -19,6 +19,11 @@ namespace SteelsFab.Desktop.Windows
         private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
         private bool desktop = true;
         private bool phone;
+
+        /// <summary>From this width a touch screen shows the CAD tools in one row; below it they do not fit.</summary>
+        internal const double CadRowWidth = 1000;
+
+        private bool cadRow = true;
         private bool isCam;
 
         internal Func<CommandToolButton, bool>? RepeatedCommandHandler { get; set; }
@@ -137,7 +142,8 @@ namespace SteelsFab.Desktop.Windows
                     : menu == btnLoops || menu == btnBevelOperations ? Math.Min(menuWidth, cutDetailsMenuWidth) : menuWidth;
                 flyout.OverlayDismissEventPassThrough = isDesktop;
             }
-            if (desktop == isDesktop && phone == isPhone)
+            bool fitsRow = isDesktop || (!isPhone && width >= CadRowWidth);
+            if (desktop == isDesktop && phone == isPhone && cadRow == fitsRow)
             {
                 return;
             }
@@ -150,6 +156,7 @@ namespace SteelsFab.Desktop.Windows
             }
             desktop = isDesktop;
             phone = isPhone;
+            cadRow = fitsRow;
             PlaceCadTools();
             UpdateStrips();
             TopFullTools.Classes.Set("touch-tools", !desktop);
@@ -166,12 +173,12 @@ namespace SteelsFab.Desktop.Windows
             RefreshTouchLabels();
         }
 
-        /// <summary>The CAD tools stand in one row; only a phone keeps them in its popup.</summary>
+        /// <summary>The CAD tools stand in one row; screens too narrow for it keep them in a popup.</summary>
         private void PlaceCadTools()
         {
             CadRowHost.Child = null;
             _ = TopFullTools.Children.Remove(TopCadTools);
-            if (phone)
+            if (!cadRow)
             {
                 TopFullTools.Children.Add(TopCadTools);
             }
@@ -182,14 +189,14 @@ namespace SteelsFab.Desktop.Windows
 
             foreach (CommandToolButton command in cadCommands)
             {
-                command.Classes.Set("top-command", phone);
-                command.Classes.Set("cad-tool", !phone);
+                command.Classes.Set("top-command", !cadRow);
+                command.Classes.Set("cad-tool", cadRow);
             }
         }
 
         private void UpdateStrips()
         {
-            TopTouchStrip.IsVisible = !desktop && (isCam || phone);
+            TopTouchStrip.IsVisible = !desktop && (isCam || !cadRow);
         }
 
         internal void CloseMenus()
@@ -224,7 +231,7 @@ namespace SteelsFab.Desktop.Windows
             Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
             Resources["CadBolt.Title"] = LocalizedText.GetRequired("CadBolt.Title");
             TopTouchStrip.Children.Clear();
-            if (desktop || (!isCam && !phone))
+            if (desktop || (!isCam && cadRow))
             {
                 return;
             }
@@ -243,9 +250,15 @@ namespace SteelsFab.Desktop.Windows
                 AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                 AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
             }
-            else
+            else if (phone)
             {
                 AddTouchCommands(PhoneFileCommands);
+            }
+            else
+            {
+                AddTouchCommands([btnLine, btnRectangle, btnCircle]);
+                AddTouchMenu(TopArc, "Arc", "arc");
+                AddTouchCommands([btnTrim, btnOffsetShape, btnMeasure]);
             }
             CommandToolButton allTools = isCam && phone
                 ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "shape-library");

@@ -9,8 +9,8 @@ using SteelsFab.Localization;
 namespace SteelsFab.Desktop.Windows
 {
     /// <summary>
-    /// The drawer under the CAD drawing on a phone: the values of the selection or the parts of the drawing. It closes down to
-    /// the row that sends the drawing to CAM, as the CAM drawer closes down to Export.
+    /// The CAD panel with the values of the selection or the parts of the drawing. It stands beside a wide drawing, and is a
+    /// drawer under a narrow one that closes down to the row that sends the drawing to CAM.
     /// </summary>
     internal sealed partial class CadDrawer : UserControl
     {
@@ -19,6 +19,8 @@ namespace SteelsFab.Desktop.Windows
 
         private double available = 600;
         private int openSteps;
+        private bool side;
+        private bool touch = true;
         private bool openedForTool;
         private IDisposable? toolChanges;
 
@@ -28,7 +30,7 @@ namespace SteelsFab.Desktop.Windows
             _ = new DrawerDrag(DrawerHandle, () => DrawerHeight, SetDrawerHeight, () => [0, HalfHeight, FullHeight], Settle);
         }
 
-        private double HalfHeight => Math.Min(FullHeight, Math.Clamp(available * 0.35, 140, 380));
+        private double HalfHeight => Math.Min(FullHeight, Math.Clamp(available * 0.35, 140, 300));
 
         // Dragged all the way up, the drawer covers the drawing: the handle and the footer take the rest of the height.
         private double FullHeight
@@ -59,9 +61,20 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
+        /// <param name="sidePanel">Whether the panel stands beside the drawing instead of under it.</param>
+        /// <param name="forTouch">Whether fingers use it: it then ends with the button that sends the drawing to CAM.</param>
         /// <param name="height">The height of the workspace that the drawer may cover.</param>
-        internal void SetAvailable(double height)
+        internal void SetLayout(bool sidePanel, bool forTouch, double height)
         {
+            if (side != sidePanel || touch != forTouch)
+            {
+                side = sidePanel;
+                touch = forTouch;
+                Root.RowDefinitions[1].Height = side ? GridLength.Star : GridLength.Auto;
+                DrawerHandle.IsVisible = !side;
+                SetDrawerHeight(StepHeight());
+            }
+
             if (height > 0 && height != available)
             {
                 available = height;
@@ -74,11 +87,11 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        internal bool IsOpen => Body.IsVisible;
+        internal bool IsOpen => !side && Body.IsVisible;
 
         internal void Open()
         {
-            if (openSteps == 0)
+            if (!side && openSteps == 0)
             {
                 Settle(HalfHeight);
             }
@@ -111,10 +124,10 @@ namespace SteelsFab.Desktop.Windows
 
         private void SetDrawerHeight(double height)
         {
-            bool open = height > 0;
-            Body.Height = height;
+            bool open = side || height > 0;
+            Body.Height = side ? double.NaN : height;
             Body.IsVisible = open;
-            FooterFrame.IsVisible = !open || available >= ShortHeight;
+            FooterFrame.IsVisible = touch && (!open || available >= ShortHeight);
             FooterFrame.BorderThickness = new Thickness(0, open ? 1 : 0, 0, 0);
         }
 
@@ -129,7 +142,7 @@ namespace SteelsFab.Desktop.Windows
         // A tool that asks for values brings them up, and takes the drawer down again when it ends.
         private void FollowTool(bool running)
         {
-            if (running && openSteps == 0)
+            if (running && !side && openSteps == 0)
             {
                 Open();
                 openedForTool = true;

@@ -240,15 +240,18 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             // Keep the value/box order used by Follow; only their visual positions change.
             Dictionary<Field, TextBox> inputs = shown.ToDictionary(field => field, field => Box(shapes, field));
-            StackPanel sections = new();
+            SideBySidePanel sections = new();
+            StackPanel own = new();
+            sections.Children.Add(own);
             Field[] size = [.. shown.Where(field => field is not (Field.X or Field.Y) && !IsRelation(field))];
             Field[] position = [.. shown.Where(field => field is Field.X or Field.Y)];
             Field[][] rows = size.Length == 1 ? [[.. size, .. position]] : [size, position];
             foreach (Field[] row in rows)
             {
-                AddPhoneRow(sections, row, inputs);
+                AddPhoneRow(own, row, inputs);
             }
 
+            StackPanel relations = new();
             (string Key, Field[] Fields)[] groups =
             [
                 ("CadRelation.Edges", [Field.Left, Field.Right, Field.Top, Field.Bottom]),
@@ -259,9 +262,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 Field[] row = [.. group.Where(shown.Contains)];
                 if (row.Length > 0)
                 {
-                    sections.Children.Add(CadSidePanel.Heading(key));
-                    AddPhoneRow(sections, row, inputs);
+                    relations.Children.Add(CadSidePanel.Heading(key));
+                    AddPhoneRow(relations, row, inputs);
                 }
+            }
+
+            if (relations.Children.Count > 0)
+            {
+                sections.Children.Add(relations);
             }
 
             Child = sections;
