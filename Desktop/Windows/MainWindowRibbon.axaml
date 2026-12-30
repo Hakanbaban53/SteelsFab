@@ -70,9 +70,9 @@
       <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
   </UserControl.Styles>
-  <DockPanel>
+  <DockPanel Name="Bar">
     <!-- Everything about the application itself, in the same corner on every workspace and window size. -->
-    <Grid DockPanel.Dock="Right" Width="44">
+    <Grid DockPanel.Dock="Right" Width="44" WindowDecorationProperties.ElementRole="User">
       <Button Name="AppMenuButton" Classes="utility" Width="44">
         <!-- At this size the three lines land on whole pixels; any other smears them. -->
         <icons:AvaloniaCommandIcon IconName="app-menu" Width="16" Height="17" Foreground="{DynamicResource ThemeText}" />
@@ -123,11 +123,12 @@
       </Button>
       <Border Name="UpdateBadge" Classes="update-badge" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,4,0" />
     </Grid>
-    <ToggleButton Name="RibbonVisibilityButton" DockPanel.Dock="Right" Classes="utility" Width="34" IsCheckedChanged="RibbonVisibilityChanged">
+    <ToggleButton Name="RibbonVisibilityButton" DockPanel.Dock="Right" Classes="utility" Width="34"
+                  WindowDecorationProperties.ElementRole="User" IsCheckedChanged="RibbonVisibilityChanged">
       <Path Name="RibbonChevron" Data="{StaticResource HideRibbonGlyph}" Stroke="{DynamicResource ThemeText}"
             StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
     </ToggleButton>
-    <local:WorkspaceTabs Name="ModeTabs" SelectedIndex="0">
+    <local:WorkspaceTabs Name="ModeTabs" DockPanel.Dock="Left" SelectedIndex="0" WindowDecorationProperties.ElementRole="User">
       <TabControl.Template>
         <ControlTemplate>
           <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
@@ -142,5 +143,8 @@
       <TabItem Name="tabNewCam" Header="CAM" Theme="{StaticResource ApplicationModeTabStyle}" />
       <TabItem Name="tabPipe" Header="{DynamicResource PipeModule}" Theme="{StaticResource ApplicationModeTabStyle}" />
     </local:WorkspaceTabs>
+    <TextBlock Name="DocumentTitle" IsVisible="False" IsHitTestVisible="False" Text="{Binding $parent[Window].Title}"
+               FontSize="12" Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"
+               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0" />
   </DockPanel>
 </UserControl>

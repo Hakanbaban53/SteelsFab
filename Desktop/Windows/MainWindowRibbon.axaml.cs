@@ -2,10 +2,14 @@ using SteelsFab.Data;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Chrome;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -13,6 +17,8 @@ namespace SteelsFab.Desktop.Windows
     {
         private const string ProjectUrl = "https://github.com/Zarestia-Dev/SteelsFab";
         private readonly Action about;
+        private bool titleBar;
+        private PointerPressedEventArgs? pressed;
 
         internal MainWindowRibbon(Action about)
         {
@@ -118,6 +124,65 @@ namespace SteelsFab.Desktop.Windows
         {
             UpdateVisibilityTooltip();
             VisibilityChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Makes the tab row the title bar of its window and leaves room for the window buttons.</summary>
+        internal void SetTitleBar(bool active)
+        {
+            const double WindowButtons = 3 * 45;
+            const double MacWindowButtons = 78;
+            // X11 hands the first press on a title bar to the window manager and never sees a double click, so the row moves the window itself there.
+            WindowDecorationProperties.SetElementRole(this, !active ? WindowDecorationsElementRole.None
+                : OperatingSystem.IsLinux() ? WindowDecorationsElementRole.User : WindowDecorationsElementRole.TitleBar);
+            titleBar = active;
+            Height = active ? 34 : double.NaN;
+            Bar.Margin = !active ? default
+                : OperatingSystem.IsMacOS() ? new Thickness(MacWindowButtons, 0, 0, 0)
+                : new Thickness(0, 0, WindowButtons, 0);
+            DocumentTitle.IsVisible = active;
+        }
+
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            base.OnPointerPressed(e);
+            pressed = null;
+            if (e.Handled || !titleBar || !OperatingSystem.IsLinux() || TopLevel.GetTopLevel(this) is not Window window
+                || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed
+                || (e.Source is Visual source && (source == ModeTabs || ModeTabs.IsVisualAncestorOf(source))))
+            {
+                return;
+            }
+
+            if (e.ClickCount == 2)
+            {
+                window.WindowState = window.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+            }
+            else
+            {
+                pressed = e;
+            }
+        }
+
+        protected override void OnPointerMoved(PointerEventArgs e)
+        {
+            base.OnPointerMoved(e);
+            if (pressed is not { } press)
+            {
+                return;
+            }
+
+            Point distance = e.GetPosition(this) - press.GetPosition(this);
+            if (Math.Abs(distance.X) + Math.Abs(distance.Y) >= 4 && TopLevel.GetTopLevel(this) is Window window)
+            {
+                pressed = null;
+                window.BeginMoveDrag(press);
+            }
+        }
+
+        protected override void OnPointerReleased(PointerReleasedEventArgs e)
+        {
+            base.OnPointerReleased(e);
+            pressed = null;
         }
 
         internal void SetCompact(bool compact)

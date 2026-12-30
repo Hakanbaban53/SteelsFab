@@ -61,6 +61,12 @@ namespace SteelsFab.Desktop.Windows
                         RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
                     });
                 }
+                if (OperatingSystem.IsLinux())
+                {
+#pragma warning disable AVALONIA_X11_CSD // Without it X11 ignores the extended client area and keeps the system title bar.
+                    _ = builder.With(new X11PlatformOptions { EnableDrawnDecorations = true });
+#pragma warning restore AVALONIA_X11_CSD
+                }
                 return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))

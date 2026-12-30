@@ -111,6 +111,39 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task TabRowLeavesRoomForWindowButtonsOnlyWhenItIsTheTitleBar()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                MainWindowRibbon ribbon = new(() => { });
+                Window window = new() { Content = ribbon, Width = 420, Title = "part.NEST" };
+                window.Show();
+                Thickness Room()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    window.UpdateLayout();
+                    double left = ribbon.ModeTabs.TranslatePoint(default, window)!.Value.X;
+                    double right = ribbon.AppMenuButton.TranslatePoint(new Point(ribbon.AppMenuButton.Bounds.Width, 0), window)!.Value.X;
+                    return new Thickness(left, 0, 420 - right, 0);
+                }
+
+                // Android hosts the workspace without a window, so nothing ever asks for a title bar there.
+                Assert.Equal(default, Room());
+                Assert.False(ribbon.DocumentTitle.IsVisible);
+                ribbon.SetTitleBar(true);
+                Assert.Equal(System.OperatingSystem.IsMacOS() ? new Thickness(78, 0, 0, 0) : new Thickness(0, 0, 135, 0), Room());
+                Assert.True(ribbon.DocumentTitle.IsVisible);
+                ribbon.SetTitleBar(false);
+                Assert.Equal(default, Room());
+                Assert.False(ribbon.DocumentTitle.IsVisible);
+                window.Close();
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task ChangingWorkspaceTabKeepsTheOpenSheetSize()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
