@@ -16,6 +16,7 @@ using SteelsFab.CadCam.Shared.Controls.NumericTextBox;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using SteelsFab.Localization;
+using SteelsFab.CadCam.Shared.Core;
 
 namespace SteelsFab.CadCam.CAD.Canvases
 {
@@ -23,6 +24,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
     internal interface IToolWithSettings
     {
         CadToolSettings Settings { get; }
+    }
+
+    /// <summary>Transient geometry owned by a tool, never inserted into the drawing or its undo history.</summary>
+    internal interface IToolWithPreview
+    {
+        IReadOnlyList<IDrawObject> Preview { get; }
     }
 
     /// <summary>The values of the running tool: in the side panel, or over the drawing where there is none.</summary>
@@ -231,15 +238,18 @@ namespace SteelsFab.CadCam.CAD.Canvases
         }
 
         /// <summary>Reads a value box; an empty or unfinished number is pointed out and not used.</summary>
-        public bool TryRead(DrawingNumericTextBox box, out double value)
+        public bool TryRead(DrawingNumericTextBox box, out double value, bool reportError = true)
         {
-            if (DoubleProperty.TryParseTyped(box.Text, out value) && (value > 0 || !box.IsInputNonZeroPositiveOnly))
+            if (DoubleProperty.TryParseTyped(box.Text, out value) && double.IsFinite(value) && (value > 0 || !box.IsInputNonZeroPositiveOnly))
             {
                 return true;
             }
 
-            ShowError(Text("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
-            _ = box.Focus();
+            if (reportError)
+            {
+                ShowError(Text("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
+                _ = box.Focus();
+            }
             return false;
         }
 
@@ -248,7 +258,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             if (!IsKeyboardFocusWithin)
             {
-                _ = FirstValue()?.Focus();
+                _ = (typed?.IsEffectivelyVisible == true ? typed : FirstValue())?.Focus();
             }
         }
 

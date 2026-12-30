@@ -17,16 +17,21 @@ using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.CAD.Canvases
 {
-    /// <summary>The size and place of the selected shape, or the shared diameter of equal holes, changed by typing.</summary>
+    /// <summary>Editable size, position and plate/hole relations of the selection.</summary>
     internal sealed class CadInspector : Border
     {
-        private enum Field { Width, Height, Radius, Diameter, Length, Angle, X, Y }
+        private enum Field { Width, Height, Radius, Diameter, Length, Angle, X, Y, Left, Right, Top, Bottom, Across, Down }
 
         private readonly TextBlock title = new() { Classes = { "drawing-input-label" }, FontSize = 14 };
         private readonly WrapPanel fields = new();
         private readonly List<TextBox> boxes = [];
         private CadCanvas? canvas;
         private List<IDrawObject> shapes = [];
+        private Field[] shownFields = [];
+        private CadCanvas? relationCanvas;
+        private long relationRevision = -1;
+        private List<IDrawObject> relationSelection = [];
+        private CadHoleRelations? cachedRelations;
         private bool docked;
 
         protected override Type StyleKeyOverride => typeof(Border);
@@ -72,6 +77,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
             List<IDrawObject> selected = selecting || docked ? [.. source.DataModel.SelectedObjects] : [];
             (Field Field, double Value)[] values = selected.Count == 1 && selected[0].CanEditInCad ? Values(selected[0])
                 : EqualDiameter(selected) is { } diameter ? [(Field.Diameter, diameter)] : [];
+            if (docked && ReadRelations(source, selected) is { } relations)
+            {
+                values = [.. values, .. relations.Values.Select(entry => (Enum.Parse<Field>(entry.Relation.ToString()), entry.Value))];
+            }
             if (values.Length == 0)
             {
                 shapes = [];
@@ -79,18 +88,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return;
             }
 
-            if (!selected.SequenceEqual(shapes))
+            Field[] nextFields = [.. values.Select(value => value.Field)];
+            if (!selected.SequenceEqual(shapes) || !nextFields.SequenceEqual(shownFields))
             {
                 shapes = selected;
                 // A rounded rectangle is a joined contour, and still reads as a rectangle here.
                 CommonEnums.EShape kind = values.Any(value => value.Field == Field.Radius) ? CommonEnums.EShape.Rectangle : shapes[0].ObjectType;
                 title.Text = source.GetStatusBarMessage(kind.ToString().ToUpperInvariant());
-                ShowFields([.. values.Select(value => value.Field)]);
+                shownFields = nextFields;
+                ShowFields(nextFields);
             }
 
-            if (shapes.Count > 1)
+            if (shapes.Count > 1 && EqualDiameter(shapes) is { } equalDiameter)
             {
-                title.Text = EqualHolesText(shapes.Count, values[0].Value, source.CurrentUICulture);
+                title.Text = EqualHolesText(shapes.Count, equalDiameter, source.CurrentUICulture);
             }
 
             IsEnabled = selecting;
@@ -104,6 +115,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
             }
             IsVisible = true;
+        }
+
+        private CadHoleRelations? ReadRelations(CadCanvas source, List<IDrawObject> selected)
+        {
+            long revision = source.DataModel.UndoRedoBuffer.GeometryRevision;
+            if (relationCanvas != source || relationRevision != revision || !selected.SequenceEqual(relationSelection))
+            {
+                relationCanvas = source;
+                relationRevision = revision;
+                relationSelection = selected;
+                cachedRelations = selected.All(shape => shape.ShapeParam is CircleParameter)
+                    ? CadHoleRelations.Read(source.DataModel.ActiveDrawingObjects, selected) : null;
+            }
+            return cachedRelations;
         }
 
         /// <summary>The diameter that several selected circles share.</summary>
@@ -132,8 +157,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             StackPanel sections = new();
-            sections.Children.Add(CadSidePanel.Heading("CadPanel.Size"));
-            foreach (Field field in shown.Where(field => field is not (Field.X or Field.Y)))
+            if (shown.Any(field => field is not (Field.X or Field.Y) && !IsRelation(field)))
+            {
+                sections.Children.Add(CadSidePanel.Heading("CadPanel.Size"));
+            }
+            foreach (Field field in shown.Where(field => field is not (Field.X or Field.Y) && !IsRelation(field)))
             {
                 TextBox box = Box(shapes, field);
                 TextBlock label = Label(field);
@@ -152,7 +180,42 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
             }
 
+            (string Key, Field[] Fields)[] groups =
+            [
+                ("CadRelation.Edges", [Field.Left, Field.Right, Field.Top, Field.Bottom]),
+                ("CadRelation.Between", [Field.Across, Field.Down])
+            ];
+            foreach ((string key, Field[] group) in groups)
+            {
+                if (!group.Any(shown.Contains))
+                {
+                    if (key == "CadRelation.Between" && shapes.Count > 1 && shown.Any(IsRelation))
+                    {
+                        sections.Children.Add(CadSidePanel.Heading(key));
+                        sections.Children.Add(new TextBlock
+                        {
+                            Classes = { "drawing-input-label" },
+                            TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+                            Text = LocalizedText.Get("CadRelation.LayoutHint", CultureInfo.CurrentUICulture)
+                        });
+                    }
+                    continue;
+                }
+                sections.Children.Add(CadSidePanel.Heading(key));
+                foreach (Field field in group.Where(shown.Contains))
+                {
+                    TextBox box = Box(shapes, field);
+                    DockPanel.SetDock(box, Dock.Right);
+                    sections.Children.Add(new DockPanel { Children = { box, Label(field) } });
+                }
+            }
+
             Child = sections;
+        }
+
+        private static bool IsRelation(Field field)
+        {
+            return field >= Field.Left;
         }
 
         private static (Field Field, double Value)[] Values(IDrawObject shape)
@@ -190,7 +253,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return new TextBlock
             {
                 Classes = { "drawing-input-label" },
-                Text = field is Field.X or Field.Y ? field.ToString() : LocalizedText.Get($"Properties.{field}", CultureInfo.CurrentUICulture)
+                Text = field is Field.X or Field.Y ? field.ToString() :
+                    LocalizedText.Get($"{(IsRelation(field) ? "CadRelation" : "Properties")}.{field}", CultureInfo.CurrentUICulture)
             };
         }
 
@@ -229,7 +293,21 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             box.Tag = box.Text;
-            if (owners.Count > 1)
+            if (IsRelation(field))
+            {
+                CadHoleRelations? relations = ReadRelations(source, owners);
+                if (relations != null && relations.TryEdit(Enum.Parse<CadRelation>(field.ToString()), value, out List<IShapeParameter> after))
+                {
+                    List<IShapeParameter> before = [.. owners.Select(shape => shape.ShapeParam)];
+                    for (int i = 0; i < owners.Count; i++)
+                    {
+                        owners[i].ShapeParam = after[i];
+                        owners[i].UpdateInRTree();
+                    }
+                    Record(source, owners, before, after);
+                }
+            }
+            else if (owners.Count > 1)
             {
                 ApplyDiameter(source, owners, value);
             }

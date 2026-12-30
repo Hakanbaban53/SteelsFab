@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.LogicalTree;
+using SteelsFab.Localization;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -25,6 +26,8 @@ namespace SteelsFab.Desktop.Windows
         public MainWindowTopTools()
         {
             InitializeComponent();
+            Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
+            Resources["CadBolt.Title"] = LocalizedText.GetRequired("CadBolt.Title");
             menus =
             [
                 TopArc, TopShapes, TopCorner, TopText,
@@ -215,6 +218,8 @@ namespace SteelsFab.Desktop.Windows
 
         internal void RefreshTouchLabels()
         {
+            Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
+            Resources["CadBolt.Title"] = LocalizedText.GetRequired("CadBolt.Title");
             TopTouchStrip.Children.Clear();
             if (desktop || (!isCam && !phone))
             {

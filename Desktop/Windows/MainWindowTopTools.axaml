@@ -78,6 +78,7 @@
                         <local:CommandToolButton Name="btnEllipse" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Ellipse" Header="{DynamicResource Ellipse}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="ellipse"/>
                         <local:CommandToolButton Name="btnOval" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="Capsule" Header="{DynamicResource Capsule}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="capsule"/>
                         <local:CommandToolButton Name="btnRadiusSlot" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="RadiusSlot" Header="{DynamicResource RadiusSlot}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="radius-slot"/>
+                        <local:CommandToolButton Name="btnBoltCircle" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="CadBolt.Title" Header="{DynamicResource CadBolt.Title}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="circle"/>
                       </StackPanel>
                     </Flyout>
                   </local:CommandToolButton.Flyout>
@@ -118,6 +119,7 @@
             </HeaderedContentControl>
             <HeaderedContentControl Classes="top-command-group last" Header="{DynamicResource TopControlGroup}">
               <WrapPanel Orientation="Horizontal">
+                <local:CommandToolButton Name="btnMeasure" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" GroupName="CAD" HeaderResourceKey="CadMeasure.Title" Header="{DynamicResource CadMeasure.Title}" ToolTip.Tip="{Binding Path=Header, RelativeSource={RelativeSource Self}}" IconName="dimensions" Classes="top-command"/>
                 <local:CommandToolButton Name="TopMark" Header="{DynamicResource MarkUnmark}" AutomationProperties.Name="{DynamicResource MarkUnmark}" ToolTip.Tip="{DynamicResource MarkUnmark}" IconName="mark" Classes="menu top-command" IsMomentary="True">
                   <local:CommandToolButton.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">

@@ -8104,4 +8104,27 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>{0} elementów pominięto · Krzywe splajn przekształcono w {1} elementach</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Zmierz</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Wskaż pierwszy punkt. Przyciąganie jest dostępne. Escape kończy.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Wskaż drugi punkt, aby zachować wynik. Escape kończy.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Wskaż nowy pierwszy punkt, aby zmierzyć ponownie. Escape kończy.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Odległość: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Kąt: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Okrąg otworów</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Średnica okręgu (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Średnica otworu (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Liczba otworów</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Kąt początkowy (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Środek X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Środek Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Kliknij środek lub wpisz współrzędne. Kąty przeciwnie do wskazówek zegara od +X. Zastosuj tworzy otwory; Escape anuluje.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Podaj skończone wartości, dodatnie średnice i 1–1000 całkowitych otworów. Średnica otworu nie może przekraczać średnicy okręgu, a sąsiednie otwory nie mogą się nakładać.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>Od środka do krawędzi</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Między otworami (środki)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Lewa</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Prawa</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Góra</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Dół</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>Poziomo</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>Pionowo</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Aby edytować rozstaw środków, wybierz otwory o jednakowej średnicy w równomiernym rzędzie, kolumnie lub pełnej siatce.</value></data>
 </root>
