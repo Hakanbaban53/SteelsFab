@@ -424,7 +424,8 @@ namespace SteelsFab.Pipe.Editors
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
             base.OnPointerWheelChanged(e);
-            ZoomAt(e.GetPosition(this), (float)Math.Pow(1.18, e.Delta.Y));
+            double delta = Configuration.GetConfiguration().IsReverseZoom ? -e.Delta.Y : e.Delta.Y;
+            ZoomAt(e.GetPosition(this), (float)Math.Pow(1.18, delta));
             e.Handled = true;
         }
 

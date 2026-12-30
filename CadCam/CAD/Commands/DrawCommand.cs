@@ -1390,7 +1390,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         CompleteShape();
                         ucDrawingInputControlBase = null;
-                        CurrentCanvas.SetCommand(new SelectCommand());
+                        SelectCommand selectCommand = new();
+                        CurrentCanvas.SetCommand(selectCommand);
+                        selectCommand.ShowCommandStatus();
                     }
                     break;
                 case CommonEnums.EShape.Polygon:

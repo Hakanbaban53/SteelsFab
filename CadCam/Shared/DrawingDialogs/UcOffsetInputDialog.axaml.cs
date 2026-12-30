@@ -1,6 +1,7 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
+using Avalonia.Controls;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
@@ -39,7 +40,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = OffsetShapeCadParam;
-            _ = chkKeepOriginalShape.Focus();
+            if (TopLevel.GetTopLevel(this) is Window window)
+            {
+                window.Activate();
+            }
+            FocusControl(txtOffsetBy);
         }
     }
 }

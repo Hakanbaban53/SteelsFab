@@ -270,9 +270,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         drawObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     });
                 }
-                foreach (IDrawObject mouseHoverObject in CurrentCanvas.DataModel.MouseHoverObjects)
+                if (CurrentCanvas.CurrentCommand is TrimCommand trimCommand)
                 {
-                    mouseHoverObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                    // Keep the real hover list for hit testing; only highlight the piece to remove.
+                    foreach (IDrawObject piece in trimCommand.RemovalPreview)
+                    {
+                        piece.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                    }
+                }
+                else
+                {
+                    foreach (IDrawObject mouseHoverObject in CurrentCanvas.DataModel.MouseHoverObjects)
+                    {
+                        mouseHoverObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
+                    }
                 }
                 DrawSelection(renderTarget);
                 DrawOrientationIndicator(canvasRenderTarget);

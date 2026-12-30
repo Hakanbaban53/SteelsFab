@@ -850,7 +850,8 @@ namespace SteelsFab.Desktop.Windows
             if (drawingHasFocus)
             {
                 (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
-                    .InputModifiers = e.KeyModifiers;
+                    .InputModifiers = e.Key is DrawingKey.LeftCtrl or DrawingKey.RightCtrl
+                        ? e.KeyModifiers | DrawingModifiers.Control : e.KeyModifiers;
             }
 
             bool isWindowShortcut = e.KeyModifiers.HasFlag(DrawingModifiers.Control)
@@ -998,22 +999,22 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>The tool keys that design programs share.</summary>
         private bool StartToolByKey(DrawingKey key)
         {
-            Dictionary<DrawingKey, EventHandler<RoutedEventArgs>> tools = new()
+            Dictionary<DrawingKey, CommandToolButton> tools = new()
             {
-                [DrawingKey.V] = QuickAccessSelectShape_Click,
-                [DrawingKey.L] = LineButton_Click,
-                [DrawingKey.R] = RectangleButton_Click,
-                [DrawingKey.O] = CircleButton_Click,
-                [DrawingKey.A] = ArcButton_Click,
-                [DrawingKey.T] = TextButton_Click,
-                [DrawingKey.X] = TrimButton_Click,
-                [DrawingKey.F] = OffsetShapeButton_Click
+                [DrawingKey.V] = sideTools.qabtnSelectShape,
+                [DrawingKey.L] = topTools.btnLine,
+                [DrawingKey.R] = topTools.btnRectangle,
+                [DrawingKey.O] = topTools.btnCircle,
+                [DrawingKey.A] = topTools.btnArc,
+                [DrawingKey.T] = topTools.btnText,
+                [DrawingKey.X] = topTools.btnTrim,
+                [DrawingKey.F] = topTools.btnOffsetShape
             };
-            if (!tools.TryGetValue(key, out EventHandler<RoutedEventArgs>? start))
+            if (!tools.TryGetValue(key, out CommandToolButton? button))
             {
                 return false;
             }
-            start(this, new RoutedEventArgs());
+            button.InvokeClick();
             return true;
         }
 
@@ -1034,7 +1035,7 @@ namespace SteelsFab.Desktop.Windows
         {
             return key is not
             (DrawingKey.F10 or DrawingKey.Enter or DrawingKey.Escape or DrawingKey.F8 or DrawingKey.F9
-            or DrawingKey.LeftShift or DrawingKey.RightShift);
+            or DrawingKey.LeftShift or DrawingKey.RightShift or DrawingKey.LeftCtrl or DrawingKey.RightCtrl);
         }
 
         private void HandleWorkspaceKeyUp(object? sender, Avalonia.Input.KeyEventArgs e)
@@ -1047,7 +1048,8 @@ namespace SteelsFab.Desktop.Windows
             if (DrawingHasFocus(e.Source!))
             {
                 (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
-                    .InputModifiers = e.KeyModifiers;
+                    .InputModifiers = e.Key is DrawingKey.LeftCtrl or DrawingKey.RightCtrl
+                        ? e.KeyModifiers & ~DrawingModifiers.Control : e.KeyModifiers;
                 (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? (CommonCanvas)cadCanvas : camCanvas)
                     .HandleDrawingKeyUp(e.Key);
                 UpdateInteractionModes();
@@ -2043,7 +2045,7 @@ namespace SteelsFab.Desktop.Windows
                 UpdateTopCommandBarVisibility();
             };
             // A dock panel, so the side tools still fill the width when the phone puts them at the bottom.
-            Avalonia.Controls.DockPanel.SetDock(cadToolRail, Avalonia.Controls.Dock.Left);
+            DockPanel.SetDock(cadToolRail, Dock.Left);
             workspace.SideToolsHost.Child = new Avalonia.Controls.DockPanel { Children = { cadToolRail, sideTools } };
             sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
 
@@ -6912,7 +6914,7 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>A click on the drawing takes focus from the value fields; typing should keep going to them.</summary>
         private void ReturnToDrawingInput()
         {
-            if (cadCanvas.CurrentCommand is DrawCommand)
+            if (cadCanvas.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false })
             {
                 FocusDrawingInput();
             }

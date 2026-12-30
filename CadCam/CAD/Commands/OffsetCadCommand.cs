@@ -37,21 +37,22 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image)];
             if (list.IsNullOrEmpty())
             {
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 return;
             }
             int selectedCount = CurrentCanvas.DataModel.SelectedCount;
             if (selectedCount > 1 || (selectedCount == 1 && (list.First().IsCloseShape || CurrentCanvas.DataModel.ActiveDrawingObjects.First() is SplineTool)))
             {
                 IsCloseShapeOffset = true;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
             }
             else if (selectedCount == 1)
             {
                 IsCloseShapeOffset = false;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 await OffsetSingleShape(UnitPoint.Empty).ConfigureAwait(true);
             }
             else
@@ -67,6 +68,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute())
             {
                 MousePoint = mousePoint;
+                if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
+                {
+                    HitList = [.. hitList.Where(shape => shape.ObjectType is not
+                        (CommonEnums.EShape.Dimension or CommonEnums.EShape.Image))];
+                    if (HitList.Count == 0)
+                    {
+                        return;
+                    }
+                    IsCloseShapeOffset = HitList.Count > 1 || HitList[0].IsCloseShape || HitList[0] is SplineTool;
+                }
                 if (IsCloseShapeOffset)
                 {
                     await OffsetShapes(MousePoint).ConfigureAwait(true);
@@ -84,7 +95,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             ShowStepStatus("OFFSET",
                 (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
-                (CommandEnums.CommandStatusExtended.Step1, "INPUT_THE_OFFSET_VALUE"),
+                (CommandEnums.CommandStatusExtended.Step1, HitList.Count == 0 ? "SELECT_SHAPE" : "INPUT_THE_OFFSET_VALUE"),
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_OFFSET_SIDE"));
         }
 

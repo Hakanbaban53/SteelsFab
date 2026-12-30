@@ -348,7 +348,8 @@ namespace SteelsFab.Pipe.Editors
                 return;
             }
 
-            ZoomAt(e.GetPosition(this), Math.Pow(1.18, e.Delta.Y));
+            double delta = Configuration.GetConfiguration().IsReverseZoom ? -e.Delta.Y : e.Delta.Y;
+            ZoomAt(e.GetPosition(this), Math.Pow(1.18, delta));
             e.Handled = true;
         }
 

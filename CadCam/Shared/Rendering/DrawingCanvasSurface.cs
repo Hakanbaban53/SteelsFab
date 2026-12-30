@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             MousePoint = GetCanvasPointFromScreenPoint(position);
             if (delta != 0)
             {
-                Zoom(position.X, position.Y, (float)((IsReverseZoom ? 40 : -40) * delta));
+                Zoom(position.X, position.Y, (float)((IsReverseZoom ? -40 : 40) * delta));
                 OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
                 DoInvalidate();
             }

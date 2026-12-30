@@ -338,7 +338,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 CommandChanged?.Invoke(this, EventArgs.Empty); // Unmarks the tool button.
                 return false;
             }
-            if ((command is MoveCommand || command is DeleteCommand || command is CopyAsArrayByOptionCadCommand || command is CopyAsArrayCadCommand || command is CopyAsArrayCommand || command is MirrorCadCommand || command is MirrorCommand || command is RotateCadCommand || command is RotateCommand || command is OffsetCadCommand || command is ScaleCommand || command is ExplodeCommand || command is MarkCommand || command is OpenShapeCommand || command is CorrectContourCommand || command is ConnectPartsAutomaticallyCommand || command is DeletePartConnectionAllCommand || command is CommonCutCommand || command is AutoCommonCutPartCuttingCommand || command is AutoLoopCommand || command is DeleteLoopAllCommand || command is DeleteMicroJointAllCommand || command is MakePartGroupCommand || command is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
+            if ((command is MoveCommand || command is DeleteCommand || command is CopyAsArrayByOptionCadCommand || command is CopyAsArrayCadCommand || command is CopyAsArrayCommand || command is MirrorCadCommand || command is MirrorCommand || command is RotateCadCommand || command is RotateCommand || command is ScaleCommand || command is ExplodeCommand || command is MarkCommand || command is OpenShapeCommand || command is CorrectContourCommand || command is ConnectPartsAutomaticallyCommand || command is DeletePartConnectionAllCommand || command is CommonCutCommand || command is AutoCommonCutPartCuttingCommand || command is AutoLoopCommand || command is DeleteLoopAllCommand || command is DeleteMicroJointAllCommand || command is MakePartGroupCommand || command is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
             {
                 CurrentCommand.Cancel();
                 SetCommand(new NoneCommand());
@@ -2459,8 +2459,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 return;
             }
 
-            if (this is CadCanvas && ConfigurationSettings.IsCrossHairLinesVisible)
+            if (this is CadCanvas cadCanvas)
             {
+                TemporaryTrackSnapPointHelper.ClearCrossHairLines(cadCanvas);
                 DoInvalidate();
             }
             if (CurrentCommand is SelectCommand && this is CamCanvas camCanvas && DataModel.SelectedCount > 0)
