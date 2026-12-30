@@ -2126,7 +2126,6 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnNextContourIssue, (_, _) => FocusContourIssue(1));
             BindTopCommand(topTools.btnCorrectContour, CorrectContourButton_Click);
             BindTopCommand(topTools.btnConvertToArcs, ConvertToArcsButton_Click);
-            BindTopCommand(topTools.TopCadSettings, OpenGeneralOptions);
             BindTopCommand(topTools.btnTrimExtended, TrimExtendedButton_Click);
             BindTopCommand(topTools.btnShapeProperty, ShapePropertyButton_Click);
             BindTopCommand(topTools.btnHorizontalDimension, QuickAccessHDimension_Click);
@@ -2186,7 +2185,6 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnStockManagement, StockManagementButton_Click);
             BindTopCommand(topTools.btnMaterialMgmt, MaterialMgmtButton_Click);
             BindTopCommand(topTools.btnCost, CostButton_Click);
-            BindTopCommand(topTools.TopCamSettings, OpenGeneralOptions);
             BindTopCommand(topTools.btnExportDirctoryBrowse, ExportDirctoryBrowseButton_Click);
             BindTopCommand(topTools.btnTestSimulation, TestSimulationButton_Click);
             BindTopCommand(topTools.btnRotateShape, RotateShapeButton_Click);

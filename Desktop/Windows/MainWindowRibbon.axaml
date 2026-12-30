@@ -74,7 +74,8 @@
     <!-- Everything about the application itself, in the same corner on every workspace and window size. -->
     <Grid DockPanel.Dock="Right" Width="44">
       <Button Name="AppMenuButton" Classes="utility" Width="44">
-        <icons:AvaloniaCommandIcon IconName="app-menu" Width="18" Height="18" Foreground="{DynamicResource ThemeText}" />
+        <!-- At this size the three lines land on whole pixels; any other smears them. -->
+        <icons:AvaloniaCommandIcon IconName="app-menu" Width="16" Height="17" Foreground="{DynamicResource ThemeText}" />
         <Button.Flyout>
           <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="command-menu">
             <StackPanel Name="AppMenu" Width="248" Margin="4">
