@@ -200,6 +200,7 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateStrips()
         {
             TopTouchStrip.IsVisible = !desktop && (isCam || !cadRow);
+            HistoryPlaced?.Invoke(TopTouchStrip.IsVisible);
         }
 
         internal void CloseMenus()
@@ -219,6 +220,9 @@ namespace SteelsFab.Desktop.Windows
                 menu.SetActive(active);
             }
         }
+
+        /// <summary>Says whether the strip above the drawing has undo and redo, so the side tools need not repeat them.</summary>
+        internal event Action<bool>? HistoryPlaced;
 
         /// <summary>Undo and redo, which belong to the side tools.</summary>
         internal CommandToolButton[] History { get; set; } = [];

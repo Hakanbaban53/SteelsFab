@@ -100,7 +100,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private IPointer? pendingTouchPointer;
         private Vector2 pendingTouchPosition;
         private Vector2 aimPosition;
-        private bool isTouchInput;
         private int pendingTouchClickCount;
         private bool touchLongPressTriggered;
         private Vector2 touchPressPosition;
@@ -228,8 +227,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
         /// <summary>True while a finger is down and will place a point where it lifts.</summary>
         internal bool IsAimingByTouch => pendingTouchPointer != null && !touchGesture.IsClaimed && !touchLongPressTriggered && TouchPlacesOnRelease?.Invoke() == true;
 
+        /// <summary>Whether a finger, not a mouse, pressed the drawing last.</summary>
+        internal bool IsTouchInput { get; private set; }
+
         /// <summary>How far from a small handle a finger still grabs it, in drawing units; zero for a mouse.</summary>
-        internal double TouchReach => isTouchInput ? 20 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / ViewScale : 0;
+        internal double TouchReach => IsTouchInput ? 20 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / ViewScale : 0;
 
         /// <summary>How much of the top is covered by the values being typed, which the enlarged view stays below.</summary>
         internal Func<double>? CoveredTop { get; set; }
@@ -399,8 +401,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             base.OnPointerPressed(e);
             ArgumentNullException.ThrowIfNull(e);
-            isTouchInput = e.Pointer.Type == PointerType.Touch;
-            if (isTouchInput)
+            IsTouchInput = e.Pointer.Type == PointerType.Touch;
+            if (IsTouchInput)
             {
                 touchGesture.Press(this, e);
                 if (!touchGesture.IsClaimed)

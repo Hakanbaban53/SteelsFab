@@ -182,8 +182,13 @@ namespace SteelsFab.Desktop.Windows
         {
             qabtnNew.IsVisible = !camMode && !phone;
             btnNewJob.IsVisible = camMode && !phone;
-            qabtnSave.IsVisible = LeftHistoryGrid.IsVisible = !phone;
+            qabtnSave.IsVisible = !phone;
             btnAddPart.IsVisible = addPartOnRail && !(phone && camBar);
+        }
+
+        internal void ShowHistory(bool above)
+        {
+            LeftHistoryGrid.IsVisible = !above;
         }
 
         /// <summary>Offers Add Part here unless an open panel beside the sheet has it already.</summary>
