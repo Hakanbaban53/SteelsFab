@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -19,6 +20,7 @@ namespace SteelsFab.Appearance
 
         private string? loadedName;
         private CommandIconSvg? design;
+        private Geometry[] outlines = [];
 
         static AvaloniaCommandIcon()
         {
@@ -52,6 +54,7 @@ namespace SteelsFab.Appearance
             {
                 using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsFab.CadCam/CommandIcons/{name}.svg"));
                 design = CommandIconSvg.Read(stream);
+                outlines = [.. design.Layers.Select(layer => StreamGeometry.Parse(layer.Path))];
                 loadedName = name;
             }
 
@@ -63,8 +66,9 @@ namespace SteelsFab.Appearance
             ArgumentNullException.ThrowIfNull(context);
             using DrawingContext.PushedState viewport = context.PushTransform(transform);
             using DrawingContext.PushedState clip = context.PushClip(new Rect(box[0], box[1], box[2], box[3]));
-            foreach (CommandIconSvg.Layer layer in design.Layers)
+            for (int i = 0; i < outlines.Length; i++)
             {
+                CommandIconSvg.Layer layer = design.Layers[i];
                 Pen? pen = layer.Width <= 0 ? null : new Pen(Paint(layer.StrokeColor), layer.Width,
                     layer.Dashes.Length == 0 ? null : new DashStyle(layer.Dashes, layer.DashOffset),
                     layer.LineCap == "round" ? PenLineCap.Round : layer.LineCap == "square" ? PenLineCap.Square : PenLineCap.Flat,
@@ -73,7 +77,7 @@ namespace SteelsFab.Appearance
                 using DrawingContext.PushedState layerTransform = context.PushTransform(matrix == null ? Matrix.Identity
                     : new Matrix(matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5]));
                 using DrawingContext.PushedState opacity = context.PushOpacity(layer.Opacity);
-                context.DrawGeometry(layer.Fill ? Paint(layer.FillColor) : null, pen, StreamGeometry.Parse(layer.Path));
+                context.DrawGeometry(layer.Fill ? Paint(layer.FillColor) : null, pen, outlines[i]);
             }
         }
 
