@@ -48,18 +48,13 @@ namespace SteelsFab.CadCam.Shared.Controls
             {
                 toggle = new Button
                 {
-                    Classes = { "application-dialog" },
-                    Width = 16,
-                    MinWidth = 0,
-                    Height = 56,
-                    MinHeight = 0,
-                    Padding = default,
+                    Classes = { "panel-edge", panelOnRight ? "right" : "left" },
                     HorizontalAlignment = side,
                     VerticalAlignment = VerticalAlignment.Center,
                     Content = chevron,
                     ZIndex = 3
                 };
-                _ = chevron.Bind(Shape.StrokeProperty, chevron.GetResourceObservable("ThemeText"));
+                _ = chevron.Bind(Shape.StrokeProperty, chevron.GetResourceObservable("ThemeMuted"));
                 toggle.Click += (_, _) =>
                 {
                     IsOpen = !IsOpen;
