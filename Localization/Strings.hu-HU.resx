@@ -8053,4 +8053,27 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>{0} elem kihagyva · {1} elem spline-görbéje átalakítva</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Mérés</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Válassza ki az első pontot. Pontillesztés elérhető. Escape: kilépés.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Az eredmény megtartásához válassza ki a második pontot. Escape: kilépés.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Új méréshez válasszon új első pontot. Escape: kilépés.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Távolság: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Szög: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Furatkör</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Körátmérő (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Furatátmérő (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Furatok száma</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Kezdőszög (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Középpont X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Középpont Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Kattintson a középpontra, vagy írja be a koordinátákat. A szög +X-től az óramutatóval ellentétes. Alkalmaz: furatok létrehozása; Escape: mégse.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Véges értékeket, pozitív átmérőket és 1–1000 egész furatszámot adjon meg. A furatátmérő nem haladhatja meg a körátmérőt, a szomszédos furatok nem fedhetik egymást.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>Középponttól a szélig</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Furatok között (középpontok)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Bal</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Jobb</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Fent</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Lent</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>Vízszintesen</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>Függőlegesen</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>A középtávolság szerkesztéséhez válasszon azonos átmérőjű furatokat egyenletes sorban, oszlopban vagy teljes rácsban.</value></data>
 </root>

@@ -146,7 +146,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                 case CommandEnums.CommandStatusExtended.Step2:
                     if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), roundToWhole: false);
+                        // A typed angle defines a direction even when the pointer is still on the
+                        // pivot. A zero-length guide would otherwise silently apply zero degrees.
+                        double guideLength = Math.Max(1, PointHelper.Distance(ReferencePoint.Point, mousePoint));
+                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), guideLength, roundToWhole: false);
                     }
                     else
                     {

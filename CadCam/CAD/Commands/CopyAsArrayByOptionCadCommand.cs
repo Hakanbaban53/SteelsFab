@@ -14,7 +14,7 @@ using SteelsFab.CadCam.Shared.Commands;
 namespace SteelsFab.CadCam.CAD.Commands
 {
     /// <summary>Repeats the selection in rows and columns, or around a centre that can be clicked on the drawing.</summary>
-    internal class CopyAsArrayByOptionCadCommand : BaseCommand, IToolWithSettings
+    internal class CopyAsArrayByOptionCadCommand : BaseCommand, IToolWithSettings, IToolWithPreview
     {
         private sealed record Fields(RadioButton Polar, DrawingNumericTextBox Columns, DrawingNumericTextBox StepX, DrawingNumericTextBox Rows,
             DrawingNumericTextBox StepY, DrawingNumericTextBox Count, DrawingNumericTextBox CenterX, DrawingNumericTextBox CenterY, CheckBox Turn);
@@ -22,6 +22,11 @@ namespace SteelsFab.CadCam.CAD.Commands
         private CadToolSettings? settings;
 
         private Fields? fields;
+
+        public IReadOnlyList<IDrawObject> Preview { get; private set; } = [];
+
+        // Bound allocation before creating any copies, both while typing and on Apply.
+        private const int MaximumCopies = 20000;
 
         public CopyAsArrayByOptionCadCommand()
         {
@@ -38,8 +43,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 CaptureSnapPoint = IsPolar;
                 ShowCommandStatus(IsPolar ? CommandEnums.CommandStatusExtended.Step2 : CommandEnums.CommandStatusExtended.Step1);
+                UpdatePreview();
                 CurrentCanvas.DoInvalidate();
             }
+        }
+
+        public override void Cancel()
+        {
+            Preview = [];
+            CurrentCanvas.DoInvalidate();
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -54,6 +66,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 fields!.CenterX.Text = CadToolSettings.Format(mousePoint.X);
                 fields.CenterY.Text = CadToolSettings.Format(mousePoint.Y);
+                UpdatePreview();
             }
 
             CurrentCanvas.DoInvalidate();
@@ -114,6 +127,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                 created.ShowError(null);
             }
 
+            foreach (DrawingNumericTextBox box in new[] { fields.Columns, fields.StepX, fields.Rows, fields.StepY,
+                fields.Count, fields.CenterX, fields.CenterY })
+            {
+                box.TextChanged += (_, _) => UpdatePreview();
+            }
+            fields.Turn.IsCheckedChanged += (_, _) => UpdatePreview();
             polar.IsCheckedChanged += (_, _) =>
             {
                 ShowKind();
@@ -121,6 +140,18 @@ namespace SteelsFab.CadCam.CAD.Commands
             };
             ShowKind();
             return created;
+        }
+
+        private void UpdatePreview()
+        {
+            if (fields == null)
+            {
+                return;
+            }
+
+            List<IDrawObject> selected = SelectedShapes();
+            Preview = (IsPolar ? PolarCopies(selected, preview: true) : GridCopies(selected, preview: true)) ?? [];
+            CurrentCanvas.DoInvalidate();
         }
 
         private List<IDrawObject> SelectedShapes()
@@ -137,6 +168,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
 
             copies.ForEach(copy => copy.IsSelected = false);
+            Preview = [];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, copies);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -146,10 +178,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private List<IDrawObject>? PolarCopies(List<IDrawObject> shapes)
+        private List<IDrawObject>? PolarCopies(List<IDrawObject> shapes, bool preview = false)
         {
-            if (!Settings.TryRead(fields!.Count, out double count) || !Settings.TryRead(fields.CenterX, out double x) ||
-                !Settings.TryRead(fields.CenterY, out double y))
+            if (!Settings.TryRead(fields!.Count, out double count, !preview) || !Settings.TryRead(fields.CenterX, out double x, !preview) ||
+                !Settings.TryRead(fields.CenterY, out double y, !preview) || !ValidQuantity(count, (count - 1) * shapes.Count, preview))
             {
                 return null;
             }
@@ -179,10 +211,25 @@ namespace SteelsFab.CadCam.CAD.Commands
             return copies;
         }
 
-        private List<IDrawObject>? GridCopies(List<IDrawObject> shapes)
+        private bool ValidQuantity(double quantity, double copies, bool preview)
         {
-            if (!Settings.TryRead(fields!.Columns, out double columns) || !Settings.TryRead(fields.StepX, out double stepX) ||
-                !Settings.TryRead(fields.Rows, out double rows) || !Settings.TryRead(fields.StepY, out double stepY))
+            if (quantity >= 1 && quantity <= MaximumCopies + 1 && quantity == Math.Truncate(quantity) && copies <= MaximumCopies)
+            {
+                return true;
+            }
+
+            if (!preview)
+            {
+                Settings.ShowError(CadToolSettings.Text("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
+            }
+            return false;
+        }
+
+        private List<IDrawObject>? GridCopies(List<IDrawObject> shapes, bool preview = false)
+        {
+            if (!Settings.TryRead(fields!.Columns, out double columns, !preview) || !Settings.TryRead(fields.StepX, out double stepX, !preview) ||
+                !Settings.TryRead(fields.Rows, out double rows, !preview) || !Settings.TryRead(fields.StepY, out double stepY, !preview) ||
+                !ValidQuantity(columns, ((columns * rows) - 1) * shapes.Count, preview) || !ValidQuantity(rows, 0, preview))
             {
                 return null;
             }

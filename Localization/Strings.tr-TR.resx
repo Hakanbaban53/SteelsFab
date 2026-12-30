@@ -8123,4 +8123,27 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>{0} öğe hariç tutuldu · {1} öğedeki spline dönüştürüldü</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Ölç</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>İlk noktayı seçin. Yakalama kullanılabilir. Escape çıkar.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Sonucu tutmak için ikinci noktayı seçin. Escape çıkar.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Yeniden ölçmek için yeni bir ilk nokta seçin. Escape çıkar.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Mesafe: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Açı: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Cıvata dairesi</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Daire çapı (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Delik çapı (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Delik sayısı</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Başlangıç açısı (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Merkez X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Merkez Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Merkez için çizime tıklayın veya koordinat girin. Açılar +X'ten saat yönünün tersinedir. Uygula delikleri oluşturur; Escape iptal eder.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Sonlu değerler, pozitif çaplar ve 1–1000 arası tam delik sayısı girin. Delik çapı daire çapını aşmamalı, komşu delikler örtüşmemelidir.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>Merkezden kenara</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Delikler arası (merkezler)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Sol</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Sağ</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Üst</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Alt</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>Yatay</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>Dikey</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Merkez aralığını düzenlemek için eşit çaplı delikleri eşit aralıklı bir satır, sütun veya tam ızgara olarak seçin.</value></data>
 </root>

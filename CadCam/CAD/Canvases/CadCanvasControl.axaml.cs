@@ -136,6 +136,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (Avalonia.Application.Current?.ApplicationLifetime is not Avalonia.Controls.ApplicationLifetimes.IActivityApplicationLifetime)
             {
                 tool?.FocusFirstValue();
+                DrawingInputControl?.FocusInput();
             }
         }
 
@@ -234,9 +235,22 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             Point at = pointer!.Value;
-            // Always under or over the pointer line, so that at the right edge the values do not slide onto the shape.
-            double x = Math.Min(at.X + gap, Overlay.Bounds.Width - size.Width);
-            double y = at.Y + below + size.Height > Overlay.Bounds.Height ? at.Y - gap - size.Height : at.Y + below;
+            double x = at.X + gap;
+            double y = at.Y + below;
+            // At the bottom, first use the space beside the pointer rather than covering the
+            // last segment with a card above it. At the right edge use the opposite side.
+            if (y + size.Height > Overlay.Bounds.Height)
+            {
+                y = Math.Max(0, Overlay.Bounds.Height - size.Height - gap);
+                if (x + size.Width > Overlay.Bounds.Width)
+                {
+                    x = at.X - gap - size.Width;
+                }
+            }
+            else
+            {
+                x = Math.Min(x, Overlay.Bounds.Width - size.Width);
+            }
             drawingInputHost.RenderTransform = new TranslateTransform(Math.Max(0, x), Math.Max(0, y));
         }
 
@@ -446,6 +460,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         mouseHoverObject.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     }
                 }
+                DrawToolPreview(renderTarget);
                 DrawSelection(renderTarget);
                 DrawOrientationIndicator(canvasRenderTarget);
                 DrawSelectionRectangle(canvasRenderTarget, strokeWidth);
@@ -605,6 +620,39 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             layer.IsDirty = false;
             layer.IsSelectionDirty = false;
+        }
+
+        private readonly CanvasOperationPaths toolPaths = new();
+        private IReadOnlyList<IDrawObject>? previewObjects;
+
+        /// <summary>Build geometry only when a tool replaces its preview, not on every pointer frame.
+        /// This never invalidates the cached bitmap of the real drawing (including large imports).</summary>
+        private void DrawToolPreview(CanvasRenderTarget target)
+        {
+            IReadOnlyList<IDrawObject>? objects = (CurrentCanvas.CurrentCommand as IToolWithPreview)?.Preview;
+            if (!ReferenceEquals(objects, previewObjects))
+            {
+                toolPaths.Clear();
+                previewObjects = objects;
+                if (objects != null)
+                {
+                    foreach (IDrawObject item in objects)
+                    {
+                        if (CanvasContour.CreateGeometry(item) is { } geometry)
+                        {
+                            toolPaths.GetGroup(item.OperationMode.Mode)?.Children.Add(geometry);
+                        }
+                    }
+                }
+            }
+
+            if (toolPaths.GetBounds(target.StrokeWidth) is Avalonia.Rect area)
+            {
+                DisplayColors colors = target.DisplayBrush.DisplayColor;
+                target.DrawAvaloniaLayer(area, context => toolPaths.Draw(context, target.StrokeWidth,
+                    colors.GetBrush(colors.SelectedObjectColor), colors.GetBrush(colors.MarkingColor),
+                    colors.GetBrush(colors.OpenShapeColor)), EdgeMode.Antialias, target.ViewTransform, .7f);
+            }
         }
 
         private static void DrawOrientationIndicator(CanvasRenderTarget target)

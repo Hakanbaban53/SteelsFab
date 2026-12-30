@@ -7807,4 +7807,27 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>{0} elementos excluídos · Splines convertidas em {1} elementos</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Medir</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Selecione o primeiro ponto. A captura está disponível. Escape sai.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Selecione o segundo ponto para manter o resultado. Escape sai.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Selecione um novo primeiro ponto para medir novamente. Escape sai.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Distância: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Ângulo: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Círculo de parafusos</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Diâmetro do círculo (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Diâmetro do furo (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Número de furos</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Ângulo inicial (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Centro X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Centro Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Clique para definir o centro ou introduza as coordenadas. Ângulos no sentido anti-horário a partir de +X. Aplicar cria os furos; Escape cancela.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Introduza valores finitos, diâmetros positivos e 1–1000 furos inteiros. O diâmetro do furo não pode exceder o do círculo nem sobrepor furos vizinhos.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>Do centro ao bordo</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Entre furos (centros)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Esquerda</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Direita</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Cima</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Baixo</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>Vertical</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Selecione furos do mesmo diâmetro numa linha, coluna ou grelha completa com espaçamento uniforme para editar a distância entre centros.</value></data>
 </root>

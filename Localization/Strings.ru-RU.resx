@@ -8105,4 +8105,27 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>Исключено элементов {0} · Преобразованы сплайны в {1} элементах</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Измерить</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Выберите первую точку. Привязка доступна. Escape — выход.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Выберите вторую точку для сохранения результата. Escape — выход.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Выберите новую первую точку для повторного измерения. Escape — выход.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Расстояние: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Угол: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Круг отверстий</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Диаметр окружности (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Диаметр отверстия (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Число отверстий</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Начальный угол (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Центр X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Центр Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Укажите центр щелчком или введите координаты. Углы против часовой стрелки от +X. Применить создаёт отверстия; Escape отменяет.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Введите конечные значения, положительные диаметры и целое число отверстий от 1 до 1000. Диаметр отверстия не должен превышать диаметр окружности; соседние отверстия не должны перекрываться.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>От центра до края</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Между отверстиями (центры)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Слева</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Справа</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Сверху</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Снизу</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>По горизонтали</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>По вертикали</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Для изменения шага выберите отверстия одинакового диаметра в равномерном ряду, столбце или полной сетке.</value></data>
 </root>

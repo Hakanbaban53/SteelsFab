@@ -18,6 +18,7 @@ using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -339,6 +340,120 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public Task ATypedRotationWorksWithoutMovingAwayFromTheClickedPivot()
+        {
+            RectangleTool plate = Plate();
+            return OnDrawing([plate], docked: true, drawing =>
+            {
+                UcRotateInputControl input = new();
+                drawing.Surface.SetDrawingInput(input);
+                drawing.Canvas.DataModel.AddObjectToSelectedList(plate);
+                RotateCadCommand command = new(input);
+                drawing.Canvas.SetCommand(command);
+                command.Execute();
+                Dispatcher.UIThread.RunJobs();
+                Point at = drawing.Surface.TranslatePoint(new Point(200, 250), drawing.Window)!.Value;
+                drawing.Window.MouseDown(at, MouseButton.Left);
+                drawing.Window.MouseUp(at, MouseButton.Left);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal("txtAngle", drawing.Focused().Name);
+                drawing.Type("30", enter: false);
+                command.Execute(drawing.Canvas.MousePoint, CommandEnums.KeySenderType.KeyDown, Key.Enter);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal((200 * Math.Cos(Math.PI / 6)) + 50, Math.Abs(Bounds(drawing.Shapes).Width), 3);
+                Assert.Equal(100 + (100 * Math.Cos(Math.PI / 6)), Math.Abs(Bounds(drawing.Shapes).Height), 3);
+            });
+        }
+
+        [Fact]
+        public Task ARealCanvasClickReturnsToTheLastArrayField()
+        {
+            CircleTool hole = Circle(20, 20, 5);
+            return OnDrawing([hole], docked: true, drawing =>
+            {
+                _ = drawing.Start<CopyAsArrayByOptionCadCommand>(hole);
+                TextBox step = drawing.Find<TextBox>("toolStepY");
+                _ = step.Focus();
+                step.SelectAll();
+                Point at = drawing.Surface.TranslatePoint(new Point(200, 250), drawing.Window)!.Value;
+                drawing.Window.MouseDown(at, MouseButton.Left);
+                drawing.Window.MouseUp(at, MouseButton.Left);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Same(step, drawing.Focused());
+                drawing.Type("42", enter: false);
+                Assert.Equal("42", step.Text);
+            });
+        }
+
+        [Fact]
+        public Task OffsetPreviewFollowsTypingAndSideWithoutChangingTheDrawing()
+        {
+            RectangleTool plate = Plate();
+            return OnDrawing([plate], docked: true, drawing =>
+            {
+                OffsetCadCommand command = drawing.Start<OffsetCadCommand>(plate);
+                drawing.Type("10", enter: false);
+                Assert.Equal(220, Math.Abs(Bounds(command.Preview).Width), 3);
+                Assert.Same(plate, Assert.Single(drawing.Shapes));
+                drawing.Find<RadioButton>("toolSideSecond").IsChecked = true;
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(180, Math.Abs(Bounds(command.Preview).Width), 3);
+                TextBox distance = drawing.Find<TextBox>("toolDistance");
+                distance.Text = "-";
+                Dispatcher.UIThread.RunJobs();
+                Assert.Empty(command.Preview);
+                Assert.True(distance.IsFocused);
+                command.Cancel();
+                Assert.Empty(command.Preview);
+                Assert.Same(plate, Assert.Single(drawing.Shapes));
+            });
+        }
+
+        [Fact]
+        public Task ArrayPreviewIsTransientAndMatchesApply()
+        {
+            CircleTool hole = Circle(20, 20, 5);
+            return OnDrawing([hole], docked: true, drawing =>
+            {
+                CopyAsArrayByOptionCadCommand command = drawing.Start<CopyAsArrayByOptionCadCommand>(hole);
+                drawing.Find<TextBox>("toolColumns").Text = "3";
+                drawing.Find<TextBox>("toolRows").Text = "2";
+                drawing.Find<TextBox>("toolStepX").Text = "30";
+                drawing.Find<TextBox>("toolStepY").Text = "40";
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(5, command.Preview.Count);
+                RectangleF beforeApply = Bounds([hole, .. command.Preview]);
+                Assert.Same(hole, Assert.Single(drawing.Shapes));
+                drawing.Press("toolApply");
+                Assert.Equal(beforeApply, Bounds(drawing.Shapes));
+                Assert.Empty(command.Preview);
+                _ = drawing.Canvas.DataModel.DoUndo(drawing.Canvas);
+                Assert.Same(hole, Assert.Single(drawing.Shapes));
+            });
+        }
+
+        [Fact]
+        public Task ArrayRejectsHugeAndFractionalCountsWithoutAllocatingCopies()
+        {
+            CircleTool hole = Circle(20, 20, 5);
+            return OnDrawing([hole], docked: true, drawing =>
+            {
+                CopyAsArrayByOptionCadCommand command = drawing.Start<CopyAsArrayByOptionCadCommand>(hole);
+                drawing.Find<TextBox>("toolColumns").Text = "1000000000";
+                Dispatcher.UIThread.RunJobs();
+                Assert.Empty(command.Preview);
+                drawing.Press("toolApply");
+                Assert.Same(hole, Assert.Single(drawing.Shapes));
+                Assert.Same(command, drawing.Canvas.CurrentCommand);
+                drawing.Find<TextBox>("toolColumns").Text = "1.5";
+                Dispatcher.UIThread.RunJobs();
+                Assert.Empty(command.Preview);
+                command.Cancel();
+                Assert.Empty(command.Preview);
+            });
+        }
+
+        [Fact]
         public Task TheValuesOfADrawnShapeFollowThePointerAndStayInside()
         {
             return OnDrawing([], docked: true, drawing =>
@@ -363,7 +478,7 @@ namespace SteelsFab.Tests
                 Assert.InRange(middle.Y, 210, 270);
                 Size room = drawing.Surface.Bounds.Size;
                 Rect corner = At(room.Width - 5, room.Height - 5);
-                Assert.True(corner.Bottom < room.Height - 5);
+                Assert.True(corner.Right < room.Width - 5);
                 Assert.True(new Rect(room).Contains(corner));
             });
         }

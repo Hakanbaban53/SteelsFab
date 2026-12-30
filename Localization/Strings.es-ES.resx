@@ -7804,4 +7804,27 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Cam.ImportChanges" xml:space="preserve">
     <value>{0} elementos excluidos · Splines convertidas en {1} elementos</value>
   </data>
+  <data name="CadMeasure.Title" xml:space="preserve"><value>Medir</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Seleccione el primer punto. Ajuste disponible. Escape sale.</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Seleccione el segundo punto para conservar el resultado. Escape sale.</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Seleccione un nuevo primer punto para medir de nuevo. Escape sale.</value></data>
+  <data name="CadMeasure.Result" xml:space="preserve"><value>Distancia: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Ángulo: {3:0.###}°</value></data>
+  <data name="CadBolt.Title" xml:space="preserve"><value>Círculo de pernos</value></data>
+  <data name="CadBolt.Pitch" xml:space="preserve"><value>Diámetro del círculo (mm)</value></data>
+  <data name="CadBolt.Hole" xml:space="preserve"><value>Diámetro del agujero (mm)</value></data>
+  <data name="CadBolt.Count" xml:space="preserve"><value>Número de agujeros</value></data>
+  <data name="CadBolt.Angle" xml:space="preserve"><value>Ángulo inicial (°)</value></data>
+  <data name="CadBolt.CenterX" xml:space="preserve"><value>Centro X (mm)</value></data>
+  <data name="CadBolt.CenterY" xml:space="preserve"><value>Centro Y (mm)</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Haga clic para fijar el centro o introduzca coordenadas. Ángulos antihorarios desde +X. Aplicar crea los agujeros; Escape cancela.</value></data>
+  <data name="CadBolt.Invalid" xml:space="preserve"><value>Introduzca valores finitos, diámetros positivos y de 1 a 1000 agujeros enteros. El diámetro del agujero no debe superar el del círculo ni solapar agujeros vecinos.</value></data>
+  <data name="CadRelation.Edges" xml:space="preserve"><value>Del centro al borde</value></data>
+  <data name="CadRelation.Between" xml:space="preserve"><value>Entre agujeros (centros)</value></data>
+  <data name="CadRelation.Left" xml:space="preserve"><value>Izquierda</value></data>
+  <data name="CadRelation.Right" xml:space="preserve"><value>Derecha</value></data>
+  <data name="CadRelation.Top" xml:space="preserve"><value>Arriba</value></data>
+  <data name="CadRelation.Bottom" xml:space="preserve"><value>Abajo</value></data>
+  <data name="CadRelation.Across" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="CadRelation.Down" xml:space="preserve"><value>Vertical</value></data>
+  <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Seleccione agujeros del mismo diámetro en una fila, columna o cuadrícula completa con espaciado uniforme para editar la distancia entre centros.</value></data>
 </root>

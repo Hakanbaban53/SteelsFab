@@ -281,7 +281,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCanvas.DoInvalidate();
                 return;
             }
-            double angle = guideLine.LineParam.Angle;
+            // Keep the typed angle exact: deriving it from a very short rounded guide can
+            // introduce a visible error on large parts.
+            double angle = ucDrawingInputControlBase is UcRotateInputControlBase rotationInput &&
+                rotationInput.Angle.Status == CommandEnums.InputPropertyStatus.Locked
+                ? rotationInput.Angle.Value : guideLine.LineParam.Angle;
             double delta = angle - lastGuideAngle;
             lastGuideAngle = angle;
             ReferenceLineAngle = Math.Round(angle, 0);

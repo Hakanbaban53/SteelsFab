@@ -13,7 +13,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal class OffsetCadCommand : BaseCommand, IToolWithSettings
+    internal class OffsetCadCommand : BaseCommand, IToolWithSettings, IToolWithPreview
     {
         private List<IDrawObject> shapes = [];
 
@@ -33,6 +33,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private Button? apply;
 
+        private List<CAMShapeTool>? contours;
+
+        public IReadOnlyList<IDrawObject> Preview { get; private set; } = [];
+
         public CadToolSettings Settings => settings ??= CreateSettings();
 
         private CadToolSettings CreateSettings()
@@ -50,7 +54,24 @@ namespace SteelsFab.CadCam.CAD.Commands
                     OffsetContours(_ => inside.IsChecked == true);
                 }
             });
+            distance.TextChanged += (_, _) => UpdatePreview();
+            inside.IsCheckedChanged += (_, _) => UpdatePreview();
             return created;
+        }
+
+        public override void Cancel()
+        {
+            Preview = [];
+            CurrentCanvas.DoInvalidate();
+        }
+
+        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (commandSenderType == CommandEnums.CommandSenderType.MouseMove && shapes.Count > 0 && !isContour)
+            {
+                MousePoint = mousePoint;
+                UpdatePreview();
+            }
         }
 
         public override void Execute()
@@ -87,6 +108,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void UseShapes(List<IDrawObject> picked)
         {
             shapes = picked;
+            contours = null;
             isContour = shapes.Count > 1 || (shapes.Count == 1 && (shapes[0].IsCloseShape || shapes[0] is SplineTool));
             shapes.ForEach(shape => shape.IsSelected = true);
             _ = Settings;
@@ -95,6 +117,28 @@ namespace SteelsFab.CadCam.CAD.Commands
             side.IsEnabled = apply!.IsEnabled = isContour;
             apply.IsVisible = sideHeading!.IsVisible = side.IsVisible;
             ShowCommandStatus(shapes.Count == 0 ? CommandEnums.CommandStatusExtended.Step1 : CommandEnums.CommandStatusExtended.Step2);
+            UpdatePreview();
+            CurrentCanvas.DoInvalidate();
+        }
+
+        private void UpdatePreview()
+        {
+            Preview = [];
+            if (distance == null || shapes.Count == 0 || !Settings.TryRead(distance, out double offsetBy, reportError: false))
+            {
+                CurrentCanvas.DoInvalidate();
+                return;
+            }
+
+            if (isContour)
+            {
+                Preview = CreateContourOffsets(offsetBy, inside?.IsChecked == true) ?? [];
+            }
+            else if (OffsetObject(shapes[0], offsetBy, MousePoint, CurrentCanvas) is { } result)
+            {
+                Preview = [result];
+            }
+
             CurrentCanvas.DoInvalidate();
         }
 
@@ -137,8 +181,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
-            List<CAMShapeTool> contours = Contours();
-            if (contours.Count == 0)
+            List<CAMShapeTool> outlines = contours ??= Contours();
+            if (outlines.Count == 0)
             {
                 CurrentCanvas.DeselectShapes();
                 UseShapes([]);
@@ -146,20 +190,30 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
-            bool inwards = contours.Exists(contour => isInside(contour));
+            bool inwards = outlines.Exists(contour => isInside(contour));
+            if (CreateContourOffsets(offsetBy, inwards) is not { } results)
+            {
+                Settings.ShowError(CommonFunction.GetUIMessage("Offset_Failure_Warning"));
+                return;
+            }
+
+            Finish(results, offsetBy);
+        }
+
+        private List<IDrawObject>? CreateContourOffsets(double offsetBy, bool inwards)
+        {
             List<IDrawObject> results = [];
-            foreach (CAMShapeTool contour in contours)
+            foreach (CAMShapeTool contour in contours ??= Contours())
             {
                 if (OffsetCAD.OffsetShapeCopy(contour, offsetBy, inwards) is not { } result)
                 {
-                    Settings.ShowError(CommonFunction.GetUIMessage("Offset_Failure_Warning"));
-                    return;
+                    return null;
                 }
 
                 results.AddRange(result.GetDrawingObjects());
             }
 
-            Finish(results, offsetBy);
+            return results;
         }
 
         /// <summary>The picked shapes as outlines with their holes; holes picked without their plate each stand alone.</summary>
@@ -193,6 +247,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         /// <summary>Adds the result in one undo step, keeps the settings for next time and ends the tool.</summary>
         private void Finish(List<IDrawObject> results, double offsetBy)
         {
+            Preview = [];
             OffsetShapeCadParam used = new() { OffsetBy = offsetBy, KeepOriginalShape = keepOriginal!.IsChecked == true };
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, results);

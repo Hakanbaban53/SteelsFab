@@ -1341,6 +1341,20 @@ namespace SteelsFab.Desktop.Windows
             cadCanvas.SetCurrentCommandPostfixResourceKey(topTools.btnOffsetShape.HeaderResourceKey);
         }
 
+        private void MeasureButton_Click(object? sender, RoutedEventArgs e)
+        {
+            RememberRepeatCommand(topTools.btnMeasure);
+            RunCommand(new MeasureCadCommand());
+            cadCanvas.CurrentCommand.Execute();
+        }
+
+        private void BoltCircleButton_Click(object? sender, RoutedEventArgs e)
+        {
+            RememberRepeatCommand(topTools.btnBoltCircle);
+            RunCommand(new BoltCircleCadCommand());
+            cadCanvas.CurrentCommand.Execute();
+        }
+
         private async void CheckShapeButton_Click(object? sender, RoutedEventArgs e)
         {
             RememberRepeatCommand(topTools.btnCheckShape);
@@ -2113,6 +2127,8 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnLine, LineButton_Click);
             BindTopCommand(topTools.btnRectangle, RectangleButton_Click);
             BindTopCommand(topTools.btnCircle, CircleButton_Click);
+            BindTopCommand(topTools.btnBoltCircle, BoltCircleButton_Click);
+            BindTopCommand(topTools.btnMeasure, MeasureButton_Click);
             BindTopCommand(topTools.btnArc, ArcButton_Click);
             BindTopCommand(topTools.btnArc2, Arc2Button_Click);
             BindTopCommand(topTools.btnArc3, Arc3Button_Click);
