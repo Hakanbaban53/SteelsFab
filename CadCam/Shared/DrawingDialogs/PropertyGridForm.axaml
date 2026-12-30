@@ -78,9 +78,7 @@
     </Style>
   </UserControl.Styles>
   <DockPanel>
-    <Border Name="actionFooter" DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11"
-            Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
-            BorderThickness="0,1,0,0">
+    <Border Name="actionFooter" Classes="notice-footer" DockPanel.Dock="Bottom" Margin="0,4,0,0" Padding="14,9,14,11">
       <WrapPanel Name="actions" HorizontalAlignment="Right">
         <Button Name="btnNo" Classes="application-dialog property-action" MinWidth="76"
                 Content="{DynamicResource Cancel}" Click="OnNoClick" />

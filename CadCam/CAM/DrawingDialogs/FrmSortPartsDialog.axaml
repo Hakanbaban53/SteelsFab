@@ -46,7 +46,7 @@
     </Style>
   </UserControl.Styles>
   <DockPanel KeyboardNavigation.TabNavigation="Cycle">
-    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="8">
+    <Border DockPanel.Dock="Bottom" Classes="notice-footer" Padding="8">
       <WrapPanel HorizontalAlignment="Right">
         <Button x:Name="btnRestoreDefaults" Classes="application-dialog sort-action"
                 Margin="4" Content="{DynamicResource RestoreDefaults}" Click="OnRestoreDefaultsClick" />

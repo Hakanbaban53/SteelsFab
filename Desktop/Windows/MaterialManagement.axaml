@@ -127,8 +127,7 @@
         </Grid>
       </Grid>
     </ScrollViewer>
-    <Border Grid.Row="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
-            BorderThickness="0,1,0,0" Padding="12,9">
+    <Border Grid.Row="1" Classes="notice-footer" Padding="12,9">
       <DockPanel LastChildFill="False">
         <WrapPanel Name="MaterialPrimaryActions" DockPanel.Dock="Right" HorizontalAlignment="Right">
           <Button Name="btnClose" Classes="application-dialog" MinWidth="92"
