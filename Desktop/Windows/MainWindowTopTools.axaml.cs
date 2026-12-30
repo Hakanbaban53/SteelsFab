@@ -176,7 +176,10 @@ namespace SteelsFab.Desktop.Windows
         }
 
         /// <summary>Undo and redo, which belong to the side tools.</summary>
-        internal CommandToolButton[] PhoneHistory { get; set; } = [];
+        internal CommandToolButton[] History { get; set; } = [];
+
+        /// <summary>The job commands of the side tools that a phone keeps in this strip.</summary>
+        internal CommandToolButton[] PhoneJobCommands { get; set; } = [];
 
         internal void RefreshTouchLabels()
         {
@@ -186,35 +189,30 @@ namespace SteelsFab.Desktop.Windows
             }
 
             TopTouchStrip.Children.Clear();
-            if (isCam)
+            // Fingers have no Ctrl+Z, so undo and redo stay one tap away in every touch layout.
+            AddTouchCommands(History);
+            if (isCam && phone)
             {
-                // A phone generates the tool path from its bottom bar, and simulation starts beside Export or there too.
-                if (!phone)
-                {
-                    _ = AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath");
-                }
-
+                // Parts, tool path and simulation are in the phone's bottom bar.
+                AddTouchCommands(PhoneJobCommands);
+            }
+            else if (isCam)
+            {
+                AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath");
                 AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
                 AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                 AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
             }
-            else if (phone)
+            else if (!phone)
             {
-                // The phone draws from its bottom bar, so this strip keeps undo and redo at hand.
-                foreach (CommandToolButton command in PhoneHistory)
-                {
-                    _ = AddTouchCommand(command, command.HeaderResourceKey, command.IconName);
-                }
-            }
-            else
-            {
-                _ = AddTouchCommand(btnLine, "Line", "line");
-                _ = AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
-                _ = AddTouchCommand(btnCircle, "Circle", "circle");
+                AddTouchCommand(btnLine, "Line", "line");
+                AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
+                AddTouchCommand(btnCircle, "Circle", "circle");
                 AddTouchMenu(TopArc, "Arc", "arc");
-                _ = AddTouchCommand(btnTrim, "Trim", "trim");
+                AddTouchCommand(btnTrim, "Trim", "trim");
             }
-            CommandToolButton allTools = AddTouchButton("TopAllTools", "setting");
+            CommandToolButton allTools = isCam && phone
+                ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "setting");
             allTools.Click += (_, _) =>
             {
                 bool open = !TopToolsPopup.IsOpen;
@@ -223,7 +221,15 @@ namespace SteelsFab.Desktop.Windows
             };
         }
 
-        private CommandToolButton AddTouchCommand(CommandToolButton command, string label, string icon)
+        private void AddTouchCommands(CommandToolButton[] sources)
+        {
+            foreach (CommandToolButton source in sources)
+            {
+                AddTouchCommand(source, source.HeaderResourceKey, source.IconName);
+            }
+        }
+
+        private void AddTouchCommand(CommandToolButton command, string label, string icon)
         {
             CommandToolButton shortcut = AddTouchButton(label, icon);
             _ = shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
@@ -233,7 +239,6 @@ namespace SteelsFab.Desktop.Windows
                 Mode = BindingMode.OneWay
             });
             shortcut.Click += (_, _) => command.InvokeClick();
-            return shortcut;
         }
 
         private void AddTouchMenu(CommandToolButton menu, string label, string icon)

@@ -101,6 +101,9 @@ namespace SteelsFab.Desktop.Windows
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "addpart");
             dgvShapeDetails.ItemsSource = addPartDataGrids;
+            addPartDataGrids.CollectionChanged += (_, _) => ShowNextStep();
+            emptyParts.Text = LocalizedText.GetRequired("Cam.AddPartsFirst");
+            ShowNextStep();
             string[] headers = ["ShapeName", "Quantity", "Length", "Width", "Note", "Note1"];
             for (int i = 0; i < headers.Length; i++)
             {
@@ -125,6 +128,17 @@ namespace SteelsFab.Desktop.Windows
         {
             partInfos = otherPartInfos;
             TargetCanvas = commonCanvas;
+        }
+
+        /// <summary>Without parts the main action is to browse for them, with parts it is to nest them.</summary>
+        private void ShowNextStep()
+        {
+            bool hasParts = addPartDataGrids.Count > 0;
+            emptyParts.IsVisible = !hasParts;
+            dgvShapeDetails.IsVisible = hasParts;
+            btnQuickNesting.IsEnabled = btnManualNesting.IsEnabled = hasParts;
+            btnQuickNesting.Classes.Set("primary", hasParts);
+            btnBrowseFiles.Classes.Set("primary", !hasParts);
         }
 
         [Obsolete]

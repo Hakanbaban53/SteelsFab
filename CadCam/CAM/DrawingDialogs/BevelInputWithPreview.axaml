@@ -57,10 +57,10 @@
         <WrapPanel HorizontalAlignment="Right">
           <Button Name="btnPreview" Classes="application-dialog" IsVisible="False" MinWidth="80"
                   Content="{DynamicResource Preview}" Margin="4" Click="OnPreviewClick" />
-          <Button Name="btnApply" Classes="application-dialog" MinWidth="80" IsDefault="True"
-                  Content="{DynamicResource Apply}" Margin="4" Click="OnApplyClick" />
           <Button Name="btnCancel" Classes="application-dialog" MinWidth="80" IsCancel="True"
                   Content="{DynamicResource Cancel}" Margin="4" Click="OnCancelClick" />
+          <Button Name="btnApply" Classes="application-dialog" MinWidth="80" IsDefault="True"
+                  Content="{DynamicResource Apply}" Margin="4" Click="OnApplyClick" />
         </WrapPanel>
       </Border>
       <Grid Name="bevelLayout" RowDefinitions="*,0">

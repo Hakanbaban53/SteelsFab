@@ -9210,7 +9210,7 @@ Excluded items {4} · Items with converted splines {5}</value>
     <value>Sheet {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} parts selected</value>
+    <value>Selected: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>none left to copy</value>
@@ -9232,5 +9232,17 @@ Excluded items {4} · Items with converted splines {5}</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Toolpath</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>No open job</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Start a new job, or open a saved nesting.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Cutting</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>No parts yet. Browse for drawing files or add standard shapes.</value>
   </data>
 </root>

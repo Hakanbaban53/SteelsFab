@@ -105,10 +105,10 @@
     <TextBlock Grid.Row="2" Name="validationMessage" IsVisible="False" TextWrapping="Wrap"
                Foreground="{DynamicResource ThemeDanger}" Margin="4,0" />
     <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Margin="0,6,0,0">
-      <Button x:Name="btnYes" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Ok}"
-              IsDefault="True" Margin="4" Click="OnYesClick" />
       <Button x:Name="btnNo" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Cancel}"
               IsCancel="True" Margin="4" Click="OnNoClick" />
+      <Button x:Name="btnYes" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Ok}"
+              IsDefault="True" Margin="4" Click="OnYesClick" />
     </WrapPanel>
   </Grid>
 </UserControl>

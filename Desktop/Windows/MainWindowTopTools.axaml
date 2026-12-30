@@ -14,6 +14,9 @@
         </ControlTemplate>
       </Setter>
     </Style>
+    <Style Selector="HeaderedContentControl.top-command-group > WrapPanel > local|CommandToolButton">
+      <Setter Property="Padding" Value="5,0" />
+    </Style>
     <Style Selector="HeaderedContentControl.top-command-group /template/ TextBlock#GroupHeading">
       <Setter Property="DockPanel.Dock" Value="Bottom" />
     </Style>
@@ -310,7 +313,7 @@
                 <local:CommandToolButton Name="btnSimulationEssi" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource TopMpg}" ToolTip.Tip="{Binding Header, RelativeSource={RelativeSource Self}}" IconName="simulation" Classes="top-command" IsMomentary="True"/>
               </WrapPanel>
             </HeaderedContentControl>
-            <local:CommandToolButton Name="TopCamManagement" Header="{DynamicResource TopManagement}" Margin="7,2,7,0" AutomationProperties.Name="{DynamicResource TopManagement}" ToolTip.Tip="{DynamicResource TopManagement}" IconName="database" Classes="menu top-command" IsMomentary="True">
+            <local:CommandToolButton Name="TopCamManagement" Header="{DynamicResource TopManagement}" Margin="2,2,0,0" Padding="5,0" AutomationProperties.Name="{DynamicResource TopManagement}" ToolTip.Tip="{DynamicResource TopManagement}" IconName="database" Classes="menu top-command" IsMomentary="True">
               <local:CommandToolButton.Flyout>
                 <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                   <StackPanel>

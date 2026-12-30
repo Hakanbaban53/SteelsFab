@@ -62,10 +62,10 @@
       </StackPanel>
     </ScrollViewer>
     <WrapPanel Grid.Row="1" Classes="loop-actions" HorizontalAlignment="Right">
-      <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="4" MinWidth="84"
-              IsDefault="True" Click="OnOkClick" />
       <Button x:Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="4" MinWidth="84"
               IsCancel="True" Click="OnCancelClick" />
+      <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="4" MinWidth="84"
+              IsDefault="True" Click="OnOkClick" />
     </WrapPanel>
   </Grid>
 </UserControl>

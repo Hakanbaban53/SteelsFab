@@ -6,7 +6,7 @@
              x:CompileBindings="False" SizeChanged="MaterialSizeChanged"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="DataGrid.material">
       <Setter Property="GridLinesVisibility" Value="Horizontal" />
       <Setter Property="HeadersVisibility" Value="Column" />
@@ -19,7 +19,6 @@
     </Style>
     <Style Selector="DataGrid.material DataGridColumnHeader">
       <Setter Property="Padding" Value="7,0" />
-      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     </Style>
     <Style Selector="TextBlock.material-value.pending">
       <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}" />
@@ -132,11 +131,10 @@
             BorderThickness="0,1,0,0" Padding="12,9">
       <DockPanel LastChildFill="False">
         <WrapPanel Name="MaterialPrimaryActions" DockPanel.Dock="Right" HorizontalAlignment="Right">
-          <Button Name="btnSaveLeadSettings" Classes="application-dialog" MinWidth="92" Margin="0,0,8,0"
-                  Background="{DynamicResource ThemeSelected}" FontWeight="SemiBold"
-                  Content="{DynamicResource Save}" Click="SaveLeadSettingsButton_Click" />
           <Button Name="btnClose" Classes="application-dialog" MinWidth="92"
-                  Content="{DynamicResource Close}" Click="CloseButton_Click" />
+                  Content="{DynamicResource Close}" Click="CloseButton_Click" Margin="0,0,8,0" />
+          <Button Name="btnSaveLeadSettings" Classes="application-dialog primary" MinWidth="92"
+                  Content="{DynamicResource Save}" Click="SaveLeadSettingsButton_Click" />
         </WrapPanel>
         <WrapPanel>
           <Button Name="btnConsumableCosts" Classes="application-dialog" Margin="0,0,8,0"

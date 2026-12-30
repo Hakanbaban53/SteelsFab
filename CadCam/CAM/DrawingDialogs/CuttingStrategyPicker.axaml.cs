@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void ChoiceChanged(object? sender, RoutedEventArgs e)
         {
-            if (IsLoaded && sender is RadioButton { IsChecked: true })
+            if (sender is RadioButton { IsChecked: true })
             {
                 Dispatcher.UIThread.Post(RefreshPreview);
             }
@@ -38,10 +38,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void RefreshPreview()
         {
-            if (IsLoaded)
-            {
-                CuttingStrategyPreview.Update(imgPreview, inner, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
-            }
+            CuttingStrategyPreview.Update(imgPreview, inner, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
         }
     }
 }

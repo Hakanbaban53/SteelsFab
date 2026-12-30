@@ -75,7 +75,7 @@
                     <Image Name="imgPreview" Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" FlowDirection="LeftToRight" />
                     <TextBlock Name="tbNoDataMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
                                TextAlignment="Center" TextWrapping="Wrap"
-                               Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
+                               Foreground="{DynamicResource ThemeMuted}" Text="{DynamicResource NoDataFound}" />
                   </Grid>
                 </DockPanel>
                 <StackPanel Name="busyIndicator" IsVisible="False" VerticalAlignment="Center" Spacing="8">

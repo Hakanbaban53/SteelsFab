@@ -8007,7 +8007,7 @@ Alkalmazza a rajzon látható javítást?</value>
     <value>Lemez {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} alkatrész kijelölve</value>
+    <value>Kijelölve: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>nincs több másolható</value>
@@ -8029,5 +8029,17 @@ Alkalmazza a rajzon látható javítást?</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Pálya</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Nincs megnyitott munka</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Indítson új munkát, vagy nyisson meg egy mentett lemeztervet.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Vágás</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Még nincs alkatrész. Tallózzon rajzfájlokat, vagy adjon hozzá szabványos alakzatokat.</value>
   </data>
 </root>

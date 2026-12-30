@@ -4,7 +4,7 @@
              x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.ExcelReportSettings" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
   <UserControl.Styles>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="CheckBox.report-option">
       <Setter Property="MinHeight" Value="24" />
       <Setter Property="Padding" Value="0" />
@@ -15,8 +15,6 @@
     <Style Selector="DataGridColumnHeader">
       <Setter Property="Padding" Value="6,3" />
       <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
     </Style>
     <Style Selector="DataGridCell TextBlock">
       <Setter Property="TextWrapping" Value="Wrap" />

@@ -7761,7 +7761,7 @@ Aplicar a reparação apresentada no desenho?</value>
     <value>Chapa {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} peças selecionadas</value>
+    <value>Selecionadas: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>não há mais para copiar</value>
@@ -7783,5 +7783,17 @@ Aplicar a reparação apresentada no desenho?</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Percurso</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Nenhum trabalho aberto</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Inicie um novo trabalho ou abra um plano guardado.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Corte</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Ainda não há peças. Procure ficheiros de desenho ou adicione formas padrão.</value>
   </data>
 </root>

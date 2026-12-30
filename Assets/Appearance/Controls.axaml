@@ -3,14 +3,14 @@
   <Style Selector="Button.application-dialog">
     <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeMuted}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="Padding" Value="12,5" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border x:Name="Frame" CornerRadius="4" Background="{TemplateBinding Background}"
+        <Border x:Name="Frame" CornerRadius="20" Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                 Padding="{TemplateBinding Padding}">
           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -27,11 +27,22 @@
   <Style Selector="Button.application-dialog:pressed /template/ Border#Frame">
     <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
   </Style>
-  <Style Selector="Button.application-dialog:focus /template/ Border#Frame, Button.application-dialog[IsDefault=True] /template/ Border#Frame">
+  <!-- The main action of a dialog: the default button, or the one marked primary when Enter must not press it. -->
+  <Style Selector="Button.application-dialog.primary, Button.application-dialog[IsDefault=True]">
+    <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.application-dialog.primary:pointerover /template/ Border#Frame, Button.application-dialog[IsDefault=True]:pointerover /template/ Border#Frame">
+    <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="Button.application-dialog:focus-visible /template/ Border#Frame">
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
   </Style>
-  <Style Selector="Button.application-dialog:disabled">
-    <Setter Property="Foreground" Value="{DynamicResource ThemeDisabled}" />
+  <Style Selector="Button.application-dialog:disabled /template/ Border#Frame">
+    <Setter Property="Opacity" Value="0.45" />
   </Style>
   <Style Selector="Border.round-dialog">
     <Setter Property="Margin" Value="5" />
@@ -54,6 +65,7 @@
     <Setter Property="SelectionBrush" Value="{DynamicResource ThemeAccent}" />
   </Style>
   <Style Selector="TextBox.application-dialog:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource ThemeInput}" />
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
   </Style>
   <Style Selector="TextBox.application-dialog.invalid /template/ Border#PART_BorderElement">

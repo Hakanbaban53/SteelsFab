@@ -33,7 +33,7 @@
         <Grid Width="44" Height="44">
           <Image Name="imgPreviewCanvas" Width="44" Height="44" Stretch="Uniform" FlowDirection="LeftToRight" />
           <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
+                     Foreground="{DynamicResource ThemeMuted}" Text="{DynamicResource NoDataFound}" />
         </Grid>
       </Border>
       <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">

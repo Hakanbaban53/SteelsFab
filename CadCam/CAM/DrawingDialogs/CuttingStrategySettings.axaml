@@ -21,20 +21,20 @@
   </UserControl.Styles>
   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
     <StackPanel MaxWidth="940" Spacing="6">
-      <UniformGrid Name="cards" Columns="2">
+      <Grid Name="cards" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
         <Border Classes="strategy-card">
           <StackPanel Spacing="8">
             <TextBlock Classes="card-title" Text="{DynamicResource CuttingOuterContours}" />
             <local:CuttingStrategyPicker x:Name="outer" />
           </StackPanel>
         </Border>
-        <Border Name="innerCard" Classes="strategy-card">
+        <Border Name="innerCard" Grid.Column="1" Classes="strategy-card">
           <StackPanel Spacing="8">
             <TextBlock Classes="card-title" Text="{DynamicResource CuttingInnerContours}" />
             <local:CuttingStrategyPicker x:Name="inner" Inner="True" />
           </StackPanel>
         </Border>
-        <Border Name="commonCutCard" Classes="strategy-card">
+        <Border Name="commonCutCard" Grid.Column="1" Classes="strategy-card">
           <StackPanel Name="pnlCommonCutStrategy" Spacing="8">
             <RadioButton Name="rbtnPartCut" Classes="choice">
               <StackPanel Orientation="Horizontal" Spacing="10">
@@ -50,7 +50,7 @@
             </RadioButton>
           </StackPanel>
         </Border>
-      </UniformGrid>
+      </Grid>
       <CheckBox Name="chkGenerateLeadOppositeToCuttingStrategy" Margin="5,0">
         <TextBlock Text="{DynamicResource GenerateLeadOppositeToCuttingStrategy}" TextWrapping="Wrap" />
       </CheckBox>

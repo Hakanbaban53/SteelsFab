@@ -8,5 +8,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             InitializeComponent();
         }
+
+        private void UpdateLayoutForSize(object sender, SizeChangedEventArgs e)
+        {
+            SheetSizeSettings.StackPreview(e.NewSize, marginLayout, marginPreview, marginFields, marginInputs, stackedHeight: 170);
+        }
     }
 }

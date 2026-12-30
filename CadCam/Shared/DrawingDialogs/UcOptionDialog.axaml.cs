@@ -441,6 +441,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             initialized = true;
             SetLanguangeDictionary();
+            if (IsJobPreparation)
+            {
+                // The job starts with these settings; choosing its parts comes next.
+                btnUpdate.Content = LocalizedText.GetRequired("Wpf.mainwindow.AddPart");
+            }
+
             areWarningsEnabled = false;
             if (CamCanvas != null)
             {
@@ -455,7 +461,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             TxtSheetWidth.Text = SheetWidth.ToString(CultureInfo.InvariantCulture);
             TxtSheetHeight.Text = SheetHeight.ToString(CultureInfo.InvariantCulture);
             CmbLanguage.SelectionChanged += CmbLanguageSelectionChanged;
-            UpdateNavigationButtons();
             ShowInvalidFileNameChars();
             CanGenerate3DSheet = true;
             Show3DSheetPreview(null);
@@ -479,33 +484,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             tabExcelSettings.IsVisible = visible;
         }
 
-        private void UpdateNavigationButtons()
-        {
-            if (autosaveWorkspace || OptionDialogTabs == null)
-            {
-                return;
-            }
-
-            int selected = tabControl.SelectedIndex;
-            btnBack.IsEnabled = Enumerable.Range(0, Math.Max(0, selected)).Any(IsTabAvailable);
-            btnNext.IsEnabled = selected >= 0 && Enumerable.Range(selected + 1, tabControl.Items.Count - selected - 1).Any(IsTabAvailable);
-            // The cutting strategy is a single page, not a wizard.
-            bool wizard = !OptionDialogTabs.All(tab => tab is CommonEnums.OptionDialogTabs.CuttingPathStrategy
-                or CommonEnums.OptionDialogTabs.CuttingPathStrategyWithCommonCut);
-            btnBack.IsVisible = btnNext.IsVisible = wizard;
-            btnNext.IsDefault = wizard && btnNext.IsEnabled;
-            btnUpdate.IsDefault = !btnNext.IsDefault;
-        }
-
         private void SettingsSizeChanged(object sender, SizeChangedEventArgs e)
         {
             tabControl.Classes.Set("narrow", e.NewSize.Width < 700);
-            tabControl.Classes.Set("wide-short", e.NewSize.Width >= 500 && e.NewSize.Height < 360);
-        }
-
-        private bool IsTabAvailable(int index)
-        {
-            return tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
         }
 
         public void LoadTabs(IReadOnlyList<CommonEnums.OptionDialogTabs>? optionDialogTabsList)
@@ -1315,60 +1296,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 Task.FromResult(Common.ShowMessage(message, title, MessageBoxButtons.Ok, icon));
         }
 
-        private void OnSettingsTabChanged(object sender, SheetSelectionChangedEventArgs e)
-        {
-            if (autosaveWorkspace || e.Source != tabControl)
-            {
-                return;
-            }
-            UpdateNavigationButtons();
-        }
-
-        private async void OnNextClicked(object sender, RoutedEventArgs e)
-        {
-            await NavigateOptions(forward: true).ConfigureAwait(true);
-        }
-
-        private async void OnBackClicked(object sender, RoutedEventArgs e)
-        {
-            await NavigateOptions(forward: false).ConfigureAwait(true);
-        }
-
-        private async Task NavigateOptions(bool forward)
-        {
-            if (applying || OptionDialogTabs == null)
-            {
-                return;
-            }
-
-            applying = true;
-            try
-            {
-                int selected = tabControl.SelectedIndex;
-                if (selected >= 0 && ((tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet().ConfigureAwait(true))
-                    || (tabControl.Items[selected] == tabSheetMargins && !ValidateSheetMargins())))
-                {
-                    return;
-                }
-
-                int step = forward ? 1 : -1;
-                for (int index = selected + step; index >= 0 && index < tabControl.Items.Count; index += step)
-                {
-                    if (!IsTabAvailable(index))
-                    {
-                        continue;
-                    }
-
-                    tabControl.SelectedIndex = index;
-                    return;
-                }
-            }
-            finally
-            {
-                applying = false;
-            }
-        }
-
         private async Task<bool> ValidateJobSheet()
         {
             if (!tabSheetSize.IsVisible)
@@ -1753,7 +1680,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 }
             }
-            _ = btnNext.Focus();
+            _ = btnUpdate.Focus();
         }
 
         private int SelectFirstMaterial(Dictionary<int, string> lookup, out int key)

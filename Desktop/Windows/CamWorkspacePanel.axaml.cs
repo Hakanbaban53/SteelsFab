@@ -15,9 +15,13 @@ namespace SteelsFab.Desktop.Windows
     internal partial class CamWorkspacePanel : UserControl
     {
         internal const double SideWidth = 300;
+
+        /// <summary>Below this height the drawer leaves the sheet figures out, so its list and Export fit.</summary>
+        private const double ShortHeight = 420;
         private readonly ContextMenu partSortMenu;
-        private bool side = true;
+        private bool side;
         private bool phone;
+        private bool arranged;
         private double available = 600;
         private int? openSteps;
 
@@ -76,8 +80,9 @@ namespace SteelsFab.Desktop.Windows
         internal void SetLayout(bool sidePanel, bool isPhone, double height)
         {
             available = height;
-            if (side != sidePanel || phone != isPhone)
+            if (!arranged || side != sidePanel || phone != isPhone)
             {
+                arranged = true;
                 side = sidePanel;
                 phone = isPhone;
                 // Phones and short windows start with the drawer closed, so the canvas keeps its room.
@@ -85,11 +90,11 @@ namespace SteelsFab.Desktop.Windows
                 Classes.Set("side", side);
                 DrawerHandle.IsVisible = !side;
                 Simulate.IsVisible = !phone;
+                // Export keeps a row of its own, except on tablets, where the two share one.
+                bool exportAlone = side || phone;
+                Grid.SetColumn(ExportButton, exportAlone ? 0 : 1);
+                Grid.SetColumnSpan(ExportButton, exportAlone ? 2 : 1);
                 Grid.SetRow(Simulate, side ? 1 : 0);
-                Grid.SetColumn(ExportButton, side ? 0 : 1);
-                Grid.SetColumn(Simulate, 0);
-                Grid.SetColumnSpan(ExportButton, side || phone ? 2 : 1);
-                Grid.SetColumn(ExportButton, side || phone ? 0 : 1);
                 Grid.SetColumnSpan(Simulate, side ? 2 : 1);
                 UpdateSelectedTab();
             }
@@ -98,11 +103,26 @@ namespace SteelsFab.Desktop.Windows
             ArrangeCards(Bounds.Width > 0 ? Bounds.Width : SideWidth);
         }
 
-        private double HalfHeight => Math.Clamp(available * 0.35, 140, 380);
+        private double HalfHeight => Math.Min(FullHeight, Math.Clamp(available * 0.35, 140, 380));
 
         // Dragged all the way up, the drawer covers the canvas: the handle, header and footer take the rest of the height.
-        private double FullHeight => Math.Max(HalfHeight,
-            available - DrawerHandle.DesiredSize.Height - Header.DesiredSize.Height - FooterFrame.DesiredSize.Height);
+        private double FullHeight
+        {
+            get
+            {
+                bool open = Body.IsVisible;
+                ShowDrawerParts(true);
+                double rest = 0;
+                foreach (Control part in new Control[] { DrawerHandle, Header, FooterFrame })
+                {
+                    part.Measure(Avalonia.Size.Infinity);
+                    rest += part.DesiredSize.Height;
+                }
+
+                ShowDrawerParts(open);
+                return Math.Max(0, available - rest);
+            }
+        }
 
         private double DrawerHeight => Body.IsVisible ? Body.Height : 0;
 
@@ -110,8 +130,14 @@ namespace SteelsFab.Desktop.Windows
         {
             Body.Height = height;
             bool open = side || height > 0;
-            Body.IsVisible = Header.IsVisible = Stats.IsVisible = open;
+            ShowDrawerParts(open);
             FooterFrame.BorderThickness = new Avalonia.Thickness(0, open ? 1 : 0, 0, 0);
+        }
+
+        private void ShowDrawerParts(bool open)
+        {
+            Body.IsVisible = Header.IsVisible = open;
+            Stats.IsVisible = open && (side || available >= ShortHeight);
         }
 
         private void Settle(double height)
@@ -130,7 +156,9 @@ namespace SteelsFab.Desktop.Windows
 
         private void ArrangeCards(double width)
         {
-            camPartStrip.SetColumns(side || width <= 0 ? 1 : Math.Max(1, (int)(width / 260)));
+            int columns = side || width <= 0 ? 1 : Math.Max(1, (int)(width / 260));
+            camPartStrip.SetColumns(columns);
+            camSheetStrip.SetLayout(columns, touch: !side);
         }
 
         private void UpdateSelectedTab()
@@ -139,7 +167,7 @@ namespace SteelsFab.Desktop.Windows
             camPartStrip.IsVisible = CamSortParts.IsVisible = parts;
             // A drawer can be closed, so narrow layouts add parts from the tool bars instead.
             CamAddPart.IsVisible = parts && side;
-            camSheetStrip.IsVisible = CamAddSheet.IsVisible = CamSheetActions.IsVisible = !parts;
+            camSheetStrip.IsVisible = CamAddSheet.IsVisible = CamSheetActions.IsVisible = CamDeleteSheet.IsVisible = !parts;
         }
 
         private void Simulate_Click(object? sender, RoutedEventArgs e)

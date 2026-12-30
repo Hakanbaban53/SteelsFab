@@ -79,11 +79,11 @@
             </Button>
           </WrapPanel>
           <WrapPanel Name="saveActions" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button Name="btnCancel" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75"
+                    Content="{DynamicResource Cancel}" Click="OnCancelClick" />
             <Button Name="btnOK" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75"
                     IsDefault="True" IsEnabled="False"
                     Content="{DynamicResource Save}" Click="OnOKClick" />
-            <Button Name="btnCancel" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75"
-                    Content="{DynamicResource Cancel}" Click="OnCancelClick" />
           </WrapPanel>
         </Grid>
       </Grid>

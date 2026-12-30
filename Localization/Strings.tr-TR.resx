@@ -8041,7 +8041,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
     <value>Sac {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} parça seçili</value>
+    <value>Seçili: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>kalan 0, kopyalanamaz</value>
@@ -8099,5 +8099,17 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   </data>
   <data name="Wpf.ucbuttonscontrol.Title" xml:space="preserve">
     <value>Değer Girişi</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Açık iş yok</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Yeni bir iş başlatın ya da kayıtlı bir yerleşim açın.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Kesim</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Henüz parça yok. Çizim dosyalarına göz atın ya da standart şekil ekleyin.</value>
   </data>
 </root>

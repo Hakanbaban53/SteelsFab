@@ -1,0 +1,26 @@
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamEmptyJob"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsFab.Appearance" Background="{DynamicResource ThemeStudio}" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Button.pill">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+            CornerRadius="12" Padding="20,16" Margin="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <StackPanel Spacing="8">
+        <icons:AvaloniaCommandIcon Name="Icon" IconName="new-job" Width="32" Height="32" Foreground="{DynamicResource ThemeAccent}" />
+        <TextBlock Name="Title" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Name="Hint" Foreground="{DynamicResource ThemeMuted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,6" />
+        <UniformGrid Name="Actions" Columns="1" RowSpacing="8" ColumnSpacing="8">
+          <Button Name="NewJob" Classes="pill primary" Content="{DynamicResource NewJob}" AutomationProperties.AutomationId="CamEmptyNewJob" />
+          <Button Name="AddSheet" Classes="pill" Content="{DynamicResource AddSheet}" AutomationProperties.AutomationId="CamEmptyAddSheet" />
+          <Button Name="OpenNesting" Classes="pill" Content="{DynamicResource OpenNesting}" AutomationProperties.AutomationId="CamEmptyOpen" />
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

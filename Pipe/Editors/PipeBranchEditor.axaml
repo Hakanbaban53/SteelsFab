@@ -7,13 +7,11 @@
   </UserControl.Resources>
   <UserControl.Styles>
     <StyleInclude Source="PipeStyles.axaml" />
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="DataGridColumnHeader">
       <Setter Property="Padding" Value="3,5" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     </Style>
     <Style Selector="DataGrid">
       <Setter Property="RowHeight" Value="32" />

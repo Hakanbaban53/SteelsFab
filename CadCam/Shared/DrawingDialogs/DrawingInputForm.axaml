@@ -111,11 +111,11 @@
         </Expander>
       </StackPanel>
     </ScrollViewer>
-    <WrapPanel Name="inputActions" HorizontalAlignment="Center">
-      <Button Name="btnOk" Classes="application-dialog" MinWidth="60"
-              Margin="4" IsDefault="True" Click="OnOkClick" />
+    <WrapPanel Name="inputActions" HorizontalAlignment="Right">
       <Button Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" MinWidth="60"
               Margin="4" Click="OnCancelClick" />
+      <Button Name="btnOk" Classes="application-dialog" MinWidth="60"
+              Margin="4" IsDefault="True" Click="OnOkClick" />
     </WrapPanel>
   </Grid>
 </UserControl>

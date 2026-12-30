@@ -8059,7 +8059,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
     <value>Arkusz {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>Wybrane części: {0}</value>
+    <value>Wybrano: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>brak sztuk do skopiowania</value>
@@ -8081,5 +8081,17 @@ Zastosować naprawę pokazaną na rysunku?</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Ścieżka</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Brak otwartego zadania</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Rozpocznij nowe zadanie lub otwórz zapisany nesting.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Cięcie</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Brak części. Wybierz pliki rysunków lub dodaj kształty standardowe.</value>
   </data>
 </root>

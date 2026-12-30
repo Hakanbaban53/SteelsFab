@@ -96,8 +96,8 @@
     </ScrollViewer>
     <Border Grid.Row="1" Classes="round-dialog">
       <WrapPanel HorizontalAlignment="Right">
-        <Button Classes="application-dialog stock-action" Name="btnOK" IsDefault="True" Content="{DynamicResource Save}" Click="OnOKClick" />
         <Button Classes="application-dialog stock-action" IsCancel="True" Click="OnCancelClick" Content="{DynamicResource Cancel}" />
+        <Button Classes="application-dialog stock-action" Name="btnOK" IsDefault="True" Content="{DynamicResource Save}" Click="OnOKClick" />
       </WrapPanel>
     </Border>
   </Grid>

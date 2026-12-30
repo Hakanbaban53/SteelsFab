@@ -33,7 +33,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task<bool> StartNewCamJob(Func<AddPart, Task<bool>>? prepare = null)
         {
-            if (IsCamBusy)
+            if (IsCamBusy || !await ConfirmNewCamJob().ConfigureAwait(true))
             {
                 return false;
             }
@@ -94,13 +94,6 @@ namespace SteelsFab.Desktop.Windows
                 return false;
             }
 
-            if (!await ConfirmNewCamJob().ConfigureAwait(true))
-            {
-                parts.DeleteUncommittedTransferFiles();
-                parts.Dispose();
-                return false;
-            }
-
             try
             {
                 Configuration.CommitJobSettings(CommonEnums.EApplicationMode.CAM, parts.JobSettings!);
@@ -140,7 +133,9 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task<bool> ConfirmNewCamJob()
         {
-            if (!camWorkspaceChanged && !camCanvas.DataModel.UndoRedoBuffer.Dirty && !camCanvas.IsDirty)
+            // A canvas starts out dirty, so that alone counts only once it holds parts.
+            bool hasParts = camCanvas.PartsCollection.Count > 0 || camCanvas.DataModel.DrawingObjects.Count > 0;
+            if (!HasUnsavedCamJob && !(CamSheetsCount > 0 && hasParts && camCanvas.IsDirty))
             {
                 return true;
             }
@@ -168,7 +163,7 @@ namespace SteelsFab.Desktop.Windows
             string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
             try
             {
-                if (pnlMultiSheet!.Children.Count > 0 && SaveSheetStock(camCanvas, name))
+                if (SaveSheetStock(camCanvas, name))
                 {
                     return true;
                 }

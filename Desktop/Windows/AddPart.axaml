@@ -5,8 +5,17 @@
         xmlns:local="using:SteelsFab.Desktop.Windows"
         x:Class="SteelsFab.Desktop.Windows.AddPart"
         Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
+  <UserControl.Resources>
+    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+  </UserControl.Resources>
   <UserControl.Styles>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
+    <Style Selector="parts|ReportPartPreview">
+      <Setter Property="Width" Value="100" />
+    </Style>
+    <Style Selector=":is(UserControl).touch parts|ReportPartPreview">
+      <Setter Property="Width" Value="60" />
+    </Style>
     <Style Selector="Button.add-part-action">
       <Setter Property="Margin" Value="4" />
       <Setter Property="MinHeight" Value="29" />
@@ -47,6 +56,8 @@
           <DockPanel>
               <TextBlock DockPanel.Dock="Top" Margin="8,5" Text="{DynamicResource NestingShapes}" FontWeight="SemiBold" />
             <TextBlock Name="transferSummary" DockPanel.Dock="Top" IsVisible="False" Margin="8,0,8,5" TextWrapping="Wrap" />
+            <TextBlock Name="emptyParts" DockPanel.Dock="Top" Margin="16,24" TextAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeMuted}" />
             <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
                       HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
                       LoadingRow="NumberRow" KeyDown="ShapeDetailsGrid_KeyDown" PreparingCellForEdit="ShapeDetailsGrid_PreparingCellForEdit">
@@ -60,7 +71,7 @@
                 <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
                   <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
-                      <parts:ReportPartPreview Height="50" Width="100" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+                      <parts:ReportPartPreview Height="50" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
                     </DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -96,9 +107,9 @@
           </DockPanel>
         </Border>
         <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Grid.ColumnSpan="2">
-          <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="100" Click="QuickNestingButton_Click" />
-          <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="100" Click="ManualNestingButton_Click" />
-          <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="100" Click="CancelButton_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnCancel" Content="{DynamicResource Cancel}" MinWidth="64" Click="CancelButton_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnManualNesting" Content="{DynamicResource ManualNesting}" MinWidth="88" Click="ManualNestingButton_Click" />
+          <Button Classes="application-dialog add-part-action" Name="btnQuickNesting" Content="{DynamicResource AutoNesting}" MinWidth="88" Click="QuickNestingButton_Click" />
         </WrapPanel>
       </Grid>
       <Grid Name="busyIndicator" IsVisible="False">

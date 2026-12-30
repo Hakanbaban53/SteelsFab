@@ -141,9 +141,9 @@
       <Button Classes="application-dialog" MinWidth="78" MinHeight="34" Margin="4"
               Content="{DynamicResource RevertMarking}" Click="Revert_Click" />
       <Button Classes="application-dialog" MinWidth="78" MinHeight="34" Margin="4"
-              Content="{DynamicResource Apply}" IsDefault="True" Click="Apply_Click" />
-      <Button Classes="application-dialog" MinWidth="78" MinHeight="34" Margin="4"
               Content="{DynamicResource Cancel}" IsCancel="True" Click="OnCancelClick" />
+      <Button Classes="application-dialog" MinWidth="78" MinHeight="34" Margin="4"
+              Content="{DynamicResource Apply}" IsDefault="True" Click="Apply_Click" />
     </WrapPanel>
   </Grid>
 </Window>

@@ -44,7 +44,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             autosaveWorkspace = true;
             workflowActions.IsVisible = false;
-            btnNext.IsDefault = false;
             btnUpdate.IsDefault = false;
             settingsActions.IsVisible = true;
             pdfReportSettings.pdfOptionsHeading.IsVisible = false;
@@ -127,13 +126,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         internal void UseTouchLayout()
         {
             Classes.Add("touch");
-            if (IsJobPreparation)
+            sheetSizeSettings.Classes.Add("touch");
+            sheetMarginSettings.Classes.Add("touch");
+            if (!autosaveWorkspace)
             {
-                sheetSizeSettings.UseTouchLayout();
-                tabControl.Classes.Add("settings-workspace");
-                tabControl.Classes.Add("job-setup");
+                tabControl.Classes.AddRange(["settings-workspace", "job-setup"]);
+                // The dialog title already names a single page.
+                tabControl.Classes.Set("single", OptionDialogTabs is { Count: 1 });
             }
-            if (autosaveWorkspace)
+            else
             {
                 btnCloseSettings.IsVisible = true;
                 settingsResetHint.IsVisible = false;
