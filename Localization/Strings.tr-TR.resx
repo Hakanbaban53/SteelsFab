@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Çeyreğe göre nesneler</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>Özellikler ve parçalar</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>Çizim</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>Parçalar</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>Plaka</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>Kontur</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>Açık kontur yok</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>Açık kontur: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>Şekil: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>Bir şekil çizin veya açın. Parçaları ve ölçüleri burada görünür.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Mevcut stok adedi: {0}</value>
   </data>
@@ -5588,10 +5624,13 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>Parça bağla</value>
   </data>
   <data name="Wpf.mainwindow.TopContourCheck" xml:space="preserve">
-    <value>Kontur kontrolü</value>
+    <value>Kontrol</value>
   </data>
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Kontrol</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>Köşe</value>
   </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Kesim ayrıntıları</value>
@@ -5605,11 +5644,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>Girişler</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>Kütüphane</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Döngü</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Yönetim</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>Markalama seçenekleri</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikro bağ</value>
@@ -5620,17 +5665,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>Diğer düzenleme</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>Diğer şekiller</value>
+    <value>Şekiller</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Artık sac</value>
   </data>
   <data name="Wpf.mainwindow.TopStockGroup" xml:space="preserve">
     <value>Sac ve parçalar</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>Metin</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>Budama</value>

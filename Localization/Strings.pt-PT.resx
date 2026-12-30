@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objetos por quadrante</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>Propriedades e peças</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>Desenho</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>Peças</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>Chapa</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>Contorno</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>Posição</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>Verificação</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>Sem contornos abertos</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>Contornos abertos: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>Formas: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>Desenhe ou abra uma forma. As peças e medidas aparecem aqui.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Quantidade disponível: {0}</value>
   </data>
@@ -4317,6 +4353,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Verificação</value>
   </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>Canto</value>
+  </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Detalhes de corte</value>
   </data>
@@ -4329,11 +4368,17 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>Entradas e saídas</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Laços</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Gestão</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>Opções de marcação</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Microligação</value>
@@ -4344,11 +4389,8 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>Outras edições</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>Outras formas</value>
+    <value>Formas</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Sobra de chapa</value>
@@ -5375,6 +5417,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Wpf.mainwindow.Top" xml:space="preserve">
     <value>Topo</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>Texto</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>Aparar</value>

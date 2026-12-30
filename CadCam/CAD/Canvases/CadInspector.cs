@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
@@ -16,57 +17,86 @@ using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.CAD.Canvases
 {
-    /// <summary>The size and place of the one selected shape, changed by typing.</summary>
+    /// <summary>The size and place of the selected shape, or the shared diameter of equal holes, changed by typing.</summary>
     internal sealed class CadInspector : Border
     {
         private enum Field { Width, Height, Radius, Diameter, Length, Angle, X, Y }
 
         private readonly TextBlock title = new() { Classes = { "drawing-input-label" }, FontSize = 14 };
         private readonly WrapPanel fields = new();
+        private readonly List<TextBox> boxes = [];
         private CadCanvas? canvas;
-        private IDrawObject? shape;
+        private List<IDrawObject> shapes = [];
+        private bool docked;
 
         protected override Type StyleKeyOverride => typeof(Border);
 
         public CadInspector()
         {
-            Classes.Add("drawing-input-border");
-            Padding = new Avalonia.Thickness(6);
             IsVisible = false;
-            Child = new StackPanel { Children = { title, fields } };
+            Arrange();
+        }
+
+        /// <summary>Whether the values stand in the side panel, which names the selection itself, instead of over the drawing.</summary>
+        public bool IsDocked
+        {
+            get => docked;
+            set
+            {
+                docked = value;
+                shapes = [];
+                Arrange();
+            }
+        }
+
+        private void Arrange()
+        {
+            Classes.Set("drawing-input-border", !docked);
+            Margin = new Avalonia.Thickness(docked ? 0 : 8);
+            Padding = new Avalonia.Thickness(docked ? 0 : 6);
+            MaxWidth = double.PositiveInfinity;
+            HorizontalAlignment = HorizontalAlignment.Stretch;
+            VerticalAlignment = VerticalAlignment.Top;
+            fields.Children.Clear();
+            boxes.Clear();
+            (fields.Parent as Panel)?.Children.Clear();
+            Child = docked ? null : new StackPanel { Children = { title, fields } };
         }
 
         /// <summary>Follows the selection; a value still being typed is left alone.</summary>
         public void Follow(CadCanvas source)
         {
             canvas = source;
-            IDrawObject? selected = source.CurrentCommand is SelectCommand or NoneCommand && source.DataModel.SelectedCount == 1
-                ? source.DataModel.SelectedObjects.First()
-                : null;
-            (Field Field, double Value)[] values = selected is { CanEditInCad: true } ? Values(selected) : [];
+            bool selecting = source.CurrentCommand is SelectCommand or NoneCommand;
+            // The side panel keeps its place while a command works on the selection, but takes no values then.
+            List<IDrawObject> selected = selecting || docked ? [.. source.DataModel.SelectedObjects] : [];
+            (Field Field, double Value)[] values = selected.Count == 1 && selected[0].CanEditInCad ? Values(selected[0])
+                : EqualDiameter(selected) is { } diameter ? [(Field.Diameter, diameter)] : [];
             if (values.Length == 0)
             {
-                shape = null;
+                shapes = [];
                 IsVisible = false;
                 return;
             }
 
-            if (selected != shape)
+            if (!selected.SequenceEqual(shapes))
             {
-                shape = selected;
+                shapes = selected;
                 // A rounded rectangle is a joined contour, and still reads as a rectangle here.
-                CommonEnums.EShape kind = values.Any(value => value.Field == Field.Radius) ? CommonEnums.EShape.Rectangle : shape!.ObjectType;
+                CommonEnums.EShape kind = values.Any(value => value.Field == Field.Radius) ? CommonEnums.EShape.Rectangle : shapes[0].ObjectType;
                 title.Text = source.GetStatusBarMessage(kind.ToString().ToUpperInvariant());
-                fields.Children.Clear();
-                foreach ((Field field, _) in values)
-                {
-                    fields.Children.Add(Row(shape!, field));
-                }
+                ShowFields([.. values.Select(value => value.Field)]);
             }
 
+            if (shapes.Count > 1)
+            {
+                title.Text = EqualHolesText(shapes.Count, values[0].Value, source.CurrentUICulture);
+            }
+
+            IsEnabled = selecting;
             for (int i = 0; i < values.Length; i++)
             {
-                TextBox box = (TextBox)((StackPanel)fields.Children[i]).Children[1];
+                TextBox box = boxes[i];
                 if (!box.IsFocused || box.Text == (string?)box.Tag)
                 {
                     box.Text = Math.Round(values[i].Value, 3).ToString(source.CurrentUICulture);
@@ -74,6 +104,55 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
             }
             IsVisible = true;
+        }
+
+        /// <summary>The diameter that several selected circles share.</summary>
+        internal static double? EqualDiameter(IReadOnlyList<IDrawObject> selected)
+        {
+            return selected.Count > 1 && selected[0].ShapeParam is CircleParameter first &&
+                selected.All(shape => shape is { CanEditInCad: true, ShapeParam: CircleParameter circle } &&
+                    Math.Abs(circle.Radius - first.Radius) < 0.0005)
+                ? first.Radius * 2
+                : null;
+        }
+
+        internal static string EqualHolesText(int count, double diameter, CultureInfo culture)
+        {
+            return $"{count} × Ø{Math.Round(diameter, 2).ToString(culture)}";
+        }
+
+        private void ShowFields(Field[] shown)
+        {
+            boxes.Clear();
+            fields.Children.Clear();
+            if (!docked)
+            {
+                fields.Children.AddRange(shown.Select(field => Row(shapes, field)));
+                return;
+            }
+
+            StackPanel sections = new();
+            sections.Children.Add(CadSidePanel.Heading("CadPanel.Size"));
+            foreach (Field field in shown.Where(field => field is not (Field.X or Field.Y)))
+            {
+                TextBox box = Box(shapes, field);
+                TextBlock label = Label(field);
+                DockPanel.SetDock(box, Dock.Right);
+                sections.Children.Add(new DockPanel { Children = { box, label } });
+            }
+
+            if (shown.Contains(Field.X))
+            {
+                sections.Children.Add(CadSidePanel.Heading("CadPanel.Position"));
+                foreach (Field field in new[] { Field.X, Field.Y })
+                {
+                    TextBox box = Box(shapes, field);
+                    DockPanel.SetDock(box, Dock.Right);
+                    sections.Children.Add(new DockPanel { Children = { box, Label(field) } });
+                }
+            }
+
+            Child = sections;
         }
 
         private static (Field Field, double Value)[] Values(IDrawObject shape)
@@ -99,34 +178,45 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        private StackPanel Row(IDrawObject owner, Field field)
+        private StackPanel Row(List<IDrawObject> owners, Field field)
+        {
+            TextBlock label = Label(field);
+            label.Width = 66;
+            return new StackPanel { Orientation = Orientation.Horizontal, Children = { label, Box(owners, field) } };
+        }
+
+        private static TextBlock Label(Field field)
+        {
+            return new TextBlock
+            {
+                Classes = { "drawing-input-label" },
+                Text = field is Field.X or Field.Y ? field.ToString() : LocalizedText.Get($"Properties.{field}", CultureInfo.CurrentUICulture)
+            };
+        }
+
+        private TextBox Box(List<IDrawObject> owners, Field field)
         {
             TextBox box = new() { Name = $"inspector{field}", Classes = { "drawing-input-number" } };
             TextInputOptions.SetContentType(box, TextInputContentType.Number);
-            box.AddHandler(NumberStepping.SteppedEvent, (_, _) => Commit(box, owner, field));
-            box.LostFocus += (_, _) => Commit(box, owner, field);
+            box.AddHandler(NumberStepping.SteppedEvent, (_, _) => Commit(box, owners, field));
+            box.LostFocus += (_, _) => Commit(box, owners, field);
             box.KeyDown += (_, e) =>
             {
                 if (e.Key == Key.Enter)
                 {
-                    Commit(box, owner, field);
+                    Commit(box, owners, field);
                     box.SelectAll();
                     e.Handled = true;
                 }
             };
-            TextBlock label = new()
-            {
-                Classes = { "drawing-input-label" },
-                Width = 66,
-                Text = field is Field.X or Field.Y ? field.ToString() : LocalizedText.Get($"Properties.{field}", CultureInfo.CurrentUICulture)
-            };
-            return new StackPanel { Orientation = Orientation.Horizontal, Children = { label, box } };
+            boxes.Add(box);
+            return box;
         }
 
-        private void Commit(TextBox box, IDrawObject owner, Field field)
+        private void Commit(TextBox box, List<IDrawObject> owners, Field field)
         {
             // A box left over from another selection must not write to the new one.
-            if (box.Text == (string?)box.Tag || canvas is not { } source || owner != shape)
+            if (box.Text == (string?)box.Tag || canvas is not { } source || owners != shapes)
             {
                 return;
             }
@@ -139,8 +229,30 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             box.Tag = box.Text;
-            Apply(source, owner, field, value);
+            if (owners.Count > 1)
+            {
+                ApplyDiameter(source, owners, value);
+            }
+            else
+            {
+                Apply(source, owners[0], field, value);
+            }
+
             Follow(source);
+        }
+
+        private static void ApplyDiameter(CadCanvas canvas, List<IDrawObject> circles, double diameter)
+        {
+            List<IShapeParameter> before = [.. circles.Select(circle => circle.ShapeParam)];
+            List<IShapeParameter> after = [.. before.Select(parameter => parameter.CloneParameter())];
+            for (int i = 0; i < circles.Count; i++)
+            {
+                ((CircleParameter)after[i]).Radius = diameter / 2;
+                circles[i].ShapeParam = after[i];
+                circles[i].UpdateInRTree();
+            }
+
+            Record(canvas, circles, before, after);
         }
 
         private static void Apply(CadCanvas canvas, IDrawObject shape, Field field, double value)
@@ -187,9 +299,15 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             shape.ShapeParam = after;
             shape.UpdateInRTree();
+            Record(canvas, [shape], [before], [after]);
+        }
+
+        /// <summary>One undo step for the change.</summary>
+        private static void Record(CadCanvas canvas, List<IDrawObject> changed, List<IShapeParameter> before, List<IShapeParameter> after)
+        {
             canvas.DataModel.UpdateRTree();
             canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit([shape.Id], [before], [after]));
+            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit([.. changed.Select(shape => shape.Id)], before, after));
             canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             canvas.DoInvalidate();
         }

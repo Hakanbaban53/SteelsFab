@@ -94,7 +94,6 @@ namespace SteelsFab.Tests
         [InlineData(true, true)]
         [InlineData(true, false)]
         [InlineData(false, true)]
-        [InlineData(false, false)]
         public Task TouchLayoutsKeepUndoAndRedoInTheStrip(bool cam, bool phone)
         {
             return Run(() =>

@@ -455,6 +455,7 @@ namespace SteelsFab.Desktop.Windows
             cadCanvasDx.ViewportPanned += CadViewportPanned;
             SizeChanged += (_, args) => UpdateBottomPanelLayout(args.NewSize.Width, args.NewSize.Height);
             UpdateBottomPanelLayout(Bounds.Width, Bounds.Height);
+            drawingStatusBar!.SizeChanged += (_, _) => UpdateStatusBarLayout();
             InitializeBottomPanel();
             camCanvas.OnCanvasInvalidated += CamCanvas_OnCanvasInvalidated;
             UpdateSimulationAvailability();
@@ -1835,15 +1836,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void UpdateTopCommandBarVisibility()
         {
-            // A wide CAD window shows the short tool strip; More brings the full panels back beside it.
-            bool rail = commandLayout == CommandLayout.Desktop && ribbonMain!.SelectedTabIndex == 0;
-            bool full = !rail || cadToolRail!.More.IsChecked == true;
-            if (cadToolRail != null)
-            {
-                cadToolRail.IsVisible = rail;
-                sideTools.IsVisible = full;
-            }
-            workspace.TopCommandBar.IsVisible = full && !ribbonMain!.IsMinimized && !IsPipeWorkspaceSelected;
+            workspace.TopCommandBar.IsVisible = !ribbonMain!.IsMinimized && !IsPipeWorkspaceSelected;
         }
 
         private void RibbonMain1_SelectedTabChanged(object? sender, EventArgs e)
@@ -2015,7 +2008,6 @@ namespace SteelsFab.Desktop.Windows
 
         private enum CommandLayout { Desktop, Tablet, Phone }
         private CommandLayout commandLayout;
-        private CadToolRail? cadToolRail;
 
         private void InitializeResponsiveCommands()
         {
@@ -2028,25 +2020,11 @@ namespace SteelsFab.Desktop.Windows
                     sideTools.LeftCamAngleError.IsVisible = false;
                 }
             };
-            cadToolRail = new CadToolRail(
-                sideTools.qabtnSelectShape, sideTools.qabtnMoveShape, sideTools.qabtnDeleteShape, null,
-                topTools.btnRectangle, topTools.btnCircle, topTools.btnLine, topTools.btnArc,
-                topTools.btnStandardShapeLib, topTools.btnText, null,
-                topTools.btnTrim, topTools.btnOffsetShape, null,
-                sideTools.qabtnUndo, sideTools.qabtnRedo, sideTools.qabtnSave)
-            { IsVisible = false };
             sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
             topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
             topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
             _ = sideTools.BottomToolPath.Bind(IsEnabledProperty, topTools.btnAutoToolPah.GetObservable(IsEnabledProperty));
-            cadToolRail.More.Click += (_, _) =>
-            {
-                cadToolRail.More.IsChecked = cadToolRail.More.IsChecked != true;
-                UpdateTopCommandBarVisibility();
-            };
-            // A dock panel, so the side tools still fill the width when the phone puts them at the bottom.
-            DockPanel.SetDock(cadToolRail, Dock.Left);
-            workspace.SideToolsHost.Child = new Avalonia.Controls.DockPanel { Children = { cadToolRail, sideTools } };
+            workspace.SideToolsHost.Child = sideTools;
             sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
 
             void BindCommand(CommandToolButton button, EventHandler<RoutedEventArgs> handler, bool closeMenus = true)
@@ -2152,6 +2130,7 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnText, TextButton_Click);
             BindTopCommand(topTools.btnTextVector, TextVectorButton_Click);
             BindTopCommand(topTools.btnMarking, MarkingButton_Click);
+            BindTopCommand(topTools.btnMarkOptions, QuickAccessMark_Click);
             BindTopCommand(topTools.btnOpenShape, OpenShapeButton_Click);
             BindTopCommand(topTools.btnCheckShape, CheckShapeButton_Click);
             BindTopCommand(topTools.btnPreviousContourIssue, (_, _) => FocusContourIssue(-1));
@@ -5187,7 +5166,9 @@ namespace SteelsFab.Desktop.Windows
             FlowDirection flowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft
                 ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             topTools.FlowDirection = sideTools.FlowDirection = flowDirection;
-            camWorkspacePanel!.FlowDirection = drawingStatusBar!.FlowDirection = flowDirection;
+            camWorkspacePanel!.FlowDirection = drawingStatusBar!.FlowDirection = cadCanvasDx.SidePanel.FlowDirection = flowDirection;
+            cadCanvasDx.SidePanel.RefreshText();
+            drawingSurface.DescribeCadPanel(LocalizedText.Get("CadPanel.Title")!);
             DialogHelper.ApplyThemeResources(workspace);
             DialogHelper.ApplyThemeResources(ribbonMain!);
             DialogHelper.ApplyLocalizedResources(ribbonMain!, "mainwindow");

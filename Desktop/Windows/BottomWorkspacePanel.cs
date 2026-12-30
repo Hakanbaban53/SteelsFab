@@ -285,10 +285,17 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            IsCompactBottomPanel = width < 640;
-            IsNarrowBottomPanel = width < 465;
-            drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
             ApplyCamLayout(height);
+            UpdateStatusBarLayout();
+        }
+
+        /// <summary>The bar follows the room beside the menu and the side panel, not the whole window.</summary>
+        private void UpdateStatusBarLayout()
+        {
+            double width = drawingStatusBar is { Bounds.Width: > 0 } bar ? bar.Bounds.Width : Bounds.Width;
+            IsCompactBottomPanel = width < 640;
+            IsNarrowBottomPanel = width < (commandLayout == CommandLayout.Phone ? 465 : 560);
+            drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
         }
 
         private void ApplyCamLayout(double height)
@@ -301,6 +308,7 @@ namespace SteelsFab.Desktop.Windows
             bool side = commandLayout == CommandLayout.Desktop;
             bool phone = commandLayout == CommandLayout.Phone;
             drawingSurface.PlaceCamTools(camWorkspacePanel, side);
+            drawingSurface.PlaceCadPanel(beside: !phone, side ? 260 : 240);
             camWorkspacePanel.SetLayout(side, phone, drawingSurface.Bounds.Height > 0 ? drawingSurface.Bounds.Height : height);
             if (camOverlay != null)
             {

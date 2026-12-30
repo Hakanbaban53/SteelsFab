@@ -39,6 +39,42 @@
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objekte nach Quadrant</value>
   </data>
+  <data name="CadPanel.Title" xml:space="preserve">
+    <value>Eigenschaften und Teile</value>
+  </data>
+  <data name="CadPanel.Drawing" xml:space="preserve">
+    <value>Zeichnung</value>
+  </data>
+  <data name="CadPanel.Parts" xml:space="preserve">
+    <value>Teile</value>
+  </data>
+  <data name="CadPanel.Plate" xml:space="preserve">
+    <value>Blech</value>
+  </data>
+  <data name="CadPanel.Contour" xml:space="preserve">
+    <value>Kontur</value>
+  </data>
+  <data name="CadPanel.Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="CadPanel.Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="CadPanel.Check" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="CadPanel.AllClosed" xml:space="preserve">
+    <value>Keine offenen Konturen</value>
+  </data>
+  <data name="CadPanel.OpenContours" xml:space="preserve">
+    <value>Offene Konturen: {0}</value>
+  </data>
+  <data name="CadPanel.ShapeCount" xml:space="preserve">
+    <value>Formen: {0}</value>
+  </data>
+  <data name="CadPanel.Empty" xml:space="preserve">
+    <value>Zeichnen oder öffnen Sie eine Form. Teile und Maße erscheinen hier.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Verfügbare Menge: {0}</value>
   </data>
@@ -4562,6 +4598,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.TopControlGroup" xml:space="preserve">
     <value>Prüfung</value>
   </data>
+  <data name="Wpf.mainwindow.TopCorner" xml:space="preserve">
+    <value>Ecke</value>
+  </data>
   <data name="Wpf.mainwindow.TopCutDetails" xml:space="preserve">
     <value>Schnittdetails</value>
   </data>
@@ -4574,11 +4613,17 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.TopLeads" xml:space="preserve">
     <value>An- und Ausfahrwege</value>
   </data>
+  <data name="Wpf.mainwindow.TopLibrary" xml:space="preserve">
+    <value>Bibliothek</value>
+  </data>
   <data name="Wpf.mainwindow.TopLoops" xml:space="preserve">
     <value>Schleifen</value>
   </data>
   <data name="Wpf.mainwindow.TopManagement" xml:space="preserve">
     <value>Verwaltung</value>
+  </data>
+  <data name="Wpf.mainwindow.TopMarkOptions" xml:space="preserve">
+    <value>Markieroptionen</value>
   </data>
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikrosteg</value>
@@ -4589,11 +4634,8 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-Code</value>
   </data>
-  <data name="Wpf.mainwindow.TopOtherEdit" xml:space="preserve">
-    <value>Weitere Bearbeitungen</value>
-  </data>
   <data name="Wpf.mainwindow.TopOtherShapes" xml:space="preserve">
-    <value>Weitere Formen</value>
+    <value>Formen</value>
   </data>
   <data name="Wpf.mainwindow.TopRemnant" xml:space="preserve">
     <value>Restblech</value>
@@ -5620,6 +5662,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.mainwindow.Top" xml:space="preserve">
     <value>Top</value>
+  </data>
+  <data name="Wpf.mainwindow.TopText" xml:space="preserve">
+    <value>Text</value>
   </data>
   <data name="Wpf.mainwindow.Trim" xml:space="preserve">
     <value>Stutzen</value>
