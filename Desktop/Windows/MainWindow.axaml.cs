@@ -110,7 +110,6 @@ namespace SteelsFab.Desktop.Windows
 
         private AddPart? otherAddPart;
 
-        private bool canEditToolPath = true;
 
         private NestingTaskContext? nestingTaskContext;
 
@@ -1046,31 +1045,11 @@ namespace SteelsFab.Desktop.Windows
 
         private void AttachCadCanvasCallbacks()
         {
-            if (cadCanvas.SetDrawingInputControl == null)
-            {
-                CadCanvas wPFCadCanvas = cadCanvas;
-                wPFCadCanvas.SetDrawingInputControl = (CommonCanvas.DelegateSetDrawingInputControl)Delegate.Combine(wPFCadCanvas.SetDrawingInputControl, new CommonCanvas.DelegateSetDrawingInputControl(ShowShapeInputControl));
-            }
-            if (cadCanvas.SetOtherInputControl == null)
-            {
-                CadCanvas otherCadCanvas = cadCanvas;
-                otherCadCanvas.SetOtherInputControl = (CommonCanvas.DelegateSetOtherInputControl)Delegate.Combine(otherCadCanvas.SetOtherInputControl, new CommonCanvas.DelegateSetOtherInputControl(ShowOtherInputControl));
-            }
-            if (cadCanvas.GetDrawingInputControl == null)
-            {
-                CadCanvas secondCadCanvas = cadCanvas;
-                secondCadCanvas.GetDrawingInputControl = (CommonCanvas.DelegateGetDrawingInputControl)Delegate.Combine(secondCadCanvas.GetDrawingInputControl, new CommonCanvas.DelegateGetDrawingInputControl(ActiveInputControl));
-            }
-            if (cadCanvas.ShowDrawingInputControl == null)
-            {
-                CadCanvas thirdCadCanvas = cadCanvas;
-                thirdCadCanvas.ShowDrawingInputControl = (CommonCanvas.DelegateShowDrawingInputControl)Delegate.Combine(thirdCadCanvas.ShowDrawingInputControl, new CommonCanvas.DelegateShowDrawingInputControl(ShowInputControl));
-            }
-            if (cadCanvas.HideDrawingInputControl == null)
-            {
-                CadCanvas fourthCadCanvas = cadCanvas;
-                fourthCadCanvas.HideDrawingInputControl = (CommonCanvas.DelegateHideDrawingInputControl)Delegate.Combine(fourthCadCanvas.HideDrawingInputControl, new CommonCanvas.DelegateHideDrawingInputControl(HideInputControl));
-            }
+            cadCanvas.SetDrawingInputControl ??= ShowShapeInputControl;
+            cadCanvas.SetOtherInputControl ??= ShowOtherInputControl;
+            cadCanvas.GetDrawingInputControl ??= ActiveInputControl;
+            cadCanvas.ShowDrawingInputControl ??= ShowInputControl;
+            cadCanvas.HideDrawingInputControl ??= HideInputControl;
         }
 
         private static double RulerSize(CommonEnums.RulerStyle rulerStyle)
@@ -2084,8 +2063,6 @@ namespace SteelsFab.Desktop.Windows
             BindCommand(sideTools.btnAutonestRemaningShape, AutonestRemaningShapeButton_Click);
             BindCommand(sideTools.qabtnMakeGroup, QuickAccessMakeGroup_Click);
             BindCommand(sideTools.btnMoveOrigin, MoveOriginButton_Click);
-            BindCommand(sideTools.btnSaveSheetStock, SaveSheetStockButton_Click);
-            BindCommand(sideTools.btnOpenSheetStock, OpenSheetStockButton_Click);
             BindCommand(sideTools.btnCutEdge, CutEdgeButton_Click);
             BindCommand(sideTools.btnNotCutEdge, NotCutEdgeButton_Click);
             BindCommand(sideTools.qabtnChangeCuttingDirection, QuickAccessChangeCuttingDirection_Click);
@@ -2277,7 +2254,7 @@ namespace SteelsFab.Desktop.Windows
                     {
                         CurrentCanvas = camCanvas
                     };
-                    manualNestingCommand.OnManualNestingPartAdded = (EventHandler)Delegate.Combine(manualNestingCommand.OnManualNestingPartAdded, new EventHandler(ManualNestingPartPlaced));
+                    manualNestingCommand.OnManualNestingPartAdded += ManualNestingPartPlaced;
                     RunCommand(manualNestingCommand);
                 }
             }
@@ -2285,13 +2262,9 @@ namespace SteelsFab.Desktop.Windows
 
         private void NestGroupedPartManually(GroupedPartInfo otherGroupedPartInfo, CamCanvas camCanvas, List<CAMShapeTool>? camShapes = null)
         {
-            bool flag = false;
-            if (!PartPanelHelper.IsValidGroupPartForNesting(otherGroupedPartInfo, ref flag))
+            if (!PartPanelHelper.HasPiecesFor(otherGroupedPartInfo.RequireParentParts(), out bool excluded))
             {
-                _ = flag
-                    ? DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error)
-                    : DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CancelActiveCommand();
+                RejectPlacement(excluded);
                 return;
             }
             camCanvas.DataModel.DeselectedAllShapes();
@@ -2350,122 +2323,58 @@ namespace SteelsFab.Desktop.Windows
             _ = camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. otherCamShapes.Cast<IDrawObject>()], ref unitPoint, CommonEnums.ECommandType.GroupObjects, otherGroupedPartInfo);
         }
 
-        private void NestConnectedPartManually(ConnectedPartInfo otherConnectedPartInfo, CamCanvas camCanvas, CAMShapeTool? camShape = null)
+        /// <summary>Hangs a connected or common cut part on the pointer, and again after each one that is put down.</summary>
+        private void NestJoinedPartManually(CommonCutPartInfo part, CamCanvas camCanvas, CAMShapeTool? lastPlaced = null)
         {
-            bool flag = false;
-            if (!PartPanelHelper.IsValidConnectedPartForNesting(otherConnectedPartInfo, ref flag))
+            if (!PartPanelHelper.HasPiecesFor(part.RequireParentParts(), out bool excluded))
             {
-                _ = flag
-                    ? DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error)
-                    : DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CancelActiveCommand();
+                RejectPlacement(excluded);
                 return;
             }
+
             camCanvas.DataModel.DeselectedAllShapes();
-            CAMShapeTool? cAMShapeTool = null;
-            if (camShape == null)
-            {
-                List<IDrawObject> list = new CCAImportExport().Open(otherConnectedPartInfo.Data!.ToString());
-                cAMShapeTool = (list[0].Clone() as CAMShapeTool)!;
-            }
-            else
-            {
-                cAMShapeTool = (camShape.Clone() as CAMShapeTool)!;
-            }
-            if (cAMShapeTool == null)
+            IDrawObject source = lastPlaced ?? new CCAImportExport().Open(part.Data!.ToString())[0];
+            if (source.Clone() is not CAMShapeTool shape)
             {
                 return;
             }
+
             Configuration configuration = Configuration.GetConfiguration();
-            RectangleF boundingBox = cAMShapeTool.BoundingBox;
-            cAMShapeTool.UpdateMeasurementsAndLocation();
-            cAMShapeTool.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), boundingBox);
-            cAMShapeTool.Move(cAMShapeTool.DistanceOffset);
-            cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
-            cAMShapeTool.UpdateMeasurementsAndLocation();
-            cAMShapeTool.IsSelected = true;
-            camCanvas.DataModel.AddObjectToSelectedList(cAMShapeTool);
+            RectangleF boundingBox = shape.BoundingBox;
+            shape.UpdateMeasurementsAndLocation();
+            shape.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), boundingBox);
+            shape.Move(shape.DistanceOffset);
+            shape.DistanceOffset = new UnitPoint(0.0, 0.0);
+            shape.UpdateMeasurementsAndLocation();
+            shape.IsSelected = true;
+            camCanvas.DataModel.AddObjectToSelectedList(shape);
             MoveCommand moveCommand = new(CommonEnums.ECommandType.ConnectObjects);
-            moveCommand.OnConnectedShapeFittingCompleted += (sender, e) =>
+            moveCommand.OnConnectedShapeFittingCompleted += (sender, _) =>
             {
-                if (sender != null)
+                if (sender is not List<CAMShapeTool> placed)
                 {
-                    if (camCanvas.MCommandHelper.LastPartInfo is ConnectedPartInfo connectedPartInfo)
-                    {
-                        connectedPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
-                        ManualNesting.ClearAll();
-                        CAMShapeTool camShapeTool = (sender as List<CAMShapeTool>)![0];
-                        camShapeTool.UpdateMeasurementsAndLocation();
-                        NestConnectedPartManually(connectedPartInfo, camCanvas, camShapeTool);
-                    }
-                    else
-                    {
-                        ManualNesting.ClearAll();
-                    }
+                    return;
+                }
+
+                CommonCutPartInfo? next = camCanvas.MCommandHelper.LastPartInfo as CommonCutPartInfo;
+                next?.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
+                ManualNesting.ClearAll();
+                if (next != null)
+                {
+                    placed[0].UpdateMeasurementsAndLocation();
+                    NestJoinedPartManually(next, camCanvas, placed[0]);
                 }
             };
             RunCommand(moveCommand);
             UnitPoint unitPoint = new(configuration.SheetLeftMargin, configuration.SheetBottomMargin);
-            _ = camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint, CommonEnums.ECommandType.ConnectObjects, otherConnectedPartInfo);
+            _ = camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([shape], ref unitPoint, CommonEnums.ECommandType.ConnectObjects, part);
         }
 
-        private void NestCommonCutPartManually(CommonCutPartInfo otherCommonCutPartInfo, CamCanvas camCanvas, CAMShapeTool? camShape = null)
+        private void RejectPlacement(bool excluded)
         {
-            bool flag = false;
-            if (!PartPanelHelper.IsValidCommonCutPartForNesting(otherCommonCutPartInfo, ref flag))
-            {
-                _ = flag
-                    ? DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("PART_IS_EXCLUDED"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error)
-                    : DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage("INSUFFICIENT_GROUPING_PARTS"), CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CancelActiveCommand();
-                return;
-            }
-            camCanvas.DataModel.DeselectedAllShapes();
-            CAMShapeTool? cAMShapeTool = null;
-            if (camShape == null)
-            {
-                List<IDrawObject> list = new CCAImportExport().Open(otherCommonCutPartInfo.Data!.ToString());
-                cAMShapeTool = (list[0].Clone() as CAMShapeTool)!;
-            }
-            else
-            {
-                cAMShapeTool = (camShape.Clone() as CAMShapeTool)!;
-            }
-            if (cAMShapeTool == null)
-            {
-                return;
-            }
-            Configuration configuration = Configuration.GetConfiguration();
-            RectangleF boundingBox = cAMShapeTool.BoundingBox;
-            cAMShapeTool.UpdateMeasurementsAndLocation();
-            cAMShapeTool.MoveShape(new PointF(configuration.SheetLeftMargin, configuration.SheetBottomMargin), boundingBox);
-            cAMShapeTool.Move(cAMShapeTool.DistanceOffset);
-            cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
-            cAMShapeTool.UpdateMeasurementsAndLocation();
-            cAMShapeTool.IsSelected = true;
-            camCanvas.DataModel.AddObjectToSelectedList(cAMShapeTool);
-            MoveCommand moveCommand = new(CommonEnums.ECommandType.ConnectObjects);
-            moveCommand.OnConnectedShapeFittingCompleted += (sender, e) =>
-            {
-                if (sender != null)
-                {
-                    if (camCanvas.MCommandHelper.LastPartInfo is CommonCutPartInfo commonCutPartInfo)
-                    {
-                        commonCutPartInfo.UpdateNestedPartQuantity(1, camCanvas.CurrentSheetReplicateCount);
-                        ManualNesting.ClearAll();
-                        CAMShapeTool camShapeTool = (sender as List<CAMShapeTool>)![0];
-                        camShapeTool.UpdateMeasurementsAndLocation();
-                        NestCommonCutPartManually(commonCutPartInfo, camCanvas, camShapeTool);
-                    }
-                    else
-                    {
-                        ManualNesting.ClearAll();
-                    }
-                }
-            };
-            RunCommand(moveCommand);
-            UnitPoint unitPoint = new(configuration.SheetLeftMargin, configuration.SheetBottomMargin);
-            _ = camCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([cAMShapeTool], ref unitPoint, CommonEnums.ECommandType.ConnectObjects, otherCommonCutPartInfo);
+            _ = DialogHelper.ShowMessage(null, CommonFunction.GetUIMessage(excluded ? "PART_IS_EXCLUDED" : "INSUFFICIENT_GROUPING_PARTS"),
+                CommonFunction.GetUIMessage("INVALID_GROUP_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+            CancelActiveCommand();
         }
 
         private void StartManualNesting(IPartInfo partInfo, bool flag = false)
@@ -2475,22 +2384,22 @@ namespace SteelsFab.Desktop.Windows
                 ManualNesting.ClearAll();
                 ManualNesting.SetSheetRectange(camCanvas);
             }
-            if (partInfo is SinglePartInfo)
+
+            switch (partInfo)
             {
-                NestSinglePartManually(partInfo, camCanvas);
+                case SinglePartInfo:
+                    NestSinglePartManually(partInfo, camCanvas);
+                    break;
+                case GroupedPartInfo group:
+                    NestGroupedPartManually(group, camCanvas);
+                    break;
+                case CommonCutPartInfo joined:
+                    NestJoinedPartManually(joined, camCanvas);
+                    break;
+                default:
+                    break;
             }
-            else if (partInfo is GroupedPartInfo)
-            {
-                NestGroupedPartManually((partInfo as GroupedPartInfo)!, camCanvas);
-            }
-            else if (partInfo is ConnectedPartInfo)
-            {
-                NestConnectedPartManually((partInfo as ConnectedPartInfo)!, camCanvas);
-            }
-            else if (partInfo is CommonCutPartInfo)
-            {
-                NestCommonCutPartManually((partInfo as CommonCutPartInfo)!, camCanvas);
-            }
+
             camCanvas.DoInvalidate();
         }
 
@@ -2944,7 +2853,6 @@ namespace SteelsFab.Desktop.Windows
 
         private void ShowNestedSheets(AddPart addPart, TimeSpan timeSpan, bool outOfSheet = false)
         {
-            canEditToolPath = false;
             UpdateToolPathButtons(isEnabled: true);
             CancelActiveCommand();
             camCanvas.EnableMouseMove();
@@ -3130,7 +3038,6 @@ namespace SteelsFab.Desktop.Windows
 
         private void ShowRemainingNestedSheets(Dictionary<SinglePartInfo, int> lookup, NestingTaskContext.NestingCompletedEventArgument nestingCompletedEventArgument)
         {
-            canEditToolPath = false;
             UpdateToolPathButtons(isEnabled: true);
             CancelActiveCommand();
             camCanvas.EnableMouseMove();
@@ -3698,7 +3605,6 @@ namespace SteelsFab.Desktop.Windows
             if (SheetHelper.LoadSheetToCanvas(ucSheetInfo.Name, camCanvas))
             {
                 ManualNesting.SetSheetRectange(camCanvas);
-                canEditToolPath = false;
                 UpdateToolPathButtons(isEnabled: true);
                 camCanvas.DoInvalidate();
                 ucSheetInfo.SetDynamicSheetImage();
@@ -3843,7 +3749,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 RunCommand(new AutoToolPathCommand(selectedSheetOperationMode));
                 CurrentCommand.Execute();
-                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -3855,7 +3760,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManualCuttingOrder
             }, CommonEnums.EShape.LeadInLeadOut);
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
@@ -3866,7 +3770,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.ManuallyAutotoolpathForPart
             }, CommonEnums.EShape.LeadInLeadOut);
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
         }
@@ -3874,7 +3777,6 @@ namespace SteelsFab.Desktop.Windows
         private void ManualCommonCutPartCutOrerButton_Click(object? sender, RoutedEventArgs e)
         {
             RunDrawingCommand(new ManualCommonCutCuttingOrderCommand(), CommonEnums.EShape.LeadInLeadOut);
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3882,7 +3784,6 @@ namespace SteelsFab.Desktop.Windows
         {
             RunCommand(new AutoCommonCutPartCuttingCommand());
             CurrentCommand.Execute();
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3903,7 +3804,6 @@ namespace SteelsFab.Desktop.Windows
         {
             RunCommand(new ManualLoopCommand());
             CurrentCommand.Execute();
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3912,7 +3812,6 @@ namespace SteelsFab.Desktop.Windows
             camCanvas.ClearStatusBarMessage();
             RunCommand(new AutoLoopCommand());
             CurrentCommand.Execute();
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -3938,7 +3837,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 RunCommand(new ClearToolPathCommand(selectedSheetOperationMode));
                 CurrentCommand.Execute();
-                canEditToolPath = false;
                 UpdateToolPathButtons(isEnabled: true);
                 LeadHelper.InitializeLeadValidationParameters(camCanvas);
             }
@@ -3962,7 +3860,6 @@ namespace SteelsFab.Desktop.Windows
                     : CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut;
                 RunCommand(new CuttingPathStrategyCommand(markingOrder));
                 CurrentCommand.Execute();
-                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -4204,7 +4101,6 @@ namespace SteelsFab.Desktop.Windows
 
         private void EnableToolPathTools()
         {
-            canEditToolPath = true;
             UpdateToolPathButtons(isEnabled: true);
         }
 
@@ -4415,7 +4311,6 @@ namespace SteelsFab.Desktop.Windows
                 camCanvas.ClearStatusBarMessage();
                 RunCommand(new RemnantCommand(CommandEnums.CommandType.RemnantAuto));
                 CurrentCommand.Execute();
-                canEditToolPath = true;
                 UpdateToolPathButtons(isEnabled: true);
                 CancelActiveCommand();
             }
@@ -4755,10 +4650,6 @@ namespace SteelsFab.Desktop.Windows
             if (openFileCommand.CurrentCanvas is CamCanvas)
             {
                 FitCanvasToWindow();
-                if (((CamCanvas)openFileCommand.CurrentCanvas).ToolPath.Count > 0)
-                {
-                    canEditToolPath = true;
-                }
                 UpdateToolPathButtons(isEnabled: true);
             }
         }
@@ -4768,7 +4659,6 @@ namespace SteelsFab.Desktop.Windows
             string? fileName = e.FileName;
             bool isNewSheet = e.IsNewSheet || SelectedPanel == null;
             bool isAllowAddPartsToPanel = e.IsAllowAddPartsToPanel;
-            canEditToolPath = true;
             UpdateSimulationAvailability();
             fileName = isNewSheet ? SheetHelper.GetFileName() : SelectedPanel!.Name;
             camCanvas.CurrentSheetName = fileName;
@@ -5218,66 +5108,27 @@ namespace SteelsFab.Desktop.Windows
         private void UpdateToolPathButtons(bool isEnabled)
         {
             UpdateSimulationAvailability();
-            if (canEditToolPath)
-            {
-                topTools.btnAutoToolPah.IsEnabled = true;
-                topTools.btnRepeatOnIdenicalParts.IsEnabled = true;
-                topTools.btnMoveLead.IsEnabled = true;
-                topTools.btnDeleteLead.IsEnabled = true;
-            }
-            else
-            {
-                topTools.btnAutoToolPah.IsEnabled = false;
-                topTools.btnRepeatOnIdenicalParts.IsEnabled = false;
-                topTools.btnMoveLead.IsEnabled = false;
-                topTools.btnDeleteLead.IsEnabled = false;
-            }
             sideTools.btnAutonestRemaningShape.IsEnabled = isEnabled;
-            topTools.btnAutoToolPah.IsEnabled = isEnabled;
-            topTools.btnManualCutOrer.IsEnabled = isEnabled;
-            topTools.btnManualPartCutOrer.IsEnabled = isEnabled;
-            topTools.btnCleanToolPath.IsEnabled = isEnabled;
-            topTools.btnMoveLead.IsEnabled = isEnabled;
-            topTools.btnDeleteLead.IsEnabled = isEnabled;
-            topTools.btnRepeatOnIdenicalParts.IsEnabled = isEnabled;
-            topTools.btnModifyLead.IsEnabled = isEnabled;
-            topTools.btnConvertLead.IsEnabled = isEnabled;
-            topTools.btnAutoRemnant.IsEnabled = isEnabled;
-            topTools.btnManualRemnant.IsEnabled = isEnabled;
-            topTools.btnDeleteRemnant.IsEnabled = isEnabled;
-            topTools.btnDeleteRemnantAll.IsEnabled = isEnabled;
-            topTools.btnSaveRemnant.IsEnabled = isEnabled;
-            topTools.btnManualCutOrer.IsEnabled = isEnabled;
-            topTools.btnManualPartCutOrer.IsEnabled = isEnabled;
-            topTools.btnConnectPartsAutomatically.IsEnabled = isEnabled;
-            topTools.btnConnectPartsManually.IsEnabled = isEnabled;
-            topTools.btnDeleteConnectedParts.IsEnabled = isEnabled;
-            topTools.btnDeleteConnectedPartsAll.IsEnabled = isEnabled;
-            topTools.btnCommonCut.IsEnabled = isEnabled;
-            topTools.btnAutoCommonCut.IsEnabled = isEnabled;
-            topTools.btnAutoCommonCutPartCutOrer.IsEnabled = isEnabled;
-            topTools.btnAutoLoop.IsEnabled = isEnabled;
-            topTools.btnManualLoop.IsEnabled = isEnabled;
-            topTools.btnDeleteLoop.IsEnabled = isEnabled;
-            topTools.btnDeleteLoops.IsEnabled = isEnabled;
-            topTools.btnMicroJoint.IsEnabled = isEnabled;
-            topTools.btnDeleteMicroJoint.IsEnabled = isEnabled;
-            topTools.btnDeleteMicroJointAll.IsEnabled = isEnabled;
-            topTools.btnCommonCutBySelection.IsEnabled = isEnabled;
-            topTools.btnCommonCutExplode.IsEnabled = isEnabled;
-            topTools.btnCommonCutByPattern.IsEnabled = isEnabled;
-            topTools.btnCommonCutByPatternPathRemove.IsEnabled = isEnabled;
-            topTools.btnCommonCutByPatternRemove.IsEnabled = isEnabled;
-            topTools.btnCommonCutBySelectionToolPath.IsEnabled = isEnabled;
-            topTools.btnRectangularCommonCut.IsEnabled = isEnabled;
-            topTools.btnBevel.IsEnabled = isEnabled;
-            topTools.btnBevelDelete.IsEnabled = isEnabled;
-            topTools.btnSelectBevelEdge.IsEnabled = isEnabled;
-            topTools.btnLastCutEdge.IsEnabled = isEnabled;
-            topTools.btnBevelPiercing.IsEnabled = isEnabled;
-            topTools.btnManualCutOnlyBevelEdge.IsEnabled = isEnabled;
-            topTools.btnModifyLoop.IsEnabled = isEnabled;
-            topTools.btnToolPathCuttingStrategy.IsEnabled = isEnabled;
+            foreach (CommandToolButton tool in new[]
+            {
+                topTools.btnAutoToolPah, topTools.btnManualCutOrer, topTools.btnManualPartCutOrer, topTools.btnCleanToolPath,
+                topTools.btnMoveLead, topTools.btnDeleteLead, topTools.btnRepeatOnIdenicalParts, topTools.btnModifyLead,
+                topTools.btnConvertLead, topTools.btnAutoRemnant, topTools.btnManualRemnant, topTools.btnDeleteRemnant,
+                topTools.btnDeleteRemnantAll, topTools.btnSaveRemnant, topTools.btnConnectPartsAutomatically,
+                topTools.btnConnectPartsManually, topTools.btnDeleteConnectedParts, topTools.btnDeleteConnectedPartsAll,
+                topTools.btnCommonCut, topTools.btnAutoCommonCut, topTools.btnAutoCommonCutPartCutOrer, topTools.btnAutoLoop,
+                topTools.btnManualLoop, topTools.btnDeleteLoop, topTools.btnDeleteLoops, topTools.btnMicroJoint,
+                topTools.btnDeleteMicroJoint, topTools.btnDeleteMicroJointAll, topTools.btnCommonCutBySelection,
+                topTools.btnCommonCutExplode, topTools.btnCommonCutByPattern, topTools.btnCommonCutByPatternPathRemove,
+                topTools.btnCommonCutByPatternRemove, topTools.btnCommonCutBySelectionToolPath,
+                topTools.btnRectangularCommonCut, topTools.btnBevel, topTools.btnBevelDelete, topTools.btnSelectBevelEdge,
+                topTools.btnLastCutEdge, topTools.btnBevelPiercing, topTools.btnManualCutOnlyBevelEdge, topTools.btnModifyLoop,
+                topTools.btnToolPathCuttingStrategy, topTools.btnDeleteTextMark
+            })
+            {
+                tool.IsEnabled = isEnabled;
+            }
+
             if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME"), StringComparison.Ordinal))
             {
                 string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
@@ -5287,7 +5138,6 @@ namespace SteelsFab.Desktop.Windows
                     topTools.btnMakeGroup.IsEnabled = false;
                 }
             }
-            topTools.btnDeleteTextMark.IsEnabled = isEnabled;
         }
 
         private void ThemeMenu_Click(string mode)
@@ -5604,10 +5454,6 @@ namespace SteelsFab.Desktop.Windows
             CurrentCommand.Execute();
         }
 
-        private void SaveSheetStockButton_Click(object? sender, RoutedEventArgs e)
-        {
-        }
-
         private bool SaveCamNesting(string name, bool showSuccess)
         {
             if (!SaveSheetStock(camCanvas, name))
@@ -5740,10 +5586,6 @@ namespace SteelsFab.Desktop.Windows
                     File.Delete(nestPath);
                 }
             }
-        }
-
-        private void OpenSheetStockButton_Click(object? sender, RoutedEventArgs e)
-        {
         }
 
         private async void OpenNestingFiles(object? sender, OpenFileCommand.OpenNestingEventArgs e)
@@ -6726,7 +6568,6 @@ namespace SteelsFab.Desktop.Windows
             RunCommand(new ManualBevelEdgeCutCommand());
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             camCanvas.CurrentCommand.Execute();
-            canEditToolPath = true;
         }
 
         private void CutEdgeButton_Click(object? sender, RoutedEventArgs e)

@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.Desktop.Windows;
 using Xunit;
 
@@ -173,6 +174,21 @@ namespace SteelsFab.Tests
                 Assert.True(tools.IsVisible);
                 return Task.CompletedTask;
             });
+        }
+
+        [Fact]
+        public void JoinedPartsNeedEnoughPiecesOfEveryPart()
+        {
+            SinglePartInfo plate = new() { TotalParts = 3 };
+            SinglePartInfo ring = new() { TotalParts = 1 };
+            Assert.True(PartPanelHelper.HasPiecesFor([new(plate, 3), new(ring, 1)], out bool excluded));
+            Assert.False(excluded);
+            Assert.False(PartPanelHelper.HasPiecesFor([new(plate, 3), new(ring, 2)], out excluded));
+            Assert.False(excluded);
+
+            ring.Exclude = true;
+            Assert.False(PartPanelHelper.HasPiecesFor([new(plate, 3), new(ring, 1)], out excluded));
+            Assert.True(excluded);
         }
     }
 }
