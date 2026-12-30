@@ -366,7 +366,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 // Drawings saved with four or five decimals leave a gap that passes as connected but gives the arc two radii.
                 if (preview && !GCodeProgram.IsArc(PointHelper.Distance(cursor, center) * millimetres,
-                    PointHelper.Distance(end, center) * millimetres, ajan: false))
+                    PointHelper.Distance(end, center) * millimetres, ajan: false, millimetres))
                 {
                     Linear(start, "");
                 }
