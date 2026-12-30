@@ -12,6 +12,10 @@ namespace SteelsFab.Desktop.Windows
     /// <summary>The controls floating over the CAM canvas: sheet switcher, job chips, view modes and selection actions.</summary>
     internal partial class CamCanvasOverlay : UserControl
     {
+        private CamSelection? selection;
+        private string? step;
+        private bool commandCanCancel;
+
         public CamCanvasOverlay()
         {
             InitializeComponent();
@@ -61,11 +65,15 @@ namespace SteelsFab.Desktop.Windows
         internal Control DetachChips(bool toDrawer)
         {
             ChipsHost.Content = toDrawer ? null : Chips;
+            ChipsFrame.IsVisible = !toDrawer;
+            Chips.Classes.Set("joined", !toDrawer);
+            Chips.ItemSpacing = Chips.LineSpacing = toDrawer ? 6 : 0;
             return Chips;
         }
 
         internal void SetLayout(bool sidePanel)
         {
+            Root.Classes.Set("side", sidePanel);
             ViewTools.IsVisible = sidePanel;
             TouchTools.IsVisible = !sidePanel;
         }
@@ -77,7 +85,7 @@ namespace SteelsFab.Desktop.Windows
             SheetSize.Text = size;
             // With one sheet there is nowhere to step, so only its name and size show.
             PreviousSheet.IsVisible = NextSheet.IsVisible = count > 1;
-            SheetSwitcher.Padding = new Avalonia.Thickness(count > 1 ? 2 : 12, 2);
+            SheetSwitcher.Padding = new Avalonia.Thickness(count > 1 ? 2 : 8, 2);
             PreviousSheet.IsEnabled = index > 0;
             NextSheet.IsEnabled = index >= 0 && index < count - 1;
         }
@@ -109,38 +117,43 @@ namespace SteelsFab.Desktop.Windows
             RapidToggle.IsChecked = RapidPill.IsChecked = rapidMoves;
         }
 
-        // The hint shows only while a command runs: the idle ones speak of keys and mouse buttons.
+        /// <param name="repeatLabel">What the repeat button repeats, or null without one.</param>
+        /// <param name="canCancel">Whether a command runs that can be cancelled.</param>
+        /// <param name="hint">The running command's next step, or null when there is nothing to tell.</param>
         internal void ShowCommands(string? repeatLabel, bool canCancel, string? hint)
         {
-            Hint.Text = hint;
-            HintFrame.IsVisible = canCancel && !string.IsNullOrEmpty(hint);
+            commandCanCancel = canCancel;
+            step = canCancel && !string.IsNullOrEmpty(hint) ? hint : null;
             RepeatButton.IsVisible = repeatLabel != null;
             ToolTip.SetTip(RepeatButton, repeatLabel);
             Avalonia.Automation.AutomationProperties.SetName(RepeatButton, repeatLabel);
-            CancelButton.IsVisible = canCancel;
+            ShowTask();
         }
 
-        internal void ShowSelection(CamSelection? selection)
+        internal void ShowSelection(CamSelection? selected)
         {
-            SelectionBar.IsVisible = SelectionNoteFrame.IsVisible = selection != null;
-            if (selection is not { } selected)
-            {
-                return;
-            }
+            selection = selected;
+            CopyButton.IsEnabled = selected?.CanCopy == true;
+            ShowTask();
+        }
 
-            CopyButton.IsEnabled = selected.CanCopy;
+        // The step of a running command comes before the selection: its actions would only start another command.
+        private void ShowTask()
+        {
+            bool choosing = step == null && selection != null;
+            TaskCard.IsVisible = step != null || selection != null || commandCanCancel;
+            SelectionBar.IsVisible = choosing;
+            // The view modes help while drawing or moving; beside the actions they would only cover the sheet.
+            ModePill.IsVisible = !choosing;
+            TaskText.Text = step ?? (selection is { } selected ? Describe(selected) : null);
+            TaskDetail.Text = choosing && selection is { CanCopy: false } ? LocalizedText.GetRequired("Cam.NoCopiesLeft") : null;
+            TaskDetail.IsVisible = TaskDetail.Text != null;
+        }
+
+        private static string Describe(CamSelection selected)
+        {
             string note = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Cam.SelectionCount"), selected.Count);
-            if (!string.IsNullOrEmpty(selected.Name))
-            {
-                note += " · " + selected.Name;
-            }
-
-            if (!selected.CanCopy)
-            {
-                note += " · " + LocalizedText.GetRequired("Cam.NoCopiesLeft");
-            }
-
-            SelectionNote.Text = note;
+            return string.IsNullOrEmpty(selected.Name) ? note : note + " · " + selected.Name;
         }
     }
 }

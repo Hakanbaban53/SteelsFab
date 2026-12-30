@@ -90,6 +90,13 @@ namespace SteelsFab.CadCam.Shared.Commands
         /// <summary>A CAD drag: releasing the pointer places the shapes and goes back to selection.</summary>
         public bool CommitsOnRelease { get; init; }
 
+        /// <summary>Selecting parts in CAM readies their move, so a drag can follow at once; nobody asked for it yet.</summary>
+        public bool ReadiedBySelection { get; init; }
+
+        /// <summary>Whether the readied move still waits for a first press.</summary>
+        internal bool IsOnlyReadied => ReadiedBySelection && CurrentCommandStatusExtended is not
+            (CommandEnums.CommandStatusExtended.Step2 or CommandEnums.CommandStatusExtended.Step3);
+
         public CrossSheetCommands? CrossSheetCommandHelper { get; set; }
 
         private bool MCanShowMoveCursor { get; set; }

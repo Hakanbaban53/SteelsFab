@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     else
                     {
-                        CurrentCanvas.SetCommand(new MoveCommand(CommonEnums.ECommandType.Move));
+                        CurrentCanvas.SetCommand(new MoveCommand(CommonEnums.ECommandType.Move) { ReadiedBySelection = true });
                     }
                 }
                 CurrentCanvas.SelectionRectangle = null;
