@@ -66,6 +66,12 @@ namespace SteelsFab.Desktop.Windows
         {
             InitializeComponent();
             workspace.ConnectInput(this);
+            if (OperatingSystem.IsLinux())
+            {
+                // Avalonia draws the shadow inside the window here, so the area around the frame has to stay clear. Without a compositor the fallback brush fills it.
+                TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
+            }
+            UpdateTitleBar();
             Closing += workspace.ConfirmClosing;
             Closed += (_, _) => workspace.Dispose();
         }
@@ -81,6 +87,25 @@ namespace SteelsFab.Desktop.Windows
         }
 
         internal Task InitialDrawingOpened => workspace.InitialDrawingOpened;
+
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            base.OnPropertyChanged(change);
+            if (workspace != null && (change.Property == WindowDecorationMarginProperty || change.Property == OffScreenMarginProperty
+                || change.Property == IsExtendedIntoWindowDecorationsProperty || change.Property == WindowStateProperty))
+            {
+                UpdateTitleBar();
+            }
+        }
+
+        private void UpdateTitleBar()
+        {
+            bool titleBar = IsExtendedIntoWindowDecorations && WindowState != WindowState.FullScreen;
+            Thickness frame = titleBar ? WindowDecorationMargin : default;
+            double top = Math.Max(0, frame.Top - ExtendClientAreaTitleBarHeightHint);
+            workspace.Margin = new Thickness(frame.Left, top, frame.Right, frame.Bottom) + OffScreenMargin;
+            workspace.SetTitleBar(titleBar);
+        }
 
         internal bool HasOpenedDrawing(string path)
         {
@@ -1797,6 +1822,11 @@ namespace SteelsFab.Desktop.Windows
                 await ShowWorkspaceDialog(content, content.Title, handler => content.Finished += handler,
                     content.FocusCheckButton, width: 720).ConfigureAwait(true);
             }
+        }
+
+        internal void SetTitleBar(bool active)
+        {
+            ribbonMain!.SetTitleBar(active);
         }
 
         private bool IsPipeWorkspaceSelected => ribbonMain?.IsPipeSelected == true;
