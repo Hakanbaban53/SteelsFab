@@ -110,6 +110,20 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         /// <summary>True while a finger aims a point: it lands where the finger lifts, not where it touched down.</summary>
         internal Func<bool>? TouchPlacesOnRelease { get; set; }
+
+        /// <summary>Raised before a tap, which unlike a drag never moves anything.</summary>
+        internal Action? TouchTapping { get; set; }
+
+        /// <summary>Finds what a finger meant within the given distance, since it is wider than a line; otherwise returns the same place.</summary>
+        internal Func<Vector2, float, Vector2>? TouchAim { get; set; }
+
+        /// <summary>True while a finger that moves draws a selection box, which shows as it grows.</summary>
+        internal Func<bool>? TouchDrawsBox { get; set; }
+
+        /// <summary>A second finger joined, so the box that was being drawn is given up.</summary>
+        internal Action? TouchBoxCanceled { get; set; }
+
+        private bool drawingTouchBox;
         public event EventHandler? OnMouseMiddleDown;
         public event EventHandler? OnMouseRightDown;
         public event EventHandler? OnMouseLeftUp;
@@ -148,8 +162,23 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
 
             touchLongPressTriggered = true;
-            MousePoint = GetCanvasPointFromScreenPoint(pendingTouchPosition);
+            MousePoint = GetCanvasPointFromScreenPoint(AimTouch(pendingTouchPosition));
             TouchContextMenuRequested?.Invoke();
+        }
+
+        private Vector2 AimTouch(Vector2 position)
+        {
+            float reach = (float)(16 * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1));
+            return TouchAim?.Invoke(position, reach) ?? position;
+        }
+
+        private void CancelTouchBox()
+        {
+            if (drawingTouchBox)
+            {
+                drawingTouchBox = false;
+                TouchBoxCanceled?.Invoke();
+            }
         }
 
         private void CancelTouchLongPress()
@@ -320,6 +349,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchLongPressMoveThreshold)
                     {
                         CancelTouchLongPress();
+                        if (!drawingTouchBox && TouchDrawsBox?.Invoke() == true)
+                        {
+                            drawingTouchBox = PressPointer(touchPressPosition, MouseButton.Left, 1, () => { });
+                        }
                     }
 
                     _ = MovePointer(pointer, false);
@@ -365,6 +398,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 else
                 {
                     CancelTouchLongPress();
+                    CancelTouchBox();
                     pendingTouchPointer = null;
                 }
                 e.Handled = true;
@@ -407,7 +441,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             if (e.Pointer.Type == PointerType.Touch)
             {
                 // Releasing the capture below raises OnPointerCaptureLost, which forgets the pending tap.
-                bool tapped = !touchGesture.IsClaimed && !touchLongPressTriggered && pendingTouchPointer == e.Pointer;
+                bool boxed = drawingTouchBox;
+                drawingTouchBox = false;
+                bool tapped = !boxed && !touchGesture.IsClaimed && !touchLongPressTriggered && pendingTouchPointer == e.Pointer;
                 CancelTouchLongPress();
                 touchGesture.Release(e.Pointer);
                 if (e.Pointer.Captured == this)
@@ -415,15 +451,28 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     e.Pointer.Capture(null);
                 }
 
-                if (tapped)
+                if (boxed)
+                {
+                    _ = ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+                }
+                else if (tapped)
                 {
                     PointerPressedEventArgs? previousPress = CurrentPointerPress;
                     CurrentPointerPress = null;
                     try
                     {
-                        Vector2 landing = TouchPlacesOnRelease?.Invoke() == true ? GetPointer(e) : pendingTouchPosition;
+                        Vector2 lifted = GetPointer(e);
+                        bool places = TouchPlacesOnRelease?.Invoke() == true;
+                        Vector2 landing = places ? lifted : AimTouch(pendingTouchPosition);
+                        // A finger rolls a little while it taps; only a real move ends somewhere else.
+                        if (!places && Vector2.Distance(lifted, pendingTouchPosition) <= TouchLongPressMoveThreshold)
+                        {
+                            TouchTapping?.Invoke();
+                            lifted = landing;
+                        }
+
                         _ = PressPointer(landing, MouseButton.Left, pendingTouchClickCount, () => { });
-                        _ = ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+                        _ = ReleasePointer(lifted, MouseButton.Left, () => { });
                     }
                     finally
                     {
@@ -470,6 +519,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             if (e.Pointer.Type == PointerType.Touch)
             {
                 CancelTouchLongPress();
+                CancelTouchBox();
                 touchGesture.Cancel();
                 if (pendingTouchPointer == e.Pointer)
                 {

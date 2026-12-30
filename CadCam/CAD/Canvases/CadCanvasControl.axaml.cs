@@ -263,7 +263,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         }
 
         /// <summary>Whether the values stand beside the pointer. Nodes are edited by clicking into the values, so those stay in place.</summary>
-        internal bool InputFollowsPointer => pointer != null && Bounds.Width >= RoomBesidePointer && DrawingInputControl is { IsVisible: true } &&
+        internal bool InputFollowsPointer => pointer != null && !SidePanel.IsTouch && Bounds.Width >= RoomBesidePointer && DrawingInputControl is { IsVisible: true } &&
             CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false } or RotateCadCommand;
 
         private void PlaceInspector(double width)

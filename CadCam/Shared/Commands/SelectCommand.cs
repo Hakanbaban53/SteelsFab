@@ -182,7 +182,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return false;
             }
             dragShape = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, MousePoint).FirstOrDefault(shape => shape.CanEditInCad);
-            dragPressedAt = MousePoint;
             dragFrom = ((CadCanvas)CurrentCanvas).PlaceOnGrid(MousePoint);
             return dragShape != null;
         }
@@ -214,6 +213,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             bool flag = false;
             bool isBevelEdgeSelectionModeOn = false;
+            dragPressedAt = MousePoint;
             if (CurrentCanvas is CamCanvas wPFCamCanvas)
             {
                 isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
@@ -583,11 +583,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (isControlPressed && num > 0)
             {
                 DataModel? dataModel = CurrentCanvas.DataModel as DataModel;
+                // A box drawn by a finger only adds, so that a second box does not undo the first.
+                bool onlyAdds = CurrentCanvas.IsMultiSelecting && HasDragged();
                 foreach (IDrawObject item in drawObjects ?? throw new UnreachableException("drawObjects has no value."))
                 {
                     if ((dataModel ?? throw new UnreachableException("dataModel has no value.")).IsObjectSelected(item))
                     {
-                        dataModel.RemoveFromSelectedObjectList(item);
+                        if (!onlyAdds)
+                        {
+                            dataModel.RemoveFromSelectedObjectList(item);
+                        }
                     }
                     else
                     {

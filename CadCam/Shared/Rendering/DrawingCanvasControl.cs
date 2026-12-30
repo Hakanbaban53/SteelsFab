@@ -93,8 +93,19 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             CanvasD2D = new DrawingCanvasSurface
             {
-                TouchContextMenuAllowed = () => CurrentCanvas?.CurrentCommand is NoneCommand or SelectCommand,
-                TouchContextMenuRequested = OpenContextMenuAtPointer
+                TouchContextMenuAllowed = () => CurrentCanvas?.CurrentCommand is NoneCommand or SelectCommand or MoveCommand { IsOnlyReadied: true },
+                TouchContextMenuRequested = HoldTouch,
+                TouchAim = AimAtShape,
+                TouchTapping = () =>
+                {
+                    // In CAM a selected part waits to be dragged; a tap on another part selects that one instead.
+                    if (CurrentCanvas?.CurrentCommand is MoveCommand { IsOnlyReadied: true })
+                    {
+                        CurrentCanvas.ReturnToSelecting();
+                    }
+                },
+                TouchDrawsBox = () => CurrentCanvas?.IsMultiSelecting == true,
+                TouchBoxCanceled = GiveUpSelectionBox
             };
             Loaded -= DrawingCanvasControl_Loaded;
             Loaded += DrawingCanvasControl_Loaded;
@@ -343,7 +354,67 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
         }
 
-        private void OpenContextMenuAtPointer()
+        private static List<IDrawObject> ShapesUnder(CommonCanvas canvas, UnitPoint point)
+        {
+            // CAD looks among the shapes under the pointer, which a finger has not moved there.
+            canvas.UpdateMouseHoverList(point);
+            return [.. canvas.DataModel.GetHitObjects(canvas, point).Where(shape => canvas is not CadCanvas || shape.CanEditInCad)];
+        }
+
+        /// <summary>The place nearest to the finger that is on a shape, looked for in growing circles.</summary>
+        private Vector2 AimAtShape(Vector2 finger, float reach)
+        {
+            if (CurrentCanvas is not { } canvas || canvas.CurrentCommand is not (NoneCommand or SelectCommand or MoveCommand { IsOnlyReadied: true }))
+            {
+                return finger;
+            }
+
+            const int rings = 5;
+            const int directions = 16;
+            for (int ring = 0; ring <= rings; ring++)
+            {
+                for (int direction = 0; direction < (ring == 0 ? 1 : directions); direction++)
+                {
+                    (float sin, float cos) = MathF.SinCos(direction * MathF.Tau / directions);
+                    Vector2 place = finger + (new Vector2(cos, sin) * (reach * ring / rings));
+                    Vector2 point = CanvasD2D.GetCanvasPointFromScreenPoint(place);
+                    if (ShapesUnder(canvas, new UnitPoint(point.X, point.Y)).Count > 0)
+                    {
+                        return place;
+                    }
+                }
+            }
+
+            return finger;
+        }
+
+        /// <summary>A finger held on a shape starts selecting several; elsewhere it opens the menu, as a right click does.</summary>
+        private void HoldTouch()
+        {
+            Graphics.Geometry.PointF position = UpdatePointerPosition();
+            if (CurrentCanvas is not { IsMultiSelecting: false } canvas ||
+                ShapesUnder(canvas, MousePoint) is not { Count: > 0 } hits)
+            {
+                OpenContextMenuAtPointer();
+                return;
+            }
+
+            bool held = hits.Any(canvas.DataModel.SelectedObjects.Contains);
+            canvas.StartMultiSelect();
+            if (!held)
+            {
+                canvas.OnMouseLeftButtonDown(position);
+                canvas.OnMouseLeftButtonUp(position);
+            }
+        }
+
+        private void GiveUpSelectionBox()
+        {
+            CurrentCanvas.SelectionRectangle = null;
+            CurrentCanvas.DoInvalidate();
+        }
+
+        internal void OpenContextMenuAtPointer()
         {
             MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
             if (CurrentCanvas != null)

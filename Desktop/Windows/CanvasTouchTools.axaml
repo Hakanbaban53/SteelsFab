@@ -10,7 +10,7 @@
     <Style Selector="Button.selection">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="MinHeight" Value="52" />
-      <Setter Property="Padding" Value="4" />
+      <Setter Property="Padding" Value="0,4" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
@@ -31,12 +31,23 @@
     <!-- One card for the task at hand: what is selected and what to do with it, or the running command's next step. -->
     <Border Name="TaskCard" Classes="floating" CornerRadius="16" MaxWidth="400" IsVisible="False">
       <StackPanel>
-        <Grid ColumnDefinitions="*,Auto" MinHeight="40">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" MinHeight="40">
           <StackPanel Margin="14,6,4,6" VerticalAlignment="Center">
             <TextBlock Name="TaskText" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
             <TextBlock Name="TaskDetail" Classes="caption" TextWrapping="Wrap" />
           </StackPanel>
-          <Button Name="CancelButton" Grid.Column="1" Classes="round" VerticalAlignment="Center"
+          <Button Name="SelectAllButton" Grid.Column="1" Classes="pill" MinHeight="34" Padding="10,2" FontSize="12" VerticalAlignment="Center" IsVisible="False"
+                    AutomationProperties.AutomationId="TouchSelectAll" Content="{DynamicResource SelectAll}" />
+            <ToggleButton Name="CardMultiToggle" Grid.Column="2" Classes="round" VerticalAlignment="Center"
+                          AutomationProperties.AutomationId="TouchCardMultiSelect"
+                          AutomationProperties.Name="{DynamicResource TouchSelect.Several}" ToolTip.Tip="{DynamicResource TouchSelect.Several}">
+              <icons:AvaloniaCommandIcon IconName="multi-select" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+            </ToggleButton>
+            <Button Name="MoreButton" Grid.Column="3" Classes="round" VerticalAlignment="Center" AutomationProperties.AutomationId="TouchMore"
+                    AutomationProperties.Name="{DynamicResource TouchSelect.More}" ToolTip.Tip="{DynamicResource TouchSelect.More}">
+              <PathIcon Data="{DynamicResource IconMore}" Width="16" Height="4" />
+            </Button>
+            <Button Name="CancelButton" Grid.Column="4" Classes="round" VerticalAlignment="Center"
                   AutomationProperties.AutomationId="TouchCancelCommand"
                   AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}">
             <icons:AvaloniaCommandIcon IconName="close" Width="20" Height="20" Foreground="{DynamicResource ThemeMuted}" />
@@ -84,7 +95,11 @@
     </Border>
     <Border Name="ModePill" Classes="floating" HorizontalAlignment="Right" Padding="4,2">
       <StackPanel Orientation="Horizontal">
-        <ToggleButton Name="SnapToggle" Classes="round" AutomationProperties.Name="{DynamicResource ObjectSnap}">
+        <ToggleButton Name="MultiToggle" Classes="round" AutomationProperties.AutomationId="TouchMultiSelect"
+                          AutomationProperties.Name="{DynamicResource TouchSelect.Several}" ToolTip.Tip="{DynamicResource TouchSelect.Several}">
+            <icons:AvaloniaCommandIcon IconName="multi-select" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
+          </ToggleButton>
+          <ToggleButton Name="SnapToggle" Classes="round" AutomationProperties.Name="{DynamicResource ObjectSnap}">
           <icons:AvaloniaCommandIcon IconName="object-snap" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
         </ToggleButton>
         <ToggleButton Name="OrthoToggle" Classes="round" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}">
