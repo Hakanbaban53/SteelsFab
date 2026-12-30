@@ -175,6 +175,10 @@ namespace SteelsFab.Tests
         {
             await CadToolTests.Run(() =>
             {
+                // CAM keeps its drawing resources between windows, and each test window has a thread of its own, so CAM is not drawn here.
+                FieldInfo drawsCam = typeof(DrawingCanvasSurface).GetField("isCamInitialized", BindingFlags.Static | BindingFlags.NonPublic)!;
+                object? before = drawsCam.GetValue(null);
+                drawsCam.SetValue(null, false);
                 CommonCanvas canvas = cam ? new CamCanvas() : new CadCanvas();
                 if (canvas is CamCanvas sheet)
                 {
@@ -200,7 +204,6 @@ namespace SteelsFab.Tests
                 Dispatcher.UIThread.RunJobs();
                 if (cam)
                 {
-                    // CAM keeps its drawing resources between windows, and each test window has a thread of its own.
                     surface.CanvasD2D.CanvasRenderTarget.Resize(new PixelSize(412, 600));
                 }
                 else
@@ -214,6 +217,7 @@ namespace SteelsFab.Tests
                 using Finger finger = new(surface, window);
                 test(canvas, surface, finger);
                 window.Close();
+                drawsCam.SetValue(null, before);
             }).ConfigureAwait(true);
         }
 
