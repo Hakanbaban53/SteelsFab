@@ -48,7 +48,9 @@
   </UserControl.Styles>
   <Border Padding="5,3" Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,1" UseLayoutRounding="True">
     <StackPanel>
-      <Decorator Name="CadRowHost" Classes="cad-row" />
+      <ScrollViewer Name="CadRowScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <Decorator Name="CadRowHost" Classes="cad-row" />
+      </ScrollViewer>
       <ContentControl Name="TopFullHost" HorizontalContentAlignment="Stretch" Focusable="False">
         <Grid Name="TopFullTools">
           <WrapPanel Name="TopCadTools">

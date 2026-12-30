@@ -11,6 +11,10 @@
                       HorizontalContentAlignment="Stretch" ClipToBounds="True" />
       <ContentControl Name="VerticalRuler" Grid.RowSpan="2"
                       VerticalContentAlignment="Stretch" ClipToBounds="True" />
+      <Border Name="CadBottomSheet" Grid.ColumnSpan="2" VerticalAlignment="Bottom"
+              IsVisible="False" ClipToBounds="True" CornerRadius="14,14,0,0"
+              Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}"
+              BorderThickness="1,1,1,0" />
     </Grid>
     <ContentControl Name="CamSurface" IsVisible="False"
                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />

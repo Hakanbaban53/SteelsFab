@@ -30,6 +30,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             limMax.AddData(20, 500f);
             header.AddVariable(limMax);
             header.AddVariable(new Variable("$MEASUREMENT", 70, "1"));
+            // This legacy export path writes millimeter geometry without scaling.
+            header.AddVariable(new Variable("$INSUNITS", 70, (short)netDxf.Units.DrawingUnits.Millimeters));
             Document document = new();
             document.SetHeader(header);
             return document;

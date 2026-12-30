@@ -8076,4 +8076,10 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="CadRelation.Across" xml:space="preserve"><value>Vízszintesen</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>Függőlegesen</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>A középtávolság szerkesztéséhez válasszon azonos átmérőjű furatokat egyenletes sorban, oszlopban vagy teljes rácsban.</value></data>
+  <data name="CadPanel.Expand" xml:space="preserve">
+    <value>Összes tulajdonság megjelenítése</value>
+  </data>
+  <data name="CadPanel.Collapse" xml:space="preserve">
+    <value>Kevesebb tulajdonság megjelenítése</value>
+  </data>
 </root>

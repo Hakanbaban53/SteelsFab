@@ -2040,6 +2040,12 @@ namespace SteelsFab.Desktop.Windows
                 }
             };
             sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
+            cadCanvasDx.SidePanel.SelectionAction += (_, key) =>
+            {
+                CommandToolButton action = key == "LPB_MoveShape" ? sideTools.qabtnMoveShape
+                    : key == "LPB_CopyShape" ? sideTools.qabtnCopyShape : sideTools.qabtnDeleteShape;
+                action.InvokeClick();
+            };
             topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
             topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
             _ = sideTools.BottomToolPath.Bind(IsEnabledProperty, topTools.btnAutoToolPah.GetObservable(IsEnabledProperty));

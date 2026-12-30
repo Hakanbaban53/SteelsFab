@@ -131,7 +131,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             if (PartSizeCaption != null)
             {
                 _ = this.TryFindResource("CamPanelUnit", out object? unit);
-                PartSizeCaption.Text = GenericPartInfo?.Part is CAMShapeTool { CAMShapeParam.ClosedShapeOuterLayer: not null } shape
+                // Part is the kerf-compensated cutting contour; RealPart retains the drawing dimensions.
+                IDrawObject? dimensionPart = (GenericPartInfo as SinglePartInfo)?.RealPart ?? GenericPartInfo?.Part;
+                PartSizeCaption.Text = dimensionPart is CAMShapeTool { CAMShapeParam.ClosedShapeOuterLayer: not null } shape
                     && shape.GetBoundingRectWOThreshold() is var bounds
                     ? string.Create(CultureInfo.CurrentUICulture.NumberFormat, $"{Math.Round(bounds.Width, 2)} × {Math.Round(bounds.Height, 2)} {unit}")
                     : string.Empty;
