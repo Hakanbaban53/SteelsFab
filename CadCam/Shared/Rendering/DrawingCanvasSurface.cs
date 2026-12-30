@@ -705,6 +705,16 @@ namespace SteelsFab.CadCam.Shared.Rendering
             SetViewTransform(Matrix3x2.CreateTranslation(vector.X, ClientSize.Height - vector.Y));
         }
 
+        /// <summary>Moves the drawing on the screen without changing its scale.</summary>
+        internal void MoveView(Vector2 distance)
+        {
+            if (CanvasRenderTarget is { IsReady: true } target)
+            {
+                SetViewTransform(target.Transform * Matrix3x2.CreateTranslation(distance));
+                _ = UpdateViewPort();
+            }
+        }
+
         private void SetViewTransform(Matrix3x2 transform)
         {
             viewTransform = transform;

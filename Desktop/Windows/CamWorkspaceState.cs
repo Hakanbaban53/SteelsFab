@@ -33,22 +33,22 @@ namespace SteelsFab.Desktop.Windows
 
             camOverlay.SheetStepRequested += StepSheet;
             camOverlay.RapidMovesRequested += ShowRapidMoves;
-            camOverlay.FitRequested += FitCanvasToWindow;
-            camOverlay.CancelRequested += () => CancelCommand(this, null!);
-            camOverlay.RepeatRequested += () => drawingStatusBar?.Repeat();
-            camOverlay.SnapToggleRequested += () => Run(ToggleSnapPoints);
-            camOverlay.OrthogonalToggleRequested += () =>
+            camOverlay.TouchTools.FitRequested += FitCanvasToWindow;
+            camOverlay.TouchTools.CancelRequested += () => CancelCommand(this, null!);
+            camOverlay.TouchTools.RepeatRequested += () => drawingStatusBar?.Repeat();
+            camOverlay.TouchTools.SnapToggleRequested += () => Run(ToggleSnapPoints);
+            camOverlay.TouchTools.OrthogonalToggleRequested += () =>
             {
                 ToggleOrthogonalMode();
                 ScheduleCamState();
             };
             camOverlay.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
             camOverlay.PartSpacingCommitRequested += CommitCamPartSpacing;
-            camOverlay.MoveRequested += () => Run(QuickAccessMoveShape_Click);
-            camOverlay.RotateRequested += () => Run(QuickAccessRotateWithAngleCAM_Click);
-            camOverlay.CopyRequested += () => Run(QuickAccessCopyShape_Click);
-            camOverlay.MirrorRequested += () => Run(QuickAccessHMirror_Click);
-            camOverlay.DeleteRequested += () => Run(QuickAccessDeleteShape_Click);
+            camOverlay.TouchTools.MoveRequested += () => Run(QuickAccessMoveShape_Click);
+            camOverlay.TouchTools.RotateRequested += () => Run(QuickAccessRotateWithAngleCAM_Click);
+            camOverlay.TouchTools.CopyRequested += () => Run(QuickAccessCopyShape_Click);
+            camOverlay.TouchTools.MirrorRequested += () => Run(QuickAccessHMirror_Click);
+            camOverlay.TouchTools.DeleteRequested += () => Run(QuickAccessDeleteShape_Click);
 
             CamEmptyJob emptyJob = drawingSurface.EmptyJob;
             emptyJob.NewJob.Click += (_, _) => Run(NewJobButton_Click);
@@ -101,6 +101,7 @@ namespace SteelsFab.Desktop.Windows
         private void RefreshCamState()
         {
             CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas : camCanvas;
+            RefreshCadTouchTools();
             sideTools.qabtnUndo.IsEnabled = canvas.DataModel?.CanUndo() == true;
             sideTools.qabtnRedo.IsEnabled = canvas.DataModel?.CanRedo() == true;
             bool cam = CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam;

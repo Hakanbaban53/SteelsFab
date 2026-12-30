@@ -1,0 +1,33 @@
+<UserControl x:Class="SteelsFab.Desktop.Windows.CadDrawer"
+             xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="Grid#Footer Button.pill">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Name="Root" RowDefinitions="Auto,Auto,Auto" Background="{DynamicResource ThemeSurface}">
+    <Border Name="DrawerHandle" Height="20" Background="Transparent" Cursor="SizeNorthSouth"
+            AutomationProperties.AutomationId="CadDrawerHandle">
+      <Border Width="40" Height="4" CornerRadius="2" Background="{DynamicResource ThemeBorder}"
+              HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+    <Border Name="Body" Grid.Row="1" IsVisible="False" />
+    <Border Name="FooterFrame" Grid.Row="2" BorderBrush="{DynamicResource ThemeBorder}" Padding="10,8">
+      <Grid Name="Footer" ColumnDefinitions="Auto,*">
+        <Button Name="CancelCorrection" Classes="pill" Margin="0,0,8,0" IsVisible="False"
+                AutomationProperties.AutomationId="CadCancelCorrection" />
+        <Button Name="Send" Grid.Column="1" Classes="pill primary" AutomationProperties.AutomationId="CadSendToCam">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{DynamicResource IconSend}" Width="14" Height="14" />
+            <TextBlock Name="SendCaption" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Name="ApplyCorrection" Grid.Column="1" Classes="pill primary" IsVisible="False"
+                AutomationProperties.AutomationId="CadApplyCorrection" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

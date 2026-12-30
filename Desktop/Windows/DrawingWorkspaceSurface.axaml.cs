@@ -29,7 +29,7 @@ namespace SteelsFab.Desktop.Windows
             UpdateCamPlacement();
             SizeChanged += (_, _) => UpdateCamPlacement();
             CamSurface.SizeChanged += (_, _) => ShowCamOverlay();
-            CadSurface.SizeChanged += (_, _) => cadCanvas?.SidePanel.FitPhoneHeight(CadSurface.Bounds.Height);
+            CadSurface.SizeChanged += (_, _) => ShowCadTouchTools();
             edge.Changed += () =>
             {
                 UpdateCamPlacement();
@@ -140,26 +140,40 @@ namespace SteelsFab.Desktop.Windows
 
             SidePanel.IsVisible = beside && edge.IsOpen;
             CadSidePanel.IsVisible = cadPanel && cadEdge.IsOpen;
-            // A phone keeps the same panel below the drawing; closing a wide panel still floats its values.
-            bool phonePanel = !cadBeside;
-            CadBottomSheet.IsVisible = !cam && phonePanel;
+            // A phone keeps the same panel in a drawer below the drawing; closing a wide panel still floats its values.
+            bool cadPhone = !cam && !cadBeside;
+            CadDrawer.IsVisible = cadPhone;
+            CadDrawer.SetAvailable(Bounds.Height);
             if (cadCanvas is { } cad)
             {
                 // One panel, moved rather than copied: selection, tool values and parts keep the same state.
-                Border target = phonePanel ? CadBottomSheet : CadSidePanel;
-                if (cad.SidePanel.Parent != target)
+                if (CadDrawer.Panel == null != cadBeside)
                 {
                     CadSidePanel.Child = null;
-                    CadBottomSheet.Child = null;
-                    target.Child = cad.SidePanel;
+                    CadDrawer.Panel = null;
+                    if (cadBeside)
+                    {
+                        CadSidePanel.Child = cad.SidePanel;
+                    }
+                    else
+                    {
+                        CadDrawer.Panel = cad.SidePanel;
+                    }
                 }
-                cad.DockInspector(phonePanel || cadEdge.IsOpen, phonePanel);
-                cad.SidePanel.FitPhoneHeight(CadSurface.Bounds.Height);
+                cad.DockInspector(!cadBeside || cadEdge.IsOpen, !cadBeside);
             }
+            ShowCadTouchTools();
             CamTools.IsVisible = cam && !sidePanel;
             // On touch screens the floating canvas tools do the work of the status bar.
-            StatusBar.IsVisible = !CamTools.IsVisible;
+            StatusBar.IsVisible = !CamTools.IsVisible && !cadPhone;
             ShowCamOverlay();
+        }
+
+        // Values being typed above the keyboard leave no room for the floating tools either.
+        private void ShowCadTouchTools()
+        {
+            CadTouchTools.IsCompact = CadDrawer.IsOpen;
+            CadTouchTools.IsVisible = !cam && !cadBeside && CadSurface.Bounds.Height >= 150;
         }
 
         // A drawer pulled up leaves too little canvas for the floating tools, which would only be cut off.

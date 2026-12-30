@@ -297,8 +297,12 @@ namespace SteelsFab.Desktop.Windows
             UpdateCommandCancellation();
         }
 
+        /// <summary>The button of the shape that is being drawn over and over, until another command starts.</summary>
+        private CommandToolButton? drawingButton;
+
         private void RunDrawingCommand(ICommand command, CommonEnums.EShape eShape)
         {
+            drawingButton = null;
             ResetToolSelection();
             if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
             {
@@ -331,6 +335,11 @@ namespace SteelsFab.Desktop.Windows
                 if (ReferenceEquals(sender, cadCanvas))
                 {
                     HideInputControlForCommand(cadCanvas.CurrentCommand);
+                    // Drawing goes on with the next shape, so its button stays lit.
+                    if (drawingButton != null && cadCanvas.CurrentCommand is DrawCommand)
+                    {
+                        drawingButton.IsChecked = true;
+                    }
                 }
 
                 UpdateInteractionModes();
@@ -1168,6 +1177,7 @@ namespace SteelsFab.Desktop.Windows
             RememberRepeatCommand(button);
             UcDrawingInputControlBase? input = DrawingInputControlHelper.GetDrawingInputControl(eShape, CommonEnums.ECommandType.Draw, CommandEnums.CommandStatusExtended.Step1);
             RunDrawingCommand(new DrawCommand(input), eShape);
+            drawingButton = button;
             // Attach after the command starts: leaving the previous command hides the input panel.
             ucDrawingInputControlBase = input;
             AttachInputControl();
@@ -2040,14 +2050,9 @@ namespace SteelsFab.Desktop.Windows
                 }
             };
             sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
-            cadCanvasDx.SidePanel.SelectionAction += (_, key) =>
-            {
-                CommandToolButton action = key == "LPB_MoveShape" ? sideTools.qabtnMoveShape
-                    : key == "LPB_CopyShape" ? sideTools.qabtnCopyShape : sideTools.qabtnDeleteShape;
-                action.InvokeClick();
-            };
             topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
             topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
+            topTools.PhoneFileCommands = [sideTools.qabtnNew, sideTools.qabtnSave];
             _ = sideTools.BottomToolPath.Bind(IsEnabledProperty, topTools.btnAutoToolPah.GetObservable(IsEnabledProperty));
             workspace.SideToolsHost.Child = sideTools;
             sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
@@ -5195,6 +5200,7 @@ namespace SteelsFab.Desktop.Windows
             topTools.FlowDirection = sideTools.FlowDirection = flowDirection;
             camWorkspacePanel!.FlowDirection = drawingStatusBar!.FlowDirection = cadCanvasDx.SidePanel.FlowDirection = flowDirection;
             cadCanvasDx.SidePanel.RefreshText();
+            RefreshCadTouchResources();
             drawingSurface.DescribeCadPanel(LocalizedText.Get("CadPanel.Title")!);
             DialogHelper.ApplyThemeResources(workspace);
             DialogHelper.ApplyThemeResources(ribbonMain!);

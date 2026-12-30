@@ -216,6 +216,9 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>The job commands of the side tools that a phone keeps in this strip.</summary>
         internal CommandToolButton[] PhoneJobCommands { get; set; } = [];
 
+        /// <summary>The drawing file commands of the side tools that a phone keeps in this strip.</summary>
+        internal CommandToolButton[] PhoneFileCommands { get; set; } = [];
+
         internal void RefreshTouchLabels()
         {
             Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
@@ -240,8 +243,12 @@ namespace SteelsFab.Desktop.Windows
                 AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                 AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
             }
+            else
+            {
+                AddTouchCommands(PhoneFileCommands);
+            }
             CommandToolButton allTools = isCam && phone
-                ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "setting");
+                ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "shape-library");
             allTools.Click += (_, _) =>
             {
                 bool open = !TopToolsPopup.IsOpen;

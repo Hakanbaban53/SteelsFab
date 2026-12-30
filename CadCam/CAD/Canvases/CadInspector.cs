@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using SteelsFab.CadCam.Shared.Controls;
 using Avalonia.Input.TextInput;
@@ -34,10 +35,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private CadHoleRelations? cachedRelations;
         private bool docked;
         private bool phone;
-        private bool expanded;
-        private readonly List<Control> phoneFields = [];
 
-        /// <summary>The phone leads with three values; expanding never replaces a focused input.</summary>
+        /// <summary>The phone puts the values side by side, so that they stay in sight above the drawer's edge.</summary>
         internal bool IsPhone
         {
             get => phone;
@@ -50,19 +49,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 phone = value;
                 shapes = [];
                 Arrange();
-            }
-        }
-
-        internal bool IsExpanded
-        {
-            get => expanded;
-            set
-            {
-                expanded = value;
-                for (int i = 0; i < phoneFields.Count; i++)
-                {
-                    phoneFields[i].IsVisible = expanded || i < 3;
-                }
             }
         }
 
@@ -96,7 +82,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
             VerticalAlignment = VerticalAlignment.Top;
             fields.Children.Clear();
             boxes.Clear();
-            phoneFields.Clear();
             (fields.Parent as Panel)?.Children.Clear();
             Child = docked ? null : new StackPanel { Children = { title, fields } };
         }
@@ -183,7 +168,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             boxes.Clear();
             fields.Children.Clear();
-            phoneFields.Clear();
             if (phone)
             {
                 ShowPhoneFields(shown);
@@ -256,32 +240,56 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             // Keep the value/box order used by Follow; only their visual positions change.
             Dictionary<Field, TextBox> inputs = shown.ToDictionary(field => field, field => Box(shapes, field));
-            Field[] priority = [Field.Diameter, Field.Width, Field.Height, Field.Length, Field.Left, Field.Top,
-                Field.Right, Field.Bottom, Field.Across, Field.Down, Field.Radius, Field.Angle, Field.X, Field.Y];
-            Field[] ordered = [.. priority.Where(shown.Contains)];
-            Grid grid = new() { ColumnDefinitions = new ColumnDefinitions("*,*,*") };
-            for (int i = 0; i < ordered.Length; i++)
+            StackPanel sections = new();
+            Field[] size = [.. shown.Where(field => field is not (Field.X or Field.Y) && !IsRelation(field))];
+            Field[] position = [.. shown.Where(field => field is Field.X or Field.Y)];
+            Field[][] rows = size.Length == 1 ? [[.. size, .. position]] : [size, position];
+            foreach (Field[] row in rows)
             {
-                if (i % 3 == 0)
+                AddPhoneRow(sections, row, inputs);
+            }
+
+            (string Key, Field[] Fields)[] groups =
+            [
+                ("CadRelation.Edges", [Field.Left, Field.Right, Field.Top, Field.Bottom]),
+                ("CadRelation.Between", [Field.Across, Field.Down])
+            ];
+            foreach ((string key, Field[] group) in groups)
+            {
+                Field[] row = [.. group.Where(shown.Contains)];
+                if (row.Length > 0)
                 {
-                    grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                    sections.Children.Add(CadSidePanel.Heading(key));
+                    AddPhoneRow(sections, row, inputs);
                 }
-                TextBox box = inputs[ordered[i]];
+            }
+
+            Child = sections;
+        }
+
+        private static void AddPhoneRow(StackPanel sections, Field[] row, Dictionary<Field, TextBox> inputs)
+        {
+            if (row.Length == 0)
+            {
+                return;
+            }
+
+            UniformGrid grid = new() { Rows = 1 };
+            foreach (Field field in row)
+            {
+                TextBox box = inputs[field];
                 box.MinWidth = 0;
                 box.MaxWidth = double.PositiveInfinity;
                 box.MinHeight = 40;
                 box.HorizontalAlignment = HorizontalAlignment.Stretch;
-                TextBlock label = Label(ordered[i]);
+                TextBlock label = Label(field);
                 label.FontSize = 11;
                 label.FontWeight = Avalonia.Media.FontWeight.Normal;
                 label.TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis;
-                StackPanel cell = new() { Children = { label, box }, IsVisible = expanded || i < 3 };
-                Grid.SetColumn(cell, i % 3);
-                Grid.SetRow(cell, i / 3);
-                phoneFields.Add(cell);
-                grid.Children.Add(cell);
+                grid.Children.Add(new StackPanel { Children = { label, box } });
             }
-            Child = grid;
+
+            sections.Children.Add(grid);
         }
 
         private static bool IsRelation(Field field)

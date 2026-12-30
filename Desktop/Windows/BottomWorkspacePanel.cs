@@ -46,6 +46,7 @@ namespace SteelsFab.Desktop.Windows
             drawingSurface.PlaceCamTools(camWorkspacePanel, beside: true);
             camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(OnCamPartsCountChanged);
             InitializeCamOverlay();
+            InitializeCadTouchTools();
             drawingSurface.SizeChanged += (_, _) => ApplyCamLayout(Bounds.Height);
 
             void Run(EventHandler<RoutedEventArgs> command)
@@ -187,8 +188,12 @@ namespace SteelsFab.Desktop.Windows
         {
             drawingStatusBar = drawingSurface.StatusBar;
             drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null!);
-            drawingStatusBar.CommandsChanged += () => camOverlay?.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel,
-                CamStepHint(drawingStatusBar.OperationStatus));
+            drawingStatusBar.CommandsChanged += () =>
+            {
+                camOverlay?.TouchTools.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel,
+                    CamStepHint(drawingStatusBar.OperationStatus));
+                RefreshCadTouchTools();
+            };
             drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null!);
             drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
             drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();

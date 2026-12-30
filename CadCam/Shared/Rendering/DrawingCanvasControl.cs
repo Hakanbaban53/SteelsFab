@@ -483,6 +483,15 @@ namespace SteelsFab.CadCam.Shared.Rendering
             OnMeasurementChange?.Invoke();
         }
 
+        /// <summary>Moves the drawing on the screen without changing its scale.</summary>
+        internal void MoveView(Vector2 distance)
+        {
+            CanvasD2D.MoveView(distance);
+            UpdateViewPort();
+            OnMeasurementChange?.Invoke();
+            DoInvalidate();
+        }
+
         public virtual void UpdateFromConfigurationSettings(Configuration configuration)
         {
             if (CanvasD2D != null)

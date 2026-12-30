@@ -174,7 +174,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
             bool phoneChanged = SidePanel.IsPhone != phone;
             SidePanel.IsPhone = phone;
             inspector.IsPhone = phone;
-            inspector.IsExpanded = SidePanel.IsExpanded;
             if (inspector.IsDocked == docked)
             {
                 if (phoneChanged)
@@ -306,7 +305,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
             AddHandler(PointerMovedEvent, FollowPointer, RoutingStrategies.Bubble, handledEventsToo: true);
             drawingInputHost.SizeChanged += (_, _) => PlaceDrawingInput();
             SidePanel.PartsChosen += (_, _) => _ = CanvasD2D.Focus();
-            SidePanel.ExpandedChanged += (_, _) => inspector.IsExpanded = SidePanel.IsExpanded;
             inspector.GotFocus += (_, _) => UpdatePointerFocus();
             inspector.LostFocus += (_, _) => UpdatePointerFocus();
         }

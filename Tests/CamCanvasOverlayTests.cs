@@ -24,33 +24,33 @@ namespace SteelsFab.Tests
                 host.Show();
                 try
                 {
-                    Assert.False(overlay.TaskCard.IsVisible);
-                    Assert.True(overlay.ModePill.IsVisible);
+                    Assert.False(overlay.TouchTools.TaskCard.IsVisible);
+                    Assert.True(overlay.TouchTools.ModePill.IsVisible);
 
                     // Selected parts: their actions and a way out, nothing else over the sheet.
-                    overlay.ShowCommands(repeatLabel: null, canCancel: true, hint: null);
+                    overlay.TouchTools.ShowCommands(repeatLabel: null, canCancel: true, hint: null);
                     overlay.ShowSelection(new CamSelection(10, "1001", CanCopy: false));
                     host.UpdateLayout();
-                    Assert.True(overlay.SelectionBar.IsVisible);
-                    Assert.True(overlay.TaskDetail.IsVisible);
-                    Assert.True(overlay.CancelButton.IsVisible);
-                    Assert.False(overlay.CopyButton.IsEnabled);
-                    Assert.False(overlay.ModePill.IsVisible);
-                    Assert.Contains("10", overlay.TaskText.Text, System.StringComparison.Ordinal);
-                    Assert.Contains("1001", overlay.TaskText.Text, System.StringComparison.Ordinal);
+                    Assert.True(overlay.TouchTools.SelectionBar.IsVisible);
+                    Assert.True(overlay.TouchTools.TaskDetail.IsVisible);
+                    Assert.True(overlay.TouchTools.CancelButton.IsVisible);
+                    Assert.False(overlay.TouchTools.CopyButton.IsEnabled);
+                    Assert.False(overlay.TouchTools.ModePill.IsVisible);
+                    Assert.Contains("10", overlay.TouchTools.TaskText.Text, System.StringComparison.Ordinal);
+                    Assert.Contains("1001", overlay.TouchTools.TaskText.Text, System.StringComparison.Ordinal);
                     Assert.InRange(overlay.TouchTools.Bounds.Height, 1, 125);
 
                     // A running command: its step takes the place of the actions.
-                    overlay.ShowCommands(repeatLabel: null, canCancel: true, hint: "Select reference point");
-                    Assert.Equal("Select reference point", overlay.TaskText.Text);
-                    Assert.False(overlay.SelectionBar.IsVisible);
-                    Assert.False(overlay.TaskDetail.IsVisible);
-                    Assert.True(overlay.ModePill.IsVisible);
+                    overlay.TouchTools.ShowCommands(repeatLabel: null, canCancel: true, hint: "Select reference point");
+                    Assert.Equal("Select reference point", overlay.TouchTools.TaskText.Text);
+                    Assert.False(overlay.TouchTools.SelectionBar.IsVisible);
+                    Assert.False(overlay.TouchTools.TaskDetail.IsVisible);
+                    Assert.True(overlay.TouchTools.ModePill.IsVisible);
 
-                    overlay.ShowCommands(repeatLabel: null, canCancel: false, hint: "Select object");
+                    overlay.TouchTools.ShowCommands(repeatLabel: null, canCancel: false, hint: "Select object");
                     overlay.ShowSelection(null);
-                    Assert.False(overlay.TaskCard.IsVisible);
-                    Assert.True(overlay.ModePill.IsVisible);
+                    Assert.False(overlay.TouchTools.TaskCard.IsVisible);
+                    Assert.True(overlay.TouchTools.ModePill.IsVisible);
                 }
                 finally
                 {
