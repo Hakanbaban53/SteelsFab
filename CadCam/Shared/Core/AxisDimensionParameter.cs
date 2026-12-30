@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    /// <summary>What horizontal and vertical dimensions share; they differ in the axis they measure.</summary>
+    /// <summary>What horizontal, vertical and aligned dimensions share; they differ in the direction they measure.</summary>
     internal abstract class AxisDimensionParameter : CompositeDimensionParameter
     {
         // Declared here, stored by the sealed classes: saved drawings name the members there.

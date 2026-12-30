@@ -55,10 +55,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             double line = 0;
             foreach (RectangleF other in others)
             {
-                foreach (double target in Keys(other))
+                for (int side = 0; side < 3; side++)
                 {
-                    foreach (double key in Keys(moving))
+                    double target = Edge(other, side);
+                    for (int movingSide = 0; movingSide < 3; movingSide++)
                     {
+                        double key = Edge(moving, movingSide);
                         if (Math.Abs(target - key) <= tolerance && (offset == null || Math.Abs(target - key) < Math.Abs(offset.Value)))
                         {
                             offset = target - key;
@@ -73,7 +75,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return EqualSpacingX(moving, others, tolerance);
             }
 
-            RectangleF[] matched = [.. others.Where(other => Keys(other).Any(key => Math.Abs(key - line) <= Exact))];
+            RectangleF[] matched = [.. others.Where(other => Math.Abs(Edge(other, 0) - line) <= Exact || Math.Abs(Edge(other, 1) - line) <= Exact || Math.Abs(Edge(other, 2) - line) <= Exact)];
             double bottom = Math.Min(moving.Y, matched.Min(other => other.Y));
             double top = Math.Max(moving.Bottom, matched.Max(other => other.Bottom));
             return (offset, [new GuideLineSegment(new UnitPoint(line, bottom), new UnitPoint(line, top))]);
@@ -126,9 +128,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        private static double[] Keys(RectangleF box)
+        /// <summary>The left side, the middle or the right side of a box, for 0, 1 and 2.</summary>
+        private static double Edge(RectangleF box, int side)
         {
-            return [box.X, box.X + (box.Width / 2), box.X + box.Width];
+            return box.X + (box.Width * side / 2);
         }
 
         private static RectangleF Swap(RectangleF box)
