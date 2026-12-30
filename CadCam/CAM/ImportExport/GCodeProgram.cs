@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
         internal static bool IsArc(double startRadius, double endRadius, bool ajan, double units = 1)
         {
             // AJAN rounds every word to 0.1 mm, which can move the two radii apart by almost 0.3 mm, even on small lead arcs.
-            double tolerance = ajan ? Math.Min(.3 * units, startRadius * .5) : Math.Max(.000002, startRadius * 1e-8);
+            double tolerance = ajan ? Math.Min(.3 * units, startRadius * .5) : Math.Max(.000002 * units, startRadius * 1e-8);
             return startRadius > 0 && endRadius > 0 && Math.Abs(startRadius - endRadius) <= tolerance;
         }
 
