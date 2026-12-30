@@ -104,88 +104,20 @@ namespace SteelsFab.CadCam.CAM.Parts
             return part.ParentParts ?? throw new InvalidOperationException("The part is not made of other parts.");
         }
 
-        public static bool IsValidConnectedPartForNesting(ConnectedPartInfo connectedPartInfo, ref bool exclude)
+        /// <summary>Whether enough pieces of every part that makes up a joined or grouped part are left to place one more.</summary>
+        public static bool HasPiecesFor(IEnumerable<KeyValuePair<IPartInfo, int>> parentParts, out bool excluded)
         {
-            bool flag = true;
-            ArgumentNullException.ThrowIfNull(connectedPartInfo);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in connectedPartInfo.RequireParentParts())
+            excluded = false;
+            foreach ((IPartInfo part, int needed) in parentParts)
             {
-                IPartInfo key = parentPart.Key;
-                if (key != null)
+                if (part is null or { Exclude: true } || part.RemainingParts < needed)
                 {
-                    if (!key.Exclude)
-                    {
-                        if (key.RemainingParts < parentPart.Value)
-                        {
-                            flag = false;
-                            break;
-                        }
-                        continue;
-                    }
-                    flag = false;
-                    exclude = key.Exclude;
-                    break;
+                    excluded = part?.Exclude == true;
+                    return false;
                 }
-                flag = false;
-                break;
             }
-            return flag;
-        }
 
-        public static bool IsValidCommonCutPartForNesting(CommonCutPartInfo commonCutPartInfo, ref bool exclude)
-        {
-            bool flag = true;
-            ArgumentNullException.ThrowIfNull(commonCutPartInfo);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in commonCutPartInfo.RequireParentParts())
-            {
-                IPartInfo key = parentPart.Key;
-                if (key != null)
-                {
-                    if (!key.Exclude)
-                    {
-                        if (key.RemainingParts < parentPart.Value)
-                        {
-                            flag = false;
-                            break;
-                        }
-                        continue;
-                    }
-                    flag = false;
-                    exclude = key.Exclude;
-                    break;
-                }
-                flag = false;
-                break;
-            }
-            return flag;
-        }
-
-        public static bool IsValidGroupPartForNesting(GroupedPartInfo groupedPartInfo, ref bool exclude)
-        {
-            bool flag = true;
-            ArgumentNullException.ThrowIfNull(groupedPartInfo);
-            foreach (KeyValuePair<IPartInfo, int> parentPart in groupedPartInfo.RequireParentParts())
-            {
-                IPartInfo key = parentPart.Key;
-                if (key != null)
-                {
-                    if (!key.Exclude)
-                    {
-                        if (key.RemainingParts < parentPart.Value)
-                        {
-                            flag = false;
-                            break;
-                        }
-                        continue;
-                    }
-                    flag = false;
-                    exclude = key.Exclude;
-                    break;
-                }
-                flag = false;
-                break;
-            }
-            return flag;
+            return true;
         }
 
         public static bool IsValidShapesGrouping(IEnumerable<CAMShapeTool> items, CamCanvas camCanvas)
