@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
@@ -73,6 +74,38 @@ namespace SteelsFab.Tests
                 canvas.DataModel.UndoRedoBuffer.Dirty = false;
                 window.Close();
                 Dispatcher.UIThread.RunJobs();
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task ApplicationMenuKeepsItsCornerOnEveryWidthAndTab()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                MainWindowRibbon ribbon = new(() => { });
+                Window window = new() { Content = ribbon };
+                window.Show();
+                double[] widths = [1500, 900, 420];
+                Button menu = ribbon.AppMenuButton;
+                foreach (double width in widths)
+                {
+                    window.Width = width;
+                    ribbon.SetCompact(width < 1000);
+                    for (int tab = 0; tab < 3; tab++)
+                    {
+                        ribbon.SelectedTabIndex = tab;
+                        Dispatcher.UIThread.RunJobs();
+                        window.UpdateLayout();
+                        Assert.Equal(width, window.ClientSize.Width);
+                        Assert.True(menu.IsEffectivelyVisible);
+                        Assert.Equal(width, menu.TranslatePoint(new Point(menu.Bounds.Width, 0), window)!.Value.X, 0);
+                    }
+                }
+
+                window.Close();
                 return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }

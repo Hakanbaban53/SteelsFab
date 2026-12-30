@@ -1714,11 +1714,8 @@ namespace SteelsFab.Desktop.Windows
         private void InitializeRibbon()
         {
             ribbonMain = new MainWindowRibbon(() => AboutButton_Click(this, null!));
-            sideTools.UpdateRequested += (_, _) => _ = OpenUpdates();
-            sideTools.ReportErrorRequested += (_, _) => ribbonMain.OpenReportError();
-            sideTools.AboutRequested += (_, _) => AboutButton_Click(this, null!);
             ribbonMain.UpdateRequested += (_, _) => _ = OpenUpdates();
-            sideTools.ThemeSelected += ThemeMenu_Click;
+            ribbonMain.SettingsRequested += (_, _) => OpenGeneralOptions(this, new RoutedEventArgs());
             ribbonMain.SelectedTabChanged += RibbonMain1_SelectedTabChanged;
             ribbonMain.VisibilityChanged += (_, _) => UpdateTopCommandBarVisibility();
             ribbonMain.ThemeSelected += ThemeMenu_Click;

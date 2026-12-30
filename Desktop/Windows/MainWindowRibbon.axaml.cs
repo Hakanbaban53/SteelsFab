@@ -28,6 +28,7 @@ namespace SteelsFab.Desktop.Windows
         internal event EventHandler? SelectedTabChanged;
         internal event EventHandler? VisibilityChanged;
         internal event EventHandler? UpdateRequested;
+        internal event EventHandler? SettingsRequested;
         internal event Action<string>? ThemeSelected;
 
         internal int SelectedTabIndex
@@ -39,30 +40,34 @@ namespace SteelsFab.Desktop.Windows
         internal bool IsPipeSelected => tabPipe.IsSelected;
         internal bool IsMinimized => RibbonVisibilityButton.IsChecked == true;
 
+        private void Settings_Click(object? sender, RoutedEventArgs e)
+        {
+            AppMenuButton.Flyout!.Hide();
+            SettingsRequested?.Invoke(this, e);
+        }
+
         private void Updates_Click(object? sender, RoutedEventArgs e)
         {
+            AppMenuButton.Flyout!.Hide();
             UpdateRequested?.Invoke(this, e);
         }
 
         private void ReportErrorButton_Click(object? sender, RoutedEventArgs e)
         {
+            AppMenuButton.Flyout!.Hide();
             _ = OpenBrowser(ProjectUrl);
         }
 
         private void AboutButton_Click(object? sender, RoutedEventArgs e)
         {
+            AppMenuButton.Flyout!.Hide();
             about();
-        }
-
-        internal void OpenReportError()
-        {
-            _ = OpenBrowser(ProjectUrl);
         }
 
         internal void SetUpdateAvailable(bool available)
         {
-            UpdateBadge.IsVisible = available;
-            AutomationProperties.SetItemStatus(ribbonHelpMenu, available ? Resources["Updates"] as string : null);
+            UpdateBadge.IsVisible = UpdateItemBadge.IsVisible = available;
+            AutomationProperties.SetItemStatus(AppMenuButton, available ? Resources["Updates"] as string : null);
         }
 
         private async Task OpenBrowser(string url)
@@ -86,9 +91,9 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void ThemeMenu_Click(object? sender, RoutedEventArgs e)
+        private void Theme_Click(object? sender, RoutedEventArgs e)
         {
-            ThemeSelected?.Invoke((string)((MenuItem)sender!).Tag!);
+            ThemeSelected?.Invoke((string)((RadioButton)sender!).Tag!);
         }
 
         internal void UpdateThemeMenu(string mode)
@@ -96,11 +101,9 @@ namespace SteelsFab.Desktop.Windows
             themeSystem.IsChecked = mode == "System";
             themeLight.IsChecked = mode == "Light";
             themeDark.IsChecked = mode == "Dark";
-            string labelKey = "Appearance" + mode;
-            themeGlyph.Data = (Geometry)Resources[labelKey + "Glyph"]!;
-            string? label = Resources[labelKey] as string;
-            ToolTip.SetTip(themeMenu, $"{Resources["Appearance"]} · {label}");
-            AutomationProperties.SetItemStatus(themeMenu, label);
+            string label = $"{Resources["Appearance"]}, {Resources["Settings"]}, {Resources["Help"]}";
+            ToolTip.SetTip(AppMenuButton, label);
+            AutomationProperties.SetName(AppMenuButton, label);
         }
 
         internal void UpdateVisibilityTooltip()
@@ -119,8 +122,7 @@ namespace SteelsFab.Desktop.Windows
 
         internal void SetCompact(bool compact)
         {
-            ribbonHelpMenu.IsVisible = !compact;
-            themeMenu.IsVisible = !compact;
+            AppMenu.Classes.Set("touch", compact);
             foreach (TabItem tab in new[] { tabCAD, tabNewCam, tabPipe })
             {
                 if (compact)

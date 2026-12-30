@@ -5,9 +5,6 @@
              x:Class="SteelsFab.Desktop.Windows.MainWindowRibbon"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Resources>
-    <StreamGeometry x:Key="AppearanceSystemGlyph">M 3,3 H 15 Q 16,3 16,4 V 11 Q 16,12 15,12 H 3 Q 2,12 2,11 V 4 Q 2,3 3,3 Z M 9,12 V 15 M 6,15 H 12</StreamGeometry>
-    <StreamGeometry x:Key="AppearanceLightGlyph">M 12.5,9 A 3.5,3.5 0 1 1 5.5,9 A 3.5,3.5 0 1 1 12.5,9 Z M 9,1.5 V 3 M 9,15 V 16.5 M 1.5,9 H 3 M 15,9 H 16.5 M 3.7,3.7 L 4.8,4.8 M 13.2,13.2 L 14.3,14.3 M 3.7,14.3 L 4.8,13.2 M 13.2,4.8 L 14.3,3.7</StreamGeometry>
-    <StreamGeometry x:Key="AppearanceDarkGlyph">M 15.8,11 A 7,7 0 1 1 7,2.2 A 6.3,6.3 0 0 0 15.8,11 Z</StreamGeometry>
     <StreamGeometry x:Key="HideRibbonGlyph">M 0,4 L 5,0 L 10,4</StreamGeometry>
     <StreamGeometry x:Key="ShowRibbonGlyph">M 0,0 L 5,4 L 10,0</StreamGeometry>
     <ControlTheme x:Key="ApplicationModeTabStyle" TargetType="TabItem">
@@ -31,6 +28,8 @@
     </ControlTheme>
   </UserControl.Resources>
   <UserControl.Styles>
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <StyleInclude Source="MainWindowCommandStyles.axaml" />
     <Style Selector="Button.utility, ToggleButton.utility">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
@@ -47,75 +46,86 @@
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
     </Style>
-    <Style Selector="MenuItem.appearance">
-      <Setter Property="MinWidth" Value="160" />
-      <Setter Property="MinHeight" Value="30" />
+    <Style Selector="RadioButton.choice">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="4,8" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="RadioButton.choice:checked">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="local|CommandToolButton.app-command">
+      <Setter Property="Height" Value="34" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="StackPanel.touch local|CommandToolButton.app-command">
+      <Setter Property="Height" Value="44" />
+    </Style>
+    <Style Selector="Border.update-badge">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="10" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Background" Value="{DynamicResource ThemeDanger}" />
+      <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
   </UserControl.Styles>
   <DockPanel>
-    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4" Margin="4,0,2,0">
-      <Grid Width="48">
-        <Button Name="ribbonHelpMenu" Classes="utility" Width="48"
-                AutomationProperties.Name="{DynamicResource Help}" ToolTip.Tip="{DynamicResource Help}">
-          <StackPanel Orientation="Horizontal" Spacing="4">
-            <icons:AvaloniaCommandIcon IconName="help" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
-            <Path Data="M 0,0 L 3,3 L 6,0" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
-          </StackPanel>
-          <Button.Flyout>
-            <MenuFlyout Placement="BottomEdgeAlignedRight">
-              <MenuItem Header="{DynamicResource Updates}" Click="Updates_Click">
-                <MenuItem.Icon>
-                  <Path Width="16" Height="16" Stretch="Uniform"
-                        Data="M 14,7 A 5.5,5.5 0 1 0 14.2,10.5 M 14,3.5 L 14,7 L 10.5,7"
-                        Stroke="{DynamicResource ThemeText}" StrokeThickness="1.5"
-                        StrokeLineCap="Round" StrokeJoin="Round" />
-                </MenuItem.Icon>
-              </MenuItem>
-              <MenuItem Header="{DynamicResource ReportError}" Click="ReportErrorButton_Click">
-                <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="reporterror" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
-              </MenuItem>
-              <MenuItem Header="{DynamicResource About}" Click="AboutButton_Click">
-                <MenuItem.Icon><icons:AvaloniaCommandIcon IconName="about" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" /></MenuItem.Icon>
-              </MenuItem>
-            </MenuFlyout>
-          </Button.Flyout>
-        </Button>
-        <Border x:Name="UpdateBadge" IsVisible="False" Width="12" Height="12" CornerRadius="6"
-                Background="#E45756" BorderBrush="{DynamicResource ThemeWindow}" BorderThickness="2"
-                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,1,0"
-                IsHitTestVisible="False" />
-      </Grid>
-      <Button Name="themeMenu" Classes="utility" Width="48" AutomationProperties.Name="{DynamicResource Appearance}">
-        <StackPanel Orientation="Horizontal" Spacing="4">
-          <Path Name="themeGlyph" Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceSystemGlyph}"
-                Stroke="{DynamicResource ThemeText}" StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round" />
-          <Path Data="M 0,0 L 3,3 L 6,0" Stroke="{DynamicResource ThemeText}" StrokeThickness="1.2" VerticalAlignment="Center" />
-        </StackPanel>
+    <!-- Everything about the application itself, in the same corner on every workspace and window size. -->
+    <Grid DockPanel.Dock="Right" Width="44">
+      <Button Name="AppMenuButton" Classes="utility" Width="44">
+        <icons:AvaloniaCommandIcon IconName="app-menu" Width="18" Height="18" Foreground="{DynamicResource ThemeText}" />
         <Button.Flyout>
-          <MenuFlyout Placement="BottomEdgeAlignedRight">
-            <MenuItem Name="themeSystem" Classes="appearance" Tag="System" ToggleType="Radio" GroupName="Appearance"
-                      Header="{DynamicResource AppearanceSystem}" Click="ThemeMenu_Click">
-              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceSystemGlyph}"
-                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
-            </MenuItem>
-            <MenuItem Name="themeLight" Classes="appearance" Tag="Light" ToggleType="Radio" GroupName="Appearance"
-                      Header="{DynamicResource AppearanceLight}" Click="ThemeMenu_Click">
-              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceLightGlyph}"
-                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
-            </MenuItem>
-            <MenuItem Name="themeDark" Classes="appearance" Tag="Dark" ToggleType="Radio" GroupName="Appearance"
-                      Header="{DynamicResource AppearanceDark}" Click="ThemeMenu_Click">
-              <MenuItem.Icon><Path Width="16" Height="16" Stretch="Uniform" Data="{StaticResource AppearanceDarkGlyph}"
-                                   Stroke="{DynamicResource ThemeMuted}" StrokeThickness="1.4" /></MenuItem.Icon>
-            </MenuItem>
-          </MenuFlyout>
+          <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="command-menu">
+            <StackPanel Name="AppMenu" Width="248" Margin="4">
+              <TextBlock Text="{DynamicResource Appearance}" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource ThemeMuted}" Margin="4,2,4,6" />
+              <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                <RadioButton Name="themeSystem" Grid.Column="0" Classes="choice" Tag="System" Click="Theme_Click">
+                  <StackPanel Spacing="4">
+                    <icons:AvaloniaCommandIcon IconName="appearance-system" Width="20" Height="20" HorizontalAlignment="Center"
+                                               Foreground="{Binding $parent[RadioButton].Foreground}" />
+                    <TextBlock Text="{DynamicResource AppearanceSystem}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton Name="themeLight" Grid.Column="1" Classes="choice" Tag="Light" Click="Theme_Click">
+                  <StackPanel Spacing="4">
+                    <icons:AvaloniaCommandIcon IconName="appearance-light" Width="20" Height="20" HorizontalAlignment="Center"
+                                               Foreground="{Binding $parent[RadioButton].Foreground}" />
+                    <TextBlock Text="{DynamicResource AppearanceLight}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton Name="themeDark" Grid.Column="2" Classes="choice" Tag="Dark" Click="Theme_Click">
+                  <StackPanel Spacing="4">
+                    <icons:AvaloniaCommandIcon IconName="appearance-dark" Width="20" Height="20" HorizontalAlignment="Center"
+                                               Foreground="{Binding $parent[RadioButton].Foreground}" />
+                    <TextBlock Text="{DynamicResource AppearanceDark}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                  </StackPanel>
+                </RadioButton>
+              </Grid>
+              <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="0,8,0,4" />
+              <local:CommandToolButton Name="AppSettings" Classes="app-command" IsMomentary="True" Header="{DynamicResource Settings}"
+                                       AutomationProperties.Name="{DynamicResource Settings}" IconName="setting" Click="Settings_Click" />
+              <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="0,4" />
+              <Grid>
+                <local:CommandToolButton Name="AppUpdates" Classes="app-command" IsMomentary="True" Header="{DynamicResource Updates}"
+                                         AutomationProperties.Name="{DynamicResource Updates}" IconName="updates" Click="Updates_Click" />
+                <Border Name="UpdateItemBadge" Classes="update-badge" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" />
+              </Grid>
+              <local:CommandToolButton Name="AppReportError" Classes="app-command" IsMomentary="True" Header="{DynamicResource ReportError}"
+                                       AutomationProperties.Name="{DynamicResource ReportError}" IconName="reporterror" Click="ReportErrorButton_Click" />
+              <local:CommandToolButton Name="AppAbout" Classes="app-command" IsMomentary="True" Header="{DynamicResource About}"
+                                       AutomationProperties.Name="{DynamicResource About}" IconName="about" Click="AboutButton_Click" />
+            </StackPanel>
+          </Flyout>
         </Button.Flyout>
       </Button>
-      <ToggleButton Name="RibbonVisibilityButton" Classes="utility" Width="34" Margin="0,0,4,0" IsCheckedChanged="RibbonVisibilityChanged">
-        <Path Name="RibbonChevron" Data="{StaticResource HideRibbonGlyph}" Stroke="{DynamicResource ThemeText}"
-              StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
-      </ToggleButton>
-    </StackPanel>
+      <Border Name="UpdateBadge" Classes="update-badge" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,4,0" />
+    </Grid>
+    <ToggleButton Name="RibbonVisibilityButton" DockPanel.Dock="Right" Classes="utility" Width="34" IsCheckedChanged="RibbonVisibilityChanged">
+      <Path Name="RibbonChevron" Data="{StaticResource HideRibbonGlyph}" Stroke="{DynamicResource ThemeText}"
+            StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
+    </ToggleButton>
     <local:WorkspaceTabs Name="ModeTabs" SelectedIndex="0">
       <TabControl.Template>
         <ControlTemplate>
