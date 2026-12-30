@@ -67,35 +67,6 @@
         <DockPanel Margin="5,4,4,4">
           <ToggleButton Name="LeftToolsCompact" Classes="rail-collapse" DockPanel.Dock="Top" />
                   <TextBlock Name="SelectionHint" DockPanel.Dock="Top" Classes="tool-heading" IsVisible="False" TextWrapping="Wrap" />
-                  <Border Name="BottomGlobalTools" DockPanel.Dock="Bottom" IsVisible="False" Classes="tool-group">
-                    <local:ToolGroupPanel>
-                      <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource Help}" />
-                      <local:CommandToolButton Classes="side-command menu" Name="BottomInfo" IsMomentary="True"
-                                               Header="{DynamicResource Help}" AutomationProperties.Name="{DynamicResource Help}" IconName="help">
-                        <local:CommandToolButton.Flyout>
-                          <Flyout Placement="Top" FlyoutPresenterClasses="command-menu">
-                            <StackPanel MinWidth="180">
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource Updates}" IconName="redo" Click="BottomUpdates_Click" />
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource ReportError}" IconName="reporterror" Click="BottomReportError_Click" />
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Header="{DynamicResource About}" IconName="about" Click="BottomAbout_Click" />
-                            </StackPanel>
-                          </Flyout>
-                        </local:CommandToolButton.Flyout>
-                      </local:CommandToolButton>
-                      <local:CommandToolButton Classes="side-command menu" Name="BottomTheme" IsMomentary="True"
-                                               Header="{DynamicResource Appearance}" AutomationProperties.Name="{DynamicResource Appearance}" IconName="setting">
-                        <local:CommandToolButton.Flyout>
-                          <Flyout Placement="Top" FlyoutPresenterClasses="command-menu">
-                            <StackPanel MinWidth="180">
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Tag="System" Header="{DynamicResource AppearanceSystem}" Click="BottomTheme_Click" />
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Tag="Light" Header="{DynamicResource AppearanceLight}" Click="BottomTheme_Click" />
-                              <local:CommandToolButton Classes="side-command" IsMomentary="True" Tag="Dark" Header="{DynamicResource AppearanceDark}" Click="BottomTheme_Click" />
-                            </StackPanel>
-                          </Flyout>
-                        </local:CommandToolButton.Flyout>
-                      </local:CommandToolButton>
-                    </local:ToolGroupPanel>
-                  </Border>
           <ScrollViewer Name="LeftToolScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
               <StackPanel>
               <Border Classes="tool-group">

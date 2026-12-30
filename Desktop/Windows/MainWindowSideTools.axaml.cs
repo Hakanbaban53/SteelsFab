@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 
 namespace SteelsFab.Desktop.Windows
@@ -38,7 +37,7 @@ namespace SteelsFab.Desktop.Windows
             SelectionHint.Text = Localization.LocalizedText.Get("Cam.SelectFirstHint");
             SetActionText(ApplyCadCorrection, "Workspace.ApplyCorrection");
             SetActionText(CancelCadCorrection, "Workspace.CancelCorrection");
-            menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore, BottomInfo, BottomTheme];
+            menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore];
             foreach (CommandToolButton menu in menus)
             {
                 if (menu.Flyout is Flyout flyout && flyout.Content is Control content)
@@ -84,10 +83,6 @@ namespace SteelsFab.Desktop.Windows
         }
 
         internal event EventHandler? MenuOpened;
-        internal event EventHandler? UpdateRequested;
-        internal event EventHandler? ReportErrorRequested;
-        internal event EventHandler? AboutRequested;
-        internal event Action<string>? ThemeSelected;
 
         internal void BindCommand(CommandToolButton button, Action<object> action, bool closeMenus = true)
         {
@@ -190,7 +185,6 @@ namespace SteelsFab.Desktop.Windows
             bool moveButtons = phone != isPhone;
             desktop = isDesktop;
             phone = isPhone;
-            BottomGlobalTools.IsVisible = !desktop;
             if (moveButtons)
             {
                 PlaceBottomCommands();
@@ -295,27 +289,6 @@ namespace SteelsFab.Desktop.Windows
 
             LeftRailContent.IsVisible = !phone;
             BottomTools.IsVisible = phone;
-            BottomGlobalTools.IsVisible = !desktop;
-        }
-
-        private void BottomUpdates_Click(object? sender, RoutedEventArgs e)
-        {
-            UpdateRequested?.Invoke(this, e);
-        }
-
-        private void BottomReportError_Click(object? sender, RoutedEventArgs e)
-        {
-            ReportErrorRequested?.Invoke(this, e);
-        }
-
-        private void BottomAbout_Click(object? sender, RoutedEventArgs e)
-        {
-            AboutRequested?.Invoke(this, e);
-        }
-
-        private void BottomTheme_Click(object? sender, RoutedEventArgs e)
-        {
-            ThemeSelected?.Invoke((string)((Control)sender!).Tag!);
         }
 
         internal void CloseMenus()
