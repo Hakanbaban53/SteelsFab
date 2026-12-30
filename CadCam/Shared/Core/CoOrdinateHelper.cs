@@ -14,7 +14,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public CommonCanvas? CurrentCanvas { get; set; }
 
-        public double CurrentHitWidth => GetHitWidth(4.0);
+        // Allow a near miss without widening geometry tolerances or the snap aperture.
+        public double CurrentHitWidth => GetHitWidth(6.0);
 
         public double CurrentSnapHitWidth => GetHitWidth(7.0);
 

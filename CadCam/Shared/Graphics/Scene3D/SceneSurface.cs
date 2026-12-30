@@ -190,7 +190,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         {
             ArgumentNullException.ThrowIfNull(e);
             base.OnPointerWheelChanged(e);
-            interaction.ZoomAt(e.GetPosition(this), -e.Delta.Y * .12);
+            double delta = Configuration.GetConfiguration().IsReverseZoom ? -e.Delta.Y : e.Delta.Y;
+            interaction.ZoomAt(e.GetPosition(this), -delta * .12);
             e.Handled = true;
         }
 

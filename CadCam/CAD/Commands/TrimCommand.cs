@@ -13,9 +13,89 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private List<IDrawObject> CuttingObjects { get; set; }
 
+        internal List<IDrawObject> RemovalPreview { get; } = [];
+
+        public override void Cancel()
+        {
+            ClearPreview();
+        }
+
+        public override void Complete()
+        {
+            ClearPreview();
+        }
+
+        private void ClearPreview()
+        {
+            RemovalPreview.Clear();
+            CurrentCanvas?.DoInvalidate();
+        }
+
+        private void UpdatePreview(UnitPoint mousePoint)
+        {
+            RemovalPreview.Clear();
+            MousePoint = mousePoint;
+            IDrawObject? target = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, mousePoint).FirstOrDefault();
+            if (target != null)
+            {
+                CuttingObjects = GetObjectInLineCurveForm([.. CurrentCanvas.DataModel.DrawingObjects.Where(shape => shape != target)]);
+                double hitWidth = CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth;
+                switch (target)
+                {
+                    case LineTool { ObjectType: CommonEnums.EShape.Line } line:
+                        List<LineParameter> lines = SplitLine(line);
+                        if (lines.Count > 1 && lines.FirstOrDefault(part => LineHelper.IsPointInLine(part, mousePoint, hitWidth)) is { } linePart)
+                        {
+                            RemovalPreview.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, linePart));
+                        }
+                        break;
+                    case Arc3Tool { ObjectType: CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 } arc3:
+                        List<Arc3Parameter> arc3Parts = SplitArc3(arc3);
+                        if (arc3Parts.Count > 1 && arc3Parts.FirstOrDefault(part => ArcHelper.IsPointOnArc(part.GetArcParameter(), mousePoint, hitWidth)) is { } arc3Part)
+                        {
+                            RemovalPreview.Add(ShapeFactory.CreateShape(arc3.ObjectType, arc3Part));
+                        }
+                        break;
+                    case RectangleTool { ObjectType: CommonEnums.EShape.Rectangle }:
+                    case EllipseTool { ObjectType: CommonEnums.EShape.Ellipse }:
+                    case PolygonTool { ObjectType: CommonEnums.EShape.Polygon }:
+                        TrimLinearContour(target.Clone(), previewOnly: true);
+                        break;
+                    case PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline:
+                        TrimPolyLine((PolyLineTool)polyline.Clone(), previewOnly: true);
+                        break;
+                    case SplineTool { ObjectType: CommonEnums.EShape.Spline } spline:
+                        TrimSpline((SplineTool)spline.Clone(), previewOnly: true);
+                        break;
+                    default:
+                        List<ArcParameter> arcs = target switch
+                        {
+                            CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => SplitCircle(circle),
+                            ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => SplitArc(arc),
+                            CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => SplitCurve(curve),
+                            _ => []
+                        };
+                        if (arcs.Count > 1 && arcs.FirstOrDefault(part => ArcHelper.IsPointOnArc(part, mousePoint, hitWidth)) is { } arcPart)
+                        {
+                            RemovalPreview.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcPart));
+                        }
+                        break;
+                }
+            }
+            foreach (IDrawObject piece in RemovalPreview)
+            {
+                piece.SetMouseHover(true);
+            }
+            CurrentCanvas.DoInvalidate();
+        }
+
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
             ShowCommandStatus();
+            if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseMove)
+            {
+                UpdatePreview(mousePoint);
+            }
         }
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
@@ -23,6 +103,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             ArgumentNullException.ThrowIfNull(hitList);
             if (CanExecute())
             {
+                ClearPreview();
                 TrimAt(hitList, mousePoint);
             }
         }
@@ -93,14 +174,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void TrimSpline(SplineTool splineTool)
+        private void TrimSpline(SplineTool splineTool, bool previewOnly = false)
         {
             List<UnitPoint> splinePoints = splineTool.SplineParam.SplinePoints;
             PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splinePoints]);
             List<IDrawObject> list = [polyLine];
             List<IDrawObject> drawObjects = CorrectContourCommand.CorrectShapesForCam(list);
             List<IDrawObject> otherDrawObjects = [.. GetObjectInLineCurveForm(drawObjects)];
-            TrimPolyLineSegments(otherDrawObjects, polyLine, splineTool);
+            TrimPolyLineSegments(otherDrawObjects, polyLine, splineTool, previewOnly);
         }
 
         private void TrimLine(LineTool target)
@@ -322,7 +403,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private void TrimLinearContour(IDrawObject target)
+        private void TrimLinearContour(IDrawObject target, bool previewOnly = false)
         {
             List<IDrawObject> segments = GetObjectInLineCurveForm([target]);
             if (segments.Count < 2 || segments.Any(segment => segment is not LineTool))
@@ -332,18 +413,18 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<UnitPoint> points = [.. segments.Cast<LineTool>().Select(line => line.LineParam.StartPoint)];
             points.Add(points[0]);
             PolyLineTool polyline = (PolyLineTool)ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(points));
-            TrimPolyLineSegments(segments, polyline, target);
+            TrimPolyLineSegments(segments, polyline, target, previewOnly);
         }
 
-        private void TrimPolyLine(PolyLineTool polyLineTool)
+        private void TrimPolyLine(PolyLineTool polyLineTool, bool previewOnly = false)
         {
             List<IDrawObject> list = [polyLineTool];
             List<IDrawObject> drawObjects = list;
             List<IDrawObject> otherDrawObjects = [.. GetObjectInLineCurveForm(drawObjects)];
-            TrimPolyLineSegments(otherDrawObjects, polyLineTool, polyLineTool);
+            TrimPolyLineSegments(otherDrawObjects, polyLineTool, polyLineTool, previewOnly);
         }
 
-        private void TrimPolyLineSegments(List<IDrawObject> drawObjects, PolyLineTool polyLine, IDrawObject target)
+        private void TrimPolyLineSegments(List<IDrawObject> drawObjects, PolyLineTool polyLine, IDrawObject target, bool previewOnly = false)
         {
             ShapeHelper.ArrangeShapesInStartEndFormat(ref drawObjects);
             List<LineParameter> list = [];
@@ -369,6 +450,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             List<LineTool> lines = [.. list.Select(parameter => (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, parameter))];
+            // Preserve the original pieces before the wraparound selection removes any.
+            List<LineTool>? previewSegments = previewOnly ? [.. lines] : null;
             int num = -1;
             for (int index = 0; index < lines.Count; index++)
             {
@@ -615,7 +698,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (unitPoints.Count != 0 || otherUnitPoints.Count != 0)
             {
-                ReplaceWithPolyLines([unitPoints, otherUnitPoints], target);
+                if (previewSegments != null)
+                {
+                    // Use the exact same cut indices as the edit, without touching the model.
+                    IEnumerable<LineTool> kept = lines.Take(previousCutIndex).Concat(lines.Skip(nextCutIndex + 1));
+                    RemovalPreview.AddRange(previewSegments.Except(kept));
+                }
+                else
+                {
+                    ReplaceWithPolyLines([unitPoints, otherUnitPoints], target);
+                }
             }
         }
 

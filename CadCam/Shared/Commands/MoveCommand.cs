@@ -257,6 +257,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (keySenderType == CommandEnums.KeySenderType.KeyDown)
                 {
                     HandleKey(key);
+                    CurrentCanvas.DoInvalidate();
                 }
             }
         }
