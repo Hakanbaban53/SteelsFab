@@ -19,6 +19,7 @@ namespace SteelsFab.Desktop.Windows
         private CadCanvasControl? cadCanvas;
         private bool cadBeside;
         private double cadPanelWidth;
+        private bool cadTouch;
 
         public DrawingWorkspaceSurface()
         {
@@ -62,12 +63,18 @@ namespace SteelsFab.Desktop.Windows
         }
 
         /// <summary>Puts the CAD panel beside the drawing, or takes it away where there is no room.</summary>
-        internal void PlaceCadPanel(bool beside, double width)
+        /// <param name="beside">Whether the panel stands beside the drawing instead of under it.</param>
+        /// <param name="width">The width of a panel beside the drawing.</param>
+        /// <param name="touch">Whether fingers use a panel beside the drawing; a drawer below it always is for touch.</param>
+        internal void PlaceCadPanel(bool beside, double width, bool touch = false)
         {
-            if (cadBeside == beside && cadPanelWidth == width)
+            touch |= !beside;
+            if (cadBeside == beside && cadPanelWidth == width && cadTouch == touch)
             {
                 return;
             }
+
+            cadTouch = touch;
 
             cadBeside = beside;
             cadPanelWidth = width;
@@ -81,7 +88,7 @@ namespace SteelsFab.Desktop.Windows
             AutomationProperties.SetAutomationId(cam, "camCanvasDx");
             CadSurface.Content = cad;
             cadCanvas = cad;
-            CadSidePanel.Child = cad.SidePanel;
+            CadDrawer.Panel = cad.SidePanel;
             CamSurface.Content = cam;
             HorizontalRuler.Content = horizontalRuler;
             VerticalRuler.Content = verticalRuler;
@@ -140,32 +147,26 @@ namespace SteelsFab.Desktop.Windows
 
             SidePanel.IsVisible = beside && edge.IsOpen;
             CadSidePanel.IsVisible = cadPanel && cadEdge.IsOpen;
-            // A phone keeps the same panel in a drawer below the drawing; closing a wide panel still floats its values.
-            bool cadPhone = !cam && !cadBeside;
-            CadDrawer.IsVisible = cadPhone;
-            CadDrawer.SetAvailable(Bounds.Height);
+            // One panel, moved rather than copied: selection, tool values and parts keep the same state. Closing it beside
+            // the drawing still floats its values.
+            Border place = cadBeside ? CadSidePanel : CadTools;
+            if (CadDrawer.Parent != place)
+            {
+                CadSidePanel.Child = CadTools.Child = null;
+                place.Child = CadDrawer;
+            }
+
+            CadTools.IsVisible = !cam && !cadBeside;
+            CadDrawer.SetLayout(cadBeside, cadTouch, Bounds.Height);
             if (cadCanvas is { } cad)
             {
-                // One panel, moved rather than copied: selection, tool values and parts keep the same state.
-                if (CadDrawer.Panel == null != cadBeside)
-                {
-                    CadSidePanel.Child = null;
-                    CadDrawer.Panel = null;
-                    if (cadBeside)
-                    {
-                        CadSidePanel.Child = cad.SidePanel;
-                    }
-                    else
-                    {
-                        CadDrawer.Panel = cad.SidePanel;
-                    }
-                }
+                cad.SidePanel.IsTouch = cadTouch;
                 cad.DockInspector(!cadBeside || cadEdge.IsOpen, !cadBeside);
             }
             ShowCadTouchTools();
             CamTools.IsVisible = cam && !sidePanel;
             // On touch screens the floating canvas tools do the work of the status bar.
-            StatusBar.IsVisible = !CamTools.IsVisible && !cadPhone;
+            StatusBar.IsVisible = !CamTools.IsVisible && (cam || !cadTouch);
             ShowCamOverlay();
         }
 
@@ -173,7 +174,15 @@ namespace SteelsFab.Desktop.Windows
         private void ShowCadTouchTools()
         {
             CadTouchTools.IsCompact = CadDrawer.IsOpen;
-            CadTouchTools.IsVisible = !cam && !cadBeside && CadSurface.Bounds.Height >= 150;
+            CadTouchTools.HasValuesButton = !cadBeside;
+            CadTouchTools.IsVisible = !cam && cadTouch && CadSurface.Bounds.Height >= 150;
+            // A phone has no room for the pointer's place beside the values that are typed.
+            CadCoordinates.IsVisible = CadTouchTools.IsVisible && CadSurface.Bounds.Width >= 560;
+        }
+
+        internal void ShowCadCoordinates(string x, string y, string unit)
+        {
+            CadCoordinatesText.Text = $"X {x}   Y {y}   {unit}";
         }
 
         // A drawer pulled up leaves too little canvas for the floating tools, which would only be cut off.

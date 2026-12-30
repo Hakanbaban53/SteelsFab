@@ -46,6 +46,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
         public CadToolSettings(string title)
         {
             Title = title;
+            // In a wide drawer the values stay together instead of standing far apart.
+            MaxWidth = 520;
             Styles.Add(new StyleInclude(new Uri("avares://SteelsFab.CadCam/"))
             {
                 Source = new Uri("avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml")
@@ -195,7 +197,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     Classes = { "segment" },
                     Content = new TextBlock { Text = text, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis },
                     HorizontalAlignment = HorizontalAlignment.Stretch,
-                    MinHeight = 32
+                    MinHeight = 36
                 };
                 segment.Click += ReturnToTyping;
                 return segment;

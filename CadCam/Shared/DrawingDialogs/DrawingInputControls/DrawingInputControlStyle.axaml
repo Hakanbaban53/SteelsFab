@@ -29,4 +29,10 @@
     <!-- A phone opens its number pad, not the letter keyboard. -->
     <Setter Property="TextInputOptions.ContentType" Value="Number" />
   </Style>
+  <!-- Fingers need taller boxes and choices in the panel beside the drawing. -->
+  <Style Selector=":is(UserControl).touch TextBox.drawing-input-number">
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="MinWidth" Value="104" />
+    <Setter Property="MaxWidth" Value="104" />
+  </Style>
 </Styles>

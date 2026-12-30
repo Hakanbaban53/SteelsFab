@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private readonly TextBlock name = new() { FontSize = 14, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
         private readonly TextBlock size = new() { FontSize = 14, Margin = new Thickness(8, 0, 0, 0) };
         private readonly TextBlock hint = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 10) };
-        private readonly StackPanel list = new();
+        private readonly SideBySidePanel list = new();
         private readonly ItemsControl rows = new();
         private readonly StackPanel check = new();
         private readonly DispatcherTimer refresh = new() { Interval = TimeSpan.FromMilliseconds(150) };
@@ -42,7 +42,28 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private bool reading;
         private readonly ScrollViewer scroll = new() { HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         private readonly StackPanel body = new();
+        private readonly StackPanel partList = new();
         private bool phone;
+        private bool touch;
+
+        /// <summary>Whether fingers use the panel, which then has taller rows and boxes.</summary>
+        internal bool IsTouch
+        {
+            get => touch;
+            set
+            {
+                if (touch == value)
+                {
+                    return;
+                }
+                touch = value;
+                Classes.Set("touch", touch);
+                readDrawing = null;
+                Refresh();
+            }
+        }
+
+        /// <summary>Whether the panel is the drawer under the drawing, where it is wide and low.</summary>
         internal bool IsPhone
         {
             get => phone;
@@ -55,7 +76,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 phone = value;
                 _ = this.Bind(BackgroundProperty, new DynamicResourceExtension(phone ? "ThemeSurface" : "ThemeRaised"));
                 body.Margin = new Thickness(phone ? 8 : 12, phone ? 0 : 10, phone ? 8 : 12, 10);
-                list.Children[0].IsVisible = !phone;
+                partList.Children[0].IsVisible = !phone;
                 readDrawing = null;
                 if (canvas != null)
                 {
@@ -81,7 +102,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             DockPanel title = new() { Margin = new Thickness(4, 2, 4, 4), Children = { size, name } };
             DockPanel.SetDock(size, Dock.Right);
             name.VerticalAlignment = size.VerticalAlignment = VerticalAlignment.Center;
-            list.Children.AddRange([Heading("CadPanel.Parts"), rows, check]);
+            partList.Children.AddRange([Heading("CadPanel.Parts"), rows]);
+            list.Children.AddRange([partList, check]);
             Border line = new() { Height = 1 };
             _ = line.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
             body.Margin = new Thickness(12, 10);
@@ -120,7 +142,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>Writes the texts again after the language changed.</summary>
         internal void RefreshText()
         {
-            ((TextBlock)list.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", CultureInfo.CurrentUICulture);
+            ((TextBlock)partList.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", CultureInfo.CurrentUICulture);
             readDrawing = null;
             if (canvas != null)
             {
@@ -227,7 +249,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             hint.IsVisible = empty && !reading;
             list.IsVisible = !empty;
             rows.IsVisible = parts.Groups.Count > 0;
-            list.Children[0].IsVisible = rows.IsVisible && !phone;
+            partList.Children[0].IsVisible = rows.IsVisible && !phone;
         }
 
         private void ReadParts()
@@ -355,7 +377,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Button choice = new()
             {
                 Content = Line(icon, text, depth),
-                MinHeight = phone ? 44 : 32,
+                MinHeight = touch ? 44 : 32,
                 Padding = new Thickness(0),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Left,

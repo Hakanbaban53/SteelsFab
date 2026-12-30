@@ -180,7 +180,7 @@ namespace SteelsFab.Tests
             return CadToolTests.Run(() =>
             {
                 MainWindowTopTools tools = new();
-                tools.ApplyLayout(desktop, phone, phone ? 412 : 900, 850);
+                tools.ApplyLayout(desktop, phone, phone ? 412 : 1100, 850);
                 tools.SetMode(cam: false);
 
                 Assert.Equal(phone, tools.FindControl<Decorator>("CadRowHost")!.Child == null);

@@ -313,7 +313,9 @@ namespace SteelsFab.Desktop.Windows
             bool side = commandLayout == CommandLayout.Desktop;
             bool phone = commandLayout == CommandLayout.Phone;
             drawingSurface.PlaceCamTools(camWorkspacePanel, side);
-            drawingSurface.PlaceCadPanel(beside: !phone, side ? 260 : 240);
+            // An upright tablet has the width of its drawing taken by a side panel, so it gets the drawer as CAM does.
+            bool cadBeside = side || (!phone && Bounds.Width >= MainWindowTopTools.CadRowWidth);
+            drawingSurface.PlaceCadPanel(cadBeside, side ? 260 : 280, touch: !side);
             camWorkspacePanel.SetLayout(side, phone, drawingSurface.Bounds.Height > 0 ? drawingSurface.Bounds.Height : height);
             if (camOverlay != null)
             {

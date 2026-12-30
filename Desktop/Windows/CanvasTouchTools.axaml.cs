@@ -54,7 +54,7 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>CAD edits the values of a shape and tracks points; CAM shows its rapid moves.</summary>
         internal void UseForCad()
         {
-            ValuesButton.IsVisible = TrackingToggle.IsVisible = true;
+            HasValuesButton = TrackingToggle.IsVisible = true;
             RapidToggle.IsVisible = false;
         }
 
@@ -67,6 +67,13 @@ namespace SteelsFab.Desktop.Windows
                 compact = value;
                 ShowTask();
             }
+        }
+
+        /// <summary>The values are one tap away in a closed drawer; beside the drawing they are on screen already.</summary>
+        internal bool HasValuesButton
+        {
+            get => ValuesButton.IsVisible;
+            set => ValuesButton.IsVisible = value;
         }
 
         internal void ShowModes(bool snap, bool orthogonal, bool rapidMoves = false, bool tracking = false)
