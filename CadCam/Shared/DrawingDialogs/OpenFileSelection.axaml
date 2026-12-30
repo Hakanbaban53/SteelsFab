@@ -26,8 +26,8 @@
                   Margin="8,0" AutomationProperties.LabeledBy="{Binding #fileTypeLabel}"
                   DisplayMemberBinding="{ReflectionBinding Value}" SelectionChanged="OnFileTypesSelectionChanged" />
         <WrapPanel Name="openActions" Grid.Column="2" HorizontalAlignment="Right">
-          <Button Classes="application-dialog open-footer" Name="btnOpen" Content="{DynamicResource Open}" Click="OnOpenClick" IsDefault="{Binding !#fileExplorerHost.IsKeyboardFocusWithin}" />
           <Button Classes="application-dialog open-footer" Name="btnCancel" Content="{DynamicResource Cancel}" Click="OnCancelClick" IsCancel="True" />
+          <Button Classes="application-dialog open-footer" Name="btnOpen" Content="{DynamicResource Open}" Click="OnOpenClick" IsDefault="{Binding !#fileExplorerHost.IsKeyboardFocusWithin}" />
         </WrapPanel>
       </Grid>
     </Border>

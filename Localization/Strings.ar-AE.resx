@@ -7770,7 +7770,7 @@ English to Arabic translation
     <value>اللوح {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>القطع المحددة: {0}</value>
+    <value>المحدد: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>لم يتبق ما يُنسخ</value>
@@ -7792,5 +7792,17 @@ English to Arabic translation
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>مسار القطع</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>لا يوجد ترتيب مفتوح</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>ابدأ ترتيبًا جديدًا أو افتح ترتيبًا محفوظًا.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>القطع</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>لا توجد أشكال بعد. تصفّح ملفات الرسم أو أضف أشكالًا قياسية.</value>
   </data>
 </root>

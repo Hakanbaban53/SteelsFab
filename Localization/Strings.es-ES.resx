@@ -7758,7 +7758,7 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
     <value>Chapa {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} piezas seleccionadas</value>
+    <value>Seleccionadas: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>no quedan para copiar</value>
@@ -7780,5 +7780,17 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Trayectoria</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Ningún trabajo abierto</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Empiece un trabajo nuevo o abra un anidado guardado.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Corte</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Aún no hay piezas. Busque archivos de dibujo o agregue formas estándar.</value>
   </data>
 </root>

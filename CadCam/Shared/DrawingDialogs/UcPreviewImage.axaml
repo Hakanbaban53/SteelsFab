@@ -3,6 +3,6 @@
   <Grid Background="{DynamicResource ThemeCanvas}">
     <Image Name="imgPreviewCanvas" Stretch="Uniform" />
     <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
-               Foreground="{DynamicResource ThemeDanger}" FontSize="15" />
+               Foreground="{DynamicResource ThemeMuted}" FontSize="15" />
   </Grid>
 </UserControl>

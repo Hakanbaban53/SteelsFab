@@ -1,6 +1,7 @@
 using SteelsFab.CadCam.CAM.DrawingDialogs;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data;
 using SteelsFab.Localization;
@@ -14,7 +15,7 @@ using DrawingModifiers = Avalonia.Input.KeyModifiers;
 
 namespace SteelsFab.Desktop.Windows
 {
-    /// <summary>Keeps the canvas overlay, the sheet figures and the selection-dependent commands in step with the CAM canvas.</summary>
+    /// <summary>Keeps the canvas overlay, the sheet figures, undo and the selection-dependent commands in step with the canvas.</summary>
     internal sealed partial class MainWorkspace
     {
         private CamCanvasOverlay? camOverlay;
@@ -48,6 +49,11 @@ namespace SteelsFab.Desktop.Windows
             camOverlay.CopyRequested += () => Run(QuickAccessCopyShape_Click);
             camOverlay.MirrorRequested += () => Run(QuickAccessHMirror_Click);
             camOverlay.DeleteRequested += () => Run(QuickAccessDeleteShape_Click);
+
+            CamEmptyJob emptyJob = drawingSurface.EmptyJob;
+            emptyJob.NewJob.Click += (_, _) => Run(NewJobButton_Click);
+            emptyJob.OpenNesting.Click += (_, _) => Run(QuickAccessOpen_Click);
+            emptyJob.AddSheet.Click += (_, _) => Run(CamAddSheet_Click);
         }
 
         private void RefreshCamOverlayResources()
@@ -57,6 +63,8 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
+            drawingSurface.EmptyJob.RefreshResources();
+            drawingSurface.EmptyJob.FlowDirection = camWorkspacePanel!.FlowDirection;
             DialogHelper.ApplyThemeResources(camOverlay);
             DialogHelper.ApplyLocalizedResources(camOverlay, "ucoptiondialog");
             foreach (string key in new[] { "PartSpacing", "CamPartSpacingInvalid", "FitToWindow", "LPB_MoveShape", "LPB_RotateShape",
@@ -69,7 +77,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             camOverlay.Resources["Cam.ShowRapidMoves"] = LocalizedText.GetRequired("Cam.ShowRapidMoves");
-            camOverlay.FlowDirection = camWorkspacePanel!.FlowDirection;
+            camOverlay.FlowDirection = camWorkspacePanel.FlowDirection;
             drawingSurface.DescribeSidePanel(TryFindText("Parts") ?? string.Empty);
             ScheduleCamState();
         }
@@ -92,6 +100,9 @@ namespace SteelsFab.Desktop.Windows
 
         private void RefreshCamState()
         {
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas : camCanvas;
+            sideTools.qabtnUndo.IsEnabled = canvas.DataModel?.CanUndo() == true;
+            sideTools.qabtnRedo.IsEnabled = canvas.DataModel?.CanRedo() == true;
             bool cam = CurrentAppMode is CommonEnums.EApplicationMode.CAM or CommonEnums.EApplicationMode.PipeCam;
             List<CAMShapeTool> selected = cam && camCanvas.DataModel != null
                 ? [.. camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()] : [];
@@ -114,6 +125,7 @@ namespace SteelsFab.Desktop.Windows
                 TryFindText(IsPipeCamPanel ? "PipeCuttingDirection" : "CuttingStrategy") ?? string.Empty);
             camOverlay.ShowModes(camCanvas.ConfigurationSettings?.SnapPointSettings?.SnapPointEnable == true,
                 camCanvas.CanDrawStraight, Configuration.GetConfiguration().ShowRapidMoves);
+            drawingSurface.ShowEmptyJob(CamSheetsCount == 0 && !IsCamBusy, canAddSheet: CamPartsCount > 0);
             RefreshSheetFigures(sheet);
         }
 

@@ -26,12 +26,11 @@
     <TextBlock x:Name="txtToleranceHint" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}" />
     <TextBlock Name="validationMessage" IsVisible="False" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeDanger}" />
     <WrapPanel HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button x:Name="btnNo" Classes="application-dialog" MinWidth="70" Content="{DynamicResource Cancel}" IsCancel="True" Click="OnNoClick" />
       <Button x:Name="btnStartDetecting" Classes="application-dialog" MinWidth="70"
-              Content="{DynamicResource StartDetecting}" IsDefault="True" Click="OnStartDetectingClick" />
+              Content="{DynamicResource StartDetecting}" IsDefault="True" Click="OnStartDetectingClick" Margin="8,0,0,0" />
       <Button x:Name="btnFixError" Classes="application-dialog" MinWidth="70"
               Margin="8,0,0,0" Content="{DynamicResource FixError}" Click="OnFixErrorClick" />
-      <Button x:Name="btnNo" Classes="application-dialog" MinWidth="70"
-              Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="OnNoClick" />
     </WrapPanel>
   </StackPanel>
   </ScrollViewer>

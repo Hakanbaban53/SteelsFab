@@ -8009,7 +8009,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
     <value>Blech {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>{0} Teile ausgewählt</value>
+    <value>Ausgewählt: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>keine zum Kopieren übrig</value>
@@ -8031,5 +8031,17 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Werkzeugweg</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Kein Auftrag geöffnet</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Starten Sie einen neuen Auftrag oder öffnen Sie ein gespeichertes Nesting.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Schneiden</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Noch keine Teile. Wählen Sie Zeichnungsdateien oder fügen Sie Standardformen hinzu.</value>
   </data>
 </root>

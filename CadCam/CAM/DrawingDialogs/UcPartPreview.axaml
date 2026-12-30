@@ -32,7 +32,7 @@
       <Grid>
         <Image x:Name="imgPreview" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
         <TextBlock x:Name="tbNoDataMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
-                   Foreground="{DynamicResource ThemeDanger}" IsVisible="False" />
+                   Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
       </Grid>
     </Border>
     <StackPanel x:Name="gridPartDetails" Grid.Row="2" Margin="0,5,0,0">

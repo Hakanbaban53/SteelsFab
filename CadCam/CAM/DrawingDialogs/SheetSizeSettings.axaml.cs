@@ -10,32 +10,33 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             InitializeComponent();
         }
 
-        internal void UseTouchLayout()
-        {
-            Classes.Add("touch");
-        }
-
         private void UpdateLayoutForSize(object sender, SizeChangedEventArgs e)
         {
-            bool stack = e.NewSize.Width < 500 || e.NewSize.Height < 240;
-            if (stack == (sheetPreview.Parent == sheetInputs))
+            StackPreview(e.NewSize, sheetLayout, sheetPreview, sheetFields, sheetInputs, stackedHeight: 128);
+        }
+
+        /// <summary>Shows the preview beside the fields, or below them where the two do not fit side by side.</summary>
+        internal static void StackPreview(Size size, Grid layout, Control preview, Control fields, Panel inputs, double stackedHeight)
+        {
+            bool stack = size.Width < 500 || size.Height < 240;
+            if (stack == (preview.Parent == inputs))
             {
                 return;
             }
 
-            sheetLayout.ColumnDefinitions[1].Width = new GridLength(stack ? 0 : 276);
-            Grid.SetColumn(sheetFields, stack ? 0 : 1);
-            sheetPreview.Margin = stack ? new Thickness(0, 8, 0, 0) : new Thickness(0, 0, 12, 0);
-            sheetPreview.Height = stack ? 128 : double.NaN;
+            layout.ColumnDefinitions[1].Width = new GridLength(stack ? 0 : 276);
+            Grid.SetColumn(fields, stack ? 0 : 1);
+            preview.Margin = stack ? new Thickness(0, 8, 0, 0) : new Thickness(0, 0, 12, 0);
+            preview.Height = stack ? stackedHeight : double.NaN;
             if (stack)
             {
-                _ = sheetLayout.Children.Remove(sheetPreview);
-                sheetInputs.Children.Add(sheetPreview);
+                _ = layout.Children.Remove(preview);
+                inputs.Children.Add(preview);
             }
             else
             {
-                _ = sheetInputs.Children.Remove(sheetPreview);
-                sheetLayout.Children.Insert(0, sheetPreview);
+                _ = inputs.Children.Remove(preview);
+                layout.Children.Insert(0, preview);
             }
         }
     }

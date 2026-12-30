@@ -109,10 +109,10 @@
       <TextBlock Name="validationMessage" IsVisible="False" TextWrapping="Wrap" Margin="9,4"
                  Foreground="{DynamicResource ThemeDanger}" />
       <WrapPanel HorizontalAlignment="Right" Margin="5,3">
-      <Button Classes="application-dialog" Name="btnSave" IsDefault="True" MinWidth="75" Margin="4"
-              Content="{DynamicResource Ok}" Click="OnSaveClick" />
       <Button Classes="application-dialog" IsCancel="True" Click="OnCancelClick" MinWidth="75" Margin="4"
               Content="{DynamicResource Cancel}" />
+      <Button Classes="application-dialog" Name="btnSave" IsDefault="True" MinWidth="75" Margin="4"
+              Content="{DynamicResource Ok}" Click="OnSaveClick" />
       <Button Classes="application-dialog" Name="btnReset" MinWidth="75" Margin="4"
               Content="{DynamicResource Reset}" Click="OnResetClick" />
       </WrapPanel>

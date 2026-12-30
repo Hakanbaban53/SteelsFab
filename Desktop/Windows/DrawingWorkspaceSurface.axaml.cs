@@ -12,6 +12,7 @@ namespace SteelsFab.Desktop.Windows
     {
         private bool cam;
         private bool sidePanel;
+        private bool emptyJob;
         private Control? camTools;
         private readonly PanelEdge edge;
 
@@ -32,6 +33,15 @@ namespace SteelsFab.Desktop.Windows
 
         /// <summary>Whether the CAM panel stands open beside the canvas.</summary>
         internal bool IsSidePanelOpen => sidePanel && edge.IsOpen;
+
+        internal CamEmptyJob EmptyJob => EmptyJobView;
+
+        internal void ShowEmptyJob(bool empty, bool canAddSheet)
+        {
+            emptyJob = empty;
+            EmptyJobView.AddSheet.IsVisible = canAddSheet;
+            ShowCamOverlay();
+        }
 
         internal void DescribeSidePanel(string name)
         {
@@ -104,7 +114,8 @@ namespace SteelsFab.Desktop.Windows
         // A drawer pulled up leaves too little canvas for the floating tools, which would only be cut off.
         private void ShowCamOverlay()
         {
-            CamOverlay.IsVisible = cam && (sidePanel || CamSurface.Bounds.Height >= 150);
+            EmptyJobView.IsVisible = cam && emptyJob;
+            CamOverlay.IsVisible = cam && !emptyJob && (sidePanel || CamSurface.Bounds.Height >= 150);
         }
 
         internal void SetRulerSize(double size)

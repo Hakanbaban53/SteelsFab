@@ -79,6 +79,11 @@
       <Button Name="CamSortParts" DockPanel.Dock="Right" Classes="pill" MinHeight="32" IsEnabled="{Binding PartSortingAvailable}"
               Click="CamSortParts_Click" Content="{DynamicResource CamSortShort}"
               AutomationProperties.AutomationId="CamSortParts" AutomationProperties.Name="{DynamicResource CamSortParts}" />
+      <Button Name="CamDeleteSheet" DockPanel.Dock="Right" Classes="round" IsEnabled="{Binding !!SelectedPanel}"
+              Click="DeleteSheet_Click" IsVisible="False" ToolTip.Tip="{DynamicResource CamDeleteSelectedSheet}"
+              AutomationProperties.AutomationId="CamDeleteSheet" AutomationProperties.Name="{DynamicResource CamDeleteSelectedSheet}">
+        <PathIcon Data="{DynamicResource IconDelete}" Width="16" Height="16" />
+      </Button>
       <Button Name="CamSheetActions" DockPanel.Dock="Right" Classes="round" IsEnabled="{Binding !!SelectedPanel}"
               Click="CamSheetActions_Click" IsVisible="False" ToolTip.Tip="{DynamicResource CamSheetActions}"
               AutomationProperties.AutomationId="CamSheetActions" AutomationProperties.Name="{DynamicResource CamSheetActions}">
@@ -88,8 +93,6 @@
                        BorderBrush="{DynamicResource ThemeBorder}" Foreground="{DynamicResource ThemeText}">
             <MenuItem Header="{DynamicResource CamSelectedSheetSize}" Click="CamSheetSize_Click" />
             <MenuItem Header="{DynamicResource CamSelectedSheetMargins}" Click="CamSheetMargins_Click" />
-            <Separator Margin="6,3" />
-            <MenuItem Header="{DynamicResource CamDeleteSelectedSheet}" IsEnabled="{Binding !!SelectedPanel}" Click="DeleteSheet_Click" />
           </ContextMenu>
         </Button.ContextMenu>
       </Button>
@@ -109,7 +112,7 @@
         <ContentControl Name="ChipsHost" HorizontalContentAlignment="Stretch" IsVisible="False" />
         <desktop:CamPartStrip Name="camPartStrip" />
         <desktop:CamSheetStrip Name="camSheetStrip" IsVisible="False" />
-        <Button Name="CamAddPart" Classes="add-card" IsEnabled="{Binding !!SelectedPanel}" Click="CamAddPart_Click"
+        <Button Name="CamAddPart" Classes="add-card" Click="CamAddPart_Click"
                 AutomationProperties.AutomationId="CamAddPart" AutomationProperties.Name="{DynamicResource AddPart}">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <PathIcon Data="{DynamicResource IconPlus}" Width="12" Height="12" />

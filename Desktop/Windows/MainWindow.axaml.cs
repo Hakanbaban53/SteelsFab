@@ -140,7 +140,7 @@ namespace SteelsFab.Desktop.Windows
             AvaloniaProperty.Register<MainWorkspace, CommonEnums.EApplicationMode>(nameof(CurrentAppMode));
 
         private bool startupDrawingTipHandled;
-        private UcSheetInfo otherUcSheetInfo = null!;
+        private UcSheetInfo? selectedSheet;
 
         public string SheetInfoToopTip
         {
@@ -221,15 +221,32 @@ namespace SteelsFab.Desktop.Windows
 
         private ICommand CurrentCommand => CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
 
-        internal UcSheetInfo SelectedPanel
+        /// <summary>The sheet on the canvas, or null while no job is open.</summary>
+        internal UcSheetInfo? SelectedPanel
         {
-            get => otherUcSheetInfo;
-            set
+            get => selectedSheet;
+            private set
             {
-                otherUcSheetInfo = value;
+                selectedSheet = value;
                 NotifyPropertyChanged(nameof(SelectedPanel));
-                NotifyPropertyChanged(nameof(CanAddCamPart));
                 ScheduleCamState();
+            }
+        }
+
+        /// <summary>Puts <paramref name="sheet"/> on the canvas and in the sheet list, or neither when it is null.</summary>
+        private void SetSelectedSheet(UcSheetInfo? sheet)
+        {
+            if (SelectedPanel is { } previous)
+            {
+                previous.IsSelected = false;
+            }
+
+            SelectedPanel = sheet;
+            camCanvas.SelectedPanel = sheet;
+            if (sheet != null)
+            {
+                camCanvas.CurrentSheetName = sheet.Name;
+                sheet.IsSelected = true;
             }
         }
 
@@ -503,7 +520,7 @@ namespace SteelsFab.Desktop.Windows
 
         public bool IsCamBusy => GetValue(IsCamBusyProperty);
 
-        public bool CanAddCamPart => SelectedPanel != null && !IsCamBusy;
+        public bool CanAddCamPart => !IsCamBusy;
 
         private void AttachBusyIndicators()
         {
@@ -533,6 +550,11 @@ namespace SteelsFab.Desktop.Windows
                 sideTools.TouchShapeProperties.IsEnabled = cadCanvas.DataModel.SelectedCount > 0;
             }
 
+            if (Dispatcher.UIThread.CheckAccess())
+            {
+                ScheduleCamState();
+            }
+
             cadCanvasDx.DoInvalidate();
         }
 
@@ -548,7 +570,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void UpdateSimulationAvailability()
         {
-            sideTools.BottomSimulation.IsEnabled = camCanvas?.ToolPath?.Count > 1;
+            sideTools.BottomSimulation.IsEnabled = SelectedPanel != null && camCanvas?.ToolPath?.Count > 1;
             camWorkspacePanel?.SetSimulationAvailable(sideTools.BottomSimulation.IsEnabled);
         }
 
@@ -639,12 +661,12 @@ namespace SteelsFab.Desktop.Windows
 
                             break;
                         }
-                        UcSheetInfo initialSelection = SelectedPanel;
+                        UcSheetInfo? initialSelection = SelectedPanel;
                         UcSheetInfo? unusedStartupSheet = CamSheetsCount == 1 && !camWorkspaceChanged &&
                             !camCanvas.DataModel.UndoRedoBuffer.Dirty && camCanvas.PartsCollection.Count == 0 &&
                             camCanvas.DataModel.DrawingObjects.Count == 0 ? initialSelection : null;
                         SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
-                        await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet!).ConfigureAwait(true);
+                        await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet).ConfigureAwait(true);
                         if (SelectedPanel != initialSelection)
                         {
                             startupNestingPath = path;
@@ -1070,10 +1092,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 Configuration configuration = Configuration.GetConfiguration();
                 SheetDimensions sizeF = new(configuration.SheetWidth, configuration.SheetHeight);
-                UcSheetInfo ucSheetInfo = AddSheetWithSize(sizeF);
-                ucSheetInfo.IsSelected = true;
-                SelectedPanel = ucSheetInfo;
-                ActivateSheet(ucSheetInfo);
+                ActivateSheet(AddSheetWithSize(sizeF));
             }
         }
 
@@ -2009,7 +2028,9 @@ namespace SteelsFab.Desktop.Windows
                 sideTools.qabtnUndo, sideTools.qabtnRedo, sideTools.qabtnSave)
             { IsVisible = false };
             sideTools.AddPhoneDrawTools(topTools.btnRectangle, topTools.btnCircle, topTools.btnLine);
-            topTools.PhoneHistory = [sideTools.qabtnUndo, sideTools.qabtnRedo];
+            topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
+            topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
+            _ = sideTools.BottomToolPath.Bind(IsEnabledProperty, topTools.btnAutoToolPah.GetObservable(IsEnabledProperty));
             cadToolRail.More.Click += (_, _) =>
             {
                 cadToolRail.More.IsChecked = cadToolRail.More.IsChecked != true;
@@ -2475,6 +2496,13 @@ namespace SteelsFab.Desktop.Windows
 
         private void NestPartManually(IPartInfo partInfo)
         {
+            if (SelectedPanel == null)
+            {
+                // The part needs a sheet to go on.
+                AddCamSheet();
+                return;
+            }
+
             StartManualNesting(partInfo);
         }
 
@@ -2610,8 +2638,13 @@ namespace SteelsFab.Desktop.Windows
 
         private async void AddPartButton_Click(object? sender, RoutedEventArgs e)
         {
-            if (SelectedPanel == null || IsCamBusy)
+            if (IsCamBusy)
             {
+                return;
+            }
+            if (SelectedPanel == null)
+            {
+                _ = await StartNewCamJob().ConfigureAwait(true);
                 return;
             }
             camWorkspacePanel!.ShowParts();
@@ -3001,7 +3034,7 @@ namespace SteelsFab.Desktop.Windows
 
         private void NestRemainingParts()
         {
-            if (camCanvas == null || camCanvas.PartsCollection.Count == 0 || !camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList()
+            if (SelectedPanel == null || camCanvas.PartsCollection.Count == 0 || !camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList()
                 .Any(otherSinglePartInfo => otherSinglePartInfo.RemainingParts > 0))
             {
                 return;
@@ -3366,22 +3399,17 @@ namespace SteelsFab.Desktop.Windows
             ucSheetInfos.Clear();
             isMultiSheetSelected = false;
 
-            if (pnlMultiSheet.Children.Count == 0)
+            if (pnlMultiSheet.Children.Count > 0)
             {
-                Configuration configuration = Configuration.GetConfiguration();
-                SheetDimensions sizeF = new(configuration.SheetWidth, configuration.SheetHeight);
-                UcSheetInfo ucSheetInfo = AddSheetWithSize(sizeF);
-                ucSheetInfo.IsSelected = true;
-                ActivateSheet(ucSheetInfo);
-                camCanvas.RebuildCanvasGeometry();
-                camCanvas.CalculateRemnantSheetArea();
-            }
-            else
-            {
-                UcSheetInfo? otherUcSheetInfo = pnlMultiSheet.Children[^1] as UcSheetInfo;
-                SelectSheet(otherUcSheetInfo!);
+                SelectSheet((UcSheetInfo)pnlMultiSheet.Children[^1]);
                 UpdateSheetControls();
+                return;
             }
+
+            SetSelectedSheet(null);
+            UpdateToolPathButtons(isEnabled: false);
+            UpdateSheetControls();
+            _ = await StartNewCamJob().ConfigureAwait(true);
         }
 
         private void SelectSheet(UcSheetInfo selectedPanel)
@@ -3391,10 +3419,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
                 ManualNesting.SetSheetRectange(camCanvas);
-                selectedPanel.IsSelected = true;
-                SelectedPanel = selectedPanel;
-                camCanvas.SelectedPanel = SelectedPanel;
-                camCanvas.CurrentSheetName = SelectedPanel.Name;
+                SetSelectedSheet(selectedPanel);
                 camCanvas.RebuildCanvasGeometry();
                 camCanvas.CalculateRemnantSheetArea();
             }
@@ -3433,12 +3458,7 @@ namespace SteelsFab.Desktop.Windows
                 string text = texts[i];
                 UcSheetInfo ucSheetInfo = new(text, ref camCanvas);
                 AttachSheetPanel(ucSheetInfo, text);
-                if (!string.IsNullOrEmpty(camCanvas.CurrentSheetName) && text == camCanvas.CurrentSheetName)
-                {
-                    SelectedPanel = ucSheetInfo;
-                    ucSheetInfo.IsSelected = true;
-                }
-                else if (camCanvas.isManualNesting && !camCanvas.IsAddPart && i == texts.Length - 1)
+                if (text == camCanvas.CurrentSheetName || (camCanvas.isManualNesting && !camCanvas.IsAddPart && i == texts.Length - 1))
                 {
                     SelectedPanel = ucSheetInfo;
                     ucSheetInfo.IsSelected = true;
@@ -3446,7 +3466,7 @@ namespace SteelsFab.Desktop.Windows
                 pnlMultiSheet!.Children.Add(ucSheetInfo);
             }
             camCanvas.SelectedPanel = SelectedPanel;
-            SelectedPanel.SetDynamicSheetImage();
+            SelectedPanel?.SetDynamicSheetImage();
         }
 
         private void AttachSheetPanel(UcSheetInfo ucSheetInfo, string name)
@@ -3573,10 +3593,12 @@ namespace SteelsFab.Desktop.Windows
         private void SaveActiveSheet()
         {
             camWorkspaceChanged |= camCanvas.DataModel.UndoRedoBuffer.Dirty;
-            if (SelectedPanel != null)
+            if (SelectedPanel is not { } sheet)
             {
-                SelectedPanel.IsSelected = false;
+                return;
             }
+
+            sheet.IsSelected = false;
             List<CAMShapeTool> currentCamShapes = camCanvas.GetCurrentCamShapes();
             for (int i = 0; i < currentCamShapes.Count; i++)
             {
@@ -3593,27 +3615,23 @@ namespace SteelsFab.Desktop.Windows
             }
             camCanvas.DataModel.ClearAllRTree();
             camCanvas.SetCommand(CommonEnums.ECommandType.Select);
-            _ = SheetHelper.SaveSheet(camCanvas, SelectedPanel!.Name);
-            SelectedPanel.SetStaticSheetImage();
+            _ = SheetHelper.SaveSheet(camCanvas, sheet.Name);
+            sheet.SetStaticSheetImage();
         }
 
         private void MarkSheetSelected(UcSheetInfo selectedPanel)
         {
-            foreach (object child in pnlMultiSheet!.Children)
+            foreach (UcSheetInfo card in pnlMultiSheet!.Children.Cast<UcSheetInfo>())
             {
-                UcSheetInfo ucSheetInfo = (UcSheetInfo)child;
-                ucSheetInfo.IsSelected = false;
+                card.IsSelected = false;
             }
-            SelectedPanel = selectedPanel;
-            camCanvas.SelectedPanel = SelectedPanel;
-            camCanvas.CurrentSheetName = SelectedPanel.Name;
-            SelectedPanel.IsSelected = true;
-            if (SheetHelper.LoadSheetToCanvas(SelectedPanel.Name, camCanvas))
+            SetSelectedSheet(selectedPanel);
+            if (SheetHelper.LoadSheetToCanvas(selectedPanel.Name, camCanvas))
             {
                 camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
                 ManualNesting.SetSheetRectange(camCanvas);
-                SelectedPanel.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
-                SelectedPanel.SetDynamicSheetImage();
+                selectedPanel.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
+                selectedPanel.SetDynamicSheetImage();
                 DistanceBwShapes = camCanvas.ConfigurationSettings.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture);
                 UpdateToolPathButtons(isEnabled: true);
                 UpdateSheetControls();
@@ -3650,42 +3668,40 @@ namespace SteelsFab.Desktop.Windows
 
         private void SwitchSheetForDrag(UcSheetInfo ucSheetInfo)
         {
-            if (ucSheetInfo != null && SelectedPanel.Name == ucSheetInfo.Name)
+            if (SelectedPanel is not { } origin || origin.Name == ucSheetInfo.Name)
             {
                 return;
             }
-            if (SelectedPanel != null)
-            {
-                SelectedPanel.IsSelected = false;
-            }
+
+            origin.IsSelected = false;
             if (camCanvas.CrossSheetCommandHelper == null)
             {
                 camCanvas.CrossSheetCommandHelper = new CrossSheetCommands
                 {
                     OperationStatus = CrossSheetCommands.Status.InProgress,
-                    OriginSheetName = SelectedPanel!.Name,
+                    OriginSheetName = origin.Name,
                     ReplicationCount = camCanvas.CurrentSheetReplicateCount,
                     Shapes = camCanvas.DataModel.SelectedObjects.ToList().ConvertAll(drawObject => (CAMShapeTool)drawObject)
                 };
             }
-            else if (camCanvas.CrossSheetCommandHelper.OriginSheetName == ucSheetInfo!.Name)
+            else if (camCanvas.CrossSheetCommandHelper.OriginSheetName == ucSheetInfo.Name)
             {
                 camCanvas.CrossSheetCommandHelper = null;
                 camCanvas.SetCommand(CommonEnums.ECommandType.Select);
             }
             camCanvas.DataModel.RemoveSelectedObjects();
-            _ = SheetHelper.SaveSheet(camCanvas, SelectedPanel!.Name);
-            SelectedPanel.SetStaticSheetImage();
-            SelectedPanel = ucSheetInfo!;
-            SelectedPanel!.IsSelected = true;
+            _ = SheetHelper.SaveSheet(camCanvas, origin.Name);
+            origin.SetStaticSheetImage();
+            SelectedPanel = ucSheetInfo;
+            ucSheetInfo.IsSelected = true;
             camCanvas.ClearObjectsWithoutSelection();
-            if (SheetHelper.LoadSheetToCanvas(SelectedPanel.Name, camCanvas))
+            if (SheetHelper.LoadSheetToCanvas(ucSheetInfo.Name, camCanvas))
             {
                 ManualNesting.SetSheetRectange(camCanvas);
                 canEditToolPath = false;
                 UpdateToolPathButtons(isEnabled: true);
                 camCanvas.DoInvalidate();
-                SelectedPanel.SetDynamicSheetImage();
+                ucSheetInfo.SetDynamicSheetImage();
             }
         }
 
@@ -4457,9 +4473,9 @@ namespace SteelsFab.Desktop.Windows
                 if (camCanvas.MCanvasSize.Height != configuration.SheetHeight || camCanvas.MCanvasSize.Width != configuration.SheetWidth)
                 {
                     ManualNesting.SetSheetRectange(camCanvas);
-                    if (SelectedPanel != null)
+                    if (SelectedPanel is { } sheet)
                     {
-                        SelectedPanel.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
+                        sheet.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
                     }
                 }
                 if (configuration.MeasurementUnit != otherMeasurementUnit || flag)
@@ -4750,11 +4766,11 @@ namespace SteelsFab.Desktop.Windows
         private void ImportEssiFile(object? sender, OpenFileCommand.EssiImportEventArgs e)
         {
             string? fileName = e.FileName;
-            bool isNewSheet = e.IsNewSheet;
+            bool isNewSheet = e.IsNewSheet || SelectedPanel == null;
             bool isAllowAddPartsToPanel = e.IsAllowAddPartsToPanel;
             canEditToolPath = true;
             UpdateSimulationAvailability();
-            fileName = isNewSheet ? SheetHelper.GetFileName() : SelectedPanel.Name;
+            fileName = isNewSheet ? SheetHelper.GetFileName() : SelectedPanel!.Name;
             camCanvas.CurrentSheetName = fileName;
             _ = SheetHelper.SaveSheet(camCanvas);
             if (isNewSheet)
@@ -4762,15 +4778,14 @@ namespace SteelsFab.Desktop.Windows
                 UcSheetInfo ucSheetInfo = new(fileName, ref camCanvas);
                 AttachSheetPanel(ucSheetInfo, fileName);
                 pnlMultiSheet!.Children.Add(ucSheetInfo);
-                SelectedPanel.SetStaticSheetImage();
-                SelectedPanel.IsSelected = false;
-                SelectedPanel = ucSheetInfo;
+                SelectedPanel?.SetStaticSheetImage();
+                SetSelectedSheet(ucSheetInfo);
             }
             else
             {
-                SelectedPanel.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
+                SelectedPanel!.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
+                camCanvas.SelectedPanel = SelectedPanel;
             }
-            camCanvas.SelectedPanel = SelectedPanel;
             if (isAllowAddPartsToPanel)
             {
                 Dispatcher.UIThread.EnsureUIThread(() =>
@@ -4778,8 +4793,8 @@ namespace SteelsFab.Desktop.Windows
                     PartPanelHelper.LoadPartsToCamCanvas(camCanvas.GetCurrentCamShapes(), camCanvas, isReplacing: false);
                 });
             }
-            SelectedPanel.IsSelected = true;
-            SelectedPanel.SetDynamicSheetImage();
+            SelectedPanel?.SetDynamicSheetImage();
+            UpdateToolPathButtons(isEnabled: true);
             UpdateDocumentTitle();
             FitCanvasToWindow();
         }
@@ -5075,6 +5090,8 @@ namespace SteelsFab.Desktop.Windows
 
         private bool camWorkspaceChanged;
 
+        private bool HasUnsavedCamJob => CamSheetsCount > 0 && (camWorkspaceChanged || camCanvas.DataModel.UndoRedoBuffer.Dirty);
+
         internal void ConfirmClosing(object? sender, WindowClosingEventArgs e)
         {
             if (cadBeforeCorrection != null)
@@ -5090,7 +5107,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             bool saveCad = cadCanvas.DataModel.UndoRedoBuffer.Dirty;
-            bool saveCam = camWorkspaceChanged || camCanvas.DataModel.UndoRedoBuffer.Dirty;
+            bool saveCam = HasUnsavedCamJob;
             if (!saveCad && !saveCam)
             {
                 return;
@@ -5843,19 +5860,15 @@ namespace SteelsFab.Desktop.Windows
                     FileManager.DeleteFile(unusedStartupSheet.Name);
                     SheetHelper.LoadUndoRedoBufferToCanvas(camCanvas, item);
                     camCanvas.DataModel.UndoRedoBuffer.Dirty = false;
-                    unusedStartupSheet = null!;
+                    unusedStartupSheet = null;
                 }
                 UcSheetInfo ucSheetInfo = new(text, ref camCanvas);
                 AttachSheetPanel(ucSheetInfo, text);
                 pnlMultiSheet!.Children.Add(ucSheetInfo);
-                SelectedPanel.IsSelected = false;
-                SelectedPanel = ucSheetInfo;
-                camCanvas.SelectedPanel = SelectedPanel;
-                camCanvas.CurrentSheetName = SelectedPanel.Name;
-                SelectedPanel.IsSelected = true;
+                SetSelectedSheet(ucSheetInfo);
                 ManualNesting.SetSheetRectange(camCanvas);
-                SelectedPanel.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
-                SelectedPanel.SetDynamicSheetImage();
+                ucSheetInfo.SheetRepeatCount = camCanvas.CurrentSheetReplicateCount;
+                ucSheetInfo.SetDynamicSheetImage();
                 UpdateToolPathButtons(isEnabled: true);
             }
             string machineType = MachineMasterDataProvider.GetMachineType(camCanvas.ConfigurationSettings.MachineId);
@@ -6520,7 +6533,7 @@ namespace SteelsFab.Desktop.Windows
                     _ = ContainsAnyShapePair([.. camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()], updatedPartsColorCollection);
                 }
             }
-            SelectedPanel.SetDynamicSheetImage();
+            SelectedPanel?.SetDynamicSheetImage();
             camCanvas.DoInvalidate();
         }
 
@@ -7099,7 +7112,7 @@ namespace SteelsFab.Desktop.Windows
                     MirrorHelper.MirrorWholeSheet(eFlipType, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
                     CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
                     ManualNesting.SetSheetRectange(camCanvas);
-                    SelectedPanel.SetDynamicSheetImage();
+                    SelectedPanel?.SetDynamicSheetImage();
                     if (IsMovingOrigin())
                     {
                         camCanvas.ClearSuggestedSnapPoint();
@@ -7115,16 +7128,16 @@ namespace SteelsFab.Desktop.Windows
             using (new OverrideCursor(camCanvas))
             {
                 List<UsedPortionTool> list = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
-                if (!list.IsNullOrEmpty())
+                if (SelectedPanel is { } selected && !list.IsNullOrEmpty())
                 {
                     double num = (eRotationDirection != CommonEnums.ERotationDirection.CW) ? 90.0 : (-90.0);
                     RotationHelper.RotateWholeSheet(num, camCanvas.CanvasRect, list, camCanvas.GetCurrentCamShapes(), camCanvas);
                     CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
                     camCanvas.SetSizeOfCanvas(new SheetDimensions(camCanvas.CanvasRect.Height, camCanvas.CanvasRect.Width));
                     camCanvas.RebuildCanvasGeometry();
-                    SelectedPanel.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
+                    selected.SheetSize = new SheetDimensions(camCanvas.MCanvasSize.Width, camCanvas.MCanvasSize.Height);
                     ManualNesting.SetSheetRectange(camCanvas);
-                    SelectedPanel.SetDynamicSheetImage();
+                    selected.SetDynamicSheetImage();
                     if (IsMovingOrigin())
                     {
                         camCanvas.ClearSuggestedSnapPoint();

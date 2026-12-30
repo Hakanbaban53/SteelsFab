@@ -16,8 +16,8 @@
       <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeMuted}" />
     </Style>
   </UserControl.Styles>
-  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-    <StackPanel Width="650" Margin="5 10" HorizontalAlignment="Center">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel MaxWidth="650" Margin="5 10">
       <Grid>
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" MinHeight="30" />

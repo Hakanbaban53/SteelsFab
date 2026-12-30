@@ -5,7 +5,7 @@
              Loaded="UserControlBase_Loaded" Height="430"
              Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="Button.stock-archive-action">
       <Setter Property="Margin" Value="0,0,5,5" />
       <Setter Property="Height" Value="26" />
@@ -68,7 +68,7 @@
           <Grid Name="previewViewport" Margin="5" Background="{DynamicResource ThemeCanvas}" SizeChanged="Preview_SizeChanged">
             <Image Name="imgPreviewCanvas" Stretch="Uniform" />
             <TextBlock Name="noPreview" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
-                       Foreground="{DynamicResource ThemeDanger}" Text="{DynamicResource NoDataFound}" />
+                       Foreground="{DynamicResource ThemeMuted}" Text="{DynamicResource NoDataFound}" />
           </Grid>
         </DockPanel>
       </Border>

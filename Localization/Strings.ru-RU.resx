@@ -8060,7 +8060,7 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Лист {0} / {1}</value>
   </data>
   <data name="Cam.SelectionCount" xml:space="preserve">
-    <value>Выбрано деталей: {0}</value>
+    <value>Выбрано: {0}</value>
   </data>
   <data name="Cam.NoCopiesLeft" xml:space="preserve">
     <value>копировать нечего</value>
@@ -8082,5 +8082,17 @@ in → {2:G6} × {3:G6} {4}</value>
   </data>
   <data name="Cam.ToolPath" xml:space="preserve">
     <value>Траектория</value>
+  </data>
+  <data name="Cam.NoJob" xml:space="preserve">
+    <value>Нет открытого проекта</value>
+  </data>
+  <data name="Cam.NoJobHint" xml:space="preserve">
+    <value>Начните новый проект или откройте сохранённый раскрой.</value>
+  </data>
+  <data name="Wpf.mainwindow.TopCamTools" xml:space="preserve">
+    <value>Резка</value>
+  </data>
+  <data name="Cam.AddPartsFirst" xml:space="preserve">
+    <value>Деталей пока нет. Выберите файлы чертежей или добавьте стандартные фигуры.</value>
   </data>
 </root>

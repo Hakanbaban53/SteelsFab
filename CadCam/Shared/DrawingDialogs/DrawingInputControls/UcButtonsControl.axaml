@@ -3,10 +3,10 @@
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Name="Buttons">
   <Grid ColumnDefinitions="*,*" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-    <Button Name="btnOk" Grid.Column="0" Content="{DynamicResource Ok}" IsDefault="True"
-            Classes="application-dialog" HorizontalAlignment="Right" Margin="3"
+    <Button Name="btnOk" Grid.Column="1" Content="{DynamicResource Ok}" IsDefault="True"
+            Classes="application-dialog" HorizontalAlignment="Left" Margin="3"
             IsEnabled="{Binding #Buttons.ButtonOkIsEnable}" Click="OnOkClick" />
-    <Button Name="btnCancel" Grid.Column="1" Content="{DynamicResource Cancel}"
-            Classes="application-dialog" HorizontalAlignment="Left" Margin="3" Click="OnCancelClick" />
+    <Button Name="btnCancel" Content="{DynamicResource Cancel}"
+            Classes="application-dialog" HorizontalAlignment="Right" Margin="3" Click="OnCancelClick" />
   </Grid>
 </UserControl>

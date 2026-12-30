@@ -4,7 +4,7 @@
     <Style Selector="DataGrid">
       <Setter Property="RowHeight" Value="32" />
     </Style>
-    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="Button.stock-preview-action">
       <Setter Property="Width" Value="34" />
       <Setter Property="Height" Value="30" />
@@ -179,9 +179,9 @@
         </Grid>
       </ScrollViewer>
       <WrapPanel Grid.Row="2" Margin="0,12,0,0" HorizontalAlignment="Right">
+        <Button Classes="application-dialog" Name="btnCancel" MinWidth="92" Padding="12,3" IsCancel="True" Click="OnCancelClick" Content="{DynamicResource Cancel}" />
         <Button Classes="application-dialog" Name="btnOK" MinWidth="113" Padding="12,3" IsDefault="True"
-                Content="{DynamicResource UseThisSheet}" Click="OnOKClick" />
-        <Button Classes="application-dialog" Name="btnCancel" Margin="8,0,0,0" MinWidth="92" Padding="12,3" IsCancel="True" Click="OnCancelClick" Content="{DynamicResource Cancel}" />
+                Content="{DynamicResource UseThisSheet}" Click="OnOKClick" Margin="8,0,0,0" />
       </WrapPanel>
     </Grid>
     <Border Name="busyIndicator" IsVisible="False" Background="{DynamicResource ThemeWindow}" Opacity="0.7" />

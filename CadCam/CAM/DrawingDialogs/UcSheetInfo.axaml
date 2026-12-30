@@ -1,6 +1,6 @@
 <UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSheetInfo" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Width="190" Margin="0,0,7,0" VerticalAlignment="Top" UseLayoutRounding="True" ToolTip.Placement="Top">
+             VerticalAlignment="Top" UseLayoutRounding="True" ToolTip.Placement="Top">
   <UserControl.Styles>
     <Style Selector="TextBox.sheet-field">
       <Setter Property="Height" Value="23" />
@@ -12,6 +12,10 @@
       <Setter Property="TextAlignment" Value="Center" />
       <Setter Property="FlowDirection" Value="LeftToRight" />
       <Setter Property="TextInputOptions.ContentType" Value="Number" />
+    </Style>
+    <Style Selector=":is(UserControl).touch TextBox.sheet-field">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="FontSize" Value="14" />
     </Style>
     <Style Selector="Border#cardFrame">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
@@ -31,7 +35,7 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
     </Style>
   </UserControl.Styles>
-  <Border Name="cardFrame" CornerRadius="5" Padding="5" BorderThickness="1"
+  <Border Name="cardFrame" CornerRadius="10" Padding="8" BorderThickness="1"
           DragDrop.AllowDrop="True" DragDrop.DragEnter="OnSheetDragEnter" DragDrop.DragOver="Sheet_DragOver" DragDrop.Drop="OnSheetDrop">
     <Grid ColumnDefinitions="51,*">
       <DockPanel Name="pnlCanvas" Margin="0,0,5,0" Cursor="Hand" Focusable="True"
@@ -42,7 +46,7 @@
           <Grid Name="previewCanvas" Width="44" Height="44">
             <Image Name="imgPreviewCanvas" Stretch="Uniform" FlowDirection="LeftToRight" />
             <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
-                       Foreground="{DynamicResource ThemeDanger}" FontSize="15" Text="{DynamicResource NoDataFound}" />
+                       Foreground="{DynamicResource ThemeMuted}" Text="{DynamicResource NoDataFound}" />
           </Grid>
         </Border>
       </DockPanel>

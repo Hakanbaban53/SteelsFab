@@ -83,10 +83,10 @@
                   SelectionChanged="OnFileTypesSelectionChanged" />
         <TextBlock Name="singleFileType" Grid.Row="1" Grid.Column="1" Margin="8,8,0,0" TextWrapping="Wrap" VerticalAlignment="Center" IsVisible="False" />
         <WrapPanel Name="saveActions" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Margin="16,8,0,0">
-          <Button Name="btnSave" Classes="application-dialog save-footer" Content="{DynamicResource Save}" IsEnabled="False"
-                  IsDefault="{Binding !#fileBrowserHost.IsKeyboardFocusWithin}" Click="OnSaveClick" />
-          <Button Name="btnCancel" Classes="application-dialog save-footer" Margin="8,0,0,0" Content="{DynamicResource Cancel}"
+          <Button Name="btnCancel" Classes="application-dialog save-footer" Content="{DynamicResource Cancel}"
                   IsCancel="True" Click="OnCancelClick" />
+          <Button Name="btnSave" Classes="application-dialog save-footer" Content="{DynamicResource Save}" IsEnabled="False"
+                  IsDefault="{Binding !#fileBrowserHost.IsKeyboardFocusWithin}" Click="OnSaveClick" Margin="8,0,0,0" />
         </WrapPanel>
       </Grid>
     </Border>

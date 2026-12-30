@@ -1,0 +1,9 @@
+<!-- The table theme with headers that stand apart from the rows in both themes. -->
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+    <Setter Property="SeparatorBrush" Value="{DynamicResource ThemeBorder}" />
+  </Style>
+</Styles>

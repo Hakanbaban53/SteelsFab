@@ -2,13 +2,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
              xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.SheetMarginSettings" x:ClassModifier="internal">
-    <Grid Margin="12" Background="{DynamicResource ThemeSurface}">
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.SheetMarginSettings" x:ClassModifier="internal"
+             SizeChanged="UpdateLayoutForSize">
+    <UserControl.Styles>
+      <Style Selector=":is(UserControl).touch TextBox">
+        <Setter Property="MinHeight" Value="44" />
+      </Style>
+    </UserControl.Styles>
+    <Grid Name="marginLayout" Margin="12" Background="{DynamicResource ThemeSurface}">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="276" />
       </Grid.ColumnDefinitions>
-      <Border Margin="0,0,12,0" Padding="12" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+      <Border Name="marginPreview" Margin="0,0,12,0" Padding="12" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
               CornerRadius="4" Background="{DynamicResource ThemeCanvas}">
         <Viewbox Stretch="Uniform">
           <Canvas Width="490" Height="256">
@@ -36,7 +42,8 @@
           </Canvas>
         </Viewbox>
       </Border>
-      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer Name="marginFields" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Name="marginInputs">
         <Border Classes="sheet-settings">
           <Grid>
             <Grid.ColumnDefinitions>
@@ -62,6 +69,7 @@
             <input:DrawingNumericTextBox x:Name="txtDistanceBetweenShapes" AutomationProperties.Name="{DynamicResource PartSpacing}" Grid.Row="4" Grid.Column="1" IsInputPositiveOnly="True" Classes="application-dialog sheet-settings" />
           </Grid>
         </Border>
+        </StackPanel>
       </ScrollViewer>
     </Grid>
 </UserControl>

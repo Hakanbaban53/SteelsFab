@@ -42,14 +42,7 @@
     <Style Selector="TabControl.settings-workspace.job-setup.narrow">
       <Setter Property="ItemsPanel">
         <ItemsPanelTemplate>
-          <UniformGrid Columns="2" />
-        </ItemsPanelTemplate>
-      </Setter>
-    </Style>
-    <Style Selector="TabControl.settings-workspace.job-setup.narrow.wide-short">
-      <Setter Property="ItemsPanel">
-        <ItemsPanelTemplate>
-          <UniformGrid Columns="4" />
+          <UniformGrid Rows="1" />
         </ItemsPanelTemplate>
       </Setter>
     </Style>
@@ -75,6 +68,9 @@
     </Style>
     <Style Selector="TabControl.settings-workspace.job-setup.narrow /template/ ScrollViewer#CategoryScroll">
       <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="TabControl.settings-workspace.single /template/ Border#SettingsCategories">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <!-- The job setup tabs must fit on one row; the default header size wraps the last one. -->
     <Style Selector="TabControl#tabControl:not(.settings-workspace) > TabItem">
@@ -141,21 +137,17 @@
     <Style Selector="TextBlock#settingsSaveStatus.save-error">
       <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}" />
     </Style>
-    <Style Selector=":is(UserControl).touch TabItem.settings-category, :is(UserControl).touch WrapPanel#workflowActions Button">
+    <Style Selector=":is(UserControl).touch TabItem.settings-category, :is(UserControl).touch Border#workflowActions Button">
       <Setter Property="MinHeight" Value="44" />
-    </Style>
-    <Style Selector=":is(UserControl).touch WrapPanel#workflowActions Button, Button#btnCloseSettings">
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
   </UserControl.Styles>
   <DockPanel LastChildFill="True">
-    <WrapPanel Name="workflowActions" DockPanel.Dock="Bottom" HorizontalAlignment="Right">
-      <Button Classes="application-dialog" Name="btnBack" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Back}" Click="OnBackClicked" />
-      <Button Classes="application-dialog" Name="btnNext" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Next}" Click="OnNextClicked" />
-      <Button Classes="application-dialog" Name="btnUpdate" MinWidth="80" Margin="4,5,0,0" IsDefault="True" Content="{DynamicResource Apply}" Click="OnApplyClicked" />
-      <Button Classes="application-dialog" Name="btnCancel" MinWidth="80" Margin="4,5,0,0" Content="{DynamicResource Cancel}" Click="OnCancelClicked" />
-    </WrapPanel>
+    <Border Name="workflowActions" Classes="notice-footer" DockPanel.Dock="Bottom">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Classes="application-dialog" Name="btnCancel" MinWidth="88" Content="{DynamicResource Cancel}" Click="OnCancelClicked" />
+        <Button Classes="application-dialog" Name="btnUpdate" MinWidth="88" IsDefault="True" Content="{DynamicResource Apply}" Click="OnApplyClicked" />
+      </StackPanel>
+    </Border>
     <Border Name="settingsActions" DockPanel.Dock="Bottom" IsVisible="False" Padding="14,7"
             Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
       <WrapPanel HorizontalAlignment="Right">
@@ -166,7 +158,7 @@
                 Margin="8,0,0,0" Content="{DynamicResource CloseSettings}" Click="OnCancelClicked" />
       </WrapPanel>
     </Border>
-    <TabControl Name="tabControl" SelectionChanged="OnSettingsTabChanged">
+    <TabControl Name="tabControl">
       <TabItem Classes="settings-category" Name="tabDisplay" Header="{DynamicResource Display}">
         <local2:DisplaySettings x:Name="displaySettings" />
       </TabItem>
