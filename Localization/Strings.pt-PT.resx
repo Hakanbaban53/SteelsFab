@@ -7607,8 +7607,7 @@ Comprimento do contorno: {4:G6} → {5:G6} {3}.
 Aplicar a reparação apresentada no desenho?</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>{0} peças · {1} furos · {2} trajetórias de marcação · {3} trajetórias abertas
-{4} elementos excluídos · Splines convertidas em {5} elementos</value>
+    <value>{0} peças · {1} furos · {2} trajetórias de marcação · {3} trajetórias abertas</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>A definição do bloco {0} está em falta ou é ambígua. Corrija a referência no desenho de origem e volte a exportá-lo.</value>
@@ -7795,5 +7794,8 @@ Aplicar a reparação apresentada no desenho?</value>
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>Ainda não há peças. Procure ficheiros de desenho ou adicione formas padrão.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>{0} elementos excluídos · Splines convertidas em {1} elementos</value>
   </data>
 </root>

@@ -11,8 +11,23 @@ namespace SteelsFab.Desktop.Windows
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private int number;
+        private string name = null!;
 
-        public string ShapeName { get; set; } = null!;
+        public string ShapeName
+        {
+            get => name;
+            set
+            {
+                if (name != value)
+                {
+                    name = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ShapeName)));
+                }
+            }
+        }
+
+        /// <summary>What the import left out or converted, or null when the drawing came in unchanged.</summary>
+        public string? ImportChanges { get; init; }
 
         public int Quantity
         {

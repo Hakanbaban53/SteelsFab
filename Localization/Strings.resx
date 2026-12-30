@@ -9056,8 +9056,7 @@ Contour length: {4:G6} → {5:G6} {3}.
 Apply the repair shown in the drawing?</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>Parts {0} · Holes {1} · Marking paths {2} · Open paths {3}
-Excluded items {4} · Items with converted splines {5}</value>
+    <value>Parts {0} · Holes {1} · Marking paths {2} · Open paths {3}</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>Block {0} has a missing or ambiguous definition. Resolve the reference in the source drawing and export it again.</value>
@@ -9244,5 +9243,8 @@ Excluded items {4} · Items with converted splines {5}</value>
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>No parts yet. Browse for drawing files or add standard shapes.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>Excluded items {0} · Items with converted splines {1}</value>
   </data>
 </root>

@@ -7855,8 +7855,7 @@ Konturlänge: {4:G6} → {5:G6} {3}.
 Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>{0} Teile · {1} Löcher · {2} Markierpfade · {3} offene Pfade
-{4} Elemente ausgeschlossen · Splines in {5} Elementen umgewandelt</value>
+    <value>{0} Teile · {1} Löcher · {2} Markierpfade · {3} offene Pfade</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>Die Definition von Block {0} fehlt oder ist mehrdeutig. Korrigieren Sie die Referenz in der Quellzeichnung und exportieren Sie sie erneut.</value>
@@ -8043,5 +8042,8 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>Noch keine Teile. Wählen Sie Zeichnungsdateien oder fügen Sie Standardformen hinzu.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>{0} Elemente ausgeschlossen · Splines in {1} Elementen umgewandelt</value>
   </data>
 </root>

@@ -7616,8 +7616,7 @@ English to Arabic translation
 هل تريد تطبيق الإصلاح المعروض في الرسم؟</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>{0} أجزاء · {1} ثقوب · {2} مسارات تعليم · {3} مسارات مفتوحة
-{4} عناصر مستبعدة · {5} عناصر حُوّلت منحنياتها</value>
+    <value>{0} أجزاء · {1} ثقوب · {2} مسارات تعليم · {3} مسارات مفتوحة</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>تعريف الكتلة ‎{0}‎ مفقود أو ملتبس. صحّح المرجع في الرسم المصدر ثم صدّره مجددًا.</value>
@@ -7804,5 +7803,8 @@ English to Arabic translation
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>لا توجد أشكال بعد. تصفّح ملفات الرسم أو أضف أشكالًا قياسية.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>{0} عناصر مستبعدة · {1} عناصر حُوّلت منحنياتها</value>
   </data>
 </root>

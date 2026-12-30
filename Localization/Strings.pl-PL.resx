@@ -7905,8 +7905,7 @@ Długość konturu: {4:G6} → {5:G6} {3}.
 Zastosować naprawę pokazaną na rysunku?</value>
   </data>
   <data name="Workspace.TransferSummary" xml:space="preserve">
-    <value>{0} części · {1} otworów · {2} ścieżek znakowania · {3} ścieżek otwartych
-{4} elementów pominięto · Krzywe splajn przekształcono w {5} elementach</value>
+    <value>{0} części · {1} otworów · {2} ścieżek znakowania · {3} ścieżek otwartych</value>
   </data>
   <data name="DxfImport.BlockDefinition" xml:space="preserve">
     <value>Definicja bloku {0} jest nieobecna lub niejednoznaczna. Popraw odwołanie w rysunku źródłowym i wyeksportuj go ponownie.</value>
@@ -8093,5 +8092,8 @@ Zastosować naprawę pokazaną na rysunku?</value>
   </data>
   <data name="Cam.AddPartsFirst" xml:space="preserve">
     <value>Brak części. Wybierz pliki rysunków lub dodaj kształty standardowe.</value>
+  </data>
+  <data name="Cam.ImportChanges" xml:space="preserve">
+    <value>{0} elementów pominięto · Krzywe splajn przekształcono w {1} elementach</value>
   </data>
 </root>
