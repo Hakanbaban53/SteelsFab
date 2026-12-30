@@ -1,5 +1,6 @@
 <UserControl x:Class="SteelsFab.Desktop.Windows.CamExportButton"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsFab.Appearance"
              UseLayoutRounding="True">
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
@@ -17,7 +18,7 @@
     </Button>
     <Button Name="Pick" Grid.Column="2" Classes="pill primary split" Width="44" Padding="0"
             AutomationProperties.AutomationId="CamExportOptions">
-      <PathIcon Data="{DynamicResource IconExpand}" Width="12" Height="8" />
+      <icons:AvaloniaCommandIcon IconName="setting" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
       <Button.Flyout>
         <Flyout Placement="TopEdgeAlignedRight">
           <StackPanel Width="320">
