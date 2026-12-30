@@ -1,5 +1,37 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- The button on the edge of a side panel: a tab that grows out of the panel, no louder than the panel's own edge. -->
+  <Style Selector="Button.panel-edge">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Tab" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.panel-edge.right">
+    <Setter Property="CornerRadius" Value="8,0,0,8" />
+    <Setter Property="BorderThickness" Value="1,1,0,1" />
+  </Style>
+  <Style Selector="Button.panel-edge.left">
+    <Setter Property="CornerRadius" Value="0,8,8,0" />
+    <Setter Property="BorderThickness" Value="0,1,1,1" />
+  </Style>
+  <Style Selector="Button.panel-edge:pointerover /template/ Border#Tab">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="Button.panel-edge:pressed /template/ Border#Tab">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+  </Style>
+  <Style Selector="Button.panel-edge:focus-visible /template/ Border#Tab">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
   <Style Selector="Button.application-dialog">
     <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
