@@ -52,7 +52,7 @@
     <Setter Property="BorderThickness" Value="1" />
   </Style>
   <Style Selector="Border.notice-footer">
-    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="Background" Value="{DynamicResource ThemeWindow}" />
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
     <Setter Property="BorderThickness" Value="0,1,0,0" />
     <Setter Property="Padding" Value="14,10" />

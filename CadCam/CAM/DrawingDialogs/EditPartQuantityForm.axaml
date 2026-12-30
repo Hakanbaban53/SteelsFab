@@ -108,7 +108,7 @@
         </StackPanel>
       </DockPanel>
     </ScrollViewer>
-    <Border Name="QuantityActions" Classes="notice-footer" Background="{DynamicResource ThemeWindow}">
+    <Border Name="QuantityActions" Classes="notice-footer">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
         <Button x:Name="btnCancel" Classes="application-dialog" MinWidth="88" IsCancel="True" Click="OnCancelClick"
                 Content="{DynamicResource Cancel}" />
