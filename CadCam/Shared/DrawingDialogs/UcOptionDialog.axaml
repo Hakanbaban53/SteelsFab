@@ -142,7 +142,7 @@
     </Style>
   </UserControl.Styles>
   <DockPanel LastChildFill="True">
-    <Border Name="workflowActions" Classes="notice-footer" DockPanel.Dock="Bottom">
+    <Border Name="workflowActions" Classes="notice-footer" DockPanel.Dock="Bottom" Background="{DynamicResource ThemeWindow}">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
         <Button Classes="application-dialog" Name="btnCancel" MinWidth="88" Content="{DynamicResource Cancel}" Click="OnCancelClicked" />
         <Button Classes="application-dialog" Name="btnUpdate" MinWidth="88" IsDefault="True" Content="{DynamicResource Apply}" Click="OnApplyClicked" />

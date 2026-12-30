@@ -46,7 +46,8 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "mainwindow");
             OptionsView = options;
-            options.Margin = new Thickness(7);
+            // Only the pages are inset. The action row reaches the window edges.
+            options.tabControl.Margin = new Thickness(7, 7, 7, 0);
             Content = options;
             if (titleKey != "Settings")
             {

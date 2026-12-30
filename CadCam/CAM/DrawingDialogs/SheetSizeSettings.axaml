@@ -13,7 +13,7 @@
         <Setter Property="MinHeight" Value="44" />
       </Style>
     </UserControl.Styles>
-    <Grid Name="sheetLayout" Margin="12" Background="{DynamicResource ThemeSurface}">
+    <Grid Name="sheetLayout" Margin="12">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="276" />
