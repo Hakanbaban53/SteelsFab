@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>No se encontró el área de dibujo.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Contorno = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>Las líneas paralelas no se cruzan.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>El cursor no está en ningún cuadrante.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objetos por cuadrante</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>No se pudo cambiar la dirección de corte.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Crear y editar el stock de chapas</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>Tipo 2 (añadir la diferencia a la última línea)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>Tipo 1 (interpolación uniforme)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>Tipo de generación ESSI</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Ajustes de corte al vuelo</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Entrada o salida no válida</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>La pieza no cabe en la chapa</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>Visor de formas CAM</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Chapa de stock</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>No se pudo generar automáticamente la trayectoria de la herramienta.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Use una chapa más grande. Consulte las dimensiones de la pieza más grande seleccionada para anidado para determinar el tamaño de chapa necesario.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Chapa de stock usada</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Escritorio</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>El hardware gr?fico no pudo dibujar la vista.
-
-Actualice el controlador gr?fico o revise el hardware gr?fico.
-
-Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Texto de entrada no válido</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*VAR?A*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>No disponible</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>Aceptar</value>
@@ -220,59 +186,8 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   <data name="Common.Properties" xml:space="preserve">
     <value>Propiedades</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Error de selección.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Dibujar</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Introduzca el identificador de ventana como número decimal.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Bloquear datos</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>Ángulo D máx.</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>Diferencia máx. del ángulo D</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>Ángulo máx. de línea</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>Diferencia máx. del ángulo de línea</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>Longitud máx. de línea</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>Ángulo D mín.</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>Diferencia mín. del ángulo D</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>Ángulo mín. de línea</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>Diferencia mín. del ángulo de línea</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>Longitud mín. de línea</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Prueba del ángulo D del tubo</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Finalizado. Fallos: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Actualizar datos</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Restablecer índice de línea</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Archivo guardado: {0}</value>
@@ -288,18 +203,6 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Agrega por favor Archivos de En primer lugar</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Tipo de material Add falló.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Por favor ingrese los caracteres alfabéticos sólo para Nombre del Material.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Ajustes de plomo alternativos</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Configuración de plomo alternativos no se encuentran para el material seleccionado.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Ángulo</value>
@@ -318,9 +221,6 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Común de generación de oportunidades de corte automático no para el objeto seleccionado.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Auto remanente es ya existen. ¿Quieres que actualizarlo?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Autotoolpath Generados</value>
@@ -358,15 +258,6 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM tirón</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotación</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Forma no está cerrada.¿Se modifica la forma?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Error en forma</value>
   </data>
@@ -375,12 +266,6 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Forma no es válido para el corte, ya que contiene la longitud es de menos de 0,01. ¿Se modifica la forma?</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ROTATION_FAILED" xml:space="preserve">
-    <value>De cualquier forma se cruza con otra forma (s) o está fuera de la hoja.</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Cancelación de la jerarquización</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>CCA archivo de exportación</value>
@@ -397,24 +282,8 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM Importar archivo</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Center Point</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>Ha cambiado la secuencia de corte y la secuencia de corte de la trayectoria existente (#EXISTINGSEQUENCE#) no coincide con la secuencia de corte elegida (#NEWSEQUENCE#).
-¿Quieres regenerar toolapth existente?
-
-
-Nota: La velocidad de avance siempre se calculará en función de la secuencia de corte elegida (# NEWSEQUENCE#) en el menú de biseles.
-Si hace clic en [YES], se perderá la trayectoria generada y la nueva se generará automáticamente.
-Si hace clic en [NO], la trayectoria de la herramienta existente no se volverá a generar, pero la velocidad de avance de la trayectoria de la herramienta se calculará basándose en la nueva secuencia de corte.
-Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Compruebe forma cerrada</value>
@@ -422,17 +291,11 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Círculo</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Borrar todo</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Forma cerrada</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Error al crear forma cercana</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Muy Pronto</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>Explotar formas cortadas comunes</value>
@@ -470,9 +333,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>Conversión en curso</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Objeto se ha convertido de texto a vector.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Convertir a Arco</value>
   </data>
@@ -482,26 +342,14 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Correcta operación Contour Error.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Correcta operación Contour completado correctamente.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>Esto puede tomar un tiempo muy largo. \n\n" + " Desea continuar?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Contando nodos y contornos</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>El camino del corte</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>La trayectoria de corte de las piezas seleccionadas se eliminarán, Continue?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>Borde de corte</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>El plomo no se genera / modificado en algunas partes debido a un fallo del eje c.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -515,9 +363,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>Chaflán Lines</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Cálculo de contorno y nodos</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>Puntos de Control</value>
   </data>
@@ -530,14 +375,8 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>Base de datos</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Datos Añadir fracasaron.</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Eliminación de datos no pudo.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Actualización de datos no pudo.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Intitulado</value>
@@ -578,10 +417,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Error Ruta del directorio</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Comprobar la leadin y LEADOUT Longitud no debe ser mayor que DistanceBetweenShapes favor.
-¿Está seguro de que desea continuar?</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>La distancia es demasiado grande para la forma (s) seleccionado.</value>
   </data>
@@ -618,23 +453,14 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF Files .DXF|*.DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>Importar DXF</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Dibuja Remnamt:</value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Eliminar Leadin: Haga clic en la forma para eliminar leadin y Auto Generate</value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Detección de superposición, intersección y conexión.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>Punto de inicio</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>End Point</value>
@@ -648,12 +474,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.ELLIPSE" xml:space="preserve">
     <value>Elipse</value>
   </data>
-  <data name="Messages.EMPTY_MATERIAL" xml:space="preserve">
-    <value>Por favor, seleccione Material válida.</value>
-  </data>
-  <data name="Messages.EMPTY_MATERIAL_TYPE" xml:space="preserve">
-    <value>Por favor seleccione válida Tipo de material.</value>
-  </data>
   <data name="Messages.END_POINT" xml:space="preserve">
     <value>End Point</value>
   </data>
@@ -666,9 +486,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>Los errores son hilighted.Please corregir errores .</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Error ha sido detectado en forma</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Error en la forma</value>
   </data>
@@ -677,12 +494,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI Files .ESSI|*.ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>No se pudo iniciar la excepción!</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>Error Exportación</value>
@@ -708,12 +519,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Error al guardar la hoja .</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>% Directorio de instalación% / Temp / Logs: comprobar si tiene derechos suficientes para iniciar sesión excepción a raíz de localidad Por favor,</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>Error el desarrollo de funciones</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>Esta característica se encuentra en desarrollo</value>
   </data>
@@ -738,9 +543,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Nombre de la carpeta</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>Para piezas Commoncut, plomo sólo se puede generar en los objetos comunes de la parte.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>El archivo con el mismo nombre ya se ha agregado</value>
   </data>
@@ -749,9 +551,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>Primera</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>Por favor, generará una trayectoria antes de exportar el archivo.</value>
@@ -783,20 +582,11 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>Agrupación no válido</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Sólo se permiten valores booleanos (verdadero / falso)</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>No válido de generación de leads</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>Para uno o más agujeros seleccionados, ya se ha generado plomo. La operación no se realizará en estas partes. ¿Desea continuar?</value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>Para uno o más agujeros seleccionados, ya se ha generado plomo. La operación no se realizará en estas partes.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Por favor introduce el tipo de material con el amperio válida</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Offset inválido</value>
@@ -831,12 +621,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Forma no puede offsetted!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Url válido</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Cadena de entrada no tiene el formato correcto</value>
   </data>
@@ -851,9 +635,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Última borde de corte no se puede realizar en una forma tiene micro unirse</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>Validación LeadInLeadOut</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>El plomo no se puede generar debido a la intersección.</value>
@@ -870,17 +651,11 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>El plomo está ya existe una arista seleccionada.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>El plomo no se genera para todas las formas interiores.¿Te stil Desea continuar?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>Se requiere de plomo en una forma para realizar esta operación</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Ajustes de plomo</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Lead ajustes guardados.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Lead settings saving failed.</value>
@@ -899,10 +674,6 @@ Si hace clic en [CANCEL], no se realizará ninguna operación.</value>
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Línea A Arco: Seleccionar objeto (s), Presione Ctrl + D para Terminar Selección, ESC para cancelar la operación</value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Realmente desea cargar Job seleccionado?
-Carga de trabajo seleccionado se borrará Corriente de red .</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>¿Quieres cargar formas de la última operación de anidación?</value>
@@ -925,26 +696,17 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>¡El texto de marcado no cabe dentro de la pieza!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Gestión de materiales</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Medida Dimensión</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>No se puede realizar una microunión en un borde (s) de corte en bisel</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>No se puede realizar micro conjunta en una figura de corte común (s)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Micro conjunta no puede ser generado en este punto</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>espejo</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Ratón coordinación</value>
   </data>
   <data name="Messages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>Por favor seleccione una sola línea</value>
@@ -997,9 +759,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Datos no encontrados</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>No se ha encontrado la forma cerrada</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>Ninguna parte (s) están disponibles en la hoja.</value>
   </data>
@@ -1030,9 +789,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>Error en la operación</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>No se puede realizar la operación actual debido al patrón ya se genera para la forma seleccionada (s)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Punto de referencia</value>
   </data>
@@ -1060,9 +816,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset Forma: Seleccionar Valor Offset, ESC para cancelar la operación</value>
   </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Forma fallado compensación, ¿quieres continuar sin compensación?</value>
-  </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset fallado!</value>
   </data>
@@ -1071,9 +824,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   </data>
   <data name="Messages.OperationCompleteSuccuess" xml:space="preserve">
     <value>Operación se completó correctamente.</value>
-  </data>
-  <data name="Messages.OperationIsCancelled" xml:space="preserve">
-    <value>La operación se canceló</value>
   </data>
   <data name="Messages.OriginSnapPoint" xml:space="preserve">
     <value>Punto de Origen</value>
@@ -1093,17 +843,8 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Por favor, aumente el valor de tolerancia.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Seleccione sólo un objeto para ver la propiedad</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>Inténtalo de nuevo mediante el aumento de valor de la tolerancia.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Please Wait</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Espere a que el programa está calculando anidación</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Punto</value>
@@ -1113,9 +854,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>PolyLine</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>Problema en la creación de CAM Shape</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>La ventana de propiedades no es compatible para el tipo seleccionado.</value>
@@ -1156,14 +894,8 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>REMNANT_MARKING_NOT_ALLOW</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Actualización Parte espaciado volverá a anidar piezas instaladas en la hoja.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>Resolveing ​​Puntos NotConnected</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Resolveing ​​superposición</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Resolver Intersección</value>
@@ -1173,18 +905,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>El valor debe estar entre -36,000-36.000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>La reducción de Puntos de Objeto</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Extracción de objetos solapados</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Resolución de la conexión.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Resolución de intersecciones.</value>
   </data>
   <data name="Messages.ResolvingOverlapping" xml:space="preserve">
     <value>Resolver la superposición.</value>
@@ -1204,9 +924,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Guardar archivo</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Factor de escala para X &amp; Y debe ser el mismo</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>Para Arco, Círculo y Polígono valor mínimo de X e Y se considera.</value>
   </data>
@@ -1218,9 +935,6 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>Por favor, seleccione Forma</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Seleccione cualquier borde de la parte a Inicio Cut común.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>Por favor, seleccione los objetos cónicos de una misma parte</value>
@@ -1270,14 +984,8 @@ Carga de trabajo seleccionado se borrará Corriente de red .</value>
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Por favor, seleccione Forma de texto.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>La secuencia de corte de la trayectoria existente no coincide</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Forma (s) que ya se explotó</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Shpes están fuera de la Hoja quieres organizar shpes que se ajuste a la hoja?</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>La forma está cerrado</value>
@@ -1292,15 +1000,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Información Hoja ahorrado</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Margen hoja no puede ser menor que cero</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Hoja de margen de error</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>SheetName para ahorrar</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Se guardó en el inventario de chapas.</value>
@@ -1319,9 +1018,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>El valor debe estar entre 3 y 360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Slant debe estar entre -90 a 90 .</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Advertencia: ciertos contornos no se han cortado.Continuar para generar el programa?</value>
@@ -1362,9 +1058,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Seleccione Start Point</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>Configurar las opciones del PDF Export</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Forma eliminados</value>
   </data>
@@ -1376,9 +1069,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Texto</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Text To Vector</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>No se han encontrado objetos elegibles para la conversión</value>
@@ -1419,41 +1109,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Seleccionar segmentos para recortar</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Por favor, introduzca un valor único para el nombre del tipo de material.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Por favor, introduzca un valor único para el nombre del material.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Por favor, introduzca un valor único para el espesor de un material determinado.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Actualizar Hoja Stock</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Por favor seleccione una forma cerrada válida como una herramienta de corte</value>
-  </data>
-  <data name="Messages.VALID_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Por favor ingrese el nombre del tipo de material válido.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Por favor, introduzca la densidad del material numérico.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Por favor, introduzca un nombre / material de material de densidad válida.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Por favor, seleccione Forma de texto válido.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Por favor, introduzca una entrada alfanumérica para el tipo de material.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Por favor, introduzca un valor numérico válido mayor que cero y hasta 999 para espesor / offset.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Por favor, introduzca un valor numérico válido para el espesor / velocidad de desplazamiento / corte.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} con ID de máquina ({1}) no se encuentra en la base de datos, verifique la base de datos.</value>
@@ -1473,17 +1133,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Los tipos de materiales no se encuentran en la base de datos según el Material - {0} y el Espesor - {1}, verifique la base de datos.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Por favor, elimine todos los registros secundarios para el material de primera.</value>
-  </data>
-  <data name="Messages.VAL_MATERIAL_TYPE_DELETE" xml:space="preserve">
-    <value>Por favor, elimine todos los registros secundarios para el tipo de material en primer lugar.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Vertex Point</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>¿Estás seguro de que quieres eliminar todos los objetos?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>Ancho</value>
@@ -1601,9 +1252,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>El ramal debe sobrepasar el corte</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>Espesor de pared B</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Cantidad</value>
@@ -1770,9 +1418,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>K2 no puede ser negativo.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Desfase (mm)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Prolongación (mm)</value>
   </data>
@@ -1814,9 +1459,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Longitud (mm)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>Longitud {0}:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Longitud</value>
@@ -1989,9 +1631,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · Ángulo del ramal 2 (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Ángulo axial (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Espesor de pared</value>
   </data>
@@ -2151,41 +1790,17 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.Degree" xml:space="preserve">
     <value>Grado</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Eliminar grupo</value>
-  </data>
-  <data name="Properties.DeleteGroup1" xml:space="preserve">
-    <value>Eliminar grupo</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Diámetro</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Dirección</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>Distancia al chaflán en X Direction.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Distancia al chaflán en Y Direction.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>Distancia al paso en dirección X.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Distancia al paso en Y Direction.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Distancia entre</value>
   </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>No compensación parcial</value>
-  </data>
   <data name="Properties.ENTER_BOTTOM_MARGIN" xml:space="preserve">
     <value>Introduzca margen inferior</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>Introduzca Chaflán Longitud en XY.</value>
   </data>
   <data name="Properties.ENTER_LEFT_MARGIN" xml:space="preserve">
     <value>Introduzca margen izquierdo</value>
@@ -2199,26 +1814,14 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.ENTER_RIGHT_MARGIN" xml:space="preserve">
     <value>Introduzca margen derecho</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Introduzca Ángulo de rotación.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Introduzca NombreArchivo Hoja .</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Escriba Tamaño de hoja.</value>
-  </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Introduzca Paso Longitud de la línea.</value>
   </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Introduzca el tamaño de la elipse.</value>
   </data>
   <data name="Properties.ENTER_TOP_MARGIN" xml:space="preserve">
     <value>Introduzca margen superior</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Editar Cantidad</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>Elipse</value>
@@ -2237,12 +1840,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Introducir texto</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>Escriba la distancia para la primera línea.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>Escriba la distancia de segunda línea.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>Excluir</value>
@@ -2285,12 +1882,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Plomo en</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Es Valor predeterminado</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Especificar si este valor OffsetBy se debe utilizar para todos los objetos seleccionados</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>No perder la forma</value>
@@ -2379,9 +1970,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Rotación</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>Archivos SaveAll</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Scale</value>
   </data>
@@ -2391,20 +1979,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Seleccione Ajustes de fuente del texto</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>Código Ficha</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>SheetName</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Slant</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>Eje X</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Eje Y</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Gestión de Stock</value>
@@ -2475,9 +2051,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Altura de texto</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Tamaño del texto</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Estilo de texto</value>
   </data>
@@ -2493,26 +2066,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Tolerancia</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Spec? F? Valor de tolerancia es para comprobar si hay forma cerrada</value>
-  </data>
   <data name="Properties.Top" xml:space="preserve">
     <value>Cima</value>
   </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Unidades</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>Datos de usuario</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Desagrupar todos los grupos</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Desagrupar Shape seleccionado</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Desagrupar grupo seleccionado</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Ancho</value>
@@ -2525,9 +2083,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>XWhole</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>Eje X</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-Radio de la elipse</value>
@@ -2547,9 +2102,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Properties.YWhole" xml:space="preserve">
     <value>YWhole</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Eje Y</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-Radio de la elipse</value>
   </data>
@@ -2564,9 +2116,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Especifique si se compensa en el interior o en el exterior</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>Especifique si se debe hacer compensación parcial, en caso de plena desplazamiento se pudo</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Especifique si se debe mantener la forma original o reemplazar por uno offsetted</value>
@@ -2670,9 +2219,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>No se pudo leer esta imagen.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Cambiar rotación</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>No se pudo abrir el trabajo de simulación.</value>
   </data>
@@ -2699,12 +2245,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>Círculo</value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Haga clic en Detectar errores para ver los errores / Haga clic error fix para corregir el dibujo</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Haga clic en un objeto para eliminar bisel</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>Haga clic en las flechas para unirse a cualquiera de los dos lados</value>
@@ -2853,17 +2393,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Valor de tolerancia de entrada. Seleccione REDUCIR cuadro NODOS.</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Valor de tolerancia de entrada. Seleccione la casilla APLICA.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Las variables de entrada</value>
   </data>
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>Línea</value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Seleccione el punto de partida (Pulse F8 para la línea ortogonal)</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>Espejo</value>
@@ -2903,12 +2437,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>Pulse Intro para terminar</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Haga clic en un objeto para aplicarle bisel. Presione F9 para previsualización bisel</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Pulse 'i' para seleccionar un nuevo objeto</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Pulse 'i' para iniciar nuevo patrón</value>
@@ -3129,12 +2657,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>No hay error en la carga de archivos DXF</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>Nombre del proyecto:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>Longitud</value>
   </data>
@@ -3165,9 +2687,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Quick anidación</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>Guardado de anidamiento</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Seleccione Shapes</value>
   </data>
@@ -3179,9 +2698,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>Nombre Shape</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Spline no se admite</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>Ancho</value>
@@ -3200,9 +2716,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>Cancelar</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>No se puede crear la forma</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Círculo</value>
@@ -3270,9 +2783,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Galería de piezas estándar</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>El valor no puede ser nulo o cero</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Ancho</value>
   </data>
@@ -3311,9 +2821,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Dirección de corte del eje Y</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Seleccionar prioridad de dirección de corte</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>AMPERAJE</value>
@@ -3407,12 +2914,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>intersección</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Por favor, hacer puentes, como se muestra en el ejemplo. Así que las formas internas que no se caiga. ¿Quieres editar la forma?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>no</value>
@@ -3690,23 +3191,14 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Esquina redondeada</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>RoundCorner Cut Configuración Dialog</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>Seleccione Estrategia de corte Loop</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Seleccionar la estrategia de corte Corner Ronda</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Esquina triangular</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>Cancelar</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Manual Común corte de diálogo de entrada</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Espejo Primera</value>
@@ -3722,12 +3214,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Rotación Primera</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Seleccionar Nivel Commoncut Manual</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Seleccione Estrategia Común corte manual</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Línea única</value>
@@ -4380,9 +3866,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Microunión</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Detalles</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-code</value>
   </data>
@@ -4443,9 +3926,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Arco: 3 puntos</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>¿Está seguro de que desea salir del programa?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>ascendente</value>
   </data>
@@ -4460,9 +3940,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Sobrante Automatico</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Round Corner Auto</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Herramienta Automatica de Trazo</value>
@@ -4559,9 +4036,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Circulo</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Círculo con InputDialog</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Eliminar Trazo</value>
@@ -4680,9 +4154,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>descendente</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>DeskShare</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Detectar Error</value>
   </data>
@@ -4710,29 +4181,14 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>Borde</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>EDIT ANIDAMIENTO</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Editar Margen Hoja</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Editar Tamaño de hoja</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>Tiempo transcurrido</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Elipse</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Ellipse Con InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>Finalizar selección</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>Finalizar selección y redirigir a %PRODUCT%</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -4749,9 +4205,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>EXPORTACIÓN ANIDAMIENTO</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Exportación DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Exportación DXF</value>
   </data>
@@ -4763,12 +4216,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>ExportFileNumber</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Archivo de ajustes de exportación</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>Formiatos Exportación</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Exportar a PDF</value>
@@ -4790,9 +4237,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>Pantalla Completa</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Corte de mosca</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>Estrategia trazado de corte</value>
@@ -4818,9 +4262,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>Importación DXF</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>Importación DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>ImportEssi</value>
   </data>
@@ -4830,9 +4271,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Inválido Margen Hoja</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>JOB</value>
   </data>
@@ -4841,9 +4279,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Unirse</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>LEAD HERRAMIENTAS</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>LAZOS</value>
@@ -4866,9 +4301,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Borde de corte</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>Cambiar la dirección de corte</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Borrar</value>
   </data>
@@ -4877,9 +4309,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Dimensión</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Salida</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Horizontal</value>
@@ -4914,9 +4343,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>Abierto</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>Polar</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Impresión</value>
   </data>
@@ -4925,9 +4351,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Girar</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Gire Por Ángulo</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Ahorrar</value>
@@ -4977,17 +4400,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Linea-Arco</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Línea Con InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>Dimensión lineal</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Máquina</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Aumentar</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Agrupar</value>
@@ -5012,9 +4429,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Sobrante Manual</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Manual Esquina Redonda</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>Margen</value>
@@ -5055,14 +4469,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Reflejar V</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Modificar todas las piezas idénticas</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>modificar Loop</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Modificar la misma posición Parte</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Herramientas de Modificación</value>
@@ -5118,9 +4526,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>OpenShape</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Accionaria Hoja Open</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Opciones</value>
   </data>
@@ -5172,17 +4577,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Poligono</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Polígono Con InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>Polilinea</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Pulse Intro para aplicar</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Imprimir</value>
@@ -5202,14 +4601,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Rectangulo</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Rectángulo Con InputDialog</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Cut Común Rectangular</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Tamaño de Hoja</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>Rehacer</value>
@@ -5268,9 +4661,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Guardar Sobrante</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Guardar accionaria Hoja</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Escala</value>
   </data>
@@ -5288,9 +4678,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Modo de selección</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Enviar a máquina</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>Configuración</value>
@@ -5319,17 +4706,11 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>Tamaño de hoja</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Herramientas Hoja</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Ancho de la lámina</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>Hojas</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Mostrar / Ocultar</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>Mostrar regla</value>
@@ -5342,9 +4723,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>Plata</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>Simulacion en Formato Mpg</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Simulacion</value>
@@ -5386,9 +4764,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Probar archivo de simulación</value>
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
-    <value>Texto</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
     <value>Texto</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
@@ -5691,9 +5066,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Salvar</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Guardar como</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>No tienes permiso para guardar en esta ubicación</value>
   </data>
@@ -5745,9 +5117,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Cierre</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Simulación de Control</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Velocidad Cortante:</value>
   </data>
@@ -5768,9 +5137,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Iniciar</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Pulse Intro para aplicar</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>Real</value>
@@ -5876,9 +5242,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Simulación</value>
-  </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Velocidad de Simulación:</value>
   </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Suavidad:</value>
@@ -6033,12 +5396,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>Número de contornos</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>¿Convertir Arcos en Arcos?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>Procesar y combinar arcos existentes</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>Líneas</value>
   </data>
@@ -6135,20 +5492,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>Diámetro menor</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Radio Menor</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>Crear nueva carpeta</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>Retire</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Error de tarjeta gráfica!</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>No volver a mostrar</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Cerca</value>
@@ -6276,9 +5621,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Añadir símbolo entre el nombre de archivo y los números</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>ángulos adicionales</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Admin Use Only</value>
   </data>
@@ -6296,9 +5638,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>Aplicar</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Aplicar bisel en arcos de esquina y loops</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6344,9 +5683,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Examinar</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>CAM Distancia</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Ajustes de cálculo</value>
@@ -6519,23 +5855,14 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>ángulo de la subasta</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>Estrategia trazado de corte interno</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>Forma Interior</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>Intersección</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Invalid Password!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>Remanente no válido</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Anchura de la incisión en la simulación</value>
@@ -6591,9 +5918,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>Amperaje</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>El ángulo de interpolación no puede ser inferior al ángulo de interpolación mínimo</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Ángulo de interpolación máx.</value>
   </data>
@@ -6605,9 +5929,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>Punto medio</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>El ángulo de interpolación no puede ser inferior a 1,2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Ángulo de interpolación mínimo</value>
@@ -6650,9 +5971,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>OpenShape</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>Estrategia trazado de corte externa</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>Forma exterior</value>
@@ -6734,18 +6052,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>Margen Derecha</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Rotación 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Rotación 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Rotación 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Rotación 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Ángulo de rotación</value>
@@ -6945,9 +6251,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>Usar configuración plomo de la base de datos</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>UseNoOfRotations</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Use Offset de base de datos</value>
   </data>
@@ -7038,14 +6341,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Tamaño real</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>Tamaño de ocasión</value>
@@ -7287,9 +6584,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Elegir posición</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>Seleccione Ajustes de fuente del texto</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>Slant</value>
   </data>
@@ -7326,12 +6620,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Detectar Error</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Error Valor</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Error Valor &amp;lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Corregir un error,</value>
   </data>
@@ -7352,9 +6640,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Cierre</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Simulación de Control</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Velocidad Cortante:</value>
@@ -7377,9 +6662,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Iniciar</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Pulse Intro para aplicar</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>Real</value>
   </data>
@@ -7394,9 +6676,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Simulación</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Velocidad de Simulación:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Sonar</value>

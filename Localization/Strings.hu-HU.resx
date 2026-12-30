@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="Cad.CanvasNotFound" xml:space="preserve">
-    <value>A rajzterület nem található.</value>
-  </data>
   <data name="Cad.ContourCount" xml:space="preserve">
     <value>Kontúr = </value>
   </data>
@@ -32,9 +29,6 @@
   </data>
   <data name="Cad.ParallelLines" xml:space="preserve">
     <value>A párhuzamos vonalak nem metszik egymást.</value>
-  </data>
-  <data name="Cad.QuadrantNotFound" xml:space="preserve">
-    <value>A kurzor egyik negyedben sincs.</value>
   </data>
   <data name="Cad.QuadrantObjects" xml:space="preserve">
     <value>Objektumok negyedenként</value>
@@ -141,20 +135,8 @@
   <data name="Cam.CuttingDirectionChangeFailed" xml:space="preserve">
     <value>Nem sikerült megváltoztatni a vágás irányát.</value>
   </data>
-  <data name="Cam.EditSheetStock" xml:space="preserve">
-    <value>Lemezkészlet létrehozása és szerkesztése</value>
-  </data>
-  <data name="Cam.EssiAddDifference" xml:space="preserve">
-    <value>2. típus (különbség hozzáadása az utolsó sorhoz)</value>
-  </data>
-  <data name="Cam.EssiEvenInterpolation" xml:space="preserve">
-    <value>1. típus (egyenletes interpoláció)</value>
-  </data>
   <data name="Cam.EssiGenerationType" xml:space="preserve">
     <value>ESSI-generálás típusa</value>
-  </data>
-  <data name="Cam.FlyCutOptions" xml:space="preserve">
-    <value>Repülővágás beállításai</value>
   </data>
   <data name="Cam.InvalidLead" xml:space="preserve">
     <value>Érvénytelen be- vagy kivezetés</value>
@@ -165,17 +147,11 @@
   <data name="Cam.OutOfSheet" xml:space="preserve">
     <value>Az alkatrész nem fér el a lemezen</value>
   </data>
-  <data name="Cam.ShapeViewer" xml:space="preserve">
-    <value>CAM alakzatnéző</value>
-  </data>
   <data name="Cam.StockSheet" xml:space="preserve">
     <value>Készletlemez</value>
   </data>
   <data name="Cam.ToolpathGenerationFailed" xml:space="preserve">
     <value>Nem sikerült automatikusan létrehozni a szerszámpályát.</value>
-  </data>
-  <data name="Cam.UseLargerSheet" xml:space="preserve">
-    <value>Használjon nagyobb lemezt. A szükséges méret megállapításához ellenőrizze az elrendezésre kijelölt legnagyobb alkatrész méreteit.</value>
   </data>
   <data name="Cam.UsedStockSheet" xml:space="preserve">
     <value>Használt készletlemez</value>
@@ -189,21 +165,11 @@
   <data name="Common.Desktop" xml:space="preserve">
     <value>Asztal</value>
   </data>
-  <data name="Common.DrawingHardwareFailure" xml:space="preserve">
-    <value>A grafikus hardver nem tudta kirajzolni a n?zetet.
-
-Friss?tse a grafikus illeszt?programot, vagy ellen?rizze a hardvert.
-
-Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
-  </data>
   <data name="Common.InvalidText" xml:space="preserve">
     <value>Érvénytelen beviteli szöveg</value>
   </data>
   <data name="Common.MixedValues" xml:space="preserve">
     <value>*ELT?R?*</value>
-  </data>
-  <data name="Common.NotAvailable" xml:space="preserve">
-    <value>Nem érhető el</value>
   </data>
   <data name="Common.Ok" xml:space="preserve">
     <value>OK</value>
@@ -220,59 +186,8 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   <data name="Common.Properties" xml:space="preserve">
     <value>Tulajdonságok</value>
   </data>
-  <data name="Common.SelectionError" xml:space="preserve">
-    <value>Kijelölési hiba.</value>
-  </data>
   <data name="Diagnostics.Draw" xml:space="preserve">
     <value>Rajzolás</value>
-  </data>
-  <data name="Diagnostics.InvalidWindowHandle" xml:space="preserve">
-    <value>Ablakazonosítót decimális számmal adjon meg.</value>
-  </data>
-  <data name="Diagnostics.LockData" xml:space="preserve">
-    <value>Adatok zárolása</value>
-  </data>
-  <data name="Diagnostics.MaxDAngle" xml:space="preserve">
-    <value>Max. D-szög</value>
-  </data>
-  <data name="Diagnostics.MaxDAngleDifference" xml:space="preserve">
-    <value>Max. D-szögkülönbség</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngle" xml:space="preserve">
-    <value>Max. vonalszög</value>
-  </data>
-  <data name="Diagnostics.MaxLineAngleDifference" xml:space="preserve">
-    <value>Max. vonalszögkülönbség</value>
-  </data>
-  <data name="Diagnostics.MaxLineLength" xml:space="preserve">
-    <value>Max. vonalhossz</value>
-  </data>
-  <data name="Diagnostics.MinDAngle" xml:space="preserve">
-    <value>Min. D-szög</value>
-  </data>
-  <data name="Diagnostics.MinDAngleDifference" xml:space="preserve">
-    <value>Min. D-szögkülönbség</value>
-  </data>
-  <data name="Diagnostics.MinLineAngle" xml:space="preserve">
-    <value>Min. vonalszög</value>
-  </data>
-  <data name="Diagnostics.MinLineAngleDifference" xml:space="preserve">
-    <value>Min. vonalszögkülönbség</value>
-  </data>
-  <data name="Diagnostics.MinLineLength" xml:space="preserve">
-    <value>Min. vonalhossz</value>
-  </data>
-  <data name="Diagnostics.PipeDAngle" xml:space="preserve">
-    <value>Cső D-szögének tesztje</value>
-  </data>
-  <data name="Diagnostics.ProcessedWithFailures" xml:space="preserve">
-    <value>Befejeződött. Sikertelen: {0}.</value>
-  </data>
-  <data name="Diagnostics.RefreshData" xml:space="preserve">
-    <value>Adatok frissítése</value>
-  </data>
-  <data name="Diagnostics.ResetLineIndex" xml:space="preserve">
-    <value>Vonalindex visszaállítása</value>
   </data>
   <data name="Diagnostics.SavedFile" xml:space="preserve">
     <value>Mentett fájl: {0}</value>
@@ -288,18 +203,6 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   </data>
   <data name="Messages.ADD_FILE" xml:space="preserve">
     <value>Kérjük, add kép</value>
-  </data>
-  <data name="Messages.ADD_MATERIAL_TYPE_FAIL" xml:space="preserve">
-    <value>Anyag típusú beillesztése nem sikerült.</value>
-  </data>
-  <data name="Messages.ALPHABETIC_MATERIAL_NAME" xml:space="preserve">
-    <value>Kérjük, adja meg az anyag nevét csak alfabetikus karakterek.</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS" xml:space="preserve">
-    <value>Alternatív Lead beállítások</value>
-  </data>
-  <data name="Messages.ALTERNATE_LEAD_SETTINGS_NOT_FOUND" xml:space="preserve">
-    <value>Alternatív Lead beállítások nem találhatók a kiválasztott anyag.</value>
   </data>
   <data name="Messages.ANGLE" xml:space="preserve">
     <value>Szög</value>
@@ -318,9 +221,6 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
     <value>Auto közös vágás vezető generáció nem a kijelölt objektumot.</value>
-  </data>
-  <data name="Messages.AUTO_REMNANT_IS_ALREADY_EXIST_DO_YOU_WANT_TO_UPDATE" xml:space="preserve">
-    <value>Auto maradéka már létezik. Szeretné frissíteni?</value>
   </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Auto Szerszámpálya Generator</value>
@@ -358,15 +258,6 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   <data name="Messages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM fájlok. CCM | *. CCM</value>
   </data>
-  <data name="Messages.CAM_FLIP" xml:space="preserve">
-    <value>CAM Flip</value>
-  </data>
-  <data name="Messages.CAM_ROTATION" xml:space="preserve">
-    <value>CAM Rotation</value>
-  </data>
-  <data name="Messages.CAM_SHAPE_ADD_MESSAGE" xml:space="preserve">
-    <value>Ábra nem alkalmas a lakás. Szeretne szerkeszteni?</value>
-  </data>
   <data name="Messages.CAM_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Hiba</value>
   </data>
@@ -375,9 +266,6 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   </data>
   <data name="Messages.CAM_SHAPE_NOT_VALID_LENGTH_MESSAGE" xml:space="preserve">
     <value>Forma érvénytelen a vágás, mert tartalmaz hossza kisebb, mint 0,01. Ön szerkesztheti a forma?</value>
-  </data>
-  <data name="Messages.CANCELLING_NESTING" xml:space="preserve">
-    <value>Fészekrakó törlése</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
     <value>Dosya CCA Export</value>
@@ -394,24 +282,8 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   <data name="Messages.CCM_FILE_EXT" xml:space="preserve">
     <value>.CCM</value>
   </data>
-  <data name="Messages.CCM_FILE_IMPORT" xml:space="preserve">
-    <value>CCM İthalat Dosya</value>
-  </data>
-  <data name="Messages.CCN_FILE_EXT" xml:space="preserve">
-    <value>.CCN</value>
-  </data>
   <data name="Messages.CENTER_POINT" xml:space="preserve">
     <value>Center Point</value>
-  </data>
-  <data name="Messages.CHANGE_CUTTINGSEQUENCE" xml:space="preserve">
-    <value>Megváltoztatta a vágási sorrendet és a meglévő szerszámút vágási sorrendet (#EXISTINGSEQUENCE#) nem egyezik a kiválasztott vágási sorrendben (#NEWSEQUENCE#).
-Szeretné regenerálni a meglévő eszköztárat?
-
-
-Megjegyzés: Az előtolás mindig a kiválasztott vágási sorrend (#NEWSEQUENCE#) alapján kerül kiszámításra a ferde menüből.
-Ha az [YES] gombra kattint, a létrehozott szerszámút elveszik és az új szerszámút automatikusan létrejön.
-Ha a [NO] gombra kattint, a meglévő szerszámút nem regenerálódik, de a meglévő szerszámút-előtolás új vágási sorrend alapján kerül kiszámításra.
-Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   </data>
   <data name="Messages.CHECK_CLOSED_SHAPE" xml:space="preserve">
     <value>Zárt alakzat ellenőrzés</value>
@@ -419,17 +291,11 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.CIRCLE" xml:space="preserve">
     <value>Apartman</value>
   </data>
-  <data name="Messages.CLEAR_ALL" xml:space="preserve">
-    <value>Az összes törlése</value>
-  </data>
   <data name="Messages.CLOSED_SHAPE" xml:space="preserve">
     <value>Zárt Shape</value>
   </data>
   <data name="Messages.CLOSE_SHAPE_CHECK_EEROR" xml:space="preserve">
     <value>Hiba a szoros alakzat létrehozásakor</value>
-  </data>
-  <data name="Messages.COMING_SOON" xml:space="preserve">
-    <value>Hamarosan</value>
   </data>
   <data name="Messages.COMMONCUT_EXPLODE" xml:space="preserve">
     <value>Felrobbant Közös vágott alakzatok</value>
@@ -467,9 +333,6 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.CONVERSION_IN_PROGRESS" xml:space="preserve">
     <value>A konverzió folyamatban van</value>
   </data>
-  <data name="Messages.CONVERTED_TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Tárgyat konvertált szöveget vektor.</value>
-  </data>
   <data name="Messages.CONVERT_TO_ARCS" xml:space="preserve">
     <value>Átalakítás Arcs</value>
   </data>
@@ -479,26 +342,14 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.CORRECT_CONTOUR_FAIL" xml:space="preserve">
     <value>Correct Contour művelet sikertelen.</value>
   </data>
-  <data name="Messages.CORRECT_CONTOUR_SUCCESS" xml:space="preserve">
-    <value>Körvonal ellenőrzése sikeresen befejeződött.</value>
-  </data>
-  <data name="Messages.COULD_TAKE_TIME_MESSAGE" xml:space="preserve">
-    <value>Ez eltarthat egy nagyon hosszú idő. \ n \ n "+" Szeretné folytatni?</value>
-  </data>
   <data name="Messages.COUNTING_NODES_AND_CONTOURS" xml:space="preserve">
     <value>Csomópontok és kontúrok számlálása</value>
   </data>
   <data name="Messages.CUTTING_PATH" xml:space="preserve">
     <value>Fegyveres rablótámadás</value>
   </data>
-  <data name="Messages.CUTTING_PATH_WILL_BE_DELETED" xml:space="preserve">
-    <value>A kijelölt részek az utat, továbbra is el kell hagyni?</value>
-  </data>
   <data name="Messages.CUT_EDGE" xml:space="preserve">
     <value>Vágott él</value>
-  </data>
-  <data name="Messages.C_AXIS_FAILED" xml:space="preserve">
-    <value>Ólom nem keletkezik / módosítása egyes részei miatt c-tengely hiba.</value>
   </data>
   <data name="Messages.Cancel" xml:space="preserve">
     <value>Megszünteti</value>
@@ -512,9 +363,6 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.ChamferLines" xml:space="preserve">
     <value>lesarkítás</value>
   </data>
-  <data name="Messages.ContourAndNodeCount" xml:space="preserve">
-    <value>Kiszámítása kontúr és csomópontok</value>
-  </data>
   <data name="Messages.ControlPoints" xml:space="preserve">
     <value>Ellenőrzési Pontok</value>
   </data>
@@ -527,14 +375,8 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.DATABASE" xml:space="preserve">
     <value>Adatbázis</value>
   </data>
-  <data name="Messages.DATA_ADD_FAILED" xml:space="preserve">
-    <value>Adatok feltöltés nem sikerült</value>
-  </data>
   <data name="Messages.DATA_DELETE_FAILED" xml:space="preserve">
     <value>Az adatok törlése nem sikerült.</value>
-  </data>
-  <data name="Messages.DATA_UPDATE_FAILED" xml:space="preserve">
-    <value>Az adatok frissítése sikertelen.</value>
   </data>
   <data name="Messages.DEFAULT_FILE_NAME" xml:space="preserve">
     <value>Névtelen</value>
@@ -575,10 +417,6 @@ Ha a [CANCEL] gombra kattint, nem hajt végre semmilyen műveletet.</value>
   <data name="Messages.DIRECTORY_PATH_ERROR" xml:space="preserve">
     <value>Könyvtár elérési hiba</value>
   </data>
-  <data name="Messages.DISTANCE_BTWSHAPES_LEADINLEADOUT_VALIDATION" xml:space="preserve">
-    <value>Kérjük DistanceBetweenShapes nem lehet nagyobb, mint a vezető és ellenőrző LEADOUT Leangth.
-Biztos benne, hogy folytatni szeretné?</value>
-  </data>
   <data name="Messages.DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES" xml:space="preserve">
     <value>Távolság túl nagy a kiválasztott alak (ok).</value>
   </data>
@@ -615,23 +453,14 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.DXF_FILE_EXT" xml:space="preserve">
     <value>.DXF</value>
   </data>
-  <data name="Messages.DXF_FILE_FILTER" xml:space="preserve">
-    <value>DXF fájlok. DXF | *. DXF</value>
-  </data>
   <data name="Messages.DXF_FILE_IMPORT" xml:space="preserve">
     <value>DXF importálása</value>
-  </data>
-  <data name="Messages.DarwRemnant" xml:space="preserve">
-    <value>Remnamt Beraberlik:</value>
   </data>
   <data name="Messages.DeleteLeadInAndAutoGenerate" xml:space="preserve">
     <value>Leadin törlése: Kattintson a forma és automatikus létrehozása törlése leadin</value>
   </data>
   <data name="Messages.DetectingOverlappingIntersectionConnection" xml:space="preserve">
     <value>Átfedés, kereszteződés és kapcsolat felderítése.</value>
-  </data>
-  <data name="Messages.Dimension1" xml:space="preserve">
-    <value>kezdőpont</value>
   </data>
   <data name="Messages.Dimension2" xml:space="preserve">
     <value>végpont</value>
@@ -657,9 +486,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS" xml:space="preserve">
     <value>HIBÁK KIEMELVE. KÉREM JAVÍTSA ŐKET.</value>
   </data>
-  <data name="Messages.ERROR_HAS_BEEN_DETECTED_IN_SHAPE" xml:space="preserve">
-    <value>Hibát észlelt alakja</value>
-  </data>
   <data name="Messages.ERROR_IN_SHAPE" xml:space="preserve">
     <value>Hiba az alakzatban</value>
   </data>
@@ -668,12 +494,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.ESSI_FILE_EXT" xml:space="preserve">
     <value>.MPG</value>
-  </data>
-  <data name="Messages.ESSI_FILE_FILTER" xml:space="preserve">
-    <value>ESSI ESSI fájlok |. *. ESSI</value>
-  </data>
-  <data name="Messages.EXCEPTION_LOGGING_FAILED" xml:space="preserve">
-    <value>Nem sikerült bejelentkezni kivétel! Kérjük, ellenőrizze, hogy rendelkezik megfelelő jogokkal, hogy jelentkezzen be, kivéve a következő helyen található:% telepítési könyvtár% / Temp / Naplók</value>
   </data>
   <data name="Messages.EXPORT_ERROR" xml:space="preserve">
     <value>export hiba</value>
@@ -699,12 +519,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.FAILED_TO_SAVE_SHEET" xml:space="preserve">
     <value>Nem sikerült menteni lapot.</value>
   </data>
-  <data name="Messages.FEATURE_DEVELOPMENT_ERROR" xml:space="preserve">
-    <value>Ingatlanfejlesztés hiba</value>
-  </data>
-  <data name="Messages.FEATURE_UNDER_DEVELOPMENT" xml:space="preserve">
-    <value>Ez a funkció fejlesztés alatt</value>
-  </data>
   <data name="Messages.FILES_SAVED" xml:space="preserve">
     <value>FÁJL(OK) MENTVE.</value>
   </data>
@@ -729,9 +543,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.FOLDER_NAME" xml:space="preserve">
     <value>Mappa neve</value>
   </data>
-  <data name="Messages.FOR_COMMONCUT_PARTS_LEAD_CAN_ONLY_BE_GENERATED_ON_COMMON_OBJECTS_OF_PART" xml:space="preserve">
-    <value>A commoncut alkatrészek, ólom csak generált közös tárgyait rész.</value>
-  </data>
   <data name="Messages.File_Already_Added" xml:space="preserve">
     <value>Fájl ugyanezzel a névvel már hozzá</value>
   </data>
@@ -740,9 +551,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.First" xml:space="preserve">
     <value>Első</value>
-  </data>
-  <data name="Messages.GCODE_FILE_FILTER" xml:space="preserve">
-    <value>NC Files .NC|*.NC</value>
   </data>
   <data name="Messages.GENERATE_TOOLPATH_BEFORE_EXPORT_FILE" xml:space="preserve">
     <value>Kérjük generál Szerszámpálya exportálás előtt fájlt.</value>
@@ -774,20 +582,11 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.INVALID_GROUP_SHAPE" xml:space="preserve">
     <value>érvénytelen csoportosítása</value>
   </data>
-  <data name="Messages.INVALID_IS_DEFAULT_OFFSET_BY_VALUE" xml:space="preserve">
-    <value>Csak a logikai értékek (igaz / hamis) megengedett</value>
-  </data>
-  <data name="Messages.INVALID_LEAD_GENERATION" xml:space="preserve">
-    <value>Érvénytelen Lead Generation</value>
-  </data>
   <data name="Messages.INVALID_MARKING_ONLEAD" xml:space="preserve">
     <value>Egy vagy több kiválasztott lyuk esetében már előállított az ólom. A műveletet ezeken a részeken nem hajtják végre. Folytatni szeretné?</value>
   </data>
   <data name="Messages.INVALID_MARKING_ONLEAD_INFO" xml:space="preserve">
     <value>Egy vagy több kiválasztott lyuk esetében már előállított az ólom. Ezeken a részeken a művelet nem történik meg.</value>
-  </data>
-  <data name="Messages.INVALID_MATERIAL_TYPE" xml:space="preserve">
-    <value>Kérjük, adja meg anyagjellegű az érvényes áramerősség</value>
   </data>
   <data name="Messages.INVALID_OFFSET" xml:space="preserve">
     <value>Érvénytelen Offset</value>
@@ -822,12 +621,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.INVALID_SHAPE_FOR_OFFSET" xml:space="preserve">
     <value>Ábra offsetted nem lehet!</value>
   </data>
-  <data name="Messages.INVALID_URL" xml:space="preserve">
-    <value>Érvénytelen URL</value>
-  </data>
-  <data name="Messages.IdleMode" xml:space="preserve">
-    <value />
-  </data>
   <data name="Messages.Input_String_Was_Not_In_Correct_Format" xml:space="preserve">
     <value>Bemeneti karakterlánc nem volt megfelelő formában</value>
   </data>
@@ -842,9 +635,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE" xml:space="preserve">
     <value>Utolsó vágott széle nem lehet elvégezni a formának mikro csatlakozzon</value>
-  </data>
-  <data name="Messages.LEADIN_LEADOUT_CAPTION" xml:space="preserve">
-    <value>LeadInLeadOut Doğrulama</value>
   </data>
   <data name="Messages.LEAD_CAN_NOT_BE_GENERATE_DUE_TO_INTERSECTION" xml:space="preserve">
     <value>Az ólom nem keletkezhet miatt kereszteződést.</value>
@@ -861,17 +651,11 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE" xml:space="preserve">
     <value>Ólom már léteznek a kiválasztott él.</value>
   </data>
-  <data name="Messages.LEAD_IS_NOT_GENERATED_ON_OUTER_BEFORE_INNER" xml:space="preserve">
-    <value>Lead nem keletkezik minden belső formák.Azt stil hogy folytatja?</value>
-  </data>
   <data name="Messages.LEAD_IS_REQUIRED_ON_A_SHAPE_TO_PERFORM_THIS_OPERATION" xml:space="preserve">
     <value>AZ ALAKZATON RÁVEZETÉS SZÜKSÉGES A MŰVELET VÉGRAHALYTÁSÁHOZ</value>
   </data>
   <data name="Messages.LEAD_SETTINGS" xml:space="preserve">
     <value>Ólom beállítások</value>
-  </data>
-  <data name="Messages.LEAD_SETTINGS_SAVED" xml:space="preserve">
-    <value>Vezess beállítások elmentve.</value>
   </data>
   <data name="Messages.LEAD_SETTINGS_SAVING_FAILED" xml:space="preserve">
     <value>Lead beállítások mentése nem sikerült.</value>
@@ -890,10 +674,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.LineToArcSelectObjects" xml:space="preserve">
     <value>Az Arc Line: Jelölje ki az objektumot (ek), nyomjuk meg a Ctrl + D Törölje Befejezés, a művelet Esc</value>
-  </data>
-  <data name="Messages.LoadPrevioiusNestedJob" xml:space="preserve">
-    <value>Valóban szeretnénk tölteni a kiválasztott Job?
-Állás betöltése kiválasztott törli a jelenlegi Grid.</value>
   </data>
   <data name="Messages.LoadPrevioiusNestingShapes" xml:space="preserve">
     <value>AKARJA AZ UTOLSÓ KIOSZTÁS ALAKZATAIT BETÖLTENI?</value>
@@ -916,26 +696,17 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.MARKING_OUT_OF_SHAPE" xml:space="preserve">
     <value>A szöveg megjelölése nem illeszkedik az alkatrész belsejébe!</value>
   </data>
-  <data name="Messages.MATERIALMANAGEMENTCAPTION" xml:space="preserve">
-    <value>Anyaggazdálkodás</value>
-  </data>
   <data name="Messages.MEASURE_DIMENSION" xml:space="preserve">
     <value>Mérje Dimension</value>
   </data>
   <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL" xml:space="preserve">
     <value>A ferde vágású él (ek) n nem lehet mikrojegyet végrehajtani</value>
   </data>
-  <data name="Messages.MICROJOINT_CAN_NOT_PERFORM_ON_COMMON_CUT" xml:space="preserve">
-    <value>Nem tudja végrehajtani micro együttes közös vágott alakja (s)</value>
-  </data>
   <data name="Messages.MICRO_JOINT_NOT_VALID_AT_THIS_POINT" xml:space="preserve">
     <value>Micro együttes nem lehet ezen a ponton generálva</value>
   </data>
   <data name="Messages.MIRROR" xml:space="preserve">
     <value>tükör</value>
-  </data>
-  <data name="Messages.MOUSE_COORDI" xml:space="preserve">
-    <value>Egér Koordi</value>
   </data>
   <data name="Messages.MULTIPLE_LINES_SELECTED" xml:space="preserve">
     <value>Kérjük, válasszon egy sort</value>
@@ -988,9 +759,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.NOT_FOUND" xml:space="preserve">
     <value>Az adatok nem találhatók</value>
   </data>
-  <data name="Messages.NO_CLOSED_SHAPE_FOUND" xml:space="preserve">
-    <value>Nem Ki Shape s</value>
-  </data>
   <data name="Messages.NO_PARTS_AVAILABLE_ON_SHEET" xml:space="preserve">
     <value>Nem rész (ek) áll rendelkezésre a lapon.</value>
   </data>
@@ -1021,9 +789,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.OPERATION_FAILED" xml:space="preserve">
     <value>Működés Nem!</value>
   </data>
-  <data name="Messages.OPERATION_FAIL_HAS_PATTERN" xml:space="preserve">
-    <value>Nem tudja végrehajtani a jelenlegi működés a minta korábban generált kiválasztott alakzat (s)</value>
-  </data>
   <data name="Messages.ORIGIN_POINT" xml:space="preserve">
     <value>Hivatkozási pont</value>
   </data>
@@ -1050,9 +815,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.OffsetShapeSelectOffsetValue" xml:space="preserve">
     <value>Offset: Válassza az Offset Ár, Esc visszavonása</value>
-  </data>
-  <data name="Messages.Offset_Failed_Should_Continue_Processing" xml:space="preserve">
-    <value>Ábra levonás nem sikerül, hogy folytatni kívánja-levonás nélkül?</value>
   </data>
   <data name="Messages.Offset_Failure_Warning" xml:space="preserve">
     <value>Offset nem sikerült!</value>
@@ -1081,17 +843,8 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.PLEASE_INCREASE_TOLERANCE_VALUE" xml:space="preserve">
     <value>Kérjük, a tolerancia értékének növelésére.</value>
   </data>
-  <data name="Messages.PLEASE_SELECT_ONLY_OBJECT_TO_VIEW_PROPERTY" xml:space="preserve">
-    <value>Kérjük, válasszon csak megjeleníteni egy objektum tulajdonság</value>
-  </data>
-  <data name="Messages.PLEASE_TRY_AGAIN_BY_INCREASING_VALUE_OF_TOLERANCE" xml:space="preserve">
-    <value>KÉREM PRÓBÁLJA ÚJRA NŐVELT TŰRÉSÉRTÉKKEL.</value>
-  </data>
   <data name="Messages.PLEASE_WAIT" xml:space="preserve">
     <value>Kérem várjon</value>
-  </data>
-  <data name="Messages.PLEASE_WAIT_PERFORMING_NESTING" xml:space="preserve">
-    <value>Kérem várjon, amíg a program számítási fészkelő</value>
   </data>
   <data name="Messages.POINT" xml:space="preserve">
     <value>Pont</value>
@@ -1101,9 +854,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.POLY_LINE" xml:space="preserve">
     <value>Vonallánc</value>
-  </data>
-  <data name="Messages.PROBLEM_IN_CREATING_CAM_SHAPE" xml:space="preserve">
-    <value>A probléma az, hogy létrehozzanak CAM ábra</value>
   </data>
   <data name="Messages.PROPERTY_NOT_SUPPORTED" xml:space="preserve">
     <value>A tulajdonságablak nem támogatott a kiválasztott típusnál.</value>
@@ -1144,14 +894,8 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.REMNANT_MARKING_NOT_ALLOW" xml:space="preserve">
     <value>REMNANT_MARKING_NOT_ALLOW</value>
   </data>
-  <data name="Messages.RENESTING_REQUIRED" xml:space="preserve">
-    <value>Frissítése rész térköz újra fészket illesztésű alkatrészek lapon.</value>
-  </data>
   <data name="Messages.RESOLVEING_NOTCONNECTED_POINTS" xml:space="preserve">
     <value>Resolveing ​​NotConnected pontok</value>
-  </data>
-  <data name="Messages.RESOLVEING_OVERLAPPING" xml:space="preserve">
-    <value>Resolveing ​​átfedő</value>
   </data>
   <data name="Messages.RESOLVING_INTERSECTION" xml:space="preserve">
     <value>Megoldás Intersection</value>
@@ -1161,18 +905,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.ROTATION_VALUE_MESSAGE" xml:space="preserve">
     <value>Érték között 36.000 -36.000</value>
-  </data>
-  <data name="Messages.ReducingPointsOfObject" xml:space="preserve">
-    <value>Csökkentése pontok Object</value>
-  </data>
-  <data name="Messages.RemovingOverlappingObjects" xml:space="preserve">
-    <value>Eltávolítása átfedő objektumok</value>
-  </data>
-  <data name="Messages.ResolvingConnection" xml:space="preserve">
-    <value>Kapcsolat megszüntetése.</value>
-  </data>
-  <data name="Messages.ResolvingIntersections" xml:space="preserve">
-    <value>Kereszteződések megoldása.</value>
   </data>
   <data name="Messages.ResolvingOverlapping" xml:space="preserve">
     <value>Átfedés megoldása.</value>
@@ -1192,9 +924,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.SAVE_FILE" xml:space="preserve">
     <value>Mentsük el a fájlt</value>
   </data>
-  <data name="Messages.SCALING_ERROR_SAMESCALE" xml:space="preserve">
-    <value>Szorzót kell ugyanazt az X &amp; Y</value>
-  </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
     <value>A Arc, Circle, X és Y kell tekinteni, mint a minimális érték, a sokszöget.</value>
   </data>
@@ -1206,9 +935,6 @@ Biztos benne, hogy folytatni szeretné?</value>
   </data>
   <data name="Messages.SELECTION_ERROR_SELECTSHAPE" xml:space="preserve">
     <value>KÉREM VÁLASSZA KI AZ ALAKZATOT.</value>
-  </data>
-  <data name="Messages.SELECT_ANY_EDGE_OF_PART_TO_START_COMMONCUT" xml:space="preserve">
-    <value>Válassza ki Él része a Start Common Cut.</value>
   </data>
   <data name="Messages.SELECT_BEVEL_OBJECTS_FROM_A_SAME_PART" xml:space="preserve">
     <value>Kérjük, válasszon ferde tárgyakat egy ugyanolyan része</value>
@@ -1258,14 +984,8 @@ Biztos benne, hogy folytatni szeretné?</value>
   <data name="Messages.SELECT_TEXT_SHAPE" xml:space="preserve">
     <value>Kérjük, jelölje ki a szöveget alakzatot.</value>
   </data>
-  <data name="Messages.SEQUENCECHANGE_WARNING" xml:space="preserve">
-    <value>A meglévő szerszámút vágási sorrendje nem egyezik</value>
-  </data>
   <data name="Messages.SHAPES_ARE_ALREADY_EXPLODED" xml:space="preserve">
     <value>Alak (ok) már felrobbant</value>
-  </data>
-  <data name="Messages.SHAPES_OUT_OF_SHEET" xml:space="preserve">
-    <value>Helyénvaló lenne, hogy szerkeszteni egy oldalt az shpes Shpes rögzítés?</value>
   </data>
   <data name="Messages.SHAPE_IS_CLOSED" xml:space="preserve">
     <value>AZ ALKAZAT ZÁRT.</value>
@@ -1280,15 +1000,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Messages.SHEET_INFO_SAVED" xml:space="preserve">
     <value>Sheet mentett adatok</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_CAN_NOT_BE_LESS_THAT_ZERO" xml:space="preserve">
-    <value>Sheet Margó nem lehet kevesebb, mint nulla</value>
-  </data>
-  <data name="Messages.SHEET_MARGIN_ERROR" xml:space="preserve">
-    <value>Sheet Margó hiba</value>
-  </data>
-  <data name="Messages.SHEET_NAME_TO_SAVE" xml:space="preserve">
-    <value>Lemeznév mentéshez</value>
   </data>
   <data name="Messages.SHEET_NESTING_SAVED" xml:space="preserve">
     <value>Mentve a lemezkészletbe.</value>
@@ -1307,9 +1018,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Messages.SIDES_VALUE_MESSAGE" xml:space="preserve">
     <value>Közötti érték adható meg 3-360</value>
-  </data>
-  <data name="Messages.SLANT_MUST_BE_BETWEEN_90_TO_90" xml:space="preserve">
-    <value>Slant között kell lennie, hogy a 90 -90.</value>
   </data>
   <data name="Messages.SOME_CONTOURS_HAVE_NOT_BEEN_CUT" xml:space="preserve">
     <value>Figyelem: bizonyos kontúrok nem vágták. Továbbra is létrehoz a program?</value>
@@ -1350,9 +1058,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Messages.Select_Start_Point" xml:space="preserve">
     <value>Birinci noktasını seçiniz</value>
   </data>
-  <data name="Messages.SetOptionsForPdfExport" xml:space="preserve">
-    <value>Vonatkozó beállítások PDF exportálás</value>
-  </data>
   <data name="Messages.Shape_Deleted" xml:space="preserve">
     <value>Shape törölve</value>
   </data>
@@ -1364,9 +1069,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Messages.TEXT" xml:space="preserve">
     <value>Szöveg</value>
-  </data>
-  <data name="Messages.TEXT_TO_VECTOR" xml:space="preserve">
-    <value>Text To Vector</value>
   </data>
   <data name="Messages.THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION" xml:space="preserve">
     <value>Nincsenek elfogadható objektumok az átalakításhoz</value>
@@ -1407,38 +1109,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Messages.TrimSpecifySegmentToTrim" xml:space="preserve">
     <value>Válasszuk a szegmensek vágni.</value>
   </data>
-  <data name="Messages.UNIQUE_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Kérem adjon meg egy egyedi értéket a neve az anyag típusát.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_NAME" xml:space="preserve">
-    <value>Kérem adjon meg egy egyedi értéket a neve az anyag.</value>
-  </data>
-  <data name="Messages.UNIQUE_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Kérem adjon meg egy egyedi értéket egy adott anyag vastagsága.</value>
-  </data>
   <data name="Messages.UPDATE_SHEET_STOCK" xml:space="preserve">
     <value>Frissítés Sheet Stock</value>
   </data>
-  <data name="Messages.VALIDATE_CUTTING_TOOL" xml:space="preserve">
-    <value>Kérjük, válasszon egy szerszám, mint egy érvényes formája a zárt</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_DENSITY" xml:space="preserve">
-    <value>Kérjük, adja meg numerikus sűrűségű anyag.</value>
-  </data>
-  <data name="Messages.VALID_MATERIAL_NAME" xml:space="preserve">
-    <value>Kérem adjon meg egy érvényes nevet vagy sűrűségű anyag.</value>
-  </data>
   <data name="Messages.VALID_TEXT_SHAPE" xml:space="preserve">
     <value>Kérjük, jelölje ki az alakzatot a jelenlegi szöveg.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIALTYPE_NAME" xml:space="preserve">
-    <value>Kérjük, adja meg a Anyagtípus egy alfanumerikus bemeneti.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS" xml:space="preserve">
-    <value>Kérem adjon meg egy érvényes numerikus érték vastagság-ig terjedő 1-999 / használat ofszet.</value>
-  </data>
-  <data name="Messages.VALMSG_MATERIAL_THICKNESS_OFFSET_CUTTING" xml:space="preserve">
-    <value>Kérem adjon meg egy érvényes numerikus érték vastagság / eltolás / vágási sebesség.</value>
   </data>
   <data name="Messages.VALUE_NOT_FOUND_DATABASE" xml:space="preserve">
     <value>{0} gépazonosítóval ({1}) nem található az adatbázisban, ellenőrizze az adatbázist.</value>
@@ -1458,14 +1133,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Messages.VALUE_NOT_FOUND_DATABASE5" xml:space="preserve">
     <value>Az anyagtípusok nem találhatók az adatbázisban az Anyag - {0} és a Vastagság - {1} alapján, ellenőrizze az adatbázist.</value>
   </data>
-  <data name="Messages.VAL_MATERIAL_DELETE" xml:space="preserve">
-    <value>Kérjük, törölje az összes rekordot az első gyermek anyagot.</value>
-  </data>
   <data name="Messages.VertexSnapPoint" xml:space="preserve">
     <value>Vertex Pont</value>
-  </data>
-  <data name="Messages.WANT_TO_REMOVE_ALL_OBJECTS" xml:space="preserve">
-    <value>Biztos, hogy el kívánja távolítani a tárgyak?</value>
   </data>
   <data name="Messages.WIDTH" xml:space="preserve">
     <value>Az oldal tetejére</value>
@@ -1475,9 +1144,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Nagyítás / kicsinyítés: Fogja meg a Ctrl billentyűt, és Zoom Zoom Zoom a Hold a Shift billentyűt, az Esc visszavonása</value>
-  </data>
-  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
-    <value>SteelsFab</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Áramerősség</value>
@@ -1497,29 +1163,17 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pdf.COMMON_LINES" xml:space="preserve">
     <value>Közös Vonalak</value>
   </data>
-  <data name="Pdf.COMPANY_NAME" xml:space="preserve">
-    <value>CÉGNÉV</value>
-  </data>
   <data name="Pdf.CUSTOMER_NAME" xml:space="preserve">
     <value>Felhasználó</value>
   </data>
   <data name="Pdf.CUTTING_COST" xml:space="preserve">
     <value>Vágási Költség</value>
   </data>
-  <data name="Pdf.CUTTING_LENGTH" xml:space="preserve">
-    <value>Vágási hossz</value>
-  </data>
   <data name="Pdf.CUTTING_PATH_LENGTH" xml:space="preserve">
     <value>Vágási út hossza</value>
   </data>
   <data name="Pdf.CUTTING_TIME" xml:space="preserve">
     <value>Vágó idő</value>
-  </data>
-  <data name="Pdf.CYCLE_TIME_TO_START_THE_PROGRAM" xml:space="preserve">
-    <value>Ciklusidő a program elindításához</value>
-  </data>
-  <data name="Pdf.DISTANCE_BETWEEN_PARTS" xml:space="preserve">
-    <value>Közti távolság PARTS</value>
   </data>
   <data name="Pdf.EXTRA_CUTTING" xml:space="preserve">
     <value>extra vágása</value>
@@ -1548,9 +1202,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pdf.MARKING_PATH_LENGTH" xml:space="preserve">
     <value>Jelölő út hossza</value>
   </data>
-  <data name="Pdf.MARKING_TIME" xml:space="preserve">
-    <value>Jelölés idő</value>
-  </data>
   <data name="Pdf.MATERIAL" xml:space="preserve">
     <value>Anyagmin</value>
   </data>
@@ -1560,9 +1211,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pdf.MICROJOINT" xml:space="preserve">
     <value>Hidak</value>
   </data>
-  <data name="Pdf.NET_WEIGHT" xml:space="preserve">
-    <value>NETTÓ TÖMEG</value>
-  </data>
   <data name="Pdf.PAGE" xml:space="preserve">
     <value>Sor sz.</value>
   </data>
@@ -1571,9 +1219,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pdf.PART_CUTTING_TIME" xml:space="preserve">
     <value>Alkatrész vágási idő</value>
-  </data>
-  <data name="Pdf.PART_MEASUREMENTS" xml:space="preserve">
-    <value>RÉSZ MÉRÉSEKRE</value>
   </data>
   <data name="Pdf.PART_NAME" xml:space="preserve">
     <value>Alkatrész név</value>
@@ -1598,15 +1243,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pdf.PART_WEIGHT" xml:space="preserve">
     <value>Alkatrész súly</value>
-  </data>
-  <data name="Pdf.PERCENTAGEUSED" xml:space="preserve">
-    <value>%Használt</value>
-  </data>
-  <data name="Pdf.PERCENTAGEWASTAGE" xml:space="preserve">
-    <value>%Hulladék</value>
-  </data>
-  <data name="Pdf.PIERCING_NUMBER" xml:space="preserve">
-    <value>PIERCING SZÁMA</value>
   </data>
   <data name="Pdf.QNTY" xml:space="preserve">
     <value>Mennyiség</value>
@@ -1650,12 +1286,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pdf.THICKNESS" xml:space="preserve">
     <value>Vastagság</value>
   </data>
-  <data name="Pdf.TIME_LEADIN" xml:space="preserve">
-    <value>Idő Lead-in</value>
-  </data>
-  <data name="Pdf.TIME_MARKING" xml:space="preserve">
-    <value>IDŐ JEL</value>
-  </data>
   <data name="Pdf.TOP_EDGE" xml:space="preserve">
     <value>Felsö szél</value>
   </data>
@@ -1664,9 +1294,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pdf.TOTAL_COST" xml:space="preserve">
     <value>Teljes Költség</value>
-  </data>
-  <data name="Pdf.TOTAL_CUTTING_COST" xml:space="preserve">
-    <value>Összesen Vágó költség</value>
   </data>
   <data name="Pdf.TOTAL_CUTTING_TIME" xml:space="preserve">
     <value>Teljes vágási ido</value>
@@ -1686,26 +1313,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pdf.TOTAL_PIERCING_TIME" xml:space="preserve">
     <value>Teljes Lyukasztási idő</value>
   </data>
-  <data name="Pdf.TOTAL_REUSABLE_WEIGHT" xml:space="preserve">
-    <value>Teljes újrafelhasználható lap tömeg</value>
-  </data>
-  <data name="Pdf.TOTAL_SCRAP_WEIGHT" xml:space="preserve">
-    <value>A fémhulladék teljes tömege</value>
-  </data>
   <data name="Pdf.TOTAL_SHEET_WEIGHT" xml:space="preserve">
     <value>Lemez Teljes Súlya</value>
   </data>
   <data name="Pdf.TOTAL_USED_SHEET" xml:space="preserve">
     <value>A használt lapok száma összesen</value>
-  </data>
-  <data name="Pdf.TOTAL_WASTE_WEIGHT" xml:space="preserve">
-    <value>Összesen Hulladék Súly</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_PARTS" xml:space="preserve">
-    <value>Össztömeg PARTS</value>
-  </data>
-  <data name="Pdf.TOTAL_WEIGHT_WASTE" xml:space="preserve">
-    <value>Össztömeg HULLADÉK</value>
   </data>
   <data name="Pdf.Top_Bevel_Angle" xml:space="preserve">
     <value>Felső szög</value>
@@ -1715,12 +1327,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pdf.Total_Cut_List" xml:space="preserve">
     <value>Összes alkatrész vágott lista</value>
-  </data>
-  <data name="Pdf.USED_LENGTH" xml:space="preserve">
-    <value>Használt Hosszúság</value>
-  </data>
-  <data name="Pdf.USED_WIDTH" xml:space="preserve">
-    <value>Használt szélesség</value>
   </data>
   <data name="Pipe.2DDevelopment" xml:space="preserve">
     <value>2D-kiterítés</value>
@@ -1829,9 +1435,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pipe.BranchLengthMustExtendBeyondThe" xml:space="preserve">
     <value>Az ágnak túl kell nyúlnia a vágáson</value>
-  </data>
-  <data name="Pipe.BranchWallThickness" xml:space="preserve">
-    <value>B falvastagsága</value>
   </data>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Darabszám</value>
@@ -1998,9 +1601,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.K2MustBeNonnegative" xml:space="preserve">
     <value>A K2 nem lehet negatív.</value>
   </data>
-  <data name="Pipe.KOffsetMm" xml:space="preserve">
-    <value>K · Eltolás (mm)</value>
-  </data>
   <data name="Pipe.L1ExtensionMm" xml:space="preserve">
     <value>L1 · Hosszabbítás (mm)</value>
   </data>
@@ -2042,9 +1642,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Pipe.LLengthMm" xml:space="preserve">
     <value>L · Hossz (mm)</value>
-  </data>
-  <data name="Pipe.LegacyLength" xml:space="preserve">
-    <value>{0} hossz:</value>
   </data>
   <data name="Pipe.Length" xml:space="preserve">
     <value>Hossz</value>
@@ -2217,9 +1814,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.W2Branch2Angle" xml:space="preserve">
     <value>W2 · 2. ág szöge (°)</value>
   </data>
-  <data name="Pipe.WAxialAngle" xml:space="preserve">
-    <value>W · Tengelyirányú szög (°)</value>
-  </data>
   <data name="Pipe.Wall" xml:space="preserve">
     <value>Falvastagság</value>
   </data>
@@ -2379,35 +1973,14 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.Degree" xml:space="preserve">
     <value>Fokú</value>
   </data>
-  <data name="Properties.DeleteGroup" xml:space="preserve">
-    <value>Csoport törlése</value>
-  </data>
   <data name="Properties.Diameter" xml:space="preserve">
     <value>Átmérő</value>
   </data>
   <data name="Properties.Direction" xml:space="preserve">
     <value>Irányban</value>
   </data>
-  <data name="Properties.Dist_Chamfer_X" xml:space="preserve">
-    <value>Távolság letörés X irányban.</value>
-  </data>
-  <data name="Properties.Dist_Chamfer_Y" xml:space="preserve">
-    <value>Távolság letörés Y-irányban.</value>
-  </data>
-  <data name="Properties.Dist_Step_X" xml:space="preserve">
-    <value>Távolság lépéssel X irányban.</value>
-  </data>
-  <data name="Properties.Dist_Step_Y" xml:space="preserve">
-    <value>Távolság lépéssel Y-irányban.</value>
-  </data>
   <data name="Properties.Distance_Between" xml:space="preserve">
     <value>Egymás közötti távolság</value>
-  </data>
-  <data name="Properties.DoPartialOffset" xml:space="preserve">
-    <value>Ne részleges Offset</value>
-  </data>
-  <data name="Properties.ENTER_CHAMFER_LENGTH_IN_XY" xml:space="preserve">
-    <value>Add meg a letörés hosszát XY-ban.</value>
   </data>
   <data name="Properties.ENTER_NEW_SHEET_SIZE" xml:space="preserve">
     <value>Írja be a lemez új méreteit!</value>
@@ -2415,23 +1988,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.ENTER_QUNATITY" xml:space="preserve">
     <value>Enter Qunatity</value>
   </data>
-  <data name="Properties.ENTER_ROTATION_ANGLE" xml:space="preserve">
-    <value>Adja meg a forgatás szögét.</value>
-  </data>
-  <data name="Properties.ENTER_SHEET_FILENAME" xml:space="preserve">
-    <value>Belépés a lemezfájlba.</value>
-  </data>
   <data name="Properties.ENTER_SHEET_SIZE" xml:space="preserve">
     <value>Írja be a lemez új méreteit!.</value>
   </data>
-  <data name="Properties.ENTER_STEP_LINE_LENGTH" xml:space="preserve">
-    <value>Add meg a kicsípés hosszát.</value>
-  </data>
   <data name="Properties.ENTER_THE_SIZE_OF_THE_ELLIPSE" xml:space="preserve">
     <value>Adja meg a méretét az ellipszis.</value>
-  </data>
-  <data name="Properties.EditQuantity" xml:space="preserve">
-    <value>Edit mennyiség</value>
   </data>
   <data name="Properties.Ellipse" xml:space="preserve">
     <value>ellipszis</value>
@@ -2450,12 +2011,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Properties.EnterText" xml:space="preserve">
     <value>Szöveg bevitel</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_First_Line" xml:space="preserve">
-    <value>Adja meg a távolság első sorban.</value>
-  </data>
-  <data name="Properties.Enter_Distance_For_Second_Line" xml:space="preserve">
-    <value>Adja meg a távolságot a második sorban.</value>
   </data>
   <data name="Properties.Exclude" xml:space="preserve">
     <value>Kizárás</value>
@@ -2498,12 +2053,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Properties.IsLeadIn" xml:space="preserve">
     <value>Vezeti In</value>
-  </data>
-  <data name="Properties.Is_Default_Value" xml:space="preserve">
-    <value>Alapértelmezett érték</value>
-  </data>
-  <data name="Properties.Is_Default_Value_Description" xml:space="preserve">
-    <value>Adja meg,ha az Eltolási érték minden kijelölt alakzatra vonatkozzon.</value>
   </data>
   <data name="Properties.KeepOriginalShape" xml:space="preserve">
     <value>TARTSA MEG AZ EREDETI FORMÁT</value>
@@ -2583,9 +2132,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.Rotation" xml:space="preserve">
     <value>Forgás</value>
   </data>
-  <data name="Properties.SAVE_ALL_FILES" xml:space="preserve">
-    <value>Összes adat mentés</value>
-  </data>
   <data name="Properties.SCALE" xml:space="preserve">
     <value>Méretarány</value>
   </data>
@@ -2595,20 +2141,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.SELECT_TEXT_FONT_SETTINGS" xml:space="preserve">
     <value>Kiválasztott betűtípus beállításai.</value>
   </data>
-  <data name="Properties.SHEET_CODE" xml:space="preserve">
-    <value>LEMEZ KÓD</value>
-  </data>
-  <data name="Properties.SHEET_NAME" xml:space="preserve">
-    <value>Lemez név</value>
-  </data>
   <data name="Properties.SLANT" xml:space="preserve">
     <value>Ferde</value>
-  </data>
-  <data name="Properties.STEPLINE_X_AXIS" xml:space="preserve">
-    <value>X-tengely</value>
-  </data>
-  <data name="Properties.STEPLINE_Y_AXIS" xml:space="preserve">
-    <value>Y-tengely</value>
   </data>
   <data name="Properties.STOCK_MANAGEMENT" xml:space="preserve">
     <value>Készlet állomány</value>
@@ -2679,9 +2213,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.TEXT_HEIGHT" xml:space="preserve">
     <value>Szöveg magassága</value>
   </data>
-  <data name="Properties.TEXT_SIZE" xml:space="preserve">
-    <value>Betű nagyság</value>
-  </data>
   <data name="Properties.TEXT_STYLE" xml:space="preserve">
     <value>Szöveg stílus</value>
   </data>
@@ -2697,23 +2228,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.Tolerance" xml:space="preserve">
     <value>Tűrés</value>
   </data>
-  <data name="Properties.ToleranceDescription" xml:space="preserve">
-    <value>Meghatározza a tolerancia értéket, hogy ellenőrizze a zárt forma</value>
-  </data>
   <data name="Properties.UNITS" xml:space="preserve">
     <value>Méretezés egysége</value>
-  </data>
-  <data name="Properties.USER_DATA" xml:space="preserve">
-    <value>FELHASZNÁLÓI ADATOK</value>
-  </data>
-  <data name="Properties.Ungroup_all_the_groups" xml:space="preserve">
-    <value>Csoportbontás minden csoport</value>
-  </data>
-  <data name="Properties.Ungroup_selected_Shape" xml:space="preserve">
-    <value>Csoportbontás választott formája</value>
-  </data>
-  <data name="Properties.Ungroup_selected_group" xml:space="preserve">
-    <value>Csoportbontás kiválasztott csoport</value>
   </data>
   <data name="Properties.Width" xml:space="preserve">
     <value>Szélesség</value>
@@ -2726,9 +2242,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Properties.XWhole" xml:space="preserve">
     <value>XWhole</value>
-  </data>
-  <data name="Properties.X_Axis" xml:space="preserve">
-    <value>X-tengely</value>
   </data>
   <data name="Properties.X_Radius_of_Ellipse" xml:space="preserve">
     <value>X-sugár ellipszis</value>
@@ -2748,9 +2261,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Properties.YWhole" xml:space="preserve">
     <value>YWhole</value>
   </data>
-  <data name="Properties.Y_Axis" xml:space="preserve">
-    <value>Y-tengely</value>
-  </data>
   <data name="Properties.Y_Radius_of_Ellipse" xml:space="preserve">
     <value>Y-sugara ellipszis</value>
   </data>
@@ -2765,9 +2275,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Properties.inside_or_outside_offset" xml:space="preserve">
     <value>Adja ha belül vagy azon kívül ofszet</value>
-  </data>
-  <data name="Properties.should_do_partial_offset" xml:space="preserve">
-    <value>Meg kell adni, meg kell csinálni részleges ellensúlyozni, abban az esetben teljes mértékben ellensúlyozni a nem</value>
   </data>
   <data name="Properties.should_keep_original_shape_or_replace" xml:space="preserve">
     <value>Ha megszeretné tartani az eredeti alakot vagy helyettesíteni az eltolttal</value>
@@ -2871,9 +2378,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Settings.UnreadableImage" xml:space="preserve">
     <value>A kép nem olvasható.</value>
   </data>
-  <data name="Simulation.ChangeRotation" xml:space="preserve">
-    <value>Forgatás módosítása</value>
-  </data>
   <data name="Simulation.CannotOpenJob" xml:space="preserve">
     <value>A szimulációs feladatot nem sikerült megnyitni.</value>
   </data>
@@ -2904,13 +2408,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="StatusBar.CIRCLE" xml:space="preserve">
     <value>KÖR
 </value>
-  </data>
-  <data name="StatusBar.CLICK_DETECT_ERROR" xml:space="preserve">
-    <value>Kattintson a talált hibákra, hogy lássa a hibákat/kattintson a rajzhoz a hibák javítására&#32;
-</value>
-  </data>
-  <data name="StatusBar.CLICK_ON_AN_OBJECT_TO_DELETE_BEVEL" xml:space="preserve">
-    <value>Kattintson egy törölni kívánt objektumot ferde</value>
   </data>
   <data name="StatusBar.CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT" xml:space="preserve">
     <value>Kattintson a  nyilakkal hogy kapcsolódjon bármelyik 2 oldallal</value>
@@ -3069,18 +2566,12 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Tolerancia érték megadása. Válassza ki a CSOMÓPONT CSÖKKENTÉS szövegdobozt.</value>
   </data>
-  <data name="StatusBar.INPUT_TOLERANCE_VALUE_CLICK_APPLY" xml:space="preserve">
-    <value>Beviteli tűrés értékét. Kattintson az Alkalmaz gombra.</value>
-  </data>
   <data name="StatusBar.INPUT_VARIABLES" xml:space="preserve">
     <value>Adja meg az adatokat</value>
   </data>
   <data name="StatusBar.LINE" xml:space="preserve">
     <value>VONAL
 </value>
-  </data>
-  <data name="StatusBar.LINE_SELECT_START_POINT" xml:space="preserve">
-    <value>Válasszon kezdő Pontot</value>
   </data>
   <data name="StatusBar.MIRRORCAD" xml:space="preserve">
     <value>TÜKRÖZÉS
@@ -3126,12 +2617,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="StatusBar.PRESS_ENTER_TO_END" xml:space="preserve">
     <value>( Nyomjon Entert a befejezéshez)</value>
-  </data>
-  <data name="StatusBar.PRESS_F9_TO_PREVIEW_BEVEL" xml:space="preserve">
-    <value>Kattintson az objektumra alkalmazni ferde. F9 gombbal preview ferde</value>
-  </data>
-  <data name="StatusBar.PRESS_I_TO_SELECT_NEW_OBJECT" xml:space="preserve">
-    <value>Nyomja meg az "i", hogy válasszon egy új objektumot</value>
   </data>
   <data name="StatusBar.PRESS_I_TO_START_NEW_PATTERN" xml:space="preserve">
     <value>Nyomja meg az "i" kezdeni az új mintázat</value>
@@ -3369,12 +2854,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.addpart.Cancel" xml:space="preserve">
     <value>Kilépés</value>
   </data>
-  <data name="Wpf.addpart.ErrorInDXFLoading" xml:space="preserve">
-    <value>Ott DXF fájl feltöltési hiba</value>
-  </data>
-  <data name="Wpf.addpart.JobName" xml:space="preserve">
-    <value>MUNKA NEVE:</value>
-  </data>
   <data name="Wpf.addpart.Length" xml:space="preserve">
     <value>HOSSZÚSÁG</value>
   </data>
@@ -3405,9 +2884,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.addpart.QuickNesting" xml:space="preserve">
     <value>Gyors Fészekrakó</value>
   </data>
-  <data name="Wpf.addpart.SavedNesting" xml:space="preserve">
-    <value>KIOSZTÁS MENTÉSE</value>
-  </data>
   <data name="Wpf.addpart.SelectShapes" xml:space="preserve">
     <value>Alakzatok kiválasztása</value>
   </data>
@@ -3419,9 +2895,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.addpart.ShapeName" xml:space="preserve">
     <value>ALAKZAT NEVE</value>
-  </data>
-  <data name="Wpf.addpart.SplineIsNotSupported" xml:space="preserve">
-    <value>Spline nem támogatott</value>
   </data>
   <data name="Wpf.addpart.Width" xml:space="preserve">
     <value>SZÉLESSÉG</value>
@@ -3440,9 +2913,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.addstandardpart.Cancel" xml:space="preserve">
     <value>MÉGSEM</value>
-  </data>
-  <data name="Wpf.addstandardpart.CannotCreateShape" xml:space="preserve">
-    <value>Nem lehet létrehozni alak</value>
   </data>
   <data name="Wpf.addstandardpart.Circle" xml:space="preserve">
     <value>Kör</value>
@@ -3510,9 +2980,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.addstandardpart.StandardPartsGallery" xml:space="preserve">
     <value>Általános alkatrészek gyűjteménye</value>
   </data>
-  <data name="Wpf.addstandardpart.ValueCannotBeNullOrZero" xml:space="preserve">
-    <value>Ár-érték nem lehet null vagy nulla</value>
-  </data>
   <data name="Wpf.addstandardpart.Width" xml:space="preserve">
     <value>Szélesség</value>
   </data>
@@ -3551,9 +3018,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.flycutoptionwindow.YAxisCuttingDirection" xml:space="preserve">
     <value>Y tengely vágási iránya</value>
-  </data>
-  <data name="Wpf.flycutoptionwindow.flycutdescription" xml:space="preserve">
-    <value>Wybierz priorytet kierunku skrawania</value>
   </data>
   <data name="Wpf.frmbevelinputdialogwithpriview.AMPERAGE" xml:space="preserve">
     <value>Áramerősség</value>
@@ -3647,12 +3111,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.frmcamshapeerrordialog.IntersectionErrorMessage" xml:space="preserve">
     <value>KERESZTEZŐ VONALAK</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText1" xml:space="preserve">
-    <value>Kérjük, hogy a hidak, amint a példa. Így a belső formák nem esik ki. Szeretné, hogy módosítsa a formája?</value>
-  </data>
-  <data name="Wpf.frmcamshapeerrordialog.MessageText2" xml:space="preserve">
-    <value>A B D O 4 6 8</value>
   </data>
   <data name="Wpf.frmcamshapeerrordialog.No" xml:space="preserve">
     <value>NEM</value>
@@ -3930,23 +3388,14 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.frmloopsettingdialog.RoundCorner" xml:space="preserve">
     <value>Lekerekített sarok</value>
   </data>
-  <data name="Wpf.frmloopsettingdialog.RoundCornerCutSettingDialog" xml:space="preserve">
-    <value>RoundCorner Cut beállításaihoz</value>
-  </data>
   <data name="Wpf.frmloopsettingdialog.SelectLoopCuttingStrategy" xml:space="preserve">
     <value>VÁLASSZON HUROK VÁGÁSI STRATÉGIÁT</value>
-  </data>
-  <data name="Wpf.frmloopsettingdialog.SelectRoundCornerCuttingStrategy" xml:space="preserve">
-    <value>Válassza ki a Round Corner Cutting stratégia</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Háromszögletű sarok</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
     <value>MÉGSEM</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.ManualCommoncutInputDialog" xml:space="preserve">
-    <value>Kézi közös vágás beviteli ablak</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
     <value>Tükrözés először</value>
@@ -3962,12 +3411,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
     <value>Forgatás először</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutLevel" xml:space="preserve">
-    <value>Válassza a Manual Commoncut szint</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SelectManualCommoncutStrategy" xml:space="preserve">
-    <value>Kézi közös vágás stratégia kiválasztása</value>
   </data>
   <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
     <value>Single Line</value>
@@ -4626,9 +4069,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.TopMicro" xml:space="preserve">
     <value>Mikrohíd</value>
   </data>
-  <data name="Wpf.mainwindow.TopMoreCut" xml:space="preserve">
-    <value>Részletek</value>
-  </data>
   <data name="Wpf.mainwindow.TopMpg" xml:space="preserve">
     <value>ESSI / G-kód</value>
   </data>
@@ -4689,9 +4129,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
     <value>Ív: 3 pont</value>
   </data>
-  <data name="Wpf.mainwindow.AreYouSureYouWantToExitTheProgram" xml:space="preserve">
-    <value>Biztos, hogy ki akar lépni a program?</value>
-  </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>növekvő</value>
   </data>
@@ -4706,9 +4143,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.AutoRemnant" xml:space="preserve">
     <value>Automata maradék</value>
-  </data>
-  <data name="Wpf.mainwindow.AutoRoundCorner" xml:space="preserve">
-    <value>Auto Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.AutoToolPath" xml:space="preserve">
     <value>Auto gyújtás kiosztás</value>
@@ -4805,9 +4239,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.Circle" xml:space="preserve">
     <value>Kör</value>
-  </data>
-  <data name="Wpf.mainwindow.CircleWithInputDialog" xml:space="preserve">
-    <value>Kör Szerkeszto Párbeszédablak</value>
   </data>
   <data name="Wpf.mainwindow.CleanToolPath" xml:space="preserve">
     <value>Gyújtások törlése</value>
@@ -4926,9 +4357,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Descending" xml:space="preserve">
     <value>csökkenő</value>
   </data>
-  <data name="Wpf.mainwindow.DeskShare" xml:space="preserve">
-    <value>Online segítség</value>
-  </data>
   <data name="Wpf.mainwindow.DetectError" xml:space="preserve">
     <value>Kontur javítás</value>
   </data>
@@ -4956,29 +4384,14 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>Él</value>
   </data>
-  <data name="Wpf.mainwindow.EditNesting" xml:space="preserve">
-    <value>CAM Számadatok</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetMargin" xml:space="preserve">
-    <value>Lap szerkesztése Margó</value>
-  </data>
-  <data name="Wpf.mainwindow.EditSheetSize" xml:space="preserve">
-    <value>Lemez méret megadás</value>
-  </data>
   <data name="Wpf.mainwindow.ElapsedTime" xml:space="preserve">
     <value>eltelt idő</value>
   </data>
   <data name="Wpf.mainwindow.Ellipse" xml:space="preserve">
     <value>Ellipszis</value>
   </data>
-  <data name="Wpf.mainwindow.EllipseWithInputDialog" xml:space="preserve">
-    <value>Ellipszis Szerkeszto Párbeszédablak</value>
-  </data>
   <data name="Wpf.mainwindow.EndSelection" xml:space="preserve">
     <value>Választás befejezése</value>
-  </data>
-  <data name="Wpf.mainwindow.EndSelectionToolTip" xml:space="preserve">
-    <value>Vége a kiválasztásnak, és átirányítás az %PRODUCT%-ba</value>
   </data>
   <data name="Wpf.mainwindow.English" xml:space="preserve">
     <value>English</value>
@@ -4995,9 +4408,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Export" xml:space="preserve">
     <value>İhracat</value>
   </data>
-  <data name="Wpf.mainwindow.ExportDWG" xml:space="preserve">
-    <value>Export DWG</value>
-  </data>
   <data name="Wpf.mainwindow.ExportDXF" xml:space="preserve">
     <value>Export DXF</value>
   </data>
@@ -5009,12 +4419,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.ExportFileNumber" xml:space="preserve">
     <value>Szimulálása MPG fájl</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFileSetting" xml:space="preserve">
-    <value>Export fájl beállítása</value>
-  </data>
-  <data name="Wpf.mainwindow.ExportFormates" xml:space="preserve">
-    <value>Export Formiátok</value>
   </data>
   <data name="Wpf.mainwindow.ExportPDF" xml:space="preserve">
     <value>Export PDF</value>
@@ -5036,9 +4440,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.FitToWindow" xml:space="preserve">
     <value>Teljes Képernyo</value>
-  </data>
-  <data name="Wpf.mainwindow.FlyCutStretegy" xml:space="preserve">
-    <value>Fly Cut</value>
   </data>
   <data name="Wpf.mainwindow.GenerateToolPath" xml:space="preserve">
     <value>KÖZÖS VÁGÁS STRATÉGIA</value>
@@ -5064,9 +4465,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.ImportDXF" xml:space="preserve">
     <value>DXF LEMEZ HOZZÁADÁS</value>
   </data>
-  <data name="Wpf.mainwindow.ImportDwg" xml:space="preserve">
-    <value>Importál Dwg</value>
-  </data>
   <data name="Wpf.mainwindow.ImportEssi" xml:space="preserve">
     <value>Importál Essi</value>
   </data>
@@ -5076,9 +4474,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.InvalidSheetMargin" xml:space="preserve">
     <value>Érvénytelen Sheet Margó</value>
   </data>
-  <data name="Wpf.mainwindow.Italian" xml:space="preserve">
-    <value>İtaliano</value>
-  </data>
   <data name="Wpf.mainwindow.Job" xml:space="preserve">
     <value>Munka</value>
   </data>
@@ -5087,9 +4482,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.Join" xml:space="preserve">
     <value>Kapcsolódás</value>
-  </data>
-  <data name="Wpf.mainwindow.LEADTOOLS" xml:space="preserve">
-    <value>VEZET ESZKÖZÖK</value>
   </data>
   <data name="Wpf.mainwindow.LOOPS" xml:space="preserve">
     <value>HUROK</value>
@@ -5112,9 +4504,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.LPB_CutEdge" xml:space="preserve">
     <value>Vágandó oldal</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_CuttingDirection" xml:space="preserve">
-    <value>A vágási irány megváltoztatása</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_DeleteShape" xml:space="preserve">
     <value>Alakzat törlés</value>
   </data>
@@ -5123,9 +4512,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.LPB_Dimensions" xml:space="preserve">
     <value>Méretek</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_Exit" xml:space="preserve">
-    <value>Kijárat</value>
   </data>
   <data name="Wpf.mainwindow.LPB_HorizontalDimension" xml:space="preserve">
     <value>Vizszintes</value>
@@ -5160,9 +4546,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.LPB_Open" xml:space="preserve">
     <value>Megnyitás</value>
   </data>
-  <data name="Wpf.mainwindow.LPB_PolarDimension" xml:space="preserve">
-    <value>Sarok pontok</value>
-  </data>
   <data name="Wpf.mainwindow.LPB_Print" xml:space="preserve">
     <value>Nyomtat</value>
   </data>
@@ -5171,9 +4554,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.LPB_RotateShape" xml:space="preserve">
     <value>Forgatás</value>
-  </data>
-  <data name="Wpf.mainwindow.LPB_RotateWithAngle" xml:space="preserve">
-    <value>Forgatás szöggel</value>
   </data>
   <data name="Wpf.mainwindow.LPB_Save" xml:space="preserve">
     <value>Mentés</value>
@@ -5223,17 +4603,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.LineToArc" xml:space="preserve">
     <value>Vonalból ív</value>
   </data>
-  <data name="Wpf.mainwindow.LineWithInputDialog" xml:space="preserve">
-    <value>Vonal Szerkeszto Párbeszédablak</value>
-  </data>
   <data name="Wpf.mainwindow.LinearDimension" xml:space="preserve">
     <value>Függöleges méret</value>
   </data>
   <data name="Wpf.mainwindow.Machine" xml:space="preserve">
     <value>Gép</value>
-  </data>
-  <data name="Wpf.mainwindow.Magnify" xml:space="preserve">
-    <value>Nagyítás</value>
   </data>
   <data name="Wpf.mainwindow.MakeGroup" xml:space="preserve">
     <value>Csoport kijelölés</value>
@@ -5258,9 +4632,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.ManualRemnant" xml:space="preserve">
     <value>Kézi maradék</value>
-  </data>
-  <data name="Wpf.mainwindow.ManualRoundCorner" xml:space="preserve">
-    <value>Kézi Round Corner</value>
   </data>
   <data name="Wpf.mainwindow.Margin" xml:space="preserve">
     <value>Margó</value>
@@ -5301,14 +4672,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.MirrorVertical" xml:space="preserve">
     <value>Függöleges tükrözés</value>
   </data>
-  <data name="Wpf.mainwindow.ModifyAllIdenticalParts" xml:space="preserve">
-    <value>Összes módosítása azonos alkatrészek</value>
-  </data>
   <data name="Wpf.mainwindow.ModifyLoop" xml:space="preserve">
     <value>Hurok módosítás</value>
-  </data>
-  <data name="Wpf.mainwindow.ModifySamePositionPart" xml:space="preserve">
-    <value>Módosítása ugyanabban a helyzetben rész</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
     <value>Módosítása Tools</value>
@@ -5364,9 +4729,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.OpenShape" xml:space="preserve">
     <value>Nyissa Alak</value>
   </data>
-  <data name="Wpf.mainwindow.OpenSheetStock" xml:space="preserve">
-    <value>Lemez Megnyitás Készletbol</value>
-  </data>
   <data name="Wpf.mainwindow.Options" xml:space="preserve">
     <value>Lehetoségek</value>
   </data>
@@ -5418,17 +4780,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Polygon" xml:space="preserve">
     <value>Sokszög</value>
   </data>
-  <data name="Wpf.mainwindow.PolygonWithInputDialog" xml:space="preserve">
-    <value>Sokszög Szerkeszto Párbeszédablak</value>
-  </data>
   <data name="Wpf.mainwindow.Polyline" xml:space="preserve">
     <value>Vonallánc</value>
   </data>
   <data name="Wpf.mainwindow.Portugese" xml:space="preserve">
     <value>Português</value>
-  </data>
-  <data name="Wpf.mainwindow.PressEnterToApply" xml:space="preserve">
-    <value>Nyomja meg az Entert alkalmazni</value>
   </data>
   <data name="Wpf.mainwindow.Print" xml:space="preserve">
     <value>Nyomtat</value>
@@ -5448,14 +4804,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Négyszög</value>
   </data>
-  <data name="Wpf.mainwindow.RectangleWithInputDialog" xml:space="preserve">
-    <value>Négyszög Szerkeszto Párbeszédablak</value>
-  </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Négyszög közös vágás</value>
-  </data>
-  <data name="Wpf.mainwindow.RedefineSheetDimension" xml:space="preserve">
-    <value>Lemez méret meadás</value>
   </data>
   <data name="Wpf.mainwindow.Redo" xml:space="preserve">
     <value>Előre</value>
@@ -5517,9 +4867,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.SaveRemnant" xml:space="preserve">
     <value>Maradék mentés</value>
   </data>
-  <data name="Wpf.mainwindow.SaveToSheetStock" xml:space="preserve">
-    <value>Lemez Mentése Készletbe</value>
-  </data>
   <data name="Wpf.mainwindow.Scale" xml:space="preserve">
     <value>Méretarány</value>
   </data>
@@ -5537,9 +4884,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.SelectionMode" xml:space="preserve">
     <value>Felvételi mód</value>
-  </data>
-  <data name="Wpf.mainwindow.SendToMachine" xml:space="preserve">
-    <value>Küldés gép</value>
   </data>
   <data name="Wpf.mainwindow.Setting" xml:space="preserve">
     <value>Beállítás</value>
@@ -5568,17 +4912,11 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.mainwindow.SheetSize" xml:space="preserve">
     <value>LEMEZ MÉRETE</value>
   </data>
-  <data name="Wpf.mainwindow.SheetTools" xml:space="preserve">
-    <value>Eszközök lap</value>
-  </data>
   <data name="Wpf.mainwindow.SheetWidth" xml:space="preserve">
     <value>Lemez szélesség</value>
   </data>
   <data name="Wpf.mainwindow.Sheets" xml:space="preserve">
     <value>LEMEZEK</value>
-  </data>
-  <data name="Wpf.mainwindow.ShowHide" xml:space="preserve">
-    <value>Megjelenítése/Elrejtése</value>
   </data>
   <data name="Wpf.mainwindow.ShowRuler" xml:space="preserve">
     <value>Vonalzó megjelenítése</value>
@@ -5591,9 +4929,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.Silver" xml:space="preserve">
     <value>Ezüst</value>
-  </data>
-  <data name="Wpf.mainwindow.SimulateMPGFile" xml:space="preserve">
-    <value>Mpg fájl tesztelés</value>
   </data>
   <data name="Wpf.mainwindow.Simulation" xml:space="preserve">
     <value>Tesztelés</value>
@@ -5636,9 +4971,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.mainwindow.Text" xml:space="preserve">
     <value>Szöveg</value>
-  </data>
-  <data name="Wpf.mainwindow.TextCut" xml:space="preserve">
-    <value>Szöveg Kivágás</value>
   </data>
   <data name="Wpf.mainwindow.TextMark" xml:space="preserve">
     <value>SZÖVEG JELÖLÉSE</value>
@@ -5940,9 +5272,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.savefiledialogwithpreview.TitleSave" xml:space="preserve">
     <value>Mentés</value>
   </data>
-  <data name="Wpf.savefiledialogwithpreview.TitleSaveAs" xml:space="preserve">
-    <value>Mentés másként</value>
-  </data>
   <data name="Wpf.savefiledialogwithpreview.UnauthorizedAccessException" xml:space="preserve">
     <value>Nincs engedélye mentésre ezen a helyen</value>
   </data>
@@ -5994,9 +5323,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.standalonesimulation.Close" xml:space="preserve">
     <value>Bezár</value>
   </data>
-  <data name="Wpf.standalonesimulation.ControlSimulation" xml:space="preserve">
-    <value>Ellenőrző Szimuláció</value>
-  </data>
   <data name="Wpf.standalonesimulation.CuttingSpeed" xml:space="preserve">
     <value>Vágási Sebesség:</value>
   </data>
@@ -6017,9 +5343,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.standalonesimulation.Play" xml:space="preserve">
     <value>Indítás</value>
-  </data>
-  <data name="Wpf.standalonesimulation.PressEnterToApply" xml:space="preserve">
-    <value>Nyomja meg az Entert Apply</value>
   </data>
   <data name="Wpf.standalonesimulation.Real" xml:space="preserve">
     <value>Igazi</value>
@@ -6125,9 +5448,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.standalonesimulation.Simulation" xml:space="preserve">
     <value>Szimuláció</value>
-  </data>
-  <data name="Wpf.standalonesimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Szimuláció sebessége:</value>
   </data>
   <data name="Wpf.standalonesimulation.SmoothnessFactor" xml:space="preserve">
     <value>Simaság:</value>
@@ -6282,12 +5602,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucconverttoarcsinputdialog.ContoursNymberDesc" xml:space="preserve">
     <value>Kontúrok száma</value>
   </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArc" xml:space="preserve">
-    <value>Átalakítás ívekre?</value>
-  </data>
-  <data name="Wpf.ucconverttoarcsinputdialog.ConvertArcToArcDesc" xml:space="preserve">
-    <value>A meglévő ívek feldolgozása és egyesítése</value>
-  </data>
   <data name="Wpf.ucconverttoarcsinputdialog.Lines" xml:space="preserve">
     <value>vonalak</value>
   </data>
@@ -6384,20 +5698,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucellipseinputcontrol.MinorDiameter" xml:space="preserve">
     <value>KISEBB ÁTMÉRŐ</value>
   </data>
-  <data name="Wpf.ucellipseinputcontrol.MinorRadius" xml:space="preserve">
-    <value>Belsősugár</value>
-  </data>
-  <data name="Wpf.ucexplorertree.CreateNewFolder" xml:space="preserve">
-    <value>ÚJ MAPPA KÉSZÍTÉSE</value>
-  </data>
-  <data name="Wpf.ucexplorertree.RemoveFolder" xml:space="preserve">
-    <value>ELTÁVOLÍTÁS</value>
-  </data>
   <data name="Wpf.uchardwarenotification.Caption" xml:space="preserve">
     <value>Grafikus kártya hiba!</value>
-  </data>
-  <data name="Wpf.uchardwarenotification.CheckBoxMessage" xml:space="preserve">
-    <value>Ne jelenjen meg újra</value>
   </data>
   <data name="Wpf.uchardwarenotification.Close" xml:space="preserve">
     <value>Bezár</value>
@@ -6525,9 +5827,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucoptiondialog.AddSymbolBetweenFileNameandNumbers" xml:space="preserve">
     <value>Add Symbol között fájl neve és a számok</value>
   </data>
-  <data name="Wpf.ucoptiondialog.AdditionalTrackAngles" xml:space="preserve">
-    <value>további szögek</value>
-  </data>
   <data name="Wpf.ucoptiondialog.AdminUseOnly" xml:space="preserve">
     <value>Felhasználói jogosultság</value>
   </data>
@@ -6545,9 +5844,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucoptiondialog.Apply" xml:space="preserve">
     <value>ALKALMAZ</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.ApplyBevelOngeneratedObjects" xml:space="preserve">
-    <value>Alkalmazni ferde a sarokban ívek és hurkok</value>
   </data>
   <data name="Wpf.ucoptiondialog.Arabic" xml:space="preserve">
     <value>العربية</value>
@@ -6593,9 +5889,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucoptiondialog.Browse" xml:space="preserve">
     <value>Keresés</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.CAMDistance" xml:space="preserve">
-    <value>CAM Távolság</value>
   </data>
   <data name="Wpf.ucoptiondialog.CalculationSettings" xml:space="preserve">
     <value>Számítási beállítások</value>
@@ -6768,23 +6061,14 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucoptiondialog.IncrementAngle" xml:space="preserve">
     <value>Növekvő szög</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InnerCuttingPathStrategy" xml:space="preserve">
-    <value>BELSŐ VÁGÁSI ÚTVONAL STRFATÉGIA</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InnerShape" xml:space="preserve">
     <value>Belső alakzat</value>
   </data>
   <data name="Wpf.ucoptiondialog.IntersectSnapPoint" xml:space="preserve">
     <value>Metsző</value>
   </data>
-  <data name="Wpf.ucoptiondialog.InvalidPassword" xml:space="preserve">
-    <value>Helytelen jelszó!</value>
-  </data>
   <data name="Wpf.ucoptiondialog.InvalidRemnant" xml:space="preserve">
     <value>Érvénytelen mardék</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Italian" xml:space="preserve">
-    <value>İtaliano</value>
   </data>
   <data name="Wpf.ucoptiondialog.KerfWidtInSimulation" xml:space="preserve">
     <value>Kerf Szélesség a szimulációban</value>
@@ -6840,9 +6124,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucoptiondialog.MaterialType" xml:space="preserve">
     <value>ÁRAMERŐSSÉG</value>
   </data>
-  <data name="Wpf.ucoptiondialog.MaxAngleErrorMesasge" xml:space="preserve">
-    <value>Az interpolációs szög nem lehet kisebb, mint a min interpolációs szög</value>
-  </data>
   <data name="Wpf.ucoptiondialog.MaxCAxisInterpolationAngle" xml:space="preserve">
     <value>Interpolációs szög max</value>
   </data>
@@ -6854,9 +6135,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucoptiondialog.MidSnapPoint" xml:space="preserve">
     <value>Középső pont</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.MinAngleErrorMesasge" xml:space="preserve">
-    <value>Az interpolációs szög nem lehet kisebb, mint 1,2</value>
   </data>
   <data name="Wpf.ucoptiondialog.MinCAxisInterpolationAngle" xml:space="preserve">
     <value>Interpolációs szög min</value>
@@ -6899,9 +6177,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucoptiondialog.OpenShape" xml:space="preserve">
     <value>Nyitott alakzat</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.OuterCuttingPathStrategy" xml:space="preserve">
-    <value>KÜLSŐ VÁGÁSI ÚTVONAL STRATÉGIA</value>
   </data>
   <data name="Wpf.ucoptiondialog.OuterShape" xml:space="preserve">
     <value>Külső alakzat</value>
@@ -6983,18 +6258,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.ucoptiondialog.RightMargin" xml:space="preserve">
     <value>JOBB SZEGÉLY</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation1" xml:space="preserve">
-    <value>Forgatás 1</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation2" xml:space="preserve">
-    <value>Forgatás 2</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation3" xml:space="preserve">
-    <value>Forgatás 3</value>
-  </data>
-  <data name="Wpf.ucoptiondialog.Rotation4" xml:space="preserve">
-    <value>Forgatás 4</value>
   </data>
   <data name="Wpf.ucoptiondialog.RotationAngle" xml:space="preserve">
     <value>Forgatás szöge</value>
@@ -7194,9 +6457,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucoptiondialog.UseLeadSettingsFromDatabase" xml:space="preserve">
     <value>Vezetés beállítások használata adatbázisból</value>
   </data>
-  <data name="Wpf.ucoptiondialog.UseNoOfRotations" xml:space="preserve">
-    <value>Használja száma fordulatok</value>
-  </data>
   <data name="Wpf.ucoptiondialog.UseOffsetFromDatabase" xml:space="preserve">
     <value>Eltolás programból</value>
   </data>
@@ -7287,14 +6547,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.ucpipesizeinputdialog.ActualSize" xml:space="preserve">
     <value>Valódi méret</value>
   </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterDiameter" xml:space="preserve">
-    <value>Enter Diameter</value>
-  </data>
   <data name="Wpf.ucpipesizeinputdialog.EnterNewSheetSize" xml:space="preserve">
     <value>Enter New Pipe Size.</value>
-  </data>
-  <data name="Wpf.ucpipesizeinputdialog.EnterPipeLength" xml:space="preserve">
-    <value>Enter Pipe Length</value>
   </data>
   <data name="Wpf.ucpipesizeinputdialog.UsedSize" xml:space="preserve">
     <value>használt Méret</value>
@@ -7536,9 +6790,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.uctexttoolsinputdialog.PickTextLocation" xml:space="preserve">
     <value>Hely kiválasztása</value>
   </data>
-  <data name="Wpf.uctexttoolsinputdialog.SelectTextFontSettings" xml:space="preserve">
-    <value>VÁLASSZA A SZÖVEG FONTKÉSZLET BEÁLLÍTÁSAIT.</value>
-  </data>
   <data name="Wpf.uctexttoolsinputdialog.Slant" xml:space="preserve">
     <value>FERDE</value>
   </data>
@@ -7575,12 +6826,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.uctoleranceinput.DetectError" xml:space="preserve">
     <value>Hiba felismerés</value>
   </data>
-  <data name="Wpf.uctoleranceinput.ErrorValue" xml:space="preserve">
-    <value>Hiba Value</value>
-  </data>
-  <data name="Wpf.uctoleranceinput.ErrorValueLess" xml:space="preserve">
-    <value>Error Value &lt;=</value>
-  </data>
   <data name="Wpf.uctoleranceinput.FixError" xml:space="preserve">
     <value>Hiba javítás</value>
   </data>
@@ -7601,9 +6846,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.wpfsimulation.Close" xml:space="preserve">
     <value>Bezárás</value>
-  </data>
-  <data name="Wpf.wpfsimulation.ControlSimulation" xml:space="preserve">
-    <value>Ellenőrző Szimuláció</value>
   </data>
   <data name="Wpf.wpfsimulation.CuttingSpeed" xml:space="preserve">
     <value>Vágási Sebesség:</value>
@@ -7626,9 +6868,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Wpf.wpfsimulation.Play" xml:space="preserve">
     <value>Indítás</value>
   </data>
-  <data name="Wpf.wpfsimulation.PressEnterToApply" xml:space="preserve">
-    <value>Nyomja meg az Entert Apply</value>
-  </data>
   <data name="Wpf.wpfsimulation.Real" xml:space="preserve">
     <value>Igazi</value>
   </data>
@@ -7643,9 +6882,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Wpf.wpfsimulation.Simulation" xml:space="preserve">
     <value>Szimuláció</value>
-  </data>
-  <data name="Wpf.wpfsimulation.SimulationSpeed:" xml:space="preserve">
-    <value>Szimuláció sebessége:</value>
   </data>
   <data name="Wpf.wpfsimulation.Sound" xml:space="preserve">
     <value>Hang</value>
