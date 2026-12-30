@@ -301,7 +301,6 @@ namespace SteelsFab.Desktop.Windows
                 camWorkspacePanel.Chips.Content = null;
                 Avalonia.Controls.Control chips = camOverlay.DetachChips(!side);
                 camWorkspacePanel.Chips.Content = side ? null : chips;
-                camWorkspacePanel.Chips.IsVisible = !side;
             }
 
             ShowPanelCommandsOnce();

@@ -288,6 +288,11 @@ namespace SteelsFab.CadCam.Shared.Core
             CAD,
             CAM,
             PipeCad,
+
+            /// <summary>
+            /// Pipe cutting, planned for a later version. Nothing in the app switches to it yet, so its dialogs and the
+            /// branches that check for it cannot be reached. They are kept on purpose.
+            /// </summary>
             PipeCam
         }
 
