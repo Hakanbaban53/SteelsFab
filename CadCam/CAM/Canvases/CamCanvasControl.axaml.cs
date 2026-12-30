@@ -215,7 +215,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     bitmaps.TemporaryLayerBitmapShadow = null;
                 }
                 Bitmap? bitmap = bitmaps.ActiveLayerBitmap;
-                if (scaleChanged || layersChanged || _IsBitmapRefreshRequired || bitmap == null)
+                // The snapshot holds only what was on screen, so a moved view needs a new one: the CAM drawer moves it when it opens.
+                bool moved = BitmapTranslation != renderTarget.Transform.Translation;
+                if (scaleChanged || moved || layersChanged || _IsBitmapRefreshRequired || bitmap == null)
                 {
                     RenderTargetBitmap snapshot = renderTarget.Capture(() =>
                     {
