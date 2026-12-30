@@ -5,12 +5,26 @@
     x:DataType="parts:IPartInfo"
     Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
-    <Style Selector="TextBox#txtQuantity, Border.notice-footer Button">
+    <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <Style Selector="TextBox#txtQuantity">
+      <Setter Property="Width" Value="76" />
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="RepeatButton.round">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="Border.notice-footer Button">
       <Setter Property="MinHeight" Value="32" />
     </Style>
     <Style Selector=":is(UserControl).touch TextBox#txtQuantity, :is(UserControl).touch Border.notice-footer Button,
-                     :is(UserControl).touch RadioButton.radio-card">
+                     :is(UserControl).touch RadioButton.segment">
       <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector=":is(UserControl).touch RepeatButton.round">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
     </Style>
     <Style Selector="ScrollViewer#QuantityBody">
       <Setter Property="Grid.ColumnSpan" Value="2" />
@@ -22,9 +36,10 @@
     <Style Selector="DockPanel#QuantityFields">
       <Setter Property="Margin" Value="16" />
     </Style>
-    <Style Selector="TextBlock#PartTitle">
+    <Style Selector="Grid#PartHeader">
+      <Setter Property="ColumnSpacing" Value="12" />
       <Setter Property="DockPanel.Dock" Value="Top" />
-      <Setter Property="Margin" Value="0,0,0,10" />
+      <Setter Property="Margin" Value="0,0,0,16" />
     </Style>
     <Style Selector=":is(UserControl).side-actions ScrollViewer#QuantityBody">
       <Setter Property="Grid.ColumnSpan" Value="1" />
@@ -39,42 +54,61 @@
     <Style Selector=":is(UserControl).side-actions DockPanel#QuantityFields">
       <Setter Property="Margin" Value="8,0,8,6" />
     </Style>
-    <Style Selector=":is(UserControl).side-actions TextBlock#PartTitle">
+    <Style Selector=":is(UserControl).side-actions Grid#PartHeader">
       <Setter Property="DockPanel.Dock" Value="Bottom" />
+      <Setter Property="ColumnSpacing" Value="0" />
       <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+    <Style Selector=":is(UserControl).side-actions Border#PartPreviewFrame, :is(UserControl).side-actions TextBlock#PlacedCount">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
   </UserControl.Styles>
   <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
     <ScrollViewer Name="QuantityBody" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <DockPanel Name="QuantityFields">
-        <TextBlock Name="PartTitle" Text="{Binding Title}"
-                   Foreground="{DynamicResource ThemeMuted}" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="44"
-                   TextTrimming="CharacterEllipsis" />
+        <Grid Name="PartHeader" ColumnDefinitions="Auto,*">
+          <Border Name="PartPreviewFrame" Width="64" Height="64" CornerRadius="8" Background="{DynamicResource ThemeCanvas}"
+                  BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+            <Image Name="PartPreview" Width="52" Height="52" Stretch="Uniform" FlowDirection="LeftToRight" />
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Name="PartTitle" Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="44"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock Name="PlacedCount" Classes="caption" FontSize="12" />
+          </StackPanel>
+        </Grid>
         <StackPanel>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="116" />
-            </Grid.ColumnDefinitions>
+          <Grid ColumnDefinitions="*,Auto">
             <Label x:Name="QuantityLabel" Target="{Binding ElementName=txtQuantity}" Content="{DynamicResource Quantity}"
                    VerticalAlignment="Center" Padding="0,0,10,0" />
-            <TextBox x:Name="txtQuantity" Grid.Column="1" Padding="8,2" FlowDirection="LeftToRight" TextInputOptions.ContentType="Number"
-                     TextAlignment="Right" VerticalContentAlignment="Center" TextChanged="Quantity_TextChanged" GotFocus="Quantity_GotFocus" LostFocus="Quantity_LostFocus" Classes="application-dialog"
-                     AutomationProperties.LabeledBy="{Binding ElementName=QuantityLabel}"
-                     AutomationProperties.HelpText="{Binding Text, ElementName=QuantityError}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" FlowDirection="LeftToRight">
+              <RepeatButton Name="Fewer" Classes="round" Focusable="False" Delay="450" Interval="110" Click="Fewer_Click"
+                            AutomationProperties.Name="−1">
+                <PathIcon Data="{DynamicResource IconMinus}" Width="14" Height="3" />
+              </RepeatButton>
+              <TextBox x:Name="txtQuantity" MinWidth="0" Padding="8,2" TextInputOptions.ContentType="Number"
+                       TextAlignment="Center" VerticalContentAlignment="Center" TextChanged="Quantity_TextChanged" GotFocus="Quantity_GotFocus" LostFocus="Quantity_LostFocus" Classes="application-dialog"
+                       AutomationProperties.LabeledBy="{Binding ElementName=QuantityLabel}"
+                       AutomationProperties.HelpText="{Binding Text, ElementName=QuantityError}" />
+              <RepeatButton Name="More" Classes="round" Focusable="False" Delay="450" Interval="110" Click="More_Click"
+                            AutomationProperties.Name="+1">
+                <PathIcon Data="{DynamicResource IconPlus}" Width="14" Height="14" />
+              </RepeatButton>
+            </StackPanel>
           </Grid>
           <TextBlock x:Name="QuantityError" IsVisible="False" TextWrapping="Wrap"
                      Margin="0,6,0,0" Foreground="{DynamicResource ThemeDanger}" AutomationProperties.LiveSetting="Polite" />
-          <UniformGrid Columns="2" Margin="0,12,0,0">
-            <RadioButton x:Name="rbtnInclude" Classes="radio-card"
-                         Margin="0,0,4,0" Padding="8" Content="{DynamicResource Include}" />
-            <RadioButton x:Name="rbtnExclude" Classes="radio-card"
-                         Margin="4,0,0,0" Padding="8" Content="{DynamicResource Exclude}" />
-          </UniformGrid>
+          <Border Margin="0,16,0,0" Padding="3" CornerRadius="22" Background="{DynamicResource ThemeRaised}"
+                  BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+            <UniformGrid Columns="2">
+              <RadioButton x:Name="rbtnInclude" Classes="segment" HorizontalAlignment="Stretch" Content="{DynamicResource Include}" />
+              <RadioButton x:Name="rbtnExclude" Classes="segment" HorizontalAlignment="Stretch" Content="{DynamicResource Exclude}" />
+            </UniformGrid>
+          </Border>
         </StackPanel>
       </DockPanel>
     </ScrollViewer>
-    <Border Name="QuantityActions" Classes="notice-footer">
+    <Border Name="QuantityActions" Classes="notice-footer" Background="{DynamicResource ThemeWindow}">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
         <Button x:Name="btnCancel" Classes="application-dialog" MinWidth="88" IsCancel="True" Click="OnCancelClick"
                 Content="{DynamicResource Cancel}" />

@@ -137,16 +137,20 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     : string.Empty;
             }
 
-            List<IDrawObject>? shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;
-            if (shapes == null && GenericPartInfo?.Part is { } part)
-            {
-                shapes = [part];
-            }
+            List<IDrawObject> shapes = PreviewShapes(GenericPartInfo);
+            SetPreview(RenderPart(GenericPartInfo, (int)imgPreviewCanvas.Width, (int)imgPreviewCanvas.Height), shapes.Count == 0);
+        }
 
-            RenderTargetBitmap? bitmap = shapes is { Count: > 0 }
-                ? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreviewCanvas.Width, (int)imgPreviewCanvas.Height, screen: true)
-                : null;
-            SetPreview(bitmap, shapes is not { Count: > 0 });
+        /// <summary>Draws a part for a card or dialog, or returns null when it has no shapes.</summary>
+        internal static RenderTargetBitmap? RenderPart(IPartInfo? part, int width, int height)
+        {
+            List<IDrawObject> shapes = PreviewShapes(part);
+            return shapes.Count > 0 ? CanvasObjectDrawing.RenderPreview(shapes, width, height, screen: true) : null;
+        }
+
+        private static List<IDrawObject> PreviewShapes(IPartInfo? part)
+        {
+            return (part as BasePartInfo)?.PreviewParts ?? (part?.Part is { } shape ? [shape] : []);
         }
 
         private void SetPreview(Bitmap? bitmap, bool showNoData)
