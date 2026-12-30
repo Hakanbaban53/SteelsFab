@@ -140,25 +140,25 @@
       <Border Name="ModePill" Classes="floating" HorizontalAlignment="Right" Padding="4,2">
         <StackPanel Orientation="Horizontal">
           <ToggleButton Name="SnapToggle" Classes="round" AutomationProperties.Name="{DynamicResource ObjectSnap}">
-            <TextBlock Text="⌖" FontSize="17" />
+            <icons:AvaloniaCommandIcon IconName="object-snap" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
           </ToggleButton>
           <ToggleButton Name="OrthoToggle" Classes="round" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}">
-            <TextBlock Text="⊥" FontSize="17" />
+            <icons:AvaloniaCommandIcon IconName="orthogonal" Width="20" Height="20" Foreground="{Binding $parent[ToggleButton].Foreground}" />
           </ToggleButton>
           <ToggleButton Name="RapidToggle" Classes="round" AutomationProperties.Name="{DynamicResource Cam.ShowRapidMoves}">
             <Path Width="18" Height="14" Stretch="Uniform" Data="M 0,12 L 6,6 M 8,4 L 14,0" Stroke="{Binding $parent[ToggleButton].Foreground}"
                   StrokeThickness="2" StrokeDashArray="2,1" />
           </ToggleButton>
           <Button Name="FitButton" Classes="round" AutomationProperties.Name="{DynamicResource FitToWindow}">
-            <PathIcon Data="{DynamicResource IconFit}" Width="16" Height="16" />
+            <icons:AvaloniaCommandIcon IconName="fit-window" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
           </Button>
           <!-- The running command's buttons; the status bar shows them on wide screens. -->
           <Button Name="RepeatButton" Classes="round" IsVisible="False" AutomationProperties.AutomationId="CamRepeatCommand">
-            <TextBlock Text="↻" FontSize="17" />
+            <icons:AvaloniaCommandIcon IconName="repeat-command" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
           </Button>
           <Button Name="CancelButton" Classes="round" IsVisible="False" AutomationProperties.AutomationId="CamCancelCommand"
                   AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}">
-            <PathIcon Data="{DynamicResource IconClose}" Width="12" Height="12" />
+            <icons:AvaloniaCommandIcon IconName="close" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
           </Button>
         </StackPanel>
       </Border>

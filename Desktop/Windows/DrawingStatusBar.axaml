@@ -1,16 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SteelsFab.Appearance"
              x:Class="SteelsFab.Desktop.Windows.DrawingStatusBar" UseLayoutRounding="True">
-  <UserControl.Resources>
-    <StreamGeometry x:Key="ZoomWindowGlyph">M 2,6 V 2 H 6 M 10,2 H 14 V 6 M 14,10 V 14 H 10 M 6,14 H 2 V 10 M 6,8 H 10 M 8,6 V 10</StreamGeometry>
-    <StreamGeometry x:Key="FitToWindowGlyph">M 6,2 H 2 V 6 M 10,2 H 14 V 6 M 14,10 V 14 H 10 M 6,14 H 2 V 10 M 5,5 H 11 V 11 H 5 Z</StreamGeometry>
-    <StreamGeometry x:Key="ZoomOutGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5</StreamGeometry>
-    <StreamGeometry x:Key="ZoomInGlyph">M 11,6.5 A 4.5,4.5 0 1 1 2,6.5 A 4.5,4.5 0 1 1 11,6.5 Z M 10,10 L 14,14 M 4.5,6.5 H 8.5 M 6.5,4.5 V 8.5</StreamGeometry>
-    <StreamGeometry x:Key="RepeatGlyph">M 13.5,8 A 5.5,5.5 0 1 1 11.6,3.8 M 12,1 V 4.2 H 8.8</StreamGeometry>
-    <StreamGeometry x:Key="CancelGlyph">M 4,4 L 12,12 M 12,4 L 4,12</StreamGeometry>
-    <StreamGeometry x:Key="SnapGlyph">M 12,8 A 4,4 0 1 1 4,8 A 4,4 0 1 1 12,8 Z M 8,1.5 V 6 M 8,10 V 14.5 M 1.5,8 H 6 M 10,8 H 14.5</StreamGeometry>
-    <StreamGeometry x:Key="OrthogonalGlyph">M 2,13.5 H 14 M 8,13.5 V 2</StreamGeometry>
-    <StreamGeometry x:Key="TrackingGlyph">M 2,14 L 6.4,9.6 M 9.6,6.4 L 14,2 M 10.2,8 A 2.2,2.2 0 1 1 5.8,8 A 2.2,2.2 0 1 1 10.2,8 Z</StreamGeometry>
-  </UserControl.Resources>
   <UserControl.Styles>
     <!-- One text size on the whole bar, so labels, numbers and messages share a baseline. -->
     <Style Selector="StackPanel#coordinates TextBlock">
@@ -49,17 +39,14 @@
       <Setter Property="Grid.Column" Value="0" />
       <Setter Property="Grid.ColumnSpan" Value="4" />
     </Style>
-    <!-- Glyphs are drawn on a 16 × 16 grid without stretching: measured bounds of arcs would push them off center. -->
-    <Style Selector="Path.glyph, :is(Button).zoom-button /template/ Path.glyph">
-      <Setter Property="Width" Value="16" />
-      <Setter Property="Height" Value="16" />
-      <Setter Property="Stretch" Value="None" />
-      <Setter Property="RenderTransform" Value="scale(1.2)" />
-      <Setter Property="StrokeThickness" Value="1.25" />
-      <Setter Property="StrokeLineCap" Value="Round" />
-      <Setter Property="StrokeJoin" Value="Round" />
+    <Style Selector="icons|AvaloniaCommandIcon">
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(Button).zoom-button > icons|AvaloniaCommandIcon">
+      <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
     </Style>
     <Style Selector=":is(Button).zoom-button">
       <Setter Property="Width" Value="32" />
@@ -71,7 +58,7 @@
         <ControlTemplate>
           <Border x:Name="Frame" CornerRadius="4" BorderThickness="1"
                   Background="{DynamicResource ThemeRaised}" BorderBrush="{DynamicResource ThemeBorder}">
-            <Path Classes="glyph" Data="{TemplateBinding Content}" Stroke="{TemplateBinding Foreground}" />
+            <ContentPresenter Content="{TemplateBinding Content}" />
           </Border>
         </ControlTemplate>
       </Setter>
@@ -110,11 +97,11 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
       <Setter Property="Opacity" Value="1" />
     </Style>
-    <Style Selector="Border.mode-badge Path">
-      <Setter Property="Stroke" Value="{DynamicResource ThemeMuted}" />
+    <Style Selector="Border.mode-badge icons|AvaloniaCommandIcon">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
     </Style>
-    <Style Selector="Border.mode-badge.active Path">
-      <Setter Property="Stroke" Value="{DynamicResource ThemeAccent}" />
+    <Style Selector="Border.mode-badge.active icons|AvaloniaCommandIcon">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
   </UserControl.Styles>
   <Border Padding="10,3,6,3">
@@ -129,13 +116,13 @@
       </StackPanel>
       <StackPanel Name="interactionModes" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
         <Border Name="snapMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="snapMode" AutomationProperties.Name="{DynamicResource ObjectSnap}" ToolTip.Tip="{DynamicResource ObjectSnap}">
-          <Path Classes="glyph" Data="{StaticResource SnapGlyph}" />
+          <icons:AvaloniaCommandIcon IconName="object-snap" />
         </Border>
         <Border Name="orthogonalMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="orthogonalMode" AutomationProperties.Name="{DynamicResource TrackOrthogonallyOnly}" ToolTip.Tip="{DynamicResource TrackOrthogonallyOnly}">
-          <Path Classes="glyph" Data="{StaticResource OrthogonalGlyph}" />
+          <icons:AvaloniaCommandIcon IconName="orthogonal" />
         </Border>
         <Border Name="trackingMode" Classes="mode-badge" Cursor="Hand" Focusable="True" AutomationProperties.AutomationId="trackingMode" AutomationProperties.Name="{DynamicResource TemporaryTrackingPointAcquisition}" ToolTip.Tip="{DynamicResource TemporaryTrackingPointAcquisition}">
-          <Path Classes="glyph" Data="{StaticResource TrackingGlyph}" />
+          <icons:AvaloniaCommandIcon IconName="tracking" />
         </Border>
       </StackPanel>
       <TextBlock Name="lblOperationStatus" AutomationProperties.AutomationId="lblOperationStatus" IsVisible="False" Classes="application-dialog"
@@ -144,24 +131,32 @@
                Foreground="{DynamicResource ThemeMuted}" FontSize="12"
                />
       <Grid Name="canvasZoomToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-        <Button Name="btnRepeatCommand" Grid.Column="0" IsVisible="False" Classes="zoom-button" Content="{StaticResource RepeatGlyph}"
-                AutomationProperties.AutomationId="btnRepeatCommand" AutomationProperties.Name="{DynamicResource Repeat}" ToolTip.Tip="{DynamicResource Repeat}" Click="RepeatCommand_Click" />
-        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="zoom-button" Content="{StaticResource CancelGlyph}"
-                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click" />
+        <Button Name="btnRepeatCommand" Grid.Column="0" IsVisible="False" Classes="zoom-button"
+                AutomationProperties.AutomationId="btnRepeatCommand" AutomationProperties.Name="{DynamicResource Repeat}" ToolTip.Tip="{DynamicResource Repeat}" Click="RepeatCommand_Click">
+          <icons:AvaloniaCommandIcon IconName="repeat-command" />
+        </Button>
+        <Button Name="btnCancelCommand" Grid.Column="1" IsVisible="False" Classes="zoom-button"
+                AutomationProperties.AutomationId="btnCancelCommand" AutomationProperties.Name="{DynamicResource Cancel}" ToolTip.Tip="{DynamicResource Cancel}" Click="CancelCommand_Click">
+          <icons:AvaloniaCommandIcon IconName="close" />
+        </Button>
         <TextBlock Name="CanvasZoomReadout" Grid.Column="2" AutomationProperties.AutomationId="CanvasZoomReadout" Margin="4,0,8,0" MinWidth="42" TextAlignment="Right" FlowDirection="LeftToRight"
                    VerticalAlignment="Center" Foreground="{DynamicResource ThemeMuted}" FontSize="12" Text="100%" />
         <Button Name="stbtnZoomWindow" Grid.Column="3" Classes="zoom-button"
-                AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}"
-                Content="{StaticResource ZoomWindowGlyph}" />
+                AutomationProperties.AutomationId="stbtnZoomWindow" AutomationProperties.Name="{DynamicResource ZoomWindow}" ToolTip.Tip="{DynamicResource ZoomWindow}">
+          <icons:AvaloniaCommandIcon IconName="zoomwindow" />
+        </Button>
         <Button Name="stbtnFitToWindow" Grid.Column="4" Classes="zoom-button"
-                AutomationProperties.AutomationId="stbtnFitToWindow" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}"
-                Content="{StaticResource FitToWindowGlyph}" />
+                AutomationProperties.AutomationId="stbtnFitToWindow" AutomationProperties.Name="{DynamicResource FitToWindow}" ToolTip.Tip="{DynamicResource FitToWindow}">
+          <icons:AvaloniaCommandIcon IconName="fit-window" />
+        </Button>
         <RepeatButton Name="btnZoomWindowZoomOut" Grid.Column="5" Classes="zoom-button"
-                      AutomationProperties.AutomationId="btnZoomWindowZoomOut" AutomationProperties.Name="{DynamicResource ZoomOut}" ToolTip.Tip="{DynamicResource ZoomOut}"
-                      Content="{StaticResource ZoomOutGlyph}" />
+                      AutomationProperties.AutomationId="btnZoomWindowZoomOut" AutomationProperties.Name="{DynamicResource ZoomOut}" ToolTip.Tip="{DynamicResource ZoomOut}">
+          <icons:AvaloniaCommandIcon IconName="zoomout" />
+        </RepeatButton>
         <RepeatButton Name="btnZoomWindowZoomIn" Grid.Column="6" Classes="zoom-button"
-                      AutomationProperties.AutomationId="btnZoomWindowZoomIn" AutomationProperties.Name="{DynamicResource ZoomIn}" ToolTip.Tip="{DynamicResource ZoomIn}"
-                      Content="{StaticResource ZoomInGlyph}" />
+                      AutomationProperties.AutomationId="btnZoomWindowZoomIn" AutomationProperties.Name="{DynamicResource ZoomIn}" ToolTip.Tip="{DynamicResource ZoomIn}">
+          <icons:AvaloniaCommandIcon IconName="zoomin" />
+        </RepeatButton>
         <TextBlock Name="lblCadPopupStatus" IsVisible="False" />
       </Grid>
     </Grid>
