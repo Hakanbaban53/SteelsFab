@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             // Keep the value/box order used by Follow; only their visual positions change.
             Dictionary<Field, TextBox> inputs = shown.ToDictionary(field => field, field => Box(shapes, field));
             SideBySidePanel sections = new();
-            StackPanel own = new();
+            StackPanel own = new() { Children = { CadSidePanel.Heading("CadPanel.Size") } };
             sections.Children.Add(own);
             Field[] size = [.. shown.Where(field => field is not (Field.X or Field.Y) && !IsRelation(field))];
             Field[] position = [.. shown.Where(field => field is Field.X or Field.Y)];

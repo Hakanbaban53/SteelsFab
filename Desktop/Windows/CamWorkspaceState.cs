@@ -2,6 +2,7 @@ using SteelsFab.CadCam.CAM.DrawingDialogs;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data;
 using SteelsFab.Localization;
@@ -34,7 +35,7 @@ namespace SteelsFab.Desktop.Windows
             camOverlay.SheetStepRequested += StepSheet;
             camOverlay.RapidMovesRequested += ShowRapidMoves;
             camOverlay.TouchTools.FitRequested += FitCanvasToWindow;
-            camOverlay.TouchTools.CancelRequested += () => CancelCommand(this, null!);
+            ConnectSelecting(camOverlay.TouchTools, () => camCanvas, camCanvasDx);
             camOverlay.TouchTools.RepeatRequested += () => drawingStatusBar?.Repeat();
             camOverlay.TouchTools.SnapToggleRequested += () => Run(ToggleSnapPoints);
             camOverlay.TouchTools.OrthogonalToggleRequested += () =>
@@ -76,6 +77,7 @@ namespace SteelsFab.Desktop.Windows
                 }
             }
 
+            SetSelectingTexts(camOverlay.TouchTools);
             camOverlay.Resources["Cam.ShowRapidMoves"] = LocalizedText.GetRequired("Cam.ShowRapidMoves");
             camOverlay.FlowDirection = camWorkspacePanel.FlowDirection;
             drawingSurface.DescribeSidePanel(TryFindText("Parts") ?? string.Empty);
@@ -118,6 +120,8 @@ namespace SteelsFab.Desktop.Windows
             camWorkspacePanel!.Export.CanExport = CamSheetsCount > 1 || camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Any();
             camOverlay!.ShowSelection(hasSelection
                 ? new CamSelection(selected.Count, SelectedPartName(selected), canCopy) : null);
+            camOverlay.TouchTools.ShowMultiSelect(camCanvas.IsMultiSelecting,
+                camCanvas.CurrentCommand is SelectCommand or NoneCommand or MoveCommand { IsOnlyReadied: true });
             UcSheetInfo? sheet = SelectedPanel;
             int index = sheet == null ? -1 : pnlMultiSheet!.Children.IndexOf(sheet);
             camOverlay.ShowSheet(index, pnlMultiSheet!.Children.Count, sheet == null ? null : string.Create(CultureInfo.CurrentUICulture.NumberFormat,

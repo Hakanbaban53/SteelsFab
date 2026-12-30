@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using SteelsFab.Localization;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -17,6 +18,8 @@ namespace SteelsFab.Desktop.Windows
         private string? step;
         private bool commandCanCancel;
         private bool compact;
+        private bool multi;
+        private bool canSelect = true;
 
         public CanvasTouchTools()
         {
@@ -28,6 +31,10 @@ namespace SteelsFab.Desktop.Windows
             SnapToggle.Click += (_, _) => SnapToggleRequested?.Invoke();
             OrthoToggle.Click += (_, _) => OrthogonalToggleRequested?.Invoke();
             TrackingToggle.Click += (_, _) => TrackingToggleRequested?.Invoke();
+            MultiToggle.Click += (_, _) => MultiSelectRequested?.Invoke(!multi);
+            CardMultiToggle.Click += (_, _) => MultiSelectRequested?.Invoke(!multi);
+            SelectAllButton.Click += (_, _) => SelectAllRequested?.Invoke();
+            MoreButton.Click += (_, _) => MoreRequested?.Invoke();
             ValuesButton.Click += (_, _) => ValuesRequested?.Invoke();
             MoveButton.Click += (_, _) => MoveRequested?.Invoke();
             RotateButton.Click += (_, _) => RotateRequested?.Invoke();
@@ -45,6 +52,9 @@ namespace SteelsFab.Desktop.Windows
         internal event Action? OrthogonalToggleRequested;
         internal event Action? TrackingToggleRequested;
         internal event Action? ValuesRequested;
+        internal event Action<bool>? MultiSelectRequested;
+        internal event Action? SelectAllRequested;
+        internal event Action? MoreRequested;
         internal event Action? MoveRequested;
         internal event Action? RotateRequested;
         internal event Action? CopyRequested;
@@ -97,6 +107,16 @@ namespace SteelsFab.Desktop.Windows
             ShowTask();
         }
 
+        /// <param name="selecting">Whether each tap adds to the selection.</param>
+        /// <param name="available">Whether no command runs that would take the taps for itself.</param>
+        internal void ShowMultiSelect(bool selecting, bool available)
+        {
+            multi = selecting;
+            canSelect = available;
+            MultiToggle.IsChecked = CardMultiToggle.IsChecked = multi;
+            ShowTask();
+        }
+
         internal void ShowSelection(TouchSelection? selected)
         {
             selection = selected;
@@ -108,11 +128,16 @@ namespace SteelsFab.Desktop.Windows
         private void ShowTask()
         {
             bool choosing = step == null && selection != null;
-            TaskCard.IsVisible = step != null || selection != null || commandCanCancel;
+            bool picking = step == null && multi;
+            TaskCard.IsVisible = step != null || selection != null || commandCanCancel || picking;
             SelectionBar.IsVisible = choosing;
+            MultiToggle.IsVisible = canSelect;
+            CardMultiToggle.IsVisible = choosing || picking;
+            MoreButton.IsVisible = choosing;
+            SelectAllButton.IsVisible = picking;
             // The view modes help while drawing or moving; beside the actions they would only cover the drawing.
-            ModePill.IsVisible = !choosing && !(compact && TaskCard.IsVisible);
-            TaskText.Text = step ?? selection?.Text;
+            ModePill.IsVisible = !choosing && !picking && !(compact && TaskCard.IsVisible);
+            TaskText.Text = step ?? selection?.Text ?? (picking ? LocalizedText.GetRequired("TouchSelect.Hint") : null);
             TaskDetail.Text = choosing ? selection?.Detail : null;
             TaskDetail.IsVisible = TaskDetail.Text != null;
         }

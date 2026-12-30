@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
 using Avalonia.Threading;
+using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Localization;
 
@@ -20,11 +23,7 @@ namespace SteelsFab.Desktop.Windows
             CanvasTouchTools tools = cadTouchTools = drawingSurface.CadTouchTools;
             CadDrawer drawer = drawingSurface.CadDrawer;
             tools.UseForCad();
-            tools.CancelRequested += () =>
-            {
-                CancelCommand(this, null!);
-                ScheduleCamState();
-            };
+            ConnectSelecting(tools, () => cadCanvas, cadCanvasDx);
             tools.RepeatRequested += () => drawingStatusBar?.Repeat();
             tools.FitRequested += () => FitCadAboveCard(cadCanvas.GetObjectsForFitToWindow());
             cadCanvasDx.SizeChanged += (_, args) => Dispatcher.UIThread.Post(
@@ -41,6 +40,40 @@ namespace SteelsFab.Desktop.Windows
             drawer.Send.Click += (_, _) => sideTools.SendDrawingToCam.InvokeClick();
             drawer.ApplyCorrection.Click += (_, _) => sideTools.ApplyCadCorrection.InvokeClick();
             drawer.CancelCorrection.Click += (_, _) => sideTools.CancelCadCorrection.InvokeClick();
+        }
+
+        /// <summary>Selecting works the same in CAD and CAM: several at once, all, the menu and giving up.</summary>
+        private void ConnectSelecting(CanvasTouchTools tools, Func<CommonCanvas> canvas, DrawingCanvasControl surface)
+        {
+            tools.MultiSelectRequested += start =>
+            {
+                if (start)
+                {
+                    canvas().StartMultiSelect();
+                }
+                else
+                {
+                    canvas().StopMultiSelect();
+                }
+
+                ScheduleCamState();
+            };
+            tools.SelectAllRequested += () => canvas().SelectAllShapes();
+            tools.MoreRequested += surface.OpenContextMenuAtPointer;
+            tools.CancelRequested += () =>
+            {
+                CancelCommand(this, null!);
+                canvas().StopMultiSelect();
+                ScheduleCamState();
+            };
+        }
+
+        private static void SetSelectingTexts(CanvasTouchTools tools)
+        {
+            foreach (string key in new[] { "TouchSelect.Several", "TouchSelect.More" })
+            {
+                tools.Resources[key] = LocalizedText.GetRequired(key);
+            }
         }
 
         private void RefreshCadTouchResources()
@@ -61,6 +94,7 @@ namespace SteelsFab.Desktop.Windows
                 }
             }
 
+            SetSelectingTexts(cadTouchTools);
             cadTouchTools.Resources["CadPanel.Size"] = LocalizedText.GetRequired("CadPanel.Size");
             drawingSurface.CadDrawer.RefreshResources();
             cadTouchTools.FlowDirection = drawingSurface.CadDrawer.FlowDirection = drawingStatusBar!.FlowDirection;
@@ -79,6 +113,7 @@ namespace SteelsFab.Desktop.Windows
             bool selecting = cadCanvas.CurrentCommand is SelectCommand or NoneCommand;
             cadTouchTools.ShowSelection(selecting && cadCanvasDx.SidePanel.Selection is { } selected
                 ? new TouchSelection(selected.Name, selected.Size, CanCopy: true) : null);
+            cadTouchTools.ShowMultiSelect(cadCanvas.IsMultiSelecting, selecting);
             cadTouchTools.ShowModes(cadCanvas.ConfigurationSettings?.SnapPointSettings?.SnapPointEnable == true, cadCanvas.CanDrawStraight,
                 tracking: cadCanvas.ConfigurationSettings?.SnapPointSettings?.TemporaryTrackSnapPointEnable == true);
             drawingSurface.CadDrawer.ShowContents(cadCanvas.DataModel?.ActiveDrawingObjects.Count > 0, cadCanvas.DataModel?.SelectedCount > 0);

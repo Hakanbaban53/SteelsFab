@@ -396,8 +396,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return;
             }
 
-            source.SetCommand(new SelectCommand());
-            source.DeselectShapes();
+            // While several are being selected, a row adds its shapes to them.
+            if (!source.IsMultiSelecting)
+            {
+                source.SetCommand(new SelectCommand());
+                source.DeselectShapes();
+            }
+
             // The list can be older than the drawing while it is being read again.
             HashSet<IDrawObject> present = [.. source.DataModel.ActiveDrawingObjects];
             foreach (IDrawObject shape in shapes.Where(present.Contains))

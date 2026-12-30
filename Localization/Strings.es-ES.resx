@@ -7827,4 +7827,13 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="CadRelation.Across" xml:space="preserve"><value>Horizontal</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>Vertical</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Seleccione agujeros del mismo diámetro en una fila, columna o cuadrícula completa con espaciado uniforme para editar la distancia entre centros.</value></data>
+  <data name="TouchSelect.Several" xml:space="preserve">
+    <value>Seleccionar varios</value>
+  </data>
+  <data name="TouchSelect.Hint" xml:space="preserve">
+    <value>Toca las formas o arrastra un recuadro alrededor.</value>
+  </data>
+  <data name="TouchSelect.More" xml:space="preserve">
+    <value>Más acciones</value>
+  </data>
 </root>

@@ -8076,4 +8076,13 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="CadRelation.Across" xml:space="preserve"><value>Vízszintesen</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>Függőlegesen</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>A középtávolság szerkesztéséhez válasszon azonos átmérőjű furatokat egyenletes sorban, oszlopban vagy teljes rácsban.</value></data>
+  <data name="TouchSelect.Several" xml:space="preserve">
+    <value>Több kijelölése</value>
+  </data>
+  <data name="TouchSelect.Hint" xml:space="preserve">
+    <value>Koppintson az alakzatokra, vagy húzzon köréjük keretet.</value>
+  </data>
+  <data name="TouchSelect.More" xml:space="preserve">
+    <value>További műveletek</value>
+  </data>
 </root>

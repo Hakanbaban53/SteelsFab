@@ -9279,4 +9279,13 @@ Apply the repair shown in the drawing?</value>
   <data name="CadRelation.Across" xml:space="preserve"><value>Across</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>Down</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>Select equal-diameter holes in an equally spaced row, column or complete grid to edit center spacing.</value></data>
+  <data name="TouchSelect.Several" xml:space="preserve">
+    <value>Select several</value>
+  </data>
+  <data name="TouchSelect.Hint" xml:space="preserve">
+    <value>Tap shapes, or drag a box around them.</value>
+  </data>
+  <data name="TouchSelect.More" xml:space="preserve">
+    <value>More actions</value>
+  </data>
 </root>

@@ -7838,4 +7838,13 @@ English to Arabic translation
   <data name="CadRelation.Across" xml:space="preserve"><value>أفقياً</value></data>
   <data name="CadRelation.Down" xml:space="preserve"><value>عمودياً</value></data>
   <data name="CadRelation.LayoutHint" xml:space="preserve"><value>حدد ثقوباً متساوية القطر في صف أو عمود أو شبكة كاملة بتباعد متساوٍ لتعديل المسافة بين المراكز.</value></data>
+  <data name="TouchSelect.Several" xml:space="preserve">
+    <value>تحديد متعدد</value>
+  </data>
+  <data name="TouchSelect.Hint" xml:space="preserve">
+    <value>المس الأشكال أو اسحب مربعًا حولها.</value>
+  </data>
+  <data name="TouchSelect.More" xml:space="preserve">
+    <value>إجراءات أخرى</value>
+  </data>
 </root>

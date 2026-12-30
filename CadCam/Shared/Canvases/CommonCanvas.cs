@@ -162,7 +162,71 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 ? null : Avalonia.Controls.TopLevel.GetTopLevel(drawingCanvas) as Avalonia.Controls.Window);
         }
 
-        internal DrawingKeyModifiers InputModifiers => DirectXCanvas?.CanvasD2D.InputModifiers ?? DrawingKeyModifiers.None;
+        // Fingers have no Ctrl key: selecting several does what holding it does.
+        internal DrawingKeyModifiers InputModifiers => IsMultiSelecting ? DrawingKeyModifiers.Control
+            : DirectXCanvas?.CanvasD2D.InputModifiers ?? DrawingKeyModifiers.None;
+
+        private bool multiSelecting;
+
+        /// <summary>Whether each tap adds a shape to the selection or takes it out. Any command other than selecting ends it.</summary>
+        internal bool IsMultiSelecting => multiSelecting && CurrentCommand is SelectCommand or NoneCommand;
+
+        internal event EventHandler? MultiSelectingChanged;
+
+        private void OnCommandChanged()
+        {
+            if (multiSelecting && !IsMultiSelecting)
+            {
+                multiSelecting = false;
+                MultiSelectingChanged?.Invoke(this, EventArgs.Empty);
+            }
+
+            CommandChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Lets the next tap select again, where a selection has readied its move, and keeps what is selected.</summary>
+        internal void ReturnToSelecting()
+        {
+            List<IDrawObject> selected = [.. DataModel.SelectedObjects];
+            if (CurrentCommand is not SelectCommand)
+            {
+                SetCommand(new SelectCommand());
+            }
+
+            foreach (IDrawObject shape in selected.Where(shape => !DataModel.SelectedObjects.Contains(shape)))
+            {
+                DataModel.AddObjectToSelectedList(shape);
+            }
+        }
+
+        internal void StartMultiSelect()
+        {
+            ReturnToSelecting();
+            multiSelecting = true;
+            MultiSelectingChanged?.Invoke(this, EventArgs.Empty);
+            DoInvalidate();
+        }
+
+        /// <summary>Goes back to one shape per tap; what is selected stays so.</summary>
+        internal void StopMultiSelect()
+        {
+            multiSelecting = false;
+            SelectionRectangle = null;
+            if (this is CamCanvas { IsBevelEdgeSelectionModeOn: false } && DataModel.SelectedCount > 0 && CurrentCommand is SelectCommand { ParentCommand: null })
+            {
+                // A CAM selection is ready to be moved, as after a single tap.
+                SetCommand(new MoveCommand(CommonEnums.ECommandType.Move) { ReadiedBySelection = true });
+            }
+
+            MultiSelectingChanged?.Invoke(this, EventArgs.Empty);
+            DoInvalidate();
+        }
+
+        internal void SelectAllShapes()
+        {
+            SelectAll();
+            DoInvalidate();
+        }
 
         public ICommand? PreviousCommand { get; protected set; }
 
@@ -187,7 +251,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             DirectXCanvas?.HideCursorToolTip();
             if (!suppressCommandChanged)
             {
-                CommandChanged?.Invoke(this, EventArgs.Empty);
+                OnCommandChanged();
             }
         }
 
@@ -335,7 +399,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             // In CAD there is nothing to explain when Delete is pressed with nothing selected.
             if (this is CadCanvas && command is DeleteCommand && DataModel.SelectedCount == 0)
             {
-                CommandChanged?.Invoke(this, EventArgs.Empty); // Unmarks the tool button.
+                OnCommandChanged(); // Unmarks the tool button.
                 return false;
             }
             if ((command is MoveCommand || command is DeleteCommand || command is CopyAsArrayByOptionCadCommand || command is CopyAsArrayCadCommand || command is CopyAsArrayCommand || command is MirrorCadCommand || command is MirrorCommand || command is RotateCadCommand || command is RotateCommand || command is ScaleCommand || command is ExplodeCommand || command is MarkCommand || command is OpenShapeCommand || command is CorrectContourCommand || command is ConnectPartsAutomaticallyCommand || command is DeletePartConnectionAllCommand || command is CommonCutCommand || command is AutoCommonCutPartCuttingCommand || command is AutoLoopCommand || command is DeleteLoopAllCommand || command is DeleteMicroJointAllCommand || command is MakePartGroupCommand || command is CommonCutLeadPatternRemoveCommand) && DataModel.SelectedCount == 0)
@@ -521,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 MCommandType = CommonEnums.ECommandType.None;
                 HideDrawingInputControl?.Invoke();
-                CommandChanged?.Invoke(this, EventArgs.Empty);
+                OnCommandChanged();
                 return;
             }
             MCommandHelper?.HandleCancelMove();
@@ -543,7 +607,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             MCommandType = commandType;
             MNewDrawingObject = null;
             DoInvalidate();
-            CommandChanged?.Invoke(this, EventArgs.Empty);
+            OnCommandChanged();
         }
 
         public void SetCommand(ICommand command)
@@ -603,7 +667,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 SetCursorAndImage();
                 RemoveUnnecessaryInformerLayerObjects();
-                CommandChanged?.Invoke(this, EventArgs.Empty);
+                OnCommandChanged();
             }
         }
 
