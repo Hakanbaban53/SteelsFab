@@ -16,6 +16,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
@@ -57,6 +58,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 control.ValueTyped += PreviewTypedValue;
             }
             drawingInputHost.Content = control;
+            PlaceDrawingInput();
             UpdatePointerFocus();
             if (restoreCanvasFocus)
             {
@@ -67,10 +69,81 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>The pointer must not take the focus away while a value is being typed beside the drawing.</summary>
         private void UpdatePointerFocus()
         {
-            CanvasD2D.FocusOnPointerEntry = DrawingInputControl == null && !inspector.IsKeyboardFocusWithin;
+            CanvasD2D.FocusOnPointerEntry = DrawingInputControl == null && tool == null && !inspector.IsKeyboardFocusWithin;
         }
 
         internal bool IsTypingSelectionValue => inspector.IsKeyboardFocusWithin;
+
+        /// <summary>The values of the running tool, in the side panel or over the drawing.</summary>
+        private CadToolSettings? tool;
+
+        internal bool IsTypingToolValue => tool?.IsKeyboardFocusWithin == true;
+
+        private void ShowTool(CadToolSettings? next)
+        {
+            if (tool == next)
+            {
+                return;
+            }
+
+            bool restoreCanvasFocus = next == null && IsTypingToolValue;
+            tool = next;
+            PlaceTool();
+            UpdatePointerFocus();
+            if (restoreCanvasFocus)
+            {
+                _ = CanvasD2D.Focus();
+            }
+
+            Dispatcher.UIThread.Post(FocusTool, DispatcherPriority.Input);
+        }
+
+        private void PlaceTool()
+        {
+            toolCard.Content = null;
+            SidePanel.Tool.Child = null;
+            bool docked = inspector.IsDocked;
+            if (docked)
+            {
+                SidePanel.Tool.Child = tool;
+            }
+            else if (tool != null)
+            {
+                toolTitle.Text = tool.Title;
+                toolCard.Content = tool;
+            }
+
+            toolFrame.IsVisible = tool != null && !docked;
+            PlaceToolFrame(Bounds.Size);
+        }
+
+        private void PlaceToolFrame(Avalonia.Size size)
+        {
+            bool narrow = size.Width < NarrowWidth;
+            toolFrame.HorizontalAlignment = narrow ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
+            toolFrame.VerticalAlignment = narrow ? VerticalAlignment.Bottom : VerticalAlignment.Top;
+            toolFrame.Width = narrow ? double.NaN : 250;
+            toolFrame.MaxHeight = Math.Max(120, narrow ? size.Height * 0.6 : size.Height - 16);
+            if (tool != null)
+            {
+                tool.IsNarrow = narrow && !inspector.IsDocked;
+            }
+        }
+
+        /// <summary>Typing goes to the values of the tool, also after a click on the drawing. A phone opens its keyboard only on a tap.</summary>
+        private void FocusTool()
+        {
+            if (Avalonia.Application.Current?.ApplicationLifetime is not Avalonia.Controls.ApplicationLifetimes.IActivityApplicationLifetime)
+            {
+                tool?.FocusFirstValue();
+            }
+        }
+
+        private void AfterClick()
+        {
+            FollowSelection();
+            Dispatcher.UIThread.Post(FocusTool, DispatcherPriority.Input);
+        }
 
         /// <summary>Keeps the selection panel in step with the drawing.</summary>
         private void FollowSelection(object? sender, EventArgs e)
@@ -82,6 +155,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             if (Dispatcher.UIThread.CheckAccess() && CurrentCanvas is CadCanvas canvas)
             {
+                ShowTool((canvas.CurrentCommand as IToolWithSettings)?.Settings);
                 inspector.Follow(canvas);
                 if (inspector.IsDocked)
                 {
@@ -114,6 +188,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 Overlay.Children.Add(inspector);
                 PlaceInspector(Bounds.Width);
             }
+            PlaceTool();
             FollowSelection();
         }
 
@@ -124,11 +199,54 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 PlaceInspector(e.NewSize.Width);
             }
+
+            PlaceToolFrame(e.NewSize);
+            PlaceDrawingInput();
         }
+
+        private const double NarrowWidth = 600;
+
+        // The values are up to 300 wide and must leave the shape visible.
+        private const double RoomBesidePointer = 480;
+
+        private Point? pointer;
+
+        private void FollowPointer(object? sender, PointerEventArgs e)
+        {
+            // A finger covers what is beside it.
+            pointer = e.Pointer.Type == PointerType.Touch ? null : e.GetPosition(Overlay);
+            PlaceDrawingInput();
+        }
+
+        /// <summary>The values of the shape being drawn stand beside the pointer, or above the drawing on touch and on narrow screens.</summary>
+        private void PlaceDrawingInput()
+        {
+            const double gap = 20;
+            // Below the angle and distance that tracking writes at the pointer.
+            double below = IsCursorToolTipRequested ? 52 : gap;
+            Avalonia.Size size = drawingInputHost.DesiredSize;
+            bool beside = InputFollowsPointer;
+            drawingInputHost.HorizontalAlignment = beside ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+            if (!beside)
+            {
+                drawingInputHost.RenderTransform = null;
+                return;
+            }
+
+            Point at = pointer!.Value;
+            // Always under or over the pointer line, so that at the right edge the values do not slide onto the shape.
+            double x = Math.Min(at.X + gap, Overlay.Bounds.Width - size.Width);
+            double y = at.Y + below + size.Height > Overlay.Bounds.Height ? at.Y - gap - size.Height : at.Y + below;
+            drawingInputHost.RenderTransform = new TranslateTransform(Math.Max(0, x), Math.Max(0, y));
+        }
+
+        /// <summary>Whether the values stand beside the pointer. Nodes are edited by clicking into the values, so those stay in place.</summary>
+        internal bool InputFollowsPointer => pointer != null && Bounds.Width >= RoomBesidePointer && DrawingInputControl is { IsVisible: true } &&
+            CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false } or RotateCadCommand;
 
         private void PlaceInspector(double width)
         {
-            bool narrow = width < 600;
+            bool narrow = width < NarrowWidth;
             inspector.HorizontalAlignment = narrow ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
             inspector.VerticalAlignment = narrow ? VerticalAlignment.Bottom : VerticalAlignment.Top;
             inspector.MaxWidth = narrow ? double.PositiveInfinity : 190;
@@ -140,6 +258,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (DrawingInputControl is { } control)
             {
                 control.IsVisible = true;
+                PlaceDrawingInput();
             }
         }
 
@@ -161,6 +280,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Loaded -= CadCanvasControl_Loaded;
             Loaded += CadCanvasControl_Loaded;
             SizeChanged += PlaceInspector;
+            AddHandler(PointerMovedEvent, FollowPointer, RoutingStrategies.Bubble, handledEventsToo: true);
+            drawingInputHost.SizeChanged += (_, _) => PlaceDrawingInput();
             SidePanel.PartsChosen += (_, _) => _ = CanvasD2D.Focus();
             inspector.GotFocus += (_, _) => UpdatePointerFocus();
             inspector.LostFocus += (_, _) => UpdatePointerFocus();
@@ -177,8 +298,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 canvas.OnCanvasInvalidated += FollowSelection;
                 canvas.CommandChanged -= FollowSelection;
                 canvas.CommandChanged += FollowSelection;
-                canvas.HandleMouseLeftButtonUpCallBack -= FollowSelection;
-                canvas.HandleMouseLeftButtonUpCallBack += FollowSelection;
+                canvas.HandleMouseLeftButtonUpCallBack -= AfterClick;
+                canvas.HandleMouseLeftButtonUpCallBack += AfterClick;
             }
             CanvasD2D.IsReadyForRendering = true;
         }

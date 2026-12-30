@@ -2629,50 +2629,6 @@ namespace SteelsFab.Tests
             }, CancellationToken.None).ConfigureAwait(true);
         }
 
-        /// <summary>Verifies that a cancelled corner-edit draft leaves both selected edges intact.</summary>
-        [Theory]
-        [InlineData(CommonEnums.PropertyGridUserControlType.Chamfer)]
-        [InlineData(CommonEnums.PropertyGridUserControlType.StepLine)]
-        [InlineData(CommonEnums.PropertyGridUserControlType.RoundCorner)]
-        internal async Task CancellingACadCornerEditPreservesTheSelectedEdges(CommonEnums.PropertyGridUserControlType editType)
-        {
-            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
-            _ = await session.Dispatch(() =>
-            {
-                CadCanvas canvas = new();
-                canvas.Initialize();
-                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                UnitPoint corner = new(30, 10);
-                LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), corner));
-                LineTool second = LineTool.GetLine(new LineParameter(corner, new UnitPoint(30, 30)));
-                canvas.DataModel.AddObject(first);
-                canvas.DataModel.AddObject(second);
-                BaseCommand command = editType == CommonEnums.PropertyGridUserControlType.Chamfer ? new ChamferLinesCommand()
-                    : editType == CommonEnums.PropertyGridUserControlType.StepLine ? new StepLinesCommand()
-                    : editType == CommonEnums.PropertyGridUserControlType.RoundCorner ? new RoundCornerCommand()
-                    : throw new ArgumentOutOfRangeException(nameof(editType));
-                canvas.SetCommand(command);
-                int requests = 0;
-                canvas.PresentPropertyGrid = _ =>
-                {
-                    requests++;
-                    return Task.CompletedTask;
-                };
-
-                command.Execute(new UnitPoint(20, 10), [first], CommandEnums.CommandSenderType.MouseDown);
-                Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
-                command.Execute(new UnitPoint(30, 20), [second], CommandEnums.CommandSenderType.MouseDown);
-
-                Assert.Equal(1, requests);
-                Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
-                Assert.Equal(2, canvas.DataModel.DrawingObjects.Count);
-                Assert.Equal(corner, first.LineParam.EndPoint);
-                Assert.Equal(corner, second.LineParam.StartPoint);
-                return true;
-            }, CancellationToken.None).ConfigureAwait(true);
-        }
-
         /// <summary>Verifies line trimming uses the picked segment and ignores a click away from it.</summary>
         [Fact]
         public async Task CadTrimUsesThePickedSegment()
@@ -2740,44 +2696,6 @@ namespace SteelsFab.Tests
                 extend.Execute();
                 extend.Execute(new UnitPoint(19, 12), [secondTarget], CommandEnums.CommandSenderType.MouseDown);
                 Assert.True(secondTarget.LineParam.EndPoint.IsEqual(new UnitPoint(30, 12)));
-                return true;
-            }, CancellationToken.None).ConfigureAwait(true);
-        }
-
-        /// <summary>Verifies that replacing a line requires a successfully created offset.</summary>
-        [Theory]
-        [InlineData(false)]
-        [InlineData(true)]
-        public async Task CadOffsetKeepsTheOriginalWhenNoOffsetIsCreated(bool validSide)
-        {
-            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
-            _ = await session.Dispatch(() =>
-            {
-                CadCanvas canvas = new();
-                canvas.Initialize();
-                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                LineTool target = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(30, 10)));
-                canvas.DataModel.AddObject(target);
-                canvas.DataModel.AddObjectToSelectedList(target);
-                OffsetCadCommand offset = new();
-                canvas.SetCommand(offset);
-                offset.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                offset.CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData { DrawingObject = target, OffsetBy = 2 });
-
-                UnitPoint side = validSide ? new UnitPoint(10, 15) : UnitPoint.Empty;
-                offset.Execute(side, [target], CommandEnums.CommandSenderType.MouseDown);
-
-                LineTool result = Assert.IsType<LineTool>(Assert.Single(canvas.DataModel.DrawingObjects));
-                if (validSide)
-                {
-                    Assert.NotSame(target, result);
-                    Assert.Equal(12, result.LineParam.StartPoint.YWhole, 6);
-                }
-                else
-                {
-                    Assert.Same(target, result);
-                }
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }
@@ -4824,61 +4742,6 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public async Task CompactArrayKeepsBothDraftsAndReturnsThePolarCenterPick()
-        {
-            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
-            _ = await session.Dispatch(async () =>
-            {
-                CopyAsArrayByOptionCadInputParam input = new();
-                Window owner = new();
-                FrmCopyAsArrayDialog dialog = new(input) { Width = 344 };
-                owner.Show();
-                try
-                {
-                    Task completion = dialog.ShowDialog(owner);
-                    CopyArrayInput form = Assert.IsType<CopyArrayInput>(dialog.Content);
-                    RadioButton? rectangular = form.FindControl<RadioButton>("radioAsRectangularArray");
-                    RadioButton? polar = form.FindControl<RadioButton>("radioAsPolarArray");
-                    TextBox? rows = form.FindControl<TextBox>("txtRowQuantity");
-                    TextBox? parts = form.FindControl<TextBox>("txtPartQuantity");
-                    rows!.Text = "2";
-                    polar!.IsChecked = true;
-                    polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.False(rows.IsEffectivelyVisible);
-                    Assert.True(parts!.IsEffectivelyVisible);
-                    parts.Text = "3";
-
-                    rectangular!.IsChecked = true;
-                    rectangular.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.True(rows.IsEffectivelyVisible);
-                    Assert.Equal("2", rows.Text);
-                    polar.IsChecked = true;
-                    polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.Equal("3", parts.Text);
-                    form.FindControl<Button>("btnPickCenterPoint")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
-
-                    Assert.True(dialog.IsOkClicked);
-                    Assert.True(input.IsPcikCenterPoint);
-                    Assert.False(input.IsRectangularArray);
-                    Assert.Equal(3, input.PartsQty);
-                    Assert.True(owner.IsVisible);
-                }
-                finally
-                {
-                    if (dialog.IsVisible)
-                    {
-                        dialog.Close();
-                    }
-
-                    owner.Close();
-                }
-                return true;
-            }, CancellationToken.None).ConfigureAwait(true);
-        }
-
-        [Fact]
         public async Task CamArrayReportsASelectedPartMissingFromTheStockList()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
@@ -4914,66 +4777,6 @@ namespace SteelsFab.Tests
                 Assert.Equal(1, messages);
                 Assert.Empty(canvas.DataModel.TemporaryLayer.Objects);
                 Assert.Same(shape, Assert.Single(canvas.DataModel.DrawingObjects));
-                return true;
-            }, CancellationToken.None).ConfigureAwait(true);
-        }
-
-        [Fact]
-        public async Task PolarArrayReturnsToTheSameDraftAndOnlyCopiesAfterConfirmation()
-        {
-            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
-            _ = await session.Dispatch(async () =>
-            {
-                CadCanvas canvas = new();
-                canvas.Initialize();
-                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                IDrawObject source = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(new UnitPoint(90, 50), 10));
-                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, source);
-                canvas.DataModel.AddObjectToSelectedList(source);
-                CopyAsArrayByOptionCadCommand command = new();
-                canvas.SetCommand(command);
-                List<CopyArrayInput> shown = [];
-                canvas.PresentCopyArrayInput = async form =>
-                {
-                    shown.Add(form);
-                    TaskCompletionSource closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
-                    void Finish()
-                    {
-                        _ = closed.TrySetResult();
-                    }
-
-                    form.Finished += Finish;
-                    await closed.Task.ConfigureAwait(true);
-                    form.Finished -= Finish;
-                };
-
-                command.Execute();
-                CopyArrayInput input = Assert.Single(shown);
-                input.FindControl<TextBox>("txtRowQuantity")!.Text = "2";
-                input.FindControl<RadioButton>("radioAsPolarArray")!.IsChecked = true;
-                input.FindControl<RadioButton>("radioAsPolarArray")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                input.FindControl<TextBox>("txtPartQuantity")!.Text = "3";
-                input.FindControl<Button>("btnPickCenterPoint")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
-                Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
-                Assert.True(command.CaptureSnapPoint);
-                _ = Assert.Single(canvas.DataModel.DrawingObjects);
-
-                command.Execute(new UnitPoint(40, 50), CommandEnums.CommandSenderType.MouseDown);
-                Assert.Equal(2, shown.Count);
-                Assert.Same(input, shown[1]);
-                Assert.False(input.Accepted);
-                Assert.Equal("2", input.FindControl<TextBox>("txtRowQuantity")!.Text);
-                Assert.Equal("3", input.FindControl<TextBox>("txtPartQuantity")!.Text);
-                Assert.Equal("40", input.FindControl<TextBox>("txtCenterPointX")!.Text);
-                Assert.Equal("50", input.FindControl<TextBox>("txtCenterPointY")!.Text);
-                _ = Assert.Single(canvas.DataModel.DrawingObjects);
-
-                input.FindControl<Button>("btnYes")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
-                Assert.Equal(3, canvas.DataModel.DrawingObjects.Count);
-                _ = Assert.IsType<NoneCommand>(canvas.CurrentCommand);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }

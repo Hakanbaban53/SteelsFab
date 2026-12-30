@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>Zeichnen oder öffnen Sie eine Form. Teile und Maße erscheinen hier.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>Abstand</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>Seite</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>Außen</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>Innen</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>Original behalten</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>Anwenden drücken oder in der Zeichnung auf eine Seite klicken.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>Erster Abstand</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>Zweiter Abstand</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>Raster</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>Kreisförmig</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>Spalten</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>Spaltenabstand</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>Zeilenabstand</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>Gesamtzahl</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>Mittelpunkt X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>Mittelpunkt Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>Kopien drehen</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>Mittelpunkt in der Zeichnung anklicken oder eingeben.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Verfügbare Menge: {0}</value>
   </data>
@@ -3035,9 +3092,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>Geben Sie die Dimension</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>Geben Sie den Offset-Wert</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Eingangstoleranzwert. Wählen Sie Knoten reduzieren Feld.</value>
   </data>
@@ -3695,48 +3749,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>US Dollar</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>Abbruch</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Mittelpunkt X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Mittelpunkt Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>X-Achsen-Menge:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>X-Achsen-Abstand:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>Orient-Elemente um die Achse</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>Teil Menge:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Mittelpunkt wählen</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>Polar Reihe</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>Rechteckigen Reihe</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>Y-Achsen-Menge:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>Reihe</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>Y-Achsen-Abstand:</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>Alle</value>
   </data>
@@ -4163,9 +4175,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>Abbruch</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>Rinnenlinien</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>Connect Teil</value>
   </data>
@@ -4177,9 +4186,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>Referenz ändern</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>ausgleichen</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>OK</value>
@@ -4196,9 +4202,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>Drehen Sie mit dem Winkel</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>Ecke runden</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>Sheetname zum Speichern</value>
   </data>
@@ -4207,9 +4210,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>Blattgröße</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>Stufenlinien</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>Texteinstellungen</value>
@@ -6254,15 +6254,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.ucbuttonscontrol.Ok" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>Geben Sie die Kantenabstände.</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>Erster Abstand</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>Zweiter Abstand</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>Mittelpunkt</value>
   </data>
@@ -6517,21 +6508,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>Start punkt</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>Orginalform halten</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>Geben Sie, wenn es sollte ursprünglichen Form zu halten oder zu ersetzen mit einem offsetted</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>Offset mit</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>Geben Sie Offset-Wert</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.Title" xml:space="preserve">
-    <value>EİNGABE WERTE</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>Acquired Fangpunkt</value>
@@ -7388,12 +7364,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>Anhaltspunkt</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>Radius</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>Radius auf runde Ecke gelten.</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>Sheetname</value>
   </data>
@@ -7528,15 +7498,6 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>Start punkt</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>Erster Abstand</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>Zweiter Abstand</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>Geben Sie die Schrittgröße.</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>Abbruch</value>

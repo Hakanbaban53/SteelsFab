@@ -185,7 +185,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         internal Func<DrawingProperties, Task>? PresentProperties { get; set; }
         internal Func<RadiusSlotInput, Task>? PresentRadiusSlotInput { get; set; }
-        internal Func<CopyArrayInput, Task>? PresentCopyArrayInput { get; set; }
         internal Func<ScaleInputParam, Task<bool>>? PresentScaleInput { get; set; }
 
         internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)

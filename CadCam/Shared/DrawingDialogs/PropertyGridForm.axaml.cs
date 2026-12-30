@@ -37,7 +37,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 PropertyType.TextSettings => new UcTextToolsInputDialog((TextToolInputData)input),
                 PropertyType.SheetMargins => new UcSheetMarginsInputDialog((SheetMargins)input),
                 PropertyType.SheetSize => new UcSheetSizeInputDialog((NewSheetSize)input),
-                PropertyType.OffsetCAD => new UcOffsetInputDialog((OffsetShapeCadParam)input),
                 PropertyType.SaveNesting => new UcSaveNestingInputDialog((SheetFileName)input),
                 PropertyType.RotateWithAngle => new UcRotateByAngleInputDialog((Rotation)input),
                 PropertyType.ConnectPartManually => new UcConnectPartInputDialog((ConnectPartCommandHelper)input),
@@ -45,9 +44,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 PropertyType.ConvertToArcs => new UcConvertToArcsInputDialog((ConvertToArcsInputParam)input),
                 PropertyType.LeadLength => new UcLeadLengthInputDialog((LeadLengthInputParam)input),
                 PropertyType.MoveOrigin => new UcMoveOriginInputDialog((OriginDetails)input),
-                PropertyType.Chamfer => new UcChamferInputDialog((DistanceInputParam)input),
-                PropertyType.StepLine => new UcStepLineInputDialog((DistanceInputParam)input),
-                PropertyType.RoundCorner => new UcRoundedCornerInputDialog((DistanceInputParam)input),
                 PropertyType.PipeSheetMargins => new UcPipeMarginInputDialog((SheetMargins)input),
                 PropertyType.PipeSheetSize => new UcPipeSizeInputDialog((NewSheetSize)input),
                 _ => null

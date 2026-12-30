@@ -17,6 +17,14 @@
                     HorizontalAlignment="Center" VerticalAlignment="Top" />
     <cad:CadInspector x:Name="inspector" Margin="8"
                       HorizontalAlignment="Right" VerticalAlignment="Top" />
+    <Border Name="toolFrame" Classes="drawing-input-border" Margin="8" Padding="8" IsVisible="False">
+      <DockPanel>
+        <TextBlock Name="toolTitle" DockPanel.Dock="Top" Classes="drawing-input-label" FontSize="14" />
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <ContentControl Name="toolCard" />
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
     <cursor:UcImageOpacity Name="ucImageOpacity" IsVisible="False"
                             HorizontalAlignment="Right" VerticalAlignment="Bottom" />
     <local:BusyIndicatorManager Name="cadDxBusyIndicator" ShowElapsedTime="True" />

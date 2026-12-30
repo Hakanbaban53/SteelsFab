@@ -381,7 +381,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 cadCanvas.PresentProperties = ShowCadProperties;
                 cadCanvas.PresentRadiusSlotInput = ShowRadiusSlotInput;
-                cadCanvas.PresentCopyArrayInput = ShowCopyArrayInput;
                 cadCanvas.PresentScaleInput = ShowScaleInput;
                 cadCanvas.PresentCommandDialog = camCanvas.PresentCommandDialog = ShowWorkspaceMessage;
                 cadCanvas.PresentPropertyGrid = camCanvas.PresentPropertyGrid = ShowPropertyGrid;
@@ -847,7 +846,9 @@ namespace SteelsFab.Desktop.Windows
                 return;
             }
 
-            bool drawingHasFocus = DrawingHasFocus(e.Source!);
+            // The values of a tool work like those beside the pointer: letters start tools and Ctrl+Z takes back the last edit.
+            bool typingToolValue = CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadCanvasDx.IsTypingToolValue;
+            bool drawingHasFocus = typingToolValue || DrawingHasFocus(e.Source!);
             if (drawingHasFocus)
             {
                 (CurrentAppMode == CommonEnums.EApplicationMode.CAD ? cadCanvasDx.CanvasD2D : camCanvasDx.CanvasD2D)
@@ -953,6 +954,10 @@ namespace SteelsFab.Desktop.Windows
                 && StartToolByKey(e.Key))
             {
                 e.Handled = true;
+                return;
+            }
+            if (typingToolValue)
+            {
                 return;
             }
             if (!e.Handled && drawingHasFocus && CurrentAppMode == CommonEnums.EApplicationMode.CAD
@@ -6895,7 +6900,7 @@ namespace SteelsFab.Desktop.Windows
         /// <summary>A click on the drawing takes focus from the value fields; typing should keep going to them.</summary>
         private void ReturnToDrawingInput()
         {
-            if (cadCanvas.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false })
+            if (cadCanvas.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false } or RotateCadCommand)
             {
                 FocusDrawingInput();
             }

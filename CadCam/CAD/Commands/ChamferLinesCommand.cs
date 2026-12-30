@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
@@ -9,7 +8,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         protected override string StatusTitle => "CHAMFER";
 
-        protected override CommonEnums.PropertyGridUserControlType DistanceDialog => CommonEnums.PropertyGridUserControlType.Chamfer;
+        protected override string TitleResource => "Wpf.mainwindow.ChamferLines";
 
         protected override (double First, double Second) SavedDistances =>
             (CurrentCanvas.ConfigurationSettings.Chamfer.XDim, CurrentCanvas.ConfigurationSettings.Chamfer.YDim);
@@ -22,7 +21,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.ConfigurationSettings.Chamfer = values;
         }
 
-        protected override async Task<List<LineTool>?> JoinEdges(LineParameter first, LineParameter second)
+        protected override List<LineTool>? JoinEdges(LineParameter first, LineParameter second, (double First, double Second) cut)
         {
             UnitPoint start = new(first.StartPoint);
             UnitPoint end = new(first.EndPoint);
@@ -33,7 +32,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return null;
             }
             UnitPoint corner = LineHelper.LinesIntersectPoint(start, end, otherStart, otherEnd, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
-            if (corner == UnitPoint.Empty || await AskDistances().ConfigureAwait(true) is not { } cut)
+            if (corner == UnitPoint.Empty)
             {
                 return null;
             }
@@ -42,7 +41,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             double otherLength = Length(second) - cut.Second;
             if (length < 0.0 || !(otherLength >= 0.0))
             {
-                await ShowTooLarge().ConfigureAwait(true);
+                ShowTooLarge();
                 return null;
             }
 

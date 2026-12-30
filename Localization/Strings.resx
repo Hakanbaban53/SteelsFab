@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>Draw or open a shape. Its parts and sizes appear here.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>Distance</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>Side</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>Outside</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>Inside</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>Keep original</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>Press Apply, or click a side on the drawing.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>First distance</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>Second distance</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>Grid</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>Column spacing</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>Row spacing</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>Copies in total</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>Center X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>Center Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>Rotate copies</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>Click the center on the drawing, or type it.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Available quantity: {0}</value>
   </data>
@@ -4197,9 +4254,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>Input the dimensions</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>Input the offset value</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Input tolerance value. Select REDUCE NODES box.</value>
   </data>
@@ -4866,48 +4920,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>US Dollar</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Center X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Center Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>X Axis Quantity :</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>X Axis Distance :</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>Orient elements about axis</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>Part Quantity :</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Pick center point</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>Polar Array</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>Rectangular Array</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>Y Axis Quantity :</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>Array</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>Y Axis Distance :</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>All</value>
   </data>
@@ -5337,9 +5349,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>Chamfer</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>Connect Part</value>
   </data>
@@ -5351,9 +5360,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>Change Reference</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>Offset</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>Ok</value>
@@ -5370,9 +5376,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>Rotate With Angle</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>Round Corner</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>Sheet Name To Save</value>
   </data>
@@ -5381,9 +5384,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>Sheet Size</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>Step Lines</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>Text Settings</value>
@@ -7458,15 +7458,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucbuttonscontrol.Title" xml:space="preserve">
     <value>Input Values</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>Enter the chamfer dimensions.</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>First Distance</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>Second Distance</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>Center Point</value>
   </data>
@@ -7721,18 +7712,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>Start Point</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>Keep Original Shape</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>Specify if it should keep original shape or replace with offseted one</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>Offset By</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>Specify Offset value</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>Acquired Snap Point</value>
@@ -8589,12 +8568,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>Reference Point</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>Radius</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>Radius to apply on Round Corner.</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>Sheet Name</value>
   </data>
@@ -8729,15 +8702,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>Start Point</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>First Distance</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>Second Distance</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>Enter the Step Size.</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>Cancel</value>

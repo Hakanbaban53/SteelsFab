@@ -982,7 +982,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 OffsetShape offset = new()
                 {
-                    KeepOriginalShape = true,
                     OffsetBy = bevelCuttingType == BevelCuttingType.Bottom ? offsetBevel.BottomOffsetValue : offsetBevel.TopOffsetValue,
                     OffsetInside = bevelCuttingType != BevelCuttingType.Bottom
                 };

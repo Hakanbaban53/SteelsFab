@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -16,6 +17,7 @@ using SteelsFab.Appearance;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.Data;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.CAD.Canvases
@@ -36,6 +38,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private DrawingParts parts = new();
         private int? readDrawing;
         private bool idle = true;
+        private bool reading;
 
         protected override Type StyleKeyOverride => typeof(UserControl);
 
@@ -59,7 +62,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Content = new ScrollViewer
             {
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = new StackPanel { Margin = new Thickness(12, 10), Children = { title, line, hint, Values, list } }
+                Content = new StackPanel { Margin = new Thickness(12, 10), Children = { title, line, hint, Values, Tool, list } }
             };
             refresh.Tick += (_, _) => ReadParts();
             RefreshText();
@@ -70,6 +73,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         /// <summary>Where the values of the selection stand.</summary>
         internal Decorator Values { get; } = new();
+
+        /// <summary>Where the values of the running tool stand.</summary>
+        internal Decorator Tool { get; } = new();
+
+        /// <summary>The current reading of the drawing, which runs beside the work on the drawing.</summary>
+        internal Task Reading { get; private set; } = Task.CompletedTask;
 
         internal static TextBlock Heading(string key)
         {
@@ -103,8 +112,19 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             canvas = source;
             IReadOnlyList<IDrawObject> selected = [.. source.DataModel.SelectedObjects];
-            idle = selected.Count == 0;
-            Values.IsVisible = !idle;
+            CadToolSettings? tool = Tool.Child as CadToolSettings;
+            idle = selected.Count == 0 && tool == null;
+            Values.IsVisible = !idle && tool == null;
+            if (tool != null)
+            {
+                refresh.Stop();
+                list.IsVisible = hint.IsVisible = false;
+                name.ClearValue(FlowDirectionProperty);
+                name.Text = tool.Title;
+                size.Text = null;
+                return;
+            }
+
             if (idle)
             {
                 // The canvas reports every pointer move, so the drawing is read a little later and only when it changed.
@@ -168,7 +188,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             size.Text = null;
             hint.Text = LocalizedText.Get("CadPanel.Empty", CultureInfo.CurrentUICulture);
             bool empty = parts.Groups.Count == 0 && parts.OpenContours.Count == 0;
-            hint.IsVisible = empty;
+            hint.IsVisible = empty && !reading;
             list.IsVisible = !empty;
             list.Children[0].IsVisible = rows.IsVisible = parts.Groups.Count > 0;
         }
@@ -181,18 +201,42 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return;
             }
 
-            List<IDrawObject> drawing = source.DataModel.ActiveDrawingObjects;
-            int state = State(drawing);
-            if (state == readDrawing)
+            if (reading)
             {
+                // One reading at a time; the next one sees all edits made in the meantime.
+                refresh.Start();
                 return;
             }
 
-            readDrawing = state;
-            parts = DrawingParts.Read(drawing);
+            List<IDrawObject> drawing = source.DataModel.ActiveDrawingObjects;
+            int state = State(drawing);
+            if (state != readDrawing)
+            {
+                readDrawing = state;
+                Reading = ReadParts(drawing);
+            }
+        }
+
+        private async Task ReadParts(List<IDrawObject> drawing)
+        {
+            reading = true;
+            try
+            {
+                parts = await DrawingParts.ReadAsync(drawing).ConfigureAwait(true);
+            }
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
+            {
+                ExceptionHelper.LogError(exception);
+                parts = new DrawingParts();
+            }
+
+            reading = false;
             rows.ItemsSource = parts.Groups;
             ShowCheck();
-            ShowDrawing();
+            if (idle)
+            {
+                ShowDrawing();
+            }
         }
 
         /// <summary>A number that changes with every edit of the drawing.</summary>
@@ -295,7 +339,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             source.SetCommand(new SelectCommand());
             source.DeselectShapes();
-            foreach (IDrawObject shape in shapes)
+            // The list can be older than the drawing while it is being read again.
+            HashSet<IDrawObject> present = [.. source.DataModel.ActiveDrawingObjects];
+            foreach (IDrawObject shape in shapes.Where(present.Contains))
             {
                 source.DataModel.AddObjectToSelectedList(shape);
             }

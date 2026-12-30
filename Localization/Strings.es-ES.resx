@@ -75,6 +75,63 @@
   <data name="CadPanel.Empty" xml:space="preserve">
     <value>Dibuje o abra una forma. Sus piezas y medidas aparecen aquí.</value>
   </data>
+  <data name="CadPanel.Distance" xml:space="preserve">
+    <value>Distancia</value>
+  </data>
+  <data name="CadPanel.Side" xml:space="preserve">
+    <value>Lado</value>
+  </data>
+  <data name="CadPanel.Outside" xml:space="preserve">
+    <value>Exterior</value>
+  </data>
+  <data name="CadPanel.Inside" xml:space="preserve">
+    <value>Interior</value>
+  </data>
+  <data name="CadPanel.KeepOriginal" xml:space="preserve">
+    <value>Conservar original</value>
+  </data>
+  <data name="CadPanel.OffsetHint" xml:space="preserve">
+    <value>Pulse Aplicar o haga clic en un lado del dibujo.</value>
+  </data>
+  <data name="CadPanel.FirstDistance" xml:space="preserve">
+    <value>Primera distancia</value>
+  </data>
+  <data name="CadPanel.SecondDistance" xml:space="preserve">
+    <value>Segunda distancia</value>
+  </data>
+  <data name="CadPanel.ArrayGrid" xml:space="preserve">
+    <value>Cuadrícula</value>
+  </data>
+  <data name="CadPanel.ArrayPolar" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="CadPanel.Columns" xml:space="preserve">
+    <value>Columnas</value>
+  </data>
+  <data name="CadPanel.ColumnStep" xml:space="preserve">
+    <value>Distancia entre columnas</value>
+  </data>
+  <data name="CadPanel.Rows" xml:space="preserve">
+    <value>Filas</value>
+  </data>
+  <data name="CadPanel.RowStep" xml:space="preserve">
+    <value>Distancia entre filas</value>
+  </data>
+  <data name="CadPanel.Count" xml:space="preserve">
+    <value>Total de copias</value>
+  </data>
+  <data name="CadPanel.CenterX" xml:space="preserve">
+    <value>Centro X</value>
+  </data>
+  <data name="CadPanel.CenterY" xml:space="preserve">
+    <value>Centro Y</value>
+  </data>
+  <data name="CadPanel.TurnCopies" xml:space="preserve">
+    <value>Girar las copias</value>
+  </data>
+  <data name="CadPanel.ArrayCenterHint" xml:space="preserve">
+    <value>Haga clic en el centro en el dibujo o escríbalo.</value>
+  </data>
   <data name="Cam.AvailableStockQuantity" xml:space="preserve">
     <value>Cantidad disponible: {0}</value>
   </data>
@@ -2793,9 +2850,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="StatusBar.INPUT_THE_DIMENSION" xml:space="preserve">
     <value>Entrada de la dimensión</value>
   </data>
-  <data name="StatusBar.INPUT_THE_OFFSET_VALUE" xml:space="preserve">
-    <value>Introduzca el valor de desplazamiento</value>
-  </data>
   <data name="StatusBar.INPUT_TOLERANCE_VALUE" xml:space="preserve">
     <value>Valor de tolerancia de entrada. Seleccione REDUCIR cuadro NODOS.</value>
   </data>
@@ -3453,48 +3507,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.frmconsumablecostmanagment.USD" xml:space="preserve">
     <value>Dólar estadounidense</value>
   </data>
-  <data name="Wpf.frmcopyasarraydialog.Cancel" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointX" xml:space="preserve">
-    <value>Centro X</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.CenterPointY" xml:space="preserve">
-    <value>Centro Y</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.ColumnQty" xml:space="preserve">
-    <value>Cantidad del eje X:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.HorizontalDistance" xml:space="preserve">
-    <value>Distancia del eje X:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Ok" xml:space="preserve">
-    <value>Okay</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.OrientElementsAbountAxis" xml:space="preserve">
-    <value>Elementos Orient alrededor del eje</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PartQty" xml:space="preserve">
-    <value>Cantidad de piezas:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PickCenterPoint" xml:space="preserve">
-    <value>Elegir el centro</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.PolarArray" xml:space="preserve">
-    <value>matriz polar</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RectangularArray" xml:space="preserve">
-    <value>matriz rectangular</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.RowQty" xml:space="preserve">
-    <value>Y tengelymennyiség:</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.Title" xml:space="preserve">
-    <value>Copiar como Conjunto</value>
-  </data>
-  <data name="Wpf.frmcopyasarraydialog.VerticalDistance" xml:space="preserve">
-    <value>Distancia del eje Y:</value>
-  </data>
   <data name="Wpf.frmdeletebevelinputdialog.AllBevel" xml:space="preserve">
     <value>todos</value>
   </data>
@@ -3915,9 +3927,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.frmpropertygriddialog.Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.Chamfer" xml:space="preserve">
-    <value>Chaflán Lines</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.ConnectPartManually" xml:space="preserve">
     <value>Conectar Parte</value>
   </data>
@@ -3929,9 +3938,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.frmpropertygriddialog.MoveOrigin" xml:space="preserve">
     <value>Cambiar referencia</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.OffsetCAD" xml:space="preserve">
-    <value>Compensar</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.Ok" xml:space="preserve">
     <value>Okay</value>
@@ -3948,9 +3954,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.frmpropertygriddialog.RotateWithAngle" xml:space="preserve">
     <value>Rotar Con Angulo</value>
   </data>
-  <data name="Wpf.frmpropertygriddialog.RoundCorner" xml:space="preserve">
-    <value>Redondear</value>
-  </data>
   <data name="Wpf.frmpropertygriddialog.SaveNesting" xml:space="preserve">
     <value>SheetName para ahorrar</value>
   </data>
@@ -3959,9 +3962,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.frmpropertygriddialog.SheetSize" xml:space="preserve">
     <value>Tamaño de hoja</value>
-  </data>
-  <data name="Wpf.frmpropertygriddialog.StepLine" xml:space="preserve">
-    <value>Líneas Paso</value>
   </data>
   <data name="Wpf.frmpropertygriddialog.TextSettings" xml:space="preserve">
     <value>Configuración de Texto</value>
@@ -6006,15 +6006,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucbuttonscontrol.Ok" xml:space="preserve">
     <value>Bueno</value>
   </data>
-  <data name="Wpf.ucchamferinputdialog.ChamferDistanceDesc" xml:space="preserve">
-    <value>Introduzca las dimensiones de los chaflanes.</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.FirstDistance" xml:space="preserve">
-    <value>primero Distancia</value>
-  </data>
-  <data name="Wpf.ucchamferinputdialog.SecondDistance" xml:space="preserve">
-    <value>segundo Distancia</value>
-  </data>
   <data name="Wpf.uccircleinputcontrol.CenterPoint" xml:space="preserve">
     <value>Punto central</value>
   </data>
@@ -6269,18 +6260,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucmultipledrawingobjectinputcontrol.StartPoint" xml:space="preserve">
     <value>Punto de partida</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShape" xml:space="preserve">
-    <value>No perder la forma</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.KeepOriginalShapeDesc" xml:space="preserve">
-    <value>Especifique si se debe mantener la forma original o reemplazar por uno offsetted</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetBy" xml:space="preserve">
-    <value>Compensado por</value>
-  </data>
-  <data name="Wpf.ucoffsetinputdialog.OffsetByDesc" xml:space="preserve">
-    <value>Especifique Offset Valor</value>
   </data>
   <data name="Wpf.ucoptiondialog.AcquiredSnapPoint" xml:space="preserve">
     <value>Adquirida Snap Point</value>
@@ -7137,12 +7116,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Wpf.ucrotateinputcontrol.ReferencePoint" xml:space="preserve">
     <value>Punto de referencia</value>
   </data>
-  <data name="Wpf.ucroundedcornerinputdialog.Radius" xml:space="preserve">
-    <value>Radio</value>
-  </data>
-  <data name="Wpf.ucroundedcornerinputdialog.RadiusDesc" xml:space="preserve">
-    <value>Radio de aplicar en la esquina Ronda.</value>
-  </data>
   <data name="Wpf.ucsavenestinginputdialog.SheetName" xml:space="preserve">
     <value>SheetName</value>
   </data>
@@ -7277,15 +7250,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Wpf.ucsplineinputcontrol.StartPoint" xml:space="preserve">
     <value>Punto de partida</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.FirstDistance" xml:space="preserve">
-    <value>primero Distancia</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SecondDistance" xml:space="preserve">
-    <value>segundo Distancia</value>
-  </data>
-  <data name="Wpf.ucsteplineinputdialog.SteplLineDistanceDesc" xml:space="preserve">
-    <value>Introduzca el Paso Tamaño.</value>
   </data>
   <data name="Wpf.ucstocksheetsavedialog.Cancel" xml:space="preserve">
     <value>Cancelar</value>

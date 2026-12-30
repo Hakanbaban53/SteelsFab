@@ -7,96 +7,105 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using Avalonia.Controls;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal class OffsetCadCommand : BaseCommand
+    internal class OffsetCadCommand : BaseCommand, IToolWithSettings
     {
-        private List<IDrawObject> HitList { get; set; }
+        private List<IDrawObject> shapes = [];
 
-        internal OffsetCadParameter CommandParam { get; }
+        private bool isContour;
 
-        private bool IsCloseShapeOffset { get; set; }
+        private CadToolSettings? settings;
 
-        public OffsetCadCommand()
+        private DrawingNumericTextBox? distance;
+
+        private CheckBox? keepOriginal;
+
+        private RadioButton? inside;
+
+        private Panel? side;
+
+        private TextBlock? sideHeading;
+
+        private Button? apply;
+
+        public CadToolSettings Settings => settings ??= CreateSettings();
+
+        private CadToolSettings CreateSettings()
         {
-            IsCloseShapeOffset = false;
-            HitList = [];
-            CommandParam = new OffsetCadParameter();
+            OffsetShapeCadParam saved = CurrentCanvas.ConfigurationSettings.OffsetInputCadParam;
+            CadToolSettings created = new(CadToolSettings.Text("Wpf.mainwindow.Offset"));
+            distance = created.AddNumber(created.AddGroup(), "toolDistance", CadToolSettings.Text("CadPanel.Distance"), saved.OffsetBy);
+            sideHeading = created.Add(CadSidePanel.Heading("CadPanel.Side"));
+            (side, _, inside) = created.AddChoice("toolSide", CadToolSettings.Text("CadPanel.Outside"), CadToolSettings.Text("CadPanel.Inside"));
+            keepOriginal = created.AddCheck("toolKeepOriginal", CadToolSettings.Text("CadPanel.KeepOriginal"), saved.KeepOriginalShape);
+            apply = created.AddApply(() =>
+            {
+                if (isContour)
+                {
+                    OffsetContours(_ => inside.IsChecked == true);
+                }
+            });
+            return created;
         }
 
-        public override async void Execute()
+        public override void Execute()
+        {
+            if (CanExecute())
+            {
+                UseShapes([.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image)]);
+            }
+        }
+
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             if (!CanExecute())
             {
                 return;
             }
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image)];
-            if (list.IsNullOrEmpty())
+
+            MousePoint = mousePoint;
+            if (shapes.Count == 0)
             {
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                return;
+                UseShapes([.. hitList.Where(shape => shape.ObjectType is not (CommonEnums.EShape.Dimension or CommonEnums.EShape.Image))]);
             }
-            int selectedCount = CurrentCanvas.DataModel.SelectedCount;
-            if (selectedCount > 1 || (selectedCount == 1 && (list.First().IsCloseShape || CurrentCanvas.DataModel.ActiveDrawingObjects.First() is SplineTool)))
+            else if (isContour)
             {
-                IsCloseShapeOffset = true;
-                HitList = list;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
-            }
-            else if (selectedCount == 1)
-            {
-                IsCloseShapeOffset = false;
-                HitList = list;
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                await OffsetSingleShape(UnitPoint.Empty).ConfigureAwait(true);
+                OffsetContours(shape => shape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(mousePoint));
             }
             else
             {
-                IsCloseShapeOffset = false;
-                CurrentCanvas.SetCommand(new NoneCommand());
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
+                OffsetOpenShape(mousePoint);
             }
         }
 
-        public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        /// <summary>Takes the shapes to offset, or waits for a pick when there are none.</summary>
+        private void UseShapes(List<IDrawObject> picked)
         {
-            if (CanExecute())
-            {
-                MousePoint = mousePoint;
-                if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-                {
-                    HitList = [.. hitList.Where(shape => shape.ObjectType is not
-                        (CommonEnums.EShape.Dimension or CommonEnums.EShape.Image))];
-                    if (HitList.Count == 0)
-                    {
-                        return;
-                    }
-                    IsCloseShapeOffset = HitList.Count > 1 || HitList[0].IsCloseShape || HitList[0] is SplineTool;
-                }
-                if (IsCloseShapeOffset)
-                {
-                    await OffsetShapes(MousePoint).ConfigureAwait(true);
-                }
-                else
-                {
-                    HitList = hitList;
-                    await OffsetSingleShape(MousePoint).ConfigureAwait(true);
-                }
-                ShowCommandStatus(CurrentCommandStatusExtended);
-            }
+            shapes = picked;
+            isContour = shapes.Count > 1 || (shapes.Count == 1 && (shapes[0].IsCloseShape || shapes[0] is SplineTool));
+            shapes.ForEach(shape => shape.IsSelected = true);
+            _ = Settings;
+            // An open line has no inside; its side is picked on the drawing.
+            side!.IsVisible = isContour || shapes.Count == 0;
+            side.IsEnabled = apply!.IsEnabled = isContour;
+            apply.IsVisible = sideHeading!.IsVisible = side.IsVisible;
+            ShowCommandStatus(shapes.Count == 0 ? CommandEnums.CommandStatusExtended.Step1 : CommandEnums.CommandStatusExtended.Step2);
+            CurrentCanvas.DoInvalidate();
         }
 
         public override void ShowCommandStatus()
         {
             ShowStepStatus("OFFSET",
-                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
-                (CommandEnums.CommandStatusExtended.Step1, HitList.Count == 0 ? "SELECT_SHAPE" : "INPUT_THE_OFFSET_VALUE"),
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_SHAPE"),
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_OFFSET_SIDE"));
+            Settings.Hint = shapes.Count == 0 ? CurrentCanvas.GetStatusBarMessage("SELECT_SHAPE")
+                : isContour ? CadToolSettings.Text("CadPanel.OffsetHint")
+                : CurrentCanvas.GetStatusBarMessage("SELECT_OFFSET_SIDE");
         }
 
         public override bool CanExecute()
@@ -104,23 +113,103 @@ namespace SteelsFab.CadCam.CAD.Commands
             return CurrentCanvas is not null and CadCanvas;
         }
 
-        private bool RunOffset(OffsetCadParameter offsetParam)
+        private void OffsetOpenShape(UnitPoint sidePoint)
         {
+            if (!Settings.TryRead(distance!, out double offsetBy))
+            {
+                return;
+            }
+
+            if (OffsetObject(shapes[0], offsetBy, sidePoint, CurrentCanvas) is not IDrawObject result)
+            {
+                Settings.ShowError(CommonFunction.GetUIMessage("Offset_Failure_Warning"));
+                return;
+            }
+
+            result.IsSelected = false;
+            Finish([result], offsetBy);
+        }
+
+        private void OffsetContours(Func<CAMShapeTool, bool> isInside)
+        {
+            if (!Settings.TryRead(distance!, out double offsetBy))
+            {
+                return;
+            }
+
+            List<CAMShapeTool> contours = Contours();
+            if (contours.Count == 0)
+            {
+                CurrentCanvas.DeselectShapes();
+                UseShapes([]);
+                Settings.ShowError(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"));
+                return;
+            }
+
+            bool inwards = contours.Exists(contour => isInside(contour));
             List<IDrawObject> results = [];
-            foreach (OffsetCadParameter.OffsetData offset in offsetParam.Data.OffsetDrawObjs)
+            foreach (CAMShapeTool contour in contours)
             {
-                if (OffsetObject(offset.DrawingObject, offset.OffsetBy, offset.OffsetSide, CurrentCanvas) is not IDrawObject shape)
+                if (OffsetCAD.OffsetShapeCopy(contour, offsetBy, inwards) is not { } result)
                 {
-                    return false;
+                    Settings.ShowError(CommonFunction.GetUIMessage("Offset_Failure_Warning"));
+                    return;
                 }
-                results.Add(shape);
+
+                results.AddRange(result.GetDrawingObjects());
             }
-            foreach (IDrawObject shape in results)
+
+            Finish(results, offsetBy);
+        }
+
+        /// <summary>The picked shapes as outlines with their holes; holes picked without their plate each stand alone.</summary>
+        private List<CAMShapeTool> Contours()
+        {
+            List<IDrawObject> parts = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(shapes, convertFullEllipses: false);
+            List<ContourNode> outlines = ContourHierarchy.BuildTree(CloseShapeTool.GetClosedShapes([.. parts])) ?? [];
+            if (outlines.Count == 1 && outlines[0].Children.All(hole => hole.Children.Count == 0))
             {
-                shape.IsSelected = false;
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, shape);
+                return CommonCanvas.CreateCAMShape(parts) is { } single ? [single] : [];
             }
-            return results.Count > 0;
+
+            List<CAMShapeTool> contours = [];
+            for (int index = 0; index < outlines.Count; index++)
+            {
+                ContourNode outline = outlines[index];
+                if (CommonCanvas.CreateCAMShape([.. outline.Shape.CloseShapeParam.DrawingObjects,
+                    .. outline.Children.SelectMany(hole => hole.Shape.CloseShapeParam.DrawingObjects)]) is not { } contour)
+                {
+                    return [];
+                }
+
+                contours.Add(contour);
+                // A plate lying in a hole is an outline again.
+                outlines.AddRange(outline.Children.SelectMany(hole => hole.Children));
+            }
+
+            return contours;
+        }
+
+        /// <summary>Adds the result in one undo step, keeps the settings for next time and ends the tool.</summary>
+        private void Finish(List<IDrawObject> results, double offsetBy)
+        {
+            OffsetShapeCadParam used = new() { OffsetBy = offsetBy, KeepOriginalShape = keepOriginal!.IsChecked == true };
+            CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, results);
+            if (!used.KeepOriginalShape)
+            {
+                CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.SelectedObjects);
+            }
+
+            CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            CurrentCanvas.ConfigurationSettings.OffsetInputCadParam = used;
+            Configuration.Save(CurrentCanvas.ConfigurationSettings);
+            Configuration.ReadAndUpdateLastJobConfig();
+            CurrentCanvas.UpdateConfiguration();
+            CurrentCanvas.DeselectShapes();
+            CurrentCanvas.SetCommand(new NoneCommand());
+            CurrentCanvas.SetStatusBarMessage(string.Empty);
+            CurrentCanvas.DoInvalidate();
         }
 
         private static IDrawObject? OffsetObject(IDrawObject drawObject, double offsetBy, UnitPoint unitPoint, ICanvas canvas)
@@ -343,165 +432,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
             }
             return false;
-        }
-
-        private async Task OffsetSingleShape(UnitPoint offsetSide)
-        {
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.Step1:
-                    {
-                        if (HitList.Count == 0)
-                        {
-                            break;
-                        }
-                        if (HitList.Count > 1)
-                        {
-                            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"),
-                                CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
-                            break;
-                        }
-                        IDrawObject? drawingObject = HitList.FirstOrDefault();
-                        if (drawingObject == null)
-                        {
-                            break;
-                        }
-                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(true);
-                        if (offsetShapeCadParam == null)
-                        {
-                            CurrentCanvas.SetCommand(new NoneCommand());
-                            ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                            break;
-                        }
-                        CommandParam.KeepOrigianlShape = offsetShapeCadParam.KeepOriginalShape;
-                        CommandParam.OffsetBy = offsetShapeCadParam.OffsetBy;
-                        OffsetCadParameter.OffsetData? existing = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(data => data.DrawingObject == drawingObject);
-                        if (existing == null)
-                        {
-                            CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData
-                            {
-                                DrawingObject = drawingObject,
-                                OffsetBy = offsetShapeCadParam.OffsetBy
-                            });
-                            drawingObject.IsSelected = true;
-                        }
-                        else
-                        {
-                            _ = CommandParam.Data.OffsetDrawObjs.Remove(existing);
-                            drawingObject.IsSelected = false;
-                        }
-                        ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        break;
-                    }
-                case CommandEnums.CommandStatusExtended.Step2:
-                    {
-                        OffsetCadParameter.OffsetData? offsetData = CommandParam.Data.OffsetDrawObjs.LastOrDefault();
-                        if (offsetData != null)
-                        {
-                            offsetData.OffsetSide = offsetSide;
-                        }
-                        CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        if (RunOffset(CommandParam) && !CommandParam.KeepOrigianlShape)
-                        {
-                            CurrentCanvas.DeleteSelectedObjets();
-                        }
-                        CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                        CurrentCanvas.DeselectShapes();
-                        CurrentCanvas.SetCommand(new NoneCommand());
-                        ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                        CurrentCanvas.DoInvalidate();
-                        break;
-                    }
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-        }
-
-        private async Task OffsetShapes(UnitPoint sidePoint)
-        {
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.Step1:
-                    {
-                        if (HitList.Count == 0)
-                        {
-                            break;
-                        }
-                        OffsetShapeCadParam? offsetShapeCadParam = await EditOffsetSettings().ConfigureAwait(true);
-                        if (offsetShapeCadParam == null)
-                        {
-                            CurrentCanvas.SetCommand(new NoneCommand());
-                            ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                            break;
-                        }
-                        CommandParam.KeepOrigianlShape = offsetShapeCadParam.KeepOriginalShape;
-                        CommandParam.OffsetBy = offsetShapeCadParam.OffsetBy;
-                        HitList.ForEach(drawObject =>
-                        {
-                            drawObject.IsSelected = true;
-                        });
-                        ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        break;
-                    }
-                case CommandEnums.CommandStatusExtended.Step2:
-                    {
-                        List<IDrawObject> contourShapes = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, convertFullEllipses: false);
-                        CAMShapeTool? camShape = CommonCanvas.CreateCAMShape(contourShapes);
-                        if (camShape == null)
-                        {
-                            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
-                                CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
-                            CurrentCanvas.SetCommand(new NoneCommand());
-                            ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                            break;
-                        }
-                        bool offsetInside = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(sidePoint);
-                        CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        OffsetShape offsetShape = new()
-                        {
-                            KeepOriginalShape = CommandParam.KeepOrigianlShape,
-                            OffsetBy = CommandParam.OffsetBy,
-                            OffsetInside = offsetInside
-                        };
-                        OffsetCAD.ProcessOffsetSharpCorner(CurrentCanvas, camShape, offsetShape);
-                        CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                        CurrentCanvas.DeselectShapes();
-                        CurrentCanvas.SetCommand(new NoneCommand());
-                        ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
-                        CurrentCanvas.DoInvalidate();
-                        break;
-                    }
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-        }
-
-        private async Task<OffsetShapeCadParam?> EditOffsetSettings()
-        {
-            OffsetShapeCadParam settings = CurrentCanvas.ConfigurationSettings.OffsetInputCadParam;
-            OffsetShapeCadParam offsetShapeCadParam = new() { OffsetBy = settings.OffsetBy, KeepOriginalShape = settings.KeepOriginalShape };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.OffsetCAD, offsetShapeCadParam).ConfigureAwait(true))
-            {
-                return null;
-            }
-
-            CurrentCanvas.ConfigurationSettings.OffsetInputCadParam = offsetShapeCadParam;
-            Configuration.Save(CurrentCanvas.ConfigurationSettings);
-            Configuration.ReadAndUpdateLastJobConfig();
-            CurrentCanvas.UpdateConfiguration();
-            return offsetShapeCadParam;
         }
     }
 }
