@@ -6497,7 +6497,7 @@ namespace SteelsFab.Desktop.Windows
             if (button.IsChecked != true || CurrentCommand?.CanCancelExecution != true
                 || CurrentCommand is NoneCommand or SelectCommand or ZoomCommand)
             {
-                return false;
+                return AskForSelection(button);
             }
 
             CancelCommand(this, null!);
@@ -6918,11 +6918,6 @@ namespace SteelsFab.Desktop.Windows
 
         private void FocusDrawingInput()
         {
-            if (Application.Current?.ApplicationLifetime is IActivityApplicationLifetime)
-            {
-                return;
-            }
-
             if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && ucDrawingInputControlBase?.IsVisible == true)
             {
                 ucDrawingInputControlBase.FocusInput();

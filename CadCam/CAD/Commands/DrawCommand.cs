@@ -1019,7 +1019,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
                         if (key == Key.Enter && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
                         {
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+                            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         }
                         if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {

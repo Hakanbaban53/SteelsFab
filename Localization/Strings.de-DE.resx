@@ -3018,13 +3018,13 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Ellipse</value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Geben Sie den Mittelpunkt ein oder wählen Sie mit der Maus aus</value>
+    <value>Mittelpunkt wählen oder eingeben</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>Geben Sie die Durchmesser- oder Radiuswerte ein</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Geben Sie den Endwinkel ein oder wählen Sie mit der Maus</value>
+    <value>Endwinkel wählen oder eingeben</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>Geben Sie die Breiten- und Höhenwerte ein</value>
@@ -3045,10 +3045,10 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Geben Sie die Seitenmenge ein</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Geben Sie den Startwinkel ein oder wählen Sie mit der Maus</value>
+    <value>Startwinkel wählen oder eingeben</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Geben Sie den Startpunkt ein oder wählen Sie mit der Maus aus</value>
+    <value>Startpunkt wählen oder eingeben</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>Erweitern</value>
@@ -8053,9 +8053,9 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
     <value>{0} Elemente ausgeschlossen · Splines in {1} Elementen umgewandelt</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>Messen</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Ersten Punkt wählen. Fang ist verfügbar. Escape beendet.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Zweiten Punkt wählen, um das Ergebnis zu behalten. Escape beendet.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Neuen ersten Punkt zum erneuten Messen wählen. Escape beendet.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Ersten Punkt wählen</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Zweiten Punkt wählen</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Zum erneuten Messen neuen ersten Punkt wählen</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>Abstand: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Winkel: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>Lochkreis</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>Kreisdurchmesser (mm)</value></data>
@@ -8064,7 +8064,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="CadBolt.Angle" xml:space="preserve"><value>Startwinkel (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>Mittelpunkt X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>Mittelpunkt Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>Mittelpunkt anklicken oder Koordinaten eingeben. Winkel gegen den Uhrzeigersinn ab +X. Anwenden erstellt Löcher; Escape bricht ab.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Mittelpunkt wählen oder eingeben. Winkel gegen den Uhrzeigersinn ab +X.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>Endliche Werte, positive Durchmesser und 1–1000 ganze Löcher eingeben. Lochdurchmesser darf Kreisdurchmesser nicht überschreiten; Nachbarlöcher dürfen sich nicht überlappen.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>Lochmitte bis Rand</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>Lochabstände (Mittelpunkte)</value></data>
@@ -8079,9 +8079,15 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
     <value>Mehrere auswählen</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>Formen antippen oder einen Rahmen darum ziehen.</value>
+    <value>Antippen oder Rahmen ziehen</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>Weitere Aktionen</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>Kanten antippen, bis zu denen verlängert wird</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>Ecken der Restlinie antippen</value>
   </data>
 </root>

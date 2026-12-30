@@ -27,11 +27,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             DataContext = this;
             if (CommandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
-                _ = txtYRadius.Focus();
+                FocusField(txtYRadius);
             }
             else if (CommandStatus == CommandEnums.CommandStatusExtended.Step3)
             {
-                _ = txtXRadius.Focus();
+                FocusField(txtXRadius);
             }
         }
 

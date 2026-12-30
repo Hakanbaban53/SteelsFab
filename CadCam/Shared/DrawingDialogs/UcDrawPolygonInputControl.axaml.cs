@@ -16,6 +16,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         public UcDrawPolygonInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
+            if (ScreenKeyboard.OpensOnFocus)
+            {
+                // The task card has a button for it.
+                _ = ((Panel)txtConfirmHint.Parent!).Children.Remove(txtConfirmHint);
+            }
             SetLanguangeDictionary();
             InitializeDrawingInputControl(commandStatus);
             DataContext = this;
@@ -23,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            _ = txtSides.Focus();
+            FocusField(txtSides);
         }
 
         private void TxtCenterPointXLostFocus(object sender, RoutedEventArgs e)
@@ -104,9 +109,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.Step1:
                     {
                         Control? focusedElement = GetFocusedElement();
-                        if (focusedElement != null && focusedElement.Equals(txtSides) && IsValidSides(txtSides.Text.ConvertToInt32Safe()))
+                        bool typing = txtSides.Equals(focusedElement);
+                        if ((typing || ScreenKeyboard.OpensOnFocus) && IsValidSides(txtSides.Text.ConvertToInt32Safe()))
                         {
-                            MoveFocus(txtSides, txtCenterPointX, showNext: true);
+                            if (typing)
+                            {
+                                MoveFocus(txtSides, txtCenterPointX, showNext: true);
+                            }
+                            else
+                            {
+                                OnSidesLostFocus(txtSides);
+                            }
+
                             if (Sides.Status == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 UpdateControl(CommandEnums.CommandStatusExtended.Step2);

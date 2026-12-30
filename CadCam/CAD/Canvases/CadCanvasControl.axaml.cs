@@ -133,11 +133,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>Typing goes to the values of the tool, also after a click on the drawing. A phone opens its keyboard only on a tap.</summary>
         private void FocusTool()
         {
-            if (Avalonia.Application.Current?.ApplicationLifetime is not Avalonia.Controls.ApplicationLifetimes.IActivityApplicationLifetime)
-            {
-                tool?.FocusFirstValue();
-                DrawingInputControl?.FocusInput();
-            }
+            tool?.FocusFirstValue();
+            DrawingInputControl?.FocusInput();
         }
 
         private void AfterClick()
@@ -298,6 +295,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             InitializeComponent();
             AttachDrawingSurface(host, cadDxBusyIndicator);
             CanvasD2D.TouchPlacesOnRelease = () => CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand;
+            CanvasD2D.CoveredTop = () => DrawingInputControl is { IsVisible: true } ? drawingInputHost.Bounds.Bottom : 0;
             AttachCursorOverlay(cursorImage, cursorToolTip);
             Loaded -= CadCanvasControl_Loaded;
             Loaded += CadCanvasControl_Loaded;

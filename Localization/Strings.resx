@@ -4180,13 +4180,13 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Ellipse</value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Enter the center point or select with mouse</value>
+    <value>Pick the center point or type it</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>Enter the diameter or radius values</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Enter the end angle or select with mouse</value>
+    <value>Pick the end angle or type it</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>Enter the width and height values</value>
@@ -4207,10 +4207,10 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Enter the sides quantity</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Enter the start angle or select with mouse</value>
+    <value>Pick the start angle or type it</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Enter the start point or select with mouse</value>
+    <value>Pick the start point or type it</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>Extend</value>
@@ -9257,9 +9257,9 @@ Apply the repair shown in the drawing?</value>
     <value>Excluded items {0} · Items with converted splines {1}</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>Measure</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Pick the first point. Snapping is available. Escape exits.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Pick the second point to keep the result. Escape exits.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Pick a new first point to measure again. Escape exits.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Pick the first point</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Pick the second point</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Pick a new first point to measure again</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>Distance: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Angle: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>Bolt circle</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>Circle diameter (mm)</value></data>
@@ -9268,7 +9268,7 @@ Apply the repair shown in the drawing?</value>
   <data name="CadBolt.Angle" xml:space="preserve"><value>Start angle (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>Center X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>Center Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>Click to set the center, or type its coordinates. Angles run counterclockwise from +X. Apply creates holes; Escape cancels.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Pick the center or type it. Angles run counterclockwise from +X.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>Enter finite values, positive diameters and 1–1000 whole holes. Hole diameter must not exceed circle diameter or overlap neighboring holes.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>Center to plate edge</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>Between holes (centers)</value></data>
@@ -9283,9 +9283,15 @@ Apply the repair shown in the drawing?</value>
     <value>Select several</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>Tap shapes, or drag a box around them.</value>
+    <value>Tap, or drag a box</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>More actions</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>Tap the edges to extend to</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>Tap the corners of the remnant line</value>
   </data>
 </root>

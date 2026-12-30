@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            _ = txtDiameter.Focus();
+            FocusField(txtDiameter);
         }
 
         private void TxtCenterPointXLostFocus(object sender, RoutedEventArgs e)

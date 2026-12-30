@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 : CommandStatus == CommandEnums.CommandStatusExtended.Step3 ? txtStartAngle
                 : CommandStatus == CommandEnums.CommandStatusExtended.Step4 ? txtEndAngle
                 : txtCenterPointX;
-            _ = field.Focus();
+            FocusField(field);
         }
 
         private void TxtCenterPointXLostFocus(object sender, RoutedEventArgs e)

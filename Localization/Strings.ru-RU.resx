@@ -3028,13 +3028,13 @@
 </value>
   </data>
   <data name="StatusBar.ENTER_THE_CENTER_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Введите центральную точку или выберите с помощью мыши</value>
+    <value>Укажите центральную точку или введите её</value>
   </data>
   <data name="StatusBar.ENTER_THE_DIAMETER_OR_RADIUS_VALUES" xml:space="preserve">
     <value>Введите значения диаметра или радиуса</value>
   </data>
   <data name="StatusBar.ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Введите конечный угол или выберите с помощью мыши</value>
+    <value>Укажите конечный угол или введите его</value>
   </data>
   <data name="StatusBar.ENTER_THE_LENGHT_AND_WIDTH_VALUES" xml:space="preserve">
     <value>Введите значения ширины и высоты</value>
@@ -3055,10 +3055,10 @@
     <value>Введите количество сторон</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_ANGLE_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Введите начальный угол или выберите с помощью мыши</value>
+    <value>Укажите начальный угол или введите его</value>
   </data>
   <data name="StatusBar.ENTER_THE_START_POINT_OR_SELECT_WITH_MOUSE" xml:space="preserve">
-    <value>Введите начальную точку или выберите с помощью мыши</value>
+    <value>Укажите начальную точку или введите её</value>
   </data>
   <data name="StatusBar.EXTEND" xml:space="preserve">
     <value>Удлинить
@@ -8106,9 +8106,9 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Исключено элементов {0} · Преобразованы сплайны в {1} элементах</value>
   </data>
   <data name="CadMeasure.Title" xml:space="preserve"><value>Измерить</value></data>
-  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Выберите первую точку. Привязка доступна. Escape — выход.</value></data>
-  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Выберите вторую точку для сохранения результата. Escape — выход.</value></data>
-  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Выберите новую первую точку для повторного измерения. Escape — выход.</value></data>
+  <data name="CadMeasure.FirstHint" xml:space="preserve"><value>Выберите первую точку</value></data>
+  <data name="CadMeasure.SecondHint" xml:space="preserve"><value>Выберите вторую точку</value></data>
+  <data name="CadMeasure.RepeatHint" xml:space="preserve"><value>Выберите новую первую точку для повторного измерения</value></data>
   <data name="CadMeasure.Result" xml:space="preserve"><value>Расстояние: {0:0.###} mm&#10;ΔX: {1:0.###} mm&#10;ΔY: {2:0.###} mm&#10;Угол: {3:0.###}°</value></data>
   <data name="CadBolt.Title" xml:space="preserve"><value>Круг отверстий</value></data>
   <data name="CadBolt.Pitch" xml:space="preserve"><value>Диаметр окружности (mm)</value></data>
@@ -8117,7 +8117,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="CadBolt.Angle" xml:space="preserve"><value>Начальный угол (°)</value></data>
   <data name="CadBolt.CenterX" xml:space="preserve"><value>Центр X (mm)</value></data>
   <data name="CadBolt.CenterY" xml:space="preserve"><value>Центр Y (mm)</value></data>
-  <data name="CadBolt.Hint" xml:space="preserve"><value>Укажите центр щелчком или введите координаты. Углы против часовой стрелки от +X. Применить создаёт отверстия; Escape отменяет.</value></data>
+  <data name="CadBolt.Hint" xml:space="preserve"><value>Укажите центр или введите его. Углы против часовой стрелки от +X.</value></data>
   <data name="CadBolt.Invalid" xml:space="preserve"><value>Введите конечные значения, положительные диаметры и целое число отверстий от 1 до 1000. Диаметр отверстия не должен превышать диаметр окружности; соседние отверстия не должны перекрываться.</value></data>
   <data name="CadRelation.Edges" xml:space="preserve"><value>От центра до края</value></data>
   <data name="CadRelation.Between" xml:space="preserve"><value>Между отверстиями (центры)</value></data>
@@ -8132,9 +8132,15 @@ in → {2:G6} × {3:G6} {4}</value>
     <value>Выбрать несколько</value>
   </data>
   <data name="TouchSelect.Hint" xml:space="preserve">
-    <value>Нажимайте на фигуры или обведите их рамкой.</value>
+    <value>Нажмите или обведите рамкой</value>
   </data>
   <data name="TouchSelect.More" xml:space="preserve">
     <value>Другие действия</value>
+  </data>
+  <data name="TouchSelect.ExtendTo" xml:space="preserve">
+    <value>Нажмите на кромки, до которых удлинить</value>
+  </data>
+  <data name="TouchSelect.RemnantPath" xml:space="preserve">
+    <value>Нажимайте на углы линии остатка</value>
   </data>
 </root>

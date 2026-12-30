@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            _ = txtStartPointX.Focus();
+            FocusField(txtStartPointX);
         }
 
         private void OnStartPointXLostFocus(object sender, RoutedEventArgs e)

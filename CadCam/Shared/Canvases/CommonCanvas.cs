@@ -2422,7 +2422,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     {
                         // The value panel already shows the point and the size of the shape being drawn.
                         bool panelShowsSize = drawingCanvas is CadCanvasControl { InputFollowsPointer: true } ||
-                            (NewDrawingObject != null && drawingCanvas is CadCanvasControl { DrawingInputControl.IsVisible: true });
+                            ((NewDrawingObject != null || drawingCanvas.CanvasD2D.IsAimingByTouch) && drawingCanvas is CadCanvasControl { DrawingInputControl.IsVisible: true });
                         string? previewDetails = cadCanvas.GetDrawingPreviewDetails();
                         if (panelShowsSize)
                         {

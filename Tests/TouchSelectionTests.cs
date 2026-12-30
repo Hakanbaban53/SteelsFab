@@ -127,6 +127,21 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public Task AShapeTakenOutNoLongerLooksSelected()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                finger.Hold(Edge(0));
+                finger.Tap(Edge(1));
+                finger.Press(Edge(1));
+                finger.Move(Edge(1));
+                finger.Release(Edge(1));
+                Assert.Equal(1, canvas.DataModel.SelectedCount);
+                Assert.Empty(canvas.DataModel.MouseHoverObjects);
+            });
+        }
+
+        [Fact]
         public Task HoldingAnEmptyPlaceStillOpensTheMenu()
         {
             return OnCanvas(cam: false, (canvas, surface, finger) =>
@@ -147,7 +162,7 @@ namespace SteelsFab.Tests
                 CanvasTouchTools tools = new();
                 Window window = new() { Content = tools, Width = 340, Height = 300 };
                 window.Show();
-                tools.ShowMultiSelect(selecting: true, available: true);
+                tools.ShowMultiSelect(selecting: true, available: true, unselected: 3);
                 window.UpdateLayout();
                 Assert.True(tools.TaskCard.IsVisible);
                 Assert.False(string.IsNullOrEmpty(tools.TaskText.Text));
@@ -160,8 +175,8 @@ namespace SteelsFab.Tests
                 Assert.True(tools.CancelButton.TranslatePoint(new Point(tools.CancelButton.Bounds.Width, 0), window)!.Value.X <= 340);
                 Assert.True(tools.TaskText.Bounds.Width > 0);
 
-                tools.ShowMultiSelect(selecting: false, available: false);
-                Assert.False(tools.MultiToggle.IsVisible);
+                tools.ShowMultiSelect(selecting: false, available: false, unselected: 3);
+                Assert.False(tools.MultiButton.IsVisible);
                 window.Close();
             });
         }
@@ -227,7 +242,7 @@ namespace SteelsFab.Tests
             return [.. corners.Select((start, index) => LineTool.GetLine(new LineParameter(start, corners[(index + 1) % 4])))];
         }
 
-        private sealed class Finger(DrawingCanvasControl control, Window window) : IDisposable
+        internal sealed class Finger(DrawingCanvasControl control, Window window) : IDisposable
         {
             private readonly Pointer pointer = new(Pointer.GetNextFreeId(), PointerType.Touch, true);
             private readonly DrawingCanvasSurface surface = control.CanvasD2D;

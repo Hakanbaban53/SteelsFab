@@ -292,7 +292,11 @@ namespace SteelsFab.Desktop.Windows
             layer.Loaded += (_, _) =>
             {
                 _ = layer.Focus();
-                focus?.Invoke();
+                // The text of a dialog is read before anything is typed in it.
+                if (!ScreenKeyboard.OpensOnFocus)
+                {
+                    focus?.Invoke();
+                }
             };
             layer.KeyDown += (_, args) =>
             {
@@ -391,7 +395,7 @@ namespace SteelsFab.Desktop.Windows
                 {
                     previousDismiss?.Invoke();
                 }
-                else if (previousFocus?.Focus() != true)
+                else if ((ScreenKeyboard.OpensOnFocus && previousFocus is TextBox) || previousFocus?.Focus() != true)
                 {
                     _ = previousView.Focus();
                 }

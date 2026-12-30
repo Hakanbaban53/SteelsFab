@@ -16,7 +16,6 @@ using Avalonia.Threading;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
-using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 
 namespace SteelsFab.Desktop.Windows
@@ -190,8 +189,11 @@ namespace SteelsFab.Desktop.Windows
             drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null!);
             drawingStatusBar.CommandsChanged += () =>
             {
-                camOverlay?.TouchTools.ShowCommands(drawingStatusBar.RepeatLabel, drawingStatusBar.CanCancel,
-                    CamStepHint(drawingStatusBar.OperationStatus));
+                if (camOverlay != null)
+                {
+                    ShowTouchCommands(camOverlay.TouchTools, camCanvas);
+                }
+
                 RefreshCadTouchTools();
             };
             drawingStatusBar.SnapToggleRequested += (_, _) => ToggleSnapPoints(this, null!);
@@ -200,12 +202,6 @@ namespace SteelsFab.Desktop.Windows
             drawingStatusBar.ConnectZoomButtons(
                 () => StatusZoomWindow_Click(this, null!), () => StatusFitToWindow_Click(this, null!),
                 () => ZoomWindowZoomOutButton_Click(this, null!), () => ZoomWindowZoomInButton_Click(this, null!));
-        }
-
-        // A move readied by the selection has no step to tell: the actions for the selection say more.
-        private string? CamStepHint(string? status)
-        {
-            return camCanvas.CurrentCommand is MoveCommand { IsOnlyReadied: true } ? null : status;
         }
 
         private void ToggleOrthogonalMode()
@@ -320,9 +316,7 @@ namespace SteelsFab.Desktop.Windows
             if (camOverlay != null)
             {
                 camOverlay.SetLayout(side);
-                camWorkspacePanel.Chips.Content = null;
-                Avalonia.Controls.Control chips = camOverlay.DetachChips(!side);
-                camWorkspacePanel.Chips.Content = side ? null : chips;
+                camOverlay.PlaceChips(side ? null : camWorkspacePanel.Chips);
             }
 
             ShowPanelCommandsOnce();
@@ -335,7 +329,7 @@ namespace SteelsFab.Desktop.Windows
         /// </summary>
         private void ShowPanelCommandsOnce()
         {
-            sideTools.btnAddPart.IsVisible = !drawingSurface.IsSidePanelOpen;
+            sideTools.ShowAddPart(!drawingSurface.IsSidePanelOpen);
             sideTools.ShowExport(commandLayout == CommandLayout.Desktop && !drawingSurface.IsSidePanelOpen);
         }
 

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            _ = txtReferencePointX.Focus();
+            FocusField(txtReferencePointX);
         }
 
         private void TxtReferencePointXLostFocus(object sender, RoutedEventArgs e)

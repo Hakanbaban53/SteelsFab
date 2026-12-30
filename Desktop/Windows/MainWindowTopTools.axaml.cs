@@ -129,7 +129,8 @@ namespace SteelsFab.Desktop.Windows
         internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
         {
             TopToolsSurface.Width = Math.Min(760, Math.Max(1, width - 12));
-            TopToolsScroll.MaxHeight = Math.Max(80, Math.Min(310, height - 120));
+            // A phone is tall enough to show the whole list; a cut-off row looks like the end.
+            TopToolsScroll.MaxHeight = Math.Max(80, Math.Min(isPhone ? 480 : 310, height - 120));
             double menuWidth = Math.Max(1, width - 20);
             const double cutDetailsMenuWidth = 320;
             BevelCommands.MaxWidth = Math.Max(1, Math.Min(menuWidth, cutDetailsMenuWidth) - 16);
@@ -159,6 +160,8 @@ namespace SteelsFab.Desktop.Windows
             cadRow = fitsRow;
             PlaceCadTools();
             UpdateStrips();
+            // Touch screens have the tool path in the bar at the bottom or in the strip, always one tap away.
+            btnAutoToolPah.IsVisible = desktop;
             TopFullTools.Classes.Set("touch-tools", !desktop);
             foreach (CommandToolButton button in commands)
             {
