@@ -20,26 +20,24 @@
     <StyleInclude Source="MainWindowCommandStyles.axaml" />
     <Style Selector="ToggleButton.rail-collapse">
       <Setter Property="Background" Value="Transparent" />
-      <Setter Property="HorizontalAlignment" Value="Stretch" />
-      <Setter Property="Height" Value="31" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="28" />
       <Setter Property="ToolTip.Tip" Value="{DynamicResource LeftToolsCollapse}" />
       <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsCollapse}" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Border Name="collapseSurface" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1"
-                  CornerRadius="5" Padding="6,0">
-            <Grid Name="collapseLayout" ColumnDefinitions="Auto,*,Auto" IsHitTestVisible="False">
-              <icons:AvaloniaCommandIcon IconName="app-logo" Width="20" Height="20" FlowDirection="LeftToRight"
-                                         Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" />
-              <TextBlock Name="collapseCaption" Grid.Column="1" Margin="6,0" Text="{DynamicResource LeftToolsCaption}" FontSize="12" FontWeight="SemiBold"
-                         VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}" />
-              <Path Name="collapseChevron" Grid.Column="2" Width="7" Height="10" Stretch="Uniform" Margin="4,0,0,0"
-                    VerticalAlignment="Center" Data="M5,0 L0,5 L5,10" Stroke="{DynamicResource ThemeText}"
-                    StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round" />
-            </Grid>
+          <Border Name="collapseSurface" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5">
+            <icons:AvaloniaCommandIcon IconName="sidebar" Width="20" Height="20" IsHitTestVisible="False"
+                                       Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
         </ControlTemplate>
       </Setter>
+    </Style>
+    <Style Selector="ToggleButton.rail-collapse.tall">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="40" />
     </Style>
     <Style Selector="ToggleButton.rail-collapse:pointerover /template/ Border#collapseSurface">
       <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
@@ -48,28 +46,42 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
     </Style>
     <Style Selector="ToggleButton.rail-collapse:checked">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Width" Value="NaN" />
       <Setter Property="ToolTip.Tip" Value="{DynamicResource LeftToolsExpand}" />
       <Setter Property="AutomationProperties.Name" Value="{DynamicResource LeftToolsExpand}" />
     </Style>
-    <Style Selector="ToggleButton.rail-collapse:checked /template/ TextBlock#collapseCaption">
-      <Setter Property="IsVisible" Value="False" />
+    <!-- The menu button shares the first heading's line. With the labels hidden it gets a line of its own. -->
+    <Style Selector="Border.tool-group.led">
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Padding" Value="0" />
     </Style>
-    <Style Selector="ToggleButton.rail-collapse:checked /template/ Grid#collapseLayout">
-      <Setter Property="HorizontalAlignment" Value="Center" />
+    <Style Selector="Border.tool-group.led TextBlock.tool-heading">
+      <Setter Property="Margin" Value="8,6,36,7" />
     </Style>
-    <Style Selector="ToggleButton.rail-collapse:checked /template/ Path#collapseChevron">
-      <Setter Property="Data" Value="M0,0 L5,5 L0,10" />
+    <Style Selector="Border.tool-group.led.tall TextBlock.tool-heading">
+      <Setter Property="Margin" Value="8,12,48,13" />
+    </Style>
+    <Style Selector="Border.tool-group.led.compact">
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Margin" Value="0,32,0,0" />
+      <Setter Property="Padding" Value="0,5,0,0" />
+    </Style>
+    <Style Selector="Border.tool-group.led.tall.compact">
+      <Setter Property="Margin" Value="0,44,0,0" />
     </Style>
   </UserControl.Styles>
   <Grid>
     <ContentControl Name="LeftRailContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
       <Border Name="gridButtonGalleryContainer" Background="{DynamicResource ThemeRaised}" Width="156">
         <DockPanel Margin="5,4,4,4">
-          <ToggleButton Name="LeftToolsCompact" Classes="rail-collapse" DockPanel.Dock="Top" />
                   <TextBlock Name="SelectionHint" DockPanel.Dock="Top" Classes="tool-heading" IsVisible="False" TextWrapping="Wrap" />
           <ScrollViewer Name="LeftToolScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
               <StackPanel>
-              <Border Classes="tool-group">
+              <Panel>
+              <ToggleButton Name="LeftToolsCompact" Classes="rail-collapse" ZIndex="1" />
+              <Border Name="FirstToolGroup" Classes="tool-group" Classes.compact="{Binding #LeftToolsCompact.IsChecked}">
                 <local:ToolGroupPanel>
                   <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsFile}" />
                   <local:CommandToolButton Classes="side-command" Name="qabtnNew" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" IsMomentary="True" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource New}" Header="{DynamicResource LPB_New}" IconName="new"  />
@@ -97,6 +109,7 @@
                   </UniformGrid>
                 </local:ToolGroupPanel>
               </Border>
+              </Panel>
               <Border Classes="tool-group">
                 <local:ToolGroupPanel>
                   <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsEdit}" />

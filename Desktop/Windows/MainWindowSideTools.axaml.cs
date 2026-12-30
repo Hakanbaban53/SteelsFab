@@ -207,6 +207,9 @@ namespace SteelsFab.Desktop.Windows
             try
             {
                 LeftToolsCompact.IsVisible = !phone;
+                LeftToolsCompact.Classes.Set("tall", !desktop);
+                FirstToolGroup.Classes.Set("led", !phone);
+                FirstToolGroup.Classes.Set("tall", !desktop);
                 // Tooltips do not help fingers, so a wide Android screen starts with the labels showing.
                 bool roomForLabels = width >= 900 && Application.Current?.ApplicationLifetime is IActivityApplicationLifetime;
                 LeftToolsCompact.IsChecked = !phone && (desktop ? desktopCompact : tabletCompact ?? !roomForLabels);
