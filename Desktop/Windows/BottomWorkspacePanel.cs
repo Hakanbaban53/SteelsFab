@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System;
 using System.Globalization;
-using SteelsFab.Localization;
+using SteelsFab.CadCam;
 using Avalonia.Interactivity;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
@@ -147,26 +147,12 @@ namespace SteelsFab.Desktop.Windows
         private void RefreshCamWorkspaceResources()
         {
             DialogHelper.ApplyThemeResources(camWorkspacePanel!);
-            foreach (string key in new[] {
-                "Parts", "Sheets", "Simulation", "AddPart", "CamSortParts", "CamSortShort", "AddSheet", "CamSheetActions",
+            CopyTexts(camWorkspacePanel!, "Parts", "Sheets", "Simulation", "AddPart", "CamSortParts", "CamSortShort", "AddSheet", "CamSheetActions",
                 "CamDeleteSelectedSheet", "SortByName", "SortBySize", "SortByQuantity", "SortByRemainingQuantity",
-                "Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
-            })
-            {
-                if (TryFindText(key) is string label)
-                {
-                    camWorkspacePanel!.Resources[key] = label;
-                }
-            }
-            foreach (string key in new[] { "Cam.Utilization", "Cam.Piercings", "Cam.CutLength" })
-            {
-                camWorkspacePanel!.Resources[key] = LocalizedText.GetRequired(key);
-            }
+                "Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies",
+                "PartSpacing", "CamPartSpacingInvalid");
+            camWorkspacePanel!.SetTexts("Cam.Utilization", "Cam.Piercings", "Cam.CutLength");
             camWorkspacePanel!.Resources["CamPanelUnit"] = CamPanelUnit;
-            foreach (string key in new[] { "PartSpacing", "CamPartSpacingInvalid" })
-            {
-                camWorkspacePanel!.Resources[key] = TryFindText(key);
-            }
             camWorkspacePanel!.Export.Refresh();
             RefreshCamSheetActionCaptions();
             RefreshCamOverlayResources();
@@ -227,13 +213,7 @@ namespace SteelsFab.Desktop.Windows
         {
             DialogHelper.ApplyLocalizedResources(drawingStatusBar!, "ucoptiondialog");
             DialogHelper.ApplyThemeResources(drawingStatusBar!);
-            foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
-            {
-                if (TryFindText(key) is string label)
-                {
-                    drawingStatusBar!.Resources[key] = label;
-                }
-            }
+            CopyTexts(drawingStatusBar!, "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn");
         }
 
         private void UpdateStatusMessage(string text)

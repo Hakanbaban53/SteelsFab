@@ -15,18 +15,64 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     internal partial class UcOptionDialog
     {
         private readonly List<Action> translateWorkspaceLabels = [];
+        private readonly Dictionary<TabItem, Action> pageLayouts = [];
         private TextBlock? numberingPreview;
 
         private void BuildWorkspacePages()
         {
             translateWorkspaceLabels.Add(UpdateWorkspacePageTitles);
             UpdateWorkspacePageTitles();
-            BuildWorkspaceExcel();
-            BuildWorkspaceLeads();
-            BuildWorkspaceBevel();
-            BuildWorkspaceSimulation();
-            BuildWorkspaceTolerances();
-            BuildWorkspaceFilenames();
+            LayOutWhenOpened(tabExcelSettings, BuildWorkspaceExcel);
+            LayOutWhenOpened(tabLeadInLeadOut, BuildWorkspaceLeads);
+            LayOutWhenOpened(tabBevelCut, BuildWorkspaceBevel);
+            LayOutWhenOpened(tabSheetPositionType, BuildWorkspaceSimulation);
+            LayOutWhenOpened(tabTolerances, BuildWorkspaceTolerances);
+            LayOutWhenOpened(tabFileManagement, BuildWorkspaceFilenames);
+        }
+
+        /// <summary>
+        /// Keeps every page out of the window until its tab is chosen. Its fields keep working, but only the page
+        /// on screen is styled, which is most of the time it takes to open the settings.
+        /// </summary>
+        private void DetachHiddenPages()
+        {
+            foreach (TabItem tab in tabControl.Items.OfType<TabItem>())
+            {
+                UserControl page = (UserControl)tab.Content!;
+                page.DataContext = this;
+                tab.PropertyChanged += (_, e) =>
+                {
+                    if (e.Property == TabItem.IsSelectedProperty && tab.IsSelected)
+                    {
+                        if (pageLayouts.Remove(tab, out Action? layOut))
+                        {
+                            page.Content = null;
+                            layOut();
+                        }
+
+                        tab.Content = page;
+                    }
+                };
+                if (!tab.IsSelected)
+                {
+                    tab.Content = null;
+                }
+            }
+        }
+
+        /// <summary>Arranges a page before it is first shown; the settings themselves work without it.</summary>
+        private void LayOutWhenOpened(TabItem tab, Action layOut)
+        {
+            if (tab.IsSelected)
+            {
+                // Off screen the fields move without every one of them restyling the page.
+                ((UserControl)tab.Content!).Content = null;
+                layOut();
+            }
+            else
+            {
+                pageLayouts[tab] = layOut;
+            }
         }
 
         private void UpdateWorkspacePageTitles()
@@ -183,7 +229,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             bool numbered = options.IsAddNumberCounterForFileName;
             ChkExcludeFirstfileFromCounting.IsEnabled = TxtFileCounter.IsEnabled = TxtSymbolBetweenFileNameAndNumber.IsEnabled = numbered;
             string? stem = SettingsText("Settings.Part");
-            (numberingPreview ?? throw new UnreachableException("numberingPreview has no value.")).Text = numbered
+            if (numberingPreview == null)
+            {
+                return;
+            }
+
+            numberingPreview.Text = numbered
                 ? string.Join(Environment.NewLine, Enumerable.Range(0, 3).Select(index =>
                     GenerateFileBaseCommand.FormatExportStem(options, stem, index, multipleSheets: true) + ".mpg"))
                 : stem + ".mpg";

@@ -263,7 +263,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         internal static RemnantPreview? BuildRemnantPreview(CamCanvas camCanvas)
         {
-            if (camCanvas.DataModel.ActiveDrawingObjects.Count == 0)
+            if (camCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 return null;
             }

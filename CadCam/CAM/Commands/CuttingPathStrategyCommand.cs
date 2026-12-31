@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override bool CanExecute()
         {
-            return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
+            return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjectCount > 0;
         }
 
         private void ApplyAndRedraw()

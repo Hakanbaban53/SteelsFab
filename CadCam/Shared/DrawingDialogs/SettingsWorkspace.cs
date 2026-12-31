@@ -106,9 +106,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 cuttingPreferenceSession = preferenceSession;
             }
-            BuildWorkspaceAppearance();
+            Av.StackPanel appearance = BuildWorkspaceAppearance();
             BuildWorkspacePages();
             ConnectDisplaySettings();
+            SetWorkspacePage(displaySettings, appearance);
             ConnectReportSettings();
             ConnectSnapSettings();
             ConnectCuttingSettings();

@@ -921,7 +921,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            for (int i = 0; i < wPFCamCanvas.DataModel.ActiveDrawingObjects.Count; i++)
+            for (int i = 0; i < wPFCamCanvas.DataModel.ActiveDrawingObjectCount; i++)
             {
                 if (wPFCamCanvas.DataModel.DrawingObjects[i] is not CAMShapeTool cAMShapeTool)
                 {

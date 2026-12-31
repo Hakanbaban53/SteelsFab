@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
@@ -17,7 +18,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             InitializeComponent();
             strategies = [rbtnStrategy1, rbtnStrategy2, rbtnStrategy3, rbtnStrategy4, rbtnStrategy5];
             directions = [rbXPlusYPlus, rbXPlusYMinus, rbXMinusYPlus, rbXMinusYMinus];
-            Loaded += (_, _) => RefreshPreview();
+            // Loaded is not raised for a page that enters the window while another Loaded handler runs.
+            AttachedToVisualTree += (_, _) => RefreshPreview();
             ActualThemeVariantChanged += (_, _) => RefreshPreview();
         }
 
@@ -38,6 +40,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void RefreshPreview()
         {
+            // Entering the window draws it, so the choices set before that need no picture of their own.
+            if (!this.IsAttachedToVisualTree())
+            {
+                return;
+            }
+
             CuttingStrategyPreview.Update(imgPreview, inner, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
         }
     }

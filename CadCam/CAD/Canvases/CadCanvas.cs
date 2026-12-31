@@ -28,10 +28,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>Lines a box up with the other shapes, leaving out the selected ones when they are the ones moving.</summary>
         internal GuideResult AlignToShapes(RectangleF moving, bool skipSelected)
         {
-            RectangleF[] others = [.. DataModel.ActiveLayer.Objects
+            // Runs on every pointer move, so the list is made once at its full size.
+            List<RectangleF> others = new(DataModel.ActiveDrawingObjectCount);
+            others.AddRange(DataModel.ActiveLayer.Objects
                 .Where(shape => shape.CanEditInCad && shape is not (CompositeDimensionTool or DimensionTool) &&
                     !(skipSelected && DataModel.SelectedObjects.Contains(shape)))
-                .Select(shape => shape.GetBoundingRectWOThreshold())];
+                .Select(shape => shape.GetBoundingRectWOThreshold()));
             GuideResult result = AlignmentGuides.Align(moving, others, CoOrdinateSys.CurrentSnapHitWidth);
             Guides = result.Lines;
             return result;

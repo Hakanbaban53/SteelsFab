@@ -138,6 +138,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public bool IsContinuous { get; set; }
 
+        private static readonly string[] PipeTextKeys = ["PipeChunkMargin", "PipePartSpacing", "PipeEdgeMargin", "PipeSheetLength", "Diameter"];
+
         public new event PropertyChangedEventHandler? PropertyChanged;
 
         public event EventHandler? SettingsChanged;
@@ -146,10 +148,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
-            foreach (string key in new[] { "PipeChunkMargin", "PipePartSpacing", "PipeEdgeMargin", "PipeSheetLength", "Diameter" })
-            {
-                Resources[key] = LocalizedText.Get("Wpf.ucpipemargininputdialog." + key);
-            }
+            this.SetResources(PipeTextKeys.Select(key => new KeyValuePair<object, object?>(key, LocalizedText.Get("Wpf.ucpipemargininputdialog." + key))));
 
             tabControl.SelectionChanged += OnTabSelectionChanged;
             txtPipeSheetWidth.TextChanged += Sheet_TextChanged;

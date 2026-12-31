@@ -1,7 +1,9 @@
 using SteelsFab.Pipe.Geometry;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -158,7 +160,9 @@ namespace SteelsFab.Pipe.Editors
 
     internal sealed class PipeCatalogCard : Button
     {
-        private PipePreviewPart[]? model;
+        private readonly Lazy<PipePreviewPart[]> model;
+        private readonly HashSet<bool> requested = [];
+        private bool released;
         private WriteableBitmap? light;
         private WriteableBitmap? dark;
 
@@ -168,6 +172,7 @@ namespace SteelsFab.Pipe.Editors
         internal PipeCatalogCard(PipeCatalogTemplate template)
         {
             CatalogTemplate = template;
+            model = new Lazy<PipePreviewPart[]>(template.BuildModel);
             Name = template.Name;
             AutomationProperties.SetAutomationId(this, template.Name);
             AutomationProperties.SetName(this, template.Title);
@@ -178,15 +183,34 @@ namespace SteelsFab.Pipe.Editors
             ClipToBounds = true;
         }
 
-        private WriteableBitmap GetArtwork(bool darkTheme)
+        /// <summary>Draws the picture away from the UI thread, which would hold the whole catalog back until every card is done.</summary>
+        private async void RequestArtwork(bool darkTheme)
         {
-            model ??= CatalogTemplate.BuildModel();
-            return darkTheme ? dark ??= RenderArtwork(model, true) : light ??= RenderArtwork(model, false);
+            if (!requested.Add(darkTheme))
+            {
+                return;
+            }
+
+            int[] pixels = await Task.Run(() => PipeCatalogArt.Render(model.Value, darkTheme)).ConfigureAwait(true);
+            if (released)
+            {
+                return;
+            }
+
+            if (darkTheme)
+            {
+                dark = CreateImage(pixels);
+            }
+            else
+            {
+                light = CreateImage(pixels);
+            }
+
+            InvalidateVisual();
         }
 
-        private static WriteableBitmap RenderArtwork(PipePreviewPart[] model, bool darkTheme)
+        private static WriteableBitmap CreateImage(int[] pixels)
         {
-            int[] pixels = PipeCatalogArt.Render(model, darkTheme);
             PixelSize size = new(PipeCatalogArt.Width, PipeCatalogArt.Height);
             WriteableBitmap image = new(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Unpremul);
             using ILockedFramebuffer frame = image.Lock();
@@ -220,9 +244,15 @@ namespace SteelsFab.Pipe.Editors
 
             Rect studio = new(7, 7, bounds.Width - 14, bounds.Height - 46);
             context.DrawRectangle(AppTheme.StudioBrush(darkTheme), null, studio, 7, 7);
-            WriteableBitmap art = GetArtwork(darkTheme);
-            Size size = art.Size * Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
-            context.DrawImage(art, studio.CenterRect(new Rect(size)));
+            if ((darkTheme ? dark : light) is { } art)
+            {
+                Size size = art.Size * Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
+                context.DrawImage(art, studio.CenterRect(new Rect(size)));
+            }
+            else
+            {
+                RequestArtwork(darkTheme);
+            }
 
             FormattedText text = new(CatalogTemplate.Title, System.Globalization.CultureInfo.CurrentUICulture,
                 FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Text)))
@@ -249,6 +279,7 @@ namespace SteelsFab.Pipe.Editors
             light?.Dispose();
             dark?.Dispose();
             light = dark = null;
+            released = true;
         }
     }
 }

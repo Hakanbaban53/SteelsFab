@@ -1103,11 +1103,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             Canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             list.Clear();
-            int num = Canvas.DataModel.ActiveDrawingObjects.Count - otherCamShapes.Count;
-            for (int l = num; l < Canvas.DataModel.ActiveDrawingObjects.Count; l++)
-            {
-                secondCamShapes.Add((CAMShapeTool)Canvas.DataModel.ActiveDrawingObjects[l]);
-            }
+            int num = Canvas.DataModel.ActiveDrawingObjectCount - otherCamShapes.Count;
+            secondCamShapes.AddRange(Canvas.DataModel.ActiveLayer.Objects.Skip(num).Cast<CAMShapeTool>());
             if (moveCommand != null)
             {
                 moveCommand.RotationAngle = 0.0;

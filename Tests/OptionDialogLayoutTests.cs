@@ -52,6 +52,86 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task CuttingStrategyShowsItsPicturesWhenItIsTheOnlyPage()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                AddSharedStyles();
+                FrmOptionDialog dialog = new([CommonEnums.OptionDialogTabs.CuttingPathStrategy]);
+                dialog.Show();
+                try
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    Image[] pictures = [.. dialog.GetVisualDescendants().OfType<Image>().Where(image => image.Name == "imgPreview")];
+                    Assert.Equal(2, pictures.Length);
+                    Assert.All(pictures, picture => Assert.NotNull(picture.Source));
+                }
+                finally
+                {
+                    dialog.Close();
+                    Dispatcher.UIThread.RunJobs();
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task SettingsPagesEnterTheWindowWhenTheirTabIsChosen()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                AddSharedStyles();
+                FrmOptionDialog dialog = new([CommonEnums.OptionDialogTabs.SheetMargins, CommonEnums.OptionDialogTabs.CuttingPathStrategy]);
+                dialog.Show();
+                try
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    UcOptionDialog options = dialog.OptionsView;
+                    Assert.True(options.sheetMarginSettings.IsAttachedToVisualTree());
+                    Assert.Null(options.cuttingStrategySettings.Parent);
+
+                    options.tabCuttingStrategy.IsSelected = true;
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.True(options.cuttingStrategySettings.IsAttachedToVisualTree());
+                    options.tabSheetMargins.IsSelected = true;
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.True(options.sheetMarginSettings.IsAttachedToVisualTree());
+
+                    // A page that is off screen keeps its values, which Apply reads.
+                    Assert.Null(options.sheetSizeSettings.Parent);
+                    Assert.False(string.IsNullOrEmpty(options.sheetSizeSettings.txtSheetWidth.Text));
+                }
+                finally
+                {
+                    dialog.Close();
+                    Dispatcher.UIThread.RunJobs();
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task ManyTextsReachAControlAsOneChange()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                Border control = new();
+                int changes = 0;
+                control.ResourcesChanged += (_, _) => changes++;
+                DialogHelper.ApplyLocalizedResources(control, "mainwindow");
+                Assert.True(control.Resources.Count > 100);
+                Assert.Equal(1, changes);
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task DialogActionsHaveNoPanelOfTheirOwn()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

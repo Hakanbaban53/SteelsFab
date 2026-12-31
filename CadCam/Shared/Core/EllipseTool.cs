@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         list.Add(new TangentSnapPoint(this, tangentSnap));
                     }
                 }
-                if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
+                if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjectCount >= 2)
                 {
                     list.AddRange(CalculateIntersectingSnapPoints(canvas, mousePoint));
                 }
