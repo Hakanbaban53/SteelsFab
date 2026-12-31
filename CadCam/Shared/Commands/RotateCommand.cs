@@ -71,10 +71,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Cancel()
         {
-            if (CurrentCanvas is not null and CamCanvas)
-            {
-                ApplyMouseRotation();
-            }
+            // Only the preview was turned, so there is nothing to put back.
+            DeleteGuideLine();
         }
 
         public override bool CanExecute()
