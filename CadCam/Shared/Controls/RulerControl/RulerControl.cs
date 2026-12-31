@@ -51,7 +51,7 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
             double dpi = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
             bool horizontal = orientation == RulerOrientation.orHorizontal;
             double origin = horizontal ? (translation.X / dpi) + size.Height : translation.Y / dpi;
-            int major = scale == .01f ? 10000 : SheetRulerDrawing.MajorIntervalAtZoom(scale);
+            int major = LabelInterval(scale / dpi);
             Layout layout = new(size, origin, scale / dpi, major, background, foreground, fontSize);
             if (ticks == null || outline == null || previousLayout != layout)
             {
@@ -74,6 +74,12 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
             Color ink = pointer < 0 ? negativeTrackColor : trackColor;
             using DrawingContext.PushedState clip = context.PushGeometryClip(outline);
             context.DrawRectangle(new SolidColorBrush(ink, .1), new Pen(new SolidColorBrush(ink)), band);
+        }
+
+        /// <summary>How far apart the numbers stand: 1, 2 or 5 times a power of ten, with room for a long number at every zoom.</summary>
+        internal static int LabelInterval(double scale)
+        {
+            return (int)Math.Clamp(CoOrdinateHelper.GridInterval(60 / scale), 1, 1_000_000_000);
         }
 
         private static StreamGeometry CreateOutline(Size size, bool horizontal)
@@ -103,6 +109,8 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
             double end = (horizontal ? extent - layout.Origin : layout.Origin) / layout.Scale;
             long first = (long)Math.Floor(start / step);
             long last = (long)Math.Ceiling(end / step);
+            // Long numbers do not fit across the upright ruler and are written along it, all of them, so that they read alike.
+            bool turned = !horizontal && Math.Max(Label(first * step).Width, Label(last * step).Width) + 4 > layout.Size.Width;
             Rect? previousLabel = null;
             for (long index = first; index <= last; index++)
             {
@@ -124,16 +132,19 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
                     continue;
                 }
 
-                FormattedText text = new(value.ToString("0", LabelCulture), LabelCulture, FlowDirection.LeftToRight,
-                    typeface, layout.FontSize, brush);
+                FormattedText text = Label(value);
+                Size room = turned ? new Size(text.Height, text.Width) : new Size(text.Width, text.Height);
                 Point label = horizontal
-                    ? new Point(position - (text.Width / 2), layout.Size.Height - text.Height)
-                    : new Point(2, position - (text.Height / 2));
-                Rect labelBounds = new(label, new Size(text.Width, text.Height));
+                    ? new Point(position - (room.Width / 2), layout.Size.Height - room.Height)
+                    : new Point(2, position - (room.Height / 2));
+                Rect labelBounds = new(label, room);
                 bool fits = outline.FillContains(labelBounds.TopLeft) && outline.FillContains(labelBounds.BottomRight);
                 if (fits && (!horizontal || previousLabel?.Intersects(labelBounds) != true))
                 {
-                    context.DrawText(text, label);
+                    using DrawingContext.PushedState place = context.PushTransform(turned
+                        ? Matrix.CreateRotation(-Math.PI / 2) * Matrix.CreateTranslation(label.X, label.Y + room.Height)
+                        : Matrix.CreateTranslation(label.X, label.Y));
+                    context.DrawText(text, default);
                     previousLabel = labelBounds.Inflate(4);
                 }
                 if (horizontal)
@@ -143,8 +154,13 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
                 else
                 {
                     context.DrawLine(majorMark, new Point(layout.Size.Width, position),
-                        new Point(fits ? text.Width + 6 : text.Height, position));
+                        new Point(fits ? room.Width + 6 : text.Height, position));
                 }
+            }
+
+            FormattedText Label(double value)
+            {
+                return new(value.ToString("0", LabelCulture), LabelCulture, FlowDirection.LeftToRight, typeface, layout.FontSize, brush);
             }
         }
     }
