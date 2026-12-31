@@ -295,6 +295,37 @@ namespace SteelsFab.Tests
             });
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task EmptyDrawingKeepsItsOriginAtTheBottomUntilTheViewIsMoved(bool moved)
+        {
+            return CadToolTests.Run(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                CadCanvasControl surface = new() { CurrentCanvas = canvas };
+                canvas.DirectXCanvas = surface;
+                Window window = new() { Content = surface, Width = 400, Height = 70 };
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+                _ = window.CaptureRenderedFrame();
+                float before = surface.CanvasD2D.CanvasRenderTarget.Transform.M32;
+                if (moved)
+                {
+                    surface.CanvasD2D.MoveView(new System.Numerics.Vector2(10, 5));
+                }
+
+                window.Height = 700;
+                window.UpdateLayout();
+                Dispatcher.UIThread.RunJobs();
+                _ = window.CaptureRenderedFrame();
+                float after = surface.CanvasD2D.CanvasRenderTarget.Transform.M32;
+                Assert.Equal(moved ? before + 5 : before + 630, after, 1f);
+                window.Close();
+            });
+        }
+
         private static void Tap(Window window, Control control)
         {
             Point at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;

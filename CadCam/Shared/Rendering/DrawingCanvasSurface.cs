@@ -42,6 +42,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private Vector2 lastPointer;
         private bool hasPointer;
         private bool hasInitialView;
+        private Matrix3x2? defaultView;
         private Graphics.Geometry.RectangleF? pendingFit;
         private bool isReadyForRendering;
         private Cursor? canvasCursor;
@@ -786,6 +787,17 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             pendingFit = null;
             SetViewTransform(Matrix3x2.CreateTranslation(vector.X, ClientSize.Height - vector.Y));
+            defaultView = viewTransform;
+        }
+
+        /// <summary>Keeps the origin at the bottom after a size change, unless the view was moved or zoomed.</summary>
+        internal void KeepDefaultView()
+        {
+            if (defaultView == viewTransform)
+            {
+                SetDefaultTransform();
+                _ = UpdateViewPort();
+            }
         }
 
         /// <summary>Moves the drawing on the screen without changing its scale.</summary>
