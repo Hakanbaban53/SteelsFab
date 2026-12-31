@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             List<IDrawObject> drawing = source.DataModel.ActiveDrawingObjects;
-            int state = State(drawing);
+            int state = State(source, drawing);
             if (state != readDrawing)
             {
                 readDrawing = state;
@@ -342,10 +342,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        /// <summary>A number that changes with every edit of the drawing.</summary>
-        private static int State(List<IDrawObject> drawing)
+        /// <summary>
+        /// A number that changes with every edit of the drawing. Recorded edits can leave the boxes as they are, such as a line turned
+        /// in a square; the boxes tell the changes that are not recorded yet, such as a drag.
+        /// </summary>
+        private static int State(CadCanvas source, List<IDrawObject> drawing)
         {
             HashCode state = new();
+            state.Add(source.DataModel.UndoRedoBuffer.GeometryRevision);
             state.Add(drawing.Count);
             foreach (IDrawObject shape in drawing)
             {
