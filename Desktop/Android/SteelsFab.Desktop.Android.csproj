@@ -12,6 +12,22 @@
     <PublishReadyToRun>false</PublishReadyToRun>
     <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
+  <!-- Android installs a package over another only when its version code is higher. The code comes from the version, as in RClone Manager:
+       1.2.3 gives 10203999, and alpha, beta, dev, preview and rc builds come below 999 in blocks of 200. -->
+  <PropertyGroup>
+    <ReleaseLabel Condition="$(Version.Contains('-'))">$(Version.Split('-')[1])</ReleaseLabel>
+    <ReleaseNumbers>$(Version.Split('-')[0])</ReleaseNumbers>
+    <ReleaseSuffix Condition="'$(ReleaseLabel)' == ''">999</ReleaseSuffix>
+    <ReleaseSuffix Condition="$(ReleaseLabel.StartsWith('alpha'))">0</ReleaseSuffix>
+    <ReleaseSuffix Condition="$(ReleaseLabel.StartsWith('beta'))">200</ReleaseSuffix>
+    <ReleaseSuffix Condition="$(ReleaseLabel.StartsWith('dev'))">400</ReleaseSuffix>
+    <ReleaseSuffix Condition="$(ReleaseLabel.StartsWith('preview'))">600</ReleaseSuffix>
+    <ReleaseSuffix Condition="$(ReleaseLabel.StartsWith('rc'))">800</ReleaseSuffix>
+    <ReleaseIteration>0</ReleaseIteration>
+    <ReleaseIteration Condition="$(ReleaseLabel.Contains('.'))">$([MSBuild]::Add($(ReleaseLabel.Split('.')[1]), 1))</ReleaseIteration>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>$([System.Convert]::ToInt32($([MSBuild]::Add($([MSBuild]::Add($([MSBuild]::Multiply($(ReleaseNumbers.Split('.')[0]), 10000000)), $([MSBuild]::Multiply($(ReleaseNumbers.Split('.')[1]), 100000)))), $([MSBuild]::Add($([MSBuild]::Multiply($(ReleaseNumbers.Split('.')[2]), 1000)), $([MSBuild]::Add($(ReleaseSuffix), $(ReleaseIteration)))))))))</ApplicationVersion>
+  </PropertyGroup>
   <ItemGroup>
     <AndroidResource Include="../../Simulator/Android/Resources/drawable/steelsfab.png" Link="Resources/drawable/steelsfab.png" />
     <Compile Include="../../Simulator/Android/AndroidAudioOutput.cs" Link="AndroidAudioOutput.cs" />

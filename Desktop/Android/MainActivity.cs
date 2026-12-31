@@ -5,8 +5,12 @@ using Android.Content.PM;
 using Android.Runtime;
 using Android.Views;
 using Avalonia.Android;
+using SteelsFab.Data;
 using SteelsFab.Simulator.Core;
 using SteelsFab.Simulator.Mobile;
+
+[assembly: UsesPermission(Android.Manifest.Permission.Internet)]
+[assembly: UsesPermission(Android.Manifest.Permission.RequestInstallPackages)]
 
 namespace SteelsFab.Desktop.Mobile
 {
@@ -18,6 +22,7 @@ namespace SteelsFab.Desktop.Mobile
         {
             Java.IO.File directory = FilesDir ?? throw new InvalidOperationException("Android did not provide a private profile directory.");
             Environment.SetEnvironmentVariable("STEELSFAB_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "profile"));
+            UpdateInstaller.AndroidInstaller = path => ApkInstaller.Install(this, path);
             SimulationAudioOutput.AndroidOutputFactory = () => new AndroidAudioOutput();
             base.OnCreate();
         }

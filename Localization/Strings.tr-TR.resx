@@ -7184,32 +7184,40 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Güncellemeler</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>İmzalı sürümlerle SteelsFab uygulamasını güvenli ve güncel tutun.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Yüklü sürüm</value></data>
-  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Güncelleme kanalı</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
   <data name="Wpf.update.Close" xml:space="preserve"><value>Kapat</value></data>
-  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Güncellemeleri denetlemeye hazır</value></data>
   <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Bu platform için güncelleme kullanılamıyor.</value></data>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
-  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>İmzalı sürüm sunucusuna bağlanılıyor.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Güncelsiniz</value></data>
   <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} kullanılabilir en son sürüm.</value></data>
-  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Güncelleme denetimi iptal edildi</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Güncellemeler denetlenemedi</value></data>
-  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Güncelleme var</value></data>
   <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>{0} sürümü yüklenmeye hazır.</value></data>
-  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
   <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Güncellemeyi indir</value></data>
   <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Yükle ve yeniden başlat</value></data>
   <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Sürüm notlarını görüntüle</value></data>
-  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Yeni sürüm hazır</value></data>
-  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Paket imzalıdır ve indirme sonrasında yeniden doğrulanır.</value></data>
   <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Güncelleme indiriliyor…</value></data>
   <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Güncelleme indirildi ve doğrulandı</value></data>
-  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Güncelleme indirmesi iptal edildi</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Güncelleme indirilemedi</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Yükleyici başlatılamadı</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Sürüm {0} çıktı</value></data>
+  <data name="Wpf.update.AutoCheck" xml:space="preserve"><value>Güncellemeleri kendiliğinden denetle</value></data>
+  <data name="Wpf.update.IncludePrerelease" xml:space="preserve"><value>Ön sürümleri de göster</value></data>
+  <data name="Wpf.update.SkipVersion" xml:space="preserve"><value>Bu sürümü bir daha hatırlatma</value></data>
+  <data name="Wpf.update.CancelDownload" xml:space="preserve"><value>İndirmeyi iptal et</value></data>
+  <data name="Wpf.update.Install" xml:space="preserve"><value>Yükle</value></data>
+  <data name="Wpf.update.Restart" xml:space="preserve"><value>Yeniden başlat</value></data>
+  <data name="Wpf.update.InstallingUpdate" xml:space="preserve"><value>Güncelleme yükleniyor…</value></data>
+  <data name="Wpf.update.InstallCancelled" xml:space="preserve"><value>Yükleme iptal edildi</value></data>
+  <data name="Wpf.update.UpdateInstalled" xml:space="preserve"><value>Güncelleme yüklendi</value></data>
+  <data name="Wpf.update.RestartDetails" xml:space="preserve"><value>Sürüm {0} için SteelsFab'ı yeniden başlat.</value></data>
+  <data name="Wpf.update.PermissionNeeded" xml:space="preserve"><value>Android iznini istiyor</value></data>
+  <data name="Wpf.update.PermissionDetails" xml:space="preserve"><value>Açılan ayar sayfasında SteelsFab'ın uygulama yüklemesine izin ver, sonra Güncellemeler'e dönüp yeniden Yükle'ye dokun. Android bu sırada SteelsFab'ı kapatabilir.</value></data>
+  <data name="Wpf.update.PackageRefused" xml:space="preserve"><value>Bu kopya farklı bir anahtarla imzalanmış ya da zaten daha yeni, bu yüzden Android onu güncellemez. İşlerini uygulamanın dışına kaydet, SteelsFab'ı kaldır ve sürüm sayfasındakini yükle.</value></data>
+  <data name="Wpf.update.InstallerOpened" xml:space="preserve"><value>Android'in yükleyicisinde devam et</value></data>
+  <data name="Wpf.update.InstallerDetails" xml:space="preserve"><value>SteelsFab güncelleme sırasında kapanır. Yükleme bitince yeniden aç.</value></data>
+  <data name="Wpf.update.ManualInstall" xml:space="preserve"><value>Bu kopya kendini güncelleyemez. Yeni sürümü sürüm sayfasından indir.</value></data>
+  <data name="Wpf.update.UnsavedWork" xml:space="preserve"><value>Kaydedilmemiş işin var ve SteelsFab güncelleme sırasında kapanacak. Yine de yüklensin mi?</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Boru  ·  Simülatör</value></data>
   <data name="Cam.Export" xml:space="preserve">
     <value>Dışa aktar</value>

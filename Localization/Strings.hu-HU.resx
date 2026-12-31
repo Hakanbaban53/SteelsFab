@@ -7157,32 +7157,40 @@ Alkalmazza a rajzon látható javítást?</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Frissítések</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Frissítések</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Az aláírt kiadásokkal biztonságosan naprakészen tarthatja a SteelsFab alkalmazást.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Telepített verzió</value></data>
-  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Frissítési csatorna</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Frissítések keresése</value></data>
   <data name="Wpf.update.Close" xml:space="preserve"><value>Bezárás</value></data>
-  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Készen áll a frissítések keresésére</value></data>
   <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Ehhez a platformhoz nem érhető el frissítés.</value></data>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Frissítések keresése…</value></data>
-  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Kapcsolódás az aláírt kiadási szerverhez.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Naprakész</value></data>
   <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>A SteelsFab {0} a legújabb elérhető verzió.</value></data>
-  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>A keresés megszakítva</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Nem sikerült frissítéseket keresni</value></data>
-  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
   <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>A(z) {0} verzió telepíthető.</value></data>
-  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
   <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Frissítés letöltése</value></data>
   <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Telepítés és újraindítás</value></data>
   <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Kiadási megjegyzések</value></data>
-  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Új verzió érhető el</value></data>
-  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>A csomag aláírt, letöltés után újra ellenőrizzük.</value></data>
   <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Frissítés letöltése…</value></data>
   <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Frissítés letöltve és ellenőrizve</value></data>
-  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>A letöltés megszakítva</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nem sikerült letölteni a frissítést</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nem sikerült elindítani a telepítőt</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Elérhető a(z) {0} verzió</value></data>
+  <data name="Wpf.update.AutoCheck" xml:space="preserve"><value>Frissítések automatikus keresése</value></data>
+  <data name="Wpf.update.IncludePrerelease" xml:space="preserve"><value>Előzetes verziók is</value></data>
+  <data name="Wpf.update.SkipVersion" xml:space="preserve"><value>Ne emlékeztessen erre a verzióra</value></data>
+  <data name="Wpf.update.CancelDownload" xml:space="preserve"><value>Letöltés megszakítása</value></data>
+  <data name="Wpf.update.Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Wpf.update.Restart" xml:space="preserve"><value>Újraindítás</value></data>
+  <data name="Wpf.update.InstallingUpdate" xml:space="preserve"><value>Frissítés telepítése…</value></data>
+  <data name="Wpf.update.InstallCancelled" xml:space="preserve"><value>Telepítés megszakítva</value></data>
+  <data name="Wpf.update.UpdateInstalled" xml:space="preserve"><value>Frissítés telepítve</value></data>
+  <data name="Wpf.update.RestartDetails" xml:space="preserve"><value>A(z) {0} verzió használatához indítsa újra a SteelsFabot.</value></data>
+  <data name="Wpf.update.PermissionNeeded" xml:space="preserve"><value>Az Androidnak az Ön engedélye kell</value></data>
+  <data name="Wpf.update.PermissionDetails" xml:space="preserve"><value>A megnyílt beállítási oldalon engedélyezze, hogy a SteelsFab alkalmazásokat telepítsen, majd térjen vissza a Frissítésekhez, és koppintson újra a Telepítés gombra. Az Android közben bezárhatja a SteelsFabot.</value></data>
+  <data name="Wpf.update.PackageRefused" xml:space="preserve"><value>Ezt a példányt más kulccsal írták alá, vagy már újabb, ezért az Android nem frissíti. Mentse a munkáját az alkalmazáson kívülre, távolítsa el a SteelsFabot, és telepítse a kiadási oldalon lévő verziót.</value></data>
+  <data name="Wpf.update.InstallerOpened" xml:space="preserve"><value>Folytassa az Android telepítőjében</value></data>
+  <data name="Wpf.update.InstallerDetails" xml:space="preserve"><value>A SteelsFab a frissítés közben bezárul. A telepítés után nyissa meg újra.</value></data>
+  <data name="Wpf.update.ManualInstall" xml:space="preserve"><value>Ez a példány nem tudja frissíteni magát. Töltse le az új verziót a kiadási oldalról.</value></data>
+  <data name="Wpf.update.UnsavedWork" xml:space="preserve"><value>Nem mentett munkája van, és a SteelsFab a frissítés közben bezárul. Mégis telepíti?</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Cső  ·  Szimuláció</value></data>
   <data name="Cam.Export" xml:space="preserve">
     <value>Exportálás</value>

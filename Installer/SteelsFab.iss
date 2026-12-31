@@ -86,6 +86,14 @@ Name: "{userdesktop}\SteelsFab"; Filename: "{app}\{#DesktopExe}"; WorkingDir: "{
 
 [Run]
 Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"; Flags: nowait skipifnotsilent; Check: RelaunchRequested
+
+[Code]
+// The application passes /RELAUNCH=1 when it updates itself; other silent installations do not open it.
+function RelaunchRequested: Boolean;
+begin
+  Result := ExpandConstant('{param:RELAUNCH|0}') = '1';
+end;
 
 [CustomMessages]
 english.FileAssociationDescription=Opens CAD drawings and CAM nesting files and simulates ESSI cutting programs.

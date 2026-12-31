@@ -7208,32 +7208,40 @@ Zastosować naprawę pokazaną na rysunku?</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Aktualizacje</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Dbaj o bezpieczeństwo i aktualność SteelsFab dzięki podpisanym wydaniom.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Zainstalowana wersja</value></data>
-  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Kanał aktualizacji</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Sprawdź aktualizacje</value></data>
   <data name="Wpf.update.Close" xml:space="preserve"><value>Zamknij</value></data>
-  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Gotowe do sprawdzenia aktualizacji</value></data>
   <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Aktualizacje nie są dostępne dla tej platformy.</value></data>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Sprawdzanie aktualizacji…</value></data>
-  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Łączenie z podpisanym serwerem wydań.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Masz najnowszą wersję</value></data>
   <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} to najnowsza dostępna wersja.</value></data>
-  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Anulowano sprawdzanie</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Nie można sprawdzić aktualizacji</value></data>
-  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Dostępna aktualizacja</value></data>
   <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>Wersja {0} jest gotowa do instalacji.</value></data>
-  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
   <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Pobierz aktualizację</value></data>
   <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Zainstaluj i uruchom ponownie</value></data>
   <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Wyświetl informacje o wydaniu</value></data>
-  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Nowa wersja jest gotowa</value></data>
-  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Pakiet jest podpisany i zostanie ponownie zweryfikowany po pobraniu.</value></data>
   <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Pobieranie aktualizacji…</value></data>
   <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Aktualizacja pobrana i zweryfikowana</value></data>
-  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Anulowano pobieranie</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nie można pobrać aktualizacji</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nie można uruchomić instalatora</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Dostępna jest wersja {0}</value></data>
+  <data name="Wpf.update.AutoCheck" xml:space="preserve"><value>Automatycznie sprawdzaj aktualizacje</value></data>
+  <data name="Wpf.update.IncludePrerelease" xml:space="preserve"><value>Uwzględniaj wersje testowe</value></data>
+  <data name="Wpf.update.SkipVersion" xml:space="preserve"><value>Nie przypominaj o tej wersji</value></data>
+  <data name="Wpf.update.CancelDownload" xml:space="preserve"><value>Anuluj pobieranie</value></data>
+  <data name="Wpf.update.Install" xml:space="preserve"><value>Zainstaluj</value></data>
+  <data name="Wpf.update.Restart" xml:space="preserve"><value>Uruchom ponownie</value></data>
+  <data name="Wpf.update.InstallingUpdate" xml:space="preserve"><value>Instalowanie aktualizacji…</value></data>
+  <data name="Wpf.update.InstallCancelled" xml:space="preserve"><value>Instalacja anulowana</value></data>
+  <data name="Wpf.update.UpdateInstalled" xml:space="preserve"><value>Aktualizacja zainstalowana</value></data>
+  <data name="Wpf.update.RestartDetails" xml:space="preserve"><value>Uruchom ponownie SteelsFab, aby używać wersji {0}.</value></data>
+  <data name="Wpf.update.PermissionNeeded" xml:space="preserve"><value>Android wymaga zgody</value></data>
+  <data name="Wpf.update.PermissionDetails" xml:space="preserve"><value>Na otwartej stronie ustawień zezwól aplikacji SteelsFab na instalowanie aplikacji, wróć do Aktualizacji i ponownie dotknij Zainstaluj. Android może przy tym zamknąć SteelsFab.</value></data>
+  <data name="Wpf.update.PackageRefused" xml:space="preserve"><value>Ta kopia jest podpisana innym kluczem lub jest już nowsza, dlatego Android jej nie zaktualizuje. Zapisz pracę poza aplikacją, odinstaluj SteelsFab i zainstaluj wersję ze strony wydania.</value></data>
+  <data name="Wpf.update.InstallerOpened" xml:space="preserve"><value>Kontynuuj w instalatorze Androida</value></data>
+  <data name="Wpf.update.InstallerDetails" xml:space="preserve"><value>SteelsFab zamknie się podczas aktualizacji. Otwórz go ponownie po instalacji.</value></data>
+  <data name="Wpf.update.ManualInstall" xml:space="preserve"><value>Ta kopia nie może zaktualizować się sama. Pobierz nową wersję ze strony wydania.</value></data>
+  <data name="Wpf.update.UnsavedWork" xml:space="preserve"><value>Masz niezapisaną pracę, a SteelsFab zamknie się podczas aktualizacji. Zainstalować mimo to?</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Rury  ·  Symulacja</value></data>
   <data name="Cam.Export" xml:space="preserve">
     <value>Eksportuj</value>

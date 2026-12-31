@@ -7206,32 +7206,40 @@ in → {2:G6} × {3:G6} {4}</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Обновления</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Обновления</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Поддерживайте SteelsFab в безопасности с помощью подписанных выпусков.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Установленная версия</value></data>
-  <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Канал обновлений</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="Wpf.update.Close" xml:space="preserve"><value>Закрыть</value></data>
-  <data name="Wpf.update.CheckForUpdatesHint" xml:space="preserve"><value>Готово к проверке обновлений</value></data>
   <data name="Wpf.update.UnsupportedPlatform" xml:space="preserve"><value>Обновления недоступны для этой платформы.</value></data>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Проверка обновлений…</value></data>
-  <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Подключение к подписанному серверу выпусков.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>У вас последняя версия</value></data>
   <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} — последняя доступная версия.</value></data>
-  <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Проверка отменена</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
-  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
   <data name="Wpf.update.AvailableVersion" xml:space="preserve"><value>Версия {0} готова к установке.</value></data>
-  <data name="Wpf.update.Checksum" xml:space="preserve"><value>SHA-256: {0}</value></data>
   <data name="Wpf.update.DownloadUpdate" xml:space="preserve"><value>Скачать обновление</value></data>
   <data name="Wpf.update.InstallUpdate" xml:space="preserve"><value>Установить и перезапустить</value></data>
   <data name="Wpf.update.ViewRelease" xml:space="preserve"><value>Открыть описание выпуска</value></data>
-  <data name="Wpf.update.UpdateReady" xml:space="preserve"><value>Новая версия готова</value></data>
-  <data name="Wpf.update.UpdateReadyDetails" xml:space="preserve"><value>Пакет подписан и будет проверен после загрузки.</value></data>
   <data name="Wpf.update.DownloadingUpdate" xml:space="preserve"><value>Загрузка обновления…</value></data>
   <data name="Wpf.update.UpdateDownloaded" xml:space="preserve"><value>Обновление загружено и проверено</value></data>
-  <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Загрузка отменена</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Не удалось загрузить обновление</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Не удалось запустить установщик</value></data>
+  <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Доступна версия {0}</value></data>
+  <data name="Wpf.update.AutoCheck" xml:space="preserve"><value>Проверять обновления автоматически</value></data>
+  <data name="Wpf.update.IncludePrerelease" xml:space="preserve"><value>Включая предварительные версии</value></data>
+  <data name="Wpf.update.SkipVersion" xml:space="preserve"><value>Не напоминать об этой версии</value></data>
+  <data name="Wpf.update.CancelDownload" xml:space="preserve"><value>Отменить загрузку</value></data>
+  <data name="Wpf.update.Install" xml:space="preserve"><value>Установить</value></data>
+  <data name="Wpf.update.Restart" xml:space="preserve"><value>Перезапустить</value></data>
+  <data name="Wpf.update.InstallingUpdate" xml:space="preserve"><value>Установка обновления…</value></data>
+  <data name="Wpf.update.InstallCancelled" xml:space="preserve"><value>Установка отменена</value></data>
+  <data name="Wpf.update.UpdateInstalled" xml:space="preserve"><value>Обновление установлено</value></data>
+  <data name="Wpf.update.RestartDetails" xml:space="preserve"><value>Перезапустите SteelsFab, чтобы использовать версию {0}.</value></data>
+  <data name="Wpf.update.PermissionNeeded" xml:space="preserve"><value>Android требуется разрешение</value></data>
+  <data name="Wpf.update.PermissionDetails" xml:space="preserve"><value>Разрешите SteelsFab устанавливать приложения на открывшейся странице настроек, вернитесь в «Обновления» и снова нажмите «Установить». Android может при этом закрыть SteelsFab.</value></data>
+  <data name="Wpf.update.PackageRefused" xml:space="preserve"><value>Эта копия подписана другим ключом или уже новее, поэтому Android её не обновит. Сохраните работу вне приложения, удалите SteelsFab и установите версию со страницы выпуска.</value></data>
+  <data name="Wpf.update.InstallerOpened" xml:space="preserve"><value>Продолжите в установщике Android</value></data>
+  <data name="Wpf.update.InstallerDetails" xml:space="preserve"><value>SteelsFab закроется во время обновления. Откройте его снова после установки.</value></data>
+  <data name="Wpf.update.ManualInstall" xml:space="preserve"><value>Эта копия не может обновиться сама. Загрузите новую версию со страницы выпуска.</value></data>
+  <data name="Wpf.update.UnsavedWork" xml:space="preserve"><value>У вас есть несохранённая работа, а SteelsFab закроется во время обновления. Всё равно установить?</value></data>
   <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Трубы  ·  Симулятор</value></data>
   <data name="Cam.Export" xml:space="preserve">
     <value>Экспорт</value>

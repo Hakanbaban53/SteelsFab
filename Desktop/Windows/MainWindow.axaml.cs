@@ -24,8 +24,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
@@ -365,9 +363,8 @@ namespace SteelsFab.Desktop.Windows
         private PipeWorkspaceHeader? pipeWorkspaceHeader;
         private Pipe.Editors.PipeWorkspace? pipeWorkspace;
         private MainWindowRibbon? ribbonMain;
-        private UpdateClient? updateClient;
-        private AvailableUpdate? availableUpdate;
-        private CancellationTokenSource? updateCancellation;
+        private AppUpdater? updater;
+        private UpdateWindow? updateDialog;
         private readonly MainWindowSideTools sideTools;
         private readonly MainWindowTopTools topTools;
         private readonly DrawingWorkspaceSurface drawingSurface;
@@ -487,8 +484,7 @@ namespace SteelsFab.Desktop.Windows
         {
             cadCanvas.CommandChanged -= CanvasCommandChanged;
             camCanvas.CommandChanged -= CanvasCommandChanged;
-            updateCancellation?.Cancel();
-            updateCancellation?.Dispose();
+            updater?.Dispose();
             if (cadCanvas?.CancellationToken.CanBeCanceled == true)
             {
                 cadCanvasDx.ProgressOverlay.Cancel();
@@ -1782,15 +1778,24 @@ namespace SteelsFab.Desktop.Windows
             ribbonMain.ThemeSelected += ThemeMenu_Click;
             RefreshRibbonResources();
             workspace.RibbonHost.Child = ribbonMain;
-            TryInitializeUpdateClient();
+            InitializeUpdater();
         }
 
-        private void TryInitializeUpdateClient()
+        private void InitializeUpdater()
         {
             try
             {
-                updateClient = UpdateClient.CreateDefault();
-                Dispatcher.UIThread.Post(() => _ = CheckForUpdatesSilently(), DispatcherPriority.Background);
+                updater = new AppUpdater(UpdateClient.CreateDefault())
+                {
+                    ConfirmInstall = ConfirmUpdateInstallation,
+                    CloseAndStart = process =>
+                    {
+                        updateDialog?.Close();
+                        (Application.Current as App)?.CloseAndStart(process);
+                    }
+                };
+                updater.Changed += () => ribbonMain!.SetUpdateAvailable(updater.ShowsBadge);
+                Dispatcher.UIThread.Post(updater.Start, DispatcherPriority.Background);
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
@@ -1798,66 +1803,35 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private async Task CheckForUpdatesSilently()
-        {
-            if (updateClient == null || string.IsNullOrWhiteSpace(UpdateClient.GetCurrentTarget()))
-            {
-                return;
-            }
-
-            CancelUpdateCheck();
-            updateCancellation = new CancellationTokenSource();
-            try
-            {
-                availableUpdate = await updateClient.CheckAsync(ProductIdentity.Version, UpdateClient.GetCurrentTarget(),
-                    cancellationToken: updateCancellation.Token).ConfigureAwait(true);
-                ribbonMain?.SetUpdateAvailable(availableUpdate != null);
-            }
-            catch (Exception error) when (error is not OperationCanceledException)
-            {
-                if (error is HttpRequestException { StatusCode: HttpStatusCode.NotFound })
-                {
-                    ribbonMain?.SetUpdateAvailable(false);
-                }
-                else
-                {
-                    Data.CommonHelpers.ExceptionHelper.LogError(error);
-                }
-            }
-        }
-
         private async Task OpenUpdates()
         {
-            if (updateClient == null)
-            {
-                TryInitializeUpdateClient();
-            }
-
-            if (updateClient == null)
+            if (updater == null)
             {
                 return;
             }
 
-            string target = UpdateClient.GetCurrentTarget();
-            if (string.IsNullOrWhiteSpace(target))
-            {
-                _ = DialogHelper.ShowMessage(OwnerWindow, LocalizedText.Get("Wpf.update.UnsupportedPlatform"), ProductIdentity.Name,
-                    MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                return;
-            }
             if (OwnerWindow is { } owner)
             {
-                UpdateWindow dialog = new(updateClient, target, availableUpdate);
-                DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(true);
+                updateDialog = new UpdateWindow(updater);
+                DialogHelper.FitToWorkingArea(owner, updateDialog);
+                await updateDialog.ShowDialog(owner).ConfigureAwait(true);
+                updateDialog = null;
             }
             else
             {
-                using UpdateContent content = new(updateClient, target, availableUpdate);
+                UpdateContent content = new(updater);
                 content.Classes.Add("touch");
                 await ShowWorkspaceDialog(content, content.Title, handler => content.Finished += handler,
-                    content.FocusCheckButton, width: 720).ConfigureAwait(true);
+                    content.FocusAction, width: 560).ConfigureAwait(true);
             }
+        }
+
+        /// <summary>Android closes the application without asking when it installs the update.</summary>
+        private async Task<bool> ConfirmUpdateInstallation()
+        {
+            return (!cadCanvas.DataModel.UndoRedoBuffer.Dirty && !HasUnsavedCamJob)
+                || await ShowWorkspaceMessage(LocalizedText.Get("Wpf.update.UnsavedWork") ?? string.Empty, ProductIdentity.Name,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning).ConfigureAwait(true) == MessageBoxResult.Yes;
         }
 
         internal void SetTitleBar(bool active)
@@ -7261,11 +7235,6 @@ namespace SteelsFab.Desktop.Windows
         private void ReleaseNestingResult()
         {
             DisposeNestingResult();
-        }
-
-        private void CancelUpdateCheck()
-        {
-            updateCancellation?.Cancel();
         }
     }
 }

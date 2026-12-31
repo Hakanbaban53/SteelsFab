@@ -210,7 +210,7 @@ jobs:
           apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           [[ -x "$apksigner" ]]
           "$apksigner" sign --ks release.keystore --ks-pass "env:STEELSFAB_SIGNING_PASSWORD" \
-            --ks-key-alias steelsfab \
+            --ks-key-alias steelsfab --v4-signing-enabled false \
             --out "$apk" "$unsigned"
           rm -f "$unsigned"
           python3 scripts/create_update_manifest.py --asset "$apk" \

@@ -6,6 +6,8 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace SteelsFab.Data
 {
@@ -58,13 +60,19 @@ namespace SteelsFab.Data
             Dictionary<string, UpdateArtifact> artifacts = new(StringComparer.Ordinal);
             foreach ((string target, SignedEntry entry) in catalog.Entries)
             {
+                // A package kind added after this version was built must not stop its updates.
+                if (!IsTarget(target))
+                {
+                    continue;
+                }
+
                 if (string.IsNullOrWhiteSpace(entry.Manifest) || string.IsNullOrWhiteSpace(entry.Signature))
                 {
                     throw new InvalidDataException("The update catalog entry is unsigned.");
                 }
 
                 byte[] manifestBytes = DecodeBase64(entry.Manifest);
-                VerifySignature(manifestBytes, entry.Signature, publicKeyPem);
+                VerifySignature(SHA256.HashData(manifestBytes), entry.Signature, publicKeyPem);
                 ManifestDocument manifest = JsonSerializer.Deserialize<ManifestDocument>(manifestBytes, JsonOptions)
                     ?? throw new InvalidDataException("The update manifest is empty.");
                 ValidateManifest(catalog.Version, target, manifest);
@@ -75,8 +83,7 @@ namespace SteelsFab.Data
                     manifest.Asset,
                     manifest.Size,
                     manifest.Sha256,
-                    manifest.Signature,
-                    manifest.SignatureAlgorithm));
+                    manifest.Signature));
             }
             return new UpdateCatalog(catalog.Version, artifacts, publicKeyPem);
         }
@@ -87,24 +94,26 @@ namespace SteelsFab.Data
             return artifacts.GetValueOrDefault(target);
         }
 
-        /// <summary>Verifies a downloaded package against its authenticated manifest.</summary>
-        public void VerifyPayload(UpdateArtifact artifact, ReadOnlySpan<byte> payload)
+        /// <summary>Verifies a downloaded package file against its authenticated manifest.</summary>
+        public async Task VerifyPackageAsync(UpdateArtifact artifact, string path, CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(artifact);
 
-            if ((ulong)payload.Length != artifact.Size
-                || !string.Equals(Convert.ToHexString(SHA256.HashData(payload)), artifact.Sha256, StringComparison.OrdinalIgnoreCase))
+            using FileStream package = File.OpenRead(path);
+            byte[] hash = await SHA256.HashDataAsync(package, cancellationToken).ConfigureAwait(false);
+            if ((ulong)package.Length != artifact.Size
+                || !string.Equals(Convert.ToHexString(hash), artifact.Sha256, StringComparison.OrdinalIgnoreCase))
             {
                 throw new CryptographicException("The update payload checksum does not match.");
             }
 
-            VerifySignature(payload, artifact.Signature, publicKeyPem, artifact.SignatureAlgorithm);
+            VerifySignature(hash, artifact.Signature, publicKeyPem);
         }
 
         private static void ValidateManifest(string version, string target, ManifestDocument manifest)
         {
             if (manifest.SchemaVersion != 1 || manifest.Version != version || manifest.Product != "SteelsFab"
-                || manifest.Target != target || !IsTarget(target) || string.IsNullOrWhiteSpace(manifest.Asset)
+                || manifest.Target != target || string.IsNullOrWhiteSpace(manifest.Asset)
                 || manifest.Size <= 0 || !IsSha256(manifest.Sha256) || string.IsNullOrWhiteSpace(manifest.Signature)
                 || manifest.SignatureAlgorithm != "rsa-sha256" || manifest.Asset.Any(char.IsControl)
                 || manifest.Asset.Contains('/', StringComparison.Ordinal) || manifest.Asset.Contains('\\', StringComparison.Ordinal) || manifest.Asset is "." or ".."
@@ -157,17 +166,11 @@ namespace SteelsFab.Data
             }
         }
 
-        private static void VerifySignature(ReadOnlySpan<byte> data, string signature, string publicKeyPem,
-            string algorithm = "rsa-sha256")
+        private static void VerifySignature(byte[] sha256, string signature, string publicKeyPem)
         {
-            if (algorithm != "rsa-sha256")
-            {
-                throw new CryptographicException("The update signature algorithm is unsupported.");
-            }
-
             using RSA rsa = RSA.Create();
             rsa.ImportFromPem(publicKeyPem);
-            if (!rsa.VerifyData(data, DecodeBase64(signature), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))
+            if (!rsa.VerifyHash(sha256, DecodeBase64(signature), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))
             {
                 throw new CryptographicException("The update signature is invalid.");
             }
@@ -208,6 +211,5 @@ namespace SteelsFab.Data
         string Asset,
         ulong Size,
         string Sha256,
-        string Signature,
-        string SignatureAlgorithm);
+        string Signature);
 }

@@ -4,100 +4,69 @@ using System.IO;
 
 namespace SteelsFab.Data
 {
+    /// <summary>Tells how Android answered a request to install an update.</summary>
+    public enum AndroidInstallResult
+    {
+        /// <summary>The system installer is open and asks the user.</summary>
+        Opened,
+        /// <summary>The user has to allow this application to install packages first.</summary>
+        PermissionNeeded,
+        /// <summary>The package is not a newer version of this application signed with the same key.</summary>
+        Refused
+    }
+
     /// <summary>Builds the platform installer process for a verified downloaded update.</summary>
     public static class UpdateInstaller
     {
+        /// <summary>Gets or sets the function that hands a package to the Android installer; set by the Android host.</summary>
+        public static Func<string, AndroidInstallResult>? AndroidInstaller { get; set; }
+
         /// <summary>Creates the installer command for the specified package and platform target.</summary>
-        public static ProcessStartInfo CreateStartInfo(string packagePath, string target)
+        /// <param name="packagePath">The verified package.</param>
+        /// <param name="target">The release target of the package.</param>
+        /// <param name="executable">The program to start again when the installer supports it.</param>
+        public static ProcessStartInfo CreateStartInfo(string packagePath, string target, string executable)
         {
             ArgumentNullException.ThrowIfNull(packagePath);
+            ArgumentNullException.ThrowIfNull(target);
 
             return !File.Exists(packagePath)
                 ? throw new FileNotFoundException("The verified update package is missing.", packagePath)
-                : target is null
-                ? throw new ArgumentNullException(nameof(target))
                 : target switch
                 {
-                    "windows-x64" or "windows-arm64" => CreateWindowsStartInfo(packagePath),
-                    "windows-x64-msi" or "windows-arm64-msi" => CreateMsiStartInfo(packagePath),
-                    "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb" => CreateLinuxStartInfo(packagePath, "deb"),
-                    "linux-x64-rpm" or "linux-arm64-rpm" => CreateLinuxStartInfo(packagePath, "rpm"),
-                    "linux-x64-pacman" or "linux-arm64-pacman" => CreateLinuxStartInfo(packagePath, "pacman"),
-                    "macos-x64" or "macos-arm64" => CreateMacOsStartInfo(packagePath),
+                    "windows-x64" or "windows-arm64" => new ProcessStartInfo(packagePath, "/SILENT /CLOSEAPPLICATIONS /RELAUNCH=1")
+                    {
+                        UseShellExecute = true
+                    },
+                    "windows-x64-msi" or "windows-arm64-msi" => CreateMsiStartInfo(packagePath, executable),
+                    "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb"
+                        => Create("pkexec", "dpkg", "--install", packagePath),
+                    "linux-x64-rpm" or "linux-arm64-rpm" => Create("pkexec", "rpm", "-U", "--oldpackage", packagePath),
+                    "linux-x64-pacman" or "linux-arm64-pacman" => Create("pkexec", "pacman", "-U", "--noconfirm", packagePath),
+                    "macos-x64" or "macos-arm64" => Create("open", packagePath),
                     _ => throw new ArgumentException("No desktop installer exists for the update target.", nameof(target))
                 };
         }
 
-        private static ProcessStartInfo CreateWindowsStartInfo(string packagePath)
+        // Windows Installer cannot start the program itself, so the command prompt does it once the installation succeeds.
+        private static ProcessStartInfo CreateMsiStartInfo(string packagePath, string executable)
         {
-            return !packagePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-                ? throw new InvalidDataException("The Windows update package must be an .exe installer.")
-                : new ProcessStartInfo(packagePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS")
-                {
-                    UseShellExecute = true
-                };
-        }
-
-        private static ProcessStartInfo CreateMsiStartInfo(string packagePath)
-        {
-            if (!packagePath.EndsWith(".msi", StringComparison.OrdinalIgnoreCase))
+            return new ProcessStartInfo("cmd.exe",
+                $"/c start \"\" /wait msiexec /i \"{packagePath}\" /qb /norestart && start \"\" \"{executable}\"")
             {
-                throw new InvalidDataException("The Windows update package must be an .msi installer.");
-            }
-
-            ProcessStartInfo startInfo = new("msiexec") { UseShellExecute = false };
-            startInfo.ArgumentList.Add("/i");
-            startInfo.ArgumentList.Add(packagePath);
-            startInfo.ArgumentList.Add("/qn");
-            startInfo.ArgumentList.Add("/norestart");
-            return startInfo;
-        }
-
-        private static ProcessStartInfo CreateLinuxStartInfo(string packagePath, string packageFormat)
-        {
-            string suffix = packageFormat switch
-            {
-                "deb" => ".deb",
-                "rpm" => ".rpm",
-                "pacman" => ".pkg.tar.zst",
-                _ => throw new ArgumentOutOfRangeException(nameof(packageFormat))
+                UseShellExecute = false,
+                CreateNoWindow = true
             };
-            if (!packagePath.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-            {
-                throw new InvalidDataException($"The Linux update package must be a {suffix} installer.");
-            }
-
-            ProcessStartInfo startInfo = new("pkexec") { UseShellExecute = false };
-            if (packageFormat == "deb")
-            {
-                startInfo.ArgumentList.Add("dpkg");
-                startInfo.ArgumentList.Add("--install");
-            }
-            else if (packageFormat == "rpm")
-            {
-                startInfo.ArgumentList.Add("rpm");
-                startInfo.ArgumentList.Add("-U");
-                startInfo.ArgumentList.Add("--oldpackage");
-            }
-            else
-            {
-                startInfo.ArgumentList.Add("pacman");
-                startInfo.ArgumentList.Add("-U");
-                startInfo.ArgumentList.Add("--noconfirm");
-            }
-            startInfo.ArgumentList.Add(packagePath);
-            return startInfo;
         }
 
-        private static ProcessStartInfo CreateMacOsStartInfo(string packagePath)
+        private static ProcessStartInfo Create(string command, params string[] arguments)
         {
-            if (!packagePath.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase))
+            ProcessStartInfo startInfo = new(command) { UseShellExecute = false };
+            foreach (string argument in arguments)
             {
-                throw new InvalidDataException("The macOS update package must be a .pkg installer.");
+                startInfo.ArgumentList.Add(argument);
             }
 
-            ProcessStartInfo startInfo = new("open") { UseShellExecute = false };
-            startInfo.ArgumentList.Add(packagePath);
             return startInfo;
         }
     }
