@@ -297,35 +297,40 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private void DrawSelection(CanvasRenderTarget target, float strokeWidth)
         {
-            bool simplifySplines = layerToDraw.SelectedObjects.Count >= 100;
-            GeometryGroup? splines = null;
+            // Many shapes are drawn as one path; none of them shows nodes or control points then.
+            bool together = layerToDraw.SelectedObjects.Count >= 100;
+            GeometryGroup outlines = new();
             foreach (IDrawObject item in layerToDraw.SelectedObjects)
             {
-                if (simplifySplines && item.ObjectType == CommonEnums.EShape.Spline
-                    && geometries.TryGetValue(item, out Geometry? geometry) && geometry != null)
+                if (together && IsPlainOutline(item) && geometries.TryGetValue(item, out Geometry? geometry) && geometry != null)
                 {
-                    splines ??= new GeometryGroup();
-                    splines.Children.Add(geometry);
+                    outlines.Children.Add(geometry);
                     continue;
                 }
-                DrawSplines();
+
                 item.DrawDx(RenderTarget, DrawingCanvas);
             }
-            DrawSplines();
 
-            void DrawSplines()
+            if (outlines.Children.Count == 0)
             {
-                if (splines == null || splines.Children.Count == 0)
-                {
-                    return;
-                }
-
-                DisplayColors colors = target.DisplayBrush.DisplayColor;
-                Pen pen = new(colors.GetBrush(colors.SelectedObjectColor), strokeWidth);
-                Rect bounds = CanvasOperationPaths.IncludeStrokeBounds(null, splines, strokeWidth);
-                target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(null, pen, splines), EdgeMode.Antialias);
-                splines = null;
+                return;
             }
+
+            DisplayColors colors = target.DisplayBrush.DisplayColor;
+            Pen pen = new(colors.GetBrush(colors.SelectedObjectColor), strokeWidth);
+            Rect bounds = CanvasOperationPaths.IncludeStrokeBounds(null, outlines, strokeWidth);
+            target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(null, pen, outlines), EdgeMode.Antialias);
+            // The shapes stay and would keep reporting their changes to this group.
+            outlines.Children.Clear();
+        }
+
+        /// <summary>Whether a selected shape looks as it does otherwise, only in another color.</summary>
+        private static bool IsPlainOutline(IDrawObject item)
+        {
+            return item.ObjectType == CommonEnums.EShape.Spline || (!item.ShapeParam.IsDirty && !item.ShapeParam.HasEmptyPoint
+                && (item.GetType() == typeof(LineTool) || item.GetType() == typeof(CircleTool) || item.GetType() == typeof(ArcTool)
+                    || item.GetType() == typeof(Arc3Tool) || item.GetType() == typeof(CurveTool) || item.GetType() == typeof(EllipseTool)
+                    || item.GetType() == typeof(RectangleTool) || item.GetType() == typeof(PolygonTool) || item.GetType() == typeof(PolyLineTool)));
         }
     }
 }
