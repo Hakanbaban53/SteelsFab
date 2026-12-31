@@ -6,8 +6,11 @@ using System.Threading.Tasks;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
+using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
 using NetTopologySuite.Index.Strtree;
+using NetTopologySuite.Operation.Distance;
+using Envelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
 
 namespace SteelsFab.CadCam.CAD.Canvases
@@ -31,23 +34,32 @@ namespace SteelsFab.CadCam.CAD.Canvases
     /// <summary>Reads a drawing as plates with their holes, for the list beside the drawing.</summary>
     internal sealed class DrawingParts
     {
-        /// <summary>Shapes that close; a circle, as most holes are, says all about itself and has no outline.</summary>
-        private sealed record Contour(CloseShapeTool? Outline, IReadOnlyList<IDrawObject> Shapes);
+        /// <summary>Shapes that close. Most are holes, so a circle is only its middle and radius; everything else has an outline.</summary>
+        private sealed record Contour(CloseShapeTool? Outline, UnitPoint Center, double Radius, IReadOnlyList<IDrawObject> Shapes)
+        {
+            public Contour(CloseShapeTool? outline, IReadOnlyList<IDrawObject> shapes) : this(outline, default, 0, shapes)
+            {
+            }
 
-        private sealed record Part(Contour Contour, Region Region, SelectionFrame Frame, DrawingPartKind Kind, double Width, double Height,
+            public Contour(IDrawObject shape, CircleParameter circle) : this(null, circle.CenterPoint, circle.Radius, [shape])
+            {
+            }
+        }
+
+        private sealed record Part(Contour Contour, Region? Region, SelectionFrame Frame, DrawingPartKind Kind, double Width, double Height,
             bool IsRectangle, List<Part> Holes)
         {
             /// <summary>Two parts are the same when their outlines are and everything in them lies at the same places, also turned or turned over.</summary>
-            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {Form(Contour, Region, Kind, Width, Height, IsRectangle)}")
+            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {Form(Contour, Region, Width, Height, IsRectangle)}")
                 + "(" + Places(Region, Frame, IsRectangle, Holes) + ")";
 
             /// <summary>Turned over along either side; the last four only fit a square, whose sides can change places.</summary>
             private static readonly (bool Swap, int Along, int Up)[] Ways =
                 [(false, 1, 1), (false, -1, 1), (false, 1, -1), (false, -1, -1), (true, 1, 1), (true, -1, 1), (true, 1, -1), (true, -1, -1)];
 
-            private static string Form(Contour contour, Region region, DrawingPartKind kind, double width, double height, bool rectangle)
+            private static string Form(Contour contour, Region? region, double width, double height, bool rectangle)
             {
-                if (rectangle || kind == DrawingPartKind.Hole)
+                if (rectangle || region == null)
                 {
                     return rectangle ? "rectangle" : "circle";
                 }
@@ -60,7 +72,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     ((region.Length / (width + height)) + shift).ToString(digits, CultureInfo.InvariantCulture);
             }
 
-            private static string Places(Region region, SelectionFrame frame, bool rectangle, List<Part> holes)
+            private static string Places(Region? region, SelectionFrame frame, bool rectangle, List<Part> holes)
             {
                 if (holes.Count == 0)
                 {
@@ -69,7 +81,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 if (!rectangle)
                 {
                     // Such an outline has no axes that are sure to be found again when it is turned.
-                    UnitPoint middle = Middle(region);
+                    UnitPoint middle = region == null ? frame.Center : Middle(region);
                     return Join(holes.Select(hole => hole.Key + "@" + Twice(PointHelper.Distance(middle, hole.Frame.Center))));
                 }
 
@@ -91,7 +103,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             /// <summary>The room a cutout takes along the sides of its plate, which tells a lying slot from a standing one.</summary>
             private static (double Length, double Rise) Extent(Part hole, SelectionFrame frame)
             {
-                if (hole.Kind == DrawingPartKind.Hole)
+                if (hole.Region == null)
                 {
                     return (hole.Width, hole.Width);
                 }
@@ -127,15 +139,23 @@ namespace SteelsFab.CadCam.CAD.Canvases
         public static async Task<DrawingParts> ReadAsync(IReadOnlyList<IDrawObject> drawing)
         {
             Dictionary<IDrawObject, IDrawObject> originals = new(ReferenceEqualityComparer.Instance);
+            List<Contour> circles = [];
             foreach (IDrawObject shape in drawing.Where(IsContour))
             {
-                originals.Add(shape.Clone(), shape);
+                if (shape.ShapeParam is CircleParameter circle)
+                {
+                    circles.Add(new Contour(shape, circle));
+                }
+                else
+                {
+                    originals.Add(shape.Clone(), shape);
+                }
             }
 
-            DrawingParts parts = await Task.Run(() => Read(originals.Keys)).ConfigureAwait(false);
+            DrawingParts parts = await Task.Run(() => Read(originals.Keys, circles)).ConfigureAwait(false);
             IReadOnlyList<IDrawObject> Originals(IReadOnlyList<IDrawObject> copies)
             {
-                return [.. copies.Select(copy => originals[copy])];
+                return [.. copies.Select(copy => originals.GetValueOrDefault(copy, copy))];
             }
 
             return new DrawingParts
@@ -147,7 +167,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public static DrawingParts Read(IEnumerable<IDrawObject> drawing)
         {
-            List<Contour> closed = [];
+            return Read(drawing, []);
+        }
+
+        private static DrawingParts Read(IEnumerable<IDrawObject> drawing, List<Contour> closed)
+        {
             List<IDrawObject> pieces = [];
             foreach (IDrawObject shape in drawing)
             {
@@ -156,9 +180,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     continue;
                 }
 
-                if (shape.IsCloseShape)
+                if (shape.ShapeParam is CircleParameter circle)
                 {
-                    closed.Add(new Contour(shape.ShapeParam is CircleParameter ? null : CloseShapeTool.CreateCloseShapeFromDrawObject(shape.Clone()), [shape]));
+                    closed.Add(new Contour(shape, circle));
+                }
+                else if (shape.IsCloseShape)
+                {
+                    closed.Add(new Contour(CloseShapeTool.CreateCloseShapeFromDrawObject(shape.Clone()), [shape]));
                 }
                 else
                 {
@@ -279,30 +307,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private static List<Part> Nest(List<Contour> contours)
         {
-            if (contours.Count == 0)
-            {
-                return [];
-            }
-
             // From large to small, so the last contour found around another one is the one directly around it.
-            (Contour Contour, Region Region, double Area)[] sorted = [.. contours
-                .Select(contour => (Contour: contour, Region: RegionOf(contour)))
-                .Select(entry => (entry.Contour, entry.Region, entry.Region.Area)).OrderByDescending(entry => entry.Area)];
-            IPreparedGeometry?[] prepared = new IPreparedGeometry?[sorted.Length];
+            Place[] sorted = [.. contours.Select(contour => new Place(contour)).OrderByDescending(place => place.Area)];
             List<int>[] inside = [.. sorted.Select(_ => new List<int>())];
             List<int> outlines = [];
             STRtree<int> places = new();
             for (int index = 0; index < sorted.Length; index++)
             {
-                places.Insert(sorted[index].Region.EnvelopeInternal, index);
+                places.Insert(sorted[index].Bounds, index);
             }
 
             for (int inner = 0; inner < sorted.Length; inner++)
             {
-                int outer = places.Query(sorted[inner].Region.EnvelopeInternal).Where(index => sorted[index].Area > sorted[inner].Area &&
-                        sorted[index].Region.EnvelopeInternal.Contains(sorted[inner].Region.EnvelopeInternal))
-                    .OrderDescending().FirstOrDefault(index =>
-                        (prepared[index] ??= PreparedGeometryFactory.Prepare(sorted[index].Region)).Contains(sorted[inner].Region), -1);
+                int outer = places.Query(sorted[inner].Bounds).Where(index => sorted[index].Area > sorted[inner].Area)
+                    .OrderDescending().FirstOrDefault(index => sorted[index].Holds(sorted[inner]), -1);
                 (outer < 0 ? outlines : inside[outer]).Add(inner);
             }
 
@@ -314,24 +332,69 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        private static Region RegionOf(Contour contour)
+        /// <summary>
+        /// Where a contour lies, in contour coordinates. Circles are compared by their middle and radius, which is exact and needs
+        /// no outline of many corners for each hole.
+        /// </summary>
+        private sealed class Place
         {
-            if (contour.Outline is { } outline)
+            /// <summary>How far a hole may reach over an edge it touches and still count as lying inside.</summary>
+            private static double Slack => CommonConstants.MeetTolerance / 10;
+
+            private readonly Coordinate center;
+            private readonly double radius;
+            private IPreparedGeometry? prepared;
+            private IndexedFacetDistance? edges;
+
+            public Place(Contour contour)
             {
-                return outline.GetContourRegion(CommonConstants.MeetTolerance);
+                Contour = contour;
+                Region = contour.Outline?.GetContourRegion(CommonConstants.MeetTolerance);
+                center = new Coordinate(contour.Center.XWhole, -contour.Center.YWhole);
+                radius = contour.Radius;
+                Area = Region?.Area ?? (Math.PI * radius * radius);
+                Bounds = Region?.EnvelopeInternal ?? new Envelope(center.X - radius, center.X + radius, center.Y - radius, center.Y + radius);
             }
 
-            CircleParameter circle = (CircleParameter)contour.Shapes[0].ShapeParam;
-            return ShapeClippingHelper.CircleRegion(CanvasContour.ToContourPoint(circle.CenterPoint), circle.Radius);
+            public Contour Contour { get; }
+
+            /// <summary>Null for a circle.</summary>
+            public Region? Region { get; }
+            public double Area { get; }
+            public Envelope Bounds { get; }
+
+            public bool Holds(Place inner)
+            {
+                if (inner.Region != null)
+                {
+                    return Bounds.Contains(inner.Bounds) && (Region == null
+                        ? Array.TrueForAll(inner.Region.Coordinates, corner => corner.Distance(center) <= radius + Slack)
+                        : (prepared ??= PreparedGeometryFactory.Prepare(Region)).Contains(inner.Region));
+                }
+
+                double room = inner.radius - Slack;
+                if (Region == null)
+                {
+                    return center.Distance(inner.center) + room <= radius;
+                }
+
+                if (!Bounds.Contains(inner.center))
+                {
+                    return false;
+                }
+
+                Point middle = Region.Factory.CreatePoint(inner.center);
+                return (prepared ??= PreparedGeometryFactory.Prepare(Region)).Contains(middle)
+                    && (edges ??= new IndexedFacetDistance(Region)).Distance(middle) >= room;
+            }
         }
 
-        private static Part Describe(Contour contour, Region region, List<Part> holes, bool hole)
+        private static Part Describe(Contour contour, Region? region, List<Part> holes, bool hole)
         {
             if (contour.Outline is not { } outline)
             {
-                CircleParameter circle = (CircleParameter)contour.Shapes[0].ShapeParam;
-                double diameter = circle.Radius * 2;
-                return new Part(contour, region, new SelectionFrame(circle.CenterPoint, diameter, diameter, 0), DrawingPartKind.Hole, diameter, diameter, false, holes);
+                double diameter = contour.Radius * 2;
+                return new Part(contour, region, new SelectionFrame(contour.Center, diameter, diameter, 0), DrawingPartKind.Hole, diameter, diameter, false, holes);
             }
 
             RectangleF bounds = contour.Shapes[0].GetBoundingRectWOThreshold();

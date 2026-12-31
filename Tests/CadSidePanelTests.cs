@@ -60,6 +60,43 @@ namespace SteelsFab.Tests
             Assert.Empty(parts.OpenContours);
         }
 
+        /// <summary>A hole against the edge lies in its plate wherever that is and however it leans; one over the edge does not.</summary>
+        [Theory]
+        [InlineData(0, 1)]
+        [InlineData(0.5, 0)]
+        public void AHoleAgainstTheEdgeLiesInItsPlate(double over, int depth)
+        {
+            for (int angle = 0; angle < 90; angle += 3)
+            {
+                (double sin, double cos) = Math.SinCos(angle * Math.PI / 180);
+                (double X, double Y) At(double along, double up)
+                {
+                    return ((angle * 41.37) + (along * cos) - (up * sin), (angle * 17.91) + (along * sin) + (up * cos));
+                }
+
+                LineTool Side((double X, double Y) from, (double X, double Y) to)
+                {
+                    return Line(from.X, from.Y, to.X, to.Y);
+                }
+
+                double radius = 3 + (angle / 7.0);
+                (double x, double y) = At(50, radius - over);
+
+                DrawingParts parts = DrawingParts.Read([Side(At(0, 0), At(100, 0)), Side(At(100, 0), At(100, 50)), Side(At(100, 50), At(0, 50)),
+                    Side(At(0, 50), At(0, 0)), Circle(x, y, 2 * radius)]);
+
+                Assert.Equal(depth, Assert.Single(parts.Groups, group => group.Kind == DrawingPartKind.Hole).Depth);
+            }
+        }
+
+        [Fact]
+        public void ASquareCutOutOfADiscLiesInIt()
+        {
+            Assert.Equal(["0 1 Hole Ø100", "1 1 Cutout 60 × 40"], Describe(DrawingParts.Read([Circle(0, 0, 100), Rectangle(-30, -20, 60, 40)])));
+            // Its corners reach over the edge of the disc, though it is no wider than the disc.
+            Assert.DoesNotContain(DrawingParts.Read([Circle(0, 0, 100), Rectangle(-40, -40, 80, 80)]).Groups, group => group.Depth > 0);
+        }
+
         [Fact]
         public void EqualPlatesCountTogetherOnlyWithEqualHoles()
         {
