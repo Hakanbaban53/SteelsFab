@@ -3,6 +3,7 @@ using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System;
@@ -1192,7 +1193,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool DoUndo(ICanvas canvas)
         {
-            return UndoRedoBuffer.DoUndo(canvas);
+            // New shapes are drawn apart from the layer until it is built again.
+            if (canvas is CadCanvas { CurrentCommand: DrawCommand draw })
+            {
+                draw.UpdateLayerGeometry();
+            }
+            bool done = UndoRedoBuffer.DoUndo(canvas);
+            ForgetRemovedShapes(canvas);
+            return done;
         }
 
         public override bool CanRedo()
@@ -1202,7 +1210,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool DoRedo(ICanvas canvas)
         {
-            return UndoRedoBuffer.DoRedo(canvas);
+            bool done = UndoRedoBuffer.DoRedo(canvas);
+            ForgetRemovedShapes(canvas);
+            return done;
         }
 
         public override void SetUndoRedoEditedNode(string shapeId, int pointToEdit, UnitPoint originalPoint, UnitPoint movedPoint)
@@ -1255,6 +1265,31 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 canvasLayer.ClearRTree();
             });
+        }
+
+        /// <summary>
+        /// Shapes under the pointer and selected ones are drawn on top of the drawing, so one that undo took away would stay visible
+        /// and look selected. In CAM the selection can also hold edges, which are in no layer.
+        /// </summary>
+        private void ForgetRemovedShapes(ICanvas canvas)
+        {
+            if (canvas is not CadCanvas)
+            {
+                return;
+            }
+
+            ClearMouseHoverList();
+            if (SelectedCount == 0)
+            {
+                return;
+            }
+
+            HashSet<IDrawObject> present = [.. AllCanvasLayers.Append(DimensionLayer).Append(ImageLayer)
+                .Where(layer => layer?.Objects != null).SelectMany(layer => layer.Objects)];
+            foreach (IDrawObject removed in SelectedObjects.Where(shape => !present.Contains(shape)).ToList())
+            {
+                RemoveFromSelectedObjectList(removed);
+            }
         }
 
         private void ResetSelection()

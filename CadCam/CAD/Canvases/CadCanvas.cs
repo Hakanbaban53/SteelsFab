@@ -75,6 +75,29 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return shape is DimensionTool or CompositeDimensionTool || Math.Max(bounds.Width, bounds.Height) >= 2 * HandleReach;
         }
 
+        /// <summary>The handle of the selection that the pointer is on, in the order in which a press looks for them.</summary>
+        internal UnitPoint? HandleUnder(UnitPoint pointer)
+        {
+            if (CurrentCommand is not (SelectCommand or NoneCommand) || IsMultiSelecting || DataModel.SelectedCount == 0)
+            {
+                return null;
+            }
+
+            IEnumerable<UnitPoint> handles = CornerRadiusDrag.Handles(this, out _, out _, out _).Select(handle => handle.At)
+                .Concat(SelectionResize.Handles(this, out _));
+            if (SelectionRotate.Handle(this) is { } rotate)
+            {
+                handles = handles.Append(rotate.At);
+            }
+
+            foreach (UnitPoint handle in handles.Where(handle => PointHelper.Distance(handle, pointer) <= HandleReach))
+            {
+                return handle;
+            }
+
+            return DataModel.SelectedCount == 1 ? NodeUnder(DataModel.SelectedObjects.First(), pointer) : null;
+        }
+
         /// <summary>The point to edit a shape at when the pointer is on one of its handles, or null when it is not.</summary>
         internal UnitPoint? NodeUnder(IDrawObject shape, UnitPoint pointer)
         {

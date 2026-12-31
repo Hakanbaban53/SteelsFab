@@ -36,6 +36,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return IsClaimed;
         }
 
+        /// <summary>A finger that stays down keeps belonging to the gesture until the last one is lifted.</summary>
         internal void Release(IPointer pointer)
         {
             _ = contacts.Remove(pointer);

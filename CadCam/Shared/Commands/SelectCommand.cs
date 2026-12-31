@@ -38,6 +38,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private CornerRadiusDrag? radiusDrag;
         private SelectionResize? resize;
+        private SelectionRotate? rotate;
 
         public ICommand? ParentCommand { get; set; }
 
@@ -138,6 +139,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
+        /// <summary>How far the selection is being turned right now; null when it is not.</summary>
+        internal double? TurnedBy => rotate?.Angle;
+
         /// <summary>Puts back what is being dragged; the selection stays.</summary>
         internal void GiveUpDrag()
         {
@@ -145,6 +149,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             radiusDrag = null;
             resize?.Cancel();
             resize = null;
+            rotate?.Cancel();
+            rotate = null;
             dragShape = null;
         }
 
@@ -229,7 +235,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
             }
             if (CurrentCanvas is CadCanvas cadCanvas && CurrentCanvas.InputModifiers == KeyModifiers.None &&
-                ((radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null || (resize = SelectionResize.Start(cadCanvas, MousePoint)) != null))
+                ((radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null || (resize = SelectionResize.Start(cadCanvas, MousePoint)) != null ||
+                (rotate = SelectionRotate.Start(cadCanvas, MousePoint)) != null))
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.SelectMove;
                 return;
@@ -277,6 +284,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 resize.Move(MousePoint);
                 return;
             }
+            if (rotate != null)
+            {
+                rotate.Move(MousePoint);
+                return;
+            }
             if (dragShape is { } shape && HasDragged())
             {
                 StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
@@ -297,6 +309,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 resize.Finish(MousePoint);
                 resize = null;
+                return;
+            }
+            if (rotate != null)
+            {
+                rotate.Finish(MousePoint);
+                rotate = null;
                 return;
             }
             // A touch drag can arrive as a press and a release without moves in between.

@@ -22,6 +22,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         internal bool UsesScreenColors { get; private set; }
         internal Color SheetColor { get; private set; }
         internal Color GridColor { get; private set; }
+        internal Color WideGridColor { get; private set; }
         internal IBrush? SelectedPartFill { get; private set; }
 
         public Color BackgroundColor { get; private set; }
@@ -66,6 +67,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             BackgroundColor = screen ? CanvasTheme.Background(configuredBackground, AppTheme.IsDark) : configuredBackground;
             SheetColor = screen ? CanvasTheme.Sheet(BackgroundColor) : BackgroundColor;
             GridColor = screen ? CanvasTheme.Grid(BackgroundColor) : Colors.Transparent;
+            WideGridColor = screen ? CanvasTheme.WideGrid(BackgroundColor) : Colors.Transparent;
             DrawingColor = ResolveInk(configuration.DrawingColor);
             SelectedObjectColor = ResolveInk(configuration.SelectedObjectColor);
             SelectedPartFill = new ImmutableSolidColorBrush(SelectedObjectColor, 0.28);
