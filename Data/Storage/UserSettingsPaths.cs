@@ -27,6 +27,8 @@ namespace SteelsFab.Data.Storage
         public static string SceneRenderingPreference => Path.Combine(ApplicationPaths.ProfileRoot, "rendering3d.mode");
         /// <summary>Gets the path to the saved workspace tab.</summary>
         public static string WorkspaceTabPreference => Path.Combine(ApplicationPaths.ProfileRoot, "workspace.tab");
+        /// <summary>Gets the path to the saved update preference.</summary>
+        public static string UpdatePreference => Path.Combine(ApplicationPaths.ProfileRoot, "updates.json");
         /// <summary>Gets the path used by the legacy consumable cost file.</summary>
         public static string LegacyConsumableCosts => Path.Combine(ApplicationPaths.ProfileDataDirectory, "ConsumableCosts.xml");
         /// <summary>Gets the path used by the legacy sheet stock file.</summary>

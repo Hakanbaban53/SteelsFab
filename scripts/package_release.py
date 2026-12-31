@@ -248,7 +248,7 @@ def make_msi(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Pa
             encoding="utf-8",
         )
         subprocess.run(
-            ["wix", "build", "-d", f"PayloadDir={publish_dir}", str(source), "-arch", wix_arch, "-o", str(package)],
+            ["wix", "build", "-d", f"PayloadDir={publish_dir}", str(source), "-arch", wix_arch, "-pdbtype", "none", "-o", str(package)],
             check=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,

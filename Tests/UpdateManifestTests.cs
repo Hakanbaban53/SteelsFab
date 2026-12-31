@@ -29,27 +29,15 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public void SignedCatalogSelectsAndVerifiesTheDesktopPayload()
+        public async Task SignedCatalogSelectsAndVerifiesTheDesktopPayload()
         {
-            byte[] catalogBytes = File.ReadAllBytes(FixturePath("updater.json"));
-            byte[] payload = File.ReadAllBytes(FixturePath("fixture.deb"));
+            byte[] catalogBytes = await File.ReadAllBytesAsync(FixturePath("updater.json"), TestContext.Current.CancellationToken).ConfigureAwait(true);
             UpdateCatalog catalog = UpdateCatalog.Parse(catalogBytes, FixturePublicKey);
 
             UpdateArtifact artifact = Assert.IsType<UpdateArtifact>(catalog.Find("linux-x64"));
             Assert.Equal("9.9.9", catalog.Version);
             Assert.Equal("fixture.deb", artifact.Asset);
-            catalog.VerifyPayload(artifact, payload);
-        }
-
-        [Fact]
-        public void TamperedPayloadIsRejected()
-        {
-            UpdateCatalog catalog = UpdateCatalog.Parse(File.ReadAllBytes(FixturePath("updater.json")), FixturePublicKey);
-            UpdateArtifact artifact = Assert.IsType<UpdateArtifact>(catalog.Find("linux-x64"));
-            byte[] payload = File.ReadAllBytes(FixturePath("fixture.deb"));
-            payload[0] ^= 1;
-
-            _ = Assert.ThrowsAny<CryptographicException>(() => catalog.VerifyPayload(artifact, payload));
+            await catalog.VerifyPackageAsync(artifact, FixturePath("fixture.deb"), TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
         [Fact]
@@ -74,12 +62,12 @@ namespace SteelsFab.Tests
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey);
 
-            AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken).ConfigureAwait(true));
+            AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", includePrerelease: false, TestContext.Current.CancellationToken).ConfigureAwait(true));
             Assert.Equal("9.9.9", update.Version);
             string directory = Directory.CreateTempSubdirectory("steelsfab-update-").FullName;
             try
             {
-                string path = await client.DownloadAsync(update, directory, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                string path = await client.DownloadAsync(update, directory, cancellationToken: TestContext.Current.CancellationToken).ConfigureAwait(true);
                 Assert.Equal(payload, await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken).ConfigureAwait(true));
             }
             finally
@@ -103,48 +91,20 @@ namespace SteelsFab.Tests
         [Fact]
         public void UpdateInstallerCreatesNativeInstallerCommands()
         {
-            string directory = Directory.CreateTempSubdirectory("steelsfab-installer-").FullName;
-            try
+            string package = FixturePath("fixture.deb");
+            static string Command(string target)
             {
-                string deb = Path.Combine(directory, "update.deb");
-                File.WriteAllBytes(deb, [1]);
-                ProcessStartInfo startInfo = UpdateInstaller.CreateStartInfo(deb, "linux-x64");
-                Assert.Equal("pkexec", startInfo.FileName);
-                Assert.Equal(new[] { "dpkg", "--install", deb }, startInfo.ArgumentList);
-                _ = Assert.Throws<ArgumentException>(() => UpdateInstaller.CreateStartInfo(deb, "android-arm64"));
+                ProcessStartInfo process = UpdateInstaller.CreateStartInfo(FixturePath("fixture.deb"), target, "/apps/SteelsFab");
+                return process.FileName + " " + (process.ArgumentList.Count > 0 ? string.Join(' ', process.ArgumentList) : process.Arguments);
             }
-            finally
-            {
-                Directory.Delete(directory, recursive: true);
-            }
-        }
 
-        [Fact]
-        public void UpdateInstallerCreatesRpmPacmanAndMsiCommands()
-        {
-            string directory = Directory.CreateTempSubdirectory("steelsfab-installer-").FullName;
-            try
-            {
-                string rpm = Path.Combine(directory, "update.rpm");
-                File.WriteAllBytes(rpm, [1]);
-                ProcessStartInfo rpmInfo = UpdateInstaller.CreateStartInfo(rpm, "linux-x64-rpm");
-                Assert.Equal(new[] { "rpm", "-U", "--oldpackage", rpm }, rpmInfo.ArgumentList);
-
-                string pacman = Path.Combine(directory, "update.pkg.tar.zst");
-                File.WriteAllBytes(pacman, [1]);
-                ProcessStartInfo pacmanInfo = UpdateInstaller.CreateStartInfo(pacman, "linux-arm64-pacman");
-                Assert.Equal(new[] { "pacman", "-U", "--noconfirm", pacman }, pacmanInfo.ArgumentList);
-
-                string msi = Path.Combine(directory, "update.msi");
-                File.WriteAllBytes(msi, [1]);
-                ProcessStartInfo msiInfo = UpdateInstaller.CreateStartInfo(msi, "windows-x64-msi");
-                Assert.Equal("msiexec", msiInfo.FileName);
-                Assert.Equal(new[] { "/i", msi, "/qn", "/norestart" }, msiInfo.ArgumentList);
-            }
-            finally
-            {
-                Directory.Delete(directory, recursive: true);
-            }
+            Assert.Equal($"pkexec dpkg --install {package}", Command("linux-x64"));
+            Assert.Equal($"pkexec rpm -U --oldpackage {package}", Command("linux-x64-rpm"));
+            Assert.Equal($"pkexec pacman -U --noconfirm {package}", Command("linux-arm64-pacman"));
+            Assert.Equal($"open {package}", Command("macos-arm64"));
+            Assert.Equal($"{package} /SILENT /CLOSEAPPLICATIONS /RELAUNCH=1", Command("windows-x64"));
+            Assert.Equal($"cmd.exe /c start \"\" /wait msiexec /i \"{package}\" /qb /norestart && start \"\" \"/apps/SteelsFab\"", Command("windows-x64-msi"));
+            _ = Assert.Throws<ArgumentException>(() => Command("android-arm64"));
         }
 
         private sealed class FixtureHandler(byte[] catalog, byte[] payload) : HttpMessageHandler

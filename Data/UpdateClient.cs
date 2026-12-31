@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
@@ -16,6 +17,7 @@ namespace SteelsFab.Data
     /// <summary>Reads the signed GitHub release catalog and downloads a verified package.</summary>
     public sealed class UpdateClient
     {
+        private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
         private readonly HttpClient httpClient;
         private readonly string publicKeyPem;
 
@@ -52,24 +54,6 @@ namespace SteelsFab.Data
         /// <summary>Gets the release listing endpoint.</summary>
         public Uri ReleasesUri { get; }
 
-        /// <summary>Gets the release target for the current platform, if supported.</summary>
-        public static string GetCurrentTarget()
-        {
-            string? overrideTarget = Environment.GetEnvironmentVariable("STEELSFAB_UPDATE_TARGET");
-            if (!string.IsNullOrWhiteSpace(overrideTarget))
-            {
-                return overrideTarget;
-            }
-
-            Architecture machine = RuntimeInformation.OSArchitecture;
-            string? architecture = machine == Architecture.Arm64 ? "arm64" : machine == Architecture.X64 ? "x64" : null;
-            return architecture is null
-                ? string.Empty
-                : OperatingSystem.IsWindows()
-                ? $"windows-{architecture}"
-                : OperatingSystem.IsLinux() ? $"linux-{architecture}-deb" : OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
-        }
-
         /// <summary>Creates a client from the product repository and optional configured endpoint.</summary>
         public static UpdateClient CreateDefault(HttpClient? httpClient = null)
         {
@@ -80,12 +64,6 @@ namespace SteelsFab.Data
         }
 
         /// <summary>Finds a newer release with a verified manifest for the specified target.</summary>
-        public async Task<AvailableUpdate?> CheckAsync(string currentVersion, string target, CancellationToken cancellationToken = default)
-        {
-            return await CheckAsync(currentVersion, target, includePrerelease: false, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>Finds a newer release with a verified manifest for the specified target.</summary>
         public async Task<AvailableUpdate?> CheckAsync(
             string currentVersion,
             string target,
@@ -93,9 +71,8 @@ namespace SteelsFab.Data
             CancellationToken cancellationToken = default)
         {
             SemanticVersion current = SemanticVersion.Parse(currentVersion);
-            using Stream stream = await httpClient.GetStreamAsync(ReleasesUri, cancellationToken).ConfigureAwait(false);
-            List<ReleaseDocument> releases = await JsonSerializer.DeserializeAsync<List<ReleaseDocument>>(stream, cancellationToken: cancellationToken).ConfigureAwait(false)
-                ?? [];
+            byte[] listing = await GetAsync(ReleasesUri, cancellationToken).ConfigureAwait(false);
+            List<ReleaseDocument> releases = JsonSerializer.Deserialize<List<ReleaseDocument>>(listing) ?? [];
             foreach (ReleaseDocument release in releases
                 .Where(item => !item.Draft && (includePrerelease || !item.Prerelease)
                     && SemanticVersion.TryParse(item.TagName?.TrimStart('v'), out SemanticVersion version)
@@ -110,13 +87,13 @@ namespace SteelsFab.Data
                     continue;
                 }
 
-                byte[] catalogBytes = await httpClient.GetByteArrayAsync(catalogAsset.DownloadUrl, cancellationToken).ConfigureAwait(false);
+                byte[] catalogBytes = await GetAsync(catalogAsset.DownloadUrl, cancellationToken).ConfigureAwait(false);
                 UpdateCatalog catalog;
                 try
                 {
                     catalog = UpdateCatalog.Parse(catalogBytes, publicKeyPem);
                 }
-                catch (Exception error) when (error is InvalidDataException or System.Security.Cryptography.CryptographicException or JsonException)
+                catch (Exception error) when (error is InvalidDataException or CryptographicException or JsonException)
                 {
                     continue;
                 }
@@ -143,19 +120,137 @@ namespace SteelsFab.Data
             return null;
         }
 
-        /// <summary>Downloads and verifies the package before moving it to the requested directory.</summary>
-        public async Task<string> DownloadAsync(AvailableUpdate update, string directory, CancellationToken cancellationToken = default)
+        /// <summary>Downloads the package to the requested directory, or reuses the one that is already there, and verifies it.</summary>
+        /// <param name="update">The update to download.</param>
+        /// <param name="directory">The directory that holds only update packages. Packages of other versions are removed from it.</param>
+        /// <param name="progress">Receives the number of bytes downloaded so far.</param>
+        /// <param name="cancellationToken">Stops the download.</param>
+        public async Task<string> DownloadAsync(AvailableUpdate update, string directory, IProgress<long>? progress = null,
+            CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(update);
 
-            byte[] bytes = await httpClient.GetByteArrayAsync(update.DownloadUri, cancellationToken).ConfigureAwait(false);
-            update.Catalog.VerifyPayload(update.Artifact, bytes);
             _ = Directory.CreateDirectory(directory);
+            RemovePackages(directory, except: update.Artifact.Asset);
+            if (await FindPackageAsync(update, directory, cancellationToken).ConfigureAwait(false) is { } downloaded)
+            {
+                return downloaded;
+            }
+
             string path = Path.Combine(directory, update.Artifact.Asset);
             string temporary = path + ".download";
-            await File.WriteAllBytesAsync(temporary, bytes, cancellationToken).ConfigureAwait(false);
-            File.Move(temporary, path, overwrite: true);
-            return path;
+            try
+            {
+                await DownloadFileAsync(update, temporary, progress, cancellationToken).ConfigureAwait(false);
+                await update.Catalog.VerifyPackageAsync(update.Artifact, temporary, cancellationToken).ConfigureAwait(false);
+                File.Move(temporary, path, overwrite: true);
+                return path;
+            }
+            finally
+            {
+                File.Delete(temporary);
+            }
+        }
+
+        /// <summary>Finds the package of an update that was downloaded before, if it is still intact.</summary>
+        public static async Task<string?> FindPackageAsync(AvailableUpdate update, string directory, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(update);
+
+            string path = Path.Combine(directory, update.Artifact.Asset);
+            if (!File.Exists(path))
+            {
+                return null;
+            }
+
+            try
+            {
+                await update.Catalog.VerifyPackageAsync(update.Artifact, path, cancellationToken).ConfigureAwait(false);
+                return path;
+            }
+            catch (CryptographicException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Removes downloaded packages that are no longer needed.</summary>
+        public static void RemovePackages(string directory, string? except)
+        {
+            if (!Directory.Exists(directory))
+            {
+                return;
+            }
+
+            foreach (string file in Directory.EnumerateFiles(directory).Where(file => Path.GetFileName(file) != except))
+            {
+                try
+                {
+                    File.Delete(file);
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                {
+                    // An installer may still be reading it; the next check tries again.
+                    Trace.TraceWarning($"Unable to remove an old update: {error.Message}");
+                }
+            }
+        }
+
+        private async Task DownloadFileAsync(AvailableUpdate update, string path, IProgress<long>? progress, CancellationToken cancellationToken)
+        {
+            if (update.DownloadUri.Scheme != Uri.UriSchemeHttps && !update.DownloadUri.IsLoopback)
+            {
+                throw new InvalidDataException("The update package must be downloaded over HTTPS.");
+            }
+
+            // A slow connection may take as long as it needs, so only a stalled one is given up.
+            using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            stall.CancelAfter(StallTimeout);
+            try
+            {
+                using HttpResponseMessage response = await httpClient.GetAsync(update.DownloadUri, HttpCompletionOption.ResponseHeadersRead, stall.Token).ConfigureAwait(false);
+                _ = response.EnsureSuccessStatusCode();
+                using Stream source = await response.Content.ReadAsStreamAsync(stall.Token).ConfigureAwait(false);
+                using FileStream destination = File.Create(path);
+                byte[] buffer = new byte[128 * 1024];
+                ulong total = 0;
+                long reported = 0;
+                int read;
+                while ((read = await source.ReadAsync(buffer, stall.Token).ConfigureAwait(false)) > 0)
+                {
+                    stall.CancelAfter(StallTimeout);
+                    total += (ulong)read;
+                    if (total > update.Artifact.Size)
+                    {
+                        throw new InvalidDataException("The update package is larger than its manifest says.");
+                    }
+
+                    await destination.WriteAsync(buffer.AsMemory(0, read), stall.Token).ConfigureAwait(false);
+                    if ((long)total - reported >= 256 * 1024 || total == update.Artifact.Size)
+                    {
+                        reported = (long)total;
+                        progress?.Report(reported);
+                    }
+                }
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new TimeoutException("The update server stopped answering.");
+            }
+        }
+
+        private async Task<byte[]> GetAsync(Uri uri, CancellationToken cancellationToken)
+        {
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(StallTimeout);
+            try
+            {
+                return await httpClient.GetByteArrayAsync(uri, timeout.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new TimeoutException("The update server did not answer.");
+            }
         }
 
         private sealed class ReleaseDocument
@@ -221,8 +316,30 @@ namespace SteelsFab.Data
                     ? result
                     : Prerelease.Length == 0 && other.Prerelease.Length != 0
                     ? 1
-                    : Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
+                    : Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : ComparePrerelease(Prerelease, other.Prerelease);
             }
+
+            // Numbers are compared as numbers, so beta.10 comes after beta.2.
+            private static int ComparePrerelease(string left, string right)
+            {
+                string[] leftParts = left.Split('.');
+                string[] rightParts = right.Split('.');
+                for (int i = 0; i < Math.Min(leftParts.Length, rightParts.Length); i++)
+                {
+                    bool leftIsNumber = int.TryParse(leftParts[i], NumberStyles.None, CultureInfo.InvariantCulture, out int leftNumber);
+                    bool rightIsNumber = int.TryParse(rightParts[i], NumberStyles.None, CultureInfo.InvariantCulture, out int rightNumber);
+                    int result = leftIsNumber && rightIsNumber ? leftNumber.CompareTo(rightNumber)
+                        : leftIsNumber != rightIsNumber ? (leftIsNumber ? -1 : 1)
+                        : string.CompareOrdinal(leftParts[i], rightParts[i]);
+                    if (result != 0)
+                    {
+                        return result;
+                    }
+                }
+
+                return leftParts.Length.CompareTo(rightParts.Length);
+            }
+
             public override string ToString()
             {
                 return $"{Major}.{Minor}.{Patch}" + (Prerelease.Length == 0 ? string.Empty : $"-{Prerelease}");

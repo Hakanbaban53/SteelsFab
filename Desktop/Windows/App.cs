@@ -2,6 +2,7 @@ using SteelsFab.CadCam;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
+using System.ComponentModel;
 using SteelsFab.CadCam.Shared.Controls;
 using System.Diagnostics;
 using System.Globalization;
@@ -25,6 +26,7 @@ namespace SteelsFab.Desktop.Windows
     internal sealed class App : Application, IDisposable
     {
         private Mutex? instanceMutex;
+        private ProcessStartInfo? startAfterExit;
         private DesktopArguments startup = null!;
 
         [STAThread]
@@ -192,6 +194,16 @@ namespace SteelsFab.Desktop.Windows
             Configuration.ValidateConfiguration();
         }
 
+        /// <summary>Closes the application, unless the user keeps it open for unsaved work, and then starts the process.</summary>
+        internal void CloseAndStart(ProcessStartInfo process)
+        {
+            startAfterExit = process;
+            if ((ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.TryShutdown() != true)
+            {
+                startAfterExit = null;
+            }
+        }
+
         private void OnExit(object? sender, ControlledApplicationLifetimeExitEventArgs e)
         {
             AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
@@ -200,6 +212,17 @@ namespace SteelsFab.Desktop.Windows
             {
                 instanceMutex.Dispose();
                 ApplicationExtensions.DeleteInstanceBaseDirectory();
+            }
+            if (startAfterExit != null)
+            {
+                try
+                {
+                    using Process? process = Process.Start(startAfterExit);
+                }
+                catch (Win32Exception exception)
+                {
+                    ExceptionHelper.LogError(exception);
+                }
             }
         }
 

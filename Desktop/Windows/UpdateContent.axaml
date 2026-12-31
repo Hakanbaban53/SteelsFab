@@ -8,7 +8,7 @@
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="8" />
-      <Setter Property="Padding" Value="18" />
+      <Setter Property="Padding" Value="16" />
     </Style>
     <Style Selector="TextBlock.muted">
       <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
@@ -29,64 +29,45 @@
   </UserControl.Styles>
   <DockPanel Background="{DynamicResource ThemeSurface}">
     <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeRaised}"
-            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="22,12">
+            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="16,12">
       <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
-        <Button x:Name="CloseButton" Grid.Column="1" MinWidth="92" Padding="16,7"
+        <Button x:Name="CloseButton" Grid.Column="1" MinWidth="92" Padding="16,7" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                 Content="{DynamicResource Close}" IsCancel="True" Click="CloseDialog" />
-        <Button x:Name="CheckButton" Grid.Column="2" Classes="primary" MinWidth="150"
-                Content="{DynamicResource CheckForUpdates}" Click="CheckForUpdates" />
+        <Button x:Name="ActionButton" Grid.Column="2" Classes="primary" MinWidth="150" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                Click="RunAction" />
       </Grid>
     </Border>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-      <StackPanel Margin="28,26,28,20" Spacing="18">
-        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
-          <Border Width="58" Height="58" CornerRadius="29" Background="{DynamicResource ThemeAccent}"
-                  VerticalAlignment="Top">
-            <TextBlock Text="↻" FontSize="34" Foreground="White" HorizontalAlignment="Center"
-                       VerticalAlignment="Center" />
-          </Border>
-          <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-            <TextBlock Text="{DynamicResource UpdateTitle}" FontSize="27" FontWeight="SemiBold" />
-            <TextBlock Text="{DynamicResource UpdateSubtitle}" Classes="muted" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-
+      <StackPanel Margin="16" Spacing="12">
         <Border Classes="update-card">
-          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="5">
-            <TextBlock Text="{DynamicResource CurrentVersion}" Classes="muted" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{DynamicResource CurrentVersion}" Classes="muted" TextWrapping="Wrap" />
             <TextBlock Grid.Column="1" Text="{x:Static product:ProductIdentity.Version}" FontWeight="SemiBold" />
-            <TextBlock Grid.Row="1" Text="{DynamicResource UpdateTarget}" Classes="muted" />
-            <TextBlock x:Name="TargetText" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" />
           </Grid>
         </Border>
 
-        <Border x:Name="StatusCard" Classes="update-card">
+        <Border Classes="update-card">
           <StackPanel Spacing="8">
-            <TextBlock x:Name="StatusText" FontSize="17" FontWeight="SemiBold"
-                       Text="{DynamicResource CheckForUpdatesHint}" />
+            <TextBlock x:Name="StatusText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
             <TextBlock x:Name="StatusDetails" Classes="muted" TextWrapping="Wrap" />
-            <ProgressBar x:Name="DownloadProgress" IsVisible="False" Height="6" IsIndeterminate="True" />
+            <ProgressBar x:Name="DownloadProgress" Height="6" MinWidth="0" Maximum="1" />
             <HyperlinkButton x:Name="ReleaseLink" Content="{DynamicResource ViewRelease}"
                              HorizontalAlignment="Left" Padding="0" />
+            <CheckBox x:Name="SkipVersion" HorizontalAlignment="Stretch" IsCheckedChanged="SavePreference">
+              <TextBlock Text="{DynamicResource SkipVersion}" TextWrapping="Wrap" />
+            </CheckBox>
           </StackPanel>
         </Border>
 
-        <Border x:Name="AvailableCard" Classes="update-card" IsVisible="False">
-          <StackPanel Spacing="10">
-            <Grid ColumnDefinitions="*,Auto">
-              <StackPanel Spacing="3">
-                <TextBlock Text="{DynamicResource UpdateAvailable}" FontSize="18" FontWeight="SemiBold" />
-                <TextBlock x:Name="AvailableVersionText" Classes="muted" />
-              </StackPanel>
-              <TextBlock Grid.Column="1" x:Name="PackageText" Classes="muted" VerticalAlignment="Center" />
-            </Grid>
-            <TextBlock x:Name="ChecksumText" Classes="muted" TextWrapping="Wrap" />
-            <StackPanel Orientation="Horizontal" Spacing="10">
-              <Button x:Name="DownloadButton" Classes="primary" Content="{DynamicResource DownloadUpdate}"
-                      Click="DownloadUpdate" />
-              <Button x:Name="InstallButton" IsVisible="False" Classes="primary"
-                      Content="{DynamicResource InstallUpdate}" Click="InstallUpdate" />
-            </StackPanel>
+        <Border Classes="update-card">
+          <StackPanel Spacing="8">
+            <CheckBox x:Name="AutoCheck" HorizontalAlignment="Stretch" IsCheckedChanged="SavePreference">
+              <TextBlock Text="{DynamicResource AutoCheck}" TextWrapping="Wrap" />
+            </CheckBox>
+            <CheckBox x:Name="IncludePrerelease" HorizontalAlignment="Stretch" IsCheckedChanged="SavePreference">
+              <TextBlock Text="{DynamicResource IncludePrerelease}" TextWrapping="Wrap" />
+            </CheckBox>
           </StackPanel>
         </Border>
       </StackPanel>

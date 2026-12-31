@@ -62,5 +62,10 @@ Payload ve metadata RSA-SHA256 ile imzalanır. Bunun için GitHub’daki `releas
 Android işi ayrıca `STEELSFAB_ANDROID_KEYSTORE_BASE64` ve
 `STEELSFAB_SIGNING_PASSWORD` secret’larını kullanır. Bu parola hem güncelleme anahtarını hem keystore’u korur. Keystore PKCS12 biçiminde,
 anahtar adı `steelsfab` olmalıdır.
+Uygulama güncellemeyi açılışta ve dört saatte bir arar; arama, ön sürümler ve atlanan sürüm **Güncellemeler** penceresinden ayarlanır.
+Her kurulum kendi paketini alır: Windows'ta kurulum ya da MSI, Linux'ta dosyanın sahibi olan `dpkg`, `rpm` veya `pacman`, Android'de APK.
+Paket yöneticisiyle kurulmamış kopyalar yalnızca yeni sürümü haber verir. İndirilen paket kurulmadan önce imzasıyla doğrulanır.
+Android bir APK'yı ancak aynı anahtarla imzalanmışsa ve sürüm kodu daha yüksekse günceller; sürüm kodu `ApplicationRelease` değerinden hesaplanır.
+Bu yüzden her yayında sürüm numarası yükseltilmeli ve keystore değiştirilmemelidir.
 Portable hedefi bu akışa dahil değildir. Android tarafında yalnızca `android-arm64`
 paketi üretilir. Eski ARMv7, x86 ve x64 Android hedefleri çalıştırılmaz.

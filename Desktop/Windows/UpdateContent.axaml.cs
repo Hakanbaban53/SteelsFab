@@ -1,51 +1,55 @@
-using SteelsFab.CadCam.Shared.Core;
 using System;
-using System.Diagnostics;
 using System.Globalization;
-using System.Threading;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data;
+using SteelsFab.Data.Storage;
 
 namespace SteelsFab.Desktop.Windows
 {
-    internal partial class UpdateContent : UserControl, IDisposable
+    /// <summary>Shows what the updater is doing. The updater keeps working when this view is closed.</summary>
+    internal partial class UpdateContent : UserControl
     {
-        private readonly UpdateClient client;
-        private readonly string target;
-        private AvailableUpdate? availableUpdate;
-        private string downloadedPackage = null!;
-        private CancellationTokenSource? cancellation;
+        private readonly AppUpdater updater;
+        private readonly bool restartsByItself = OperatingSystem.IsWindows();
+        private bool refreshing;
 
         internal event Action? Finished;
-        internal event Action? InstallRequested;
 
         internal string Title => (string)Resources["UpdateTitle"]!;
 
-        internal UpdateContent(UpdateClient client, string target, AvailableUpdate? availableUpdate = null)
+        internal UpdateContent(AppUpdater updater)
         {
-            this.client = client ?? throw new ArgumentNullException(nameof(client));
-            this.target = target ?? string.Empty;
-            this.availableUpdate = availableUpdate;
+            this.updater = updater;
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "update");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-            TargetText.Text = string.IsNullOrWhiteSpace(target) ? Text("UnsupportedPlatform") : target;
-            if (ProductIdentity.RepositoryUri is { } repository)
-            {
-                ReleaseLink.NavigateUri = new Uri(repository.AbsoluteUri.TrimEnd('/') + "/releases", UriKind.Absolute);
-            }
+            Refresh();
+        }
 
-            if (availableUpdate != null)
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            updater.Changed += Refresh;
+            Refresh();
+            if (updater.Stage is UpdateStage.Idle or UpdateStage.UpToDate or UpdateStage.CheckFailed)
             {
-                ShowAvailableUpdate(availableUpdate);
+                _ = updater.CheckAsync();
             }
         }
 
-        internal void FocusCheckButton()
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
-            _ = CheckButton.Focus();
+            updater.Changed -= Refresh;
+            base.OnDetachedFromVisualTree(e);
+        }
+
+        internal void FocusAction()
+        {
+            _ = ActionButton.Focus();
         }
 
         private string Text(string key)
@@ -53,118 +57,91 @@ namespace SteelsFab.Desktop.Windows
             return Resources[key] as string ?? key;
         }
 
-        private void SetStatus(string titleKey, string? details = null)
+        private string Format(string key, object argument)
         {
-            StatusText.Text = Text(titleKey);
-            StatusDetails.Text = details ?? string.Empty;
+            return string.Format(CultureInfo.CurrentCulture, Text(key), argument);
         }
 
-        private async void CheckForUpdates(object? sender, RoutedEventArgs e)
+        private void Refresh()
         {
-            if (string.IsNullOrWhiteSpace(target))
+            refreshing = true;
+            UpdateStage stage = updater.Stage;
+            AvailableUpdate? update = updater.Update;
+            string version = update?.Version ?? ProductIdentity.Version;
+            (StatusText.Text, StatusDetails.Text) = stage switch
             {
-                SetStatus("UnsupportedPlatform");
-                return;
-            }
-            cancellation?.Cancel();
-            cancellation = new CancellationTokenSource();
-            CheckButton.IsEnabled = false;
-            AvailableCard.IsVisible = false;
-            DownloadProgress.IsVisible = true;
-            SetStatus("CheckingForUpdates", Text("UpdateServerHint"));
-            try
-            {
-                availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token).ConfigureAwait(true);
-                if (availableUpdate == null)
-                {
-                    SetStatus("NoUpdatesAvailable", string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("UpToDateDetails"), ProductIdentity.Version));
-                }
-                else
-                {
-                    ShowAvailableUpdate(availableUpdate);
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                SetStatus("UpdateCheckCancelled");
-            }
-            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
-            {
-                Data.CommonHelpers.ExceptionHelper.LogError(error);
-                SetStatus("UpdateCheckFailed", error.Message);
-            }
-            finally
-            {
-                DownloadProgress.IsVisible = false;
-                CheckButton.IsEnabled = true;
-            }
+                UpdateStage.UpToDate when !updater.IsSupported => (Text("UnsupportedPlatform"), string.Empty),
+                UpdateStage.UpToDate => (Text("NoUpdatesAvailable"), Format("UpToDateDetails", version)),
+                UpdateStage.CheckFailed => (Text("UpdateCheckFailed"), updater.FailureMessage),
+                UpdateStage.Available => (Format("UpdateAvailable", version),
+                    updater.CanInstall ? Megabytes((long)update!.Artifact.Size) : Text("ManualInstall")),
+                UpdateStage.Downloading => (Text("DownloadingUpdate"),
+                    $"{Megabytes(updater.DownloadedBytes)} / {Megabytes((long)update!.Artifact.Size)}"),
+                UpdateStage.DownloadFailed => (Text("UpdateDownloadFailed"), updater.FailureMessage),
+                UpdateStage.Downloaded => (Text("UpdateDownloaded"), Format("AvailableVersion", version)),
+                UpdateStage.Installing => (Text("InstallingUpdate"), string.Empty),
+                UpdateStage.InstallCancelled => (Text("InstallCancelled"), Format("AvailableVersion", version)),
+                UpdateStage.InstallFailed => (Text("UpdateInstallFailed"), updater.FailureMessage),
+                UpdateStage.PermissionNeeded => (Text("PermissionNeeded"), Text("PermissionDetails")),
+                UpdateStage.PackageRefused => (Text("UpdateInstallFailed"), Text("PackageRefused")),
+                UpdateStage.InstallerOpened => (Text("InstallerOpened"), Text("InstallerDetails")),
+                UpdateStage.Installed => (Text("UpdateInstalled"), Format("RestartDetails", version)),
+                UpdateStage.Idle or UpdateStage.Checking or _ => (Text("CheckingForUpdates"), string.Empty)
+            };
+            StatusDetails.IsVisible = !string.IsNullOrEmpty(StatusDetails.Text);
+
+            DownloadProgress.IsVisible = updater.IsBusy || stage == UpdateStage.Idle;
+            DownloadProgress.IsIndeterminate = stage != UpdateStage.Downloading;
+            DownloadProgress.Value = update == null ? 0 : (double)updater.DownloadedBytes / update.Artifact.Size;
+
+            ReleaseLink.IsVisible = update != null;
+            ReleaseLink.NavigateUri = update?.ReleaseUri;
+            SkipVersion.IsVisible = update != null && !updater.IsBusy && stage != UpdateStage.Installed;
+            SkipVersion.IsChecked = update != null && update.Version == updater.Preference.SkippedVersion;
+            AutoCheck.IsChecked = updater.Preference.AutoCheck;
+            IncludePrerelease.IsChecked = updater.Preference.IncludePrerelease;
+            IncludePrerelease.IsEnabled = !updater.IsBusy;
+
+            ActionButton.Content = Text(stage == UpdateStage.Downloading ? "CancelDownload"
+                : CanDownloadNow ? "DownloadUpdate"
+                : stage == UpdateStage.Installed ? "Restart"
+                : !CanInstallNow ? "CheckForUpdates"
+                : restartsByItself ? "InstallUpdate" : "Install");
+            ActionButton.IsEnabled = stage is not (UpdateStage.Idle or UpdateStage.Checking or UpdateStage.Installing);
+            refreshing = false;
         }
 
-        private void ShowAvailableUpdate(AvailableUpdate update)
-        {
-            AvailableCard.IsVisible = true;
-            AvailableVersionText.Text = string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("AvailableVersion"), update.Version);
-            PackageText.Text = $"{update.Artifact.Asset} · {FormatSize(update.Artifact.Size)}";
-            ChecksumText.Text = string.Format(CultureInfo.CurrentUICulture.NumberFormat, Text("Checksum"), update.Artifact.Sha256);
-            SetStatus("UpdateReady", Text("UpdateReadyDetails"));
-            if (update.ReleaseUri is { } release)
-            {
-                ReleaseLink.NavigateUri = release;
-            }
-        }
+        private bool CanDownloadNow => updater.CanInstall && updater.Stage is UpdateStage.Available or UpdateStage.DownloadFailed;
 
-        private async void DownloadUpdate(object? sender, RoutedEventArgs e)
-        {
-            if (availableUpdate == null)
-            {
-                return;
-            }
+        private bool CanInstallNow => updater.Stage is UpdateStage.Downloaded or UpdateStage.Installing or UpdateStage.InstallCancelled
+            or UpdateStage.InstallFailed or UpdateStage.PermissionNeeded or UpdateStage.PackageRefused or UpdateStage.InstallerOpened;
 
-            DownloadButton.IsEnabled = false;
-            DownloadProgress.IsVisible = true;
-            SetStatus("DownloadingUpdate", availableUpdate.Artifact.Asset);
-            cancellation?.Cancel();
-            cancellation = new CancellationTokenSource();
-            try
+        private void RunAction(object? sender, RoutedEventArgs e)
+        {
+            if (updater.Stage == UpdateStage.Downloading)
             {
-                string directory = ApplicationPaths.DefaultOutputDirectory("Updates");
-                downloadedPackage = await client.DownloadAsync(availableUpdate, directory, cancellation.Token).ConfigureAwait(true);
-                InstallButton.IsVisible = true;
-                SetStatus("UpdateDownloaded", downloadedPackage);
+                updater.Cancel();
             }
-            catch (OperationCanceledException)
+            else if (updater.Stage == UpdateStage.Installed)
             {
-                SetStatus("UpdateDownloadCancelled");
+                updater.Restart();
             }
-            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
+            else
             {
-                Data.CommonHelpers.ExceptionHelper.LogError(error);
-                SetStatus("UpdateDownloadFailed", error.Message);
-            }
-            finally
-            {
-                DownloadProgress.IsVisible = false;
-                DownloadButton.IsEnabled = true;
+                _ = CanDownloadNow ? updater.DownloadAsync() : CanInstallNow ? updater.InstallAsync() : updater.CheckAsync();
             }
         }
 
-        private void InstallUpdate(object? sender, RoutedEventArgs e)
+        private void SavePreference(object? sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(downloadedPackage) || availableUpdate == null)
+            if (refreshing)
             {
                 return;
             }
 
-            try
-            {
-                _ = Process.Start(UpdateInstaller.CreateStartInfo(downloadedPackage, availableUpdate.Artifact.Target));
-                InstallRequested?.Invoke();
-            }
-            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
-            {
-                Data.CommonHelpers.ExceptionHelper.LogError(error);
-                SetStatus("UpdateInstallFailed", error.Message);
-            }
+            string? skipped = SkipVersion.IsChecked == true ? updater.Update?.Version
+                : updater.Update?.Version == updater.Preference.SkippedVersion ? null : updater.Preference.SkippedVersion;
+            updater.SetPreference(new UpdatePreference(AutoCheck.IsChecked == true, IncludePrerelease.IsChecked == true, skipped));
         }
 
         private void CloseDialog(object? sender, RoutedEventArgs e)
@@ -172,27 +149,9 @@ namespace SteelsFab.Desktop.Windows
             Finished?.Invoke();
         }
 
-        private static string FormatSize(ulong bytes)
+        private static string Megabytes(long bytes)
         {
-            return bytes switch
-            {
-                >= 1024 * 1024 => $"{bytes / 1024d / 1024d:0.0} MB",
-                >= 1024 => $"{bytes / 1024d:0.0} KB",
-                _ => $"{bytes} B"
-            };
-        }
-
-        protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
-        {
-            Dispose();
-            base.OnDetachedFromVisualTree(e);
-        }
-
-        public void Dispose()
-        {
-            cancellation?.Cancel();
-            cancellation?.Dispose();
-            cancellation = null;
+            return string.Create(CultureInfo.CurrentCulture, $"{bytes / 1024d / 1024d:0.0} MB");
         }
     }
 }
