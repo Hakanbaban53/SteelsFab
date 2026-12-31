@@ -21,7 +21,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
         internal bool UsesScreenColors { get; } = screen;
         internal PixelSize Size { get; private set; }
         internal bool IsReady => Size.Width > 0 && Size.Height > 0;
-        internal float StrokeWidth => CanvasViewport.IsValidScale(Transform.M11) ? 1f / Transform.M11 : 1f;
+        /// <summary>Device pixels in one screen unit: 1 on most monitors, about 3 on a phone.</summary>
+        internal float Density { get; set; } = 1;
+
+        internal float StrokeWidth => CanvasViewport.IsValidScale(Transform.M11) ? Density / Transform.M11 : 1f;
         public Matrix3x2 Transform { get; set; } = Matrix3x2.Identity;
         internal bool HasDisplayBrush => displayBrush != null;
         public DisplayBrushes DisplayBrush => displayBrush ?? throw new UnreachableException("DisplayBrush has no value.");
@@ -155,7 +158,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         private void DrawMarker(AvaloniaGeometry geometry, IBrush? fill, Pen pen, float x, float y)
         {
-            using DrawingContext.PushedState transform = Frame.PushTransform(Matrix.CreateTranslation(x, y));
+            using DrawingContext.PushedState transform = Frame.PushTransform(Matrix.CreateScale(Density, Density) * Matrix.CreateTranslation(x, y));
             Frame.DrawGeometry(fill, pen, geometry);
         }
 
@@ -174,7 +177,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 return;
             }
             // Advance through 1, 2 and 5 drawing units per decade, with a minimum visible cell size.
-            double interval = CoOrdinateHelper.GridInterval(20d / scale) * scale;
+            double cell = CoOrdinateHelper.GridInterval(20d * Density / scale);
+            double interval = cell * scale;
+            // Every fifth line stands out, or every second one when the cells are 5, 50 and so on, which keeps those lines on 10, 100.
+            double wide = interval * (CoOrdinateHelper.GridInterval(5 * cell) > 5.5 * cell ? 2 : 5);
+            double width = Math.Max(1, Math.Round(Density / 2));
             PixelSize size = Size;
             Rect viewport = new(0, 0, size.Width, size.Height);
             if (viewport.Width <= 0 || viewport.Height <= 0)
@@ -185,6 +192,12 @@ namespace SteelsFab.CadCam.Shared.Rendering
             DrawAvaloniaLayer(viewport, DrawLines, EdgeMode.Aliased, Matrix.Identity);
 
             void DrawLines(DrawingContext context)
+            {
+                DrawLinesEvery(context, interval, colors.GridColor);
+                DrawLinesEvery(context, wide, colors.WideGridColor);
+            }
+
+            void DrawLinesEvery(DrawingContext context, double interval, Color color)
             {
                 System.Numerics.Vector2 origin = transform.Translation;
                 StreamGeometry grid = new();
@@ -205,7 +218,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                         path.EndFigure(false);
                     }
                 }
-                context.DrawGeometry(null, new Pen(colors.GetBrush(colors.GridColor)), grid);
+                context.DrawGeometry(null, new Pen(colors.GetBrush(color), width), grid);
             }
         }
 

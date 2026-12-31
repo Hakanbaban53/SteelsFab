@@ -46,6 +46,15 @@ namespace SteelsFab.CadCam
             return Mix(background, neutral, 38);
         }
 
+        /// <summary>The grid lines on round values, stronger than the ones between them.</summary>
+        internal static Color WideGrid(Color background)
+        {
+            Color grid = Grid(background);
+            byte neutral = Contrast(Colors.White, background) > Contrast(Colors.Black, background)
+                ? byte.MaxValue : byte.MinValue;
+            return Mix(grid, neutral, 34);
+        }
+
         private static Color FromRgb(uint value)
         {
             return Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);

@@ -104,7 +104,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
         private int pendingTouchClickCount;
         private bool touchLongPressTriggered;
         private Vector2 touchPressPosition;
-        private const float TouchLongPressMoveThreshold = 14f;
+        /// <summary>How far a finger rolls while it taps, in device pixels.</summary>
+        private float TouchMoveThreshold => 10 * CanvasRenderTarget.Density;
+        private Vector2 touchGrabOffset;
         internal Func<bool>? TouchContextMenuAllowed { get; set; }
         internal Action? TouchContextMenuRequested { get; set; }
 
@@ -125,6 +127,12 @@ namespace SteelsFab.CadCam.Shared.Rendering
         /// finger rested first, which is how a point is aimed.
         /// </summary>
         internal Func<bool, bool>? TouchDrags { get; set; }
+
+        /// <summary>Finds the handle a finger is about to pull; null when it is on none.</summary>
+        internal Func<Vector2, Vector2?>? TouchGrabs { get; set; }
+
+        /// <summary>Whether the finger took hold of something, instead of drawing a selection box.</summary>
+        internal Func<bool>? TouchHolds { get; set; }
 
         /// <summary>A second finger joined, so what was being dragged goes back.</summary>
         internal Action? TouchDragCanceled { get; set; }
@@ -292,6 +300,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         {
             double scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
             ClientSize = new System.Drawing.Size((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale));
+            CanvasRenderTarget.Density = (float)scale;
         }
 
         private void DrawScene()
@@ -381,18 +390,24 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 else
                 {
                     Vector2 pointer = GetPointer(e);
-                    if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchLongPressMoveThreshold)
+                    if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchMoveThreshold)
                     {
                         CancelTouchLongPress();
                         if (!touchMoved)
                         {
                             touchMoved = true;
                             bool rested = Environment.TickCount64 - touchPressedAt > TouchRestMilliseconds;
-                            IsDraggingByTouch = TouchDrags?.Invoke(rested) == true && PressPointer(AimTouch(touchPressPosition), MouseButton.Left, 1, () => { });
+                            if (TouchDrags?.Invoke(rested) == true)
+                            {
+                                Vector2 grabbed = TouchGrabs?.Invoke(touchPressPosition) ?? AimTouch(touchPressPosition);
+                                IsDraggingByTouch = PressPointer(grabbed, MouseButton.Left, 1, () => { });
+                                // The finger seldom meets what it takes hold of; that must not jump under the finger.
+                                touchGrabOffset = TouchHolds?.Invoke() == true ? grabbed - touchPressPosition : Vector2.Zero;
+                            }
                         }
                     }
 
-                    _ = MovePointer(pointer, false);
+                    _ = MovePointer(IsDraggingByTouch ? pointer + touchGrabOffset : pointer, false);
                     if (pendingTouchPointer == e.Pointer)
                     {
                         aimPosition = pointer;
@@ -492,7 +507,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
                 if (dragged)
                 {
-                    _ = ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+                    _ = ReleasePointer(GetPointer(e) + touchGrabOffset, MouseButton.Left, () => { });
                 }
                 else if (tapped)
                 {
@@ -504,7 +519,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                         bool places = TouchPlacesOnRelease?.Invoke() == true;
                         Vector2 landing = places ? lifted : AimTouch(pendingTouchPosition);
                         // A finger rolls a little while it taps; only a real move ends somewhere else.
-                        if (!places && Vector2.Distance(lifted, pendingTouchPosition) <= TouchLongPressMoveThreshold)
+                        if (!places && Vector2.Distance(lifted, pendingTouchPosition) <= TouchMoveThreshold)
                         {
                             TouchTapping?.Invoke();
                             lifted = landing;
@@ -566,7 +581,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
             {
                 CancelTouchLongPress();
                 CancelTouchDrag();
-                touchGesture.Cancel();
+                // Only this finger left. The other one still belongs to the zoom and must not start dragging shapes.
+                touchGesture.Release(e.Pointer);
                 if (pendingTouchPointer == e.Pointer)
                 {
                     pendingTouchPointer = null;

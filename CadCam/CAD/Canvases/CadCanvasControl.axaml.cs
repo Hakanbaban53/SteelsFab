@@ -392,7 +392,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             try
             {
                 CanvasRenderTarget renderTarget = canvasRenderTarget;
-                float strokeWidth = 1f / renderTarget.Transform.M11;
+                float strokeWidth = renderTarget.StrokeWidth;
                 if (CanvasD2D.PanImage != null)
                 {
                     DrawViewportBackground(canvasRenderTarget);
@@ -523,9 +523,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             // A finger hides the values above the drawing, so the size also stands beside the shape that is being pulled.
             if (CanvasD2D.IsTouchInput && CurrentCanvas.CurrentCommand is DrawCommand or EditDrawingNodesCommand &&
-                CurrentCanvas.NewDrawingObject is { ObjectType: not CommonEnums.EShape.JoinTool } pulled)
+                CurrentCanvas.NewDrawingObject is { ObjectType: not CommonEnums.EShape.JoinTool } pulled &&
+                pulled.GetBoundingRectWOThreshold() is { } size && (size.Width > 0 || size.Height > 0))
             {
-                _ = DrawSize(target, [pulled], pulled.GetBoundingRectWOThreshold(), above: true);
+                DrawSize(target, [pulled], pulled.GetBoundingRectWOThreshold(), above: true);
             }
 
             if (CurrentCanvas.CurrentCommand is not (SelectCommand or NoneCommand) ||
@@ -542,47 +543,66 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 bounds = UnitRectangle.Union(bounds, shape.GetBoundingRectWOThreshold());
             }
 
-            Avalonia.Matrix view = target.ViewTransform;
+            Avalonia.Matrix view = ScreenView(target);
             Point[] radiusHandles = CurrentCanvas is CadCanvas cad
                 ? [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))]
                 : [];
-            Avalonia.Rect frame = DrawSize(target, selected, bounds);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             Point[] corners = CurrentCanvas is CadCanvas group
                 ? [.. SelectionResize.Handles(group, out _).Select(corner => new Point(corner.X, -corner.Y).Transform(view))]
                 : [];
-            if (radiusHandles.Length > 0 || selected.Count > 1)
+            SelectionRotate? turning = (CurrentCanvas.CurrentCommand as SelectCommand)?.Turning;
+            (UnitPoint At, UnitPoint Edge, UnitPoint Pivot)? handle = turning?.Current ?? (CurrentCanvas is CadCanvas turned ? SelectionRotate.Handle(turned) : null);
+            Point[] turn = handle is { } rotate
+                ? [new Point(rotate.Edge.X, -rotate.Edge.Y).Transform(view), new Point(rotate.At.X, -rotate.At.Y).Transform(view)]
+                : [];
+            // The size makes way for the handle.
+            DrawSize(target, selected, bounds, above: turn.Length > 0 && turn[1].Y > turn[0].Y + 1 && new Point(0, -bounds.Bottom).Transform(view).Y >= 40);
+            if (radiusHandles.Length > 0 || selected.Count > 1 || turn.Length > 0)
             {
                 IBrush accent = colors.GetBrush(colors.SelectedObjectColor);
                 Pen ring = new(accent, 1.5);
                 target.DrawAvaloniaLayer(new Avalonia.Rect(0, 0, CanvasD2D.Bounds.Width, CanvasD2D.Bounds.Height), context =>
                 {
-                    foreach (Point handle in radiusHandles)
+                    if (turn.Length > 0)
                     {
-                        context.DrawEllipse(Brushes.White, ring, handle, 4.5, 4.5);
+                        context.DrawLine(new Pen(accent, 1), turn[0], turn[1]);
+                        context.DrawEllipse(Brushes.White, ring, turn[1], 9, 9);
+                        using DrawingContext.PushedState place = context.PushTransform(Avalonia.Matrix.CreateTranslation(turn[1].X, turn[1].Y));
+                        context.DrawGeometry(null, ring, turnArrow);
+                    }
+
+                    foreach (Point radius in radiusHandles)
+                    {
+                        context.DrawEllipse(Brushes.White, ring, radius, 4.5, 4.5);
                     }
 
                     if (selected.Count > 1)
                     {
-                        context.DrawRectangle(null, new Pen(accent, 1), frame);
+                        SelectionFrame frame = turning?.Frame ?? SelectionFrame.Of(selected, (CurrentCanvas as CadCanvas)?.TurnedShape);
+                        UnitPoint[] ends = [frame.At(-1, -1), frame.At(1, -1), frame.At(1, 1), frame.At(-1, 1)];
+                        context.DrawGeometry(null, new Pen(accent, 1), new PolylineGeometry(ends.Select(end => new Point(end.X, -end.Y).Transform(view)), isFilled: true));
                     }
 
                     foreach (Point corner in corners)
                     {
                         context.DrawRectangle(Brushes.White, ring, new Avalonia.Rect(corner.X - 4.5, corner.Y - 4.5, 9, 9), 1.5, 1.5);
                     }
-                }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+                }, EdgeMode.Antialias, Avalonia.Matrix.CreateScale(target.Density, target.Density));
             }
         }
 
-        /// <summary>The size under the shapes, or above them where a finger does not cover it; returns where they are on the screen.</summary>
-        private Avalonia.Rect DrawSize(CanvasRenderTarget target, List<IDrawObject> shapes, UnitRectangle bounds, bool above = false)
+        /// <summary>The size under the shapes, or above them where a finger does not cover it.</summary>
+        private void DrawSize(CanvasRenderTarget target, List<IDrawObject> shapes, UnitRectangle bounds, bool above = false)
         {
-            Avalonia.Matrix view = target.ViewTransform;
+            Avalonia.Matrix view = ScreenView(target);
             // The view works in contour coordinates, where Y points down.
             Avalonia.Rect frame = new Avalonia.Rect(new Point(bounds.Left, -bounds.Top).Transform(view),
                 new Point(bounds.Right, -bounds.Bottom).Transform(view)).Normalize();
-            FormattedText text = new(SelectionSizeText(shapes, bounds, CurrentCanvas.CurrentUICulture), CurrentCanvas.CurrentUICulture,
+            string caption = CurrentCanvas.CurrentCommand is SelectCommand { TurnedBy: { } angle }
+                ? Math.Round(angle, 1).ToString(CurrentCanvas.CurrentUICulture) + "°"
+                : SelectionSizeText(shapes, bounds, CurrentCanvas.CurrentUICulture);
+            FormattedText text = new(caption, CurrentCanvas.CurrentUICulture,
                 FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
             Avalonia.Rect label = new(frame.Center.X - (text.Width / 2) - 6, above ? Math.Max(4, frame.Top - text.Height - 14) : frame.Bottom + 10, text.Width + 12, text.Height + 4);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
@@ -590,9 +610,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
                 context.DrawText(text, new Point(label.X + 6, label.Y + 2));
-            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
-            return frame;
+            }, EdgeMode.Antialias, Avalonia.Matrix.CreateScale(target.Density, target.Density));
         }
+
+        /// <summary>From the drawing to screen units, so that handles and labels are as large on a phone as on a monitor.</summary>
+        private static Avalonia.Matrix ScreenView(CanvasRenderTarget target)
+        {
+            return target.ViewTransform * Avalonia.Matrix.CreateScale(1 / target.Density, 1 / target.Density);
+        }
+
+        private readonly Geometry turnArrow = Geometry.Parse("M 3.6,-2.4 A 4.4,4.4 0 1 0 4.4,1 M 4,-5 L 4,-2 L 1,-2");
 
         /// <summary>Thin lines showing what the pointer lines up with, and the distances between shapes.</summary>
         private void DrawGuides(CanvasRenderTarget target, CadCanvas canvas)
@@ -610,7 +637,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return;
             }
 
-            Avalonia.Matrix view = target.ViewTransform;
+            Avalonia.Matrix view = ScreenView(target);
             Avalonia.Media.SolidColorBrush brush = new(Color.FromRgb(242, 72, 120));
             Pen pen = new(brush, 1);
             target.DrawAvaloniaLayer(new Avalonia.Rect(0, 0, CanvasD2D.Bounds.Width, CanvasD2D.Bounds.Height), context =>
@@ -630,7 +657,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         context.DrawText(text, new Point(label.X + 4, label.Y + 1));
                     }
                 }
-            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+            }, EdgeMode.Antialias, Avalonia.Matrix.CreateScale(target.Density, target.Density));
         }
 
         /// <summary>A circle reads as a diameter, a line as a length, anything else as width by height.</summary>
@@ -641,10 +668,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return Math.Round(value, 2).ToString(culture);
             }
 
-            return selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
+            return selected.Count > 1 && SelectionFrame.Of(selected) is { Angle: not 0 } frame
+                ? $"{Format(frame.Width)} × {Format(frame.Height)}"
+                : selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
                 ? $"Ø {Format(circle.Radius * 2)}"
                 : selected.Count == 1 && selected[0].ShapeParam is LineParameter line
                     ? Format(line.Length)
+                : selected.Count == 1 && selected[0].ShapeParam is RectangleParameter rectangle
+                    ? $"{Format(rectangle.BrowsableWidth)} × {Format(rectangle.BrowsableHeight)}"
                     : $"{Format(Math.Abs(bounds.Width))} × {Format(Math.Abs(bounds.Height))}";
         }
 
@@ -693,7 +724,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private static void DrawOrientationIndicator(CanvasRenderTarget target)
         {
-            const float inset = 12f;
+            float inset = 12f * target.Density;
             Avalonia.PixelSize size = target.Size;
             if (size.Width < 70f || size.Height < 70f)
             {

@@ -138,6 +138,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
+        /// <summary>How far the selection is being turned right now; null when it is not.</summary>
+        internal double? TurnedBy => Turning?.Angle;
+
+        /// <summary>The turn going on right now, for its frame and handle.</summary>
+        internal SelectionRotate? Turning { get; private set; }
+
         /// <summary>Puts back what is being dragged; the selection stays.</summary>
         internal void GiveUpDrag()
         {
@@ -145,6 +151,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             radiusDrag = null;
             resize?.Cancel();
             resize = null;
+            Turning?.Cancel();
+            Turning = null;
             dragShape = null;
         }
 
@@ -229,7 +237,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
             }
             if (CurrentCanvas is CadCanvas cadCanvas && CurrentCanvas.InputModifiers == KeyModifiers.None &&
-                ((radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null || (resize = SelectionResize.Start(cadCanvas, MousePoint)) != null))
+                ((radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null || (resize = SelectionResize.Start(cadCanvas, MousePoint)) != null ||
+                (Turning = SelectionRotate.Start(cadCanvas, MousePoint)) != null))
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.SelectMove;
                 return;
@@ -277,6 +286,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 resize.Move(MousePoint);
                 return;
             }
+            if (Turning != null)
+            {
+                Turning.Move(MousePoint);
+                return;
+            }
             if (dragShape is { } shape && HasDragged())
             {
                 StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
@@ -297,6 +311,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 resize.Finish(MousePoint);
                 resize = null;
+                return;
+            }
+            if (Turning != null)
+            {
+                Turning.Finish(MousePoint);
+                Turning = null;
                 return;
             }
             // A touch drag can arrive as a press and a release without moves in between.

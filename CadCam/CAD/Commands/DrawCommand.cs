@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.UndoRedo;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
@@ -693,6 +694,45 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
+        /// <summary>
+        /// Takes back the last shape without leaving the tool. A line being drawn goes on from where the removed one started. No finger
+        /// is there to hold its other end, which would leave a line on the screen that looks like the removed one.
+        /// </summary>
+        internal void Undo()
+        {
+            if (CurrentCanvas.NewDrawingObject is { } pending)
+            {
+                // A line that goes on from the last one steps back to where that one began.
+                // Any other shape in progress is itself the last step, and finished shapes stay.
+                if (pending is not LineTool ||
+                    CurrentCanvas.DataModel.UndoRedoBuffer.GetLastUndoCommand() is not UndoRedoAdd added ||
+                    added.GetFirstDrawingObject() is not LineTool removed ||
+                    !removed.ShapeParam.Points[^1].IsEqual(pending.ShapeParam.Points[0]))
+                {
+                    pressedAt = null;
+                    DeleteGuideLine();
+                    ResetForNextShape();
+                    CurrentCanvas.DoInvalidate();
+                    return;
+                }
+
+                UnitPoint start = removed.ShapeParam.Points[0];
+                pending.ShapeParam.SetPoint(0, start);
+                if (CurrentCanvas.DirectXCanvas?.CanvasD2D.IsTouchInput == true)
+                {
+                    pending.ShapeParam.SetPoint(1, start);
+                }
+            }
+            else if (!CurrentCanvas.DataModel.CanUndo())
+            {
+                return;
+            }
+
+            TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(CurrentCanvas);
+            _ = CurrentCanvas.DataModel.DoUndo(CurrentCanvas);
+            CurrentCanvas.DoInvalidate();
+        }
+
         private void RoundRadius()
         {
             if (CurrentCanvas is CadCanvas canvas && canvas.NewDrawingObject is { } shape)
@@ -806,6 +846,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                 previewPending = false;
                 RoundRadius();
                 ContinueShape();
+                // A line drawn in one drag stands alone; only clicked lines go on from the last point.
+                if (CurrentCanvas.CurrentShape == CommonEnums.EShape.Line && CurrentCanvas.NewDrawingObject != null)
+                {
+                    DeleteGuideLine();
+                    ResetForNextShape();
+                }
             }
             pressedAt = null;
             if (CurrentCanvas.NewDrawingObject != null)

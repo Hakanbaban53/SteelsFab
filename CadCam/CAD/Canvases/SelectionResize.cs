@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
-using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 
 namespace SteelsFab.CadCam.CAD.Canvases
@@ -16,42 +15,39 @@ namespace SteelsFab.CadCam.CAD.Canvases
     {
         private readonly CadCanvas canvas;
         private readonly List<IDrawObject> originals;
-        private readonly RectangleF bounds;
+        private readonly SelectionFrame frame;
         private readonly UnitPoint grabOffset;
         private readonly bool right;
         private readonly bool top;
         private List<IDrawObject> current;
         private double factor = 1;
 
-        private SelectionResize(CadCanvas canvas, List<IDrawObject> shapes, RectangleF bounds, UnitPoint handle, UnitPoint pointer)
+        private SelectionResize(CadCanvas canvas, List<IDrawObject> shapes, SelectionFrame frame, UnitPoint handle, UnitPoint pointer)
         {
             this.canvas = canvas;
             originals = current = shapes;
-            this.bounds = bounds;
-            right = handle.XWhole > bounds.X + (bounds.Width / 2);
-            top = handle.YWhole > bounds.Y + (bounds.Height / 2);
+            this.frame = frame;
+            (double across, double up) = frame.Between(frame.Center, handle);
+            right = across > 0;
+            top = up > 0;
             // A finger seldom meets the middle of the handle; the corner must not jump to it.
             grabOffset = new UnitPoint(handle.XWhole - pointer.XWhole, handle.YWhole - pointer.YWhole);
         }
 
         /// <summary>The corners of the selection; none for a single shape, which has its own handles, or when they would lie on each other.</summary>
-        public static UnitPoint[] Handles(CadCanvas canvas, out RectangleF bounds)
+        public static UnitPoint[] Handles(CadCanvas canvas, out SelectionFrame frame)
         {
-            bounds = RectangleF.Null;
+            frame = default;
             if (canvas.CurrentCommand is not (SelectCommand or NoneCommand) || canvas.IsMultiSelecting ||
                 !CanResize([.. canvas.DataModel.SelectedObjects]))
             {
                 return [];
             }
 
-            bounds = RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]);
-            if (Math.Max(bounds.Width, bounds.Height) < 2 * canvas.HandleReach)
-            {
-                return [];
-            }
-
-            double farX = bounds.X + bounds.Width, farY = bounds.Y + bounds.Height;
-            return [new UnitPoint(bounds.X, bounds.Y), new UnitPoint(farX, bounds.Y), new UnitPoint(farX, farY), new UnitPoint(bounds.X, farY)];
+            frame = SelectionFrame.Of([.. canvas.DataModel.SelectedObjects], canvas.TurnedShape);
+            return Math.Max(frame.Width, frame.Height) < 2 * canvas.HandleReach
+                ? []
+                : [frame.At(-1, -1), frame.At(1, -1), frame.At(1, 1), frame.At(-1, 1)];
         }
 
         /// <summary>Whether the shapes can change together; dimensions follow what they measure instead.</summary>
@@ -62,7 +58,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public static SelectionResize? Start(CadCanvas canvas, UnitPoint pointer)
         {
-            UnitPoint[] handles = Handles(canvas, out RectangleF bounds);
+            UnitPoint[] handles = Handles(canvas, out SelectionFrame frame);
             if (handles.Length == 0)
             {
                 return null;
@@ -70,19 +66,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             UnitPoint nearest = handles.MinBy(handle => PointHelper.Distance(handle, pointer));
             return PointHelper.Distance(nearest, pointer) <= canvas.HandleReach
-                ? new SelectionResize(canvas, [.. canvas.DataModel.SelectedObjects], bounds, nearest, pointer)
+                ? new SelectionResize(canvas, [.. canvas.DataModel.SelectedObjects], frame, nearest, pointer)
                 : null;
         }
 
         /// <summary>Shows the shapes at the size under the pointer; nothing is recorded yet.</summary>
         public void Move(UnitPoint pointer)
         {
-            UnitPoint anchor = new(right ? bounds.X : bounds.X + bounds.Width, top ? bounds.Y : bounds.Y + bounds.Height);
+            UnitPoint anchor = frame.At(right ? -1 : 1, top ? -1 : 1);
             UnitPoint corner = canvas.PlaceOnGrid(new UnitPoint(pointer.XWhole + grabOffset.XWhole, pointer.YWhole + grabOffset.YWhole));
-            double width = (right ? 1 : -1) * (corner.XWhole - anchor.XWhole);
-            double height = (top ? 1 : -1) * (corner.YWhole - anchor.YWhole);
+            (double width, double height) = frame.Between(anchor, corner);
+            width *= right ? 1 : -1;
+            height *= top ? 1 : -1;
             // The side pulled further decides, so that side gets a round size.
-            double next = Math.Max(bounds.Width > 0 ? width / bounds.Width : 0, bounds.Height > 0 ? height / bounds.Height : 0);
+            double next = Math.Max(frame.Width > 0 ? width / frame.Width : 0, frame.Height > 0 ? height / frame.Height : 0);
             if (next <= 0 || Math.Abs(next - factor) < 1e-9)
             {
                 return;
