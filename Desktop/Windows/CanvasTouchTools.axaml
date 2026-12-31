@@ -46,7 +46,7 @@
         <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" MinHeight="40" Margin="0,0,4,0">
           <StackPanel Margin="14,6,4,6" VerticalAlignment="Center">
             <TextBlock Name="TaskText" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-            <TextBlock Name="TaskDetail" Classes="caption" TextTrimming="CharacterEllipsis" />
+            <TextBlock Name="TaskDetail" HorizontalAlignment="Left" Classes="caption" TextTrimming="CharacterEllipsis" />
           </StackPanel>
           <Button Name="SelectAllButton" Grid.Column="1" Classes="quiet-action" VerticalAlignment="Center" IsVisible="False"
                   AutomationProperties.AutomationId="TouchSelectAll" Content="{DynamicResource SelectAll}" />
