@@ -43,6 +43,19 @@ namespace SteelsFab.Tests
             Assert.Equal(unchecked((int)fourthHighlight), light.ToArgb());
         }
 
+        /// <summary>A 12 m profile fits the window at about 0.075, where the ruler had two or three numbers; a hall ran them together.</summary>
+        [Theory]
+        [InlineData(0.001, 100000)]
+        [InlineData(0.075, 1000)]
+        [InlineData(0.3, 200)]
+        [InlineData(1, 100)]
+        [InlineData(2, 50)]
+        [InlineData(100, 1)]
+        public void RulerNumbersKeepTheirDistanceAtEveryZoom(double scale, int interval)
+        {
+            Assert.Equal(interval, RulerControl.LabelInterval(scale));
+        }
+
         [Fact]
         public void SheetRulerKeepsItsExistingZoomThresholds()
         {
