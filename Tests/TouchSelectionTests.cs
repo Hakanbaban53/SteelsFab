@@ -477,6 +477,9 @@ namespace SteelsFab.Tests
                 UnitPoint[] corners = SelectionResize.Handles(cad, out SelectionFrame frame);
                 Assert.Equal((30, 80, 40), (Math.Round(frame.Angle, 3), Math.Round(frame.Width, 3), Math.Round(frame.Height, 3)));
 
+                Assert.Equal("80 × 40", CadCanvasControl.SelectionSizeText([.. canvas.DataModel.SelectedObjects],
+                    RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]), System.Globalization.CultureInfo.InvariantCulture));
+
                 UnitPoint to = new(corners[2].X + (corners[2].X - corners[0].X), corners[2].Y + (corners[2].Y - corners[0].Y));
                 finger.Press(corners[2]);
                 finger.Move(new UnitPoint((corners[2].X + to.X) / 2, (corners[2].Y + to.Y) / 2));

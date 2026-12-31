@@ -668,7 +668,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return Math.Round(value, 2).ToString(culture);
             }
 
-            return selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
+            return selected.Count > 1 && SelectionFrame.Of(selected) is { Angle: not 0 } frame
+                ? $"{Format(frame.Width)} × {Format(frame.Height)}"
+                : selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
                 ? $"Ø {Format(circle.Radius * 2)}"
                 : selected.Count == 1 && selected[0].ShapeParam is LineParameter line
                     ? Format(line.Length)
