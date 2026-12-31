@@ -17,6 +17,7 @@ using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Desktop.Windows;
 using Xunit;
 using Point = Avalonia.Point;
@@ -304,12 +305,392 @@ namespace SteelsFab.Tests
             });
         }
 
+        /// <summary>A finger rolls while it taps, further in pixels on a dense phone screen; that must not move the shape.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(3)]
+        public Task ATapThatRollsALittleSelectsWithoutMoving(double density)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                double unit = density / surface.CanvasD2D.ViewScale;
+                finger.Press(Edge(0));
+                finger.Move(new UnitPoint(0, 25 + (8 * unit)));
+                finger.Release(new UnitPoint(0, 25 + (8 * unit)));
+                AssertBounds(Assert.Single(canvas.DataModel.SelectedObjects), 0, 0, 50, 50);
+            }, density);
+        }
+
+        [Theory]
+        [InlineData(1)]
+        [InlineData(3)]
+        public Task WhatAFingerTakesHoldOfFromBesideDoesNotJumpToIt(double density)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = false;
+                canvas.SetSnapPointStatus();
+                canvas.SetDrawingInputControl = (_, _, _) => { };
+                canvas.GetDrawingInputControl = () => null!;
+                double beside = 12 * density / surface.CanvasD2D.ViewScale;
+                Drag(new UnitPoint(100 - beside, 25), 0, -30);
+                AssertBounds(Assert.Single(canvas.DataModel.SelectedObjects), 100, -30, 50, 50);
+
+                Drag(new UnitPoint(150 + beside, 20), 30, 10);
+                AssertBounds(Assert.Single(canvas.DataModel.SelectedObjects), 100, -30, 80, 60);
+
+                void Drag(UnitPoint from, double x, double y)
+                {
+                    finger.Press(from);
+                    finger.Move(new UnitPoint(from.X + (x / 2), from.Y + (y / 2)));
+                    finger.Move(new UnitPoint(from.X + x, from.Y + y));
+                    finger.Release(new UnitPoint(from.X + x, from.Y + y));
+                }
+            }, density);
+        }
+
+        /// <summary>One finger of a zoom is often lifted and put back; the shapes under them are not to be dragged then.</summary>
+        [Fact]
+        public Task AFingerPutBackDuringAZoomKeepsZooming()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                using Finger second = new(surface, finger.Window);
+                finger.Press(Edge(1));
+                second.Press(Edge(2));
+                second.Release(Edge(2));
+                finger.Move(new UnitPoint(100, 60));
+                Assert.Empty(canvas.DataModel.MouseHoverObjects);
+                second.Press(Edge(2));
+                float scale = surface.CanvasD2D.ViewScale;
+                second.Move(new UnitPoint(240, 40));
+                Assert.NotEqual(scale, surface.CanvasD2D.ViewScale);
+                second.Release(new UnitPoint(240, 40));
+                finger.Release(new UnitPoint(100, 60));
+                AssertBounds(canvas.DataModel.ActiveDrawingObjects[1], 100, 0, 50, 50);
+                AssertBounds(canvas.DataModel.ActiveDrawingObjects[2], 200, 0, 50, 50);
+                Assert.Equal(0, canvas.DataModel.SelectedCount);
+
+                finger.Tap(Edge(1));
+                Assert.Equal(1, canvas.DataModel.SelectedCount);
+            });
+        }
+
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(3, false)]
+        [InlineData(3, true)]
+        public Task PullingTheHandleAboveTheSelectionTurnsItAsOneUndoStep(double density, bool secondFinger)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CadCanvas cad = (CadCanvas)canvas;
+                canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = true;
+                canvas.SetSnapPointStatus();
+                canvas.DataModel.DeleteObjects(canvas.DataModel.ActiveLayer, [.. canvas.DataModel.ActiveDrawingObjects]);
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(100, 0), 60, 20)));
+                finger.Tap(new UnitPoint(100, 10));
+                (UnitPoint at, _, UnitPoint pivot) = SelectionRotate.Handle(cad)!.Value;
+                Assert.Equal((130, 10), (pivot.X, pivot.Y));
+                double arm = at.Y - pivot.Y;
+
+                finger.Press(at);
+                finger.Move(new UnitPoint(130 - (arm * 0.7), 10 + (arm * 0.7)));
+                Assert.Equal(45, Assert.IsType<SelectCommand>(canvas.CurrentCommand).TurnedBy);
+                // A little off, so that it is held at the right angle.
+                UnitPoint end = new(130 - arm, 10 + (arm * 0.02));
+                finger.Move(end);
+                if (secondFinger)
+                {
+                    using Finger second = new(surface, finger.Window);
+                    second.Press(new UnitPoint(150, 80));
+                    second.Release(new UnitPoint(150, 80));
+                    finger.Release(end);
+                    AssertBounds(Assert.Single(canvas.DataModel.SelectedObjects), 100, 0, 60, 20);
+                    return;
+                }
+
+                finger.Release(end);
+                AssertBounds(Assert.Single(canvas.DataModel.SelectedObjects), 120, -20, 20, 60);
+                _ = Assert.Single(canvas.DataModel.ActiveDrawingObjects);
+                _ = canvas.DataModel.DoUndo(canvas);
+                AssertBounds(Assert.Single(canvas.DataModel.ActiveDrawingObjects), 100, 0, 60, 20);
+                _ = canvas.DataModel.DoRedo(canvas);
+                AssertBounds(Assert.Single(canvas.DataModel.ActiveDrawingObjects), 120, -20, 20, 60);
+            }, density);
+        }
+
+        /// <summary>The frame and its handle belong to the shape: they lean with it and stay on the side they were on.</summary>
+        [Theory]
+        [InlineData(20, 1)]
+        [InlineData(20, 3)]
+        [InlineData(60, 3)]
+        [InlineData(-135, 3)]
+        public Task TheHandleStaysOnTheShapeAfterATurn(double angle, double density)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CadCanvas cad = (CadCanvas)canvas;
+                canvas.DataModel.DeleteObjects(canvas.DataModel.ActiveLayer, [.. canvas.DataModel.ActiveDrawingObjects]);
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(100, 20), 60, 20)));
+                finger.Tap(new UnitPoint(100, 30));
+                (UnitPoint at, _, UnitPoint pivot) = SelectionRotate.Handle(cad)!.Value;
+                UnitPoint end = PointHelper.GetRotatedPoint(at, pivot, angle);
+                finger.Press(at);
+                finger.Move(PointHelper.GetRotatedPoint(at, pivot, angle / 2));
+                finger.Move(end);
+                SelectionRotate turning = Assert.IsType<SelectCommand>(canvas.CurrentCommand).Turning!;
+                Assert.Equal(angle, turning.Angle, 6);
+                AssertOnTop(turning.Current);
+                finger.Release(end);
+                AssertOnTop(SelectionRotate.Handle(cad)!.Value);
+                IDrawObject shape = Assert.Single(canvas.DataModel.SelectedObjects);
+                Assert.Equal("60 × 20", CadCanvasControl.SelectionSizeText([shape], shape.GetBoundingRectWOThreshold(), System.Globalization.CultureInfo.InvariantCulture));
+
+                _ = canvas.DataModel.DoUndo(canvas);
+                (UnitPoint back, _, _) = SelectionRotate.Handle(cad)!.Value;
+                Assert.Equal((at.X, at.Y), (back.X, back.Y));
+
+                void AssertOnTop((UnitPoint At, UnitPoint Edge, UnitPoint Pivot) handle)
+                {
+                    UnitPoint edge = PointHelper.GetRotatedPoint(new UnitPoint(130, 40), pivot, angle);
+                    Assert.Equal(edge.X, handle.Edge.X, 0.01);
+                    Assert.Equal(edge.Y, handle.Edge.Y, 0.01);
+                    double way = Math.Atan2(handle.At.Y - edge.Y, handle.At.X - edge.X) * 180 / Math.PI;
+                    Assert.Equal(0, Math.IEEERemainder(way - 90 - angle, 360), 0.01);
+                }
+            }, density);
+        }
+
+        [Fact]
+        public Task ALeaningPlateWithAHoleIsResizedAlongItsOwnEdges()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CadCanvas cad = (CadCanvas)canvas;
+                canvas.DataModel.DeleteObjects(canvas.DataModel.ActiveLayer, [.. canvas.DataModel.ActiveDrawingObjects]);
+                IDrawObject plate = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(100, 0), 80, 40));
+                plate.RotateShape(30, new UnitPoint(140, 20));
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, plate);
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, CircleTool.GetCircle(new CircleParameter(new UnitPoint(140, 20), 10)));
+                canvas.SelectAll();
+                UnitPoint[] corners = SelectionResize.Handles(cad, out SelectionFrame frame);
+                Assert.Equal((30, 80, 40), (Math.Round(frame.Angle, 3), Math.Round(frame.Width, 3), Math.Round(frame.Height, 3)));
+
+                Assert.Equal("80 × 40", CadCanvasControl.SelectionSizeText([.. canvas.DataModel.SelectedObjects],
+                    RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]), System.Globalization.CultureInfo.InvariantCulture));
+
+                UnitPoint to = new(corners[2].X + (corners[2].X - corners[0].X), corners[2].Y + (corners[2].Y - corners[0].Y));
+                finger.Press(corners[2]);
+                finger.Move(new UnitPoint((corners[2].X + to.X) / 2, (corners[2].Y + to.Y) / 2));
+                finger.Move(to);
+                finger.Release(to);
+                UnitPoint[] after = SelectionResize.Handles(cad, out frame);
+                Assert.Equal(30, frame.Angle, 0.01);
+                Assert.Equal(2, frame.Width / frame.Height, 0.01);
+                Assert.Equal(160, frame.Width, 2.0);
+                Assert.Equal(corners[0].X, after[0].X, 0.01);
+                Assert.Equal(corners[0].Y, after[0].Y, 0.01);
+                Assert.Equal(frame.Width / 8, Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<CircleTool>()).CircleParam.Radius, 0.05);
+            });
+        }
+
+        [Fact]
+        public void ShapesBesideEachOtherAndCurvesKeepAnUprightFrame()
+        {
+            IDrawObject leaning = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 80, 40));
+            leaning.RotateShape(30, new UnitPoint(40, 20));
+            IDrawObject beside = CircleTool.GetCircle(new CircleParameter(new UnitPoint(200, 20), 10));
+            Assert.Equal(30, SelectionFrame.Of([leaning]).Angle, 0.001);
+            Assert.Equal(0, SelectionFrame.Of([leaning, beside]).Angle);
+            Assert.Equal(0, SelectionFrame.Of([beside]).Angle);
+        }
+
+        [Fact]
+        public Task ASingleHoleHasNoHandleToTurnItButAPlateWithHolesDoes()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, CircleTool.GetCircle(new CircleParameter(new UnitPoint(25, 25), 10)));
+                finger.Tap(new UnitPoint(25, 35));
+                Assert.Null(SelectionRotate.Handle((CadCanvas)canvas));
+                canvas.SelectAll();
+                Assert.True(SelectionRotate.Handle((CadCanvas)canvas).HasValue);
+            });
+        }
+
+        /// <summary>What undo takes away must also leave the screen, also when it was selected or under the finger.</summary>
+        [Theory]
+        [InlineData("line")]
+        [InlineData("rectangle")]
+        [InlineData("circle")]
+        [InlineData("duplicate")]
+        [InlineData("move")]
+        [InlineData("turn")]
+        [InlineData("delete")]
+        public Task UndoLeavesNoTraceOnTheScreen(string action)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CadCanvas cad = (CadCanvas)canvas;
+                foreach (IDrawObject shape in canvas.DataModel.ActiveDrawingObjects)
+                {
+                    shape.IsSelected = false;
+                    shape.OnDeSelect();
+                }
+
+                bool draws = action is "line" or "rectangle" or "circle";
+                if (draws)
+                {
+                    canvas.CurrentShape = action == "line" ? CommonEnums.EShape.Line : action == "circle" ? CommonEnums.EShape.Circle : CommonEnums.EShape.Rectangle;
+                    canvas.SetCommand(new DrawCommand());
+                }
+
+                byte[] before = Screen();
+                if (draws)
+                {
+                    Drag(new UnitPoint(0, 60), new UnitPoint(40, 80));
+                }
+                else
+                {
+                    finger.Tap(Edge(1));
+                    switch (action)
+                    {
+                        case "duplicate":
+                            cad.DuplicateSelection();
+                            break;
+                        case "move":
+                            Drag(Edge(1), new UnitPoint(100, 55));
+                            break;
+                        case "turn":
+                            UnitPoint at = SelectionRotate.Handle(cad)!.Value.At;
+                            Drag(at, new UnitPoint(at.X + 40, at.Y));
+                            break;
+                        default:
+                            canvas.DataModel.DeleteSelectedObject(canvas.DataModel.ActiveLayer);
+                            break;
+                    }
+                }
+
+                Assert.NotEqual(before, Screen());
+                if (canvas.CurrentCommand is DrawCommand draw)
+                {
+                    draw.Undo();
+                }
+                else
+                {
+                    _ = canvas.DataModel.DoUndo(canvas);
+                }
+
+                Assert.All(canvas.DataModel.SelectedObjects, shape => Assert.Contains(shape, canvas.DataModel.ActiveDrawingObjects));
+                Assert.Empty(canvas.DataModel.MouseHoverObjects);
+                canvas.DataModel.RemoveSelectedObjects();
+                Assert.Equal(before, Screen());
+
+                void Drag(UnitPoint from, UnitPoint to)
+                {
+                    finger.Press(from);
+                    finger.Move(new UnitPoint((from.X + to.X) / 2, (from.Y + to.Y) / 2));
+                    finger.Move(to);
+                    finger.Release(to);
+                }
+
+                byte[] Screen()
+                {
+                    canvas.DoInvalidate();
+                    surface.CanvasD2D.InvalidateVisual();
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Dispatcher.UIThread.RunJobs();
+                        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                    }
+
+                    using Avalonia.Media.Imaging.WriteableBitmap frame = finger.Window.CaptureRenderedFrame()!;
+                    using Avalonia.Platform.ILockedFramebuffer pixels = frame.Lock();
+                    byte[] bytes = new byte[pixels.RowBytes * pixels.Size.Height];
+                    System.Runtime.InteropServices.Marshal.Copy(pixels.Address, bytes, 0, bytes.Length);
+                    return bytes;
+                }
+            });
+        }
+
+        [Fact]
+        public Task LinesDraggedApartStayApartAndTappedOnesGoOnFromEachOther()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.CurrentShape = CommonEnums.EShape.Line;
+                canvas.SetCommand(new DrawCommand());
+                for (int i = 0; i < 2; i++)
+                {
+                    finger.Press(new UnitPoint(100 * i, 60));
+                    finger.Move(new UnitPoint((100 * i) + 20, 70));
+                    finger.Move(new UnitPoint((100 * i) + 40, 80));
+                    finger.Release(new UnitPoint((100 * i) + 40, 80));
+                    Assert.Null(canvas.NewDrawingObject);
+                }
+
+                Assert.Equal(5, canvas.DataModel.ActiveDrawingObjects.Count);
+                AssertBounds(canvas.DataModel.ActiveDrawingObjects[4], 100, 60, 40, 20);
+
+                finger.Tap(new UnitPoint(0, 60));
+                finger.Tap(new UnitPoint(60, 60));
+                finger.Tap(new UnitPoint(60, 80));
+                Assert.Equal(7, canvas.DataModel.ActiveDrawingObjects.Count);
+                Assert.IsType<DrawCommand>(canvas.CurrentCommand).Undo();
+                Assert.Equal(6, canvas.DataModel.ActiveDrawingObjects.Count);
+                // The next line starts where the removed one did, and until then nothing of it shows.
+                LineParameter next = Assert.IsType<LineParameter>(canvas.NewDrawingObject!.ShapeParam);
+                Assert.Equal(0, next.Length, 6);
+                Assert.Equal((60, 60), (Math.Round(next.StartPoint.X), Math.Round(next.StartPoint.Y)));
+            });
+        }
+
+        [Theory]
+        [InlineData("Line")]
+        [InlineData("Rectangle")]
+        [InlineData("Circle")]
+        public Task UndoWhileAShapeIsHalfDrawnDropsOnlyThatShape(string shape)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.CurrentShape = Enum.Parse<CommonEnums.EShape>(shape);
+                canvas.SetCommand(new DrawCommand());
+                finger.Press(new UnitPoint(0, 60));
+                finger.Move(new UnitPoint(20, 70));
+                finger.Move(new UnitPoint(40, 80));
+                finger.Release(new UnitPoint(40, 80));
+                int finished = canvas.DataModel.ActiveDrawingObjects.Count;
+
+                finger.Tap(new UnitPoint(100, 60));
+                Assert.NotNull(canvas.NewDrawingObject);
+                Assert.IsType<DrawCommand>(canvas.CurrentCommand).Undo();
+                Assert.Null(canvas.NewDrawingObject);
+                Assert.Equal(finished, canvas.DataModel.ActiveDrawingObjects.Count);
+
+                finger.Tap(new UnitPoint(100, 60));
+                finger.Tap(new UnitPoint(120, 80));
+                Assert.Equal(finished + 1, canvas.DataModel.ActiveDrawingObjects.Count);
+                Assert.IsType<DrawCommand>(canvas.CurrentCommand).Undo();
+                Assert.Equal(finished, canvas.DataModel.ActiveDrawingObjects.Count);
+            });
+        }
+
+        private static void AssertBounds(IDrawObject shape, double x, double y, double width, double height)
+        {
+            RectangleF bounds = shape.GetBoundingRectWOThreshold();
+            Assert.Equal(x, bounds.X, 0.1);
+            Assert.Equal(y, bounds.Y, 0.1);
+            Assert.Equal(width, bounds.Width, 0.1);
+            Assert.Equal(height, bounds.Height, 0.1);
+        }
+
         private static UnitPoint Edge(int shape)
         {
             return new UnitPoint(shape * 100, 25);
         }
 
-        private static async Task OnCanvas(bool cam, Action<CommonCanvas, DrawingCanvasControl, Finger> test)
+        private static async Task OnCanvas(bool cam, Action<CommonCanvas, DrawingCanvasControl, Finger> test, double density = 1)
         {
             await CadToolTests.Run(() =>
             {
@@ -339,6 +720,7 @@ namespace SteelsFab.Tests
                 canvas.DirectXCanvas = surface;
                 Window window = new() { Content = surface, Width = 412, Height = 600 };
                 window.Show();
+                window.SetRenderScaling(density);
                 Dispatcher.UIThread.RunJobs();
                 if (cam)
                 {
@@ -413,7 +795,7 @@ namespace SteelsFab.Tests
             private Point Place(UnitPoint at)
             {
                 Vector2 screen = surface.GetScreenPointFromCanvasPoint(new Vector2((float)at.XWhole, (float)at.YWhole));
-                return surface.TranslatePoint(new Point(screen.X, screen.Y), window)!.Value;
+                return surface.TranslatePoint(new Point(screen.X, screen.Y) / window.RenderScaling, window)!.Value;
             }
         }
     }
