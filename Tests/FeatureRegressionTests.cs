@@ -142,6 +142,35 @@ namespace SteelsFab.Tests
             });
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task OnlyAClickKeepsAPartTurnedWithTheMouse(bool click)
+        {
+            return OnCamCanvas(canvas =>
+            {
+                CAMShapeTool part = AddPart(canvas, Rectangle(100, 100, 100, 50));
+                part.UniqueID = IDrawObject.GenerateNewID("UID");
+                canvas.DataModel.AddObjectToSelectedList(part);
+                canvas.SetCommand(new RotateCommand(isRotateWithMouse: true));
+                ICommand command = canvas.CurrentCommand;
+                UnitPoint above = new(part.BoundingBoxCenter.X, part.BoundingBoxCenter.Y + 200);
+                command.Execute(above, CommandEnums.CommandSenderType.MouseMove);
+
+                if (click)
+                {
+                    command.Execute(above, CommandEnums.CommandSenderType.MouseDown);
+                }
+                else
+                {
+                    command.Cancel();
+                }
+
+                part.UpdateMeasurementsAndLocation();
+                Assert.Equal(click ? 50 : 100, Math.Abs(part.CurrentLocation.Width), 1);
+            });
+        }
+
         [Fact]
         public Task AutoToolPathOrdersAnewAfterAPartMoves()
         {
