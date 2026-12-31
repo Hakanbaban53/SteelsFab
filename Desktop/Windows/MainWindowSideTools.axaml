@@ -71,6 +71,25 @@
     <Style Selector="Border.tool-group.led.tall.compact">
       <Setter Property="Margin" Value="0,44,0,0" />
     </Style>
+    <!-- The drawing or cutting tools at the head of the phone's tool list look like the groups below them. -->
+    <Style Selector="HeaderedContentControl.top-command-group">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="GroupFrame" Classes="tool-group">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Classes="tool-heading" Text="{TemplateBinding Header}" />
+              <ContentPresenter Content="{TemplateBinding Content}" />
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="HeaderedContentControl.top-command-group:nth-child(1) /template/ Border#GroupFrame">
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ContentControl > Grid > WrapPanel">
+      <Setter Property="Orientation" Value="Vertical" />
+    </Style>
   </UserControl.Styles>
   <Grid>
     <ContentControl Name="LeftRailContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
@@ -92,7 +111,7 @@
                                          Header="{DynamicResource LeftToolsMore}" AutomationProperties.Name="{DynamicResource LeftToolsMore}" ToolTip.Tip="{DynamicResource LeftToolsMore}">
                     <local:CommandToolButton.Flyout>
                       <Flyout Placement="RightEdgeAlignedTop" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
-                        <StackPanel MinWidth="156">
+                        <StackPanel Name="FileMenu" MinWidth="156">
                     <local:CommandToolButton Classes="side-command" Name="qabtnSaveAs" IsMomentary="True" HeaderResourceKey="LPB_SaveAs" Header="{DynamicResource LPB_SaveAs}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource SaveAs}" IconName="saveas"  />
                     <local:CommandToolButton Classes="side-command" Name="ApplyCadCorrection" IsMomentary="True" IsVisible="False" IconName="save" />
                     <local:CommandToolButton Classes="side-command" Name="CancelCadCorrection" IsMomentary="True" IsVisible="False" />
@@ -110,6 +129,7 @@
                 </local:ToolGroupPanel>
               </Border>
               </Panel>
+              <ContentControl Name="PhoneMainTools" HorizontalContentAlignment="Stretch" Focusable="False" />
               <Border Classes="tool-group">
                 <local:ToolGroupPanel>
                   <TextBlock Classes="tool-heading" IsVisible="{Binding !#LeftToolsCompact.IsChecked}" Text="{DynamicResource LeftToolsEdit}" />
@@ -173,7 +193,7 @@
                       </Flyout>
                     </local:CommandToolButton.Flyout>
                   </local:CommandToolButton>
-                  <local:CommandToolButton Classes="side-command" Name="qabtnMark" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LPB_Mark}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_Mark}" IconName="mark"  />
+                  <local:CommandToolButton Classes="side-command" Name="qabtnMark" IsVisible="False" Classes.compact="{Binding #LeftToolsCompact.IsChecked}" Header="{DynamicResource LPB_Mark}" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" ToolTip.Tip="{DynamicResource LPB_Mark}" IconName="mark"  />
                 </local:ToolGroupPanel>
               </Border>
               <Border Name="LeftNestingTools" IsVisible="False" Classes="tool-group">

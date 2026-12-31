@@ -4727,7 +4727,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Modyfikuj pętle</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
-    <value>Modyfikowanie Narzędzia</value>
+    <value>Narzędzia modyfikacji</value>
   </data>
   <data name="Wpf.mainwindow.MoveLead" xml:space="preserve">
     <value>Przenieś Wejście</value>

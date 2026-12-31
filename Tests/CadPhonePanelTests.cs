@@ -173,6 +173,75 @@ namespace SteelsFab.Tests
             });
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task PhoneKeepsFilesAboveTheDrawingAndToolsBelowIt(bool cam)
+        {
+            return CadToolTests.Run(() =>
+            {
+                MainWindowSideTools side = new();
+                MainWindowTopTools top = new()
+                {
+                    PhoneFileMenu = side.LeftFileActions,
+                    PhoneToolsHost = side.PhoneMainTools,
+                    PhoneFileCommands = [side.qabtnNew, side.qabtnSave],
+                    PhoneJobCommands = [side.btnNewJob, side.qabtnSave]
+                };
+                top.CommandChosen += side.CloseMenus;
+                bool trimmed = false;
+                top.BindCommand(top.btnTrim, _ => trimmed = true);
+                Window window = new() { Width = 412, Height = 850, Content = new StackPanel { Children = { top, side } } };
+                window.Show();
+                side.SetMode(cam, false);
+                top.SetMode(cam);
+                Lay(phone: true);
+
+                Panel strip = top.FindControl<Panel>("TopTouchStrip")!;
+                Assert.Equal([cam ? "new-job" : "new", "save", "open"], strip.Children.Cast<CommandToolButton>().Select(button => button.IconName));
+                Assert.Contains(side.qabtnOpen, side.FileMenu.Children);
+
+                CommandToolButton tools = side.BottomMore;
+                tools.Flyout!.ShowAt(tools);
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(top.TopFullTools.IsEffectivelyVisible);
+                Assert.True((cam ? top.TopLeadMenu : top.btnTrim).IsEffectivelyVisible);
+                Assert.True(side.qabtnMoveShape.IsEffectivelyVisible);
+                // The bars have these.
+                Assert.All([side.qabtnNew, side.btnNewJob, side.qabtnSave, side.LeftFileActions, top.btnLine, top.btnRectangle, top.btnCircle, top.btnAutoToolPah],
+                    button => Assert.False(button.IsEffectivelyVisible));
+                if (!cam)
+                {
+                    Assert.False(side.qabtnMark.IsEffectivelyVisible);
+                    CommandToolButton[] row = [top.TopArc, top.TopShapes, top.TopText, top.btnStandardShapeLib];
+                    _ = Assert.Single(row.Select(button => button.TranslatePoint(default, top.TopFullTools)!.Value.Y).Distinct());
+                    top.btnTrim.InvokeClick();
+                    Assert.True(trimmed);
+                    Assert.False(tools.Flyout.IsOpen);
+                }
+
+                side.CloseMenus();
+                Lay(phone: false);
+                Panel rail = (Panel)side.qabtnSave.Parent!;
+                Assert.Equal(rail.Children.IndexOf(side.qabtnSave) - 1, rail.Children.IndexOf(side.qabtnOpen));
+                Assert.True(side.qabtnOpen.IsEffectivelyVisible);
+                Assert.True(top.btnLine.IsVisible);
+                Assert.DoesNotContain("tile", top.btnTrim.Classes);
+                Assert.Null(side.PhoneMainTools.Content);
+                window.Close();
+
+                void Lay(bool phone)
+                {
+                    double width = phone ? 412 : 800;
+                    window.Width = width;
+                    side.ApplyLayout(false, phone, width, 850);
+                    top.ApplyLayout(false, phone, width, 850);
+                    window.UpdateLayout();
+                    Dispatcher.UIThread.RunJobs();
+                }
+            });
+        }
+
         [Fact]
         public Task WideTabletKeepsThePanelBesideTheDrawingWithTouchTools()
         {
