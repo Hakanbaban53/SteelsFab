@@ -4,6 +4,9 @@
              FontSize="13" Background="{DynamicResource ThemeCanvas}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
     <StyleInclude Source="PipeStyles.axaml" />
+    <Style Selector="TextBox#PipeTemplateSearch:empty /template/ TextBlock#PART_Placeholder">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
   </UserControl.Styles>
   <ScrollViewer Name="scroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="16" MaxWidth="1440" Spacing="12">
@@ -17,7 +20,7 @@
         </Button>
       </WrapPanel>
       <WrapPanel Name="filters" ItemSpacing="10" LineSpacing="8">
-        <TextBox Name="PipeTemplateSearch" Width="300" MinHeight="40" CornerRadius="20" Padding="16,6"
+        <TextBox Name="PipeTemplateSearch" PlaceholderForeground="{DynamicResource ThemeMuted}" Width="300" MinHeight="40" CornerRadius="20" Padding="16,6"
                  VerticalContentAlignment="Center" AutomationProperties.AutomationId="PipeTemplateSearch" />
         <StackPanel Name="categories" Orientation="Horizontal" AutomationProperties.AutomationId="PipeTemplateFilter">
           <RadioButton Classes="segment" IsChecked="True" />
