@@ -8,8 +8,15 @@
     <ApplicationTitle>$(ApplicationName) Simulator</ApplicationTitle>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
-    <PublishTrimmed>false</PublishTrimmed>
-    <PublishReadyToRun>false</PublishReadyToRun>
+    <!-- Machine code is compiled with the package; without it a phone compiles the app itself each time it runs.
+         Android allows that only with trimming on, so the target below makes trimming keep everything: drawings, settings
+         and windows are read through reflection, which trimming cannot see. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <!-- Trimming also turns these off by default. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <CustomResourceTypesSupport>true</CustomResourceTypesSupport>
+    <_DataSetXmlSerializationSupport>true</_DataSetXmlSerializationSupport>
+    <PublishReadyToRun>true</PublishReadyToRun>
     <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
   <ItemGroup>
@@ -19,4 +26,9 @@
     <ProjectReference Include="../SteelsFab.Simulator.csproj" />
     <InternalsVisibleTo Include="SteelsFab.Tests" />
   </ItemGroup>
+  <Target Name="KeepAllCode" BeforeTargets="PrepareForILLink">
+    <ItemGroup>
+      <ManagedAssemblyToLink Update="@(ManagedAssemblyToLink)" TrimMode="copy" />
+    </ItemGroup>
+  </Target>
 </Project>
