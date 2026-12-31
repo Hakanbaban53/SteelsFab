@@ -249,11 +249,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 bounds = RectangleF.Union(bounds, shape.GetBoundingRectWOThreshold());
             }
 
-            double width = Math.Abs(bounds.Width);
-            double height = Math.Abs(bounds.Height);
+            // A plate that leans is as large as it is upright, so that it is listed with its equals.
+            SelectionFrame frame = SelectionFrame.Of([contour.Outline], _ => null);
+            double width = frame.Angle == 0 ? Math.Abs(bounds.Width) : frame.Width;
+            double height = frame.Angle == 0 ? Math.Abs(bounds.Height) : frame.Height;
             bool rectangle = contour.Shapes is [{ ShapeParam: RectangleParameter }] || (contour.Shapes.Count == 4 &&
                 contour.Shapes.All(shape => shape.ShapeParam is LineParameter line &&
-                    (Math.Abs(line.StartPoint.X - line.EndPoint.X) < 0.001 || Math.Abs(line.StartPoint.Y - line.EndPoint.Y) < 0.001)));
+                    frame.Between(line.StartPoint, line.EndPoint) is var side && (Math.Abs(side.Across) < 0.001 || Math.Abs(side.Up) < 0.001)));
             return new Part(contour, hole ? DrawingPartKind.Cutout : DrawingPartKind.Plate, Math.Max(width, height), Math.Min(width, height),
                 rectangle, holes);
         }
