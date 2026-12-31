@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             string fileName = sheetInfo.FileName ?? GetFileName();
             try
             {
-                AtomicUserFile.Replace(fileName, output => DrawingJson.Serialize(output, sheetInfo));
+                AtomicUserFile.Replace(fileName, output => DrawingJson.SerializeCompressed(output, sheetInfo));
                 return true;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))

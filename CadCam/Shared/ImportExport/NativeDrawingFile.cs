@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.Shared.ImportExport
 
         internal static void SaveSheet(string path, SheetInfo sheet)
         {
-            DxfExportCompatibility.SaveFile(path, output => DrawingJson.Serialize(output, sheet));
+            DxfExportCompatibility.SaveFile(path, output => DrawingJson.SerializeCompressed(output, sheet));
         }
     }
 }
