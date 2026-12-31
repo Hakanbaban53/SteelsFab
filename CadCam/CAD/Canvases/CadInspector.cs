@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             List<IDrawObject> selected = selecting || docked ? [.. source.DataModel.SelectedObjects] : [];
             (Field Field, double Value)[] values = selected.Count == 1 && selected[0].CanEditInCad ? Values(selected[0])
                 : EqualDiameter(selected) is { } diameter ? [(Field.Diameter, diameter)]
-                : docked && SelectionResize.CanResize(selected) ? Values(RectangleHelper.GetExactBounds(selected)) : [];
+                : docked && SelectionResize.CanResize(selected) ? Together(selected) : [];
             if (docked && ReadRelations(source, selected) is { } relations)
             {
                 values = [.. values, .. relations.Values.Select(entry => (Enum.Parse<Field>(entry.Relation.ToString()), entry.Value))];
@@ -363,9 +363,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return field >= Field.Left;
         }
 
-        private static (Field Field, double Value)[] Values(RectangleF bounds)
+        /// <summary>A plate that leans with its holes keeps the size of its own sides.</summary>
+        private static (Field Field, double Value)[] Together(IReadOnlyList<IDrawObject> shapes)
         {
-            return [(Field.Width, bounds.Width), (Field.Height, bounds.Height), (Field.X, bounds.X), (Field.Y, bounds.Y)];
+            RectangleF bounds = RectangleHelper.GetExactBounds(shapes);
+            SelectionFrame frame = SelectionFrame.Of(shapes);
+            return [(Field.Width, frame.Width), (Field.Height, frame.Height), (Field.X, bounds.X), (Field.Y, bounds.Y)];
         }
 
         private static (Field Field, double Value)[] Values(IDrawObject shape)
@@ -477,7 +480,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private static void ApplyTogether(CadCanvas canvas, List<IDrawObject> shapes, Field field, double value)
         {
             RectangleF bounds = RectangleHelper.GetExactBounds(shapes);
-            double now = Values(bounds).First(entry => entry.Field == field).Value;
+            double now = Together(shapes).First(entry => entry.Field == field).Value;
             if (field is Field.X or Field.Y)
             {
                 canvas.ReplaceShapes(shapes, [.. CadAlignment.Moved(shapes, field == Field.X ? new UnitPoint(value - now, 0) : new UnitPoint(0, value - now))]);
