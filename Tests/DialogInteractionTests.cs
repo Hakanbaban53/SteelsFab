@@ -1166,70 +1166,63 @@ namespace SteelsFab.Tests
         private sealed class UnsupportedLine : LineTool;
 
         [Theory]
-        [InlineData("workspace.CCA")]
-        [InlineData("layered.CCA")]
-        public async Task LegacyCcaPreservesWorldCoordinatesThroughDesktopOpenEditAndSave(string fixtureName)
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task DxfPreservesGeometryThroughDesktopOpenEditAndSave(bool colored)
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
-            _ = await session.Dispatch(() =>
+            _ = await session.Dispatch(async () =>
             {
-                string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", fixtureName);
-                DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-cca-desktop-");
+                DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-desktop-");
                 try
                 {
-                    using FileStream source = File.OpenRead(fixture);
-                    CadDrawing original = CadDrawing.ReadFile(source, fixture, token);
-                    DxfLine expectedLine = Assert.Single(original.Entities.OfType<DxfLine>());
-                    string path = Path.Combine(temporary.FullName, "edited.CCA");
-                    File.Copy(fixture, path);
+                    string path = Path.Combine(temporary.FullName, "edited.DXF");
+                    DxfDocument original = new(DxfVersion.AutoCad2007);
+                    original.DrawingVariables.InsUnits = DrawingUnits.Millimeters;
+                    DxfLine expectedLine = new(new Vector2(0, 0), new Vector2(60, 30))
+                    {
+                        Color = colored ? AciColor.Red : AciColor.Blue
+                    };
+                    original.AddEntity(expectedLine);
+                    Assert.True(original.Save(path));
 
                     CadCanvas canvas = new();
                     canvas.Initialize();
                     canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-                    canvas.ReadCCA(path);
+                    Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target).ConfigureAwait(true));
                     Assert.Equal(path, canvas.FileName);
                     Assert.False(canvas.IsDirty);
                     Assert.False(canvas.DataModel.CanUndo());
                     LineTool line = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
-                    Assert.Equal(expectedLine.StartPoint.X, line.LineParam.StartPoint.XWhole, 8);
-                    Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
-                    Assert.Equal(expectedLine.EndPoint.X, line.LineParam.EndPoint.XWhole, 8);
-                    Assert.Equal(expectedLine.EndPoint.Y, line.LineParam.EndPoint.YWhole, 8);
-                    if (fixtureName == "layered.CCA")
-                    {
-                        Assert.Equal("fixture-mark", line.MarkingGroupId);
-                        Assert.Equal(CommonEnums.EOperationMode.Marking, line.OperationMode.Mode);
-                    }
+                    Assert.Equal(0, line.LineParam.StartPoint.XWhole, 8);
+                    Assert.Equal(0, line.LineParam.StartPoint.YWhole, 8);
+                    Assert.Equal(60, line.LineParam.EndPoint.XWhole, 8);
+                    Assert.Equal(30, line.LineParam.EndPoint.YWhole, 8);
 
-                    string originalId = line.Id;
-                    UnitPoint offset = new(10, -5);
+                    UnitPoint offset = new(10, 5);
                     canvas.DataModel.MoveObjects(offset, [line]);
                     Assert.True(canvas.DataModel.DoUndo(canvas));
-                    Assert.Equal(expectedLine.StartPoint.Y, line.LineParam.StartPoint.YWhole, 8);
+                    Assert.Equal(0, line.LineParam.StartPoint.YWhole, 8);
                     Assert.True(canvas.DataModel.DoRedo(canvas));
                     Assert.True(canvas.Save());
 
-                    using (FileStream saved = File.OpenRead(path))
-                    {
-                        CadDrawing independentlyRead = CadDrawing.ReadFile(saved, path, token);
-                        Assert.Equal(original.Entities.Count(), independentlyRead.Entities.Count());
-                        DxfLine edited = Assert.Single(independentlyRead.Entities.OfType<DxfLine>());
-                        Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, edited.StartPoint.X, 8);
-                        Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, edited.StartPoint.Y, 8);
-                        Assert.Equal(expectedLine.EndPoint.X + offset.XWhole, edited.EndPoint.X, 8);
-                        Assert.Equal(expectedLine.EndPoint.Y + offset.YWhole, edited.EndPoint.Y, 8);
-                        Assert.Equal(expectedLine.Color.Index, edited.Color.Index);
-                        Assert.Equal(DxfExportCompatibility.GetDxfComment(expectedLine), DxfExportCompatibility.GetDxfComment(edited));
-                    }
-                    canvas.ReadCCA(path);
+                    DxfDocument independentlyRead = DxfDocument.Load(path);
+                    DxfLine edited = Assert.Single(independentlyRead.Entities.Lines);
+                    Assert.Equal(10, edited.StartPoint.X, 8);
+                    Assert.Equal(5, edited.StartPoint.Y, 8);
+                    Assert.Equal(70, edited.EndPoint.X, 8);
+                    Assert.Equal(35, edited.EndPoint.Y, 8);
+                    Assert.Equal(expectedLine.Color.Index, edited.Color.Index);
+
+                    Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target).ConfigureAwait(true));
                     LineTool reopened = Assert.Single(canvas.DataModel.ActiveDrawingObjects.OfType<LineTool>());
-                    Assert.Equal(originalId, reopened.Id);
-                    Assert.Equal(expectedLine.StartPoint.X + offset.XWhole, reopened.LineParam.StartPoint.XWhole, 8);
-                    Assert.Equal(expectedLine.StartPoint.Y + offset.YWhole, reopened.LineParam.StartPoint.YWhole, 8);
-                    Assert.Equal(line.OperationMode.Mode, reopened.OperationMode.Mode);
-                    Assert.Equal(line.MarkingGroupId, reopened.MarkingGroupId);
+                    // DXF opening deliberately normalizes the drawing to its origin.
+                    Assert.Equal(0, reopened.LineParam.StartPoint.XWhole, 8);
+                    Assert.Equal(0, reopened.LineParam.StartPoint.YWhole, 8);
+                    Assert.Equal(60, reopened.LineParam.EndPoint.XWhole, 8);
+                    Assert.Equal(30, reopened.LineParam.EndPoint.YWhole, 8);
                 }
                 finally
                 {
@@ -2595,9 +2588,9 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public async Task OpeningALegacyCadDocumentWaitsForReplacementApproval()
+        public async Task OpeningADxfDocumentWaitsForReplacementApproval()
         {
-            string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+            string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
@@ -2610,7 +2603,7 @@ namespace SteelsFab.Tests
                 int prompts = 0;
                 canvas.PresentCommandDialog = (message, _, _, _) => throw new InvalidOperationException(message);
 
-                Assert.False(await canvas.ReadCcaAsync(path, () =>
+                Assert.False(await canvas.ReadDXFAsync(path, (_, target) => target, () =>
                 {
                     prompts++;
                     return Task.FromResult(false);
@@ -2619,7 +2612,7 @@ namespace SteelsFab.Tests
                 Assert.True(canvas.IsDirty);
                 Assert.Equal(1, prompts);
 
-                Assert.True(await canvas.ReadCcaAsync(path, () => Task.FromResult(true)).ConfigureAwait(true));
+                Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target, () => Task.FromResult(true)).ConfigureAwait(true));
                 Assert.Equal(path, canvas.FileName);
                 Assert.DoesNotContain(existing, canvas.DataModel.ActiveLayer.Objects);
                 Assert.NotEmpty(canvas.DataModel.ActiveLayer.Objects);
@@ -4927,7 +4920,6 @@ namespace SteelsFab.Tests
 
         [Theory]
         [InlineData(".NEST")]
-        [InlineData(".CCA")]
         public async Task NestingDocumentShowsASheetPreviewBeforeOpening(string extension)
         {
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nesting-preview-");
@@ -4943,7 +4935,7 @@ namespace SteelsFab.Tests
                 _ = await session.Dispatch(async () =>
                 {
                     using OpenFileSelection selection = new(null, fileSystemOnly: true,
-                        CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.ESSI);
+                        CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI);
                     Window host = new() { Width = 360, Height = 640, Content = selection };
                     host.Show();
                     try

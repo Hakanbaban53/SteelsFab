@@ -114,17 +114,15 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.FileExtension.IMAGE:
                         dictionary.Add(item, "IMAGE Files (*.jpg|*.gif|*.png|*.bmp))");
                         break;
-                    case CommonEnums.FileExtension.PIPE:
-                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Pipe Files {0} (*{0})", ".PIPE"));
-                        break;
                     case CommonEnums.FileExtension.NC:
                         dictionary.Add(item, Localization.LocalizedText.GetRequired("Program.AjanNc"));
                         break;
                     case CommonEnums.FileExtension.LXD:
                         dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "LXD Files {0} (*{0})", ".LXD"));
                         break;
+                    case CommonEnums.FileExtension.PIPE:
                     case CommonEnums.FileExtension.LegacyCca:
-                        dictionary.Add(item, Localization.LocalizedText.GetRequired("Messages.CAD_CAM_FILE_FILTER").Split('|', 2)[0].Trim());
+                        // Obsolete user drawing formats are never offered by a picker.
                         break;
                     case CommonEnums.FileExtension.Zip:
                         dictionary.Add(item, Localization.LocalizedText.GetRequired("FileDialog.ZipArchive"));
@@ -251,8 +249,26 @@ namespace SteelsFab.CadCam.Shared.Core
             return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
         }
 
+        internal static bool IsObsoleteDrawingPath(string? path)
+        {
+            return Path.GetExtension(path)?.ToUpperInvariant() is ".CCA" or ".PIPE";
+        }
+
+        internal static void RejectObsoleteDrawing(string path)
+        {
+            if (IsObsoleteDrawingPath(path))
+            {
+                throw new InvalidDataException(Localization.LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"));
+            }
+        }
+
         internal static bool HasSupportedExtension(string path, CommonEnums.FileExtension[] types)
         {
+            if (IsObsoleteDrawingPath(path))
+            {
+                return false;
+            }
+
             string extension = Path.GetExtension(path);
             return types.Any(type => GetSearchPattern(type).Split('|')
                 .Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)));

@@ -235,7 +235,7 @@
     <value>Angle value should be between 0 to 360</value>
   </data>
   <data name="LegacyMessages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CADCAM Files .CCA|*.CCA</value>
+    <value>CADCAM Files .DXF|*.DXF</value>
   </data>
   <data name="LegacyMessages.CAM_FILE_FILTER" xml:space="preserve">
     <value>CAM Files .CCM|*.CCM</value>
@@ -247,13 +247,13 @@
     <value>Contour can not be corrected.</value>
   </data>
   <data name="LegacyMessages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA File Export</value>
+    <value>DXF File Export</value>
   </data>
   <data name="LegacyMessages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="LegacyMessages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA File Import</value>
+    <value>DXF File Import</value>
   </data>
   <data name="LegacyMessages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM File Export</value>
@@ -469,7 +469,7 @@
     <value>The bottom bevel offset is too small. Bottom height × tan(bottom angle) must be at least {0}.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CAD/CAM drawings (*.CCA)|*.CCA</value>
+    <value>CAD/CAM drawings (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Calculator does not exist.</value>
@@ -487,13 +487,13 @@
     <value>Shape is invalid for cutting because it contains length less than 0.01. Do you want to edit the shape?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA File Export</value>
+    <value>DXF File Export</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA File Import</value>
+    <value>DXF File Import</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM File Export</value>
@@ -7608,5 +7608,8 @@ Apply the repair shown in the drawing?</value>
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>Cannot read the sheet stock file '{0}'. The file was not reset or overwritten.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>CCA and PIPE drawings are no longer supported. Use DXF for drawings and pipe drawings, or NEST for nesting jobs.</value>
   </data>
 </root>

@@ -280,7 +280,7 @@
     <value>El desfase del bisel inferior es demasiado pequeño. Altura inferior × tan(ángulo inferior) debe ser como mínimo {0}.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Dibujos CAD/CAM (*.CCA)|*.CCA</value>
+    <value>Dibujos CAD/CAM (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>La calculadora no existe.</value>
@@ -298,13 +298,13 @@
     <value>Forma no es válido para el corte, ya que contiene la longitud es de menos de 0,01. ¿Se modifica la forma?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA archivo de exportación</value>
+    <value>DXF archivo de exportación</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA Importar archivo</value>
+    <value>DXF Importar archivo</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM archivo de exportación</value>
@@ -7164,5 +7164,8 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>No se puede leer el archivo de existencias de chapas '{0}'. No se ha restablecido ni sobrescrito.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>Los dibujos CCA y PIPE ya no son compatibles. Use DXF para dibujos y desarrollos de tubos, o NEST para trabajos de anidado.</value>
   </data>
 </root>

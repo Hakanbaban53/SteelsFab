@@ -50,7 +50,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         public UcFileExplorer FileExplorer => wpfFileExplorer;
         public bool ShowFileExplorer { get; set; } = true;
         public bool ShowPreview { get; set; } = true;
-        internal bool ShowLegacySheetPreview { get; init; }
         public bool AllowFolderOperations { get; set; }
         public bool AllowFolderDeletion { get; set; } = true;
         internal Task PreviewCompletion { get; private set; } = Task.CompletedTask;
@@ -137,6 +136,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         internal void PreviewDocument(string path)
         {
+            FileManager.RejectObsoleteDrawing(path);
             selectedDocument = path;
             pnlPathInfo.IsVisible = false;
             MainTreeView.IsVisible = false;
@@ -525,8 +525,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             string extension = Path.GetExtension(filePath);
             bool isImage = ImageFileHelper.IsImageExtension(extension);
-            bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
-                (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
+            bool isNesting = CamSheetDocument.IsSheetPath(filePath);
             btnEnlarge.IsVisible = !isNesting;
             if (!isImage && !isNesting && extension.ToUpperInvariant() is not (".DXF" or ".MPG" or ".NC" or ".CCA")
                 && !string.Equals(extension, CommonResources.Properties.LegacyDrawingText.PipeFileExtension, StringComparison.OrdinalIgnoreCase))

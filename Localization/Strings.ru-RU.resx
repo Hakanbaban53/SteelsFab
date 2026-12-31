@@ -280,7 +280,7 @@
     <value>Смещение нижней фаски слишком мало. Нижняя высота × tan(нижний угол) должна быть не менее {0}.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Чертежи CAD/CAM (*.CCA)|*.CCA</value>
+    <value>Чертежи CAD/CAM (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Калькулятор не существует.</value>
@@ -298,13 +298,13 @@
     <value>Форма является недопустимым для резки, поскольку она содержит длина меньше 0,01. Вы изменить форму?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA файла экспорта</value>
+    <value>DXF файла экспорта</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA Импорт файлов</value>
+    <value>DXF Импорт файлов</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM файла экспорта</value>
@@ -7419,5 +7419,8 @@ in → {2:G6} × {3:G6} {4}</value>
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>Не удалось прочитать файл запасов листового металла «{0}». Файл не был сброшен или перезаписан.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>Чертежи CCA и PIPE больше не поддерживаются. Используйте DXF для чертежей и развёрток труб, NEST — для заданий раскроя.</value>
   </data>
 </root>

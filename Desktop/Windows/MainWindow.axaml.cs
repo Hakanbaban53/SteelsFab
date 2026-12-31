@@ -651,6 +651,12 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task OpenStartupFile(string path)
         {
+            if (FileManager.IsObsoleteDrawingPath(path))
+            {
+                await ShowCamJobMessage(LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"),
+                    CommonFunction.GetUIMessage("DXF_FILE_IMPORT"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                return;
+            }
             if (!File.Exists(path))
             {
                 return;
@@ -674,7 +680,6 @@ namespace SteelsFab.Desktop.Windows
                 case ".GCODE":
                     await ReadCadProgram(path).ConfigureAwait(true);
                     break;
-                case ".CCA":
                 case ".NEST":
                     {
                         SheetInfo? sheet = SheetHelper.LoadSheet(path);
@@ -682,13 +687,7 @@ namespace SteelsFab.Desktop.Windows
                             !float.IsFinite(sheet.SheetSize.Width) || sheet.SheetSize.Width <= 0 ||
                             !float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Height <= 0)
                         {
-                            if (extension == ".CCA")
-                            {
-                                _ = await cadCanvas.ReadCcaAsync(path).ConfigureAwait(true);
-                                UpdateDocumentTitle();
-                                FitCanvasToWindow();
-                            }
-                            else if (!VerifyStartup)
+                            if (!VerifyStartup)
                             {
                                 await ShowCamJobMessage(string.Format(CultureInfo.CurrentCulture,
                             LocalizedText.Get("Drawing.NestingOpenFailed")!, Path.GetFileName(path)),
@@ -4830,10 +4829,6 @@ namespace SteelsFab.Desktop.Windows
                             if (text == cadCanvas.GetUIMessage("DXF_FILE_EXT"))
                             {
                                 flag = cadCanvas.SaveDXF(isSaveAs: true);
-                            }
-                            else if (text == cadCanvas.GetUIMessage("CCA_FILE_EXT"))
-                            {
-                                flag = cadCanvas.Save();
                             }
                             else
                             {

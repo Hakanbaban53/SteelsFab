@@ -522,9 +522,7 @@ namespace SteelsFab.Desktop.Windows
 
         internal static CommonEnums.FileExtension[] SupportedPartFileTypes()
         {
-            return ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam
-                ? [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.PIPE]
-                : [CommonEnums.FileExtension.DXF];
+            return [CommonEnums.FileExtension.DXF];
         }
 
         private async void AddSelectedFile()
@@ -1341,6 +1339,13 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task ImportFiles(List<string> paths)
         {
+            if (paths.Exists(FileManager.IsObsoleteDrawingPath))
+            {
+                _ = await ShowMessage(LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"), Title,
+                    MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
+                return;
+            }
+
             using CancellationTokenSource cancellation = new();
             bool multiple = paths.Count > 1;
             foreach (string path in paths)
@@ -1645,7 +1650,7 @@ namespace SteelsFab.Desktop.Windows
                 string? text = part.Data!.ToString();
                 SizeF size = part.GetBoundingRectWOThreshold().Size;
                 string? empty = ApplicationInfo.IsPipeCAM()
-                    ? (!Path.GetExtension(text)!.Equals(".pipe", StringComparison.OrdinalIgnoreCase)) ? "#000000" : part.DrawingFillColor
+                    ? part.DrawingFillColor
                     : PartColor(text!);
                 AddPartDataGrid addPartDataGrid = new()
                 {

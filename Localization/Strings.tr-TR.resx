@@ -280,7 +280,7 @@
     <value>Alt açılı kesim ofseti çok küçük. Alt yükseklik × tan(alt açı) en az {0} olmalıdır.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CAD/CAM çizimleri (*.CCA)|*.CCA</value>
+    <value>CAD/CAM çizimleri (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Hesap makinesi yok.</value>
@@ -298,13 +298,13 @@
     <value>Bu uzunluk 0.01 azdır içerdiğinden şekil kesme için geçersiz. Eğer şekil düzenlerim?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA Dosya Export</value>
+    <value>DXF Dosya Export</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA Dosya İthalat</value>
+    <value>DXF Dosya İthalat</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM Dosya Export</value>
@@ -7412,5 +7412,8 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>Levha stok dosyası '{0}' okunamadı. Dosya sıfırlanmadı veya üzerine yazılmadı.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>CCA ve PIPE çizimleri artık desteklenmiyor. Çizimler ve boru çizimleri için DXF, yerleşim işleri için NEST kullanın.</value>
   </data>
 </root>

@@ -277,7 +277,7 @@
     <value>Przesunięcie dolnego ukosu jest zbyt małe. Wysokość dolna × tan(kąt dolny) musi wynosić co najmniej {0}.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Rysunki CAD/CAM (*.CCA)|*.CCA</value>
+    <value>Rysunki CAD/CAM (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulator nie istnieje.</value>
@@ -295,13 +295,13 @@
     <value>Kształt jest nieprawidłowy do cięcia, ponieważ zawiera długość jest mniejsza niż 0,01. Czy można edytować kształtu?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>Eksportuj plik CCA</value>
+    <value>Eksportuj plik DXF</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>Import plików CCA</value>
+    <value>Import plików DXF</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>Eksportuj plik CCM</value>
@@ -7421,5 +7421,8 @@ Zastosować naprawę pokazaną na rysunku?</value>
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>Nie można odczytać pliku zapasów blach „{0}”. Plik nie został zresetowany ani nadpisany.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>Rysunki CCA i PIPE nie są już obsługiwane. Użyj DXF dla rysunków i rozwinięć rur lub NEST dla zadań rozkroju.</value>
   </data>
 </root>

@@ -46,11 +46,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "openfiledialogwithpreview");
-            explorerTree = new UcDesktopFolderBrowser
-            {
-                ShowLegacySheetPreview = extensions.Contains(CommonEnums.FileExtension.CCA) &&
-                    extensions.Contains(CommonEnums.FileExtension.LegacyCca)
-            };
+            explorerTree = new UcDesktopFolderBrowser();
             fileExplorerHost.Child = explorerTree;
             explorerTree.CancelRequested += CancelSelection;
             camCanvas = canvas;
@@ -82,6 +78,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         internal void PreviewDocument(string path)
         {
+            FileManager.RejectObsoleteDrawing(path);
             selectedDocument = path;
             fileTypeLabel.IsVisible = cmbFileTypes.IsVisible = false;
             Classes.Add("touch");
@@ -132,6 +129,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (!Path.IsPathRooted(path))
             {
                 path = Path.Combine(explorerTree.SelectedImagePath ?? string.Empty, path);
+            }
+
+            if (FileManager.IsObsoleteDrawingPath(path))
+            {
+                Window? owner = TopLevel.GetTopLevel(this) as Window;
+                _ = DialogHelper.ShowMessage(owner, LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"), owner?.Title,
+                    MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                return true;
             }
 
             if (!File.Exists(path))
