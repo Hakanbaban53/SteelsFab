@@ -781,8 +781,9 @@ namespace SteelsFab.Desktop.Windows
 
         private void ShowCoordinates(double value, double roundedPointY, CommonEnums.EMeasurementUnit eMeasurementUnit)
         {
-            string x = value.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat);
-            string y = roundedPointY.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat);
+            // Adding zero turns a rounded -0 into 0, which would otherwise be shown with its sign.
+            string x = (value + 0.0).ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat);
+            string y = (roundedPointY + 0.0).ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat);
             string unit = eMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm";
             drawingStatusBar!.SetCoordinates(x, y, unit);
             drawingSurface.ShowCadCoordinates(x, y, unit);
