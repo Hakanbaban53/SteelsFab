@@ -559,6 +559,36 @@ namespace SteelsFab.Tests
             });
         }
 
+        [Theory]
+        [InlineData("Line")]
+        [InlineData("Rectangle")]
+        [InlineData("Circle")]
+        public Task UndoWhileAShapeIsHalfDrawnDropsOnlyThatShape(string shape)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.CurrentShape = Enum.Parse<CommonEnums.EShape>(shape);
+                canvas.SetCommand(new DrawCommand());
+                finger.Press(new UnitPoint(0, 60));
+                finger.Move(new UnitPoint(20, 70));
+                finger.Move(new UnitPoint(40, 80));
+                finger.Release(new UnitPoint(40, 80));
+                int finished = canvas.DataModel.ActiveDrawingObjects.Count;
+
+                finger.Tap(new UnitPoint(100, 60));
+                Assert.NotNull(canvas.NewDrawingObject);
+                Assert.IsType<DrawCommand>(canvas.CurrentCommand).Undo();
+                Assert.Null(canvas.NewDrawingObject);
+                Assert.Equal(finished, canvas.DataModel.ActiveDrawingObjects.Count);
+
+                finger.Tap(new UnitPoint(100, 60));
+                finger.Tap(new UnitPoint(120, 80));
+                Assert.Equal(finished + 1, canvas.DataModel.ActiveDrawingObjects.Count);
+                Assert.IsType<DrawCommand>(canvas.CurrentCommand).Undo();
+                Assert.Equal(finished, canvas.DataModel.ActiveDrawingObjects.Count);
+            });
+        }
+
         private static void AssertBounds(IDrawObject shape, double x, double y, double width, double height)
         {
             RectangleF bounds = shape.GetBoundingRectWOThreshold();

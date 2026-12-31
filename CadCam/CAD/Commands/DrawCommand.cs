@@ -700,24 +700,32 @@ namespace SteelsFab.CadCam.CAD.Commands
         /// </summary>
         internal void Undo()
         {
-            if (!CurrentCanvas.DataModel.CanUndo())
+            if (CurrentCanvas.NewDrawingObject is { } pending)
             {
-                return;
-            }
-
-            if (CurrentCanvas.NewDrawingObject is { } pending && CurrentCanvas.DataModel.UndoRedoBuffer.GetLastUndoCommand() is UndoRedoAdd added)
-            {
-                if (added.GetFirstDrawingObject() is not { } removed)
+                // A line that goes on from the last one steps back to where that one began.
+                // Any other shape in progress is itself the last step, and finished shapes stay.
+                if (pending is not LineTool ||
+                    CurrentCanvas.DataModel.UndoRedoBuffer.GetLastUndoCommand() is not UndoRedoAdd added ||
+                    added.GetFirstDrawingObject() is not LineTool removed ||
+                    !removed.ShapeParam.Points[^1].IsEqual(pending.ShapeParam.Points[0]))
                 {
+                    pressedAt = null;
+                    DeleteGuideLine();
+                    ResetForNextShape();
+                    CurrentCanvas.DoInvalidate();
                     return;
                 }
 
                 UnitPoint start = removed.ShapeParam.Points[0];
                 pending.ShapeParam.SetPoint(0, start);
-                if (pending is LineTool && CurrentCanvas.DirectXCanvas?.CanvasD2D.IsTouchInput == true)
+                if (CurrentCanvas.DirectXCanvas?.CanvasD2D.IsTouchInput == true)
                 {
                     pending.ShapeParam.SetPoint(1, start);
                 }
+            }
+            else if (!CurrentCanvas.DataModel.CanUndo())
+            {
+                return;
             }
 
             TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(CurrentCanvas);
