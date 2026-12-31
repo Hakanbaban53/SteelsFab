@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Commands;
@@ -75,8 +76,53 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return shape is DimensionTool or CompositeDimensionTool || Math.Max(bounds.Width, bounds.Height) >= 2 * HandleReach;
         }
 
-        /// <summary>The shape last turned by its handle and how its frame stands since, so that the handle stays on its side.</summary>
-        internal (IDrawObject Shape, double Angle)? TurnedShape { get; set; }
+        /// <summary>How the frames of turned shapes stand, so that the handle stays on its side.</summary>
+        private readonly ConditionalWeakTable<IDrawObject, StrongBox<double>> frameAngles = [];
+
+        /// <summary>The frame around shapes, standing the way they were last turned.</summary>
+        internal SelectionFrame FrameOf(IReadOnlyList<IDrawObject> shapes)
+        {
+            return SelectionFrame.Of(shapes, shape => frameAngles.TryGetValue(shape, out StrongBox<double>? angle) ? angle.Value : null);
+        }
+
+        /// <summary>Turns the frame along with shapes that were just turned together.</summary>
+        internal void SetFrameAngle(IEnumerable<IDrawObject> shapes, double angle)
+        {
+            foreach (IDrawObject shape in shapes)
+            {
+                frameAngles.AddOrUpdate(shape, new StrongBox<double>(Math.IEEERemainder(angle, 360)));
+            }
+        }
+
+        /// <summary>Turns the frames of shapes back or forth again with undo and redo.</summary>
+        internal void TurnFrames(IEnumerable<IDrawObject> shapes, double degrees)
+        {
+            foreach (IDrawObject shape in shapes)
+            {
+                if (frameAngles.TryGetValue(shape, out StrongBox<double>? angle))
+                {
+                    angle.Value = Math.IEEERemainder(angle.Value + degrees, 360);
+                }
+            }
+        }
+
+        private IDrawObject Copy(IDrawObject shape)
+        {
+            IDrawObject copy = shape.Clone();
+            KeepFrameAngles([shape], [copy]);
+            return copy;
+        }
+
+        private void KeepFrameAngles(List<IDrawObject> from, List<IDrawObject> to)
+        {
+            for (int i = 0; i < Math.Min(from.Count, to.Count); i++)
+            {
+                if (frameAngles.TryGetValue(from[i], out StrongBox<double>? angle))
+                {
+                    SetFrameAngle([to[i]], angle.Value);
+                }
+            }
+        }
 
         /// <summary>The handle of the selection that the pointer is on, in the order in which a press looks for them.</summary>
         internal UnitPoint? HandleUnder(UnitPoint pointer)
@@ -223,6 +269,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             DataModel.UndoRedoBuffer.CanCapture = capturing;
             DataModel.UpdateRTree();
+            KeepFrameAngles(old, replacements);
             replacements.ForEach(DataModel.AddObjectToSelectedList);
             DoInvalidate();
         }
@@ -236,7 +283,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             return [.. DataModel.SelectedObjects
                 .Where(shape => shape.CanEditInCad && shape is not (CompositeDimensionTool or DimensionTool))
-                .Select(shape => shape.Clone())];
+                .Select(Copy)];
         }
 
         /// <summary>Adds the shapes a little down and to the right, selected, and returns where the next copy starts from.</summary>
@@ -248,7 +295,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             double step = CoOrdinateHelper.GridInterval(CoOrdinateSys.CurrentSnapHitWidth * 2);
-            List<IDrawObject> added = [.. shapes.Select(shape => shape.Clone())];
+            List<IDrawObject> added = [.. shapes.Select(Copy)];
             SetCommand(new SelectCommand());
             DeselectShapes();
             DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -262,7 +309,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             DataModel.UpdateRTree();
             added.ForEach(DataModel.AddObjectToSelectedList);
             DoInvalidate();
-            return [.. added.Select(shape => shape.Clone())];
+            return [.. added.Select(Copy)];
         }
 
         public void AddCadImage(string filePath, RectangleF boundingRectangle)

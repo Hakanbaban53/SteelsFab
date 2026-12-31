@@ -234,9 +234,9 @@ namespace SteelsFab.Tests
                 LineTool side = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(0, 200)));
                 CultureInfo culture = CultureInfo.InvariantCulture;
 
-                Assert.Equal("300", CadCanvasControl.SelectionSizeText([bottom], bottom.GetBoundingRectWOThreshold(), culture));
+                Assert.Equal("300", CadCanvasControl.SelectionSizeText([bottom], bottom.GetBoundingRectWOThreshold(), SelectionFrame.Of([bottom], _ => null), culture));
                 Assert.Equal("300 × 200", CadCanvasControl.SelectionSizeText([bottom, side],
-                    RectangleF.Union(bottom.GetBoundingRectWOThreshold(), side.GetBoundingRectWOThreshold()), culture));
+                    RectangleF.Union(bottom.GetBoundingRectWOThreshold(), side.GetBoundingRectWOThreshold()), SelectionFrame.Of([bottom, side], _ => null), culture));
             });
         }
 

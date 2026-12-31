@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Reflection;
@@ -445,7 +446,7 @@ namespace SteelsFab.Tests
                 finger.Release(end);
                 AssertOnTop(SelectionRotate.Handle(cad)!.Value);
                 IDrawObject shape = Assert.Single(canvas.DataModel.SelectedObjects);
-                Assert.Equal("60 × 20", CadCanvasControl.SelectionSizeText([shape], shape.GetBoundingRectWOThreshold(), System.Globalization.CultureInfo.InvariantCulture));
+                Assert.Equal("60 × 20", CadCanvasControl.SelectionSizeText([shape], shape.GetBoundingRectWOThreshold(), cad.FrameOf([shape]), System.Globalization.CultureInfo.InvariantCulture));
 
                 _ = canvas.DataModel.DoUndo(canvas);
                 (UnitPoint back, _, _) = SelectionRotate.Handle(cad)!.Value;
@@ -460,6 +461,91 @@ namespace SteelsFab.Tests
                     Assert.Equal(0, Math.IEEERemainder(way - 90 - angle, 360), 0.01);
                 }
             }, density);
+        }
+
+        /// <summary>Whatever is turned, and whatever happens to it next, the handle must not jump to another side.</summary>
+        [Theory]
+        [InlineData("square", 45)]
+        [InlineData("square", 60)]
+        [InlineData("hexagon", 20)]
+        [InlineData("beside", 30)]
+        [InlineData("beside", 60)]
+        [InlineData("plate", 60)]
+        public Task TheHandleKeepsItsSideWhateverFollowsATurn(string kind, double angle)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CadCanvas cad = (CadCanvas)canvas;
+                canvas.DataModel.DeleteObjects(canvas.DataModel.ActiveLayer, [.. canvas.DataModel.ActiveDrawingObjects]);
+                IDrawObject[] shapes = kind switch
+                {
+                    "square" => [RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(100, 10), 30, 30))],
+                    "hexagon" => [Hexagon(new UnitPoint(120, 25), 20)],
+                    "beside" => [RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(90, 15), 20, 20)),
+                        RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(130, 15), 20, 20))],
+                    _ => [RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(100, 10), 50, 30)),
+                        CircleTool.GetCircle(new CircleParameter(new UnitPoint(125, 25), 5))]
+                };
+                foreach (IDrawObject shape in shapes)
+                {
+                    canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, shape);
+                }
+
+                finger.Tap(new UnitPoint(20, 80));
+                canvas.SelectAll();
+                AssertStands(0);
+                (UnitPoint at, _, UnitPoint pivot) = SelectionRotate.Handle(cad)!.Value;
+                UnitPoint end = PointHelper.GetRotatedPoint(at, pivot, angle);
+                finger.Press(at);
+                finger.Move(PointHelper.GetRotatedPoint(at, pivot, angle / 2));
+                finger.Move(end);
+                finger.Release(end);
+                AssertStands(angle);
+
+                List<IDrawObject> turned = [.. canvas.DataModel.SelectedObjects];
+                canvas.DataModel.RemoveSelectedObjects();
+                turned.ForEach(canvas.DataModel.AddObjectToSelectedList);
+                AssertStands(angle);
+
+                cad.ReplaceShapes(turned, ScaleCommand.ScaleShapes(turned, pivot, 0.9, 0.9));
+                AssertStands(angle);
+                _ = canvas.DataModel.DoUndo(canvas);
+                Reselect();
+                AssertStands(angle);
+
+                _ = canvas.DataModel.DoUndo(canvas);
+                Reselect();
+                AssertStands(0);
+                _ = canvas.DataModel.DoRedo(canvas);
+                Reselect();
+                AssertStands(angle);
+
+                cad.DuplicateSelection();
+                Assert.Equal(2 * shapes.Length, canvas.DataModel.ActiveDrawingObjects.Count);
+                AssertStands(angle);
+
+                RotateCadCommand.Rotate(canvas, [.. canvas.DataModel.SelectedObjects], 15, pivot);
+                AssertStands(angle + 15);
+
+                void Reselect()
+                {
+                    canvas.SelectAll();
+                }
+
+                void AssertStands(double expected)
+                {
+                    (UnitPoint handle, UnitPoint edge, UnitPoint middle) = SelectionRotate.Handle(cad)!.Value;
+                    double way = Math.Atan2(edge.Y - middle.Y, edge.X - middle.X) * 180 / Math.PI;
+                    Assert.Equal(0, Math.IEEERemainder(way - 90 - expected, 360), 0.01);
+                    Assert.Equal(0, Math.IEEERemainder((Math.Atan2(handle.Y - edge.Y, handle.X - edge.X) * 180 / Math.PI) - 90 - expected, 360), 0.01);
+                }
+            });
+
+            static IDrawObject Hexagon(UnitPoint center, double radius)
+            {
+                UnitPoint[] corners = [.. Enumerable.Range(0, 7).Select(i => PointHelper.GetRotatedPoint(new UnitPoint(center.X + radius, center.Y), center, 60 * i))];
+                return ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter([.. corners]));
+            }
         }
 
         [Fact]
@@ -478,7 +564,7 @@ namespace SteelsFab.Tests
                 Assert.Equal((30, 80, 40), (Math.Round(frame.Angle, 3), Math.Round(frame.Width, 3), Math.Round(frame.Height, 3)));
 
                 Assert.Equal("80 × 40", CadCanvasControl.SelectionSizeText([.. canvas.DataModel.SelectedObjects],
-                    RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]), System.Globalization.CultureInfo.InvariantCulture));
+                    RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]), frame, System.Globalization.CultureInfo.InvariantCulture));
 
                 UnitPoint to = new(corners[2].X + (corners[2].X - corners[0].X), corners[2].Y + (corners[2].Y - corners[0].Y));
                 finger.Press(corners[2]);
@@ -501,9 +587,9 @@ namespace SteelsFab.Tests
             IDrawObject leaning = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 80, 40));
             leaning.RotateShape(30, new UnitPoint(40, 20));
             IDrawObject beside = CircleTool.GetCircle(new CircleParameter(new UnitPoint(200, 20), 10));
-            Assert.Equal(30, SelectionFrame.Of([leaning]).Angle, 0.001);
-            Assert.Equal(0, SelectionFrame.Of([leaning, beside]).Angle);
-            Assert.Equal(0, SelectionFrame.Of([beside]).Angle);
+            Assert.Equal(30, SelectionFrame.Of([leaning], _ => null).Angle, 0.001);
+            Assert.Equal(0, SelectionFrame.Of([leaning, beside], _ => null).Angle);
+            Assert.Equal(0, SelectionFrame.Of([beside], _ => null).Angle);
         }
 
         [Fact]

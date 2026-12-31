@@ -3163,65 +3163,10 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 else
                 {
-                    RotateObjects(list, rotationReferencePoint, isReverseRotate);
+                    RotateCadCommand.Rotate(this, list, isReverseRotate ? -Common.RotationAngle : Common.RotationAngle, rotationReferencePoint);
                 }
                 DoInvalidate();
             }
-        }
-
-        private void RotateObjects(List<IDrawObject> drawObjects, UnitPoint unitPoint, bool isReverseRotate)
-        {
-            if (drawObjects.IsNullOrEmpty())
-            {
-                return;
-            }
-            double num = Common.RotationAngle;
-            if (isReverseRotate)
-            {
-                num = 0.0 - Common.RotationAngle;
-            }
-            Dictionary<CompositeDimensionTool, object?> dictionary = [];
-            foreach (IDrawObject item in drawObjects)
-            {
-                item.RotateShape(num, unitPoint);
-                item.UpdateInRTree();
-            }
-            List<CompositeDimensionTool>? allDimensionShapes = GetAllDimensionShapes();
-            if (!allDimensionShapes.IsNullOrEmpty())
-            {
-                foreach (IDrawObject drawObject in drawObjects)
-                {
-                    List<CompositeDimensionTool> list = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
-                    if (list.IsNullOrEmpty())
-                    {
-                        continue;
-                    }
-                    foreach (CompositeDimensionTool compositeDimension in list)
-                    {
-                        if (!dictionary.ContainsKey(compositeDimension))
-                        {
-                            dictionary.Add(compositeDimension, null);
-                        }
-                    }
-                }
-                if (!dictionary.IsNullOrEmpty())
-                {
-                    foreach (CompositeDimensionTool key in dictionary.Keys)
-                    {
-                        key.RotateDimension(num, unitPoint);
-                        key.UpdateInRTree();
-                    }
-                }
-            }
-            DataModel.UpdateRTree();
-            DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(num, unitPoint, drawObjects));
-            if (!dictionary.IsNullOrEmpty())
-            {
-                DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(num, unitPoint, [.. dictionary.Keys]));
-            }
-            DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            dictionary.Clear();
         }
 
         private void RotateWithMoveCommand(List<IDrawObject> drawObjects, UnitPoint rotationReferencePoint, bool isReverseRotate)

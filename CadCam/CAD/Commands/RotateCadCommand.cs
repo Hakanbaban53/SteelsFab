@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
@@ -341,12 +342,20 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static void Rotate(CommonCanvas canvas, List<IDrawObject> shapes, List<CompositeDimensionTool> dimensions, double angle, UnitPoint pivot)
         {
+            if (shapes.Count == 0)
+            {
+                return;
+            }
+
+            CadCanvas? cad = canvas as CadCanvas;
+            double stands = cad?.FrameOf(shapes).Angle ?? 0;
             foreach (IDrawObject item in shapes)
             {
                 item.IsRotateObject = false;
                 item.RotateShape(angle, pivot);
                 item.UpdateInRTree();
             }
+            cad?.SetFrameAngle(shapes, stands + angle);
             foreach (CompositeDimensionTool dimension in dimensions)
             {
                 dimension.RotateDimension(angle, pivot);

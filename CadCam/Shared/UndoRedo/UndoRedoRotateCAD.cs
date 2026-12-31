@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
@@ -63,6 +64,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 drawingObject.RotateShape(degree, unitPoint);
                 drawingObject.UpdateInRTree();
             }
+            (canvas as CadCanvas)?.TurnFrames(_DrawingObjects, degree);
             canvas.DataModel.UpdateRTree();
             return true;
         }
