@@ -73,7 +73,7 @@ Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}"; ValueType: string; ValueDat
 Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\{#DesktopExe}"",0"
 Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#DesktopExe}"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\{#NestProgId}"; ValueType: string; ValueData: "{#ProductName} NEST"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\{#NestProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\{#DesktopExe}"",0"
+Root: HKCU; Subkey: "Software\Classes\{#NestProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\Images\nest-document.ico"",0"
 Root: HKCU; Subkey: "Software\Classes\{#NestProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#DesktopExe}"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\{#EssiProgId}"; ValueType: string; ValueData: "{#ProductName} ESSI"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\{#EssiProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\{#DesktopExe}"",0"
