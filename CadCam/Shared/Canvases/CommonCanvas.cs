@@ -1750,48 +1750,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
         }
 
-        protected virtual void RotateShapesWithRightAngle(bool isReverseRotate)
-        {
-            List<IDrawObject> list = [.. MCommandHelper.Canvas.DataModel.SelectedObjects];
-            RectangleLight? rectangleLight = null;
-            UnitPoint empty = UnitPoint.Empty;
-            if (list.Count > 0)
-            {
-                rectangleLight = RectangleHelper.GetBoundingRectangleLight(list);
-                empty = new UnitPoint(rectangleLight.Left + (rectangleLight.Width / 2.0), rectangleLight.Top + (rectangleLight.Height / 2.0));
-                if (isReverseRotate)
-                {
-                    MCommandHelper.HandleRotate(0.0 - Common.RotationAngle, empty, list);
-                }
-                else
-                {
-                    MCommandHelper.HandleRotate(Common.RotationAngle, empty, list);
-                }
-                MCommandHelper.Canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                MCommandHelper.Canvas.DataModel.SetUndoRedoRotatedShapes([.. MCommandHelper.Canvas.DataModel.SelectedObjects.Select(drawObject => (drawObject is not CAMShapeTool camShape) ? drawObject.Id : camShape.UniqueID)], isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle, empty);
-                DimensionUpdateHelper.ReferencePoint = empty;
-                DimensionUpdateHelper.RotationAngle = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
-                MCommandHelper.Canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }
-            list = [.. MCommandHelper.Canvas.DataModel.BackgroundLayer.Objects.Where(otherDrawObject => otherDrawObject.IsSelected)];
-            if (list.Count == 0)
-            {
-                DoInvalidate();
-                return;
-            }
-            rectangleLight = RectangleHelper.GetBoundingRectangleLight(list);
-            empty = new UnitPoint(rectangleLight.Left + (rectangleLight.Width / 2.0), rectangleLight.Top + (rectangleLight.Height / 2.0));
-            if (isReverseRotate)
-            {
-                MCommandHelper.HandleRotate(0.0 - Common.RotationAngle, empty, list);
-            }
-            else
-            {
-                MCommandHelper.HandleRotate(Common.RotationAngle, empty, list);
-            }
-            DoInvalidate();
-        }
-
         public virtual void SetSizeOfCanvas(SheetDimensions size)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(size.Width);
@@ -1802,24 +1760,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private bool HasSelection()
         {
             return DataModel.SelectedCount > 0;
-        }
-
-        public void DeleteSelectedObjets()
-        {
-            if (!HasSelection())
-            {
-                ShowMissingSelection();
-                SetCommand(CommonEnums.ECommandType.Select);
-                return;
-            }
-            EventHandler? manualNestingPartRemoved = OnManualNestingPartRemoved;
-            List<CAMShapeTool>? list = manualNestingPartRemoved is null
-                ? null : [.. DataModel.SelectedObjects.Cast<CAMShapeTool>()];
-            DataModel.DeleteSelectedObject(DataModel.ActiveLayer);
-            manualNestingPartRemoved?.Invoke(list, EventArgs.Empty);
-            MNewDrawingObject = null;
-            SetCommand(CommonEnums.ECommandType.Select);
-            DoInvalidate();
         }
 
         public virtual void ClearAll()

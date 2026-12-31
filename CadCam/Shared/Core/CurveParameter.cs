@@ -240,23 +240,6 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public void ChangeRadius(double newRadius)
-        {
-            Radius = newRadius;
-            double angle = StartAngle;
-            double num = EndAngle;
-            if ((int)StartAngle == 0)
-            {
-                angle = 360.0;
-            }
-            if ((int)num == 0)
-            {
-                num = 360.0;
-            }
-            StartPoint = AnglePoint(angle);
-            EndPoint = AnglePoint(num);
-        }
-
         public UnitPoint AnglePoint(double angle)
         {
             return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(angle));

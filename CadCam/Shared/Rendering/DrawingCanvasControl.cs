@@ -530,18 +530,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
             DrawFallbackFrame(target);
         }
 
-        public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point screenPoint)
-        {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2(screenPoint.X, screenPoint.Y));
-            return new System.Drawing.Point((int)canvasPointFromScreenPoint.X, (int)canvasPointFromScreenPoint.Y);
-        }
-
-        public virtual Point PointFromScreen(Point screenPoint)
-        {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)screenPoint.X, (float)screenPoint.Y));
-            return new Point(canvasPointFromScreenPoint.X, canvasPointFromScreenPoint.Y);
-        }
-
         public virtual System.Drawing.Point PointToScreen(System.Drawing.Point canvasPoint)
         {
             Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(canvasPoint.X, canvasPoint.Y));

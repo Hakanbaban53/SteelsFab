@@ -561,11 +561,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        public virtual UnitPoint[]? OffsetEndPoints(double offsetBy)
-        {
-            return null;
-        }
-
         public virtual UnitPoint CenterOfGravity()
         {
             return new UnitPoint(double.NaN, double.NaN);

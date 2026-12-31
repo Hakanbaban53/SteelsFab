@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
@@ -262,8 +261,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public abstract void DeleteSelectedObjects();
 
-        public abstract void DeleteShapesWithLeadPoints(IEnumerable<IDrawObject> lstDrawObjs, IEnumerable<UndoRedoLeadPoint> lstLeads);
-
         public abstract void MoveObjects(UnitPoint offset, IEnumerable<IDrawObject> objects);
 
         public abstract void CommonCutObjects(UnitPoint offset, IEnumerable<IDrawObject> objects, IEnumerable<IDrawObject> commonObjectsConsider, IEnumerable<IDrawObject> commonObjectsIgnore, int oldGroupId, int newGroupId);
@@ -271,10 +268,6 @@ namespace SteelsFab.CadCam.Shared.Core
         public abstract void RectangularCommonCutObjects(IEnumerable<IDrawObject> objects);
 
         public abstract void CopyObjects(UnitPoint offset, IEnumerable<IDrawObject> objects);
-
-        public abstract void CopyObjectsForCopyCommand(IEnumerable<IDrawObject> objects);
-
-        public abstract void CopyObjectsForCopyCommandCAM(IEnumerable<IDrawObject> objects);
 
         public abstract void AddObjectToSelectedList(IDrawObject drawobject);
 
@@ -324,8 +317,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public abstract IDrawObject? GetHitObject(ICanvas canvas, IDrawObject currentObject, UnitPoint mousePoint);
 
-        public abstract List<IDrawObject> GetHitObjectsWithOverlap(ICanvas canvas, UnitPoint point);
-
         public abstract IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.EShape[] objectTypesToExclude);
 
         public abstract bool CanUndo();
@@ -338,11 +329,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public abstract void SetUndoRedoEditedNode(string shapeId, int pointToEdit, UnitPoint originalPoint, UnitPoint movedPoint);
 
-        public abstract void SetUndoRedoRotatedShapes(IEnumerable<string> lstShapeIds, double degree, UnitPoint referencePoint);
-
         public abstract void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.EFlipType flipType);
-
-        public abstract void SetUndoRedoConnectPart(CAMShapeTool shape, CAMShapeTool otherShape, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId);
 
         public abstract void DeselectedAllShapes();
 
