@@ -95,6 +95,95 @@ namespace SteelsFab.Tests
             Assert.Equal(["0 3 Plate 100 × 50", "1 3 Hole Ø10"], Describe(parts));
         }
 
+        /// <summary>The same plate turned or turned over is one part; a hole at another place, or another outline as large, makes a new one.</summary>
+        [Theory]
+        [InlineData(20, 15, 20, 15, 0, 1)]
+        [InlineData(20, 15, 80, 35, 0, 1)]
+        [InlineData(20, 15, 80, 15, 0, 1)]
+        [InlineData(20, 15, 20, 15, 33, 1)]
+        [InlineData(20, 15, 80, 35, 120, 1)]
+        [InlineData(20, 15, 50, 25, 0, 2)]
+        [InlineData(20, 15, 50, 25, 33, 2)]
+        [InlineData(30, 25, 50, 45, 0, 2)]
+        public void PlatesAreEqualOnlyWithTheirHolesAtTheSamePlace(double x, double y, double otherX, double otherY, double angle, int kinds)
+        {
+            IDrawObject[] other = [Rectangle(200, 0, 100, 50), Circle(200 + otherX, otherY, 8)];
+            foreach (IDrawObject shape in other)
+            {
+                shape.RotateShape(angle, new UnitPoint(250, 25));
+            }
+
+            DrawingParts parts = DrawingParts.Read([Rectangle(0, 0, 100, 50), Circle(x, y, 8), .. other]);
+
+            Assert.Equal(kinds, parts.Groups.Count(group => group.Depth == 0));
+        }
+
+        [Fact]
+        public void HolesThatShareTheirDistancesButNotTheirPlacesMakeAnotherPlate()
+        {
+            DrawingParts parts = DrawingParts.Read(
+            [
+                Rectangle(0, 0, 100, 50), Circle(20, 10, 8), Circle(80, 10, 8),
+                Rectangle(200, 0, 100, 50), Circle(220, 10, 8), Circle(280, 40, 8),
+                Rectangle(400, 0, 100, 50), Circle(420, 40, 8), Circle(480, 40, 8)
+            ]);
+
+            Assert.Equal(["0 2 Plate 100 × 50", "1 4 Hole Ø8", "0 1 Plate 100 × 50", "1 2 Hole Ø8"], Describe(parts));
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(33)]
+        [InlineData(90)]
+        [InlineData(141)]
+        public void RoundPlatesAndRoundedOnesCountTogetherWhenTurned(double angle)
+        {
+            IDrawObject[] flange = [Circle(300, 0, 100), Circle(330, 0, 8), Circle(270, 0, 8), Circle(300, 20, 5)];
+            IDrawObject[] rounded = [RoundedRectangle.Create(new RectangleF(200, 200, 100, 50), 10, Rectangle(0, 0, 1, 1)), Circle(220, 215, 8)];
+            foreach (IDrawObject shape in flange.Concat(rounded))
+            {
+                shape.RotateShape(angle, new UnitPoint(300, 0));
+            }
+
+            DrawingParts parts = DrawingParts.Read(
+            [
+                Circle(0, 0, 100), Circle(30, 0, 8), Circle(-30, 0, 8), Circle(0, 20, 5), .. flange,
+                RoundedRectangle.Create(new RectangleF(0, 200, 100, 50), 10, Rectangle(0, 0, 1, 1)), Circle(20, 215, 8), .. rounded
+            ]);
+
+            Assert.Equal([2, 2], parts.Groups.Where(group => group.Depth == 0).Select(group => group.Count));
+        }
+
+        [Fact]
+        public void ALyingSlotIsNotAStandingOne()
+        {
+            DrawingParts parts = DrawingParts.Read(
+            [
+                Rectangle(0, 0, 100, 50), Rectangle(40, 20, 20, 10),
+                Rectangle(200, 0, 100, 50), Rectangle(245, 15, 10, 20)
+            ]);
+
+            Assert.Equal(["0 1 Plate 100 × 50", "1 1 Cutout 20 × 10", "0 1 Plate 100 × 50", "1 1 Cutout 20 × 10"], Describe(parts));
+        }
+
+        [Fact]
+        public void OutlinesOfTheSameSizeButAnotherFormAreDifferentPlates()
+        {
+            static LineTool[] Outline(double at, params (double X, double Y)[] corners)
+            {
+                return [.. corners.Select((corner, i) => Line(at + corner.X, corner.Y, at + corners[(i + 1) % corners.Length].X, corners[(i + 1) % corners.Length].Y))];
+            }
+
+            DrawingParts parts = DrawingParts.Read(
+            [
+                .. Outline(0, (0, 0), (100, 0), (100, 20), (20, 20), (20, 50), (0, 50)),
+                .. Outline(200, (0, 0), (100, 0), (100, 40), (20, 40), (20, 50), (0, 50)),
+                .. Outline(400, (0, 0), (100, 0), (100, 50), (80, 50), (80, 20), (0, 20))
+            ]);
+
+            Assert.Equal(["0 1 Plate 100 × 50", "0 2 Plate 100 × 50"], Describe(parts));
+        }
+
         [Fact]
         public void LinesThatMeetAreAContourAndLooseOnesAreOpen()
         {

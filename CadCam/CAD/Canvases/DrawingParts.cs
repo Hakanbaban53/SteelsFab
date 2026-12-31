@@ -33,11 +33,88 @@ namespace SteelsFab.CadCam.CAD.Canvases
     {
         private sealed record Contour(CloseShapeTool Outline, IReadOnlyList<IDrawObject> Shapes);
 
-        private sealed record Part(Contour Contour, DrawingPartKind Kind, double Width, double Height, bool IsRectangle, List<Part> Holes)
+        private sealed record Part(Contour Contour, Region Region, SelectionFrame Frame, DrawingPartKind Kind, double Width, double Height,
+            bool IsRectangle, List<Part> Holes)
         {
-            // Two parts are the same when their outlines and everything in them are.
-            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {IsRectangle}")
-                + "(" + string.Join(",", Holes.Select(hole => hole.Key).Order(StringComparer.Ordinal)) + ")";
+            /// <summary>Two parts are the same when their outlines are and everything in them lies at the same places, also turned or turned over.</summary>
+            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {Form(Contour, Region, Kind, Width, Height, IsRectangle)}")
+                + "(" + Places(Region, Frame, IsRectangle, Holes) + ")";
+
+            /// <summary>Turned over along either side; the last four only fit a square, whose sides can change places.</summary>
+            private static readonly (bool Swap, int Along, int Up)[] Ways =
+                [(false, 1, 1), (false, -1, 1), (false, 1, -1), (false, -1, -1), (true, 1, 1), (true, -1, 1), (true, 1, -1), (true, -1, -1)];
+
+            private static string Form(Contour contour, Region region, DrawingPartKind kind, double width, double height, bool rectangle)
+            {
+                if (rectangle || kind == DrawingPartKind.Hole)
+                {
+                    return rectangle ? "rectangle" : "circle";
+                }
+
+                // Curves are measured in short pieces, which fall a little differently on a turned part. The shift keeps common shares
+                // such as 5/8 away from a rounding limit.
+                string digits = contour.Shapes.All(shape => shape.ShapeParam is LineParameter) ? "0.0000" : "0.00";
+                double shift = digits.Length > 4 ? 0.000013 : 0.0013;
+                return ((region.Area / (width * height)) + shift).ToString(digits, CultureInfo.InvariantCulture) + " " +
+                    ((region.Length / (width + height)) + shift).ToString(digits, CultureInfo.InvariantCulture);
+            }
+
+            private static string Places(Region region, SelectionFrame frame, bool rectangle, List<Part> holes)
+            {
+                if (holes.Count == 0)
+                {
+                    return string.Empty;
+                }
+                if (!rectangle)
+                {
+                    // Such an outline has no axes that are sure to be found again when it is turned.
+                    UnitPoint middle = Middle(region);
+                    return Join(holes.Select(hole => hole.Key + "@" + Twice(PointHelper.Distance(middle, hole.Frame.Center))));
+                }
+
+                bool wide = frame.Width >= frame.Height;
+                (string Key, double Along, double Up, double Length, double Rise)[] places = [.. holes.Select(hole =>
+                {
+                    (double across, double up) = frame.Between(frame.Center, hole.Frame.Center);
+                    (double length, double rise) = Extent(hole, frame);
+                    return wide ? (hole.Key, across, up, length, rise) : (hole.Key, up, across, rise, length);
+                })];
+                bool square = Math.Abs(frame.Width - frame.Height) < 0.005;
+                // Of all the ways the plate can lie, the one that reads first stands for it.
+                return Ways.Take(square ? 8 : 4).Select(way => Join(places.Select(place => way.Swap
+                    ? $"{place.Key}@{Twice(way.Up * place.Up)} {Twice(way.Along * place.Along)} {Twice(place.Rise)} {Twice(place.Length)}"
+                    : $"{place.Key}@{Twice(way.Along * place.Along)} {Twice(way.Up * place.Up)} {Twice(place.Length)} {Twice(place.Rise)}")))
+                    .Min(StringComparer.Ordinal)!;
+            }
+
+            /// <summary>The room a cutout takes along the sides of its plate, which tells a lying slot from a standing one.</summary>
+            private static (double Length, double Rise) Extent(Part hole, SelectionFrame frame)
+            {
+                if (hole.Kind == DrawingPartKind.Hole)
+                {
+                    return (hole.Width, hole.Width);
+                }
+
+                (double Across, double Up)[] points = [.. hole.Region.Coordinates.Select(point => frame.Between(frame.Center, new UnitPoint(point.X, -point.Y)))];
+                return (points.Max(point => point.Across) - points.Min(point => point.Across), points.Max(point => point.Up) - points.Min(point => point.Up));
+            }
+
+            private static string Join(IEnumerable<string> places)
+            {
+                return string.Join(",", places.Order(StringComparer.Ordinal));
+            }
+
+            /// <summary>Twice a distance from the middle, which is as round a number as the sizes it comes from.</summary>
+            private static string Twice(double value)
+            {
+                return (Math.Round(2 * value, 2) + 0.0).ToString("0.00", CultureInfo.InvariantCulture);
+            }
+        }
+
+        // Regions are in contour coordinates, where Y points down.
+        private static UnitPoint Middle(Region region)
+        {
+            return region.Centroid is { IsEmpty: false } middle ? new UnitPoint(middle.X, -middle.Y) : new UnitPoint(0, 0);
         }
 
         public IReadOnlyList<DrawingPartGroup> Groups { get; private init; } = [];
@@ -232,15 +309,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             List<Part> Describe(List<int> level, bool hole)
             {
-                return [.. level.Select(index => DrawingParts.Describe(sorted[index].Contour, Describe(inside[index], !hole), hole))];
+                return [.. level.Select(index => DrawingParts.Describe(sorted[index].Contour, sorted[index].Region, Describe(inside[index], !hole), hole))];
             }
         }
 
-        private static Part Describe(Contour contour, List<Part> holes, bool hole)
+        private static Part Describe(Contour contour, Region region, List<Part> holes, bool hole)
         {
             if (contour.Shapes is [{ ShapeParam: CircleParameter circle }])
             {
-                return new Part(contour, DrawingPartKind.Hole, circle.Radius * 2, circle.Radius * 2, false, holes);
+                double diameter = circle.Radius * 2;
+                return new Part(contour, region, new SelectionFrame(circle.CenterPoint, diameter, diameter, 0), DrawingPartKind.Hole, diameter, diameter, false, holes);
             }
 
             RectangleF bounds = contour.Shapes[0].GetBoundingRectWOThreshold();
@@ -256,7 +334,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             bool rectangle = contour.Shapes is [{ ShapeParam: RectangleParameter }] || (contour.Shapes.Count == 4 &&
                 contour.Shapes.All(shape => shape.ShapeParam is LineParameter line &&
                     frame.Between(line.StartPoint, line.EndPoint) is var side && (Math.Abs(side.Across) < 0.001 || Math.Abs(side.Up) < 0.001)));
-            return new Part(contour, hole ? DrawingPartKind.Cutout : DrawingPartKind.Plate, Math.Max(width, height), Math.Min(width, height),
+            return new Part(contour, region, frame, hole ? DrawingPartKind.Cutout : DrawingPartKind.Plate, Math.Max(width, height), Math.Min(width, height),
                 rectangle, holes);
         }
 
