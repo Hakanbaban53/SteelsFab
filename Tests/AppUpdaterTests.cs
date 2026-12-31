@@ -19,6 +19,7 @@ using Xunit;
 
 namespace SteelsFab.Tests
 {
+    [Collection(nameof(DialogInteractionTests))]
     public sealed class AppUpdaterTests
     {
         [Fact]
