@@ -12,6 +12,7 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
@@ -249,6 +250,31 @@ namespace SteelsFab.Tests
             });
         }
 
+        /// <summary>The turned line fills the same box as before, but the triangle it belonged to is open now.</summary>
+        [Fact]
+        public async Task TheListFollowsAnEditThatKeepsEveryBox()
+        {
+            IDrawObject side = Line(100, 100, 0, 0);
+            await OnDrawing([Line(0, 0, 100, 0), Line(100, 0, 100, 100), side], async (canvas, window) =>
+            {
+                _ = Assert.Single(PlateRows());
+
+                RotateCadCommand.Rotate(canvas, [side], 90, new UnitPoint(50, 50));
+                await Reread(canvas, window).ConfigureAwait(true);
+                Assert.Empty(PlateRows());
+
+                _ = canvas.DataModel.DoUndo(canvas);
+                canvas.DoInvalidate();
+                await Reread(canvas, window).ConfigureAwait(true);
+                _ = Assert.Single(PlateRows());
+
+                Button[] PlateRows()
+                {
+                    return [.. Rows(window).Where(row => row.DataContext is DrawingPartGroup { Kind: DrawingPartKind.Plate })];
+                }
+            }).ConfigureAwait(true);
+        }
+
         [Fact]
         public Task CirclesOfDifferentSizeOfferNoDiameter()
         {
@@ -374,7 +400,24 @@ namespace SteelsFab.Tests
             Dispatcher.UIThread.RunJobs();
         }
 
-        private static async Task OnDrawing(IEnumerable<IDrawObject> shapes, System.Action<CadCanvas, Window> test)
+        private static async Task Reread(CadCanvas canvas, Window window)
+        {
+            await Task.Delay(400).ConfigureAwait(true);
+            await ((CadCanvasControl)canvas.DirectXCanvas!).SidePanel.Reading.WaitAsync(System.TimeSpan.FromSeconds(30)).ConfigureAwait(true);
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+        }
+
+        private static Task OnDrawing(IEnumerable<IDrawObject> shapes, System.Action<CadCanvas, Window> test)
+        {
+            return OnDrawing(shapes, (canvas, window) =>
+            {
+                test(canvas, window);
+                return Task.CompletedTask;
+            });
+        }
+
+        private static async Task OnDrawing(IEnumerable<IDrawObject> shapes, System.Func<CadCanvas, Window, Task> test)
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
@@ -397,11 +440,8 @@ namespace SteelsFab.Tests
                 }
                 canvas.SetCommand(new SelectCommand());
                 canvas.DoInvalidate();
-                await Task.Delay(400).ConfigureAwait(true);
-                await surface.SidePanel.Reading.WaitAsync(System.TimeSpan.FromSeconds(30)).ConfigureAwait(true);
-                Dispatcher.UIThread.RunJobs();
-                window.UpdateLayout();
-                test(canvas, window);
+                await Reread(canvas, window).ConfigureAwait(true);
+                await test(canvas, window).ConfigureAwait(true);
                 window.Close();
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
