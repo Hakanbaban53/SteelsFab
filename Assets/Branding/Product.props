@@ -3,7 +3,7 @@
     <ApplicationName>SteelsFab</ApplicationName>
     <ApplicationExecutableName>SteelsFab</ApplicationExecutableName>
     <ApplicationProfileName>SteelsFab</ApplicationProfileName>
-    <ApplicationRelease>0.1.3</ApplicationRelease>
+    <ApplicationRelease>0.1.4</ApplicationRelease>
     <ApplicationPublisher>Zarestia-Dev</ApplicationPublisher>
     <ApplicationRepositoryUrl>https://github.com/Hakanbaban53/SteelsFab</ApplicationRepositoryUrl>
   </PropertyGroup>
