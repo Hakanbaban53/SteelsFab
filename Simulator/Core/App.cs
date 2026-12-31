@@ -9,8 +9,6 @@ using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml.Styling;
-using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using ExceptionHelper = SteelsFab.Data.CommonHelpers.ExceptionHelper;
 using SteelsFab.Data;
@@ -54,11 +52,7 @@ namespace SteelsFab.Simulator.Core
         public override void Initialize()
         {
             NumberStepping.Register();
-            Styles.Add(new FluentTheme());
-            Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
-            {
-                Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)
-            });
+            Styles.Add(new SimulatorStyles());
         }
 
         public override void OnFrameworkInitializationCompleted()

@@ -8,11 +8,10 @@ using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Avalonia.Markup.Xaml;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Threading;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
+using SteelsFab.Pipe.Diagrams;
 
 namespace SteelsFab.Pipe.Editors
 {
@@ -155,14 +154,13 @@ namespace SteelsFab.Pipe.Editors
         internal static async Task ShowDiagram(Control owner, params string[] diagrams)
         {
             string title = PipeText("DimensionDiagram");
-            Uri assets = new("avares://SteelsFab.Pipe/Diagrams/");
             ScrollViewer scroll = new() { Focusable = true };
-            scroll.Styles.Add(new StyleInclude(assets) { Source = new Uri(assets, "DiagramStyles.axaml") });
+            scroll.Styles.Add(new DiagramStyles());
             scroll.Resources["PipeDiagramOffset"] = PipeText("Offset");
             Grid layout = new() { Margin = new Thickness(9) };
             for (int i = 0; i < diagrams.Length; i++)
             {
-                Viewbox diagram = (Viewbox)AvaloniaXamlLoader.Load(new Uri(assets, diagrams[i] + ".axaml"));
+                Viewbox diagram = PipeDiagrams.Create(diagrams[i]);
                 diagram.MaxHeight = 340;
                 Border frame = new()
                 {

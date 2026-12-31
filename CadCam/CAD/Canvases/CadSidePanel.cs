@@ -11,10 +11,10 @@ using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using SteelsFab.Appearance;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
@@ -97,10 +97,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public CadSidePanel()
         {
-            Styles.Add(new StyleInclude(new Uri("avares://SteelsFab.CadCam/"))
-            {
-                Source = new Uri("avares://SteelsFab.CadCam/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml")
-            });
+            Styles.Add(new DrawingInputControlStyle());
             _ = this.Bind(BackgroundProperty, new DynamicResourceExtension("ThemeRaised"));
             _ = name.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
             _ = size.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
