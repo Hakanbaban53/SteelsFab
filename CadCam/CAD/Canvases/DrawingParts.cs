@@ -23,12 +23,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
     /// lying in that hole. Width is the larger side, or the diameter of a circle. Shapes are those of the drawing itself.
     /// </summary>
     internal sealed record DrawingPartGroup(DrawingPartKind Kind, int Depth, int Count, double Width, double Height, bool IsRectangle,
-        IReadOnlyList<IDrawObject> Shapes)
+        bool IsCircle, IReadOnlyList<IDrawObject> Shapes)
     {
         public string SizeText(CultureInfo culture)
         {
             string width = Math.Round(Width, 2).ToString(culture);
-            return Kind == DrawingPartKind.Hole ? "Ø" + width : $"{width} × {Math.Round(Height, 2).ToString(culture)}";
+            return IsCircle ? "Ø" + width : $"{width} × {Math.Round(Height, 2).ToString(culture)}";
         }
     }
 
@@ -521,7 +521,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (contour.Outline is not { } outline)
             {
                 double diameter = contour.Radius * 2;
-                return new Part(contour, region, new SelectionFrame(contour.Center, diameter, diameter, 0), DrawingPartKind.Hole, diameter, diameter, false, holes);
+                // A circle that nothing is cut out of may be a hole of its own; one with holes is a round plate.
+                DrawingPartKind kind = hole || holes.Count == 0 ? DrawingPartKind.Hole : DrawingPartKind.Plate;
+                return new Part(contour, region, new SelectionFrame(contour.Center, diameter, diameter, 0), kind, diameter, diameter, false, holes);
             }
 
             RectangleF bounds = contour.Shapes[0].GetBoundingRectWOThreshold();
@@ -567,7 +569,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 Part first = same[0];
                 groups.Add(new DrawingPartGroup(first.Kind, depth, same.Count, first.Width, first.Height, first.IsRectangle,
-                    [.. same.SelectMany(part => part.Contour.Shapes)]));
+                    first.Contour.Outline == null, [.. same.SelectMany(part => part.Contour.Shapes)]));
                 AddGroups(groups, same.SelectMany(part => part.Holes), depth + 1);
             }
         }
