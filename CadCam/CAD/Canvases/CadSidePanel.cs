@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
     internal sealed class CadSidePanel : UserControl
     {
         private readonly TextBlock name = new() { FontSize = 14, FontWeight = FontWeight.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-        private readonly TextBlock size = new() { FontSize = 14, Margin = new Thickness(8, 0, 0, 0) };
+        private readonly TextBlock size = new() { FontSize = 14, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(8, 0, 0, 0) };
         private readonly TextBlock hint = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 10) };
         private readonly SideBySidePanel list = new();
         private readonly ItemsControl rows = new();
@@ -329,6 +329,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             reading = false;
+            ((TextBlock)partList.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", Culture);
             rows.ItemsSource = parts.Groups;
             ShowCheck();
             if (idle)
