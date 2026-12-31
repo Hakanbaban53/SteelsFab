@@ -5,6 +5,8 @@
     <AssemblyTitle>$(ApplicationName)</AssemblyTitle>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>WinExe</OutputType>
+    <!-- Machine code is compiled with the package, so windows do not wait for the JIT the first time they open. -->
+    <PublishReadyToRun Condition="'$(RuntimeIdentifier)' != ''">true</PublishReadyToRun>
   </PropertyGroup>
   <PropertyGroup>
     <LangVersion>12.0</LangVersion>
