@@ -107,6 +107,19 @@ namespace SteelsFab.CadCam.Shared.Rendering
             target.DrawSnapPoint(type, point.X, point.Y);
         }
 
+        /// <summary>A point of the selected shape that can be dragged, filled so that it stands out from the lines under it.</summary>
+        internal static void DrawNode(CanvasRenderTarget target, ISnapPoint node)
+        {
+            if (node.IsAcquired || node.SnapPoint.IsNullOrEmpty())
+            {
+                DrawSnapPoint(target, node);
+                return;
+            }
+
+            Vector2 point = target.ToScreenPoint(node.SnapPoint.X, node.SnapPoint.Y);
+            target.DrawNode(node.Type, point.X, point.Y);
+        }
+
         public static void DrawImage(CanvasRenderTarget target, Bitmap? bitmap, RectangleF rectangle, float opacity)
         {
             ArgumentNullException.ThrowIfNull(target);

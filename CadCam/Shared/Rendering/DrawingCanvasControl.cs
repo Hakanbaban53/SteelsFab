@@ -105,14 +105,18 @@ namespace SteelsFab.CadCam.Shared.Rendering
                         CurrentCanvas.ReturnToSelecting();
                     }
                 },
-                TouchDrawsBox = () => CurrentCanvas?.IsMultiSelecting == true,
-                TouchBoxCanceled = GiveUpSelectionBox,
+                TouchDrags = rested => CurrentCanvas is { IsMultiSelecting: true } or CadCanvas { CurrentCommand: SelectCommand or NoneCommand } ||
+                    (!rested && CurrentCanvas?.CurrentCommand is DrawCommand { CanDrawByDragging: true }),
+                TouchDragCanceled = GiveUpTouchDrag,
                 TouchLifted = () =>
                 {
                     // A shape that only lay under the finger would keep looking selected.
                     if (CurrentCanvas is { DataModel: not null, CurrentCommand: SelectCommand or NoneCommand } canvas)
                     {
                         canvas.DataModel.ClearMouseHoverList();
+                        canvas.SnapPoint = null;
+                        HideCursorImage();
+                        HideCursorToolTip();
                         canvas.DoInvalidate();
                     }
                 }
@@ -424,9 +428,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
         }
 
-        private void GiveUpSelectionBox()
+        private void GiveUpTouchDrag()
         {
             CurrentCanvas.SelectionRectangle = null;
+            (CurrentCanvas as CadCanvas)?.GiveUpDrag();
             CurrentCanvas.DoInvalidate();
         }
 

@@ -9,6 +9,7 @@ using Avalonia.Input;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Canvases;
@@ -108,6 +109,128 @@ namespace SteelsFab.Tests
                 second.Release(new UnitPoint(150, 80));
                 finger.Release(new UnitPoint(60, 40));
                 Assert.Equal(0, canvas.DataModel.SelectedCount);
+            });
+        }
+
+        /// <summary>The handles of a small hole would cover it, so a drag moves it; its diameter is not to change by accident.</summary>
+        [Fact]
+        public Task ASmallSelectedHoleMovesWithTheFingerAndKeepsItsDiameter()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                CircleTool hole = CircleTool.GetCircle(new CircleParameter(new UnitPoint(75, 25), 4));
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, hole);
+                finger.Tap(new UnitPoint(75, 29));
+                Assert.Same(hole, Assert.Single(canvas.DataModel.SelectedObjects));
+
+                finger.Press(new UnitPoint(75, 29));
+                finger.Move(new UnitPoint(75, 49));
+                _ = Assert.IsType<MoveCommand>(canvas.CurrentCommand);
+                finger.Move(new UnitPoint(75, 79));
+                finger.Release(new UnitPoint(75, 79));
+
+                CircleParameter moved = Assert.IsType<CircleParameter>(Assert.Single(canvas.DataModel.SelectedObjects).ShapeParam);
+                Assert.Equal(4, moved.Radius, 6);
+                Assert.InRange(moved.CenterPoint.Y, 65, 85);
+                _ = Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+            });
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public Task ACornerOfASelectedRectangleFollowsTheFingerAndASecondFingerPutsItBack(bool secondFinger)
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.SetDrawingInputControl = (_, _, _) => { };
+                canvas.GetDrawingInputControl = () => null!;
+                finger.Tap(Edge(1));
+                finger.Press(new UnitPoint(150, 50));
+                finger.Move(new UnitPoint(170, 60));
+                finger.Move(new UnitPoint(180, 70));
+                _ = Assert.IsType<EditDrawingNodesCommand>(canvas.CurrentCommand);
+                IDrawObject pulled = canvas.NewDrawingObject!;
+                Assert.True(pulled.GetBoundingRectWOThreshold().Width > 60);
+                if (secondFinger)
+                {
+                    using Finger second = new(surface, finger.Window);
+                    second.Press(new UnitPoint(150, 80));
+                    second.Release(new UnitPoint(150, 80));
+                }
+
+                finger.Release(new UnitPoint(180, 70));
+                _ = Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+                RectangleF bounds = Assert.Single(canvas.DataModel.SelectedObjects).GetBoundingRectWOThreshold();
+                Assert.Equal((secondFinger ? 50 : 80, secondFinger ? 50 : 70), ((int)Math.Round(bounds.Width), (int)Math.Round(bounds.Height)));
+                Assert.Equal(3, canvas.DataModel.ActiveDrawingObjects.Count);
+            });
+        }
+
+        [Fact]
+        public Task PullingACornerOfSeveralShapesScalesThemTogetherAsOneUndoStep()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.SelectAll();
+                Assert.Equal(4, SelectionResize.Handles((CadCanvas)canvas, out _).Length);
+                finger.Press(new UnitPoint(250, 50));
+                finger.Move(new UnitPoint(200, 40));
+                finger.Move(new UnitPoint(125, 25));
+                finger.Release(new UnitPoint(125, 25));
+                Assert.Equal((125, 25), Size());
+                Assert.Equal(3, canvas.DataModel.SelectedCount);
+
+                _ = canvas.DataModel.DoUndo(canvas);
+                Assert.Equal((250, 50), Size());
+                Assert.Equal(3, canvas.DataModel.ActiveDrawingObjects.Count);
+
+                (int, int) Size()
+                {
+                    RectangleF all = canvas.DataModel.ActiveDrawingObjects.Select(shape => shape.GetBoundingRectWOThreshold())
+                        .Aggregate(RectangleF.Union);
+                    return ((int)Math.Round(all.Width), (int)Math.Round(all.Height));
+                }
+            });
+        }
+
+        [Fact]
+        public Task PressingAndDraggingDrawsTheShapeInOneGo()
+        {
+            return OnCanvas(cam: false, (canvas, surface, finger) =>
+            {
+                canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = true;
+                canvas.SetSnapPointStatus();
+                Draw(CommonEnums.EShape.Rectangle, new UnitPoint(0, 60), new UnitPoint(40, 80));
+                Assert.Equal(4, canvas.DataModel.ActiveDrawingObjects.Count);
+                RectangleF drawn = canvas.DataModel.ActiveDrawingObjects[^1].GetBoundingRectWOThreshold();
+                Assert.Equal((40, 20), ((int)Math.Round(drawn.Width), (int)Math.Round(drawn.Height)));
+
+                // The radius is whole even though the finger went off at an angle.
+                Draw(CommonEnums.EShape.Circle, new UnitPoint(150, 75), new UnitPoint(163, 88));
+                double radius = Assert.IsType<CircleParameter>(canvas.DataModel.ActiveDrawingObjects[^1].ShapeParam).Radius;
+                Assert.Equal(Math.Round(radius), radius, 6);
+
+                canvas.CurrentShape = CommonEnums.EShape.Rectangle;
+                canvas.SetCommand(new DrawCommand());
+                finger.Press(new UnitPoint(0, 60));
+                finger.Move(new UnitPoint(40, 80));
+                Assert.NotNull(canvas.NewDrawingObject);
+                using Finger second = new(surface, finger.Window);
+                second.Press(new UnitPoint(150, 80));
+                Assert.Null(canvas.NewDrawingObject);
+                Assert.Equal(5, canvas.DataModel.ActiveDrawingObjects.Count);
+
+                void Draw(CommonEnums.EShape shape, UnitPoint from, UnitPoint to)
+                {
+                    canvas.CurrentShape = shape;
+                    canvas.SetCommand(new DrawCommand());
+                    finger.Press(from);
+                    finger.Move(new UnitPoint((from.X + to.X) / 2, to.Y));
+                    finger.Move(to);
+                    finger.Release(to);
+                    Assert.Null(canvas.NewDrawingObject);
+                }
             });
         }
 

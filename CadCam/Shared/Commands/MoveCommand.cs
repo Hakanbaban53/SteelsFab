@@ -405,7 +405,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 if (CurrentCanvas is CadCanvas)
                 {
-                    CreateGuideLine(CommandParam.MousePoint);
+                    if (!CommitsOnRelease)
+                    {
+                        CreateGuideLine(CommandParam.MousePoint);
+                    }
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                     inputControl?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null);
                 }

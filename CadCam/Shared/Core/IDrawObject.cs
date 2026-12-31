@@ -294,8 +294,7 @@ namespace SteelsFab.CadCam.Shared.Core
             DrawShapeDx(target, canvas, target.DisplayBrush.SelectedObjectBrush, null, target.StrokeWidth);
             if (canvas is CadCanvas wPFCadCanvas)
             {
-                // Taps gather shapes then, so their handles would only cover small holes.
-                if (wPFCadCanvas.IsMultiSelecting || !CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
+                if (!wPFCadCanvas.ShowsNodes(this) || !CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
                 {
                     return;
                 }
@@ -312,7 +311,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             snapPoints[i].IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
                         }
-                        Display.DrawSnapPoint(target, snapPoints[i]);
+                        Display.DrawNode(target, snapPoints[i]);
                     }
                 }
             }

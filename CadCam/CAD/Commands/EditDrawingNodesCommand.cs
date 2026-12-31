@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
@@ -453,6 +454,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             IDrawObject drawing = node.DrawingObject;
             UnitPoint point = UndoRedoHelper.GetPointToEdit(drawing.ShapeParam, node.PointIndex);
+            RoundRadius(drawing);
             if (inputControl is { } control)
             {
                 point = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, drawing);
@@ -468,6 +470,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             NodeEdit node = joined.Selected;
             IDrawObject drawing = node.DrawingObject;
             UnitPoint point = UndoRedoHelper.GetPointToEdit(drawing.ShapeParam, node.PointIndex);
+            RoundRadius(drawing);
             if (inputControl is { } control)
             {
                 point = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, drawing);
@@ -488,6 +491,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
+            RoundRadius(node.DrawingObject);
             if (inputControl is { } control)
             {
                 MousePoint = control.GetMousePoint(CurrentCommandStatusExtended, MousePoint, node.DrawingObject);
@@ -503,9 +507,19 @@ namespace SteelsFab.CadCam.CAD.Commands
                 node.DrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
             }
 
+            // The values read the shape, so they are asked again after it changed.
+            _ = inputControl?.GetMousePoint(CurrentCommandStatusExtended, MousePoint, node.DrawingObject);
             UpdateGuideLine(isTemporary: false, MousePoint);
             CurrentCanvas.SetStatusBarMessage(drawing.GetInfoAsString());
             CurrentCanvas.DoInvalidate();
+        }
+
+        private void RoundRadius(IDrawObject drawing)
+        {
+            if (CurrentCanvas is CadCanvas canvas)
+            {
+                MousePoint = canvas.RoundRadius(drawing, MousePoint);
+            }
         }
 
         private void ApplyNeighbors(IReadOnlyList<NodeEdit> neighbors, NodeEdit selected,

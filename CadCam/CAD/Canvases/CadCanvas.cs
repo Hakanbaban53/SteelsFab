@@ -53,6 +53,103 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return new UnitPoint(result.OffsetX is { } x ? pointer.X + x : grid.X, result.OffsetY is { } y ? pointer.Y + y : grid.Y);
         }
 
+        /// <summary>How close the pointer has to be to a handle; wider for a finger.</summary>
+        internal double HandleReach => Math.Max(1.5 * CoOrdinateSys.GetHitWidth(), DirectXCanvas?.CanvasD2D.TouchReach ?? 0);
+
+        /// <summary>
+        /// Whether a shape shows the handles of its own points. Several selected shapes share one frame, and on a shape that is small
+        /// on screen the handles would cover it, so that it could no longer be moved.
+        /// </summary>
+        internal bool ShowsNodes(IDrawObject shape)
+        {
+            if (shape == NewDrawingObject)
+            {
+                return true;
+            }
+            if (IsMultiSelecting || DataModel.SelectedCount > 1)
+            {
+                return false;
+            }
+
+            RectangleF bounds = shape.GetBoundingRectWOThreshold();
+            return shape is DimensionTool or CompositeDimensionTool || Math.Max(bounds.Width, bounds.Height) >= 2 * HandleReach;
+        }
+
+        /// <summary>The point to edit a shape at when the pointer is on one of its handles, or null when it is not.</summary>
+        internal UnitPoint? NodeUnder(IDrawObject shape, UnitPoint pointer)
+        {
+            if (!ShowsNodes(shape))
+            {
+                return null;
+            }
+
+            // On a small shape the handles leave room between them to take hold of the shape itself.
+            RectangleF bounds = shape.GetBoundingRectWOThreshold();
+            double reach = Math.Min(HandleReach, Math.Max(bounds.Width, bounds.Height) / 4);
+            // The whole edge of a circle changes its radius, but between the handles a drag is meant to move it.
+            UnitPoint[] nodes = shape.ShapeParam is CircleParameter { CenterPoint: var center, Radius: var radius }
+                ? [new(center.X + radius, center.Y), new(center.X, center.Y + radius), new(center.X - radius, center.Y), new(center.X, center.Y - radius)]
+                : [.. shape.GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, this, ConfigurationSettings.SnapPointSettings, pointer, null)
+                    .Where(node => node != null).Select(node => node.SnapPoint)];
+            foreach (UnitPoint node in nodes.Where(node => PointHelper.Distance(node, pointer) <= reach)
+                .OrderBy(node => PointHelper.Distance(node, pointer)))
+            {
+                if (shape.GetEditPoint(this, node) >= 0)
+                {
+                    return node;
+                }
+            }
+
+            return shape is not CircleTool && shape.GetEditPoint(this, pointer) >= 0 ? pointer : null;
+        }
+
+        /// <summary>Gives the radius of a circle whole grid steps unless the pointer sits on something else.</summary>
+        internal UnitPoint RoundRadius(IDrawObject shape, UnitPoint pointer)
+        {
+            if (shape.ShapeParam is not CircleParameter { CenterPoint: var center })
+            {
+                return pointer;
+            }
+
+            double radius = PointHelper.Distance(center, pointer);
+            double rounded = PlaceOnGrid(new UnitPoint(radius, 0)).XWhole;
+            if (radius <= 0 || rounded <= 0)
+            {
+                return pointer;
+            }
+
+            // The pointer may be level with another shape, which says nothing about the size of the circle.
+            Guides = [];
+            return new UnitPoint(center.XWhole + ((pointer.XWhole - center.XWhole) * rounded / radius),
+                center.YWhole + ((pointer.YWhole - center.YWhole) * rounded / radius));
+        }
+
+        /// <summary>Puts back what is being dragged and keeps it selected.</summary>
+        internal void GiveUpDrag()
+        {
+            if (CurrentCommand is SelectCommand select)
+            {
+                select.GiveUpDrag();
+            }
+            else if (CurrentCommand is DrawCommand draw)
+            {
+                draw.GiveUpDrag();
+            }
+            else if (CurrentCommand is MoveCommand { CommitsOnRelease: true } or EditDrawingNodesCommand)
+            {
+                List<IDrawObject> selected = [.. DataModel.SelectedObjects];
+                if (DataModel.ObjectToEdit is { } edited && !selected.Contains(edited))
+                {
+                    selected.Add(edited);
+                }
+
+                CurrentCommand.Cancel();
+                SetCommand(new SelectCommand());
+                DeselectShapes();
+                selected.ForEach(DataModel.AddObjectToSelectedList);
+            }
+        }
+
         private List<IDrawObject> clipboard = [];
 
         /// <summary>Keeps copies of the selected shapes for later pasting.</summary>
@@ -73,6 +170,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>Puts one shape in the place of another, selected; a single undo step unless it is only a preview.</summary>
         internal void ReplaceShape(IDrawObject old, IDrawObject replacement, bool recordUndo = true)
         {
+            ReplaceShapes([old], [replacement], recordUndo);
+        }
+
+        /// <summary>Puts shapes in the place of others, selected; a single undo step unless it is only a preview.</summary>
+        internal void ReplaceShapes(List<IDrawObject> old, List<IDrawObject> replacements, bool recordUndo = true)
+        {
             bool capturing = DataModel.UndoRedoBuffer.CanCapture;
             DataModel.UndoRedoBuffer.CanCapture = recordUndo;
             if (recordUndo)
@@ -80,15 +183,21 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 DataModel.UndoRedoBuffer.StartNewCommandBunch();
             }
             DataModel.RemoveSelectedObjects();
-            DataModel.DeleteObjects(DataModel.ActiveLayer, [old]);
-            DataModel.AddObject(DataModel.ActiveLayer, replacement);
+            // The shape under the pointer is drawn on top, also after it left the drawing.
+            DataModel.ClearMouseHoverList();
+            DataModel.DeleteObjects(DataModel.ActiveLayer, old);
+            foreach (IDrawObject replacement in replacements)
+            {
+                replacement.IsSelected = false;
+                DataModel.AddObject(DataModel.ActiveLayer, replacement);
+            }
             if (recordUndo)
             {
                 DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
             DataModel.UndoRedoBuffer.CanCapture = capturing;
             DataModel.UpdateRTree();
-            DataModel.AddObjectToSelectedList(replacement);
+            replacements.ForEach(DataModel.AddObjectToSelectedList);
             DoInvalidate();
         }
 

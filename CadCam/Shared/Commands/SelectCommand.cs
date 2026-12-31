@@ -37,6 +37,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         private UnitPoint dragFrom;
 
         private CornerRadiusDrag? radiusDrag;
+        private SelectionResize? resize;
 
         public ICommand? ParentCommand { get; set; }
 
@@ -137,10 +138,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public override void Cancel()
+        /// <summary>Puts back what is being dragged; the selection stays.</summary>
+        internal void GiveUpDrag()
         {
             radiusDrag?.Cancel();
             radiusDrag = null;
+            resize?.Cancel();
+            resize = null;
+            dragShape = null;
+        }
+
+        public override void Cancel()
+        {
+            GiveUpDrag();
             CurrentCanvas.DataModel.DeselectedAllShapes();
             CurrentCanvas.DoInvalidate();
         }
@@ -219,7 +229,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
             }
             if (CurrentCanvas is CadCanvas cadCanvas && CurrentCanvas.InputModifiers == KeyModifiers.None &&
-                (radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null)
+                ((radiusDrag = CornerRadiusDrag.Start(cadCanvas, MousePoint)) != null || (resize = SelectionResize.Start(cadCanvas, MousePoint)) != null))
             {
                 CurrentOperationStatus = CommandEnums.CommandStatus.SelectMove;
                 return;
@@ -262,6 +272,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 radiusDrag.Move(MousePoint);
                 return;
             }
+            if (resize != null)
+            {
+                resize.Move(MousePoint);
+                return;
+            }
             if (dragShape is { } shape && HasDragged())
             {
                 StartDrag(shape, CommandEnums.CommandSenderType.MouseMove);
@@ -276,6 +291,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 radiusDrag.Finish(MousePoint);
                 radiusDrag = null;
+                return;
+            }
+            if (resize != null)
+            {
+                resize.Finish(MousePoint);
+                resize = null;
                 return;
             }
             // A touch drag can arrive as a press and a release without moves in between.
