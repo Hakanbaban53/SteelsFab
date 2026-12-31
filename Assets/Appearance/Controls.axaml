@@ -47,6 +47,21 @@
   <Style Selector="Button.part-row:pointerover /template/ Border#Row">
     <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
   </Style>
+  <Style Selector="Button.part-row.partly /template/ Border#Row">
+    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="Button.part-row.chosen /template/ Border#Row">
+    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+  </Style>
+  <Style Selector="Button.part-row.align">
+    <Setter Property="MinHeight" Value="32" />
+  </Style>
+  <Style Selector=":is(UserControl).touch Button.part-row.align">
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+  <Style Selector="Button.part-row:disabled">
+    <Setter Property="Opacity" Value="0.35" />
+  </Style>
   <Style Selector="Button.part-row:pressed /template/ Border#Row">
     <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
   </Style>

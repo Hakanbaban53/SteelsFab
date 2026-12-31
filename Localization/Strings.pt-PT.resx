@@ -48,6 +48,36 @@
   <data name="CadPanel.Contour" xml:space="preserve">
     <value>Contorno</value>
   </data>
+  <data name="CadPanel.Hole" xml:space="preserve">
+    <value>Furo</value>
+  </data>
+  <data name="CadPanel.Align" xml:space="preserve">
+    <value>Alinhar</value>
+  </data>
+  <data name="CadAlign.Left" xml:space="preserve">
+    <value>Alinhar à esquerda</value>
+  </data>
+  <data name="CadAlign.Center" xml:space="preserve">
+    <value>Centrar na horizontal</value>
+  </data>
+  <data name="CadAlign.Right" xml:space="preserve">
+    <value>Alinhar à direita</value>
+  </data>
+  <data name="CadAlign.Top" xml:space="preserve">
+    <value>Alinhar em cima</value>
+  </data>
+  <data name="CadAlign.Middle" xml:space="preserve">
+    <value>Centrar na vertical</value>
+  </data>
+  <data name="CadAlign.Bottom" xml:space="preserve">
+    <value>Alinhar em baixo</value>
+  </data>
+  <data name="CadAlign.SpreadAcross" xml:space="preserve">
+    <value>Espaços iguais na horizontal</value>
+  </data>
+  <data name="CadAlign.SpreadDown" xml:space="preserve">
+    <value>Espaços iguais na vertical</value>
+  </data>
   <data name="CadPanel.Size" xml:space="preserve">
     <value>Tamanho</value>
   </data>

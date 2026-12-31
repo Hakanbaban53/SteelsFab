@@ -14,10 +14,12 @@ using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using SteelsFab.Appearance;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using SteelsFab.Localization;
 
@@ -39,6 +41,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private DrawingParts parts = new();
         private int? readDrawing;
         private bool idle = true;
+        private HashSet<IDrawObject> marked = [];
+        private readonly ScrollViewer listScroll = new() { HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        private readonly Border divider = new() { Height = 1, Margin = new Thickness(0, 12, 0, 8) };
+        private readonly Border titleLine = new() { Height = 1 };
+        private readonly DockPanel title = new() { Margin = new Thickness(4, 2, 4, 4) };
         private bool reading;
         private readonly ScrollViewer scroll = new() { HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         private readonly StackPanel body = new();
@@ -74,6 +81,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     return;
                 }
                 phone = value;
+                Arrange();
                 _ = this.Bind(BackgroundProperty, new DynamicResourceExtension(phone ? "ThemeSurface" : "ThemeRaised"));
                 body.Margin = new Thickness(phone ? 8 : 12, phone ? 0 : 10, phone ? 8 : 12, 10);
                 partList.Children[0].IsVisible = !phone;
@@ -99,15 +107,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
             _ = hint.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
             rows.ItemsPanel = new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
             rows.ItemTemplate = new FuncDataTemplate<DrawingPartGroup>((group, _) => group == null ? null : Row(group));
-            DockPanel title = new() { Margin = new Thickness(4, 2, 4, 4), Children = { size, name } };
+            title.Children.AddRange([size, name]);
             DockPanel.SetDock(size, Dock.Right);
             name.VerticalAlignment = size.VerticalAlignment = VerticalAlignment.Center;
-            partList.Children.AddRange([Heading("CadPanel.Parts"), rows]);
+            listScroll.Content = rows;
+            partList.Children.AddRange([Heading("CadPanel.Parts"), listScroll]);
             list.Children.AddRange([partList, check]);
-            Border line = new() { Height = 1 };
-            _ = line.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
+            _ = titleLine.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
+            _ = divider.Bind(Border.BackgroundProperty, new DynamicResourceExtension("ThemeBorder"));
             body.Margin = new Thickness(12, 10);
-            body.Children.AddRange([title, line, hint, Values, Tool, list]);
+            Arrange();
             scroll.Content = body;
             Content = scroll;
             refresh.Tick += (_, _) => ReadParts();
@@ -126,11 +135,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>The current reading of the drawing, which runs beside the work on the drawing.</summary>
         internal Task Reading { get; private set; } = Task.CompletedTask;
 
-        internal static TextBlock Heading(string key)
+        internal static TextBlock Heading(string key, CultureInfo? culture = null)
         {
             TextBlock heading = new()
             {
-                Text = LocalizedText.Get(key, CultureInfo.CurrentUICulture),
+                Text = LocalizedText.Get(key, culture ?? CultureInfo.CurrentUICulture),
                 FontSize = 12,
                 FontWeight = FontWeight.SemiBold,
                 Margin = new Thickness(4, 12, 4, 4)
@@ -139,10 +148,33 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return heading;
         }
 
+        /// <summary>
+        /// Beside the drawing the parts keep their place at the top, and what is selected stands under them. The drawer of a phone
+        /// is too low for both, so there the selection takes the place of the parts.
+        /// </summary>
+        private void Arrange()
+        {
+            body.Children.Clear();
+            body.Children.AddRange(phone ? [title, titleLine, hint, Values, Tool, list] : [list, divider, title, titleLine, hint, Values, Tool]);
+        }
+
+        /// <summary>Shows or hides the parts beside a selection or a tool, which leave them less room.</summary>
+        private void PlaceParts()
+        {
+            bool any = parts.Groups.Count > 0 || parts.OpenContours.Count > 0;
+            list.IsVisible = any && (idle || !phone);
+            check.IsVisible = idle;
+            partList.IsVisible = parts.Groups.Count > 0;
+            divider.IsVisible = !phone && !idle && partList.IsVisible;
+            // The parts say themselves what they are; a title is for a selection, or for a drawing with nothing in it.
+            title.IsVisible = titleLine.IsVisible = phone || !idle || !any;
+            listScroll.MaxHeight = idle || phone ? double.PositiveInfinity : 4.5 * (touch ? 44 : 32);
+        }
+
         /// <summary>Writes the texts again after the language changed.</summary>
         internal void RefreshText()
         {
-            ((TextBlock)partList.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", CultureInfo.CurrentUICulture);
+            ((TextBlock)partList.Children[0]).Text = LocalizedText.Get("CadPanel.Parts", Culture);
             readDrawing = null;
             if (canvas != null)
             {
@@ -173,10 +205,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
             CadToolSettings? tool = Tool.Child as CadToolSettings;
             idle = selected.Count == 0 && tool == null;
             Values.IsVisible = !idle && tool == null;
-            if (tool != null)
+            MarkRows(selected);
+            hint.IsVisible = false;
+            PlaceParts();
+            // The canvas reports every pointer move, so the drawing is read a little later and only when it changed.
+            if (idle || !phone)
+            {
+                refresh.Start();
+            }
+            else
             {
                 refresh.Stop();
-                list.IsVisible = hint.IsVisible = false;
+            }
+            if (tool != null)
+            {
                 name.ClearValue(FlowDirectionProperty);
                 name.Text = tool.Title;
                 size.Text = null;
@@ -185,14 +227,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             if (idle)
             {
-                // The canvas reports every pointer move, so the drawing is read a little later and only when it changed.
-                refresh.Start();
                 ShowDrawing();
                 return;
             }
 
-            refresh.Stop();
-            list.IsVisible = hint.IsVisible = false;
             CultureInfo culture = source.CurrentUICulture;
             if (CadInspector.EqualDiameter(selected) is { } diameter)
             {
@@ -203,12 +241,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             name.ClearValue(FlowDirectionProperty);
-            RectangleF bounds = selected[0].GetBoundingRectWOThreshold();
-            foreach (IDrawObject shape in selected.Skip(1))
-            {
-                bounds = RectangleF.Union(bounds, shape.GetBoundingRectWOThreshold());
-            }
-
+            RectangleF bounds = RectangleHelper.GetExactBounds(selected);
             name.Text = selected.Count == 1 ? ShapeName(selected[0])
                 : OutlineName(selected) ?? string.Format(culture, LocalizedText.GetRequired("CadPanel.ShapeCount", culture), selected.Count);
             size.Text = CadCanvasControl.SelectionSizeText(selected, bounds, culture);
@@ -221,12 +254,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 selected.All(group.Shapes.Contains)) is { } outline ? KindName(outline) : null;
         }
 
-        private static string? KindName(DrawingPartGroup group)
+        private string KindName(DrawingPartGroup group)
         {
-            return LocalizedText.Get(group.Kind == DrawingPartKind.Plate ? "CadPanel.Plate" : "CadPanel.Contour", CultureInfo.CurrentUICulture);
+            return LocalizedText.GetRequired(group.Kind switch
+            {
+                DrawingPartKind.Plate => "CadPanel.Plate",
+                DrawingPartKind.Hole => "CadPanel.Hole",
+                DrawingPartKind.Cutout or _ => "CadPanel.Contour"
+            }, Culture);
         }
 
-        private static string ShapeName(IDrawObject shape)
+        /// <summary>The language of the drawing, which work that ran beside the drawing does not carry back with it.</summary>
+        private CultureInfo Culture => canvas?.CurrentUICulture ?? CultureInfo.CurrentUICulture;
+
+        private string ShapeName(IDrawObject shape)
         {
             CommonEnums.EShape kind = shape.ObjectType;
             string? tool = RoundedRectangle.TryRead(shape, out _, out _) ? "Rectangle"
@@ -236,26 +277,24 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 : kind is CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Polygon
                     or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Spline or CommonEnums.EShape.Point or CommonEnums.EShape.RadiusSlot
                     ? kind.ToString() : null;
-            return LocalizedText.GetRequired(tool == null ? "CadPanel.Contour" : $"Wpf.mainwindow.{tool}", CultureInfo.CurrentUICulture);
+            return LocalizedText.GetRequired(tool == null ? "CadPanel.Contour" : $"Wpf.mainwindow.{tool}", Culture);
         }
 
         private void ShowDrawing()
         {
             name.ClearValue(FlowDirectionProperty);
-            name.Text = LocalizedText.Get(phone ? "CadPanel.Parts" : "CadPanel.Drawing", CultureInfo.CurrentUICulture);
+            name.Text = LocalizedText.Get(phone ? "CadPanel.Parts" : "CadPanel.Drawing", Culture);
             size.Text = null;
-            hint.Text = LocalizedText.Get("CadPanel.Empty", CultureInfo.CurrentUICulture);
-            bool empty = parts.Groups.Count == 0 && parts.OpenContours.Count == 0;
-            hint.IsVisible = empty && !reading;
-            list.IsVisible = !empty;
-            rows.IsVisible = parts.Groups.Count > 0;
-            partList.Children[0].IsVisible = rows.IsVisible && !phone;
+            hint.Text = LocalizedText.Get("CadPanel.Empty", Culture);
+            hint.IsVisible = parts.Groups.Count == 0 && parts.OpenContours.Count == 0 && !reading;
+            partList.Children[0].IsVisible = !phone;
+            PlaceParts();
         }
 
         private void ReadParts()
         {
             refresh.Stop();
-            if (canvas is not { } source || !idle || !IsEffectivelyVisible)
+            if (canvas is not { } source || (phone && !idle) || !IsEffectivelyVisible)
             {
                 return;
             }
@@ -296,6 +335,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 ShowDrawing();
             }
+            else
+            {
+                PlaceParts();
+            }
         }
 
         /// <summary>A number that changes with every edit of the drawing.</summary>
@@ -320,71 +363,105 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private void ShowCheck()
         {
             check.Children.Clear();
-            check.Children.Add(Heading("CadPanel.Check"));
+            check.Children.Add(Heading("CadPanel.Check", Culture));
             int open = parts.OpenContours.Count;
-            string text = open == 0 ? LocalizedText.GetRequired("CadPanel.AllClosed", CultureInfo.CurrentUICulture)
-                : string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("CadPanel.OpenContours", CultureInfo.CurrentUICulture), open);
+            string text = open == 0 ? LocalizedText.GetRequired("CadPanel.AllClosed", Culture)
+                : string.Format(Culture, LocalizedText.GetRequired("CadPanel.OpenContours", Culture), open);
             if (open == 0)
             {
-                check.Children.Add(Line(null, text, 0));
+                TextBlock closed = Label(text, "ThemeMuted");
+                closed.Margin = new Thickness(4, 0);
+                check.Children.Add(closed);
                 return;
             }
 
-            check.Children.Add(Choice("openshape", text, 0, [.. parts.OpenContours.SelectMany(contour => contour)]));
+            check.Children.Add(Choice("openshape", text, null, 0, [.. parts.OpenContours.SelectMany(contour => contour)]));
         }
 
+        /// <summary>What a row of the list says: the kind of part beside its count and size.</summary>
         private Button Row(DrawingPartGroup group)
         {
-            string text = group.SizeText(CultureInfo.CurrentUICulture);
-            if (group.Kind != DrawingPartKind.Hole)
-            {
-                text = $"{KindName(group)} {text}";
-            }
-
+            string size = group.SizeText(Culture);
             // A plate that stands alone needs no count.
             if (group.Count > 1 || group.Depth > 0 || group.Kind == DrawingPartKind.Hole)
             {
-                text = $"{group.Count} × {text}";
+                size = $"{group.Count} × {size}";
             }
 
-            return Choice(group.Kind == DrawingPartKind.Hole ? "circle" : group.IsRectangle ? "rectangle" : "polygon", text, group.Depth, group.Shapes);
+            Button row = Choice(group.Kind == DrawingPartKind.Hole ? "circle" : group.IsRectangle ? "rectangle" : "polygon",
+                KindName(group), size, group.Depth, group.Shapes);
+            Mark(row, group);
+            return row;
         }
 
-        private static StackPanel Line(string? icon, string text, int depth)
+        /// <summary>Shows which rows are selected: fully, or only some of their shapes.</summary>
+        private void MarkRows(IReadOnlyList<IDrawObject> selected)
         {
-            StackPanel line = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(4 + (depth * 16), 0, 0, 0) };
-            if (icon != null)
+            if (selected.Count == marked.Count && marked.SetEquals(selected))
             {
-                AvaloniaCommandIcon picture = new() { IconName = icon, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
-                _ = picture.Bind(AvaloniaCommandIcon.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
-                line.Children.Add(picture);
+                return;
             }
 
-            TextBlock label = new() { Text = text, FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
-            _ = label.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
-            if (text.Contains('Ø', StringComparison.Ordinal))
+            marked = [.. selected];
+            foreach (Button row in rows.GetVisualDescendants().OfType<Button>())
             {
-                // A count with a diameter keeps its order in right-to-left languages.
+                if (row.DataContext is DrawingPartGroup group)
+                {
+                    Mark(row, group);
+                }
+            }
+
+            int first = marked.Count == 0 ? -1 : parts.Groups.ToList().FindIndex(group => group.Shapes.Any(marked.Contains));
+            if (first >= 0)
+            {
+                rows.ScrollIntoView(first);
+            }
+        }
+
+        private void Mark(Button row, DrawingPartGroup group)
+        {
+            int count = marked.Count == 0 ? 0 : group.Shapes.Count(marked.Contains);
+            row.Classes.Set("chosen", count == group.Shapes.Count);
+            row.Classes.Set("partly", count > 0 && count < group.Shapes.Count);
+        }
+
+        private static TextBlock Label(string text, string color, bool isSize = false)
+        {
+            TextBlock label = new() { Text = text, FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+            _ = label.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension(color));
+            if (isSize)
+            {
+                // Counts and sizes keep their order in right-to-left languages.
                 label.FlowDirection = FlowDirection.LeftToRight;
+                DockPanel.SetDock(label, Dock.Right);
             }
 
-            line.Children.Add(label);
-            return line;
+            return label;
         }
 
-        private Button Choice(string icon, string text, int depth, IReadOnlyList<IDrawObject> shapes)
+        private Button Choice(string icon, string text, string? size, int depth, IReadOnlyList<IDrawObject> shapes)
         {
+            AvaloniaCommandIcon picture = new() { IconName = icon, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+            _ = picture.Bind(AvaloniaCommandIcon.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
+            DockPanel.SetDock(picture, Dock.Left);
+            DockPanel line = new() { Margin = new Thickness(8 + (depth * 16), 0, 8, 0), Children = { picture } };
+            if (size != null)
+            {
+                line.Children.Add(Label(size, "ThemeMuted", isSize: true));
+            }
+
+            line.Children.Add(Label(text, "ThemeText"));
             Button choice = new()
             {
-                Content = Line(icon, text, depth),
+                Content = line,
                 MinHeight = touch ? 44 : 32,
                 Padding = new Thickness(0),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 VerticalContentAlignment = VerticalAlignment.Center,
                 Classes = { "part-row" }
             };
-            AutomationProperties.SetName(choice, text);
+            AutomationProperties.SetName(choice, size == null ? text : $"{text} {size}");
             choice.Click += (_, _) => Select(shapes);
             return choice;
         }

@@ -39,13 +39,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             bounds = RectangleF.Null;
             if (canvas.CurrentCommand is not (SelectCommand or NoneCommand) || canvas.IsMultiSelecting ||
-                canvas.DataModel.SelectedCount is < 2 or >= 100 ||
-                canvas.DataModel.SelectedObjects.Any(shape => !shape.CanEditInCad || shape is DimensionTool or CompositeDimensionTool))
+                !CanResize([.. canvas.DataModel.SelectedObjects]))
             {
                 return [];
             }
 
-            bounds = RectangleHelper.GetBoundingRectangle([.. canvas.DataModel.SelectedObjects]);
+            bounds = RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]);
             if (Math.Max(bounds.Width, bounds.Height) < 2 * canvas.HandleReach)
             {
                 return [];
@@ -53,6 +52,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             double farX = bounds.X + bounds.Width, farY = bounds.Y + bounds.Height;
             return [new UnitPoint(bounds.X, bounds.Y), new UnitPoint(farX, bounds.Y), new UnitPoint(farX, farY), new UnitPoint(bounds.X, farY)];
+        }
+
+        /// <summary>Whether the shapes can change together; dimensions follow what they measure instead.</summary>
+        public static bool CanResize(IReadOnlyList<IDrawObject> shapes)
+        {
+            return shapes.Count is > 1 and < 100 && shapes.All(shape => shape.CanEditInCad && shape is not (DimensionTool or CompositeDimensionTool));
         }
 
         public static SelectionResize? Start(CadCanvas canvas, UnitPoint pointer)

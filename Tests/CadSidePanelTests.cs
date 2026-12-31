@@ -1,3 +1,5 @@
+using System;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -118,10 +120,12 @@ namespace SteelsFab.Tests
             IDrawObject[] holes = [Circle(30, 30, 20), Circle(270, 30, 20), Circle(30, 170, 20), Circle(270, 170, 20)];
             return OnDrawing([Rectangle(0, 0, 300, 200), .. holes, Circle(150, 100, 80)], (canvas, window) =>
             {
-                Press(window, "4 × Ø20");
+                Press(window, "Hole 4 × Ø20");
 
                 AssertSame(holes, canvas.DataModel.SelectedObjects);
-                Assert.Empty(Rows(window));
+                // The parts stay in sight, with the selected ones marked.
+                Assert.Equal(3, Rows(window).Count());
+                Assert.Equal("Hole 4 × Ø20", AutomationProperties.GetName(Assert.Single(Rows(window), row => row.Classes.Contains("chosen"))));
                 Assert.Equal("20", CadInspectorTests.Box(window, "inspectorDiameter").Text);
 
                 CadInspectorTests.Enter(window, CadInspectorTests.Box(window, "inspectorDiameter"), "24");
@@ -145,7 +149,58 @@ namespace SteelsFab.Tests
                 canvas.DoInvalidate();
                 Dispatcher.UIThread.RunJobs();
 
-                Assert.DoesNotContain(window.GetVisualDescendants().OfType<TextBox>(), box => box.IsEffectivelyVisible);
+                Assert.DoesNotContain(window.GetVisualDescendants().OfType<TextBox>(), box => box.IsEffectivelyVisible && box.Name == "inspectorDiameter");
+            });
+        }
+
+        /// <summary>The plate is the area to line up in, so a hole goes to its middle and the plate stays.</summary>
+        [Fact]
+        public Task AlignButtonsCenterAHoleInItsPlateAsOneUndoStep()
+        {
+            return OnDrawing([Line(0, 0, 300, 0), Line(300, 0, 300, 200), Line(300, 200, 0, 200), Line(0, 200, 0, 0), Circle(40, 60, 20)], (canvas, window) =>
+            {
+                canvas.SelectAll();
+                Dispatcher.UIThread.RunJobs();
+                Assert.False(Align(CadAlign.SpreadAcross).IsEnabled);
+                Align(CadAlign.Center).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Equal((150, 60), Hole());
+                Assert.Equal(5, canvas.DataModel.SelectedCount);
+                Assert.Equal(300, canvas.DataModel.ActiveDrawingObjects.Max(shape => shape.GetBoundingRectWOThreshold().Right), 4);
+                _ = canvas.DataModel.DoUndo(canvas);
+                Assert.Equal((40, 60), Hole());
+
+                Button Align(CadAlign how)
+                {
+                    return window.GetVisualDescendants().OfType<Button>().Single(button => button.Name == $"align{how}");
+                }
+
+                (int, int) Hole()
+                {
+                    UnitPoint center = canvas.DataModel.ActiveDrawingObjects.Select(shape => shape.ShapeParam).OfType<CircleParameter>().Single().CenterPoint;
+                    return ((int)Math.Round(center.X), (int)Math.Round(center.Y));
+                }
+            });
+        }
+
+        [Fact]
+        public Task SeveralShapesGetTheirSizeAndPlaceTogether()
+        {
+            return OnDrawing([Rectangle(0, 0, 100, 50), Circle(200, 25, 20), Circle(300, 25, 40)], (canvas, window) =>
+            {
+                canvas.SelectAll();
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal("320", CadInspectorTests.Box(window, "inspectorWidth").Text);
+                CadInspectorTests.Enter(window, CadInspectorTests.Box(window, "inspectorWidth"), "640");
+                CadInspectorTests.Enter(window, CadInspectorTests.Box(window, "inspectorX"), "10");
+                RectangleF all = RectangleHelper.GetExactBounds([.. canvas.DataModel.SelectedObjects]);
+                Assert.Equal((10, 640, 100), ((int)Math.Round(all.X), (int)Math.Round(all.Width), (int)Math.Round(all.Height)));
+
+                window.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "alignSpreadAcross").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                RectangleF[] row = [.. canvas.DataModel.SelectedObjects.Select(shape => shape.GetBoundingRectWOThreshold()).OrderBy(box => box.X)];
+                Assert.Equal(row[1].X - row[0].Right, row[2].X - row[1].Right, 3);
+                Assert.Equal(650, row[2].Right, 3);
             });
         }
 
@@ -197,7 +252,7 @@ namespace SteelsFab.Tests
 
         private static IEnumerable<Button> Rows(Window window)
         {
-            return window.GetVisualDescendants().OfType<Button>().Where(button => button.Classes.Contains("part-row") && button.IsEffectivelyVisible);
+            return window.GetVisualDescendants().OfType<Button>().Where(button => button.Classes.Contains("part-row") && !button.Classes.Contains("align") && button.IsEffectivelyVisible);
         }
 
         private static void Press(Window window, string name)
