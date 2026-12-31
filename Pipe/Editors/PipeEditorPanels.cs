@@ -8,7 +8,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
@@ -40,8 +39,7 @@ namespace SteelsFab.Pipe.Editors
             this.model = model;
             this.development = development;
             Name = "PipeEditorPanels";
-            Uri styles = new("avares://SteelsFab.Pipe/Editors/PipeStyles.axaml");
-            Styles.Add(new StyleInclude(styles) { Source = styles });
+            Styles.Add(new PipeStyles());
             _ = Bind(BackgroundProperty, this.GetResourceObservable("ThemeStudioEdge"));
             ColumnDefinitions = new ColumnDefinitions("0,*,0");
             RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto");

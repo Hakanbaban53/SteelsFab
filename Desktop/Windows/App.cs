@@ -14,8 +14,6 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml.Styling;
-using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using SteelsFab.Data;
 using SteelsFab.Data.Storage;
@@ -86,13 +84,7 @@ namespace SteelsFab.Desktop.Windows
         public override void Initialize()
         {
             NumberStepping.Register();
-            Styles.Add(new FluentTheme());
-            Uri colorPickerTheme = new("avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml");
-            Styles.Add(new StyleInclude(colorPickerTheme) { Source = colorPickerTheme });
-            Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
-            {
-                Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)
-            });
+            Styles.Add(new DesktopStyles());
         }
 
         public override void OnFrameworkInitializationCompleted()

@@ -8,7 +8,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using SteelsFab.Appearance;
@@ -48,10 +47,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Title = title;
             // In a wide drawer the values stay together instead of standing far apart.
             MaxWidth = 520;
-            Styles.Add(new StyleInclude(new Uri("avares://SteelsFab.CadCam/"))
-            {
-                Source = new Uri("avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml")
-            });
+            Styles.Add(new CadToolSettingsStyles());
             _ = hint.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeMuted"));
             _ = error.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension("ThemeDanger"));
             Children.AddRange([content, error, hint]);

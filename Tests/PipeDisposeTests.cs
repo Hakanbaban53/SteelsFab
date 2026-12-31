@@ -26,5 +26,42 @@ namespace SteelsFab.Tests
                 return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
+
+        /// <summary>Every dimension diagram a pipe template names is part of the application.</summary>
+        [Fact]
+        public async Task DimensionDiagramsOpenByName()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                string[] names =
+                [
+                    "AngledOffsetConnection",
+                    "AngledOffsetConnectionEndView",
+                    "AxialConnection",
+                    "Cone",
+                    "Cylinder",
+                    "ExpertConnection",
+                    "MultiPieceElbow",
+                    "PipeOnFlatSurface",
+                    "PlaneConnection",
+                    "RadialConnection",
+                    "RightAngleConnection",
+                    "TwoPieceElbow",
+                    "VesselFrontView",
+                    "VesselRadialBranchAngles",
+                    "VesselSideView",
+                    "YConnection",
+                ];
+                foreach (string name in names)
+                {
+                    Assert.NotNull(PipeDiagrams.Create(name).Child);
+                }
+
+                _ = Assert.Throws<System.ArgumentOutOfRangeException>(() => PipeDiagrams.Create("Missing"));
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
     }
 }
