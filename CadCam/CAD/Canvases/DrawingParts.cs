@@ -347,8 +347,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private static CloseShapeTool? Close(List<IDrawObject> chain)
         {
-            return CloseShapeTool.GetClosedShape([.. chain.Select(shape => shape.Clone())], CommonConstants.MeetTolerance,
+            return CloseShapeTool.GetClosedShape([.. chain.SelectMany(Edges).Select(shape => shape.Clone())], CommonConstants.MeetTolerance,
                 keepOpenShapes: true, keepOriginals: true) is [{ } outline] ? outline : null;
+
+            // A joined shape as a whole is read as a line of many short pieces, which is slow and loses its arcs.
+            static IEnumerable<IDrawObject> Edges(IDrawObject shape)
+            {
+                return shape is JoinTool { ShapeParam: JointToolParameter joined } ? joined.DrawingObjects.SelectMany(Edges) : [shape];
+            }
         }
 
         /// <summary>Shapes that touch at their ends, and whether every end meets exactly one other.</summary>
