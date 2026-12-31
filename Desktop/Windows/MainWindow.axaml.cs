@@ -547,6 +547,13 @@ namespace SteelsFab.Desktop.Windows
             return TryFindText(key) ?? throw new KeyNotFoundException(key);
         }
 
+        /// <summary>Gives a control the workspace's text for each key that has one.</summary>
+        private void CopyTexts(Control control, params string[] keys)
+        {
+            control.SetResources(keys.Select(key => new KeyValuePair<object, object?>(key, TryFindText(key)))
+                .Where(text => text.Value != null));
+        }
+
         public bool IsCamBusy => GetValue(IsCamBusyProperty);
 
         public bool CanAddCamPart => !IsCamBusy;
@@ -616,7 +623,7 @@ namespace SteelsFab.Desktop.Windows
                 ? startupNestingPath == path && CurrentAppMode == CommonEnums.EApplicationMode.CAM
                     && CamSheetsCount == 1 && camCanvas.MultiSheetFileNames.Count == 1
                     && SelectedPanel?.Name == camCanvas.CurrentSheetName
-                : cadCanvas.FileName == path && cadCanvas.DataModel.ActiveDrawingObjects.Count > 0);
+                : cadCanvas.FileName == path && cadCanvas.DataModel.ActiveDrawingObjectCount > 0);
         }
 
         private void InitializeWorkspace(object? sender, RoutedEventArgs e)
@@ -1368,7 +1375,7 @@ namespace SteelsFab.Desktop.Windows
         private async void CheckShapeButton_Click(object? sender, RoutedEventArgs e)
         {
             RememberRepeatCommand(topTools.btnCheckShape);
-            if (cadCanvas.DataModel.ActiveDrawingObjects.Count == 0)
+            if (cadCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 string message = CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE");
                 string title = CommonFunction.GetUIMessage("SELECT_SHAPE");
@@ -6392,7 +6399,7 @@ namespace SteelsFab.Desktop.Windows
                         }
                     }
                 }
-                if (camCanvas.DataModel.ActiveDrawingObjects != null && camCanvas.DataModel.ActiveDrawingObjects.Count > 0)
+                if (camCanvas.DataModel.ActiveDrawingObjectCount > 0)
                 {
                     _ = ContainsAnyShapePair([.. camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()], updatedPartsColorCollection);
                 }
@@ -7150,7 +7157,7 @@ namespace SteelsFab.Desktop.Windows
 
         private bool HasSheetShapes()
         {
-            return camCanvas.DataModel.ActiveDrawingObjects.Count != 0;
+            return camCanvas.DataModel.ActiveDrawingObjectCount != 0;
         }
 
         private void DisposeNestingResult()

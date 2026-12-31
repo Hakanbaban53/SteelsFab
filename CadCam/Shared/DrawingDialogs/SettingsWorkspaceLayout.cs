@@ -11,8 +11,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private Av.Primitives.UniformGrid? workspaceColors;
 
-        private void BuildWorkspaceAppearance()
+        private StackPanel BuildWorkspaceAppearance()
         {
+            displaySettings.Content = null;
             StackPanel viewOptions = new();
             AddWorkspaceRow(viewOptions, "Language", CmbLanguage);
             AddWorkspaceRow(viewOptions, "Unit", CmbMeasurementUnit);
@@ -48,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             AddDirectoryRow(paths, "NestFileLocation", TxtNestFileLocation, displaySettings.btnNestFileLocation);
             Border pathsCard = WorkspaceCard(AvaloniaWorkspaceLabel("ExportSettings"), paths);
             page.Children.Add(pathsCard);
-            SetWorkspacePage(displaySettings, page);
+            return page;
         }
 
         private void CanvasColor(CanvasColorPicker picker, string label, Func<Configuration, Color> read,

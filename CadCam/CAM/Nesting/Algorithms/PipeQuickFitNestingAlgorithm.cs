@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         camShapes = UniqueShapesAtOrigin(lstCloseShapes);
                         PrepareRotations(camShapes);
                     }
-                    if (flag && camCanvas.DataModel.ActiveDrawingObjects.Count == 0)
+                    if (flag && camCanvas.DataModel.ActiveDrawingObjectCount == 0)
                     {
                         camCanvas.InitNewSheet();
                     }
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             }
                         }
                     }
-                    if (camCanvas.DataModel.ActiveDrawingObjects.Count <= 0)
+                    if (camCanvas.DataModel.ActiveDrawingObjectCount <= 0)
                     {
                         if (sheetNumber == 1)
                         {
@@ -239,7 +239,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         continue;
                     }
                     camCanvas.CurrentSheetReplicateCount = FillRemainingSpace(camCanvas, ref lstCloseShapes);
-                    ReportPlaced(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
+                    ReportPlaced(camCanvas.DataModel.ActiveDrawingObjectCount * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
                     List<CAMShapeTool> thirdCamShapes = SeedNextSheet(camCanvas, lstNestingShapeGroup, ref lstCloseShapes, out List<NestingStrip> nestingStrips, out List<CAMShapeTool> fourthCamShapes);
                     NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, applyInformers: false);

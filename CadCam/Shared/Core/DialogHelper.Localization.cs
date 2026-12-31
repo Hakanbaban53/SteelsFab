@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Avalonia.Controls;
 using SteelsFab.Data;
 using SteelsFab.Localization;
@@ -10,10 +11,9 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         internal static void ApplyLocalizedResources(Control control, string section)
         {
-            foreach (KeyValuePair<string, string> entry in LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture))
-            {
-                control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name, System.StringComparison.Ordinal);
-            }
+            control.SetResources(LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture)
+                .Select(entry => new KeyValuePair<object, object?>(entry.Key,
+                    entry.Value.Replace("%PRODUCT%", ProductIdentity.Name, System.StringComparison.Ordinal))));
         }
 
         internal static string? FindLocalizedResource(Control control, string key)

@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 DeleteContourErrorsOf(shape);
             });
             CurrentCanvas.DataModel.DeleteSelectedObjects();
-            if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
+            if (CurrentCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 DeleteDimensions(CurrentCanvas.GetAllDimensionShapes());
             }
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             compositeDimensions.ForEach(dimension => CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, dimension));
             list.ForEach(camShape => DeleteDimensions(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, camShape)));
             CurrentCanvas.DataModel.DeleteSelectedObjects();
-            if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
+            if (CurrentCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 DeleteDimensions(CurrentCanvas.GetAllDimensionShapes());
             }
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void DeleteAllErrorsIfEmpty()
         {
-            if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
+            if (CurrentCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 DeleteFromBackground<ErrorTool>(_ => true);
                 DeleteFromBackground<ContourErrorTool>(_ => true);

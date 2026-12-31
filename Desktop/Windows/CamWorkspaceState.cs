@@ -5,7 +5,7 @@ using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data;
-using SteelsFab.Localization;
+using SteelsFab.CadCam;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -68,17 +68,10 @@ namespace SteelsFab.Desktop.Windows
             drawingSurface.EmptyJob.FlowDirection = camWorkspacePanel!.FlowDirection;
             DialogHelper.ApplyThemeResources(camOverlay);
             DialogHelper.ApplyLocalizedResources(camOverlay, "ucoptiondialog");
-            foreach (string key in new[] { "PartSpacing", "CamPartSpacingInvalid", "FitToWindow", "LPB_MoveShape", "LPB_RotateShape",
-                         "LPB_CopyShape", "LPB_Mirror", "LPB_DeleteShape" })
-            {
-                if (TryFindText(key) is string text)
-                {
-                    camOverlay.Resources[key] = text;
-                }
-            }
-
-            SetSelectingTexts(camOverlay.TouchTools);
-            camOverlay.Resources["Cam.ShowRapidMoves"] = LocalizedText.GetRequired("Cam.ShowRapidMoves");
+            CopyTexts(camOverlay, "PartSpacing", "CamPartSpacingInvalid", "FitToWindow", "LPB_MoveShape", "LPB_RotateShape",
+                "LPB_CopyShape", "LPB_Mirror", "LPB_DeleteShape");
+            camOverlay.TouchTools.SetTexts("TouchSelect.Several", "TouchSelect.More");
+            camOverlay.SetTexts("Cam.ShowRapidMoves");
             camOverlay.FlowDirection = camWorkspacePanel.FlowDirection;
             drawingSurface.DescribeSidePanel(TryFindText("Parts") ?? string.Empty);
             ScheduleCamState();
@@ -163,7 +156,7 @@ namespace SteelsFab.Desktop.Windows
         private void RefreshSheetFigures(UcSheetInfo? sheet)
         {
             (long, int, bool, string?, int, double, double) key = (camCanvas.DataModel.UndoRedoBuffer.GeometryRevision, camCanvas.ToolPath.Count, camCanvas.IsToolPathCurrent,
-                sheet?.Name, camCanvas.DataModel.ActiveDrawingObjects.Count, camCanvas.Width, camCanvas.Height);
+                sheet?.Name, camCanvas.DataModel.ActiveDrawingObjectCount, camCanvas.Width, camCanvas.Height);
             if (key == figuresKey)
             {
                 return;

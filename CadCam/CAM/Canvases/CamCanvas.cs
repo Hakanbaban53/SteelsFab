@@ -234,7 +234,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public List<IDrawObject> ActiveWithInformerDrawingObjects => [.. DataModel.ActiveDrawingObjects.Union(DataModel.InformerDrawingObjects)];
 
-        public int ActiveWithInformerDrawingObjectsCount => DataModel.ActiveDrawingObjects.Count + DataModel.InformerDrawingObjects.Count;
+        public int ActiveWithInformerDrawingObjectsCount => DataModel.ActiveDrawingObjectCount + DataModel.InformerDrawingObjects.Count;
 
         public int StockSheetId { get; set; }
 

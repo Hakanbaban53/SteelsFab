@@ -553,7 +553,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         internal static bool IsBlankSheet(CamCanvas canvas)
         {
-            return canvas.MultiSheetFileNames.Count <= 1 && canvas.DataModel.ActiveDrawingObjects.Count == 0
+            return canvas.MultiSheetFileNames.Count <= 1 && canvas.DataModel.ActiveDrawingObjectCount == 0
                 && canvas.DataModel.DimensionLayer?.Objects.Any() != true
                 && canvas.RemnantShape == null && canvas.RemnantShapes.IsNullOrEmpty();
         }

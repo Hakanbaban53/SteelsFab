@@ -1,3 +1,4 @@
+using SteelsFab.CadCam;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -83,15 +84,7 @@ namespace SteelsFab.Desktop.Windows
 
         private static int Unselected(CommonCanvas canvas)
         {
-            return canvas.DataModel is { } drawing ? drawing.ActiveDrawingObjects.Count - drawing.SelectedCount : 0;
-        }
-
-        private static void SetSelectingTexts(CanvasTouchTools tools)
-        {
-            foreach (string key in new[] { "TouchSelect.Several", "TouchSelect.More" })
-            {
-                tools.Resources[key] = LocalizedText.GetRequired(key);
-            }
+            return canvas.DataModel is { } drawing ? drawing.ActiveDrawingObjectCount - drawing.SelectedCount : 0;
         }
 
         private void ShowTouchCommands(CanvasTouchTools tools, CommonCanvas canvas)
@@ -156,16 +149,8 @@ namespace SteelsFab.Desktop.Windows
             DialogHelper.ApplyThemeResources(cadTouchTools);
             DialogHelper.ApplyThemeResources(drawingSurface.CadDrawer);
             DialogHelper.ApplyLocalizedResources(cadTouchTools, "ucoptiondialog");
-            foreach (string key in new[] { "FitToWindow", "LPB_MoveShape", "LPB_RotateShape", "LPB_CopyShape", "LPB_Mirror", "LPB_DeleteShape" })
-            {
-                if (TryFindText(key) is string text)
-                {
-                    cadTouchTools.Resources[key] = text;
-                }
-            }
-
-            SetSelectingTexts(cadTouchTools);
-            cadTouchTools.Resources["CadPanel.Size"] = LocalizedText.GetRequired("CadPanel.Size");
+            CopyTexts(cadTouchTools, "FitToWindow", "LPB_MoveShape", "LPB_RotateShape", "LPB_CopyShape", "LPB_Mirror", "LPB_DeleteShape");
+            cadTouchTools.SetTexts("TouchSelect.Several", "TouchSelect.More", "CadPanel.Size");
             drawingSurface.CadDrawer.RefreshResources();
             cadTouchTools.FlowDirection = drawingSurface.CadDrawer.FlowDirection = drawingStatusBar!.FlowDirection;
         }
@@ -201,7 +186,7 @@ namespace SteelsFab.Desktop.Windows
                 toolAwaitingSelection?.Header);
             cadTouchTools.ShowModes(cadCanvas.ConfigurationSettings?.SnapPointSettings?.SnapPointEnable == true, cadCanvas.CanDrawStraight,
                 tracking: cadCanvas.ConfigurationSettings?.SnapPointSettings?.TemporaryTrackSnapPointEnable == true);
-            drawingSurface.CadDrawer.ShowContents(cadCanvas.DataModel?.ActiveDrawingObjects.Count > 0, cadCanvas.DataModel?.SelectedCount > 0);
+            drawingSurface.CadDrawer.ShowContents(cadCanvas.DataModel?.ActiveDrawingObjectCount > 0, cadCanvas.DataModel?.SelectedCount > 0);
         }
 
         /// <summary>

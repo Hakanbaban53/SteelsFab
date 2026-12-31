@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Resources;
 
 namespace SteelsFab.Localization
@@ -12,6 +14,8 @@ namespace SteelsFab.Localization
         private static readonly ResourceManager Strings = new("SteelsFab.Localization.Strings", typeof(LocalizedText).Assembly);
         // ResourceManager caches fallback sets under the culture originally requested.
         private static readonly ResourceManager ExactStrings = new("SteelsFab.Localization.Strings", typeof(LocalizedText).Assembly);
+        // Listing a resource set reads the file again each time, and a window lists several sections.
+        private static readonly ConcurrentDictionary<CultureInfo, KeyValuePair<string, string>[]> Entries = new();
 
         /// <summary>Reads a translation using the requested culture or the current UI culture.</summary>
         /// <returns>The translated string, or <see langword="null"/> if the key is absent.</returns>
@@ -52,19 +56,22 @@ namespace SteelsFab.Localization
         private static IEnumerable<KeyValuePair<string, string>> ReadSection(string section, CultureInfo culture)
         {
             string prefix = section + ".";
-            ResourceSet? resources = ExactStrings.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
-            if (resources == null)
+            foreach (KeyValuePair<string, string> entry in Entries.GetOrAdd(culture, ReadEntries))
             {
-                yield break;
-            }
-
-            foreach (DictionaryEntry entry in resources)
-            {
-                if (entry.Key is string key && key.StartsWith(prefix, StringComparison.Ordinal) && entry.Value is string value)
+                if (entry.Key.StartsWith(prefix, StringComparison.Ordinal))
                 {
-                    yield return new KeyValuePair<string, string>(key[prefix.Length..], value);
+                    yield return new KeyValuePair<string, string>(entry.Key[prefix.Length..], entry.Value);
                 }
             }
+        }
+
+        private static KeyValuePair<string, string>[] ReadEntries(CultureInfo culture)
+        {
+            ResourceSet? resources = ExactStrings.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
+            return resources == null
+                ? []
+                : [.. resources.Cast<DictionaryEntry>().Where(entry => entry is { Key: string, Value: string })
+                    .Select(entry => new KeyValuePair<string, string>((string)entry.Key, (string)entry.Value!))];
         }
 
         /// <summary>Creates a resource manager that looks up translations within a section and can fall back to shared assets.</summary>

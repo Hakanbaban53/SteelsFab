@@ -42,7 +42,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
+        /// <summary>A copy of the shapes, which stays as it is while the drawing changes.</summary>
         public List<IDrawObject> ActiveDrawingObjects => [.. ActiveLayer.Objects];
+
+        /// <summary>The number of shapes, without copying them.</summary>
+        public int ActiveDrawingObjectCount => ActiveLayer.Objects.Count();
 
         public List<IDrawObject> InformerDrawingObjects => [.. InformerLayer.Objects];
 

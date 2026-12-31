@@ -1322,7 +1322,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     shapes = FillAreaWithCopies(camCanvas, shapes[0], rectangleF, secondPossibleQuantity);
                 }
                 shapes = ArrangeSetWithFallback(shapes, secondPossibleQuantity, rectangleF, camCanvas, out sizeF);
-                _ = camCanvas.DataModel.ActiveDrawingObjects.Count;
                 if (!TryAddStrip(ref camCanvas, ref shapes, ref secondPossibleQuantity, rectangleF, sizeF))
                 {
                     secondCamShapes = UnplacedShapes(firstCamShapes);
@@ -1619,7 +1618,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 NestingStrip @class = new();
                 if (columnIndex == 0)
                 {
-                    num = camCanvas.DataModel.ActiveDrawingObjects.Count;
+                    num = camCanvas.DataModel.ActiveDrawingObjectCount;
                 }
                 flag = false;
                 while (true)
@@ -1675,7 +1674,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         {
                             continue;
                         }
-                        if (columnIndex == 0 && camCanvas.DataModel.ActiveDrawingObjects.Count > num)
+                        if (columnIndex == 0 && camCanvas.DataModel.ActiveDrawingObjectCount > num)
                         {
                             List<CAMShapeTool> firstCamShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Skip(num).Cast<CAMShapeTool>()];
                             List<CAMShapeTool> secondCamShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Take(num).Cast<CAMShapeTool>()];
@@ -1698,7 +1697,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     }
                     rowIndex++;
                 }
-                if (columnIndex == 0 && camCanvas.DataModel.ActiveDrawingObjects.Count > num)
+                if (columnIndex == 0 && camCanvas.DataModel.ActiveDrawingObjectCount > num)
                 {
                     List<CAMShapeTool> otherFirstCamShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Skip(num).Cast<CAMShapeTool>()];
                     List<CAMShapeTool> otherSecondCamShapes = [.. camCanvas.DataModel.ActiveDrawingObjects.Take(num).Cast<CAMShapeTool>()];
@@ -2337,7 +2336,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private protected void FillLastPartGaps(CamCanvas camCanvas, ref List<CAMShapeTool> firstCamShapes)
         {
-            if (camCanvas.DataModel.ActiveDrawingObjects.Count == 0)
+            if (camCanvas.DataModel.ActiveDrawingObjectCount == 0)
             {
                 return;
             }

@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             list.Add(new NearestSnapPoint(this, directionalSnap));
                         }
                     }
-                    if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
+                    if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjectCount >= 2)
                     {
                         list.AddRange(CalculateIntersectingSnapPoints(canvas, mousePoint));
                     }

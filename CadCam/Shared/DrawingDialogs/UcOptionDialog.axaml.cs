@@ -400,6 +400,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             SheetHeight = sheetHeight;
             SheetWidth = sheetWidth;
             DataContext = this;
+            DetachHiddenPages();
         }
 
         private void RefreshAvaloniaSettingsTheme(object? sender, EventArgs args)

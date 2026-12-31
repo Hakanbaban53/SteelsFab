@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     list.AddRange(neighbourDrawingObjects);
                 }
-                if (canvas.DataModel.ActiveDrawingObjects.Count > 1)
+                if (canvas.DataModel.ActiveDrawingObjectCount > 1)
                 {
                     List<IDrawObject> drawObjects = [.. canvas.DataModel.ActiveDrawingObjects];
                     if (drawObjects != null && drawObjects.Count > 0)

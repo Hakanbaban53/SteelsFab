@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<IDrawObject> list = MarkingCommandOptionHelper.CreateCadCrossLineIDrawObjects(centerPoint, radius);
             foreach (IDrawObject item in list)
             {
-                int num = CurrentCanvas.DataModel.ActiveDrawingObjects.Count;
+                int num = CurrentCanvas.DataModel.ActiveDrawingObjectCount;
                 CurrentCanvas.DataModel.InsertSilently(num, item);
                 CurrentCanvas.DataModel.RemoveFromSelectedObjectList(item);
             }

@@ -1,13 +1,10 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
-using SteelsFab.Localization;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
@@ -43,10 +40,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public void SetLanguangeDictionary()
         {
-            foreach (KeyValuePair<string, string> label in LocalizedText.GetSection("Wpf." + string.Concat((ResourceName ?? throw new UnreachableException("ResourceName has no value.")).Select(char.ToLowerInvariant)), CultureInfo.CurrentUICulture))
-            {
-                Resources[label.Key] = label.Value;
-            }
+            DialogHelper.ApplyLocalizedResources(this,
+                string.Concat((ResourceName ?? throw new UnreachableException("ResourceName has no value.")).Select(char.ToLowerInvariant)));
         }
 
         internal virtual void FocusInput()
