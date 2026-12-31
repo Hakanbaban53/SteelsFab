@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Canvases;
@@ -314,6 +315,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public static double GetCuttingOffset(double thickness, double angle, Configuration configuration, double unitScale, out double cuttingSpeed)
         {
             cuttingSpeed = 0.0;
@@ -349,6 +351,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return -1.0;
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public static double GetBevelCuttingSpeed(double angle, double thickness)
         {
             FetchMaterialThicknessDetails();

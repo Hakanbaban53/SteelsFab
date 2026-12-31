@@ -562,9 +562,12 @@ namespace SteelsFab.Desktop.Windows
         {
             busyIndicatorManager = cadCanvasDx.ProgressOverlay;
             otherBusyIndicatorManager = camCanvasDx.ProgressOverlay;
-            camCanvasDx.ProgressOverlay.BusyChanged += (_, _) => SetValue(IsCamBusyProperty, otherBusyIndicatorManager.IsBusy);
-            _ = sideTools.btnAddPart.Bind(IsEnabledProperty,
-                new Avalonia.Data.Binding(nameof(CanAddCamPart)) { Source = this });
+            camCanvasDx.ProgressOverlay.BusyChanged += (_, _) =>
+            {
+                _ = SetValue(IsCamBusyProperty, otherBusyIndicatorManager.IsBusy);
+                sideTools.btnAddPart.IsEnabled = CanAddCamPart;
+            };
+            sideTools.btnAddPart.IsEnabled = CanAddCamPart;
             drawingSurface.SidePanelToggled += ShowPanelCommandsOnce;
         }
 

@@ -4881,6 +4881,81 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task PastedDecimalCommaIsRejectedInsteadOfMultiplyingTheNumber()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                CultureInfo previous = CultureInfo.CurrentCulture;
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                try
+                {
+                    NewSheetInputParam sheet = new() { Width = 3000, Height = 1500 };
+                    DrawingInputForm form = new(sheet, showMouseInput: false, inlineActions: true);
+                    Window host = new() { Width = 460, Height = 360, Content = form };
+                    host.Show();
+                    TextBox length = form.GetVisualDescendants().OfType<TextBox>().First();
+                    length.Text = "12,5";
+                    form.FindControl<Button>("btnOk")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+                    Assert.Contains("invalid", length.Classes);
+                    Assert.Equal(3000, sheet.Width);
+                    Assert.Equal(1500, sheet.Height);
+                    host.Close();
+                }
+                finally
+                {
+                    CultureInfo.CurrentCulture = previous;
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task EveryShapeDimensionOpensInThePropertyEditor()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                Type[] dimensions = [.. typeof(ShapeDimensionCommand).GetNestedTypes()
+                    .Where(type => type.IsClass && typeof(ShapeDimensionCommand.IDrawObjDimension).IsAssignableFrom(type))];
+                Assert.Equal(6, dimensions.Length);
+                foreach (Type dimension in dimensions)
+                {
+                    PropertyInputGrid grid = new() { SelectedObject = RuntimeHelpers.GetUninitializedObject(dimension) };
+                    Window host = new() { Width = 460, Height = 360, Content = grid };
+                    host.Show();
+                    Assert.NotEmpty(grid.GetVisualDescendants().OfType<TextBox>());
+                    host.Close();
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task TouchShortcutIndexerBindingsStayOneWay()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                ToggleButton command = new();
+                ToggleButton shortcut = new();
+                shortcut[!ToggleButton.IsCheckedProperty] = command[!ToggleButton.IsCheckedProperty];
+                command.IsChecked = true;
+                Assert.True(shortcut.IsChecked);
+                shortcut.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
+                Assert.True(command.IsChecked);
+                command.IsChecked = false;
+                command.IsChecked = true;
+                Assert.True(shortcut.IsChecked);
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task ShortScaleFormKeepsActionsNextToTheFocusedField()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

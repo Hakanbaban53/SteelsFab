@@ -56,9 +56,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void InitializeInputParameters(object inputParameter, bool inlineActions)
         {
-            Type type = inputParameter.GetType();
-            IEnumerable<MemberInfo> members = type.GetProperties().Cast<MemberInfo>()
-                .Concat(type.GetMethods(BindingFlags.Instance | BindingFlags.NonPublic))
+            IEnumerable<MemberInfo> members = EditorMetadata.GetMembers(inputParameter)
                 .Where(DrawingInputFormHelper.IsValidMember);
             foreach (IGrouping<string, MemberInfo> category in members.GroupBy(DrawingInputFormHelper.GetMemberCategory))
             {
@@ -176,7 +174,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 try
                 {
-                    TypeConverter converter = TypeDescriptor.GetConverter(field.Property.PropertyType);
+                    // These converters reject group separators, so a pasted "12,5" is never read as 125.
+                    TypeConverter converter = field.Property.PropertyType == typeof(int) ? new Int32Converter() : new DoubleConverter();
                     value = converter.ConvertFromString(null, CultureInfo.CurrentCulture, text);
                 }
                 catch (Exception error) when (error is FormatException or ArgumentException or OverflowException)
@@ -190,8 +189,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return false;
                 }
             }
-            ValidationContext context = new(selectedObject) { MemberName = field.Property.Name };
-            if (!Validator.TryValidateProperty(value, context, null))
+            if (!IsValid(field.Property, value))
             {
                 return false;
             }
@@ -206,6 +204,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
             }
             return true;
+        }
+
+        private static bool IsValid(PropertyInfo property, object? value)
+        {
+            return property.GetCustomAttributes<ValidationAttribute>().All(attribute => attribute.IsValid(value));
         }
 
         private void RefreshField(Field field)
@@ -241,16 +244,19 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return;
                 }
             }
-            List<ValidationResult> results = [];
-            if (!Validator.TryValidateObject(selectedObject, new ValidationContext(selectedObject), results, validateAllProperties: true))
+            // Validate the preserved properties directly rather than asking Validator
+            // to rediscover the runtime object's properties through TypeDescriptor.
+            foreach (PropertyInfo property in EditorMetadata.GetMembers(selectedObject).OfType<PropertyInfo>())
             {
-                Field? field = fields.Find(candidate => results.Any(result => result.MemberNames.Contains(candidate.Property.Name)));
-                if (field != null)
+                if (!IsValid(property, property.GetValue(selectedObject)))
                 {
-                    ShowInvalidField(field);
+                    Field? field = fields.Find(candidate => candidate.Property.Name == property.Name);
+                    if (field != null)
+                    {
+                        ShowInvalidField(field);
+                    }
+                    return;
                 }
-
-                return;
             }
             if (SelectedObject is ScaleInputParam scale)
             {

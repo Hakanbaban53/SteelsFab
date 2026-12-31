@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Automation;
@@ -34,6 +35,9 @@ namespace SteelsFab.Pipe.Editors
         {
         }
 
+        // The binding expression references only the indexer getter. Its AOT
+        // write-back path also needs the inherited Collection<string>.Item setter.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ObservableCollection<string>))]
         internal PipeBranchEditor(IEnumerable<VesselRadialPipes> branches)
         {
             InitializeComponent();
@@ -54,6 +58,7 @@ namespace SteelsFab.Pipe.Editors
             AutomationProperties.SetName(BranchDimensions, PipeText("BranchDimensions"));
             for (int index = 0; index < Captions.Length; index++)
             {
+                int column = index;
                 TextBlock header = new()
                 {
                     Text = PipeText(Captions[index]),
@@ -63,9 +68,10 @@ namespace SteelsFab.Pipe.Editors
                 BranchDimensions.Columns.Add(new DataGridTextColumn
                 {
                     Header = header,
+                    SortMemberPath = $"[{index}]",
                     MinWidth = 62,
                     Width = new DataGridLength(1, DataGridLengthUnitType.Star),
-                    Binding = new Binding($"[{index}]") { Mode = BindingMode.TwoWay }
+                    Binding = CompiledBinding.Create<ObservableCollection<string>, string>(row => row[column], mode: BindingMode.TwoWay)
                 });
             }
 

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Data;
 using System;
@@ -46,6 +47,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable thickness view to the given material and type.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public DataView GetMaterialThicknesses(int filterMaterialId, int filterMaterialTypeId)
         {
             materialId = filterMaterialId;
@@ -56,6 +58,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable thickness view to the given material.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public DataView? GetMaterialThicknesses(int filterMaterialId)
         {
             if (filterMaterialId < 0)
@@ -71,6 +74,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the thickness view to the specified thickness identifier.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public DataView? GetMaterialThickness(int materialThicknessId)
         {
             if (materialThicknessId < 0)

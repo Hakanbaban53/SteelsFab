@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
@@ -42,7 +41,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             Classes.Add("drawing-input-number");
             // A geometry belongs to the thread that made it, so it is not shared statically.
             PathIcon lockIcon = new() { Data = Geometry.Parse(LockPath), Width = 10, Height = 10, Margin = new Thickness(1, 0, 2, 0) };
-            _ = lockIcon.Bind(IsVisibleProperty, new Binding(nameof(IsLocked)) { Source = this });
+            lockIcon[!IsVisibleProperty] = this[!IsLockedProperty];
             InnerRightContent = lockIcon;
             TextInputOptions.SetContentType(this, TextInputContentType.Number);
         }

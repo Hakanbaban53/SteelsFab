@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
@@ -85,7 +86,7 @@ namespace SteelsFab.Printing.Utils
                 }
 
                 string settingsPath = GetSettingsPath(printer);
-                CupsSettings? saved = File.Exists(settingsPath) ? JsonSerializer.Deserialize<CupsSettings>(File.ReadAllBytes(settingsPath)) : null;
+                CupsSettings? saved = File.Exists(settingsPath) ? JsonSerializer.Deserialize(File.ReadAllBytes(settingsPath), PrintUtilityCupsJsonContext.Default.CupsSettings) : null;
                 (PrintPaper Paper, Thickness Margins) = FindMedia(media, paper?.Id) ?? FindMedia(media, saved?.Media) ?? FindMedia(media, defaultMedia)
                     ?? media.Values.First();
                 string? defaultOrientation = Marshal.PtrToStringUTF8(Cups.cupsGetOption("orientation-requested",
@@ -207,7 +208,7 @@ namespace SteelsFab.Printing.Utils
             string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
-                File.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(settings));
+                File.WriteAllBytes(temporary, JsonSerializer.SerializeToUtf8Bytes(settings, PrintUtilityCupsJsonContext.Default.CupsSettings));
                 File.Move(temporary, path, overwrite: true);
             }
             finally
@@ -215,6 +216,9 @@ namespace SteelsFab.Printing.Utils
                 File.Delete(temporary);
             }
         }
+
+        [JsonSerializable(typeof(CupsSettings))]
+        private sealed partial class PrintUtilityCupsJsonContext : JsonSerializerContext;
 
         private sealed record CupsSettings(string Media, PageOrientation Orientation);
 

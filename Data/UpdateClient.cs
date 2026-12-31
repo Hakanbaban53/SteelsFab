@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 namespace SteelsFab.Data
 {
     /// <summary>Reads the signed GitHub release catalog and downloads a verified package.</summary>
-    public sealed class UpdateClient
+    public sealed partial class UpdateClient
     {
         private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
         private readonly HttpClient httpClient;
@@ -72,7 +72,7 @@ namespace SteelsFab.Data
         {
             SemanticVersion current = SemanticVersion.Parse(currentVersion);
             byte[] listing = await GetAsync(ReleasesUri, cancellationToken).ConfigureAwait(false);
-            List<ReleaseDocument> releases = JsonSerializer.Deserialize<List<ReleaseDocument>>(listing) ?? [];
+            List<ReleaseDocument> releases = JsonSerializer.Deserialize(listing, UpdateClientJsonContext.Default.ListReleaseDocument) ?? [];
             foreach (ReleaseDocument release in releases
                 .Where(item => !item.Draft && (includePrerelease || !item.Prerelease)
                     && SemanticVersion.TryParse(item.TagName?.TrimStart('v'), out SemanticVersion version)
@@ -345,6 +345,9 @@ namespace SteelsFab.Data
                 return $"{Major}.{Minor}.{Patch}" + (Prerelease.Length == 0 ? string.Empty : $"-{Prerelease}");
             }
         }
+        [JsonSerializable(typeof(List<ReleaseDocument>))]
+        private sealed partial class UpdateClientJsonContext : JsonSerializerContext;
+
     }
     /// <summary>Identifies an available release and its verified downloadable artifact.</summary>
     /// <param name="Version">The release version.</param>

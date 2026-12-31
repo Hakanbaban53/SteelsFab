@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             picker.Height = 27;
 
             TextBlock labelText = AvaloniaWorkspaceLabel(label);
-            _ = labelText.Bind(ToolTip.TipProperty, new Avalonia.Data.Binding(nameof(TextBlock.Text)) { Source = labelText });
+            labelText[!ToolTip.TipProperty] = labelText[!TextBlock.TextProperty];
             Avalonia.Automation.AutomationProperties.SetLabeledBy(picker, labelText);
             DockPanel row = new() { Margin = new Avalonia.Thickness(0, 2, 12, 2), MinHeight = 29 };
             DockPanel.SetDock(picker, Dock.Right);

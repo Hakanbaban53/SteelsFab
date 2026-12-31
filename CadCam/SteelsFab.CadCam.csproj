@@ -12,6 +12,7 @@
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
     <PackageReference Include="Silk.NET.OpenGLES" Version="2.23.0" />
+    <EmbeddedResource Include="Shared/Trimming/ILLink.Descriptors.xml" LogicalName="ILLink.Descriptors.xml" />
     <EmbeddedResource Include="Shared/Graphics/Scene3D/Shaders/*.glsl" LogicalName="Scene3D.%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="SteelsFab.Pipe" />
     <InternalsVisibleTo Include="SteelsFab.AndroidGraphics" />

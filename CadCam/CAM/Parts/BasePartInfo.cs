@@ -1,5 +1,4 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Diagnostics;
 using System.Globalization;
 using System;
 using System.Collections.Generic;
@@ -178,8 +177,15 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public virtual object Clone()
         {
-            BasePartInfo? partInfo = (BasePartInfo?)Activator.CreateInstance(GetType());
-            (partInfo ?? throw new UnreachableException("partInfo has no value.")).BackgroundString = BackgroundString;
+            BasePartInfo partInfo = this switch
+            {
+                SinglePartInfo => new SinglePartInfo(),
+                GroupedPartInfo => new GroupedPartInfo(),
+                ConnectedPartInfo => new ConnectedPartInfo(),
+                CommonCutPartInfo => new CommonCutPartInfo(),
+                _ => throw new InvalidOperationException($"Unknown part info type: {GetType()}.")
+            };
+            partInfo.BackgroundString = BackgroundString;
             partInfo.Data = Data;
             partInfo.DependentParts = DependentParts;
             partInfo.DrawingFillColor = DrawingFillColor;

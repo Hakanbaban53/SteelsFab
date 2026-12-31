@@ -9,10 +9,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         internal static string? SetFromText(object? input, PropertyDescriptor property, string text)
         {
+            EditorMetadata.EnsureRegistered();
             object? value;
             try
             {
-                value = property.Converter.ConvertFromString(null, CultureInfo.CurrentCulture, text);
+                value = property.ConverterFromRegisteredType.ConvertFromString(null, CultureInfo.CurrentCulture, text);
             }
             catch (FormatException error) when (error.Message is "ROTATION_VALUE_MESSAGE" or "INVALID_OFFSET_BY_VALUE")
             {

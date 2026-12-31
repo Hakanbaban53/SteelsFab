@@ -80,11 +80,11 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMachineId = new DataColumn("MachineId", typeof(long), null, MappingType.Element);
+                DataColumn columnMachineId = new DataColumn("MachineId", typeof(long));
                 Columns.Add(columnMachineId);
-                DataColumn columnMachineType = new DataColumn("MachineType", typeof(string), null, MappingType.Element);
+                DataColumn columnMachineType = new DataColumn("MachineType", typeof(string));
                 Columns.Add(columnMachineType);
-                DataColumn columnIsEnable = new DataColumn("IsEnable", typeof(bool), null, MappingType.Element);
+                DataColumn columnIsEnable = new DataColumn("IsEnable", typeof(bool));
                 Columns.Add(columnIsEnable);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMachineId }, isPrimaryKey: true));
                 columnMachineId.AutoIncrement = true;
@@ -245,13 +245,13 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMaterialTypeId = new DataColumn("MaterialTypeId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialTypeId = new DataColumn("MaterialTypeId", typeof(long));
                 Columns.Add(columnMaterialTypeId);
-                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long));
                 Columns.Add(columnMaterialId);
-                DataColumn columnMaterialTypeName = new DataColumn("MaterialTypeName", typeof(string), null, MappingType.Element);
+                DataColumn columnMaterialTypeName = new DataColumn("MaterialTypeName", typeof(string));
                 Columns.Add(columnMaterialTypeName);
-                DataColumn columnCuttingType = new DataColumn("CuttingType", typeof(string), null, MappingType.Element);
+                DataColumn columnCuttingType = new DataColumn("CuttingType", typeof(string));
                 Columns.Add(columnCuttingType);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMaterialTypeId }, isPrimaryKey: true));
                 columnMaterialTypeId.AutoIncrement = true;
@@ -508,43 +508,43 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMaterialAlternativeLeadSettingsId = new DataColumn("MaterialAlternativeLeadSettingsId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialAlternativeLeadSettingsId = new DataColumn("MaterialAlternativeLeadSettingsId", typeof(long));
                 Columns.Add(columnMaterialAlternativeLeadSettingsId);
-                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long));
                 Columns.Add(columnMaterialThicknessId);
-                DataColumn columnIsCalculatedUsingFormulas = new DataColumn("IsCalculatedUsingFormulas", typeof(bool), null, MappingType.Element);
+                DataColumn columnIsCalculatedUsingFormulas = new DataColumn("IsCalculatedUsingFormulas", typeof(bool));
                 Columns.Add(columnIsCalculatedUsingFormulas);
-                DataColumn columnOuterLeadInLineAngle = new DataColumn("OuterLeadInLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInLineAngle = new DataColumn("OuterLeadInLineAngle", typeof(double));
                 Columns.Add(columnOuterLeadInLineAngle);
-                DataColumn columnOuterLeadInLineLength = new DataColumn("OuterLeadInLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInLineLength = new DataColumn("OuterLeadInLineLength", typeof(double));
                 Columns.Add(columnOuterLeadInLineLength);
-                DataColumn columnOuterLeadInArcRadius = new DataColumn("OuterLeadInArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInArcRadius = new DataColumn("OuterLeadInArcRadius", typeof(double));
                 Columns.Add(columnOuterLeadInArcRadius);
-                DataColumn columnOuterLeadInArcLength = new DataColumn("OuterLeadInArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInArcLength = new DataColumn("OuterLeadInArcLength", typeof(double));
                 Columns.Add(columnOuterLeadInArcLength);
-                DataColumn columnOuterLeadOutLineAngle = new DataColumn("OuterLeadOutLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutLineAngle = new DataColumn("OuterLeadOutLineAngle", typeof(double));
                 Columns.Add(columnOuterLeadOutLineAngle);
-                DataColumn columnOuterLeadOutLineLength = new DataColumn("OuterLeadOutLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutLineLength = new DataColumn("OuterLeadOutLineLength", typeof(double));
                 Columns.Add(columnOuterLeadOutLineLength);
-                DataColumn columnOuterLeadOutArcRadius = new DataColumn("OuterLeadOutArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutArcRadius = new DataColumn("OuterLeadOutArcRadius", typeof(double));
                 Columns.Add(columnOuterLeadOutArcRadius);
-                DataColumn columnOuterLeadOutArcLength = new DataColumn("OuterLeadOutArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutArcLength = new DataColumn("OuterLeadOutArcLength", typeof(double));
                 Columns.Add(columnOuterLeadOutArcLength);
-                DataColumn columnInnerLeadInLineAngle = new DataColumn("InnerLeadInLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInLineAngle = new DataColumn("InnerLeadInLineAngle", typeof(double));
                 Columns.Add(columnInnerLeadInLineAngle);
-                DataColumn columnInnerLeadInLineLength = new DataColumn("InnerLeadInLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInLineLength = new DataColumn("InnerLeadInLineLength", typeof(double));
                 Columns.Add(columnInnerLeadInLineLength);
-                DataColumn columnInnerLeadInArcRadius = new DataColumn("InnerLeadInArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInArcRadius = new DataColumn("InnerLeadInArcRadius", typeof(double));
                 Columns.Add(columnInnerLeadInArcRadius);
-                DataColumn columnInnerLeadInArcLength = new DataColumn("InnerLeadInArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInArcLength = new DataColumn("InnerLeadInArcLength", typeof(double));
                 Columns.Add(columnInnerLeadInArcLength);
-                DataColumn columnInnerLeadOutLineAngle = new DataColumn("InnerLeadOutLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutLineAngle = new DataColumn("InnerLeadOutLineAngle", typeof(double));
                 Columns.Add(columnInnerLeadOutLineAngle);
-                DataColumn columnInnerLeadOutLineLength = new DataColumn("InnerLeadOutLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutLineLength = new DataColumn("InnerLeadOutLineLength", typeof(double));
                 Columns.Add(columnInnerLeadOutLineLength);
-                DataColumn columnInnerLeadOutArcRadius = new DataColumn("InnerLeadOutArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutArcRadius = new DataColumn("InnerLeadOutArcRadius", typeof(double));
                 Columns.Add(columnInnerLeadOutArcRadius);
-                DataColumn columnInnerLeadOutArcLength = new DataColumn("InnerLeadOutArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutArcLength = new DataColumn("InnerLeadOutArcLength", typeof(double));
                 Columns.Add(columnInnerLeadOutArcLength);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMaterialAlternativeLeadSettingsId }, isPrimaryKey: true));
                 columnMaterialAlternativeLeadSettingsId.AutoIncrement = true;
@@ -807,43 +807,43 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMaterialLeadSettingsId = new DataColumn("MaterialLeadSettingsId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialLeadSettingsId = new DataColumn("MaterialLeadSettingsId", typeof(long));
                 Columns.Add(columnMaterialLeadSettingsId);
-                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long));
                 Columns.Add(columnMaterialThicknessId);
-                DataColumn columnIsCalculatedUsingFormulas = new DataColumn("IsCalculatedUsingFormulas", typeof(bool), null, MappingType.Element);
+                DataColumn columnIsCalculatedUsingFormulas = new DataColumn("IsCalculatedUsingFormulas", typeof(bool));
                 Columns.Add(columnIsCalculatedUsingFormulas);
-                DataColumn columnOuterLeadInLineAngle = new DataColumn("OuterLeadInLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInLineAngle = new DataColumn("OuterLeadInLineAngle", typeof(double));
                 Columns.Add(columnOuterLeadInLineAngle);
-                DataColumn columnOuterLeadInLineLength = new DataColumn("OuterLeadInLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInLineLength = new DataColumn("OuterLeadInLineLength", typeof(double));
                 Columns.Add(columnOuterLeadInLineLength);
-                DataColumn columnOuterLeadInArcRadius = new DataColumn("OuterLeadInArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInArcRadius = new DataColumn("OuterLeadInArcRadius", typeof(double));
                 Columns.Add(columnOuterLeadInArcRadius);
-                DataColumn columnOuterLeadInArcLength = new DataColumn("OuterLeadInArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadInArcLength = new DataColumn("OuterLeadInArcLength", typeof(double));
                 Columns.Add(columnOuterLeadInArcLength);
-                DataColumn columnOuterLeadOutLineAngle = new DataColumn("OuterLeadOutLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutLineAngle = new DataColumn("OuterLeadOutLineAngle", typeof(double));
                 Columns.Add(columnOuterLeadOutLineAngle);
-                DataColumn columnOuterLeadOutLineLength = new DataColumn("OuterLeadOutLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutLineLength = new DataColumn("OuterLeadOutLineLength", typeof(double));
                 Columns.Add(columnOuterLeadOutLineLength);
-                DataColumn columnOuterLeadOutArcRadius = new DataColumn("OuterLeadOutArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutArcRadius = new DataColumn("OuterLeadOutArcRadius", typeof(double));
                 Columns.Add(columnOuterLeadOutArcRadius);
-                DataColumn columnOuterLeadOutArcLength = new DataColumn("OuterLeadOutArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnOuterLeadOutArcLength = new DataColumn("OuterLeadOutArcLength", typeof(double));
                 Columns.Add(columnOuterLeadOutArcLength);
-                DataColumn columnInnerLeadInLineAngle = new DataColumn("InnerLeadInLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInLineAngle = new DataColumn("InnerLeadInLineAngle", typeof(double));
                 Columns.Add(columnInnerLeadInLineAngle);
-                DataColumn columnInnerLeadInLineLength = new DataColumn("InnerLeadInLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInLineLength = new DataColumn("InnerLeadInLineLength", typeof(double));
                 Columns.Add(columnInnerLeadInLineLength);
-                DataColumn columnInnerLeadInArcRadius = new DataColumn("InnerLeadInArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInArcRadius = new DataColumn("InnerLeadInArcRadius", typeof(double));
                 Columns.Add(columnInnerLeadInArcRadius);
-                DataColumn columnInnerLeadInArcLength = new DataColumn("InnerLeadInArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadInArcLength = new DataColumn("InnerLeadInArcLength", typeof(double));
                 Columns.Add(columnInnerLeadInArcLength);
-                DataColumn columnInnerLeadOutLineAngle = new DataColumn("InnerLeadOutLineAngle", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutLineAngle = new DataColumn("InnerLeadOutLineAngle", typeof(double));
                 Columns.Add(columnInnerLeadOutLineAngle);
-                DataColumn columnInnerLeadOutLineLength = new DataColumn("InnerLeadOutLineLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutLineLength = new DataColumn("InnerLeadOutLineLength", typeof(double));
                 Columns.Add(columnInnerLeadOutLineLength);
-                DataColumn columnInnerLeadOutArcRadius = new DataColumn("InnerLeadOutArcRadius", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutArcRadius = new DataColumn("InnerLeadOutArcRadius", typeof(double));
                 Columns.Add(columnInnerLeadOutArcRadius);
-                DataColumn columnInnerLeadOutArcLength = new DataColumn("InnerLeadOutArcLength", typeof(double), null, MappingType.Element);
+                DataColumn columnInnerLeadOutArcLength = new DataColumn("InnerLeadOutArcLength", typeof(double));
                 Columns.Add(columnInnerLeadOutArcLength);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMaterialLeadSettingsId }, isPrimaryKey: true));
                 columnMaterialLeadSettingsId.AutoIncrement = true;
@@ -1011,13 +1011,13 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long));
                 Columns.Add(columnMaterialId);
-                DataColumn columnMaterialName = new DataColumn("MaterialName", typeof(string), null, MappingType.Element);
+                DataColumn columnMaterialName = new DataColumn("MaterialName", typeof(string));
                 Columns.Add(columnMaterialName);
-                DataColumn columnMaterialDensity = new DataColumn("MaterialDensity", typeof(double), null, MappingType.Element);
+                DataColumn columnMaterialDensity = new DataColumn("MaterialDensity", typeof(double));
                 Columns.Add(columnMaterialDensity);
-                DataColumn columnMachineId = new DataColumn("MachineId", typeof(long), null, MappingType.Element);
+                DataColumn columnMachineId = new DataColumn("MachineId", typeof(long));
                 Columns.Add(columnMachineId);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMaterialId }, isPrimaryKey: true));
                 columnMaterialId.AutoIncrement = true;
@@ -1230,33 +1230,33 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitColumns()
             {
-                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialThicknessId = new DataColumn("MaterialThicknessId", typeof(long));
                 Columns.Add(columnMaterialThicknessId);
-                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialId = new DataColumn("MaterialId", typeof(long));
                 Columns.Add(columnMaterialId);
-                DataColumn columnMaterialTypeId = new DataColumn("MaterialTypeId", typeof(long), null, MappingType.Element);
+                DataColumn columnMaterialTypeId = new DataColumn("MaterialTypeId", typeof(long));
                 Columns.Add(columnMaterialTypeId);
-                DataColumn columnThickness = new DataColumn("Thickness", typeof(double), null, MappingType.Element);
+                DataColumn columnThickness = new DataColumn("Thickness", typeof(double));
                 Columns.Add(columnThickness);
-                DataColumn columnOffset = new DataColumn("Offset", typeof(double), null, MappingType.Element);
+                DataColumn columnOffset = new DataColumn("Offset", typeof(double));
                 Columns.Add(columnOffset);
-                DataColumn columnCuttingSpeed = new DataColumn("CuttingSpeed", typeof(long), null, MappingType.Element);
+                DataColumn columnCuttingSpeed = new DataColumn("CuttingSpeed", typeof(long));
                 Columns.Add(columnCuttingSpeed);
-                DataColumn columnGasFlow = new DataColumn("GasFlow", typeof(double), null, MappingType.Element);
+                DataColumn columnGasFlow = new DataColumn("GasFlow", typeof(double));
                 Columns.Add(columnGasFlow);
-                DataColumn columnArcVoltage = new DataColumn("ArcVoltage", typeof(long), null, MappingType.Element);
+                DataColumn columnArcVoltage = new DataColumn("ArcVoltage", typeof(long));
                 Columns.Add(columnArcVoltage);
-                DataColumn columnPeircingTime = new DataColumn("PeircingTime", typeof(double), null, MappingType.Element);
+                DataColumn columnPeircingTime = new DataColumn("PeircingTime", typeof(double));
                 Columns.Add(columnPeircingTime);
-                DataColumn columnOxygen = new DataColumn("Oxygen", typeof(double), null, MappingType.Element);
+                DataColumn columnOxygen = new DataColumn("Oxygen", typeof(double));
                 Columns.Add(columnOxygen);
-                DataColumn columnPropane = new DataColumn("Propane", typeof(double), null, MappingType.Element);
+                DataColumn columnPropane = new DataColumn("Propane", typeof(double));
                 Columns.Add(columnPropane);
-                DataColumn columnTorchPiercingHeight = new DataColumn("TorchPiercingHeight", typeof(double), null, MappingType.Element);
+                DataColumn columnTorchPiercingHeight = new DataColumn("TorchPiercingHeight", typeof(double));
                 Columns.Add(columnTorchPiercingHeight);
-                DataColumn columnTorchCuttingHeight = new DataColumn("TorchCuttingHeight", typeof(double), null, MappingType.Element);
+                DataColumn columnTorchCuttingHeight = new DataColumn("TorchCuttingHeight", typeof(double));
                 Columns.Add(columnTorchCuttingHeight);
-                DataColumn columnMicrojointThickness = new DataColumn("MicrojointThickness", typeof(double), null, MappingType.Element);
+                DataColumn columnMicrojointThickness = new DataColumn("MicrojointThickness", typeof(double));
                 Columns.Add(columnMicrojointThickness);
                 Constraints.Add(new UniqueConstraint("Constraint1", new DataColumn[1] { columnMaterialThicknessId }, isPrimaryKey: true));
                 columnMaterialThicknessId.AutoIncrement = true;

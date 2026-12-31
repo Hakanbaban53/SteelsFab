@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -63,6 +64,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable view to the material types available for the selected thickness.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public DataView? GetMaterialTypes(int id, int thicknessId)
         {
             if (id < 0 || thicknessId < 0)
@@ -90,6 +92,7 @@ namespace SteelsFab.Data.Providers
             return FilterTypes($"MaterialTypeId in ({typeIds})");
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         private static DataView FilterTypes(string filter)
         {
             DataView types = MaterialDataProvider.MaterialDataSet.MaterialType.DefaultView;

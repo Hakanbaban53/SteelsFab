@@ -203,27 +203,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 AssignBevel(thirdDrawObject, otherBevelVGroove);
                             }
                             List<string> texts = [.. item.Value.Select(secondDrawObject => secondDrawObject.Id)];
-                            dynamic val;
                             if (key.IsOuterShape)
                             {
-                                val = new Dictionary<int, IDrawObject>();
-                                val = IndexSelectedEdges(key, texts);
+                                Dictionary<int, IDrawObject> selected = IndexSelectedEdges(key, texts);
+                                _ = closeShapeBevelShapeIndexMapping.TryAdd(key, selected);
                             }
                             else
                             {
-                                val = new Dictionary<IDrawObject, UnitPoint>();
-                                val = FindInnerBevelEdgeMidpoints(key, texts);
-                            }
-                            if (key.IsOuterShape)
-                            {
-                                if (!closeShapeBevelShapeIndexMapping.ContainsKey(key))
-                                {
-                                    closeShapeBevelShapeIndexMapping.Add(key, val);
-                                }
-                            }
-                            else if (!innerCloseShapeBevelShapeIndexMapping.ContainsKey(key))
-                            {
-                                innerCloseShapeBevelShapeIndexMapping.Add(key, val);
+                                Dictionary<IDrawObject, UnitPoint> selected = FindInnerBevelEdgeMidpoints(key, texts);
+                                _ = innerCloseShapeBevelShapeIndexMapping.TryAdd(key, selected);
                             }
                             AssignBevelToGeneratedEdges(otherBevelVGroove, item.Value, key.CloseShapeParam.DrawingObjects);
                             if (changed)

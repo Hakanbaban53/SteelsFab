@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -43,6 +44,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable material view to a machine and sets the default for new rows.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public DataView GetMaterialMasters(int selectedMachineId)
         {
             machineId = selectedMachineId;
