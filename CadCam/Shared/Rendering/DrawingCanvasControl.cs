@@ -298,6 +298,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
         protected virtual void CanvasD2DOnRenderTargetChanged(CanvasRenderTarget renderTarget)
         {
             _IsBitmapRefreshRequired = true;
+            // Android first shows the workspace a few pixels high when it is opened again, which left the origin at the top of an empty drawing.
+            if (CurrentCanvas is CadCanvas { NewDrawingObject: null } canvas && canvas.DataModel.ActiveDrawingObjectCount == 0)
+            {
+                CanvasD2D.KeepDefaultView();
+            }
         }
 
         protected virtual void CanvasD2DOnMouseWheelHandle(object? sender, EventArgs e)
