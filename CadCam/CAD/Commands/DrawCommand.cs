@@ -18,6 +18,13 @@ namespace SteelsFab.CadCam.CAD.Commands
         private bool flag = true;
 
         private bool previewPending;
+
+        /// <summary>Where the press that started the shape was; dragging away from it and letting go places the other end.</summary>
+        private UnitPoint? pressedAt;
+
+        /// <summary>Whether pressing, dragging and letting go draws the current shape, since two points are all it needs.</summary>
+        internal bool CanDrawByDragging => CurrentCanvas.NewDrawingObject == null && CurrentCanvas.CurrentShape is CommonEnums.EShape.Line
+            or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon;
         private bool radiusSlotInputOpen;
         internal Task RadiusSlotCompletion { get; private set; } = Task.CompletedTask;
 
@@ -663,16 +670,40 @@ namespace SteelsFab.CadCam.CAD.Commands
             SnapToTrackedPoint();
             if (CurrentCanvas.NewDrawingObject == null)
             {
+                pressedAt = CanDrawByDragging ? MousePoint : null;
                 StartShape();
             }
             else
             {
+                pressedAt = null;
+                RoundRadius();
                 ContinueShape();
+            }
+        }
+
+        /// <summary>Drops the shape that was being dragged open and waits for a new one.</summary>
+        internal void GiveUpDrag()
+        {
+            if (pressedAt != null && CurrentCanvas.NewDrawingObject != null)
+            {
+                pressedAt = null;
+                DeleteGuideLine();
+                ResetForNextShape();
+                HandleMouseUp();
+            }
+        }
+
+        private void RoundRadius()
+        {
+            if (CurrentCanvas is CadCanvas canvas && canvas.NewDrawingObject is { } shape)
+            {
+                MousePoint = canvas.RoundRadius(shape, MousePoint);
             }
         }
 
         private void HandleMouseMove()
         {
+            RoundRadius();
             switch (CurrentCanvas.CurrentShape)
             {
                 case CommonEnums.EShape.Line:
@@ -769,6 +800,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             // MouseUp already resolved the pointer through CommonCanvas.GetMousePoint.
             // Re-acquiring here can use a stale render hover state and move the preview
             // to a temporary tracking point the cursor did not reach.
+            if (pressedAt is { } start && CurrentCanvas.NewDrawingObject != null &&
+                PointHelper.Distance(start, MousePoint) > CurrentCanvas.CoOrdinateSys.CurrentSnapHitWidth)
+            {
+                previewPending = false;
+                RoundRadius();
+                ContinueShape();
+            }
+            pressedAt = null;
             if (CurrentCanvas.NewDrawingObject != null)
             {
                 CurrentCanvas.NewDrawingObject.OnMouseUp(CurrentCanvas, MousePoint);
@@ -941,121 +980,23 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void HandleKeyBeforeDrawing(Key key)
         {
-            switch (CurrentCanvas.CurrentShape)
+            if (ucDrawingInputControlBase == null || CurrentCanvas.CurrentShape is not (CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.Spline or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
+                CommonEnums.EShape.PolyLine or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3))
             {
-                case CommonEnums.EShape.Point:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Oval:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.RadiusSlot:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Spline:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Circle:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Rectangle:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Ellipse:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Polygon:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (key == Key.Enter && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
-                        {
-                            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        }
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Line:
-                case CommonEnums.EShape.Arc:
-                case CommonEnums.EShape.PolyLine:
-                case CommonEnums.EShape.Arc2:
-                case CommonEnums.EShape.Arc3:
-                    if (ucDrawingInputControlBase != null)
-                    {
-                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
-                        {
-                            HandleMouseDown();
-                        }
-                    }
-                    break;
-                case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
-                default:
-                    break;
+                return;
+            }
+
+            ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+            if (CurrentCanvas.CurrentShape == CommonEnums.EShape.Polygon && key == Key.Enter &&
+                CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
+            {
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+            }
+            if (ucDrawingInputControlBase.CanStartOnKeyDown())
+            {
+                HandleMouseDown();
             }
         }
 

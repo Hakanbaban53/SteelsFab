@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             InitializeComponent();
             AttachDrawingSurface(host, cadDxBusyIndicator);
-            CanvasD2D.TouchPlacesOnRelease = () => CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand;
+            CanvasD2D.TouchPlacesOnRelease = () => CurrentCanvas?.CurrentCommand is DrawCommand or MoveCommand { CommitsOnRelease: false };
             CanvasD2D.CoveredTop = () => DrawingInputControl is { IsVisible: true } ? drawingInputHost.Bounds.Bottom : 0;
             AttachCursorOverlay(cursorImage, cursorToolTip);
             Loaded -= CadCanvasControl_Loaded;
@@ -521,6 +521,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
         /// <summary>Gives the selection its handles and a size label, not only a colour.</summary>
         private void DrawSelection(CanvasRenderTarget target)
         {
+            // A finger hides the values above the drawing, so the size also stands beside the shape that is being pulled.
+            if (CanvasD2D.IsTouchInput && CurrentCanvas.CurrentCommand is DrawCommand or EditDrawingNodesCommand &&
+                CurrentCanvas.NewDrawingObject is { ObjectType: not CommonEnums.EShape.JoinTool } pulled)
+            {
+                _ = DrawSize(target, [pulled], pulled.GetBoundingRectWOThreshold(), above: true);
+            }
+
             if (CurrentCanvas.CurrentCommand is not (SelectCommand or NoneCommand) ||
                 CurrentCanvas.DataModel.SelectedCount is 0 or >= 100)
             {
@@ -539,29 +546,52 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Point[] radiusHandles = CurrentCanvas is CadCanvas cad
                 ? [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))]
                 : [];
-            // The view works in contour coordinates, where Y points down.
-            Point first = new Point(bounds.Left, -bounds.Top).Transform(view);
-            Point second = new Point(bounds.Right, -bounds.Bottom).Transform(view);
-            FormattedText text = new(SelectionSizeText(selected, bounds, CurrentCanvas.CurrentUICulture), CurrentCanvas.CurrentUICulture,
-                FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
-            Avalonia.Rect label = new(((first.X + second.X - text.Width) / 2) - 6, Math.Max(first.Y, second.Y) + 10, text.Width + 12, text.Height + 4);
+            Avalonia.Rect frame = DrawSize(target, selected, bounds);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            target.DrawAvaloniaLayer(label, context =>
+            Point[] corners = CurrentCanvas is CadCanvas group
+                ? [.. SelectionResize.Handles(group, out _).Select(corner => new Point(corner.X, -corner.Y).Transform(view))]
+                : [];
+            if (radiusHandles.Length > 0 || selected.Count > 1)
             {
-                context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
-                context.DrawText(text, new Point(label.X + 6, label.Y + 2));
-            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
-            if (radiusHandles.Length > 0)
-            {
-                Pen ring = new(colors.GetBrush(colors.SelectedObjectColor), 1.5);
+                IBrush accent = colors.GetBrush(colors.SelectedObjectColor);
+                Pen ring = new(accent, 1.5);
                 target.DrawAvaloniaLayer(new Avalonia.Rect(0, 0, CanvasD2D.Bounds.Width, CanvasD2D.Bounds.Height), context =>
                 {
                     foreach (Point handle in radiusHandles)
                     {
                         context.DrawEllipse(Brushes.White, ring, handle, 4.5, 4.5);
                     }
+
+                    if (selected.Count > 1)
+                    {
+                        context.DrawRectangle(null, new Pen(accent, 1), frame);
+                    }
+
+                    foreach (Point corner in corners)
+                    {
+                        context.DrawRectangle(Brushes.White, ring, new Avalonia.Rect(corner.X - 4.5, corner.Y - 4.5, 9, 9), 1.5, 1.5);
+                    }
                 }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
             }
+        }
+
+        /// <summary>The size under the shapes, or above them where a finger does not cover it; returns where they are on the screen.</summary>
+        private Avalonia.Rect DrawSize(CanvasRenderTarget target, List<IDrawObject> shapes, UnitRectangle bounds, bool above = false)
+        {
+            Avalonia.Matrix view = target.ViewTransform;
+            // The view works in contour coordinates, where Y points down.
+            Avalonia.Rect frame = new Avalonia.Rect(new Point(bounds.Left, -bounds.Top).Transform(view),
+                new Point(bounds.Right, -bounds.Bottom).Transform(view)).Normalize();
+            FormattedText text = new(SelectionSizeText(shapes, bounds, CurrentCanvas.CurrentUICulture), CurrentCanvas.CurrentUICulture,
+                FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
+            Avalonia.Rect label = new(frame.Center.X - (text.Width / 2) - 6, above ? Math.Max(4, frame.Top - text.Height - 14) : frame.Bottom + 10, text.Width + 12, text.Height + 4);
+            DisplayColors colors = target.DisplayBrush.DisplayColor;
+            target.DrawAvaloniaLayer(label, context =>
+            {
+                context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
+                context.DrawText(text, new Point(label.X + 6, label.Y + 2));
+            }, EdgeMode.Antialias, Avalonia.Matrix.Identity);
+            return frame;
         }
 
         /// <summary>Thin lines showing what the pointer lines up with, and the distances between shapes.</summary>

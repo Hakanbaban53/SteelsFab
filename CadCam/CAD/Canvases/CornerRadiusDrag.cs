@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return [];
             }
 
-            double reach = Reach(canvas);
+            double reach = canvas.HandleReach;
             if (Math.Min(bounds.Width, bounds.Height) < 5 * reach)
             {
                 return [];
@@ -58,16 +58,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 (new UnitPoint(right, top), -1, -1), (new UnitPoint(left, top), 1, -1)];
         }
 
-        /// <summary>How close the pointer has to be; wider for a finger.</summary>
-        private static double Reach(CadCanvas canvas)
-        {
-            return Math.Max(1.5 * canvas.CoOrdinateSys.GetHitWidth(), canvas.DirectXCanvas?.CanvasD2D.TouchReach ?? 0);
-        }
-
         public static CornerRadiusDrag? Start(CadCanvas canvas, UnitPoint pointer)
         {
             (UnitPoint At, int InwardX, int InwardY)[] handles = Handles(canvas, out IDrawObject? shape, out RectangleF bounds, out double radius);
-            double reach = Reach(canvas);
+            double reach = canvas.HandleReach;
             foreach ((UnitPoint at, int inwardX, int inwardY) in handles)
             {
                 if (PointHelper.Distance(at, pointer) <= reach)

@@ -139,11 +139,24 @@ namespace SteelsFab.CadCam.Shared.Rendering
             DrawMarker(geometry, color, CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);
         }
 
+        internal void DrawNode(SnapPointType type, float x, float y)
+        {
+            if (CanvasMarkerGeometry.GetSnapPoint(type) is { } geometry)
+            {
+                DrawMarker(geometry, Brushes.White, new Pen(DisplayBrush.SelectedObjectBrush, 1.5), x, y);
+            }
+        }
+
         internal void DrawMarker(AvaloniaGeometry geometry, Color color, bool fill, float x, float y)
         {
-            using DrawingContext.PushedState transform = Frame.PushTransform(Matrix.CreateTranslation(x, y));
             IBrush brush = DisplayBrush.DisplayColor.GetBrush(color);
-            Frame.DrawGeometry(fill ? brush : null, new Pen(brush), geometry);
+            DrawMarker(geometry, fill ? brush : null, new Pen(brush), x, y);
+        }
+
+        private void DrawMarker(AvaloniaGeometry geometry, IBrush? fill, Pen pen, float x, float y)
+        {
+            using DrawingContext.PushedState transform = Frame.PushTransform(Matrix.CreateTranslation(x, y));
+            Frame.DrawGeometry(fill, pen, geometry);
         }
 
         internal void DrawGrid()

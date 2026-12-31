@@ -156,9 +156,10 @@ namespace SteelsFab.Tests
                 command.Execute(pointer, CommandEnums.CommandSenderType.MouseMove);
                 command.Execute(pointer, CommandEnums.CommandSenderType.MouseUp);
 
-                LineTool preview = Assert.IsType<LineTool>(canvas.NewDrawingObject);
-                Assert.Equal(pointer.X, preview.LineParam.EndPoint.X, 6);
-                Assert.Equal(pointer.Y, preview.LineParam.EndPoint.Y, 6);
+                // Letting go after a drag places the line where the pointer is, not on the tracked point.
+                LineTool drawn = Assert.IsType<LineTool>(Assert.Single(canvas.DataModel.ActiveDrawingObjects));
+                Assert.Equal(pointer.X, drawn.LineParam.EndPoint.X, 6);
+                Assert.Equal(pointer.Y, drawn.LineParam.EndPoint.Y, 6);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);
         }

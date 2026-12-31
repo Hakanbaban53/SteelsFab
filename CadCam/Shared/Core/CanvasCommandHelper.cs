@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Nesting;
@@ -1201,7 +1202,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 foreach (IDrawObject selectedObject in Canvas.DataModel.SelectedObjects)
                 {
-                    int editPoint = selectedObject.GetEditPoint(Canvas, unitPoint);
+                    int editPoint = Canvas is not CadCanvas cadCanvas ? selectedObject.GetEditPoint(Canvas, unitPoint)
+                        : cadCanvas.NodeUnder(selectedObject, unitPoint) is { } node ? selectedObject.GetEditPoint(Canvas, node) : -1;
                     if (editPoint < 0)
                     {
                         Canvas.DataModel.ObjectToEdit = null;

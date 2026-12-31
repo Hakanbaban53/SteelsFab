@@ -340,16 +340,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 list.Add(snapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.QuadrantSnapPoint, list);
-            list = [];
-            i = 0;
-            for (int num = 45; i < 359; i += num)
-            {
-                double angle = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle, CircleParam.Radius, roundToWhole: false);
-                ISnapPoint otherSnapPoint = new VertexSnapPoint(this, unitPoint);
-                list.Add(otherSnapPoint);
-            }
-            ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.CenterSnapPointEnable)
             {

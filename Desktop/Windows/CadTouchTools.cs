@@ -104,7 +104,10 @@ namespace SteelsFab.Desktop.Windows
                 MoveCommand { IsOnlyReadied: true } => (string.Empty, false),
                 _ => (null, false)
             };
-            tools.ShowCommands(drawingStatusBar!.RepeatLabel, drawingStatusBar.CanCancel,
+            // Letting go ends a drag, so there is nothing to tell or cancel and the card would only cover the drawing.
+            bool dragging = canvas.CurrentCommand is MoveCommand { CommitsOnRelease: true } ||
+                (canvas.CurrentCommand is EditDrawingNodesCommand && canvas.DirectXCanvas?.CanvasD2D.IsDraggingByTouch == true);
+            tools.ShowCommands(drawingStatusBar!.RepeatLabel, drawingStatusBar.CanCancel && !dragging,
                 hint ?? drawingStatusBar.OperationStatus?.Split(" | ")[0], canFinish);
         }
 
