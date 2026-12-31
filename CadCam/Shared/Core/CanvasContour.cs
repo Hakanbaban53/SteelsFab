@@ -356,8 +356,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 return null;
             }
 
-            List<IDrawObject> shapes = ShapeHelper.ConvertShapesToLinesAndCurvesToDraw(objects.CloneWithSameId());
-            ShapeHelper.ConnectShapes(ref shapes);
             if (objects.Count == 1 && objects[0] is CircleTool circle)
             {
                 return useFullPrecision
@@ -366,6 +364,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     : DescribeCircle(circle.CircleParam);
             }
 
+            List<IDrawObject> shapes = ShapeHelper.ConvertShapesToLinesAndCurvesToDraw(objects.CloneWithSameId());
+            ShapeHelper.ConnectShapes(ref shapes);
             if (shapes.Count == 0)
             {
                 return null;

@@ -31,7 +31,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
     /// <summary>Reads a drawing as plates with their holes, for the list beside the drawing.</summary>
     internal sealed class DrawingParts
     {
-        private sealed record Contour(CloseShapeTool Outline, IReadOnlyList<IDrawObject> Shapes);
+        /// <summary>Shapes that close; a circle, as most holes are, says all about itself and has no outline.</summary>
+        private sealed record Contour(CloseShapeTool? Outline, IReadOnlyList<IDrawObject> Shapes);
 
         private sealed record Part(Contour Contour, Region Region, SelectionFrame Frame, DrawingPartKind Kind, double Width, double Height,
             bool IsRectangle, List<Part> Holes)
@@ -157,7 +158,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
                 if (shape.IsCloseShape)
                 {
-                    closed.Add(new Contour(CloseShapeTool.CreateCloseShapeFromDrawObject(shape.Clone()), [shape]));
+                    closed.Add(new Contour(shape.ShapeParam is CircleParameter ? null : CloseShapeTool.CreateCloseShapeFromDrawObject(shape.Clone()), [shape]));
                 }
                 else
                 {
@@ -285,7 +286,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             // From large to small, so the last contour found around another one is the one directly around it.
             (Contour Contour, Region Region, double Area)[] sorted = [.. contours
-                .Select(contour => (Contour: contour, Region: contour.Outline.GetContourRegion(CommonConstants.MeetTolerance)))
+                .Select(contour => (Contour: contour, Region: RegionOf(contour)))
                 .Select(entry => (entry.Contour, entry.Region, entry.Region.Area)).OrderByDescending(entry => entry.Area)];
             IPreparedGeometry?[] prepared = new IPreparedGeometry?[sorted.Length];
             List<int>[] inside = [.. sorted.Select(_ => new List<int>())];
@@ -313,10 +314,22 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
+        private static Region RegionOf(Contour contour)
+        {
+            if (contour.Outline is { } outline)
+            {
+                return outline.GetContourRegion(CommonConstants.MeetTolerance);
+            }
+
+            CircleParameter circle = (CircleParameter)contour.Shapes[0].ShapeParam;
+            return ShapeClippingHelper.CircleRegion(CanvasContour.ToContourPoint(circle.CenterPoint), circle.Radius);
+        }
+
         private static Part Describe(Contour contour, Region region, List<Part> holes, bool hole)
         {
-            if (contour.Shapes is [{ ShapeParam: CircleParameter circle }])
+            if (contour.Outline is not { } outline)
             {
+                CircleParameter circle = (CircleParameter)contour.Shapes[0].ShapeParam;
                 double diameter = circle.Radius * 2;
                 return new Part(contour, region, new SelectionFrame(circle.CenterPoint, diameter, diameter, 0), DrawingPartKind.Hole, diameter, diameter, false, holes);
             }
@@ -328,7 +341,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             // A plate that leans is as large as it is upright, so that it is listed with its equals.
-            SelectionFrame frame = SelectionFrame.Of([contour.Outline], _ => null);
+            SelectionFrame frame = SelectionFrame.Of([outline], _ => null);
             double width = frame.Angle == 0 ? Math.Abs(bounds.Width) : frame.Width;
             double height = frame.Angle == 0 ? Math.Abs(bounds.Height) : frame.Height;
             bool rectangle = contour.Shapes is [{ ShapeParam: RectangleParameter }] || (contour.Shapes.Count == 4 &&

@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private string? OutlineName(IReadOnlyList<IDrawObject> selected)
         {
             return parts.Groups.FirstOrDefault(group => group.Count == 1 && group.Shapes.Count == selected.Count &&
-                selected.All(group.Shapes.Contains)) is { } outline ? KindName(outline) : null;
+                group.Shapes.All(marked.Contains)) is { } outline ? KindName(outline) : null;
         }
 
         private string KindName(DrawingPartGroup group)

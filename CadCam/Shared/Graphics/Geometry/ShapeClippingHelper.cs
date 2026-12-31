@@ -109,7 +109,21 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         internal static Region CircleRegion(Avalonia.Point center, double radius)
         {
-            return RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
+            if (radius <= 0)
+            {
+                return RegionFactory.CreatePolygon();
+            }
+
+            const int corners = 128;
+            Coordinate[] ring = new Coordinate[corners + 1];
+            for (int i = 0; i < corners; i++)
+            {
+                (double sin, double cos) = Math.SinCos(-2 * Math.PI * i / corners);
+                ring[i] = new Coordinate(center.X + (radius * cos), center.Y + (radius * sin));
+            }
+
+            ring[corners] = ring[0].Copy();
+            return RegionFactory.CreatePolygon(ring);
         }
 
         internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
