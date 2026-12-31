@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -273,6 +274,25 @@ namespace SteelsFab.Tests
                     return [.. Rows(window).Where(row => row.DataContext is DrawingPartGroup { Kind: DrawingPartKind.Plate })];
                 }
             }).ConfigureAwait(true);
+        }
+
+        /// <summary>The list gets shorter when something is selected, and must still show the row that was selected.</summary>
+        [Fact]
+        public Task SelectingAShapeBringsItsRowIntoView()
+        {
+            IDrawObject[] plates = [.. Enumerable.Range(0, 9).Select(index => Rectangle(0, index * 100, 100 - (index * 10), 5))];
+            return OnDrawing(plates, (canvas, window) =>
+            {
+                canvas.DataModel.AddObjectToSelectedList(plates[^1]);
+                canvas.DoInvalidate();
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+
+                Button row = Assert.Single(Rows(window), row => row.Classes.Contains("chosen"));
+                ScrollViewer view = row.FindAncestorOfType<ScrollViewer>()!;
+                double top = row.TranslatePoint(default, view)!.Value.Y;
+                Assert.InRange(top, 0, view.Bounds.Height - row.Bounds.Height + 0.5);
+            });
         }
 
         [Fact]

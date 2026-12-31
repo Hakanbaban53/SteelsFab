@@ -205,9 +205,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             CadToolSettings? tool = Tool.Child as CadToolSettings;
             idle = selected.Count == 0 && tool == null;
             Values.IsVisible = !idle && tool == null;
-            MarkRows(selected);
             hint.IsVisible = false;
             PlaceParts();
+            MarkRows(selected);
             // The canvas reports every pointer move, so the drawing is read a little later and only when it changed.
             if (idle || !phone)
             {
@@ -419,6 +419,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             int first = marked.Count == 0 ? -1 : parts.Groups.ToList().FindIndex(group => group.Shapes.Any(marked.Contains));
             if (first >= 0)
             {
+                // A selection leaves the list less room, which decides how far it has to scroll.
+                listScroll.UpdateLayout();
                 rows.ScrollIntoView(first);
             }
         }
