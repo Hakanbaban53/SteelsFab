@@ -71,6 +71,30 @@ namespace SteelsFab.Tests
             Assert.Equal(["0 2 Plate 100 × 50", "1 2 Hole Ø10", "0 1 Plate 100 × 50", "1 1 Hole Ø12"], Describe(parts));
         }
 
+        /// <summary>However a plate lies on the drawing, it is the same plate to cut.</summary>
+        [Theory]
+        [InlineData(30)]
+        [InlineData(45)]
+        [InlineData(-72.5)]
+        [InlineData(90)]
+        public void ATurnedPlateCountsWithItsEquals(double angle)
+        {
+            IDrawObject[] turned = [Rectangle(200, 0, 100, 50), Circle(220, 25, 10)];
+            IDrawObject[] lines = [Line(400, 0, 500, 0), Line(500, 0, 500, 50), Line(500, 50, 400, 50), Line(400, 50, 400, 0), Circle(420, 25, 10)];
+            foreach (IDrawObject shape in turned)
+            {
+                shape.RotateShape(angle, new UnitPoint(250, 25));
+            }
+            foreach (IDrawObject shape in lines)
+            {
+                shape.RotateShape(angle, new UnitPoint(450, 25));
+            }
+
+            DrawingParts parts = DrawingParts.Read([Rectangle(0, 0, 100, 50), Circle(20, 25, 10), .. turned, .. lines]);
+
+            Assert.Equal(["0 3 Plate 100 × 50", "1 3 Hole Ø10"], Describe(parts));
+        }
+
         [Fact]
         public void LinesThatMeetAreAContourAndLooseOnesAreOpen()
         {
