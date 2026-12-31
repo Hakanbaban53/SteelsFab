@@ -4,7 +4,6 @@ using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using SteelsFab.CadCam;
@@ -334,24 +333,16 @@ namespace SteelsFab.Desktop.Windows
         private void AddTouchCommand(CommandToolButton command, string label, string icon)
         {
             CommandToolButton shortcut = AddTouchButton(label, icon);
-            _ = shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
-            _ = shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
-            {
-                Source = command,
-                Mode = BindingMode.OneWay
-            });
+            shortcut[!IsEnabledProperty] = command[!IsEnabledProperty];
+            shortcut[!ToggleButton.IsCheckedProperty] = command[!ToggleButton.IsCheckedProperty];
             shortcut.Click += (_, _) => command.InvokeClick();
         }
 
         private void AddTouchMenu(CommandToolButton menu, string label, string icon)
         {
             CommandToolButton shortcut = AddTouchButton(label, icon);
-            _ = shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
-            _ = shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
-            {
-                Source = menu,
-                Mode = BindingMode.OneWay
-            });
+            shortcut[!IsEnabledProperty] = menu[!IsEnabledProperty];
+            shortcut[!ToggleButton.IsCheckedProperty] = menu[!CommandToolButton.IsActiveProperty];
             shortcut.Click += (_, _) =>
             {
                 bool open = !menu.Flyout!.IsOpen;

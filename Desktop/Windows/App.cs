@@ -7,8 +7,6 @@ using SteelsFab.CadCam.Shared.Controls;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -172,7 +170,6 @@ namespace SteelsFab.Desktop.Windows
                 };
                 InitializeWorkspaceRuntime();
                 StandardPartGallery.InstallAsset(new Uri("avares://SteelsFab/Assets/logo-128.png"), ApplicationPaths.ReportLogo);
-                AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
                 activity.MainViewFactory = () =>
                 {
                     MainWorkspace workspace = new();
@@ -215,7 +212,6 @@ namespace SteelsFab.Desktop.Windows
                 splash.Show();
                 // Let the splash paint before the main window blocks the UI thread.
                 await Dispatcher.UIThread.InvokeAsync(static () => { }, DispatcherPriority.Background);
-                AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
                 instanceMutex = new Mutex(initiallyOwned: false, Path.GetFileName(ApplicationPaths.InstanceDirectory));
 
                 string? path = startup.VerifyStartup ? Path.GetFullPath(startup.DrawingPath!) : startup.DrawingPath;
@@ -279,7 +275,6 @@ namespace SteelsFab.Desktop.Windows
         {
             fileActivation?.Dispose();
             fileActivation = null;
-            AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
             AppTheme.Shutdown();
             if (instanceMutex != null)
             {
@@ -304,27 +299,6 @@ namespace SteelsFab.Desktop.Windows
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
             CultureInfo.CurrentUICulture = CommonFunction.GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
             WindowsInputLanguage.Apply(CultureInfo.CurrentUICulture);
-        }
-
-        private static Assembly ResolveEmbeddedAssembly(object? sender, ResolveEventArgs args)
-        {
-            string dllName = new AssemblyName(args.Name).Name + ".dll";
-            Assembly assembly = typeof(CommonResources.MessageContainer).Assembly;
-            string? resource = assembly.GetManifestResourceNames().FirstOrDefault(name => name.EndsWith(dllName, StringComparison.Ordinal));
-            if (string.IsNullOrEmpty(resource))
-            {
-                return null!;
-            }
-
-            using Stream? stream = assembly.GetManifestResourceStream(resource);
-            if (stream == null)
-            {
-                return null!;
-            }
-
-            byte[] bytes = new byte[checked((int)stream.Length)];
-            stream.ReadExactly(bytes);
-            return Assembly.Load(bytes);
         }
 
         public void Dispose()

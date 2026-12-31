@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SteelsFab.Pipe.Editors
 {
@@ -16,9 +17,8 @@ namespace SteelsFab.Pipe.Editors
         public List<VesselRadialPipes> Branches { get; set; } = [];
     }
 
-    internal static class PipeDraftFile
+    internal static partial class PipeDraftFile
     {
-        private static readonly JsonSerializerOptions Options = new() { WriteIndented = true, IncludeFields = true };
 
         internal static void Save(string path, PipeDraft draft)
         {
@@ -33,7 +33,7 @@ namespace SteelsFab.Pipe.Editors
             string temporary = fullPath + ".tmp-" + Guid.NewGuid().ToString("N");
             try
             {
-                File.WriteAllText(temporary, JsonSerializer.Serialize(draft, Options));
+                File.WriteAllText(temporary, JsonSerializer.Serialize(draft, PipeDraftJsonContext.Default.PipeDraft));
                 if (File.Exists(fullPath))
                 {
                     File.Replace(temporary, fullPath, null);
@@ -59,7 +59,7 @@ namespace SteelsFab.Pipe.Editors
             PipeDraft draft;
             try
             {
-                draft = JsonSerializer.Deserialize<PipeDraft>(File.ReadAllText(path), Options)
+                draft = JsonSerializer.Deserialize(File.ReadAllText(path), PipeDraftJsonContext.Default.PipeDraft)
                     ?? throw new InvalidDataException("The pipe draft is empty.");
             }
             catch (JsonException error)
@@ -90,5 +90,9 @@ namespace SteelsFab.Pipe.Editors
                 return !double.IsNaN(value) && !double.IsInfinity(value);
             }
         }
+        [JsonSourceGenerationOptions(WriteIndented = true, IncludeFields = true)]
+        [JsonSerializable(typeof(PipeDraft))]
+        private sealed partial class PipeDraftJsonContext : JsonSerializerContext;
+
     }
 }

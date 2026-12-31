@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 
 namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 {
@@ -27,11 +26,8 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 
         public void NotifyAll()
         {
-            foreach (string item in from _ in GetType().GetProperties()
-                                    select _.Name)
-            {
-                Notify(item);
-            }
+            // The INotifyPropertyChanged contract defines an empty name as all properties.
+            Notify(string.Empty);
         }
     }
 }

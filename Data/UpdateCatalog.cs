@@ -12,14 +12,8 @@ using System.Threading.Tasks;
 namespace SteelsFab.Data
 {
     /// <summary>Signed release metadata produced by the desktop release workflow.</summary>
-    public sealed class UpdateCatalog
+    public sealed partial class UpdateCatalog
     {
-        private static readonly JsonSerializerOptions JsonOptions = new()
-        {
-            PropertyNameCaseInsensitive = false,
-            UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip
-        };
-
         private readonly Dictionary<string, UpdateArtifact> artifacts;
         private readonly string publicKeyPem;
 
@@ -49,7 +43,7 @@ namespace SteelsFab.Data
         /// <summary>Reads and verifies the catalog and each signed update manifest.</summary>
         public static UpdateCatalog Parse(ReadOnlySpan<byte> bytes, string publicKeyPem)
         {
-            CatalogDocument catalog = JsonSerializer.Deserialize<CatalogDocument>(bytes, JsonOptions)
+            CatalogDocument catalog = JsonSerializer.Deserialize(bytes, UpdateCatalogJsonContext.Default.CatalogDocument)
                 ?? throw new InvalidDataException("The update catalog is empty.");
             if (catalog.SchemaVersion != 1 || string.IsNullOrWhiteSpace(catalog.Version)
                 || catalog.Entries is null)
@@ -73,7 +67,7 @@ namespace SteelsFab.Data
 
                 byte[] manifestBytes = DecodeBase64(entry.Manifest);
                 VerifySignature(SHA256.HashData(manifestBytes), entry.Signature, publicKeyPem);
-                ManifestDocument manifest = JsonSerializer.Deserialize<ManifestDocument>(manifestBytes, JsonOptions)
+                ManifestDocument manifest = JsonSerializer.Deserialize(manifestBytes, UpdateCatalogJsonContext.Default.ManifestDocument)
                     ?? throw new InvalidDataException("The update manifest is empty.");
                 ValidateManifest(catalog.Version, target, manifest);
                 artifacts.Add(target, new UpdateArtifact(
@@ -201,6 +195,10 @@ namespace SteelsFab.Data
             [JsonPropertyName("signature")] public string Signature { get; set; } = string.Empty;
             [JsonPropertyName("signatureAlgorithm")] public string SignatureAlgorithm { get; set; } = string.Empty;
         }
+        [JsonSerializable(typeof(CatalogDocument))]
+        [JsonSerializable(typeof(ManifestDocument))]
+        private sealed partial class UpdateCatalogJsonContext : JsonSerializerContext;
+
     }
 
     /// <summary>Identifies a package and the integrity information recorded in its signed manifest.</summary>

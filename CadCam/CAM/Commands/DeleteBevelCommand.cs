@@ -23,7 +23,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private int removalType = -1;
 
-        private string selectedPartId = string.Empty;
 
         private Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>? closeShapeBevelShapeIndexMapping;
 
@@ -129,7 +128,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn);
                 return;
             }
-            selectedPartId = camShape.UniqueID;
             DeleteBevelInput form = new(removalType);
             await camCanvas.EditBevelRemoval(form).ConfigureAwait(true);
             if (form.Result == CommonEnums.ApplyOperationMode.Cancel)
@@ -1169,27 +1167,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 CloseShapeTool key = item.Key;
                 List<string> ids = [.. item.Value.Select(drawObject => drawObject.Id)];
-                dynamic val;
                 if (key.IsOuterShape)
                 {
-                    val = new Dictionary<int, IDrawObject>();
-                    val = IndexSelectedEdges(key, ids);
+                    Dictionary<int, IDrawObject> selected = IndexSelectedEdges(key, ids);
+                    _ = CloseShapeBevelShapeIndexMapping.TryAdd(key, selected);
                 }
                 else
                 {
-                    val = new Dictionary<IDrawObject, UnitPoint>();
-                    val = MapEdgeMidpoints(key, ids);
-                }
-                if (key.IsOuterShape)
-                {
-                    if (!CloseShapeBevelShapeIndexMapping.ContainsKey(key))
-                    {
-                        CloseShapeBevelShapeIndexMapping.Add(key, val);
-                    }
-                }
-                else if (!InnerCloseShapeBevelShapeIndexMapping.ContainsKey(key))
-                {
-                    InnerCloseShapeBevelShapeIndexMapping.Add(key, val);
+                    Dictionary<IDrawObject, UnitPoint> selected = MapEdgeMidpoints(key, ids);
+                    _ = InnerCloseShapeBevelShapeIndexMapping.TryAdd(key, selected);
                 }
             }
         }

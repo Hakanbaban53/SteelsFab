@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Data;
 using SteelsFab.Data.Model;
 
@@ -33,6 +34,7 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Finds the alternative lead settings for the thickness or creates a detached row with default values.</summary>
+        [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The fixed material catalog schema contains only String/Int64/Double/Boolean columns. These internal filters compare numeric columns and literals (including IN), without Convert or custom types. Native feature-probe catalog-filters and AotContractTests exercise the schema and filters; ExportBehaviourTests verifies unchanged machine bytes.")]
         public MaterialDataSet.MaterialAlternativeLeadSettingsRow GetMaterialLeadSettingRow(int materialThicknessId)
         {
             otherMaterialThicknessId = materialThicknessId;

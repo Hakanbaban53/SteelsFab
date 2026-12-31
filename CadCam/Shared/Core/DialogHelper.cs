@@ -1,13 +1,15 @@
 using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System.Threading.Tasks;
+using System.Diagnostics.CodeAnalysis;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class DialogHelper
     {
-        public static T? GetDialogInput<T>(T input, string? title = null) where T : class
+        public static T? GetDialogInput<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(T input, string? title = null) where T : class
         {
+            EditorMetadata.Register<T>();
             FrmInputDialog frmInputDialog = new()
             {
                 SelectedObject = input
@@ -21,9 +23,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return dialog.IsOkClicked ? (T)dialog.SelectedObject : null;
         }
 
-        public static T? GetDialogInputV2<T>(T input, bool showDescription = true, string? title = null,
+        public static T? GetDialogInputV2<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(T input, bool showDescription = true, string? title = null,
             Avalonia.Controls.Window? owner = null) where T : class
         {
+            EditorMetadata.Register<T>();
             DrawingInputWindow frmInputDialogV = new(input, showDescription, input is NewSheetInputParam);
             ApplyDialogResources(frmInputDialogV, "frminputdialogv2");
             if (!string.IsNullOrEmpty(title))

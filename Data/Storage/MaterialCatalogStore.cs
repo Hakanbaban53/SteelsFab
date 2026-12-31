@@ -4,13 +4,14 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using SteelsFab.Data.Catalog;
 using SteelsFab.Data.Model;
 
 namespace SteelsFab.Data.Storage
 {
     /// <summary>Combines a shipped catalog with the user's explicit changes.</summary>
-    public sealed class MaterialCatalogStore
+    public sealed partial class MaterialCatalogStore
     {
         private const long FirstUserId = 1_000_000;
         private const int DocumentVersion = 1;
@@ -178,7 +179,7 @@ namespace SteelsFab.Data.Storage
                         object value = values[column.Ordinal];
                         if (column != key && (original == null || !Equals(value, original[column.ColumnName])))
                         {
-                            fields[column.ColumnName] = JsonSerializer.SerializeToElement(value == DBNull.Value ? null : value);
+                            fields[column.ColumnName] = WriteCell(value);
                         }
                     }
                     if (fields.Count == 0 && original != null)
@@ -193,7 +194,7 @@ namespace SteelsFab.Data.Storage
                     saved.Add((source, values));
                 }
 
-                AtomicUserFile.Replace(userPath, output => JsonSerializer.Serialize(output, document));
+                AtomicUserFile.Replace(userPath, output => JsonSerializer.Serialize(output, document, MaterialCatalogStoreJsonContext.Default.ChangeDocument));
                 foreach ((DataRow row, object[]? values) in saved)
                 {
                     if (values != null)
@@ -301,11 +302,26 @@ namespace SteelsFab.Data.Storage
             JsonElement document = UserSettingsSchema.ReadCurrentDocument(input, DocumentVersion);
             UserSettingsSchema.RequireObject(document, nameof(ChangeDocument.Tables));
             UserSettingsSchema.RequireObject(document, nameof(ChangeDocument.LastIds));
-            ChangeDocument changes = document.Deserialize<ChangeDocument>()
+            ChangeDocument changes = document.Deserialize(MaterialCatalogStoreJsonContext.Default.ChangeDocument)
                 ?? throw new InvalidDataException("The material changes file must contain an object.");
             return changes.Tables.Values.Any(table => table == null || table.Values.Any(row => row?.Fields == null))
                 ? throw new InvalidDataException("The material changes file contains an invalid table or record.")
                 : changes;
+        }
+
+        // The catalog schema contains only these four primitive column types.
+        // Selecting their generated contracts avoids runtime type discovery.
+        private static JsonElement WriteCell(object value)
+        {
+            return value switch
+            {
+                DBNull => JsonSerializer.SerializeToElement(null, MaterialCatalogStoreJsonContext.Default.String),
+                string text => JsonSerializer.SerializeToElement(text, MaterialCatalogStoreJsonContext.Default.String),
+                long number => JsonSerializer.SerializeToElement(number, MaterialCatalogStoreJsonContext.Default.Int64),
+                double number => JsonSerializer.SerializeToElement(number, MaterialCatalogStoreJsonContext.Default.Double),
+                bool flag => JsonSerializer.SerializeToElement(flag, MaterialCatalogStoreJsonContext.Default.Boolean),
+                _ => throw new InvalidDataException($"Unsupported material cell type: {value.GetType()}.")
+            };
         }
 
         private static object ReadCell(JsonElement cell, Type type)
@@ -318,7 +334,7 @@ namespace SteelsFab.Data.Storage
                 ? cell.GetDouble()
                 : type == typeof(bool)
                 ? cell.GetBoolean()
-                : cell.Deserialize(type) ?? DBNull.Value;
+                : type == typeof(string) ? cell.GetString()! : throw new InvalidDataException($"Unsupported material column type: {type}.");
         }
 
         private sealed class ChangeDocument
@@ -334,5 +350,12 @@ namespace SteelsFab.Data.Storage
             public bool New { get; set; }
             public Dictionary<string, JsonElement> Fields { get; set; } = [];
         }
+        [JsonSerializable(typeof(ChangeDocument))]
+        [JsonSerializable(typeof(string))]
+        [JsonSerializable(typeof(long))]
+        [JsonSerializable(typeof(double))]
+        [JsonSerializable(typeof(bool))]
+        private sealed partial class MaterialCatalogStoreJsonContext : JsonSerializerContext;
+
     }
 }

@@ -1,0 +1,8 @@
+<linker>
+  <!-- MigraDoc 6.2.4 builds its ValueDescriptor table by reflecting each DOM
+       class's nested Values type. Those properties and parameterless constructors
+       are part of its runtime contract (e.g. Borders.Values.Left).
+       Keep the unchanged library's DOM metadata, not a second managed runtime.
+       PdfHelper's sheet, job/cut-list and bevel reports exercise this contract. -->
+  <assembly fullname="MigraDoc.DocumentObjectModel" preserve="all" />
+</linker>

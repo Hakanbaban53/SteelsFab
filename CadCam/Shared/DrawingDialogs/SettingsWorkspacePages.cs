@@ -346,7 +346,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             };
             if (fitWidth)
             {
-                _ = page.Bind(WidthProperty, new Avalonia.Data.Binding("Viewport.Width") { Source = scroll });
+                page.Width = scroll.Viewport.Width;
+                scroll.PropertyChanged += (_, change) =>
+                {
+                    if (change.Property == ScrollViewer.ViewportProperty)
+                    {
+                        page.Width = scroll.Viewport.Width;
+                    }
+                };
             }
 
             view.Content = scroll;

@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -64,11 +65,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
 
-            TypeConverter converter = TypeDescriptor.GetConverter(selectedObject);
-            Attribute[] filter = [BrowsableAttribute.Yes];
-            PropertyDescriptorCollection properties = (converter.GetPropertiesSupported() ? converter.GetProperties(null, selectedObject, filter) : null)
-                ?? TypeDescriptor.GetProperties(selectedObject, filter);
-            IEnumerable<PropertyDescriptor> ordered = properties.Cast<PropertyDescriptor>();
+            EditorMetadata.EnsureRegistered();
+            TypeConverter converter = TypeDescriptor.GetConverterFromRegisteredType(selectedObject);
+            IEnumerable<PropertyDescriptor> ordered = TypeDescriptor.GetPropertiesFromRegisteredType(selectedObject)
+                .Cast<PropertyDescriptor>().Where(property => property.IsBrowsable);
+            if (converter is OrderedPropertyObjectConverter)
+            {
+                ordered = ordered.OrderBy(property => property.Attributes.OfType<PropertyOrderAttribute>()
+                    .FirstOrDefault()?.Order ?? int.MaxValue);
+            }
             if (order != PropertyOrder.Original)
             {
                 ordered = ordered.OrderBy(property => property.DisplayName, StringComparer.CurrentCultureIgnoreCase);
@@ -154,7 +159,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private Control CreateEditor(PropertyDescriptor property)
         {
             object? value = property.GetValue(selectedObject);
-            TypeConverter converter = property.Converter;
+            TypeConverter converter = property.ConverterFromRegisteredType;
             IEnumerable<object>? choices = !property.IsReadOnly && converter.GetStandardValuesExclusive()
                 ? converter.GetStandardValues()?.Cast<object>() : null;
 
@@ -234,8 +239,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             return value == null
                 ? property.PropertyType == typeof(string) ? string.Empty : LocalizedText.Get("Wpf.frminputdialog.None")
-                : property.Converter.CanConvertTo(typeof(string))
-                ? property.Converter.ConvertToString(null, CultureInfo.CurrentCulture, value)
+                : property.ConverterFromRegisteredType.CanConvertTo(typeof(string))
+                ? property.ConverterFromRegisteredType.ConvertToString(null, CultureInfo.CurrentCulture, value)
                 : value.ToString();
         }
 
