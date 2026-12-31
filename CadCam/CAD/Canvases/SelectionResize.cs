@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return [];
             }
 
-            frame = SelectionFrame.Of([.. canvas.DataModel.SelectedObjects], canvas.TurnedShape);
+            frame = canvas.FrameOf([.. canvas.DataModel.SelectedObjects]);
             return Math.Max(frame.Width, frame.Height) < 2 * canvas.HandleReach
                 ? []
                 : [frame.At(-1, -1), frame.At(1, -1), frame.At(1, 1), frame.At(-1, 1)];

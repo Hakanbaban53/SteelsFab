@@ -244,7 +244,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             RectangleF bounds = RectangleHelper.GetExactBounds(selected);
             name.Text = selected.Count == 1 ? ShapeName(selected[0])
                 : OutlineName(selected) ?? string.Format(culture, LocalizedText.GetRequired("CadPanel.ShapeCount", culture), selected.Count);
-            size.Text = CadCanvasControl.SelectionSizeText(selected, bounds, culture);
+            size.Text = CadCanvasControl.SelectionSizeText(selected, bounds, source.FrameOf(selected), culture);
         }
 
         /// <summary>What the list calls the one outline that the selected shapes make up together.</summary>

@@ -544,15 +544,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             Avalonia.Matrix view = ScreenView(target);
-            Point[] radiusHandles = CurrentCanvas is CadCanvas cad
-                ? [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))]
-                : [];
+            CadCanvas cad = (CadCanvas)CurrentCanvas;
+            Point[] radiusHandles = [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))];
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            Point[] corners = CurrentCanvas is CadCanvas group
-                ? [.. SelectionResize.Handles(group, out _).Select(corner => new Point(corner.X, -corner.Y).Transform(view))]
-                : [];
+            Point[] corners = [.. SelectionResize.Handles(cad, out _).Select(corner => new Point(corner.X, -corner.Y).Transform(view))];
             SelectionRotate? turning = (CurrentCanvas.CurrentCommand as SelectCommand)?.Turning;
-            (UnitPoint At, UnitPoint Edge, UnitPoint Pivot)? handle = turning?.Current ?? (CurrentCanvas is CadCanvas turned ? SelectionRotate.Handle(turned) : null);
+            (UnitPoint At, UnitPoint Edge, UnitPoint Pivot)? handle = turning?.Current ?? SelectionRotate.Handle(cad);
             Point[] turn = handle is { } rotate
                 ? [new Point(rotate.Edge.X, -rotate.Edge.Y).Transform(view), new Point(rotate.At.X, -rotate.At.Y).Transform(view)]
                 : [];
@@ -579,7 +576,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
                     if (selected.Count > 1)
                     {
-                        SelectionFrame frame = turning?.Frame ?? SelectionFrame.Of(selected, (CurrentCanvas as CadCanvas)?.TurnedShape);
+                        SelectionFrame frame = turning?.Frame ?? cad.FrameOf(selected);
                         UnitPoint[] ends = [frame.At(-1, -1), frame.At(1, -1), frame.At(1, 1), frame.At(-1, 1)];
                         context.DrawGeometry(null, new Pen(accent, 1), new PolylineGeometry(ends.Select(end => new Point(end.X, -end.Y).Transform(view)), isFilled: true));
                     }
@@ -601,7 +598,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 new Point(bounds.Right, -bounds.Bottom).Transform(view)).Normalize();
             string caption = CurrentCanvas.CurrentCommand is SelectCommand { TurnedBy: { } angle }
                 ? Math.Round(angle, 1).ToString(CurrentCanvas.CurrentUICulture) + "°"
-                : SelectionSizeText(shapes, bounds, CurrentCanvas.CurrentUICulture);
+                : SelectionSizeText(shapes, bounds, ((CadCanvas)CurrentCanvas).FrameOf(shapes), CurrentCanvas.CurrentUICulture);
             FormattedText text = new(caption, CurrentCanvas.CurrentUICulture,
                 FlowDirection.LeftToRight, Typeface.Default, 12, Brushes.White);
             Avalonia.Rect label = new(frame.Center.X - (text.Width / 2) - 6, above ? Math.Max(4, frame.Top - text.Height - 14) : frame.Bottom + 10, text.Width + 12, text.Height + 4);
@@ -661,15 +658,15 @@ namespace SteelsFab.CadCam.CAD.Canvases
         }
 
         /// <summary>A circle reads as a diameter, a line as a length, anything else as width by height.</summary>
-        internal static string SelectionSizeText(IReadOnlyList<IDrawObject> selected, UnitRectangle bounds, CultureInfo culture)
+        internal static string SelectionSizeText(IReadOnlyList<IDrawObject> selected, UnitRectangle bounds, SelectionFrame frame, CultureInfo culture)
         {
             string Format(double value)
             {
                 return Math.Round(value, 2).ToString(culture);
             }
 
-            return selected.Count > 1 && SelectionFrame.Of(selected) is { Angle: not 0 } frame
-                ? $"{Format(frame.Width)} × {Format(frame.Height)}"
+            return selected.Count > 1
+                ? $"{Format(frame.Size.Width)} × {Format(frame.Size.Height)}"
                 : selected.Count == 1 && selected[0].ShapeParam is CircleParameter circle
                 ? $"Ø {Format(circle.Radius * 2)}"
                 : selected.Count == 1 && selected[0].ShapeParam is LineParameter line

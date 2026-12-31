@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return null;
             }
 
-            SelectionFrame frame = SelectionFrame.Of(shapes, canvas.TurnedShape);
+            SelectionFrame frame = canvas.FrameOf(shapes);
             double margin = 12 * surface.CanvasRenderTarget.Density;
             int[] sides = [0, 2, 1, 3];
             int free = Array.FindIndex(sides, side =>
@@ -126,7 +126,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
             if (angle != 0)
             {
                 RotateCadCommand.Rotate(canvas, originals, angle, Pivot);
-                canvas.TurnedShape = (originals.MaxBy(shape => shape.GetBoundingRectWOThreshold() is var box ? (double)box.Width * box.Height : 0)!, frame.Angle + angle);
             }
         }
 

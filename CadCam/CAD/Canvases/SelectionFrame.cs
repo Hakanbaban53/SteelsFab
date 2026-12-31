@@ -24,18 +24,25 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return ((x * cos) + (y * sin), (y * cos) - (x * sin));
         }
 
+        /// <summary>Width and height as they read on the drawing: a frame on its side is as wide as it is tall there.</summary>
+        public (double Width, double Height) Size => Math.Abs(Math.IEEERemainder(Angle, 180)) is > 89.999 ? (Height, Width) : (Width, Height);
+
         /// <summary>
-        /// A single shape, or a plate with everything in it, gets a frame along its edges; shapes beside each other an upright one.
-        /// The side that was on top when the shape was turned by hand stays the top.
+        /// A single shape, or a plate with everything in it, gets a frame along its edges; shapes beside each other an upright one
+        /// until they are turned together. The side that was on top when a shape was turned stays the top.
         /// </summary>
-        public static SelectionFrame Of(IReadOnlyList<IDrawObject> shapes, (IDrawObject Shape, double Angle)? turned = null)
+        /// <param name="shapes">The shapes to frame.</param>
+        /// <param name="turned">How the frame of a shape stands since it was turned; null for a shape that never was.</param>
+        public static SelectionFrame Of(IReadOnlyList<IDrawObject> shapes, Func<IDrawObject, double?> turned)
         {
             RectangleF bounds = RectangleHelper.GetExactBounds(shapes);
             SelectionFrame upright = new(new UnitPoint(bounds.X + (bounds.Width / 2), bounds.Y + (bounds.Height / 2)), bounds.Width, bounds.Height, 0);
             IDrawObject outer = shapes.MaxBy(shape => shape.GetBoundingRectWOThreshold() is var box ? (double)box.Width * box.Height : 0)!;
             UnitPoint[] outline = Outline(outer);
-            double lean = Lean(outer, outline);
-            double angle = turned is { } last && last.Shape == outer ? lean + (90 * Math.Round((last.Angle - lean) / 90)) : lean;
+            double? stands = turned(outer);
+            bool together = shapes.Count > 1 && stands is { } common &&
+                shapes.All(shape => turned(shape) is { } own && Math.Abs(Math.IEEERemainder(own - common, 360)) < 1e-3);
+            double angle = together ? stands!.Value : Lean(outer, outline, stands ?? 0);
             if (Math.Abs(Math.IEEERemainder(angle, 90)) < 1e-3)
             {
                 angle = 90 * Math.Round(angle / 90);
@@ -44,7 +51,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
             SelectionFrame axes = upright with { Angle = angle };
             (double left, double right, double bottom, double top) = (double.MaxValue, double.MinValue, double.MaxValue, double.MinValue);
-            foreach (UnitPoint point in outline)
+            foreach (UnitPoint point in together ? shapes.SelectMany(Outline) : outline)
             {
                 (double across, double up) = axes.Between(upright.Center, point);
                 (left, right) = (Math.Min(left, across), Math.Max(right, across));
@@ -52,7 +59,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             double slack = 1e-3 * Math.Max(right - left, top - bottom);
-            foreach (UnitPoint point in shapes.Where(shape => shape != outer).SelectMany(Outline))
+            foreach (UnitPoint point in together ? [] : shapes.Where(shape => shape != outer).SelectMany(Outline))
             {
                 (double across, double up) = axes.Between(upright.Center, point);
                 if (across < left - slack || across > right + slack || up < bottom - slack || up > top + slack)
@@ -77,17 +84,17 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return [new(box.X, box.Y), new(box.X + box.Width, box.Y), new(box.X + box.Width, box.Y + box.Height), new(box.X, box.Y + box.Height)];
         }
 
-        /// <summary>How far a shape leans, from -45 to 45 degrees: the direction in which most of its straight edges run.</summary>
-        private static double Lean(IDrawObject shape, UnitPoint[] outline)
+        /// <summary>How a shape leans: the direction of most of its straight edges, or square to them, whichever is nearest to a known angle.</summary>
+        private static double Lean(IDrawObject shape, UnitPoint[] outline, double near)
         {
             switch (shape.ShapeParam)
             {
                 case EllipseParameter ellipse:
-                    return Math.IEEERemainder(ellipse.Angle, 90);
+                    return Nearest(ellipse.Angle);
                 case TextParameter text:
-                    return Math.IEEERemainder(text.Angle, 90);
+                    return Nearest(text.Angle);
                 case MTextParameter text:
-                    return Math.IEEERemainder(text.Angle, 90);
+                    return Nearest(text.Angle);
                 default:
                     break;
             }
@@ -104,15 +111,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             if (edges.Count == 0)
             {
-                return 0;
+                return near;
             }
 
             double longest = edges.Values.Max(edge => edge.Length);
             RectangleF box = shape.GetBoundingRectWOThreshold();
             // Curves are many short pieces in as many directions and say nothing about how the shape stands.
             return longest < 0.2 * Math.Max(box.Width, box.Height)
-                ? 0
-                : edges.Values.Where(edge => edge.Length >= longest * 0.999).MinBy(edge => Math.Abs(edge.Angle)).Angle;
+                ? near
+                : edges.Values.Where(edge => edge.Length >= longest * 0.999).Select(edge => Nearest(edge.Angle)).MinBy(angle => Math.Abs(angle - near));
+
+            double Nearest(double angle)
+            {
+                return near + Math.IEEERemainder(angle - near, 90);
+            }
         }
     }
 }

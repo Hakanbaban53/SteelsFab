@@ -1273,12 +1273,10 @@ namespace SteelsFab.CadCam.Shared.Core
         /// </summary>
         private void ForgetRemovedShapes(ICanvas canvas)
         {
-            if (canvas is not CadCanvas cad)
+            if (canvas is not CadCanvas)
             {
                 return;
             }
-
-            cad.TurnedShape = null;
 
             ClearMouseHoverList();
             if (SelectedCount == 0)
