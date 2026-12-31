@@ -12,6 +12,7 @@ using Avalonia.VisualTree;
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -196,6 +197,28 @@ namespace SteelsFab.Tests
             CadHoleRelations relation = Assert.IsType<CadHoleRelations>(CadHoleRelations.Read(
                 [Plate(0, 0, 100, 100), selected, Hole(40, 20)], [selected]));
             Assert.False(relation.TryEdit(CadRelation.Left, 35, out _));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void CutoutsOfLooseOrJoinedEdgesPreventCollisionsToo(bool joined)
+        {
+            IDrawObject selected = Hole(20, 20);
+            IDrawObject[] cutout = joined
+                ? [RoundedRectangle.Create(new RectangleF(40, 10, 20, 20), 5, Plate(0, 0, 1, 1))]
+                : [Edge(40, 10, 60, 10), Edge(60, 10, 60, 30), Edge(60, 30, 40, 30), Edge(40, 30, 40, 10)];
+            CadHoleRelations relation = Assert.IsType<CadHoleRelations>(CadHoleRelations.Read(
+                [RoundedRectangle.Create(new RectangleF(0, 0, 100, 100), 10, Plate(0, 0, 1, 1)), selected, .. cutout, Plate(200, 0, 50, 50)], [selected]));
+
+            Assert.Equal(20, relation.Values.Single(entry => entry.Relation == CadRelation.Left).Value, 4);
+            Assert.True(relation.TryEdit(CadRelation.Left, 34, out _));
+            Assert.False(relation.TryEdit(CadRelation.Left, 36, out _));
+
+            static LineTool Edge(double fromX, double fromY, double toX, double toY)
+            {
+                return LineTool.GetLine(new LineParameter(new UnitPoint(fromX, fromY), new UnitPoint(toX, toY)));
+            }
         }
 
         [Fact]
