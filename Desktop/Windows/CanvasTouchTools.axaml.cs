@@ -157,6 +157,15 @@ namespace SteelsFab.Desktop.Windows
             TaskText.TextWrapping = step == null ? TextWrapping.NoWrap : TextWrapping.Wrap;
             TaskDetail.Text = choosing ? selection?.Detail : picking ? LocalizedText.GetRequired("TouchSelect.Hint") : null;
             TaskDetail.IsVisible = TaskDetail.Text != null;
+            // Width stays before height in right-to-left languages; the hint is a sentence.
+            if (choosing)
+            {
+                TaskDetail.FlowDirection = FlowDirection.LeftToRight;
+            }
+            else
+            {
+                TaskDetail.ClearValue(FlowDirectionProperty);
+            }
         }
     }
 }
