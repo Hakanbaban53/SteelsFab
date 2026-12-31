@@ -4,14 +4,83 @@ import shutil
 import tarfile
 import tempfile
 import unittest
+import plistlib
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 from pathlib import Path
 
-from package_release import make_msi, make_nfpm_package, package, validate_target, validate_version
+from package_release import (make_msi, make_nfpm_package, make_deb, make_macos_pkg,
+                             package, validate_target, validate_version, write_linux_integration)
 from create_update_manifest import create_manifest
 
 
 class PackageReleaseTests(unittest.TestCase):
+    def test_linux_registers_only_nest_and_installs_document_and_app_icons(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_linux_integration(root)
+            desktop = (root / "usr/share/applications/steelsfab.desktop").read_text()
+            self.assertIn("MimeType=application/x-steelsfab-nest;", desktop)
+            self.assertIn("Icon=steelsfab", desktop)
+            self.assertIn("Exec=/opt/steelsfab/SteelsFab %f", desktop)
+            mime = ET.parse(root / "usr/share/mime/packages/steelsfab-nest.xml")
+            ns = {"m": "http://www.freedesktop.org/standards/shared-mime-info"}
+            self.assertEqual(mime.find(".//m:glob", ns).attrib["pattern"], "*.nest")
+            self.assertEqual(mime.find(".//m:glob", ns).attrib["case-sensitive"], "false")
+            for path in ("128x128/apps/steelsfab.png",
+                         "512x512/mimetypes/application-x-steelsfab-nest.png",
+                         "scalable/mimetypes/application-x-steelsfab-nest.svg"):
+                self.assertTrue((root / "usr/share/icons/hicolor" / path).is_file())
+
+    def test_deb_has_xdg_install_and_remove_hooks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            publish = root / "publish"
+            publish.mkdir()
+            def inspect(command, **_):
+                stage = Path(command[3])
+                for name in ("postinst", "postrm"):
+                    hook = stage / "DEBIAN" / name
+                    self.assertTrue(hook.stat().st_mode & 0o111)
+                    self.assertIn("update-mime-database", hook.read_text())
+                    self.assertNotIn("xdg-mime default", hook.read_text())
+                self.assertTrue((stage / "usr/share/mime/packages/steelsfab-nest.xml").exists())
+            with patch("package_release.subprocess.run", side_effect=inspect):
+                make_deb(publish, root, "1.2.3", "x64")
+
+    def test_macos_declares_nest_uti_and_document_icon(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            publish = root / "publish"
+            publish.mkdir()
+            def inspect(command, **_):
+                contents = Path(command[2]) / "Applications/SteelsFab.app/Contents"
+                info = plistlib.loads((contents / "Info.plist").read_bytes())
+                doc = info["CFBundleDocumentTypes"][0]
+                self.assertEqual(doc["LSItemContentTypes"], ["com.steelsfab.nest"])
+                self.assertEqual(doc["CFBundleTypeRole"], "Editor")
+                self.assertTrue((contents / "Resources" / doc["CFBundleTypeIconFile"]).exists())
+                uti = info["UTExportedTypeDeclarations"][0]
+                self.assertEqual(uti["UTTypeTagSpecification"]["public.filename-extension"], ["nest"])
+            with patch("package_release.subprocess.run", side_effect=inspect):
+                make_macos_pkg(publish, root, "1.2.3", "arm64")
+
+    def test_msi_registers_open_with_quoted_path_without_overwriting_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def inspect(command, **_):
+                source = next(Path(p) for p in command if str(p).endswith(".wxs"))
+                doc = ET.parse(source)
+                ns = {"w": "http://wixtoolset.org/schemas/v4/wxs"}
+                keys = doc.findall(".//w:RegistryKey", ns)
+                self.assertTrue(any(k.attrib["Key"].endswith(".nest\\OpenWithProgids") for k in keys))
+                self.assertFalse(any(k.attrib["Key"] == "Software\\Classes\\.nest" for k in keys))
+                values = doc.findall(".//w:RegistryValue", ns)
+                self.assertTrue(any(v.attrib.get("Value") == '"[INSTALLFOLDER]SteelsFab.exe" "%1"' for v in values))
+                self.assertTrue(any("nest-document.ico" in v.attrib.get("Value", "") for v in values))
+            with patch("package_release.subprocess.run", side_effect=inspect):
+                make_msi(root, root, "1.2.3", "x64")
+
     def test_desktop_archive_contains_runtime_and_manifest_hash(self):
         with tempfile.TemporaryDirectory() as root:
             publish = Path(root) / "publish"

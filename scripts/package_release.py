@@ -106,6 +106,50 @@ def make_archive(publish_dir: Path, output_dir: Path, version: str, platform: st
     return archive
 
 
+def write_linux_integration(root: Path) -> None:
+    """Shared XDG registration for deb, rpm and pacman; never change user defaults."""
+    assets = Path(__file__).resolve().parents[1] / "Assets" / "Icons" / "Product"
+    files = {
+        "applications/steelsfab.desktop":
+            "[Desktop Entry]\nType=Application\nName=SteelsFab\n"
+            "Exec=/opt/steelsfab/SteelsFab %f\nTerminal=false\n"
+            "Icon=steelsfab\nMimeType=application/x-steelsfab-nest;\n"
+            "Categories=Graphics;Engineering;\n",
+        "mime/packages/steelsfab-nest.xml":
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">'
+            '<mime-type type="application/x-steelsfab-nest">'
+            '<comment>SteelsFab NEST</comment><glob pattern="*.nest" case-sensitive="false"/>'
+            '<icon name="application-x-steelsfab-nest"/></mime-type></mime-info>\n',
+    }
+    for relative, content in files.items():
+        path = root / "usr/share" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    for source, relative in (
+        ("logo-128.png", "128x128/apps/steelsfab.png"),
+        ("nest-document.png", "512x512/mimetypes/application-x-steelsfab-nest.png"),
+        ("nest-document.svg", "scalable/mimetypes/application-x-steelsfab-nest.svg"),
+    ):
+        path = root / "usr/share/icons/hicolor" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(assets / source, path)
+
+
+def write_xdg_hook(path: Path) -> None:
+    path.write_text(
+        "#!/bin/sh\n"
+        "if command -v update-mime-database >/dev/null 2>&1; then\n"
+        "  update-mime-database /usr/share/mime || true\nfi\n"
+        "if command -v update-desktop-database >/dev/null 2>&1; then\n"
+        "  update-desktop-database /usr/share/applications || true\nfi\n"
+        "if command -v gtk-update-icon-cache >/dev/null 2>&1; then\n"
+        "  gtk-update-icon-cache -f -t /usr/share/icons/hicolor || true\nfi\n",
+        encoding="utf-8",
+    )
+    path.chmod(0o755)
+
+
 def make_deb(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Path:
     architecture = {"x64": "amd64", "arm64": "arm64"}[arch]
     package = output_dir / f"SteelsFab-{version}-linux-{arch}.deb"
@@ -114,11 +158,9 @@ def make_deb(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Pa
         (root / "DEBIAN").mkdir()
         (root / "opt" / "steelsfab").mkdir(parents=True)
         copy_publish_tree(publish_dir, root / "opt" / "steelsfab")
-        (root / "usr" / "share" / "applications").mkdir(parents=True)
-        (root / "usr" / "share" / "applications" / "steelsfab.desktop").write_text(
-            "[Desktop Entry]\nType=Application\nName=SteelsFab\nExec=/opt/steelsfab/SteelsFab %F\nTerminal=false\nCategories=Graphics;Engineering;\n",
-            encoding="utf-8",
-        )
+        write_linux_integration(root)
+        write_xdg_hook(root / "DEBIAN/postinst")
+        write_xdg_hook(root / "DEBIAN/postrm")
         (root / "DEBIAN" / "control").write_text(
             f"Package: steelsfab\nVersion: {version.replace('-', '~')}\nArchitecture: {architecture}\n"
             "Maintainer: Zarestia-Dev\nSection: graphics\nPriority: optional\n"
@@ -142,6 +184,10 @@ def make_macos_pkg(publish_dir: Path, output_dir: Path, version: str, arch: str)
         root = Path(directory) / "Applications" / "SteelsFab.app" / "Contents" / "MacOS"
         root.mkdir(parents=True)
         copy_publish_tree(publish_dir, root)
+        resources = root.parent / "Resources"
+        resources.mkdir()
+        shutil.copy2(Path(__file__).resolve().parents[1] / "Assets/Icons/Product/nest-document.icns",
+                     resources / "nest-document.icns")
         (root.parent / "Info.plist").write_text(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
             "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
@@ -153,6 +199,22 @@ def make_macos_pkg(publish_dir: Path, output_dir: Path, version: str, arch: str)
             f"<key>CFBundleVersion</key><string>{package_version}</string>"
             "<key>CFBundleExecutable</key><string>SteelsFab</string>"
             "<key>CFBundlePackageType</key><string>APPL</string>"
+            "<key>CFBundleDocumentTypes</key><array><dict>"
+            "<key>CFBundleTypeName</key><string>SteelsFab NEST</string>"
+            "<key>CFBundleTypeRole</key><string>Editor</string>"
+            "<key>LSHandlerRank</key><string>Owner</string>"
+            "<key>CFBundleTypeIconFile</key><string>nest-document.icns</string>"
+            "<key>LSItemContentTypes</key><array><string>com.steelsfab.nest</string></array>"
+            "</dict></array>"
+            "<key>UTExportedTypeDeclarations</key><array><dict>"
+            "<key>UTTypeIdentifier</key><string>com.steelsfab.nest</string>"
+            "<key>UTTypeDescription</key><string>SteelsFab NEST</string>"
+            "<key>UTTypeConformsTo</key><array><string>public.data</string></array>"
+            "<key>UTTypeIconFile</key><string>nest-document.icns</string>"
+            "<key>UTTypeTagSpecification</key><dict>"
+            "<key>public.filename-extension</key><array><string>nest</string></array>"
+            "<key>public.mime-type</key><string>application/x-steelsfab-nest</string>"
+            "</dict></dict></array>"
             "</dict></plist>\n",
             encoding="utf-8",
         )
@@ -182,13 +244,9 @@ def make_nfpm_package(
         payload = root / "opt" / "steelsfab"
         payload.mkdir(parents=True)
         copy_publish_tree(publish_dir, payload)
-        desktop = root / "steelsfab.desktop"
-        desktop.write_text(
-            "[Desktop Entry]\nType=Application\nName=SteelsFab\n"
-            "Exec=/opt/steelsfab/SteelsFab %F\nTerminal=false\n"
-            "Categories=Graphics;Engineering;\n",
-            encoding="utf-8",
-        )
+        write_linux_integration(root)
+        hook = root / "update-xdg"
+        write_xdg_hook(hook)
         config = root / "nfpm.yaml"
         config.write_text(
             "name: steelsfab\n"
@@ -199,13 +257,16 @@ def make_nfpm_package(
             "description: SteelsFab CAD and CAM application\n"
             "section: graphics\n"
             "priority: optional\n"
+            "scripts:\n"
+            f"  postinstall: {hook}\n"
+            f"  postremove: {hook}\n"
             "contents:\n"
             f"  - src: {payload}\n"
             "    dst: /opt/steelsfab\n"
             "    type: tree\n"
-            f"  - src: {desktop}\n"
-            "    dst: /usr/share/applications/steelsfab.desktop\n"
-            "    type: file\n",
+            f"  - src: {root / 'usr/share'}\n"
+            "    dst: /usr/share\n"
+            "    type: tree\n",
             encoding="utf-8",
         )
         subprocess.run(
@@ -239,6 +300,22 @@ def make_msi(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Pa
             '      <Directory Id="INSTALLFOLDER" Name="SteelsFab" />\n'
             '    </StandardDirectory>\n'
             '    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">\n'
+            '      <Component Id="NestAssociation" Guid="BFE990AB-61B7-4A93-84C5-339D41F025B6">\n'
+            '        <RegistryValue Root="HKCU" Key="Software\\RegisteredApplications" Name="SteelsFab.Desktop" '
+            'Type="string" Value="Software\\SteelsFab\\Desktop\\Capabilities" KeyPath="yes" />\n'
+            '        <RegistryKey Root="HKCU" Key="Software\\SteelsFab\\Desktop\\Capabilities">\n'
+            '          <RegistryValue Name="ApplicationName" Type="string" Value="SteelsFab" />\n'
+            '          <RegistryKey Key="FileAssociations"><RegistryValue Name=".nest" Type="string" Value="SteelsFab.Desktop.NEST" /></RegistryKey>\n'
+            '        </RegistryKey>\n'
+            '        <RegistryKey Root="HKCU" Key="Software\\Classes\\.nest\\OpenWithProgids">\n'
+            '          <RegistryValue Name="SteelsFab.Desktop.NEST" Type="string" Value="" />\n'
+            '        </RegistryKey>\n'
+            '        <RegistryKey Root="HKCU" Key="Software\\Classes\\SteelsFab.Desktop.NEST">\n'
+            '          <RegistryValue Type="string" Value="SteelsFab NEST" />\n'
+            '          <RegistryKey Key="DefaultIcon"><RegistryValue Type="string" Value="&quot;[INSTALLFOLDER]Images\\nest-document.ico&quot;,0" /></RegistryKey>\n'
+            '          <RegistryKey Key="shell\\open\\command"><RegistryValue Type="string" Value="&quot;[INSTALLFOLDER]SteelsFab.exe&quot; &quot;%1&quot;" /></RegistryKey>\n'
+            '        </RegistryKey>\n'
+            '      </Component>\n'
             '      <Files Include="$(var.PayloadDir)\\**">\n'
             '        <Exclude Files="$(var.PayloadDir)\\**\\*.pdb" />\n'
             '      </Files>\n'

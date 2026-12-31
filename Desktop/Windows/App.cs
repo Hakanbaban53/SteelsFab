@@ -11,10 +11,12 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
+using Avalonia.Platform.Storage;
 using SteelsFab.Data;
 using SteelsFab.Data.Storage;
 using SteelsFab.CadCam.Shared.Commands;
@@ -26,6 +28,51 @@ namespace SteelsFab.Desktop.Windows
         private Mutex? instanceMutex;
         private ProcessStartInfo? startAfterExit;
         private DesktopArguments startup = null!;
+        private NestFileActivation? fileActivation;
+        private static readonly Queue<string> PendingNestFiles = new();
+        private static MainWorkspace? activityWorkspace;
+        private static MainWindow? desktopWindow;
+        private static bool openingNestFile;
+
+        internal static void QueueNestFile(string path)
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                PendingNestFiles.Enqueue(path);
+                OpenPendingNestFiles();
+            });
+        }
+
+        private static async void OpenPendingNestFiles()
+        {
+            if (openingNestFile || (activityWorkspace == null && desktopWindow == null))
+            {
+                return;
+            }
+            openingNestFile = true;
+            try
+            {
+                while (PendingNestFiles.TryDequeue(out string? path))
+                {
+                    if (desktopWindow is { } window)
+                    {
+                        await window.OpenAssociatedNestFile(path).ConfigureAwait(true);
+                    }
+                    else if (activityWorkspace is { } workspace)
+                    {
+                        await workspace.OpenAssociatedNestFile(path).ConfigureAwait(true);
+                    }
+                }
+            }
+            catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
+            {
+                ExceptionHelper.LogError(error);
+            }
+            finally
+            {
+                openingNestFile = false;
+            }
+        }
 
         [STAThread]
         public static int Main(string[] args)
@@ -34,6 +81,14 @@ namespace SteelsFab.Desktop.Windows
             TaskScheduler.UnobservedTaskException += (_, e) => ExceptionHelper.LogError(e.Exception);
 
             DesktopArguments arguments = DesktopArguments.Parse(args);
+            if (!arguments.VerifyStartup && NestFileActivation.IsNestFile(arguments.DrawingPath))
+            {
+                using NestFileActivation activation = new(ApplicationPaths.ProfileRoot);
+                if (activation.TryForwardAsync(arguments.DrawingPath!).GetAwaiter().GetResult())
+                {
+                    return 0;
+                }
+            }
             try
             {
                 if (OperatingSystem.IsWindows() && arguments.UninstallProduct != null)
@@ -83,6 +138,22 @@ namespace SteelsFab.Desktop.Windows
 
         public override void Initialize()
         {
+            if (TryGetFeature(typeof(IActivatableLifetime)) is IActivatableLifetime activatable)
+            {
+                activatable.Activated += (_, args) =>
+                {
+                    if (args is FileActivatedEventArgs files)
+                    {
+                        foreach (IStorageItem file in files.Files)
+                        {
+                            if (file.TryGetLocalPath() is { } path && NestFileActivation.IsNestFile(path))
+                            {
+                                QueueNestFile(path);
+                            }
+                        }
+                    }
+                };
+            }
             NumberStepping.Register();
             Styles.Add(new DesktopStyles());
         }
@@ -109,6 +180,8 @@ namespace SteelsFab.Desktop.Windows
                     ActivityInsets.ApplyTo(host);
                     workspace.ConnectInput(workspace);
                     workspace.Unloaded += (_, _) => workspace.Dispose();
+                    activityWorkspace = workspace;
+                    OpenPendingNestFiles();
                     return host;
                 };
                 return;
@@ -120,6 +193,11 @@ namespace SteelsFab.Desktop.Windows
             }
 
             Dispatcher.UIThread.UnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
+            if (!startup.VerifyStartup)
+            {
+                fileActivation = new NestFileActivation(ApplicationPaths.ProfileRoot);
+                _ = fileActivation.ListenAsync(QueueNestFile);
+            }
             desktop.Exit += OnExit;
             AppTheme.Initialize(this);
             // Set outside the async method below, which would drop the culture at its first await.
@@ -145,8 +223,10 @@ namespace SteelsFab.Desktop.Windows
                 MainWindow window = new(path!, startup.VerifyStartup);
                 ApplicationExtensions.BaseOwner = window;
                 desktop.MainWindow = window;
+                desktopWindow = window;
                 desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
                 window.Show();
+                OpenPendingNestFiles();
                 if (startup.VerifyStartup)
                 {
                     // Large drawings are read on a worker thread, so the check waits for the read to end.
@@ -198,6 +278,8 @@ namespace SteelsFab.Desktop.Windows
 
         private void OnExit(object? sender, ControlledApplicationLifetimeExitEventArgs e)
         {
+            fileActivation?.Dispose();
+            fileActivation = null;
             AppDomain.CurrentDomain.AssemblyResolve -= ResolveEmbeddedAssembly;
             AppTheme.Shutdown();
             if (instanceMutex != null)
@@ -248,6 +330,8 @@ namespace SteelsFab.Desktop.Windows
 
         public void Dispose()
         {
+            fileActivation?.Dispose();
+            fileActivation = null;
             instanceMutex?.Dispose();
             instanceMutex = null;
         }
