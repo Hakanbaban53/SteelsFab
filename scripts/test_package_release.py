@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import shutil
 import tarfile
 import tempfile
@@ -41,7 +42,9 @@ class PackageReleaseTests(unittest.TestCase):
                 stage = Path(command[3])
                 for name in ("postinst", "postrm"):
                     hook = stage / "DEBIAN" / name
-                    self.assertTrue(hook.stat().st_mode & 0o111)
+                    # Windows has no execute bits; .deb packages are built on Linux.
+                    if os.name != "nt":
+                        self.assertTrue(hook.stat().st_mode & 0o111)
                     self.assertIn("update-mime-database", hook.read_text())
                     self.assertNotIn("xdg-mime default", hook.read_text())
                 self.assertTrue((stage / "usr/share/mime/packages/steelsfab-nest.xml").exists())
