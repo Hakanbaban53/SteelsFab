@@ -232,7 +232,9 @@ namespace SteelsFab.Tests
                     finally
                     {
                         window.Close();
-                        updater.SetPreference(new UpdatePreference());
+                        // Turning the automatic check on through the updater would start one, which reads the package while the directory is deleted.
+                        new UpdatePreference().Save();
+                        Assert.False(updater.IsBusy);
                     }
                 }).ConfigureAwait(true);
             });
