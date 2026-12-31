@@ -1922,12 +1922,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
         {
             splineNotice = null;
             string? extension = Path.GetExtension(FileName)?.ToUpperInvariant();
-            CommonEnums.FileExtension[] types = extension switch
-            {
-                ".PIPE" => [CommonEnums.FileExtension.PIPE, CommonEnums.FileExtension.DXF],
-                ".CCA" => [CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.DXF],
-                _ => [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.LegacyCca]
-            };
+            CommonEnums.FileExtension[] types = [CommonEnums.FileExtension.DXF];
             bool hasExistingFile = File.Exists(FileName);
             string? directory = hasExistingFile ? Path.GetDirectoryName(FileName) : ConfigurationSettings.OpenFileDialogFolderPath;
             string name = extension == ".PIPE" || hasExistingFile ? Path.GetFileNameWithoutExtension(FileName) : string.Empty;
@@ -1936,6 +1931,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 return false;
             }
+            selectedFile = Path.ChangeExtension(selectedFile, ".DXF");
             try
             {
                 if (drawObjects == null)
@@ -1970,7 +1966,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
         {
             if (FileName == GetUIMessage("DEFAULT_FILE_NAME"))
             {
-                SaveFileDialogWithPreview saveFileDialogWithPreview = new(CurrentApplicationMode, CommonEnums.FileExtension.CCA)
+                SaveFileDialogWithPreview saveFileDialogWithPreview = new(CurrentApplicationMode, CommonEnums.FileExtension.DXF)
                 {
                     FileName = FileName,
                     InitialDirectory = Path.GetDirectoryName(FileName) ?? string.Empty
@@ -1982,6 +1978,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 FileName = otherSaveFileDialogWithPreview.GetFilePath();
             }
+            FileName = Path.ChangeExtension(FileName, ".DXF");
             try
             {
                 DataModel.Save(FileName);
@@ -1997,7 +1994,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public void Open()
         {
-            string? fileName = FileManager.SelectFile(CommonEnums.FileExtension.LegacyCca);
+            string? fileName = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
             if (fileName != null)
             {
                 if (!File.Exists(fileName))
@@ -2023,6 +2020,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public bool SaveDXF(bool isSaveAs)
         {
+            FileName = Path.ChangeExtension(FileName, ".DXF");
             if (!FileName.Contains(GetUIMessage("DXF_FILE_EXT"), StringComparison.Ordinal) || isSaveAs)
             {
                 _ = Path.GetDirectoryName(FileName);
@@ -2073,11 +2071,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
         }
 
-        internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits)
+        internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits,
+            Func<Task<bool>>? confirmReplacement = null)
         {
             if (!AvaloniaDispatcher.UIThread.CheckAccess())
             {
-                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadDXFAsync(path, resolveMissingUnits)).ConfigureAwait(true);
+                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadDXFAsync(path, resolveMissingUnits, confirmReplacement)).ConfigureAwait(true);
             }
 
             BusyIndicatorManager? progress = DirectXCanvas?.ProgressOverlay;
@@ -2140,6 +2139,15 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 if (geometry.IsNullOrEmpty())
                 {
                     _ = Common.ShowMessage("INVALID_OPERATION", title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                    return false;
+                }
+                if (confirmReplacement != null && !await confirmReplacement().ConfigureAwait(true))
+                {
+                    return false;
+                }
+                if (DataModel != model || FileName != currentPath || model.UndoRedoBuffer.GetLastUndoCommand() != undo ||
+                    model.UndoRedoBuffer.GetLastRedoCommand() != redo)
+                {
                     return false;
                 }
                 ApplyOpenedDxf(path, geometry);
@@ -2232,6 +2240,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
 
             string title = GetUIMessage("CCA_FILE_IMPORT");
+            if (FileManager.IsObsoleteDrawingPath(path))
+            {
+                await ShowCommandMessage(Localization.LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"), title, MessageBoxIcon.Error).ConfigureAwait(true);
+                return false;
+            }
             if (!File.Exists(path))
             {
                 await ShowCommandMessage(GetUIMessage("FILE_NOT_FOUND"), title, MessageBoxIcon.Error).ConfigureAwait(true);

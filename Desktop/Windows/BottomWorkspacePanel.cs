@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System;
 using System.Globalization;
+using SteelsFab.Localization;
 using SteelsFab.CadCam;
 using Avalonia.Interactivity;
 using Avalonia.Input;
@@ -83,6 +84,13 @@ namespace SteelsFab.Desktop.Windows
 
         private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
         {
+            List<string> ObsoletePaths(DragEventArgs e)
+            {
+                return e.DataTransfer.TryGetFiles() is { } files
+                    ? [.. files.Select(file => file.TryGetLocalPath()).Where(FileManager.IsObsoleteDrawingPath).OfType<string>()]
+                    : [];
+            }
+
             List<string> SupportedPaths(DragEventArgs e)
             {
                 if (IsPipeWorkspaceSelected || cadBeforeCorrection != null || transferringParts || e.DataTransfer.TryGetFiles() is not { Length: > 0 } files)
@@ -102,7 +110,7 @@ namespace SteelsFab.Desktop.Windows
 
             void OnDragOver(object? sender, DragEventArgs e)
             {
-                e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+                e.DragEffects = SupportedPaths(e).Count > 0 || ObsoletePaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             }
 
             AvaloniaDragDrop.SetAllowDrop(workspace, true);
@@ -110,6 +118,14 @@ namespace SteelsFab.Desktop.Windows
             AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
             AvaloniaDragDrop.AddDropHandler(workspace, async (_, e) =>
             {
+                if (ObsoletePaths(e).Count > 0)
+                {
+                    e.Handled = true;
+                    e.DragEffects = DragDropEffects.None;
+                    await ShowCamJobMessage(LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"),
+                        FindText("LPB_Open"), CommonEnums.MessageBoxIcon.Warning).ConfigureAwait(true);
+                    return;
+                }
                 List<string> paths = SupportedPaths(e);
                 e.DragEffects = paths.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
                 e.Handled = true;

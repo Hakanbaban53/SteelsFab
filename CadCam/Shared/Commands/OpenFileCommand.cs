@@ -169,6 +169,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return false;
             }
 
+            FileManager.RejectObsoleteDrawing(file);
             IModel model = CurrentCanvas.DataModel;
             IUndoRedoBase? undo = model.UndoRedoBuffer.GetLastUndoCommand();
             IUndoRedoBase? redo = model.UndoRedoBuffer.GetLastRedoCommand();
@@ -414,6 +415,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return;
                 }
+                FileManager.RejectObsoleteDrawing(file);
                 ImportFiles.Add(file);
                 MostRecentlyUsedList.AddToRecentCategory(file);
                 using (new OverrideCursor(CurrentCanvas))
@@ -439,6 +441,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             using (new OverrideCursor(CurrentCanvas))
             {
                 MaterialThicknessId = openFileDialogWithPreview.MaterialThicknessId;
+                foreach (string path in openFileDialogWithPreview.SelectedFiles)
+                {
+                    FileManager.RejectObsoleteDrawing(path);
+                }
                 ImportFiles.AddRange(openFileDialogWithPreview.SelectedFiles);
                 if (openFileDialogWithPreview.SelectedFiles.Count == 1)
                 {
@@ -452,7 +458,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case ".MPG":
                         _ = OpenSheetFile();
                         break;
-                    case ".CCA":
                     case ".NEST":
                         RaiseOpenNesting(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
                         break;

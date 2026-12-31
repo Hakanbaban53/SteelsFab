@@ -280,7 +280,7 @@
     <value>إزاحة القطع المائل السفلي صغيرة جدًا. يجب أن يكون الارتفاع السفلي × tan(الزاوية السفلية) {0} على الأقل.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>رسومات CAD/CAM (*.CCA)|*.CCA</value>
+    <value>رسومات CAD/CAM (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>الآلة الحاسبة غير موجودة.</value>
@@ -298,13 +298,13 @@
     <value>الشكل غير صالح للقطع لأنه يحتوي على طول أقل من 0.01. هل تريد تحرير الشكل؟</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>تصدير ملف CCA</value>
+    <value>تصدير ملف DXF</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>استيراد ملف CCA</value>
+    <value>استيراد ملف DXF</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>تصدير ملف CCM</value>
@@ -7179,5 +7179,8 @@
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>تعذرت قراءة ملف مخزون الألواح '{0}'. لم تتم إعادة تعيين الملف أو الكتابة فوقه.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>لم تعد رسومات CCA وPIPE مدعومة. استخدم DXF للرسومات ورسومات الأنابيب، أو NEST لمهام التعشيش.</value>
   </data>
 </root>

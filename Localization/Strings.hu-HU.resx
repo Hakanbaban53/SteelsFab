@@ -280,7 +280,7 @@
     <value>Az alsó letörés eltolása túl kicsi. Az alsó magasság × tan(alsó szög) értékének legalább {0}-nak kell lennie.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>CAD/CAM-rajzok (*.CCA)|*.CCA</value>
+    <value>CAD/CAM-rajzok (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>Kalkulátor nem létezik.</value>
@@ -298,13 +298,13 @@
     <value>Forma érvénytelen a vágás, mert tartalmaz hossza kisebb, mint 0,01. Ön szerkesztheti a forma?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>Dosya CCA Export</value>
+    <value>Dosya DXF Export</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>Dosya CCA İthalat</value>
+    <value>Dosya DXF İthalat</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>Dosya CCM Export</value>
@@ -7370,5 +7370,8 @@ Alkalmazza a rajzon látható javítást?</value>
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>A(z) „{0}” lemezkészletfájl nem olvasható. A fájl nem lett alaphelyzetbe állítva vagy felülírva.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>A CCA és PIPE rajzok már nem támogatottak. Rajzokhoz és csőrajzokhoz használjon DXF, táblakiosztási munkákhoz NEST formátumot.</value>
   </data>
 </root>

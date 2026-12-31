@@ -13,7 +13,6 @@
 #define ProductPublisher GetStringFileInfo(AppExe, "CompanyName")
 #define AppCapabilities "Software\SteelsFab\Desktop\Capabilities"
 #define DxfProgId "SteelsFab.Desktop.DXF"
-#define CcaProgId "SteelsFab.Desktop.CCA"
 #define NestProgId "SteelsFab.Desktop.NEST"
 #define EssiProgId "SteelsFab.Desktop.ESSI"
 
@@ -51,17 +50,18 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Registry]
+Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueName: ".cca"; Flags: deletevalue
+Root: HKCU; Subkey: "Software\Classes\.cca\OpenWithProgids"; ValueName: "SteelsFab.Desktop.CCA"; Flags: deletevalue
+Root: HKCU; Subkey: "Software\Classes\SteelsFab.Desktop.CCA"; Flags: deletekey
 Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "SteelsFab.Desktop"; ValueData: "{#AppCapabilities}"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "{#AppCapabilities}"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#ProductName}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "{#AppCapabilities}"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "{cm:FileAssociationDescription}"
 Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".dxf"; ValueData: "{#DxfProgId}"
-Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".cca"; ValueData: "{#CcaProgId}"
 Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".nest"; ValueData: "{#NestProgId}"
 Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".mpg"; ValueData: "{#EssiProgId}"
 Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".essi"; ValueData: "{#EssiProgId}"
 
 Root: HKCU; Subkey: "Software\Classes\.dxf\OpenWithProgids"; ValueType: string; ValueName: "{#DxfProgId}"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\.cca\OpenWithProgids"; ValueType: string; ValueName: "{#CcaProgId}"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty
 Root: HKCU; Subkey: "Software\Classes\.nest\OpenWithProgids"; ValueType: string; ValueName: "{#NestProgId}"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty
 Root: HKCU; Subkey: "Software\Classes\.mpg\OpenWithProgids"; ValueType: string; ValueName: "{#EssiProgId}"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty
 Root: HKCU; Subkey: "Software\Classes\.essi\OpenWithProgids"; ValueType: string; ValueName: "{#EssiProgId}"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty
@@ -69,9 +69,6 @@ Root: HKCU; Subkey: "Software\Classes\.essi\OpenWithProgids"; ValueType: string;
 Root: HKCU; Subkey: "Software\Classes\{#DxfProgId}"; ValueType: string; ValueData: "{#ProductName} DXF"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\{#DxfProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\{#DesktopExe}"",0"
 Root: HKCU; Subkey: "Software\Classes\{#DxfProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#DesktopExe}"" ""%1"""
-Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}"; ValueType: string; ValueData: "{#ProductName} CCA"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\{#DesktopExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\{#CcaProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#DesktopExe}"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\{#NestProgId}"; ValueType: string; ValueData: "{#ProductName} NEST"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\{#NestProgId}\DefaultIcon"; ValueType: string; ValueData: """{app}\Images\nest-document.ico"",0"
 Root: HKCU; Subkey: "Software\Classes\{#NestProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#DesktopExe}"" ""%1"""

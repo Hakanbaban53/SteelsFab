@@ -280,7 +280,7 @@
     <value>O desvio do chanfro inferior é demasiado pequeno. Altura inferior × tan(ângulo inferior) tem de ser pelo menos {0}.</value>
   </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
-    <value>Desenhos CAD/CAM (*.CCA)|*.CCA</value>
+    <value>Desenhos CAD/CAM (*.DXF)|*.DXF</value>
   </data>
   <data name="Messages.CALCULATOR_NOT_FOUND" xml:space="preserve">
     <value>A calculadora não existe.</value>
@@ -298,13 +298,13 @@
     <value>Forma é inválido para o corte, pois contém o comprimento é menor que 0,01. Você editar a forma?</value>
   </data>
   <data name="Messages.CCA_FILE_EXPORT" xml:space="preserve">
-    <value>CCA Exportar arquivo</value>
+    <value>DXF Exportar arquivo</value>
   </data>
   <data name="Messages.CCA_FILE_EXT" xml:space="preserve">
     <value>.CCA</value>
   </data>
   <data name="Messages.CCA_FILE_IMPORT" xml:space="preserve">
-    <value>CCA Importar Arquivo</value>
+    <value>DXF Importar Arquivo</value>
   </data>
   <data name="Messages.CCM_FILE_EXPORT" xml:space="preserve">
     <value>CCM Exportar arquivo</value>
@@ -7167,5 +7167,8 @@ Aplicar a reparação apresentada no desenho?</value>
   </data>
   <data name="Stock.InvalidFile" xml:space="preserve">
     <value>Não é possível ler o ficheiro de stock de chapas '{0}'. O ficheiro não foi reposto nem substituído.</value>
+  </data>
+  <data name="Drawing.ObsoleteCadFormat" xml:space="preserve">
+    <value>Os desenhos CCA e PIPE já não são suportados. Use DXF para desenhos e desenvolvimentos de tubos, ou NEST para trabalhos de nesting.</value>
   </data>
 </root>

@@ -590,7 +590,7 @@ namespace SteelsFab.Desktop.Windows
             }
 
             string title = FindText("LPB_Open");
-            CommonEnums.FileExtension[] extensions = [.. OpenFileCommand.CadFileTypes(), CommonEnums.FileExtension.LegacyCca];
+            CommonEnums.FileExtension[] extensions = OpenFileCommand.CadFileTypes();
             IInputElement? previousFocus = topLevel.FocusManager?.GetFocusedElement();
             OpenFileCommand? command = null;
             try
@@ -602,7 +602,8 @@ namespace SteelsFab.Desktop.Windows
                     documents = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
                     {
                         Title = title,
-                        FileTypeFilter = [FilePickerFileTypes.All]
+                        FileTypeFilter = [.. FileManager.GetFilters(extensions)!.Select(option =>
+                            new FilePickerFileType(option.Value) { Patterns = [.. FileManager.GetSearchPattern(option.Key).Split('|')] })]
                     }).ConfigureAwait(true);
                 }
                 finally
@@ -623,6 +624,7 @@ namespace SteelsFab.Desktop.Windows
                 }
 
                 string name = Path.GetFileName(file.Name);
+                FileManager.RejectObsoleteDrawing(name);
                 if (!FileManager.HasSupportedExtension(name, extensions))
                 {
                     throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
@@ -631,19 +633,6 @@ namespace SteelsFab.Desktop.Windows
                 string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings").ConfigureAwait(true);
                 if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.EApplicationMode.CAD)
                 {
-                    return;
-                }
-
-                if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement().ConfigureAwait(true) &&
-                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.EApplicationMode.CAD).ConfigureAwait(true))
-                    {
-                        cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
-                        FitCanvasToWindow();
-                        UpdateDocumentTitle();
-                        FocusDrawingInput();
-                    }
                     return;
                 }
 
@@ -713,9 +702,9 @@ namespace SteelsFab.Desktop.Windows
 
             string currentPath = cadCanvas.FileName;
             string? extension = Path.GetExtension(currentPath)?.ToUpperInvariant();
-            IStorageFile? currentDocument = cadSaveDestination.Name == currentPath ? cadSaveDestination.File : null;
+            IStorageFile? currentDocument = extension == ".DXF" && cadSaveDestination.Name == currentPath ? cadSaveDestination.File : null;
             IStorageFile? document = saveAs ? null : currentDocument;
-            string? localPath = !saveAs && document == null && (extension is ".DXF" or ".CCA") && Path.IsPathFullyQualified(currentPath)
+            string? localPath = !saveAs && document == null && extension == ".DXF" && Path.IsPathFullyQualified(currentPath)
                 ? currentPath : null;
             IStorageProvider storage = topLevel.StorageProvider;
             bool needsPicker = document == null && localPath == null;
@@ -733,14 +722,13 @@ namespace SteelsFab.Desktop.Windows
             {
                 if (needsPicker)
                 {
-                    bool allowPipe = extension == ".PIPE";
                     FilePickerFileType dxf = new("DXF") { Patterns = ["*.dxf"] };
                     pickedDocument = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
                     {
                         Title = title,
                         SuggestedFileName = Path.GetFileNameWithoutExtension(currentPath),
                         DefaultExtension = "dxf",
-                        FileTypeChoices = allowPipe ? [dxf, new FilePickerFileType("PIPE") { Patterns = ["*.pipe"] }] : [dxf]
+                        FileTypeChoices = [dxf]
                     }).ConfigureAwait(true);
                     if (pickedDocument == null || !this.IsAttachedToVisualTree())
                     {
@@ -749,7 +737,7 @@ namespace SteelsFab.Desktop.Windows
 
                     pickedName = pickedDocument.Name;
                     extension = Path.GetExtension(pickedName)?.ToUpperInvariant()!;
-                    if (extension != ".DXF" && !(allowPipe && extension == ".PIPE"))
+                    if (extension != ".DXF")
                     {
                         throw new IOException(CommonFunction.GetUIMessage("FILE_FORMAT"));
                     }

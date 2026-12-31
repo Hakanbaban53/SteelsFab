@@ -6,6 +6,7 @@ using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -197,7 +198,7 @@ namespace SteelsFab.Desktop.Windows
             IInputElement? previousFocus = topLevel.FocusManager?.GetFocusedElement();
             string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
             CommonEnums.FileExtension[] extensions =
-                [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.LegacyCca, CommonEnums.FileExtension.ESSI];
+                [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.ESSI];
             openingCamDocument = true;
             try
             {
@@ -208,7 +209,8 @@ namespace SteelsFab.Desktop.Windows
                     files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
                     {
                         Title = title,
-                        FileTypeFilter = [FilePickerFileTypes.All]
+                        FileTypeFilter = [.. FileManager.GetFilters(extensions)!.Select(option =>
+                            new FilePickerFileType(option.Value) { Patterns = [.. FileManager.GetSearchPattern(option.Key).Split('|')] })]
                     }).ConfigureAwait(true);
                 }
                 finally
@@ -228,6 +230,7 @@ namespace SteelsFab.Desktop.Windows
                 }
 
                 string name = Path.GetFileName(file.Name);
+                FileManager.RejectObsoleteDrawing(name);
                 if (!FileManager.HasSupportedExtension(name, extensions))
                 {
                     throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
@@ -344,7 +347,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 Title = form.Title,
                 AllowMultiple = true,
-                FileTypeFilter = [FilePickerFileTypes.All]
+                FileTypeFilter = [new FilePickerFileType("DXF") { Patterns = ["*.dxf"] }]
             }).ConfigureAwait(true);
             try
             {
@@ -358,6 +361,11 @@ namespace SteelsFab.Desktop.Windows
                     try
                     {
                         string name = Path.GetFileName(file.Name);
+                        if (FileManager.IsObsoleteDrawingPath(name))
+                        {
+                            _ = await ShowWorkspaceMessage(LocalizedText.GetRequired("Drawing.ObsoleteCadFormat"), form.Title, Buttons.Ok, IconKind.Warning).ConfigureAwait(true);
+                            continue;
+                        }
                         if (!FileManager.HasSupportedExtension(name, AddPart.SupportedPartFileTypes()))
                         {
                             _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning).ConfigureAwait(true);

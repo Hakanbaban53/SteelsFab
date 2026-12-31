@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static void AddToRecentCategory(string path)
         {
-            if (OperatingSystem.IsWindows() && File.Exists(path)
+            if (OperatingSystem.IsWindows() && File.Exists(path) && !FileManager.IsObsoleteDrawingPath(path)
                 && !string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase))
             {
                 SHAddToRecentDocs(SHARD_PATHW, Path.GetFullPath(path));
