@@ -7159,4 +7159,10 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Toca los vértices de la línea del retal</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Este archivo usa un formato de dibujo antiguo, dañado o no compatible. Solo se puede abrir el nuevo formato de dibujo JSON.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>No se puede leer el archivo de existencias de chapas '{0}'. No se ha restablecido ni sobrescrito.</value>
+  </data>
 </root>

@@ -2,65 +2,46 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     // This parameter is part of the original CCA dimension contract.
     internal class DimensionParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         private readonly double ArrowLength;
 
-        [ProtoMember(2)]
         internal readonly double HalfArrowLength;
 
-        [ProtoMember(3)]
         internal readonly double TextFontSize;
 
-#pragma warning disable CS0414 // Written to and read back by protobuf-net only.
-        [ProtoMember(4)]
+#pragma warning disable CS0414 // Persisted by the compiled drawing-contract accessors.
         internal readonly double ArrowAngle;
 
-        [ProtoMember(5)]
         internal readonly double ConnectingLineMinLength;
 #pragma warning restore CS0414
 
-        [ProtoMember(17, AsReference = true)]
         public List<string> AssociatedIDrawObjects;
 
-        [ProtoMember(6)]
         public UnitPoint DimensionReferencePoint1 { get; set; }
 
-        [ProtoMember(7)]
         public UnitPoint DimensionReferencePoint2 { get; set; }
 
-        [ProtoMember(8, AsReference = true)]
         public List<IDrawObject>? DimensionObjects { get; set; }
 
-        [ProtoMember(9)]
         public CommonEnums.DimensionType DimensionType { get; set; }
 
-        [ProtoMember(10)]
         public UnitPoint DimensionLocationPoint { get; set; }
 
-        [ProtoMember(11)]
         public string? DimensionText { get; set; }
 
-        [ProtoMember(12, AsReference = true)]
         public IDrawObject? Object1 { get; set; }
 
-        [ProtoMember(13, AsReference = true)]
         public IDrawObject? Object2 { get; set; }
 
-        [ProtoMember(14, AsReference = true)]
         public LineTool? ReferencedLine1 { get; set; }
 
-        [ProtoMember(15, AsReference = true)]
         public LineTool? ReferencedLine2 { get; set; }
 
-        [ProtoMember(16)]
         public UnitPoint ArcCenterPoint { get; set; }
 
         public override UnitPoint[] Points

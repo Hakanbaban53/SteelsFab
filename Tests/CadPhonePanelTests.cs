@@ -82,6 +82,8 @@ namespace SteelsFab.Tests
                 window.UpdateLayout();
                 Assert.True(host.CadDrawer.IsOpen);
                 Assert.False(surface.FindControl<Border>("toolFrame")!.IsVisible);
+                // Other tool tests deliberately save replacement mode. This case adds a copy.
+                window.GetVisualDescendants().OfType<CheckBox>().Single(control => control.Name == "toolKeepOriginal").IsChecked = true;
                 CadInspectorTests.Enter(window, Box(window, "toolDistance"), "10");
                 Assert.Equal(3, canvas.DataModel.ActiveDrawingObjects.Count);
 

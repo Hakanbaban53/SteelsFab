@@ -1,22 +1,16 @@
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class LightLineParameter(double x1, double y1, double x2, double y2) : IShapeParameter
     {
-        [ProtoMember(1)]
         public double X1 = x1;
 
-        [ProtoMember(2)]
         public double Y1 = y1;
 
-        [ProtoMember(3)]
         public double X2 = x2;
 
-        [ProtoMember(4)]
         public double Y2 = y2;
 
         public override UnitPoint[] Points

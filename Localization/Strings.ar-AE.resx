@@ -7174,4 +7174,10 @@
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>المس زوايا خط البقايا</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>يستخدم هذا الملف تنسيق رسم قديماً أو تالفاً أو غير مدعوم. لا يمكن فتح سوى تنسيق الرسم الجديد JSON.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>تعذرت قراءة ملف مخزون الألواح '{0}'. لم تتم إعادة تعيين الملف أو الكتابة فوقه.</value>
+  </data>
 </root>

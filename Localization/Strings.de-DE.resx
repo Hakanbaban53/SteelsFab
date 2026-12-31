@@ -7346,4 +7346,10 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Ecken der Restlinie antippen</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Diese Datei verwendet ein altes, beschädigtes oder nicht unterstütztes Zeichnungsformat. Nur das neue JSON-Zeichnungsformat kann geöffnet werden.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Die Blechbestandsdatei „{0}“ kann nicht gelesen werden. Sie wurde weder zurückgesetzt noch überschrieben.</value>
+  </data>
 </root>

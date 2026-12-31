@@ -1,21 +1,15 @@
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class Edge
     {
-        [ProtoMember(1)]
         private RectangleF mBoundingBox = RectangleF.Null;
 
-        [ProtoMember(2, AsReference = true)]
         private LWBoundingBox? mlwBoundingBox;
 
-        [ProtoMember(3)]
         public UnitPoint StartPoint { get; set; }
 
-        [ProtoMember(4)]
         public UnitPoint EndPoint { get; set; }
 
         public RectangleF BoundingBox

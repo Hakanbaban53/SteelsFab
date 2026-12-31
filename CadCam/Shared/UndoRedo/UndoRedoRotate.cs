@@ -4,23 +4,17 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotate : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private readonly double _degree;
 
-        [ProtoMember(2)]
         private readonly UnitPoint _referencePoint;
 
-        [ProtoMember(3, AsReference = true)]
         private readonly IEnumerable<string> _lstshapeIds;
 
-        [ProtoMember(4)]
         internal readonly UnitPoint _offsetPoint;
 
         public UndoRedoRotate(IEnumerable<string> items, double degree, UnitPoint referencePoint)

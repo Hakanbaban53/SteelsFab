@@ -2,17 +2,13 @@ using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoMoveCompositeDimension : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private UnitPoint _Offset;
 
-        [ProtoMember(2)]
         private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
         private UndoRedoMoveCompositeDimension(UnitPoint offset)

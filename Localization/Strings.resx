@@ -7603,4 +7603,10 @@ Apply the repair shown in the drawing?</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Tap the corners of the remnant line</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>This file uses an old, damaged or unsupported drawing format. Only the new JSON drawing format can be opened.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Cannot read the sheet stock file '{0}'. The file was not reset or overwritten.</value>
+  </data>
 </root>

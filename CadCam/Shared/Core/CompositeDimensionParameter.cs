@@ -5,29 +5,21 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class CompositeDimensionParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         private readonly bool _FillDimensionText = true;
 
-        [ProtoMember(6, AsReference = true)]
         private List<IDrawObject>? dimensionObjects = [];
 
-        [ProtoMember(2)]
         public UnitPoint MousePoint { get; set; }
 
-        [ProtoMember(3)]
         public string? DimensionText { get; set; }
 
-        [ProtoMember(4)]
         public CommonEnums.DimensionOwnerType DimensionOwnerType { get; set; }
 
-        [ProtoMember(5, AsReference = true)]
         public List<DimensionOwnerDetail>? DimensionOwnerDetails { get; set; }
 
         public override UnitPoint[] Points

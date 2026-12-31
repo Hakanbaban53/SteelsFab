@@ -1,19 +1,12 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class ConnectedPartInfo : CommonCutPartInfo
     {
-        [field: ProtoMember(1, AsReference = true)]
-        [LegacyName("_lines")]
         public List<LineTool> Lines { get; set; } = [];
 
-        [field: ProtoMember(2, AsReference = true)]
-        [LegacyName("_realCamShapes")]
         public List<CAMShapeTool> RealCamShapes { get; set; } = [];
 
         public ConnectedPartInfo()

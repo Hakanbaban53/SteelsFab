@@ -205,7 +205,6 @@ namespace SteelsFab.Tests
         {
             return CadToolTests.Run(() =>
             {
-                ProtoBufInitializer.Init();
                 bool opens = ScreenKeyboard.OpensOnFocus;
                 ScreenKeyboard.OpensOnFocus = true;
                 MainWindow window = new();

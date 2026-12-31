@@ -1,16 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class RotatedCommonCut : CommonCutType
     {
-        [ProtoMember(1)]
         public double Angle { get; set; }
 
-        [ProtoMember(2)]
         public UnitPoint RefPoint { get; set; }
 
         public override void Move(UnitPoint movementOffset)

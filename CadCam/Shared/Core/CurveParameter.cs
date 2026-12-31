@@ -1,43 +1,31 @@
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Arc Parameters")]
-    [ProtoContract(SkipConstructor = true)]
     [TypeConverter(typeof(PropertyTypeConverter))]
     internal class CurveParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         protected double mRadius;
 
-        [ProtoMember(2)]
         protected UnitPoint mCenterPoint;
 
-        [ProtoMember(3)]
         protected UnitPoint mStartPoint = new(0.0, 0.0);
 
-        [ProtoMember(4)]
         protected UnitPoint mEndPoint = new(0.0, 0.0);
 
-        [ProtoMember(5)]
         private double mStartAngle;
 
-        [ProtoMember(6)]
         private double mEndAngle;
 
-        [ProtoMember(7)]
         private CommonEnums.EArc3PDirection mDirection;
 
-        [ProtoMember(8)]
         private UnitPoint m_p1 = UnitPoint.Empty;
 
-        [ProtoMember(9)]
         private UnitPoint m_p2 = UnitPoint.Empty;
 
-        [ProtoMember(10)]
         private UnitPoint m_p3 = UnitPoint.Empty;
 
         [Browsable(false)]

@@ -4,14 +4,11 @@ using SteelsFab.CadCam.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Connections
 {
-    [ProtoContract]
     internal class ConnectionDataContainer : IShapeMovement
     {
-        [ProtoMember(1)]
         public List<ConnectionData> ConnectionsList { get; set; }
 
         public List<CAMShapeTool>? ParticipantCamShapes => !ConnectionsList.IsNullOrEmpty() ? ConnectionsList.Last().ParticipantCamShapes : null;

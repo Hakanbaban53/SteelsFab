@@ -109,14 +109,6 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam'">
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
     <PackageReference Include="netDxf.netstandard" Version="3.0.1" />
-    <PackageReference Include="System.Formats.Nrbf" Version="11.0.1" />
-  </ItemGroup>
-
-  <!-- Serialization dependencies -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam' Or '$(MSBuildProjectName)' == 'SteelsFab.Desktop'">
-    <!-- CCA and NEST use AsReference, AsReferenceDefault,
-         and DynamicType, which protobuf-net 3.x does not implement. -->
-    <PackageReference Include="protobuf-net" Version="2.4.9" />
   </ItemGroup>
 
   <!-- Shared appearance sources -->

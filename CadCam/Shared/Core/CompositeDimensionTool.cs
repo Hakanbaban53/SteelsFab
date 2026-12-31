@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
@@ -10,18 +9,14 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia.Media;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class CompositeDimensionTool : IDrawObject
     {
         public CompositeDimensionParameter DimensionParameter => (CompositeDimensionParameter)ShapeParam;
 
-        [field: ProtoMember(1)]
-        [LegacyName("_DimensionType")]
         public CommonEnums.DimensionType DimensionType { get; private set; }
 
         public override bool IsCloseShape => false;

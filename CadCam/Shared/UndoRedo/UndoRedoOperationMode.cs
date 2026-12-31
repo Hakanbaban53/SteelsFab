@@ -2,26 +2,19 @@ using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoOperationMode(List<IDrawObject> drawObjects, List<CommonEnums.EOperationMode> eOperationModes) : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects = drawObjects;
 
-        [ProtoMember(2)]
         private readonly List<CommonEnums.EOperationMode> _OldOperationModes = eOperationModes;
 
-        [ProtoMember(3)]
         private List<CommonEnums.EOperationMode>? _NewOperationModes;
 
-        [ProtoMember(4)]
         private readonly List<ProductionRole>? oldProductionRoles;
 
-        [ProtoMember(5)]
         private List<ProductionRole>? newProductionRoles;
 
         internal UndoRedoOperationMode(List<IDrawObject> shapes)

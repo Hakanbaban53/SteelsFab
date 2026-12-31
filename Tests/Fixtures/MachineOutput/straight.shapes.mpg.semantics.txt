@@ -1,0 +1,12 @@
+False|False|False
+sheet=0,0,500,300|home=0,-300
+header=500,300|MildSteel|30A|0.5||0,0
+contour=0|False|||-1|9|120,20|120,20|20,20|0,0|0,0||False|Cutting|entry=120,-280|exit=120,-280
+move=120,20|20,20|none|False|NaN,NaN|13||False|0|100|0
+move=20,20|20,90|none|False|NaN,NaN|14||False|0|70|0
+move=20,90|120,90|none|False|NaN,NaN|15||False|0|100|0
+move=120,90|120,20|none|False|NaN,NaN|16||False|0|70|0
+motion=Cutting|13|100|True|True|120,-280|20,-280
+motion=Cutting|14|70|True|True|20,-280|20,-210
+motion=Cutting|15|100|True|True|20,-210|120,-210
+motion=Cutting|16|70|True|True|120,-210|120,-280

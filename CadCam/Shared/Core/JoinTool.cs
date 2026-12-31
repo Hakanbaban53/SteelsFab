@@ -1,9 +1,7 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Runtime.Serialization;
 using System.Diagnostics;
 using System.Globalization;
 using SteelsFab.CommonResources;
@@ -20,8 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
     internal partial class JoinTool : IDrawObject
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             mPolylinePoints ??= [];
             PolylinePointsAll ??= [];
@@ -142,7 +139,6 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [field: NonSerialized]
-        [LegacyName("_mPolylinePointsAll")]
         public List<UnitPoint> PolylinePointsAll { get; set; } = [];
 
         public RectangleF CurrentLocation => BoundingBox;

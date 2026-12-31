@@ -2,22 +2,17 @@ using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotateCompositeDimension : IUndoRedoBase
     {
 #pragma warning restore CS0169
 
-        [ProtoMember(2)]
         private readonly double _Degree;
 
-        [ProtoMember(3)]
         private UnitPoint _ReferencePoint;
 
-        [ProtoMember(4)]
         private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
         private UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint)

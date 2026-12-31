@@ -7,11 +7,9 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class TextMarkTool : IDrawObject
     {
         public TextMarkParameters TextMarkToolParam => (TextMarkParameters)ShapeParam;

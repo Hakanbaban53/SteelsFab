@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Canvases;
@@ -11,19 +10,15 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class GuideTool : IDrawObject
     {
         public GuideParameter GuideParam => (GuideParameter)ShapeParam;
 
-        [ProtoMember(2)]
-        [LegacyName("mGuideType")]
         private CommonEnums.GuideType GuideType { get; set; }
 
         public override bool IsCloseShape => false;

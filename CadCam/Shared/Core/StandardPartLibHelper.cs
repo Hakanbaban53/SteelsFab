@@ -92,12 +92,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static bool SerializePart(PartLibShape shapeToSave, string filePath)
         {
-            return SerializationHelper.ProtoSerialize(shapeToSave, filePath);
+            return SerializationHelper.JsonSerialize(shapeToSave, filePath);
         }
 
         public static PartLibShape? DeserializePart(string filePath)
         {
-            return SerializationHelper.ProtoDeserialize<PartLibShape>(filePath);
+            return SerializationHelper.JsonDeserialize<PartLibShape>(filePath);
         }
     }
 }

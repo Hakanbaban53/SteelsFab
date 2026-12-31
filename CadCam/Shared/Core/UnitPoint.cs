@@ -3,13 +3,11 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
 using System.Xml;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     [LocalizedDescription("Expand_to_see_Line_Points")]
     [TypeConverter(typeof(PropertyTypeConverter))]
-    [ProtoContract]
     internal partial struct UnitPoint : IEquatable<UnitPoint>
     {
         [NonSerialized]
@@ -30,10 +28,8 @@ namespace SteelsFab.CadCam.Shared.Core
         [NonSerialized]
         public static readonly UnitPoint Null = CreateNull();
 
-        [ProtoMember(1)]
         private double mdblX;
 
-        [ProtoMember(2)]
         private double mdblY;
 
         [NonSerialized]
@@ -179,8 +175,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [Browsable(false)]
         public readonly PointF Point => new(Math.Round(mdblX, 6), Math.Round(0.0 - mdblY, 6));
 
-        [ProtoAfterDeserialization]
-        private void ResetCachedFlags()
+        internal void ResetCachedFlags()
         {
             localisEmpty = null;
             localisNaN = null;

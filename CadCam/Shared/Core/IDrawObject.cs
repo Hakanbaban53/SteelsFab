@@ -1,5 +1,3 @@
-using ProtoBuf;
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
@@ -8,7 +6,6 @@ using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Runtime.Serialization;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
@@ -25,16 +22,13 @@ namespace SteelsFab.CadCam.Shared.Core
     internal abstract partial class IDrawObject
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreParentObjectList()
         {
             mlstParentObjects ??= [];
         }
 
         private static long DrawingObjectsCounter;
 
-        [field: ProtoMember(24)]
-        [LegacyName("markingGroupId")]
         public string MarkingGroupId { get; set; } = string.Empty;
 
         public BevelObjects BevelObjects
@@ -60,30 +54,18 @@ namespace SteelsFab.CadCam.Shared.Core
             get => mId; set => mId = value;
         }
 
-        [field: ProtoMember(8)]
-        [LegacyName("mIsParent")]
         public bool IsParent { get; set; }
 
-        [field: ProtoMember(11)]
-        [LegacyName("mFamilyId")]
         public string FamilyId { get; set; } = string.Empty;
 
-        [field: ProtoMember(4)]
-        [LegacyName("mintPointToEdit")]
         public int PointToEdit { get; set; }
 
-        [field: ProtoMember(5)]
-        [LegacyName("mintPointToDraw")]
         public int PointToDraw { get; set; }
 
-        [field: ProtoMember(6)]
-        [LegacyName("mAngle")]
         public int Angle { get; set; }
 
         public abstract bool IsCloseShape { get; }
 
-        [field: ProtoMember(9)]
-        [LegacyName("mShowNodePoint")]
         public bool ShowNodePoint { get; set; }
 
         public abstract CommonEnums.EShape ObjectType { get; }
@@ -141,11 +123,8 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [field: NonSerialized]
-        [LegacyName("_RTreeNode")]
         public RTreeNode? RTreeNode { get; set; }
 
-        [field: ProtoMember(22)]
-        [LegacyName("_objectTypePresentingFor")]
         public CommonEnums.EShape ObjectTypePresentingFor { get; set; }
 
         public abstract List<EndPointsInfo> GetEndPointsInfo();

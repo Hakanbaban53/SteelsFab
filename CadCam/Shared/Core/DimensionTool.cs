@@ -9,23 +9,18 @@ using System.Text;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     // The original CCA dimension type is still supported alongside CompositeDimensionTool.
     internal class DimensionTool : IDrawObject
     {
         private static int blockID = -1;
 
-        [ProtoMember(1)]
         public UnitPoint Point1 { get; set; }
 
-        [ProtoMember(2)]
         public UnitPoint Point2 { get; set; }
 
-        [ProtoMember(3)]
         public UnitPoint PointOfDirection { get; set; }
 
         public DimensionParameter DimensionParam => (DimensionParameter)ShapeParam;

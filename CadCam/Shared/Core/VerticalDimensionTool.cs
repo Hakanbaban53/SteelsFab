@@ -8,11 +8,9 @@ using System.Text;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class VerticalDimensionTool : CompositeDimensionTool
     {
         public VerticalDimensionParameter VerticalDimensionParameter => (VerticalDimensionParameter)ShapeParam;

@@ -2257,7 +2257,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 DataModel.UndoRedoBuffer.Dirty = false;
                 IsDirty = false;
             }
-            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or ProtoBuf.ProtoException)
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException)
             {
                 ExceptionHelper.LogError(ex);
                 await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error).ConfigureAwait(true);

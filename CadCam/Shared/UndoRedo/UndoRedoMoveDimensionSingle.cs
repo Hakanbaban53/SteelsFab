@@ -1,17 +1,13 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoMoveDimensionSingle(UnitPoint offSet, string shapeId) : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private UnitPoint _offset = offSet;
 
-        [ProtoMember(2)]
         private readonly string _shapeId = shapeId;
 
         public bool DoUndo(ICanvas canvas)

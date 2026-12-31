@@ -7407,4 +7407,10 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Fire çizgisinin köşelerine dokun</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Bu dosya eski, bozuk veya desteklenmeyen bir çizim biçiminde. Yalnızca yeni JSON çizim biçimi açılabilir.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Levha stok dosyası '{0}' okunamadı. Dosya sıfırlanmadı veya üzerine yazılmadı.</value>
+  </data>
 </root>

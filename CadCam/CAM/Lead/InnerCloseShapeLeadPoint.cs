@@ -3,11 +3,9 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class InnerCloseShapeLeadPoint : CloseShapeLeadPoint
     {
         private static LeadPoint? MOldLeadPoint { get; set; }

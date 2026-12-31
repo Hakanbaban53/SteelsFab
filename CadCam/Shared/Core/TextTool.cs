@@ -13,12 +13,10 @@ using netDxf;
 using netDxf.Entities;
 using netDxf.Tables;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia.Media;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class TextTool : IDrawObject
     {
         public TextParameter TextParam => (TextParameter)ShapeParam;

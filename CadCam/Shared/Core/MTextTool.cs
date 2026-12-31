@@ -12,11 +12,9 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class MTextTool : IDrawObject
     {
         public MTextParameter MTextParam => (MTextParameter)ShapeParam;

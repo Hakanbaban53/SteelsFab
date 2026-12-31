@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.CommonCut;
 using SteelsFab.CadCam.CAM.Parts;
@@ -8,11 +7,9 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class CutEdgeNotCutEdgeLeadPoint : LeadPoint
     {
 
@@ -22,11 +19,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static double MExtraOffsetDistance { get; set; }
 
-        [ProtoMember(1, AsReference = true)]
-        [LegacyName("targetCloseShape")]
         private CloseShapeTool? TargetCloseShape { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
         internal CloseShapeTool RequireOriginalSideCloseShape()

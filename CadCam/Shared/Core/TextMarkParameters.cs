@@ -1,19 +1,13 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Remnants;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam? textInputParameter, UnitPoint locationPoint) : IShapeParameter
     {
-        [ProtoMember(2)]
         private UnitPoint _location = locationPoint;
 
-        [field: ProtoMember(1, AsReference = true)]
-        [LegacyName("mCloseShapes")]
         public List<CloseShapeTool> TextMarkCloseShapes { get; set; } = markingCloseShapes;
 
         public UnitPoint Location
@@ -21,8 +15,6 @@ namespace SteelsFab.CadCam.Shared.Core
             get => _location; set => _location = value;
         }
 
-        [field: ProtoMember(3, AsReference = true)]
-        [LegacyName("_textInputparam")]
         public RemnantTextInputParam? TextInputParameter { get; set; } = textInputParameter;
 
         public override UnitPoint[] Points

@@ -4,23 +4,17 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoCutEdgeNotCutEdge(string uniqueID, string bevelCloseShapeId, List<IDrawObject> originalShapes) : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private readonly string _camShapeUniqId = uniqueID;
 
-        [ProtoMember(2)]
         private readonly string _closeShapeId = bevelCloseShapeId;
 
-        [ProtoMember(3, AsReference = true)]
         private List<IDrawObject>? _modifiedShapes;
 
-        [ProtoMember(4, AsReference = true)]
         private List<IDrawObject> _originalShapes = originalShapes;
 
         public bool DoUndo(ICanvas canvas)

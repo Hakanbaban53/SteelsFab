@@ -1,92 +1,51 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Data.Providers;
 using SteelsFab.Data.Model;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class LeadSettings
     {
-        [ProtoMember(18)]
         public bool IsOuterLeadInAsArcSelected { get; set; }
 
-        [ProtoMember(19)]
         public bool IsOuterLeadOutAsArcSelected { get; set; }
 
-        [ProtoMember(20)]
         public bool IsInnerLeadInAsArcSelected { get; set; }
 
-        [ProtoMember(21)]
         public bool IsInnerLeadOutAsArcSelected { get; set; }
 
-        [field: ProtoMember(1)]
-        [LegacyName("mOuterLeadInLength")]
         public double OuterLeadInLength { get; set; } = 3.0;
 
-        [field: ProtoMember(2)]
-        [LegacyName("mOuterLeadInAngle")]
         public double OuterLeadInAngle { get; set; } = 45.0;
 
-        [field: ProtoMember(3)]
-        [LegacyName("mOuterLeadOutLength")]
         public double OuterLeadOutLength { get; set; } = 3.0;
 
-        [field: ProtoMember(4)]
-        [LegacyName("mOuterLeadOutAngle")]
         public double OuterLeadOutAngle { get; set; } = 45.0;
 
-        [field: ProtoMember(5)]
-        [LegacyName("mInnerLeadInAngle")]
         public double InnerLeadInAngle { get; set; } = 45.0;
 
-        [field: ProtoMember(6)]
-        [LegacyName("mInnerLeadInLength")]
         public double InnerLeadInLength { get; set; } = 3.0;
 
-        [field: ProtoMember(7)]
-        [LegacyName("mInnerLeadOutAngle")]
         public double InnerLeadOutAngle { get; set; } = 45.0;
 
-        [field: ProtoMember(8)]
-        [LegacyName("mInnerLeadOutLength")]
         public double InnerLeadOutLength { get; set; } = 3.0;
 
-        [field: ProtoMember(9)]
-        [LegacyName("mOuterLeadInArcLength")]
         public double OuterLeadInArcLength { get; set; } = 3.0;
 
-        [field: ProtoMember(10)]
-        [LegacyName("mOuterLeadInArcRadius")]
         public double OuterLeadInArcRadius { get; set; } = 3.0;
 
-        [field: ProtoMember(11)]
-        [LegacyName("mOuterLeadOutArcLength")]
         public double OuterLeadOutArcLength { get; set; } = 3.0;
 
-        [field: ProtoMember(12)]
-        [LegacyName("mOuterLeadOutArcRadius")]
         public double OuterLeadOutArcRadius { get; set; } = 3.0;
 
-        [field: ProtoMember(13)]
-        [LegacyName("mInnerLeadInArcRadius")]
         public double InnerLeadInArcRadius { get; set; } = 3.0;
 
-        [field: ProtoMember(14)]
-        [LegacyName("mInnerLeadInArcLength")]
         public double InnerLeadInArcLength { get; set; } = 3.0;
 
-        [field: ProtoMember(15)]
-        [LegacyName("mInnerLeadOutArcRadius")]
         public double InnerLeadOutArcRadius { get; set; } = 3.0;
 
-        [field: ProtoMember(16)]
-        [LegacyName("mInnerLeadOutArcLength")]
         public double InnerLeadOutArcLength { get; set; } = 3.0;
 
-        [field: ProtoMember(17)]
-        [LegacyName("menmDefaultDirection")]
         public CommonEnums.ERotationDirection DefaultDirectionEnum { get; set; } = CommonEnums.ERotationDirection.CW;
 
         public void InitializeSettingsFromDB(int materialThicknessId, bool useFormulas, bool isLaser)

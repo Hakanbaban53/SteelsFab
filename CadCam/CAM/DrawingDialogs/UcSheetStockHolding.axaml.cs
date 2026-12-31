@@ -223,7 +223,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private static SheetStockDetails? ReadStockDetails(string path)
         {
-            return SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
+            return SerializationHelper.JsonDeserialize<SheetStockDetails>(path);
         }
 
         private async void OnImportClick(object sender, RoutedEventArgs e)
@@ -544,7 +544,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 }
                 stock.SheetFilePath = sheetName;
                 string descriptionPath = Path.Combine(stockDirectory, fileName);
-                _ = SerializationHelper.ProtoSerialize(stock, descriptionPath);
+                _ = SerializationHelper.JsonSerialize(stock, descriptionPath);
                 processed++;
             }
         }

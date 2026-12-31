@@ -1,16 +1,12 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoTextMarkRemove(TextMarkTool textMarkTool, int textMarkIndex) : IUndoRedoBase, IUndoRedoLeadBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly TextMarkTool _TextMarkTool = textMarkTool;
 
-        [ProtoMember(2)]
         private readonly int _TextMarkToolIndex = textMarkIndex;
 
         public bool DoUndo(ICanvas canvas)

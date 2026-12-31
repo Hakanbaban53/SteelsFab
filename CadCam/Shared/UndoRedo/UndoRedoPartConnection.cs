@@ -3,23 +3,17 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoPartConnection(CAMShapeTool camShapeTool, CAMShapeTool otherCamShapeTool, CAMShapeTool secondCamShapeTool, Dictionary<string, UndoRedoPartConnectionData>? connectionData) : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly CAMShapeTool _shape1 = camShapeTool;
 
-        [ProtoMember(2, AsReference = true)]
         private readonly CAMShapeTool _shape2 = otherCamShapeTool;
 
-        [ProtoMember(3, AsReference = true)]
         private readonly CAMShapeTool _newConnectedShape = secondCamShapeTool;
 
-        [ProtoMember(4)]
         private readonly Dictionary<string, UndoRedoPartConnectionData>? _dicShapeWithCommonCutGroupId = connectionData;
 
         public bool DoUndo(ICanvas canvas)

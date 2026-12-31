@@ -7365,4 +7365,10 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Koppintson a maradékvonal sarkaira</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>A fájl régi, sérült vagy nem támogatott rajzformátumot használ. Csak az új JSON rajzformátum nyitható meg.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>A(z) „{0}” lemezkészletfájl nem olvasható. A fájl nem lett alaphelyzetbe állítva vagy felülírva.</value>
+  </data>
 </root>

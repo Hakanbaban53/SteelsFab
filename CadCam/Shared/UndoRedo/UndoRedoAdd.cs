@@ -6,21 +6,15 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
-using ProtoBuf;
-
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoAdd : IUndoRedoBase
     {
 
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _drawObjects;
 
-        [ProtoMember(2, AsReference = true)]
         private List<UndoRedoLeadPoint>? _leadObjs;
 
-        [ProtoMember(3)]
         private readonly CommonEnums.CanvasLayers _CanvasLayerType;
 
         private UndoRedoAdd(ICanvasLayer canvasLayer)

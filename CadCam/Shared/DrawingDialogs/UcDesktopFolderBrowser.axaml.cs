@@ -591,7 +591,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
             }
-            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or NotImplementedException or ProtoBuf.ProtoException)
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or NotImplementedException)
             {
                 ExceptionHelper.LogError(error);
             }

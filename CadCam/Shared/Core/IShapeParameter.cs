@@ -1,5 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Toolpaths;
 using System.Diagnostics;
@@ -41,8 +39,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return OriginalDrawing ?? throw new UnreachableException("OriginalDrawing has no value.");
         }
 
-        [field: ProtoMember(10)]
-        [LegacyName("_IsDirty")]
         public bool IsDirty { get; private set; } = true;
 
         [LocalizedDisplayName("HasEmptyPoint")]

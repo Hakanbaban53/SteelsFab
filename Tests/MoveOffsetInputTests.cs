@@ -30,7 +30,6 @@ namespace SteelsFab.Tests
             return OnUiThread(() =>
             {
                 const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-                ProtoBufInitializer.Init();
                 MainWindow window = new();
                 MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", hidden)!.GetValue(window)!;
                 typeof(MainWorkspace).GetField("startupDrawingTipHandled", hidden)!.SetValue(workspace, true);

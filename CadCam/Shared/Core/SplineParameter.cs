@@ -1,44 +1,31 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal partial class SplineParameter : IShapeParameter
     {
         internal const int MaxDegree = 10;
 
-        [ProtoMember(1)]
         private readonly int mPointsPerControlPoint = 30;
 
-        [ProtoMember(2)]
         private readonly bool calculateKnotVector;
 
-        [ProtoMember(3)]
         private List<UnitPoint> mControlPoints;
 
-        [ProtoMember(4)]
         private List<UnitPoint> mSplinePoints = [];
 
-        [ProtoMember(5, AsReference = true)]
         private List<float> mKnotVector;
 
-        [ProtoMember(6, AsReference = true)]
         private List<float> mWeights;
-        [ProtoMember(10)]
         private List<UnitPoint>? mFitPoints;
 
-        [ProtoMember(11)]
         private List<double>? preciseKnots;
 
-        [ProtoMember(12)]
         private List<double>? preciseWeights;
 
-        [ProtoMember(13)]
         internal bool IsPeriodic { get; private set; }
 
         public List<UnitPoint> ControlPoints
@@ -84,20 +71,14 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        [field: ProtoMember(7)]
-        [LegacyName("mDegree")]
         public int Degree { get; } = 3;
 
         internal IReadOnlyList<double> NurbsKnots => preciseKnots ?? mKnotVector.ConvertAll(value => (double)value);
 
         internal IReadOnlyList<double> NurbsWeights => preciseWeights ?? mWeights.ConvertAll(value => (double)value);
 
-        [field: ProtoMember(8)]
-        [LegacyName("mKnotPointTolerance")]
         public double KnotPointTolerance { get; set; } = 1E-10;
 
-        [field: ProtoMember(9)]
-        [LegacyName("mControlPointTolerance")]
         public double ControlPointTolerance { get; set; } = 1E-10;
 
         public List<UnitPoint>? FitPoints
@@ -180,8 +161,7 @@ namespace SteelsFab.CadCam.Shared.Core
             IsPeriodic = splineParam.IsPeriodic;
         }
 
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
+        internal void RestoreSplineState()
         {
             mSplinePoints ??= [];
             mKnotVector ??= [];

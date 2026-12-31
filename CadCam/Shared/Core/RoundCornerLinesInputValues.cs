@@ -1,12 +1,9 @@
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class RoundCornerLinesInputValues
     {
         [NonZeroPositiveDoubleIndicator]
-        [ProtoMember(1)]
         [LocalizedDisplayName("Radius")]
         [LocalizedDescription("Radius_RoundCorner")]
         public double Radius { get; set; }

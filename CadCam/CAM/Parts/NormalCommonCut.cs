@@ -1,8 +1,6 @@
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class NormalCommonCut : CommonCutType
     {
         public override object Clone()

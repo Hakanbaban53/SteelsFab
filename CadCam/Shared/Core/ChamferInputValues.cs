@@ -1,18 +1,14 @@
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class ChamferInputValues
     {
-        [ProtoMember(1)]
         [NonZeroPositiveDoubleIndicator]
         [LocalizedDescription("Chamfer_Description")]
         [LocalizedDisplayName("First_Distance")]
         public double XDim { get; set; }
 
         [NonZeroPositiveDoubleIndicator]
-        [ProtoMember(2)]
         [LocalizedDisplayName("Second_Distance")]
         [LocalizedDescription("Chamfer_Description")]
         public double YDim { get; set; }

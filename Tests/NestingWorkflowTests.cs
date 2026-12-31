@@ -33,7 +33,6 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
-                ProtoBufInitializer.Init();
                 MainWindow window = new();
                 MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
                 // The startup tip is modal and would hold the test.
@@ -150,7 +149,6 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
-                ProtoBufInitializer.Init();
                 MainWindow window = new();
                 MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
                 // The startup tip is modal and would hold the test.
@@ -185,7 +183,6 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
-                ProtoBufInitializer.Init();
                 MainWindow window = new();
                 MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
                 // The startup tip is modal and would hold the test.

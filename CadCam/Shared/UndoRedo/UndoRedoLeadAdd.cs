@@ -1,17 +1,13 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.CAM.Lead;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoLeadAdd(LeadPoint leadPoint, int index) : IUndoRedoBase, IUndoRedoLeadBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly LeadPoint _addedLeadPoint = leadPoint;
 
-        [ProtoMember(2)]
         private readonly int _leadPointIndex = index;
 
         public bool DoUndo(ICanvas canvas)

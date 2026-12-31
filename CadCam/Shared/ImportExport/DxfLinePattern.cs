@@ -1,8 +1,6 @@
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.ImportExport
 {
-    [ProtoContract]
     internal sealed class DxfLinePattern
     {
         private DxfLinePattern()
@@ -15,10 +13,8 @@ namespace SteelsFab.CadCam.Shared.ImportExport
             Segments = segments;
         }
 
-        [ProtoMember(1)]
         internal string Name { get; private set; } = string.Empty;
 
-        [ProtoMember(2)]
         internal double[] Segments { get; private set; } = [];
 
         internal const string ByLayer = "BYLAYER";

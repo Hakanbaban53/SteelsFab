@@ -1,5 +1,3 @@
-using ProtoBuf;
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
@@ -10,8 +8,6 @@ namespace SteelsFab.CadCam.Shared.Core
     [TypeConverter(typeof(PropertyTypeConverter))]
     internal partial class Arc3Parameter : IShapeParameter
     {
-        [field: ProtoMember(1)]
-        [LegacyName("mType")]
         public CommonEnums.EArc3Type Arc3Type { get; }
 
         public UnitPoint P1

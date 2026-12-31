@@ -1,21 +1,16 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class CloseShapeCuttingSequence
     {
         private static readonly List<BevelCuttingType> defaultCuttingDequence = [BevelCuttingType.Side];
 
-        [field: ProtoMember(1)]
-        [LegacyName("mBevelCuttingSequence")]
         public IEnumerable<BevelCuttingType> BevelCuttingSequence { get; private set; } = defaultCuttingDequence;
 
         private CloseShapeCuttingSequence(IEnumerable<BevelCuttingType> bevelCuttingTypes)

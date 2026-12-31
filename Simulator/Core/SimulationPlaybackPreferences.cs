@@ -2,17 +2,23 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Storage;
 using System;
 using ExceptionHelper = SteelsFab.Data.CommonHelpers.ExceptionHelper;
-using ProtoBuf;
 using SteelsFab.Data.Storage;
 
 namespace SteelsFab.Simulator.Core
 {
-    [ProtoContract]
     internal sealed class SimulationPlaybackPreferences
     {
+        static SimulationPlaybackPreferences()
+        {
+            ConfigurationOverrides.Register(() => new SimulationPlaybackPreferences(),
+                new ConfigurationSettingMember(1, nameof(IsMute), typeof(bool),
+                    value => ((SimulationPlaybackPreferences)value).IsMute,
+                    (value, setting) => ((SimulationPlaybackPreferences)value).IsMute = (bool)(setting
+                        ?? throw new System.IO.InvalidDataException("IsMute cannot be null."))));
+        }
+
         private static string Path => UserSettingsPaths.LegacyConfiguration(SettingsProfile.Simulator);
 
-        [ProtoMember(1)]
         internal bool IsMute { get; set; }
 
         internal static SimulationPlaybackPreferences Load(bool applicationMute)

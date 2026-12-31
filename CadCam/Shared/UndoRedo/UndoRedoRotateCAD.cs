@@ -2,20 +2,15 @@ using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotateCAD : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private readonly double _Degree;
 
-        [ProtoMember(2)]
         private readonly UnitPoint _ReferencePoint;
 
-        [ProtoMember(3, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects;
 
         private UndoRedoRotateCAD(double degree, UnitPoint referencePoint)

@@ -7162,4 +7162,10 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Toque nos vértices da linha do remanescente</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Este ficheiro utiliza um formato de desenho antigo, danificado ou não suportado. Só é possível abrir o novo formato de desenho JSON.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Não é possível ler o ficheiro de stock de chapas '{0}'. O ficheiro não foi reposto nem substituído.</value>
+  </data>
 </root>

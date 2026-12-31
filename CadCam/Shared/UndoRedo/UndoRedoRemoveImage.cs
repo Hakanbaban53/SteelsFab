@@ -1,17 +1,13 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRemoveImage : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _ImageTools;
 
-        [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer;
 
         public UndoRedoRemoveImage(ICanvasLayer canvasLayer, IReadOnlyList<IDrawObject> drawObjects)

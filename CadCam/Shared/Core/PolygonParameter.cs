@@ -1,39 +1,29 @@
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Polygon Parameters")]
-    [ProtoContract(SkipConstructor = true)]
     [TypeConverter(typeof(PropertyTypeConverter))]
     internal class PolygonParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             mlstPolygonPoints ??= [];
         }
 
-        [ProtoMember(1)]
         protected double mRadius;
 
-        [ProtoMember(2)]
         protected int mSides;
 
-        [ProtoMember(3)]
         protected int mStatus;
 
-        [ProtoMember(4)]
         protected UnitPoint mCenterPoint;
 
-        [ProtoMember(5)]
         protected List<UnitPoint> mlstPolygonPoints = [];
 
-        [ProtoMember(6)]
         private double _InclinedAngle;
 
         [Browsable(false)]

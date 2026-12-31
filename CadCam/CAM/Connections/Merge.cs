@@ -6,20 +6,15 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Connections
 {
-    [ProtoContract]
     internal class Merge : IShapeMovement, IRevertConnectionType
     {
-        [ProtoMember(1)]
         public UnitPoint ConnectionPoint1 { get; set; }
 
-        [ProtoMember(2)]
         public UnitPoint ConnectionPoint2 { get; set; }
 
-        [ProtoMember(3)]
         public RevertConnectionTypes RevertConnectionType { get; set; }
 
         public Merge()

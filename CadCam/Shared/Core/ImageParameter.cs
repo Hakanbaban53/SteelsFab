@@ -1,34 +1,22 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.IO;
 using System.Linq;
 using Avalonia.Media.Imaging;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class ImageParameter : IShapeParameter, IDisposable
     {
-        [ProtoMember(1)]
         private double _OldOpacity = -1.0;
 
-        [ProtoMember(4)]
-        [LegacyName("_FilePath")]
         public string FilePath { get; private set; }
 
-        [ProtoMember(5)]
-        [LegacyName("_FileName")]
         public string FileName { get; private set; }
 
-        [ProtoMember(6)]
-        [LegacyName("_FixedBoundingRectangle")]
         public RectangleF FixedBoundingRectangle { get; private set; }
 
-        [ProtoMember(7, AsReference = true)]
-        [LegacyName("_DisplayBoundingRectangle")]
         public RectangleTool DisplayBoundingRectangle { get; private set; }
 
         [NonSerialized]
@@ -37,12 +25,8 @@ namespace SteelsFab.CadCam.Shared.Core
         [NonSerialized]
         private Bitmap? canvasImage;
 
-        [field: ProtoMember(2)]
-        [LegacyName("_Opacity")]
         public double Opacity { get; private set; }
 
-        [field: ProtoMember(3)]
-        [LegacyName("_RotationAngle")]
         public double RotationAngle { get; private set; } = double.NaN;
 
         internal Bitmap? CanvasImage

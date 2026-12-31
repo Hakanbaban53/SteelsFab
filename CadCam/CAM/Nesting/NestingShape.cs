@@ -1,20 +1,15 @@
 using System.IO;
 using System.Xml.Serialization;
 using SteelsFab.CadCam.CAM.Parts;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Nesting
 {
-    [ProtoContract]
     internal class NestingShape
     {
-        [ProtoMember(1)]
         private string? _shapeName;
 
-        [ProtoMember(2)]
         public string? ShapeFilePath { get; set; }
 
-        [ProtoMember(3)]
         public int Quantity { get; set; }
 
         [XmlElement("ShapeName")]
@@ -32,7 +27,6 @@ namespace SteelsFab.CadCam.CAM.Nesting
             set => _shapeName = value;
         }
 
-        [ProtoMember(4)]
         public ExtraInfo? Notes { get; set; }
     }
 }

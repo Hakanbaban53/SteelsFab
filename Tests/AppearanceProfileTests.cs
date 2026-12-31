@@ -3,8 +3,10 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.Storage;
 using System.IO;
+using System;
+using System.Text.Json;
 using Avalonia.Media;
-using ProtoBuf;
+using SteelsFab.CadCam.Shared.ImportExport;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -20,21 +22,9 @@ namespace SteelsFab.Tests
             try
             {
                 string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
-                LegacyDrawingColors oldSettings = new()
-                {
-                    Background = "Snow",
-                    Drawing = "#80123456"
-                };
-                if (legacy)
-                {
-                    using FileStream output = File.Create(path);
-                    output.Write("PB"u8);
-                    Serializer.Serialize(output, oldSettings);
-                }
-                else
-                {
-                    ConfigurationOverrides.Save(path, oldSettings, new LegacyDrawingColors());
-                }
+                string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Settings",
+                    legacy ? "colors.pb" : "colors.overrides.json");
+                File.Copy(fixture, legacy ? path : Path.ChangeExtension(path, ".overrides.json"));
 
                 Configuration configuration = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
                 DisplayColors palette = new(configuration);
@@ -48,20 +38,14 @@ namespace SteelsFab.Tests
                 Configuration reloaded = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
                 Assert.Equal(configuration.DrawingColor, reloaded.DrawingColor);
                 Assert.Equal(Colors.Snow, reloaded.BackgroundColor);
-                LegacyDrawingColors legacyView = ConfigurationOverrides.Load(path, () => new LegacyDrawingColors());
-                Assert.Equal("#00563412", legacyView.Drawing);
+                using JsonDocument document = JsonDocument.Parse(File.ReadAllBytes(Path.ChangeExtension(path, ".overrides.json")));
+                byte[] stored = System.Text.Encoding.UTF8.GetBytes(document.RootElement.GetProperty("Values").GetProperty("8").GetRawText());
+                Assert.Equal("#00563412", DrawingJson.Decode(stored));
             }
             finally
             {
                 directory.Delete(recursive: true);
             }
-        }
-
-        [ProtoContract]
-        private sealed class LegacyDrawingColors
-        {
-            [ProtoMember(7)] public string Background { get; set; } = null!;
-            [ProtoMember(8)] public string Drawing { get; set; } = null!;
         }
 
         [Fact]

@@ -1,9 +1,7 @@
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
-    [ProtoContract(SkipConstructor = true)]
     internal struct SizeF : IEquatable<SizeF>
     {
         [NonSerialized]
@@ -18,10 +16,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         [NonSerialized]
         public static readonly SizeF Empty = CreateEmpty();
 
-        [ProtoMember(1)]
         private double width;
 
-        [ProtoMember(2)]
         private double height;
 
         [NonSerialized]
@@ -103,8 +99,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             }
         }
 
-        [ProtoAfterDeserialization]
-        private void ResetCachedFlags()
+        internal void ResetCachedFlags()
         {
             localisEmpty = null;
             localisNaN = null;

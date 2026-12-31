@@ -5,27 +5,21 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using SteelsFab.CadCam.CAM.Lead;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal partial class SheetInfo
     {
-        [ProtoMember(12, AsReference = true)]
         public RemnantTool? RemnantTool { get; set; }
 
-        [ProtoMember(13, AsReference = true)]
         public List<RemnantTool>? RemnantTools { get; set; }
 
-        [ProtoMember(19, AsReference = true)]
         public List<TextMarkTool>? RemnantTextMarkTools { get; set; }
 
         public ToolPath ToolPath { get; set; } = [];
 
-        [ProtoMember(18, AsReference = true)]
         private Collection<LeadPoint>? SerializedToolPath { get; set; }
 
-        [ProtoBeforeSerialization]
         internal void CaptureToolPath()
         {
             SerializedToolPath = ToolPath is { Count: > 0 }
@@ -33,7 +27,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 : null;
         }
 
-        [ProtoAfterDeserialization]
         internal void RestoreToolPath()
         {
             PartsColletion ??= [];

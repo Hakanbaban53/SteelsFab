@@ -1,40 +1,30 @@
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     [TypeConverter(typeof(PropertyTypeConverter))]
     [Description("Expand to see the Oval Parameters")]
-    [ProtoContract(SkipConstructor = true)]
     internal class RadiusSlotParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             mDrawingObjects ??= [];
         }
 
-        [ProtoMember(6, AsReference = true)]
         private List<IDrawObject> mDrawingObjects = [];
 
-        [ProtoMember(1)]
         public UnitPoint CenterPoint { get; set; }
 
-        [ProtoMember(2)]
         public double OuterRadius { get; set; }
 
-        [ProtoMember(3)]
         public double InnerRadius { get; set; }
 
-        [ProtoMember(4)]
         public double StartAngle { get; set; }
 
-        [ProtoMember(5)]
         public double EndAngle { get; set; }
 
         public List<IDrawObject> DrawingObjects

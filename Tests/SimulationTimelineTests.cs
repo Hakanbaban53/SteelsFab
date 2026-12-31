@@ -1,5 +1,4 @@
 using SteelsFab.Simulator.Core;
-using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Storage;
 using System;
@@ -7,7 +6,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Numerics;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.ImportExport;
 using SteelsFab.Simulator.Visuals;
 using Xunit;
@@ -35,25 +33,9 @@ namespace SteelsFab.Tests
             try
             {
                 string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
-                ApplicationSettingsFixture settings = new()
-                {
-                    Width = 120,
-                    Units = CommonEnums.EMeasurementUnit.INCH,
-                    MaterialId = 42,
-                    Bevel = new BevelSetting { WorkDistance = .25 },
-                    IsMute = true,
-                    UnrelatedSetting = "Existing drawing preference"
-                };
-                if (legacy)
-                {
-                    using FileStream output = File.Create(path);
-                    output.Write("PB"u8);
-                    Serializer.Serialize(output, settings);
-                }
-                else
-                {
-                    ConfigurationOverrides.Save(path, settings, new ApplicationSettingsFixture());
-                }
+                string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Settings",
+                    legacy ? "simulation.pb" : "simulation.overrides.json");
+                File.Copy(fixture, legacy ? path : Path.ChangeExtension(path, ".overrides.json"));
 
                 Configuration profile = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
 
@@ -68,17 +50,6 @@ namespace SteelsFab.Tests
             {
                 directory.Delete(recursive: true);
             }
-        }
-
-        [ProtoContract]
-        private sealed class ApplicationSettingsFixture
-        {
-            [ProtoMember(28)] public double Width { get; set; }
-            [ProtoMember(43)] public int MaterialId { get; set; }
-            [ProtoMember(58)] public CommonEnums.EMeasurementUnit Units { get; set; }
-            [ProtoMember(74, AsReference = true)] public BevelSetting? Bevel { get; set; }
-            [ProtoMember(104)] public bool IsMute { get; set; }
-            [ProtoMember(101)] public string? UnrelatedSetting { get; set; }
         }
 
         [Theory]

@@ -5,11 +5,9 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class AutoCommonCutLeadPoint : CommonCutLeadPoint
     {
         public AutoCommonCutLeadPoint(LeadPoint leadPoint)

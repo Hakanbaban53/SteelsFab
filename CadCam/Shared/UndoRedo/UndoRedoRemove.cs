@@ -1,29 +1,23 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRemove : IUndoRedoBase
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             _leadObjs ??= [];
         }
 
-        [ProtoMember(1)]
         private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = [];
 
-        [ProtoMember(2, AsReference = true)]
         private List<UndoRedoLeadPoint> _leadObjs = [];
 
         public UndoRedoRemove(ICanvasLayer canvasLayer, List<IDrawObject> drawObjects)

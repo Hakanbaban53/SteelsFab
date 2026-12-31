@@ -1,14 +1,9 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Remnants
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class RemnantParameter(UnitPoint[] points) : IShapeParameter
     {
-        [field: ProtoMember(1, AsReference = true)]
-        [LegacyName("mRemnant")]
         public PolyLineTool Remnant { get; set; } = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
 
         public override UnitPoint[] Points

@@ -3,14 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class GroupedPartInfo : BasePartInfo
     {
-        [ProtoMember(1, AsReference = true)]
         private List<IDrawObject>? _parts;
 
         public List<IDrawObject>? Parts

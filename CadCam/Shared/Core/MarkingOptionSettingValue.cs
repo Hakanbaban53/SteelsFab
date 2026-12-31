@@ -1,21 +1,15 @@
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class MarkingOptionSettingValue
     {
-        [ProtoMember(1)]
         public double MarkDrillingPoint { get; set; }
 
-        [ProtoMember(2)]
         public double PierceDrillingPoint { get; set; }
 
-        [ProtoMember(3)]
         public double MarkCirclePoint { get; set; }
 
-        [ProtoMember(4)]
         public double MarkCenterCross { get; set; }
 
         internal void ConvertUnits(ConfigMeasurementUnitConverter configMeasurementUnitConverter)

@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Storage;
@@ -8,18 +7,12 @@ using System.IO;
 using SteelsFab.Data;
 using SteelsFab.Data.Providers;
 using SteelsFab.Data.Storage;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal sealed partial class Configuration
     {
-        [field: ProtoMember(58)]
-        [LegacyName("mMeasurementUnit")]
         internal CommonEnums.EMeasurementUnit SimulationMeasurementUnit { get; private set; }
-        [field: ProtoMember(31, IsRequired = true)]
-        [LegacyName("mCuttingOffset")]
         internal double SimulationCuttingOffset { get; private set; } = 2.0;
         internal double SimulationUnitScale => SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
             ? 1 : ConfigMeasurementUnitConverter.InchesPerMillimeter;
@@ -70,23 +63,18 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return error is IOException or UnauthorizedAccessException or InvalidDataException or FormatException or
             OverflowException or System.Security.SecurityException or DBConcurrencyException or
-            System.Text.Json.JsonException or ProtoException;
+            System.Text.Json.JsonException;
         }
 
-        [ProtoMember(28)]
         private double mSheetWidth = CAM.Sheets.SheetInfo.DefaultWidth;
 
-        [ProtoMember(29)]
         private double mSheetHeight = CAM.Sheets.SheetInfo.DefaultHeight;
-        [ProtoMember(74, AsReference = true)]
         private BevelSetting mBevelSetting = BevelSetting.DefaultSetting();
 
-        [ProtoMember(96)]
         public bool IsLaserMachine { get; set; }
 
         private CommonEnums.SheetPosition sheetPosition;
 
-        [ProtoMember(97)]
         public CommonEnums.SheetPosition SheetPosition
         {
             // Only the first position is supported, whatever a file asks for.
@@ -94,33 +82,20 @@ namespace SteelsFab.CadCam.Shared.Core
             set => sheetPosition = CommonEnums.SheetPosition.Type1;
         }
 
-        [ProtoMember(98)]
         public double SimulationKerf { get; set; }
 
-        [ProtoMember(99)]
         public bool SimulationKerfIsReal { get; set; }
 
-        [ProtoMember(104)]
         public bool IsMute { get; set; }
 
-        [field: ProtoMember(42)]
-        [LegacyName("mMachineId")]
         public int MachineId { get; set; } = 1;
 
-        [field: ProtoMember(43)]
-        [LegacyName("mMaterialId")]
         public int MaterialId { get; set; } = 17;
 
-        [field: ProtoMember(44)]
-        [LegacyName("mMaterialTypeId")]
         public int MaterialTypeId { get; set; } = 41;
 
-        [field: ProtoMember(45)]
-        [LegacyName("mMaterialThicknessId")]
         public int MaterialThicknessId { get; set; } = 51;
 
-        [field: ProtoMember(35)]
-        [LegacyName("mUseOffsetFromDatabase")]
         public bool UseOffsetFromDatabase { get; set; }
 
         public BevelSetting BevelSetting
@@ -134,8 +109,6 @@ namespace SteelsFab.CadCam.Shared.Core
             set => mBevelSetting = value;
         }
 
-        [field: ProtoMember(40)]
-        [LegacyName("mUseLeadSettingsFromDatabase")]
         public bool UseLeadSettingsFromDatabase { get; set; } = true;
 
         private double ReadCatalogCuttingOffset()

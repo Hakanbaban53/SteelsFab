@@ -1,15 +1,12 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using Avalonia;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class AngularDimensionParameter : CompositeDimensionParameter
     {
         private class LineData(bool isOppositeLine, int number, double angle)
@@ -21,25 +18,16 @@ namespace SteelsFab.CadCam.Shared.Core
             public double Angle = angle;
         }
 
-        [ProtoMember(1)]
-        [LegacyName("_OldIntersectionPoint")]
         private UnitPoint OldIntersectionPoint { get; set; }
 
-        [ProtoMember(2)]
-        [LegacyName("_OldDimensionCurveRadius")]
         private double OldDimensionCurveRadius { get; set; }
 
-        [ProtoMember(3)]
-        [LegacyName("_ArcCenterPoint")]
         private UnitPoint AngularArcCenterPoint { get; set; }
 
-        [ProtoMember(4)]
         public UnitPoint Step1point { get; set; }
 
-        [ProtoMember(5)]
         public UnitPoint Step2point { get; set; }
 
-        [ProtoMember(6)]
         public UnitPoint Step3point { get; set; }
 
         public AngularDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject? targetChildObject, IDrawObject otherTargetParentObject, IDrawObject? otherTargetChildObject)

@@ -5,7 +5,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
@@ -27,7 +26,6 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
         }
 
-        [ProtoMember(6, AsReference = true)]
         public ConnectionDataContainer? ConnectionDataContainer { get; set; }
 
         public override void ChangeParameterOrder()

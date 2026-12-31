@@ -2,18 +2,14 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoMirror(IEnumerable<string> items, CommonEnums.EFlipType flipType) : IUndoRedoBase
     {
 
-        [ProtoMember(1, AsReference = true)]
         private readonly List<string> _drawObjectsIds = [.. items];
 
-        [ProtoMember(2)]
         private readonly CommonEnums.EFlipType _flipType = flipType;
 
         public bool DoUndo(ICanvas canvas)

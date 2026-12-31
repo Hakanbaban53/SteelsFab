@@ -1,19 +1,14 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoPropertyEdit(string shapeId, IShapeParameter oldShapeParam, IShapeParameter newShapeParam) : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly IShapeParameter _oldShapeParam = oldShapeParam;
 
-        [ProtoMember(2, AsReference = true)]
         private readonly IShapeParameter _newShapeParam = newShapeParam;
 
-        [ProtoMember(3)]
         private readonly string _shapeId = shapeId;
 
         public bool DoUndo(ICanvas canvas)

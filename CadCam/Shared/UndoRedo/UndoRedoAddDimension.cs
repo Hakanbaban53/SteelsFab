@@ -1,29 +1,22 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoAddDimension(ICanvasLayer canvasLayer, IEnumerable<IDrawObject> items) : IUndoRedoBase
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             _dimensionObjects ??= [];
         }
 
-        [ProtoMember(1, AsReference = true)]
         private List<IDrawObject> _dimensionObjects = [];
 
-        [ProtoMember(2, AsReference = true)]
         private readonly List<string> _dimensionObjectsIds = [.. items.Select(drawObject => drawObject.Id)];
 
-        [ProtoMember(3, AsReference = true)]
         private readonly ICanvasLayer _canvasLayer = canvasLayer;
 
         public bool DoUndo(ICanvas canvas)

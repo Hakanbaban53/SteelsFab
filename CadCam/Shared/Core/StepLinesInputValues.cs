@@ -1,19 +1,15 @@
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class StepLinesInputValues
     {
         [LocalizedDisplayName("First_Distance")]
         [NonZeroPositiveDoubleIndicator]
-        [ProtoMember(1)]
         [LocalizedDescription("Stepline_Description")]
         public double XDim { get; set; }
 
         [LocalizedDescription("Stepline_Description")]
         [NonZeroPositiveDoubleIndicator]
-        [ProtoMember(2)]
         [LocalizedDisplayName("Second_Distance")]
         public double YDim { get; set; }
 
