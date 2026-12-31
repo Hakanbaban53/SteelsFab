@@ -107,11 +107,13 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 },
                 TouchDrags = rested => CurrentCanvas is { IsMultiSelecting: true } or CadCanvas { CurrentCommand: SelectCommand or NoneCommand } ||
                     (!rested && CurrentCanvas?.CurrentCommand is DrawCommand { CanDrawByDragging: true }),
+                TouchGrabs = GrabHandle,
+                TouchHolds = () => CurrentCanvas?.SelectionRectangle == null,
                 TouchDragCanceled = GiveUpTouchDrag,
                 TouchLifted = () =>
                 {
                     // A shape that only lay under the finger would keep looking selected.
-                    if (CurrentCanvas is { DataModel: not null, CurrentCommand: SelectCommand or NoneCommand } canvas)
+                    if (CurrentCanvas is { DataModel: not null, CurrentCommand: SelectCommand or NoneCommand or DrawCommand } canvas)
                     {
                         canvas.DataModel.ClearMouseHoverList();
                         canvas.SnapPoint = null;
@@ -406,6 +408,14 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
 
             return finger;
+        }
+
+        private Vector2? GrabHandle(Vector2 finger)
+        {
+            Vector2 point = CanvasD2D.GetCanvasPointFromScreenPoint(finger);
+            return (CurrentCanvas as CadCanvas)?.HandleUnder(new UnitPoint(point.X, point.Y)) is { } handle
+                ? CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)handle.XWhole, (float)handle.YWhole))
+                : null;
         }
 
         /// <summary>A finger held on a shape starts selecting several; elsewhere it opens the menu, as a right click does.</summary>

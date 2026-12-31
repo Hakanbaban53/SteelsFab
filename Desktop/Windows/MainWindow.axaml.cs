@@ -5364,26 +5364,9 @@ namespace SteelsFab.Desktop.Windows
 
         private void Undo()
         {
-            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand)
+            if (CurrentAppMode == CommonEnums.EApplicationMode.CAD && cadCanvas.CurrentCommand is DrawCommand draw)
             {
-                ((DrawCommand)cadCanvas.CurrentCommand).UpdateLayerGeometry();
-                if (!cadCanvas.DataModel.CanUndo())
-                {
-                    return;
-                }
-                if (cadCanvas.DataModel.UndoRedoBuffer.GetLastUndoCommand() is UndoRedoAdd undoRedoAdd && cadCanvas.NewDrawingObject != null)
-                {
-                    IDrawObject? firstDrawingObject = undoRedoAdd.GetFirstDrawingObject();
-                    if (firstDrawingObject == null)
-                    {
-                        return;
-                    }
-                    UnitPoint point = firstDrawingObject.ShapeParam.Points.First();
-                    cadCanvas.NewDrawingObject.ShapeParam.SetPoint(0, point);
-                }
-                TemporaryTrackSnapPointHelper.ClearAllTrackingPointsAndObjects(cadCanvas);
-                _ = cadCanvas.DataModel.DoUndo(cadCanvas);
-                cadCanvas.DoInvalidate();
+                draw.Undo();
             }
             else
             {

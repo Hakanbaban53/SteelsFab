@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.Core
         /// <summary>The nearest point of the drawing grid step that suits the zoom: 1, 2 or 5 per decade, at least 5 pixels wide.</summary>
         public UnitPoint SnapToGrid(UnitPoint point)
         {
-            double step = GridInterval(GetHitWidth(5.0));
+            double step = GridInterval(GetHitWidth(5.0, inDevicePixels: true));
             return new UnitPoint(Math.Round(point.X / step) * step, Math.Round(point.Y / step) * step);
         }
 
@@ -33,7 +33,8 @@ namespace SteelsFab.CadCam.Shared.Core
             return (minimum <= decade ? 1 : minimum <= 2 * decade ? 2 : minimum <= 5 * decade ? 5 : 10) * decade;
         }
 
-        private double GetHitWidth(double pixels)
+        /// <summary>A size on the screen in drawing units. Dense screens have more device pixels in the same width.</summary>
+        private double GetHitWidth(double pixels, bool inDevicePixels = false)
         {
             CommonCanvas? canvas = CurrentCanvas;
             if (canvas == null)
@@ -42,7 +43,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             // Read the Avalonia view scale on the UI thread.
             double scale = 1.0;
-            Avalonia.Threading.Dispatcher.UIThread.EnsureUIThreadSync(() => scale = canvas.DirectXCanvas?.CanvasD2D.ViewScale ?? 1f);
+            Avalonia.Threading.Dispatcher.UIThread.EnsureUIThreadSync(() => scale = canvas.DirectXCanvas?.CanvasD2D is { } surface
+                ? surface.ViewScale / (inDevicePixels ? 1 : surface.CanvasRenderTarget.Density) : 1);
             return pixels / scale;
         }
 

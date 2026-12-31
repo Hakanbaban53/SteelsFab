@@ -1,4 +1,5 @@
 using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
@@ -319,27 +320,42 @@ namespace SteelsFab.CadCam.CAD.Commands
             ucDrawingInputControlBase = null;
             DeleteGuideLine();
             CurrentCanvas.DataModel.ClearTemporaryLayer();
-            foreach (IDrawObject item in drawObjects)
-            {
-                item.IsRotateObject = false;
-                item.RotateShape(RotationAngle, ReferencePoint);
-                item.UpdateInRTree();
-            }
-            foreach (CompositeDimensionTool compositeDimension in compositeDimensions)
-            {
-                compositeDimension.RotateDimension(RotationAngle, ReferencePoint);
-                compositeDimension.UpdateInRTree();
-            }
-            CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(RotationAngle, ReferencePoint, drawObjects));
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(RotationAngle, ReferencePoint, compositeDimensions));
-            CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            Rotate(CurrentCanvas, drawObjects, compositeDimensions, RotationAngle, ReferencePoint);
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CurrentCanvas.DataModel.UpdateRTree();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
             drawObjects = [];
             compositeDimensions = [];
+        }
+
+        /// <summary>Turns shapes and the dimensions that measure them, as one undo step.</summary>
+        internal static void Rotate(CommonCanvas canvas, List<IDrawObject> shapes, double angle, UnitPoint pivot)
+        {
+            List<CompositeDimensionTool>? all = canvas.GetAllDimensionShapes();
+            Rotate(canvas, shapes, [.. shapes.SelectMany(shape => DimensionHelper.FindAssociatedDimensions(shape, all) ?? []).Distinct()], angle, pivot);
+            canvas.DataModel.ActiveLayer.IsDirty = true;
+            canvas.DataModel.UpdateRTree();
+            canvas.DoInvalidate();
+        }
+
+        private static void Rotate(CommonCanvas canvas, List<IDrawObject> shapes, List<CompositeDimensionTool> dimensions, double angle, UnitPoint pivot)
+        {
+            foreach (IDrawObject item in shapes)
+            {
+                item.IsRotateObject = false;
+                item.RotateShape(angle, pivot);
+                item.UpdateInRTree();
+            }
+            foreach (CompositeDimensionTool dimension in dimensions)
+            {
+                dimension.RotateDimension(angle, pivot);
+                dimension.UpdateInRTree();
+            }
+            canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(angle, pivot, shapes));
+            canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(angle, pivot, dimensions));
+            canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
         private void Reset()
