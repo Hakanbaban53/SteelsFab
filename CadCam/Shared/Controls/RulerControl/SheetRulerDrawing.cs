@@ -16,19 +16,6 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
         private readonly Pen majorMark = new(Brushes.Gray, 0.6);
         private readonly Pen minorMark = new(new SolidColorBrush(foreground), 0.6);
 
-        internal static int MajorIntervalAtZoom(double zoom)
-        {
-            return zoom switch
-            {
-                < 0.1 => 5000,
-                < 0.4 => 500,
-                > 40.0 => 1,
-                > 3.0 => 10,
-                > 1.0 => 50,
-                _ => 100,
-            };
-        }
-
         internal void Draw(DrawingContext context, RectangleF viewport)
         {
             bool horizontal = orientation == RulerOrientation.orHorizontal;
@@ -37,10 +24,10 @@ namespace SteelsFab.CadCam.Shared.Controls.RulerControl
             context.DrawRectangle(new SolidColorBrush(background), border, bounds);
             context.DrawRectangle(null, border, bounds);
 
-            int interval = MajorIntervalAtZoom(zoom);
-            int major = interval == 1 ? 10 : interval;
-            int middle = major / 2;
-            int minor = major / 10;
+            // Marks stand on whole units, so below ten there are fewer of them between two numbers.
+            int major = RulerControl.LabelInterval(zoom);
+            int middle = major % 2 == 0 ? major / 2 : major;
+            int minor = Math.Max(1, major / 10);
             if (horizontal && viewport.Top <= 0)
             {
                 DrawHorizontalMarks(context, viewport, major, middle, minor);

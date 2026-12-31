@@ -57,18 +57,6 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public void SheetRulerKeepsItsExistingZoomThresholds()
-        {
-            Assert.Equal(5000, SheetRulerDrawing.MajorIntervalAtZoom(0.09));
-            Assert.Equal(500, SheetRulerDrawing.MajorIntervalAtZoom(0.1));
-            Assert.Equal(100, SheetRulerDrawing.MajorIntervalAtZoom(0.4));
-            Assert.Equal(100, SheetRulerDrawing.MajorIntervalAtZoom(1));
-            Assert.Equal(50, SheetRulerDrawing.MajorIntervalAtZoom(3));
-            Assert.Equal(10, SheetRulerDrawing.MajorIntervalAtZoom(40));
-            Assert.Equal(1, SheetRulerDrawing.MajorIntervalAtZoom(40.01));
-        }
-
-        [Fact]
         public void ZoomPreservesTheDrawingPointUnderThePointer()
         {
             Matrix3x2 view = new(2, 0, 0, 2, 50, 250);
