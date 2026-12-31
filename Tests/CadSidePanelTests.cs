@@ -193,6 +193,58 @@ namespace SteelsFab.Tests
             Assert.Equal([2, 2], parts.Groups.Where(group => group.Depth == 0).Select(group => group.Count));
         }
 
+        [Theory]
+        [InlineData(0, false)]
+        [InlineData(33, true)]
+        [InlineData(90, true)]
+        [InlineData(141, false)]
+        public void OtherOutlinesAreComparedByDirectionToo(double angle, bool over)
+        {
+            static LineTool[] Corner(double notchWidth, double notchHeight)
+            {
+                (double X, double Y)[] corners = [(0, 0), (100, 0), (100, 50 - notchHeight), (100 - notchWidth, 50 - notchHeight), (100 - notchWidth, 50), (0, 50)];
+                return [.. corners.Select((corner, i) => Line(corner.X, corner.Y, corners[(i + 1) % 6].X, corners[(i + 1) % 6].Y))];
+            }
+
+            UnitPoint middle = new(((50 * 5000) - (85 * 600)) / 4400.0, ((25 * 5000) - (40 * 600)) / 4400.0);
+            IDrawObject[] angled = [.. Corner(30, 20), Circle(middle.XWhole + 20, middle.YWhole, 8), Rectangle(5, 5, 10, 4)];
+            IDrawObject[] flange = [Circle(0, 0, 100), Circle(40, 0, 8), Circle(0, 40, 8), Circle(0, 0, 20)];
+            IDrawObject[][] plates =
+            [
+                angled, Placed(angled),
+                // The hole is as far from the middle, but in another direction.
+                [.. Corner(30, 20), Circle(middle.XWhole, middle.YWhole + 20, 8), Rectangle(5, 5, 10, 4)],
+                // The same size, area and length of cut.
+                Corner(30, 20), Placed(Corner(30, 20)), Corner(20, 30), Corner(30, 20.1),
+                [Rectangle(-50, -50, 300, 200), .. Corner(30, 20)], [Rectangle(-50, -50, 300, 200), .. Corner(20, 30)],
+                flange, Placed(flange),
+                [Circle(0, 0, 100), Circle(40, 0, 8), Circle(-40, 0, 8), Circle(0, 0, 20)]
+            ];
+
+            DrawingParts parts = DrawingParts.Read(plates.SelectMany((plate, i) => plate.Select(shape =>
+            {
+                IDrawObject moved = shape.Clone();
+                moved.Move(new UnitPoint(1000 * i, 0));
+                return moved;
+            })));
+
+            Assert.Equal([1, 1, 1, 1, 1, 1, 2, 2, 2], parts.Groups.Where(group => group.Depth == 0).Select(group => group.Count).Order());
+
+            IDrawObject[] Placed(IDrawObject[] plate)
+            {
+                IDrawObject[] placed = [.. plate.Select(shape => shape.Clone())];
+                if (over)
+                {
+                    CanvasCommandHelper.HandleFlipForCAD([.. placed], CommonEnums.EFlipType.XFlip);
+                }
+                foreach (IDrawObject shape in placed)
+                {
+                    shape.RotateShape(angle, new UnitPoint(50, 25));
+                }
+                return placed;
+            }
+        }
+
         [Fact]
         public void ALyingSlotIsNotAStandingOne()
         {

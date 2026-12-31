@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
+using NetTopologySuite.Algorithm;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
 using NetTopologySuite.Index.Strtree;
@@ -49,40 +50,25 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private sealed record Part(Contour Contour, Region? Region, SelectionFrame Frame, DrawingPartKind Kind, double Width, double Height,
             bool IsRectangle, List<Part> Holes)
         {
-            /// <summary>Two parts are the same when their outlines are and everything in them lies at the same places, also turned or turned over.</summary>
-            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {Form(Contour, Region, Width, Height, IsRectangle)}")
-                + "(" + Places(Region, Frame, IsRectangle, Holes) + ")";
+            /// <summary>
+            /// Parts with another key are different. A plain one is the same as all with its key, also turned or turned over;
+            /// of the others only size and contents stand here, and <see cref="Matches"/> decides.
+            /// </summary>
+            public string Key { get; } = string.Create(CultureInfo.InvariantCulture, $"{Kind} {Width:0.00} {Height:0.00} {(Region == null ? "circle" : IsRectangle ? "rectangle" : "outline")}")
+                + "(" + (IsRectangle && Holes.TrueForAll(hole => hole.IsPlain) ? Places(Frame, Holes) : Join(Holes.Select(hole => hole.Key))) + ")";
+
+            /// <summary>Whether the key alone says everything: circles without holes, and rectangles that hold nothing else than plain parts.</summary>
+            public bool IsPlain { get; } = Region == null ? Holes.Count == 0 : IsRectangle && Holes.TrueForAll(hole => hole.IsPlain);
 
             /// <summary>Turned over along either side; the last four only fit a square, whose sides can change places.</summary>
             private static readonly (bool Swap, int Along, int Up)[] Ways =
                 [(false, 1, 1), (false, -1, 1), (false, 1, -1), (false, -1, -1), (true, 1, 1), (true, -1, 1), (true, 1, -1), (true, -1, -1)];
 
-            private static string Form(Contour contour, Region? region, double width, double height, bool rectangle)
-            {
-                if (rectangle || region == null)
-                {
-                    return rectangle ? "rectangle" : "circle";
-                }
-
-                // Curves are measured in short pieces, which fall a little differently on a turned part. The shift keeps common shares
-                // such as 5/8 away from a rounding limit.
-                string digits = contour.Shapes.All(shape => shape.ShapeParam is LineParameter) ? "0.0000" : "0.00";
-                double shift = digits.Length > 4 ? 0.000013 : 0.0013;
-                return ((region.Area / (width * height)) + shift).ToString(digits, CultureInfo.InvariantCulture) + " " +
-                    ((region.Length / (width + height)) + shift).ToString(digits, CultureInfo.InvariantCulture);
-            }
-
-            private static string Places(Region? region, SelectionFrame frame, bool rectangle, List<Part> holes)
+            private static string Places(SelectionFrame frame, List<Part> holes)
             {
                 if (holes.Count == 0)
                 {
                     return string.Empty;
-                }
-                if (!rectangle)
-                {
-                    // Such an outline has no axes that are sure to be found again when it is turned.
-                    UnitPoint middle = region == null ? frame.Center : Middle(region);
-                    return Join(holes.Select(hole => hole.Key + "@" + Twice(PointHelper.Distance(middle, hole.Frame.Center))));
                 }
 
                 bool wide = frame.Width >= frame.Height;
@@ -122,12 +108,141 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 return (Math.Round(2 * value, 2) + 0.0).ToString("0.00", CultureInfo.InvariantCulture);
             }
+
+            /// <summary>Whether it looks the same however it is turned.</summary>
+            public bool IsRound => Region == null && Holes.Count == 0;
+
+            private Layout? lying;
+
+            /// <summary>Only needed to compare parts that are not plain.</summary>
+            public Layout Lying => lying ??= new Layout(this);
+
+            /// <summary>Whether this part can be laid on another one with the same key, also turned or turned over.</summary>
+            public bool Matches(Part other)
+            {
+                return IsPlain || Lying.Matches(other.Lying);
+            }
         }
 
-        // Regions are in contour coordinates, where Y points down.
-        private static UnitPoint Middle(Region region)
+        /// <summary>Outline and holes of a part as seen from its middle.</summary>
+        private sealed class Layout
         {
-            return region.Centroid is { IsEmpty: false } middle ? new UnitPoint(middle.X, -middle.Y) : new UnitPoint(0, 0);
+            private readonly Coordinate[] corners;
+            private readonly (Coordinate Place, Part Hole)[] holes;
+            private readonly double[] reaches;
+            private readonly double area;
+
+            /// <summary>Whether nothing in the part is a curve drawn in short pieces, which fall a little differently once it is turned.</summary>
+            private readonly bool exact;
+
+            /// <summary>How far apart two places may be and still be the same one.</summary>
+            private readonly double near;
+
+            /// <summary>What is laid on what: the straight edges, or on a round plate, which has none, the holes.</summary>
+            private readonly Coordinate[] marks;
+
+            public Layout(Part part)
+            {
+                Coordinate middle = Center(part);
+                corners = [.. part.Region?.Coordinates.Select(point => From(middle, point)) ?? []];
+                holes = [.. part.Holes.Select(hole => (From(middle, Center(hole)), hole)).OrderByDescending(hole => Length(hole.Item1))];
+                reaches = [.. holes.Select(hole => Length(hole.Place))];
+                area = part.Region?.Area ?? 0;
+                exact = (part.Region == null || part.Contour.Shapes.All(shape => shape.ShapeParam is LineParameter or RectangleParameter))
+                    && part.Holes.TrueForAll(hole => hole.IsRound || hole.Lying.exact);
+                near = CommonConstants.MeetTolerance / (exact ? 10 : 2);
+                marks = part.Region == null
+                    ? [.. holes.Select(hole => hole.Place)]
+                    : [.. corners.Zip(corners.Skip(1), From).Where(edge => Length(edge) >= 0.05 * part.Width).OrderByDescending(Length)];
+                if (part.Region != null && (marks.Length == 0 || Length(marks[0]) < 0.2 * part.Width))
+                {
+                    // Pieces of a curve say nothing about how the part lies.
+                    marks = [];
+                }
+            }
+
+            public bool Matches(Layout other)
+            {
+                if (Math.Abs(area - other.area) > near * Math.Sqrt(area) * 4 || reaches.Zip(other.reaches).Any(pair => Math.Abs(pair.First - pair.Second) > near))
+                {
+                    return false;
+                }
+
+                // Without a mark, as on an ellipse or with only a hole in the middle, there is nothing more to tell.
+                return marks.Length == 0 || Length(marks[0]) < near || other.marks.Any(to =>
+                    (corners.Length > 0 || Math.Abs(Length(to) - Length(marks[0])) < near) && Turn.Between(marks[0], to).Any(turn => Fits(other, turn)));
+            }
+
+            private bool Fits(Layout other, Turn turn)
+            {
+                double slack = exact ? near : 1.5 * CommonConstants.MeetTolerance;
+                return Array.TrueForAll(holes, own =>
+                {
+                    Coordinate place = turn.Of(own.Place);
+                    return Array.Exists(other.holes, hole => hole.Place.Distance(place) < near && hole.Hole.Key == own.Hole.Key &&
+                        (own.Hole.IsRound || own.Hole.Lying.Fits(hole.Hole.Lying, turn)));
+                }) && Lies(corners, other.corners, turn, slack) && Lies(other.corners, corners, turn.Back, slack);
+            }
+
+            /// <summary>Whether all corners lie on the other outline, once they are turned.</summary>
+            private static bool Lies(Coordinate[] corners, Coordinate[] outline, Turn turn, double slack)
+            {
+                // Neighbours usually lie on neighbouring edges.
+                int at = 0;
+                return Array.TrueForAll(corners, corner =>
+                {
+                    Coordinate point = turn.Of(corner);
+                    for (int step = 0; step < outline.Length - 1; step++)
+                    {
+                        int edge = (at + step) % (outline.Length - 1);
+                        if (DistanceComputer.PointToSegment(point, outline[edge], outline[edge + 1]) < slack)
+                        {
+                            at = edge;
+                            return true;
+                        }
+                    }
+                    return false;
+                });
+            }
+
+            private static Coordinate Center(Part part)
+            {
+                return part.Region?.Centroid.Coordinate ?? new Coordinate(part.Frame.Center.XWhole, -part.Frame.Center.YWhole);
+            }
+
+            private static Coordinate From(Coordinate from, Coordinate to)
+            {
+                return new Coordinate(to.X - from.X, to.Y - from.Y);
+            }
+
+            private static double Length(Coordinate way)
+            {
+                return Math.Sqrt((way.X * way.X) + (way.Y * way.Y));
+            }
+        }
+
+        /// <summary>Turns around the middle, and turns over first if asked.</summary>
+        private readonly record struct Turn(double Sin, double Cos, bool Over)
+        {
+            public Turn Back => Over ? this : this with { Sin = -Sin };
+
+            /// <summary>All turns that lay one direction along another.</summary>
+            public static IEnumerable<Turn> Between(Coordinate from, Coordinate to)
+            {
+                double start = Math.Atan2(from.Y, from.X), end = Math.Atan2(to.Y, to.X);
+                foreach (bool over in new[] { false, true })
+                {
+                    (double sin, double cos) = Math.SinCos(end + (over ? start : -start));
+                    yield return new Turn(sin, cos, over);
+                    yield return new Turn(-sin, -cos, over);
+                }
+            }
+
+            public Coordinate Of(Coordinate point)
+            {
+                double y = Over ? -point.Y : point.Y;
+                return new Coordinate((point.X * Cos) - (y * Sin), (point.X * Sin) + (y * Cos));
+            }
         }
 
         public IReadOnlyList<DrawingPartGroup> Groups { get; private init; } = [];
@@ -414,9 +529,27 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 rectangle, holes);
         }
 
+        /// <summary>Parts with the same key, apart where their outlines or holes do not lie on each other.</summary>
+        private static List<List<Part>> Split(IEnumerable<Part> alike)
+        {
+            List<List<Part>> groups = [];
+            foreach (Part part in alike)
+            {
+                if (groups.Find(group => group[0].Matches(part)) is { } same)
+                {
+                    same.Add(part);
+                }
+                else
+                {
+                    groups.Add([part]);
+                }
+            }
+            return groups;
+        }
+
         private static void AddGroups(List<DrawingPartGroup> groups, IEnumerable<Part> parts, int depth)
         {
-            foreach (List<Part> same in parts.GroupBy(part => part.Key).Select(group => group.ToList())
+            foreach (List<Part> same in parts.GroupBy(part => part.Key).SelectMany(Split)
                 .OrderBy(group => group[0].Kind == DrawingPartKind.Hole).ThenByDescending(group => depth == 0 ? group[0].Width : 0)
                 .ThenBy(group => group[0].Width))
             {
