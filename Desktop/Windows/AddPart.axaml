@@ -166,7 +166,7 @@
                   </DataGridTemplateColumn>
                   <DataGridTemplateColumn Width="48*" MinWidth="110" SortMemberPath="ShapeName">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" /></DataTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                       <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
@@ -177,7 +177,7 @@
                   <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
                   <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" /></DataTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                       <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
@@ -185,7 +185,7 @@
                   </DataGridTemplateColumn>
                   <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note1">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" /></DataTemplate>
+                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                       <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
