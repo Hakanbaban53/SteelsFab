@@ -4,7 +4,7 @@ using System.Linq;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
-using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 
 namespace SteelsFab.CadCam.CAD.Canvases
@@ -16,26 +16,48 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private const double CatchDegrees = 2;
         private readonly CadCanvas canvas;
         private readonly List<IDrawObject> originals;
-        private readonly UnitPoint pivot;
+        private readonly SelectionFrame frame;
+        private readonly int side;
         private readonly double pressedAt;
         private List<IDrawObject> current;
 
-        private SelectionRotate(CadCanvas canvas, UnitPoint pivot, UnitPoint pointer)
+        private SelectionRotate(CadCanvas canvas, SelectionFrame frame, int side, UnitPoint pointer)
         {
             this.canvas = canvas;
             originals = current = [.. canvas.DataModel.SelectedObjects];
-            this.pivot = pivot;
+            this.frame = frame;
+            this.side = side;
             pressedAt = Direction(pointer);
         }
 
         /// <summary>How far the shapes are turned, in degrees, counter-clockwise.</summary>
         public double Angle { get; private set; }
 
+        /// <summary>The frame of the shapes as they are turned now.</summary>
+        public SelectionFrame Frame => frame with { Angle = frame.Angle + Angle };
+
+        /// <summary>The handle goes around with the shapes.</summary>
+        public (UnitPoint At, UnitPoint Edge, UnitPoint Pivot) Current => Place(canvas, Frame, side);
+
+        private UnitPoint Pivot => frame.Center;
+
         /// <summary>
-        /// Where the handle is and the middle of the frame edge it stands on; null when there is nothing to turn. It stands above the
-        /// shapes, or below their size label when there is no room above.
+        /// Where the handle is and the middle of the frame edge it stands on; null when there is nothing to turn. It stands on the top
+        /// of the frame, or on another side when there is no room on the screen.
         /// </summary>
         public static (UnitPoint At, UnitPoint Edge, UnitPoint Pivot)? Handle(CadCanvas canvas)
+        {
+            return Find(canvas) is { } found ? Place(canvas, found.Frame, found.Side) : null;
+        }
+
+        public static SelectionRotate? Start(CadCanvas canvas, UnitPoint pointer)
+        {
+            return Find(canvas) is { } found && PointHelper.Distance(Place(canvas, found.Frame, found.Side).At, pointer) <= canvas.HandleReach
+                ? new SelectionRotate(canvas, found.Frame, found.Side, pointer)
+                : null;
+        }
+
+        private static (SelectionFrame Frame, int Side)? Find(CadCanvas canvas)
         {
             if (canvas.CurrentCommand is not (SelectCommand or NoneCommand) || canvas.IsMultiSelecting ||
                 canvas.DirectXCanvas?.CanvasD2D is not { } surface || canvas.DataModel.SelectedCount is 0 or >= 100)
@@ -49,29 +71,36 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return null;
             }
 
-            RectangleF bounds = RectangleHelper.GetExactBounds(shapes);
-            double unit = surface.CanvasRenderTarget.Density / surface.ViewScale;
-            double x = bounds.X + (bounds.Width / 2), bottom = bounds.Y, top = bounds.Y + bounds.Height;
-            UnitPoint pivot = new(x, bottom + (bounds.Height / 2));
-            // Far enough from the edge for a finger to tell it from the handle in the middle of that edge.
-            double above = top + ((surface.IsTouchInput ? 42 : 26) * unit);
-            bool fits = surface.GetScreenPointFromCanvasPoint(new System.Numerics.Vector2((float)x, (float)above)).Y >= 12 * surface.CanvasRenderTarget.Density;
-            return fits
-                ? (new UnitPoint(x, above), new UnitPoint(x, top), pivot)
-                : (new UnitPoint(x, bottom - (52 * unit)), new UnitPoint(x, bottom), pivot);
+            SelectionFrame frame = SelectionFrame.Of(shapes, canvas.TurnedShape);
+            double margin = 12 * surface.CanvasRenderTarget.Density;
+            int[] sides = [0, 2, 1, 3];
+            int free = Array.FindIndex(sides, side =>
+            {
+                UnitPoint at = Place(canvas, frame, side).At;
+                System.Numerics.Vector2 screen = surface.GetScreenPointFromCanvasPoint(new System.Numerics.Vector2((float)at.XWhole, (float)at.YWhole));
+                return screen.X >= margin && screen.Y >= margin && screen.X <= (surface.Bounds.Width * surface.CanvasRenderTarget.Density) - margin &&
+                    screen.Y <= (surface.Bounds.Height * surface.CanvasRenderTarget.Density) - margin;
+            });
+            return (frame, free < 0 ? 2 : sides[free]);
         }
 
-        public static SelectionRotate? Start(CadCanvas canvas, UnitPoint pointer)
+        /// <summary>The side counts quarter turns counter-clockwise from the top of the frame.</summary>
+        private static (UnitPoint At, UnitPoint Edge, UnitPoint Pivot) Place(CadCanvas canvas, SelectionFrame frame, int side)
         {
-            return Handle(canvas) is { } handle && PointHelper.Distance(handle.At, pointer) <= canvas.HandleReach
-                ? new SelectionRotate(canvas, handle.Pivot, pointer)
-                : null;
+            DrawingCanvasSurface surface = canvas.DirectXCanvas!.CanvasD2D;
+            double unit = surface.CanvasRenderTarget.Density / surface.ViewScale;
+            UnitPoint edge = side switch { 0 => frame.At(0, 1), 1 => frame.At(-1, 0), 2 => frame.At(0, -1), _ => frame.At(1, 0) };
+            (double sin, double cos) = Math.SinCos((frame.Angle + (90 * side) + 90) * Math.PI / 180);
+            // Far enough from the edge for a finger to tell it from the handle in the middle of that edge; further below, where the size stands.
+            double above = surface.IsTouchInput ? 42 : 26;
+            double arm = (above + ((52 - above) * Math.Max(0, -sin))) * unit;
+            return (new UnitPoint(edge.XWhole + (arm * cos), edge.YWhole + (arm * sin)), edge, frame.Center);
         }
 
         /// <summary>Shows the shapes turned to the pointer; nothing is recorded yet.</summary>
         public void Move(UnitPoint pointer)
         {
-            if (PointHelper.Distance(pivot, pointer) <= 0)
+            if (PointHelper.Distance(Pivot, pointer) <= 0)
             {
                 return;
             }
@@ -96,7 +125,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Cancel();
             if (angle != 0)
             {
-                RotateCadCommand.Rotate(canvas, originals, angle, pivot);
+                RotateCadCommand.Rotate(canvas, originals, angle, Pivot);
+                canvas.TurnedShape = (originals.MaxBy(shape => shape.GetBoundingRectWOThreshold() is var box ? (double)box.Width * box.Height : 0)!, frame.Angle + angle);
             }
         }
 
@@ -113,13 +143,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private IDrawObject Turned(IDrawObject original)
         {
             IDrawObject turned = original.Clone();
-            turned.RotateShape(Angle, pivot);
+            turned.RotateShape(Angle, Pivot);
             return turned;
         }
 
         private double Direction(UnitPoint pointer)
         {
-            return Math.Atan2(pointer.YWhole - pivot.YWhole, pointer.XWhole - pivot.XWhole) * 180 / Math.PI;
+            return Math.Atan2(pointer.YWhole - Pivot.YWhole, pointer.XWhole - Pivot.XWhole) * 180 / Math.PI;
         }
 
         /// <summary>Whole degrees, held for a moment at every 15; a tenth of a degree when snapping is off.</summary>

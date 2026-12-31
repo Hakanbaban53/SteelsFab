@@ -526,7 +526,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 CurrentCanvas.NewDrawingObject is { ObjectType: not CommonEnums.EShape.JoinTool } pulled &&
                 pulled.GetBoundingRectWOThreshold() is { } size && (size.Width > 0 || size.Height > 0))
             {
-                _ = DrawSize(target, [pulled], pulled.GetBoundingRectWOThreshold(), above: true);
+                DrawSize(target, [pulled], pulled.GetBoundingRectWOThreshold(), above: true);
             }
 
             if (CurrentCanvas.CurrentCommand is not (SelectCommand or NoneCommand) ||
@@ -547,15 +547,17 @@ namespace SteelsFab.CadCam.CAD.Canvases
             Point[] radiusHandles = CurrentCanvas is CadCanvas cad
                 ? [.. CornerRadiusDrag.Handles(cad, out _, out _, out _).Select(handle => new Point(handle.At.X, -handle.At.Y).Transform(view))]
                 : [];
-            Avalonia.Rect frame = DrawSize(target, selected, bounds);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             Point[] corners = CurrentCanvas is CadCanvas group
                 ? [.. SelectionResize.Handles(group, out _).Select(corner => new Point(corner.X, -corner.Y).Transform(view))]
                 : [];
-            // While the shapes turn, their frame changes all the time and only the angle matters.
-            Point[] turn = CurrentCanvas.CurrentCommand is not SelectCommand { TurnedBy: not null } && CurrentCanvas is CadCanvas turned && SelectionRotate.Handle(turned) is { } rotate
+            SelectionRotate? turning = (CurrentCanvas.CurrentCommand as SelectCommand)?.Turning;
+            (UnitPoint At, UnitPoint Edge, UnitPoint Pivot)? handle = turning?.Current ?? (CurrentCanvas is CadCanvas turned ? SelectionRotate.Handle(turned) : null);
+            Point[] turn = handle is { } rotate
                 ? [new Point(rotate.Edge.X, -rotate.Edge.Y).Transform(view), new Point(rotate.At.X, -rotate.At.Y).Transform(view)]
                 : [];
+            // The size makes way for the handle.
+            DrawSize(target, selected, bounds, above: turn.Length > 0 && turn[1].Y > turn[0].Y + 1 && new Point(0, -bounds.Bottom).Transform(view).Y >= 40);
             if (radiusHandles.Length > 0 || selected.Count > 1 || turn.Length > 0)
             {
                 IBrush accent = colors.GetBrush(colors.SelectedObjectColor);
@@ -570,14 +572,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         context.DrawGeometry(null, ring, turnArrow);
                     }
 
-                    foreach (Point handle in radiusHandles)
+                    foreach (Point radius in radiusHandles)
                     {
-                        context.DrawEllipse(Brushes.White, ring, handle, 4.5, 4.5);
+                        context.DrawEllipse(Brushes.White, ring, radius, 4.5, 4.5);
                     }
 
                     if (selected.Count > 1)
                     {
-                        context.DrawRectangle(null, new Pen(accent, 1), frame);
+                        SelectionFrame frame = turning?.Frame ?? SelectionFrame.Of(selected, (CurrentCanvas as CadCanvas)?.TurnedShape);
+                        UnitPoint[] ends = [frame.At(-1, -1), frame.At(1, -1), frame.At(1, 1), frame.At(-1, 1)];
+                        context.DrawGeometry(null, new Pen(accent, 1), new PolylineGeometry(ends.Select(end => new Point(end.X, -end.Y).Transform(view)), isFilled: true));
                     }
 
                     foreach (Point corner in corners)
@@ -588,8 +592,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        /// <summary>The size under the shapes, or above them where a finger does not cover it; returns where they are on the screen.</summary>
-        private Avalonia.Rect DrawSize(CanvasRenderTarget target, List<IDrawObject> shapes, UnitRectangle bounds, bool above = false)
+        /// <summary>The size under the shapes, or above them where a finger does not cover it.</summary>
+        private void DrawSize(CanvasRenderTarget target, List<IDrawObject> shapes, UnitRectangle bounds, bool above = false)
         {
             Avalonia.Matrix view = ScreenView(target);
             // The view works in contour coordinates, where Y points down.
@@ -607,7 +611,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 context.DrawRectangle(colors.GetBrush(colors.SelectedObjectColor), null, label, 4, 4);
                 context.DrawText(text, new Point(label.X + 6, label.Y + 2));
             }, EdgeMode.Antialias, Avalonia.Matrix.CreateScale(target.Density, target.Density));
-            return frame;
         }
 
         /// <summary>From the drawing to screen units, so that handles and labels are as large on a phone as on a monitor.</summary>
@@ -669,6 +672,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 ? $"Ø {Format(circle.Radius * 2)}"
                 : selected.Count == 1 && selected[0].ShapeParam is LineParameter line
                     ? Format(line.Length)
+                : selected.Count == 1 && selected[0].ShapeParam is RectangleParameter rectangle
+                    ? $"{Format(rectangle.BrowsableWidth)} × {Format(rectangle.BrowsableHeight)}"
                     : $"{Format(Math.Abs(bounds.Width))} × {Format(Math.Abs(bounds.Height))}";
         }
 

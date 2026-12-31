@@ -75,6 +75,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return shape is DimensionTool or CompositeDimensionTool || Math.Max(bounds.Width, bounds.Height) >= 2 * HandleReach;
         }
 
+        /// <summary>The shape last turned by its handle and how its frame stands since, so that the handle stays on its side.</summary>
+        internal (IDrawObject Shape, double Angle)? TurnedShape { get; set; }
+
         /// <summary>The handle of the selection that the pointer is on, in the order in which a press looks for them.</summary>
         internal UnitPoint? HandleUnder(UnitPoint pointer)
         {
