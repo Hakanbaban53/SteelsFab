@@ -4,7 +4,6 @@ using System.Linq;
 using NetTopologySuite.Geometries;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
-using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Region = NetTopologySuite.Geometries.Geometry;
 
 namespace SteelsFab.CadCam.CAD.Canvases
@@ -29,12 +28,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
         }
         private readonly IReadOnlyList<IDrawObject> holes;
         private readonly Outline plate;
-        private readonly List<IDrawObject> obstacles;
+        private readonly Lazy<List<IDrawObject>> obstacles;
         private readonly double[] columns;
         private readonly double[] rows;
         private readonly Region boundary;
 
-        private CadHoleRelations(IReadOnlyList<IDrawObject> holes, Outline plate, List<IDrawObject> obstacles)
+        private CadHoleRelations(IReadOnlyList<IDrawObject> holes, Outline plate, Lazy<List<IDrawObject>> obstacles)
         {
             this.holes = holes;
             this.plate = plate;
@@ -87,15 +86,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     selectedBounds.Any(bounds => ContainsBounds(shape.GetBoundingRectWOThreshold(), bounds)))
                 .Select(shape => new Outline(shape, CloseShapeTool.CreateCloseShapeFromDrawObject(shape.Clone()).GetContourRegion(Tolerance)))
                 .Where(outline => !outline.Region.IsEmpty && outline.Region.IsValid).OrderBy(outline => outline.Area)];
-            List<IDrawObject> open = [.. contours.Where(shape => !shape.IsCloseShape).Select(shape => shape.Clone())];
-            if (open.Count > 0)
-            {
-                outlines.AddRange(CloseShapeTool.GetClosedShape(open, CommonConstants.MeetTolerance, keepOpenShapes: false, keepOriginals: true)
-                    .Where(shape => shape.IsCloseShape)
+            // The same goes for outlines of loose or joined edges, which take much longer to close.
+            List<(IReadOnlyList<IDrawObject> Shapes, RectangleF Bounds)> runs = [.. DrawingParts.Pieces(contours.Where(shape => !shape.IsCloseShape))
+                .Select(run => (run, run.Select(shape => shape.GetBoundingRectWOThreshold()).Aggregate(RectangleF.Union)))];
+            outlines = [.. outlines.Concat(Close(runs.Where(run => selectedBounds.Any(bounds => ContainsBounds(run.Bounds, bounds))))
                     .Select(shape => new Outline(shape, shape.GetContourRegion(Tolerance)))
-                    .Where(outline => !outline.Region.IsEmpty && outline.Region.IsValid));
-                outlines = [.. outlines.OrderBy(outline => outline.Area)];
-            }
+                    .Where(outline => !outline.Region.IsEmpty && outline.Region.IsValid))
+                .OrderBy(outline => outline.Area)];
             Dictionary<IDrawObject, Outline> byShape = outlines.ToDictionary(outline => outline.Shape);
             Outline? common = null;
             foreach (IDrawObject hole in selected)
@@ -123,10 +120,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 return null;
             }
             RectangleF plateBounds = common.Shape.GetBoundingRectWOThreshold();
-            return new CadHoleRelations(selected, common, [.. contours.Where(shape => shape.IsCloseShape)
-                .Concat(outlines.Select(outline => outline.Shape).Where(shape => !contours.Contains(shape)))
+            // Only an edit needs to know what else is in the plate.
+            return new CadHoleRelations(selected, common, new Lazy<List<IDrawObject>>(() => [.. contours.Where(shape => shape.IsCloseShape)
+                .Concat<IDrawObject>(Close(runs.Where(run => ContainsBounds(plateBounds, run.Bounds) && !ContainsBounds(run.Bounds, plateBounds))))
                 .Where(shape => shape != common.Shape &&
-                !selected.Contains(shape) && ContainsBounds(plateBounds, shape.GetBoundingRectWOThreshold()))]);
+                !selected.Contains(shape) && ContainsBounds(plateBounds, shape.GetBoundingRectWOThreshold()))]));
+
+            static IEnumerable<CloseShapeTool> Close(IEnumerable<(IReadOnlyList<IDrawObject> Shapes, RectangleF Bounds)> runs)
+            {
+                return runs.SelectMany(run => DrawingParts.Outlines(run.Shapes, keepOpenShapes: false)).Where(shape => shape.IsCloseShape);
+            }
         }
 
         /// <summary>Returns detached parameters, or no change for invalid, unsafe or inapplicable input.</summary>
@@ -190,7 +193,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
         {
             Point center = plate.Region.Factory.CreatePoint(new Coordinate(circle.CenterPoint.X, -circle.CenterPoint.Y));
             return plate.Region.Covers(center) && boundary.Distance(center) + Tolerance >= circle.Radius &&
-                obstacles.All(obstacle => Clears(obstacle, circle, center));
+                obstacles.Value.TrueForAll(obstacle => Clears(obstacle, circle, center));
         }
 
         private bool Clears(IDrawObject obstacle, CircleParameter circle, Point center)

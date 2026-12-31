@@ -347,8 +347,14 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private static CloseShapeTool? Close(List<IDrawObject> chain)
         {
+            return Outlines(chain, keepOpenShapes: true) is [{ } outline] ? outline : null;
+        }
+
+        /// <summary>The outlines that a run of connected shapes makes up, as copies.</summary>
+        internal static List<CloseShapeTool> Outlines(IEnumerable<IDrawObject> chain, bool keepOpenShapes)
+        {
             return CloseShapeTool.GetClosedShape([.. chain.SelectMany(Edges).Select(shape => shape.Clone())], CommonConstants.MeetTolerance,
-                keepOpenShapes: true, keepOriginals: true) is [{ } outline] ? outline : null;
+                keepOpenShapes, keepOriginals: true);
 
             // A joined shape as a whole is read as a line of many short pieces, which is slow and loses its arcs.
             static IEnumerable<IDrawObject> Edges(IDrawObject shape)
