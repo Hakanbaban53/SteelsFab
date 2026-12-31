@@ -393,7 +393,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 size = $"{group.Count} × {size}";
             }
 
-            Button row = Choice(group.Kind == DrawingPartKind.Hole ? "circle" : group.IsRectangle ? "rectangle" : "polygon",
+            Button row = Choice(group.IsCircle ? "circle" : group.IsRectangle ? "rectangle" : "polygon",
                 KindName(group), size, group.Depth, group.Shapes);
             Mark(row, group);
             return row;

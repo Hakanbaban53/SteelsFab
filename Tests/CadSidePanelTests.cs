@@ -92,7 +92,7 @@ namespace SteelsFab.Tests
         [Fact]
         public void ASquareCutOutOfADiscLiesInIt()
         {
-            Assert.Equal(["0 1 Hole Ø100", "1 1 Cutout 60 × 40"], Describe(DrawingParts.Read([Circle(0, 0, 100), Rectangle(-30, -20, 60, 40)])));
+            Assert.Equal(["0 1 Plate Ø100", "1 1 Cutout 60 × 40"], Describe(DrawingParts.Read([Circle(0, 0, 100), Rectangle(-30, -20, 60, 40)])));
             // Its corners reach over the edge of the disc, though it is no wider than the disc.
             Assert.DoesNotContain(DrawingParts.Read([Circle(0, 0, 100), Rectangle(-40, -40, 80, 80)]).Groups, group => group.Depth > 0);
         }
