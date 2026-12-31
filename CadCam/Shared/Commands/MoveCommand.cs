@@ -177,41 +177,23 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!CanExecute())
+            if (CanExecute())
             {
-                return;
+                ShowCommandStatus();
+                HandlePointer(mousePoint, commandSenderType);
             }
-            ShowCommandStatus();
-            CommandParam.MousePoint = mousePoint;
-            MousePoint = mousePoint;
-            switch (commandSenderType)
-            {
-                case CommandEnums.CommandSenderType.MouseDown:
-                    HandleClick(CommandParam.MousePoint);
-                    break;
-                case CommandEnums.CommandSenderType.MouseMove:
-                    HandleMouseMove(CommandParam.MousePoint);
-                    break;
-                case CommandEnums.CommandSenderType.MouseDownRight:
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                    PromptForDistanceAndAngle(CommandParam.MousePoint);
-                    break;
-                case CommandEnums.CommandSenderType.MouseUp:
-                    FinishDrag();
-                    break;
-                case CommandEnums.CommandSenderType.None:
-                default:
-                    break;
-            }
-            CurrentCanvas.DoInvalidate();
         }
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!CanExecute())
+            if (CanExecute())
             {
-                return;
+                HandlePointer(mousePoint, commandSenderType);
             }
+        }
+
+        private void HandlePointer(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
             CommandParam.MousePoint = mousePoint;
             MousePoint = mousePoint;
             switch (commandSenderType)

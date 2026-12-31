@@ -113,29 +113,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute())
-            {
-                MousePoint = mousePoint;
-                HitList = hitList;
-                switch (commandSenderType)
-                {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        HandlePointerDown();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        UpdateSelectionRectangle();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                        HandlePointerUp();
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
-                ShowCommandStatus();
-                CurrentCanvas.DoInvalidate();
-            }
+            HitList = hitList;
+            Execute(mousePoint, commandSenderType);
         }
 
         /// <summary>How far the selection is being turned right now; null when it is not.</summary>
