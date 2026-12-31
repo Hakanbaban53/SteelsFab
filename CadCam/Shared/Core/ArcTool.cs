@@ -255,18 +255,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return !(arcParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter) : null;
         }
 
-        public override UnitPoint[] OffsetEndPoints(double offsetBy)
-        {
-            ArcTool arcTool = (ArcTool)Clone();
-            double newRadius = arcTool.ArcParam.Radius + offsetBy;
-            arcTool.ArcParam.ChangeRadius(newRadius);
-            return
-            [
-                arcTool.ArcParam.StartPoint,
-                arcTool.ArcParam.EndPoint
-            ];
-        }
-
         internal override Entity GetDXFEntity()
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);

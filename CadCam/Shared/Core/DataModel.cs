@@ -2,7 +2,6 @@ using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
-using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
@@ -556,50 +555,6 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public override void DeleteShapesWithLeadPoints(IEnumerable<IDrawObject> lstDrawObjs, IEnumerable<UndoRedoLeadPoint> lstLeads)
-        {
-            lock (drawingLock)
-            {
-                List<IDrawObject> shapesToDelete = [.. lstDrawObjs];
-                if (shapesToDelete.Count == 0)
-                {
-                    return;
-                }
-                bool flag = false;
-                Dictionary<ICanvasLayer, List<IDrawObject>> dictionary = [];
-                foreach (IDrawObject lstDrawObj in shapesToDelete)
-                {
-                    foreach (ICanvasLayer canvasLayer in CanvasLayers)
-                    {
-                        if (canvasLayer.Objects.Contains(lstDrawObj))
-                        {
-                            canvasLayer.DeleteObject(lstDrawObj);
-                            if (!dictionary.TryGetValue(canvasLayer, out List<IDrawObject>? value))
-                            {
-                                dictionary.Add(canvasLayer, [lstDrawObj]);
-                            }
-                            else
-                            {
-                                value.Add(lstDrawObj);
-                            }
-                            flag = true;
-                            break;
-                        }
-                    }
-                    if (!flag)
-                    {
-                        BackgroundLayer.DeleteObject(lstDrawObj);
-                    }
-                }
-                if (flag && UndoRedoBuffer.CanCapture)
-                {
-                    UndoRedoRemove undoRedoRemove = lstLeads.Any() ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
-                    UndoRedoBuffer.AddCommand(undoRedoRemove);
-                }
-                ResetSelection();
-            }
-        }
-
         public override void DeleteAllObject(bool includeInformerlayer = true)
         {
             lock (drawingLock)
@@ -780,53 +735,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     item.Move(offset);
                     ((DrawingLayer)ActiveLayer).AddObject(item);
                     AddObjectToSelectedList(item);
-                }
-                if (UndoRedoBuffer.CanCapture)
-                {
-                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
-                }
-            }
-        }
-
-        public override void CopyObjectsForCopyCommand(IEnumerable<IDrawObject> objects)
-        {
-            lock (drawingLock)
-            {
-                RemoveSelectedObjects();
-                List<IDrawObject> list = [];
-                foreach (IDrawObject item in objects.Select(drawObject => drawObject.Clone()))
-                {
-                    list.Add(item);
-                    ((DrawingLayer)ActiveLayer).AddObject(item);
-                    AddObjectToSelectedList(item);
-                }
-                if (DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(InactiveLayer))
-                {
-                    DimensionUpdateHelper.UpdateCloneObjectsInMapping(list);
-                }
-                if (UndoRedoBuffer.CanCapture)
-                {
-                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
-                }
-            }
-        }
-
-        public override void CopyObjectsForCopyCommandCAM(IEnumerable<IDrawObject> objects)
-        {
-            lock (drawingLock)
-            {
-                RemoveSelectedObjects();
-                List<IDrawObject> list = [];
-                foreach (IDrawObject item in objects.Select(drawObject => drawObject.Clone()))
-                {
-                    list.Add(item);
-                    ((DrawingLayer)ActiveLayer).AddObject(item);
-                    AddObjectToSelectedList(item);
-                }
-                if (DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(InactiveLayer))
-                {
-                    IReadOnlyList<IDrawObject> iDrawObjectsFromCamShape = DimensionUpdateHelper.GetIDrawObjectsFromCamShape([.. list.Cast<IDrawObject>()]);
-                    DimensionUpdateHelper.UpdateAssociatedDrawingObjectIds(this, iDrawObjectsFromCamShape);
                 }
                 if (UndoRedoBuffer.CanCapture)
                 {
@@ -1073,61 +981,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public override List<IDrawObject> GetHitObjectsWithOverlap(ICanvas canvas, UnitPoint point)
-        {
-            ArgumentNullException.ThrowIfNull(canvas);
-            if (canvas.Type == CommonEnums.CanvasType.CAD)
-            {
-                return [.. from layer in canvas.DataModel.CanvasLayers.Take(1)
-                        where layer.Visible
-                        from shape in layer.Objects
-                        where shape.PointInObject(canvas, point)
-                        select shape];
-            }
-            List<IDrawObject> list = [];
-            foreach (ICanvasLayer canvasLayer in canvas.DataModel.CanvasLayers)
-            {
-                if (!canvasLayer.Visible)
-                {
-                    continue;
-                }
-                foreach (IDrawObject @object in canvasLayer.Objects)
-                {
-                    if (@object.PointInObject(canvas, point))
-                    {
-                        list.Add(@object);
-                    }
-                    else
-                    {
-                        if (@object is not CAMShapeTool part)
-                        {
-                            continue;
-                        }
-                        if (part.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape is { } topBevelCloseShape && topBevelCloseShape.PointInObject(canvas, point))
-                        {
-                            list.Add(topBevelCloseShape);
-                        }
-                        if (part.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevelCloseShape && bottomBevelCloseShape.PointInObject(canvas, point))
-                        {
-                            list.Add(bottomBevelCloseShape);
-                        }
-                        foreach (CloseShapeTool closedShapeInnerObject in part.CAMShapeParam.ClosedShapeInnerObjects)
-                        {
-                            if (closedShapeInnerObject.TopBevelCloseShape != null && closedShapeInnerObject.TopBevelCloseShape.PointInObject(canvas, point))
-                            {
-                                list.Add(closedShapeInnerObject.TopBevelCloseShape);
-                            }
-                            if (closedShapeInnerObject.BottomBevelCloseShape != null && closedShapeInnerObject.BottomBevelCloseShape.PointInObject(canvas, point))
-                            {
-                                list.Add(closedShapeInnerObject.BottomBevelCloseShape);
-                            }
-                        }
-                    }
-                }
-            }
-            return list;
-        }
-
         public override void Save(string filePath)
         {
             lock (drawingLock)
@@ -1223,27 +1076,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public override void SetUndoRedoRotatedShapes(IEnumerable<string> lstShapeIds, double degree, UnitPoint referencePoint)
-        {
-            if (UndoRedoBuffer.CanCapture && degree != 0.0)
-            {
-                UndoRedoBuffer.AddCommand(new UndoRedoRotate(lstShapeIds, degree, referencePoint));
-            }
-        }
-
         public override void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.EFlipType flipType)
         {
             if (UndoRedoBuffer.CanCapture && lstShapeIds.Any())
             {
                 UndoRedoBuffer.AddCommand(new UndoRedoMirror(lstShapeIds, flipType));
-            }
-        }
-
-        public override void SetUndoRedoConnectPart(CAMShapeTool shape, CAMShapeTool otherShape, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId)
-        {
-            if (UndoRedoBuffer.CanCapture)
-            {
-                UndoRedoBuffer.AddCommand(new UndoRedoPartConnection(shape, otherShape, newConnectedShape, dicShapeWithCommonCutGroupId));
             }
         }
 

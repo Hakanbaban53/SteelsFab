@@ -248,10 +248,6 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public virtual void ScaleDimension(double xFactor, double yFactor)
-        {
-        }
-
         internal override Entity? GetDXFEntity()
         {
             return null;

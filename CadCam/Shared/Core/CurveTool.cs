@@ -423,18 +423,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return !(curveParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter) : null;
         }
 
-        public override UnitPoint[] OffsetEndPoints(double offsetBy)
-        {
-            CurveTool curveTool = (CurveTool)Clone();
-            double newRadius = curveTool.CurveParam.Radius + offsetBy;
-            curveTool.CurveParam.ChangeRadius(newRadius);
-            return
-            [
-                curveTool.CurveParam.StartPoint,
-                curveTool.CurveParam.EndPoint
-            ];
-        }
-
         internal override Entity GetDXFEntity()
         {
             return CurveParam.Direction != CommonEnums.EArc3PDirection.kCW

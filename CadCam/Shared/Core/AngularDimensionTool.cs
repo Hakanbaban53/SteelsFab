@@ -74,10 +74,6 @@ namespace SteelsFab.CadCam.Shared.Core
             AngularDimensionParameter?.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
         }
 
-        public override void ScaleDimension(double xFactor, double yFactor)
-        {
-        }
-
         public override EntityObject? GetNetDxfDimension(string blockName)
         {
             Block? dimensionBlock = GetDimensionBlock(blockName);

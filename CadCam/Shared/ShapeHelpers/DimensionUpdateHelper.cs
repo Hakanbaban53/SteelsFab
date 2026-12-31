@@ -1,7 +1,5 @@
-using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
-using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -124,76 +122,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static void UpdateCloneObjectsInMapping(IReadOnlyList<IDrawObject> drawObjects)
-        {
-            for (int i = 0; i < flippedDimensionStates.Count; i++)
-            {
-                ArgumentNullException.ThrowIfNull(drawObjects);
-                flippedDimensionStates[i].CloneId = drawObjects[i].Id;
-            }
-        }
-
-        public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel, IReadOnlyList<IDrawObject> drawObjects)
-        {
-            if (drawObjects == null || drawObjects.Count == 0 || flippedDimensionStates.Count == 0)
-            {
-                return;
-            }
-            ArgumentNullException.ThrowIfNull(dataModel);
-            List<DimensionTool> list = [.. dataModel.InactiveLayer.Objects.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Dimension).Cast<DimensionTool>()];
-            if (list == null || list.Count == 0)
-            {
-                return;
-            }
-            for (int num = 0; num < flippedDimensionStates.Count; num++)
-            {
-                string cloneId = flippedDimensionStates[num].CloneId;
-                string id = drawObjects[num].Id;
-                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == cloneId))];
-                if (dimensions == null || dimensions.Count <= 0)
-                {
-                    continue;
-                }
-                for (int index = 0; index < dimensions.Count; index++)
-                {
-                    DimensionTool dimensionTool = dimensions[index];
-                    if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == cloneId))
-                    {
-                        _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(cloneId);
-                        dimensionTool.DimensionParam.AssociatedIDrawObjects.Add(id);
-                    }
-                }
-            }
-        }
-
         public static void ClearOriginalCloneObjectMapping()
         {
             flippedDimensionStates.Clear();
-        }
-
-        public static IReadOnlyList<IDrawObject> GetIDrawObjectsFromCamShape(IReadOnlyList<IDrawObject> drawObjects)
-        {
-            List<IDrawObject> list = [];
-            foreach (IDrawObject item in drawObjects.ToList())
-            {
-                if (item is not CAMShapeTool)
-                {
-                    continue;
-                }
-                CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                foreach (IDrawObject drawingObject in (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
-                {
-                    list.Add(drawingObject);
-                }
-                foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
-                {
-                    foreach (IDrawObject otherDrawingObject in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
-                    {
-                        list.Add(otherDrawingObject);
-                    }
-                }
-            }
-            return list;
         }
 
         public static bool IsAnyDimensionExistOnCanvas(CommonCanvas commonCanvas)

@@ -17,20 +17,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class RotationHelper
     {
-        public static void RotateSelectedOnly(CommonCanvas commonCanvas, double rotationAngle)
-        {
-            ArgumentNullException.ThrowIfNull(commonCanvas);
-            commonCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight([.. commonCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()]);
-            UnitPoint referencePoint = RectangleHelper.RectangleCenterPoint(boundingRectangleLight);
-            RotateParts(commonCanvas, [.. commonCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()], rotationAngle);
-            commonCanvas.DataModel.SetUndoRedoRotatedShapes([.. from camShape in commonCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
-                                                                 select camShape.UniqueID], rotationAngle, referencePoint);
-            DimensionUpdateHelper.RotationAngle = rotationAngle;
-            DimensionUpdateHelper.ReferencePoint = referencePoint;
-            commonCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-        }
-
         public static void RotateParts(CommonCanvas commonCanvas, IReadOnlyList<CAMShapeTool> camShapes, double rotationAngle)
         {
             ArgumentNullException.ThrowIfNull(camShapes);
