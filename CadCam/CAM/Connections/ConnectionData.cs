@@ -3,29 +3,21 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Connections
 {
-    [ProtoContract]
     internal class ConnectionData : IShapeMovement
     {
-        [ProtoMember(1)]
         public int ConnectionIndex { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
         public LineTool? ConnectionLine1 { get; set; }
 
-        [ProtoMember(3, AsReference = true)]
         public LineTool? ConnectionLine2 { get; set; }
 
-        [ProtoMember(4, AsReference = true)]
         public ShapeData ShapeData1 { get; set; }
 
-        [ProtoMember(5, AsReference = true)]
         public ShapeData ShapeData2 { get; set; }
 
-        [ProtoMember(6, AsReference = true)]
         public List<CAMShapeTool> ParticipantCamShapes { get; set; }
 
         public ConnectionData()

@@ -1,5 +1,4 @@
 using Avalonia.Media;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -29,73 +28,50 @@ namespace SteelsFab.CadCam.Shared.Core
         private static readonly string DefaultNotCutEdgeColorStr = Color.FromRgb(byte.MaxValue, 0, 0).ToString("X", null);
         private static readonly string DefaultCrossHairLinesColorStr = Color.FromRgb(128, 0, 128).ToString("X", null);
 
-        [ProtoMember(1)]
         private string mOpenShapeColorStr = DefaultOpenShapeColorStr;
 
-        [ProtoMember(2)]
         private string mToolPathColorStr = DefaultToolPathColorStr;
 
-        [ProtoMember(3)]
         private string mLeadInColorStr = DefaultLeadInColorStr;
 
-        [ProtoMember(4)]
         private string mLeadOutColorStr = DefaultLeadOutColorStr;
 
-        [ProtoMember(5)]
         private string mRemnantColorStr = DefaultRemnantColorStr;
 
-        [ProtoMember(6)]
         private string mInvalidRemnantColorStr = DefaultInvalidRemnantColorStr;
 
-        [ProtoMember(7)]
         private string mBGColorStr = DefaultBackgroundColorStr;
 
-        [ProtoMember(8)]
         private string mDGColorStr = DefaultDrawingColorStr;
 
-        [ProtoMember(9)]
         private string mObjectColorStr = DefaultObjSelectColorStr;
 
-        [ProtoMember(10)]
         private string mMarkingColorStr = DefaultMarkingColorStr;
 
-        [ProtoMember(11)]
         private string mSnapPointColorStr = DefaultSnapPointColorStr;
 
-        [ProtoMember(12)]
         private string mTrackLineColorStr = DefaultTrackLineColorStr;
 
-        [ProtoMember(13)]
         private string mAcquiredSnapPointColorStr = DefaultAcquiredSnapPointColorStr;
 
-        [ProtoMember(14)]
         private string mDimensionColorStr = DefaultDimensionColorStr;
 
-        [ProtoMember(15)]
         private string mGuideLineColorStr = DefaultGuideLineColorStr;
 
-        [ProtoMember(16)]
         private string mPiercingHoleColorStr = DefaultPiercingHoleColorStr;
 
-        [ProtoMember(17)]
         private string mBevelPiercingHoleColorStr = DefaultBevelPiercingHoleColorStr;
 
-        [ProtoMember(18)]
         private string mZeroPiercingHoleColorStr = DefaultZeroPiercingHoleColorStr;
 
-        [ProtoMember(19)]
         private string mTopBevelColorStr = DefaultTopBevelColorStr;
 
-        [ProtoMember(20)]
         private string mBottomBevelColorStr = DefaultBottomBevelColorStr;
 
-        [ProtoMember(21)]
         private string mCutEdgeColorStr = DefaultCutEdgeColorStr;
 
-        [ProtoMember(22)]
         private string mNotCutEdgeColorStr = DefaultNotCutEdgeColorStr;
 
-        [ProtoMember(23)]
         private string mCrossHairLinesColorStr = DefaultCrossHairLinesColorStr;
 
         public Color BackgroundColor

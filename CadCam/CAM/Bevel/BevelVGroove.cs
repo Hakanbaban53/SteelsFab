@@ -1,11 +1,9 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Bevel
 {
-    [ProtoContract]
     internal class BevelVGroove : IBevel
     {
         public override BevelType Type => BevelType.VGroove;

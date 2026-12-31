@@ -1,22 +1,14 @@
-using SteelsFab.CadCam.Shared.ImportExport;
-using ProtoBuf;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class ScaleInputParam
     {
-        [ProtoMember(2)]
         private double _currentScalingFactor;
 
-        [ProtoMember(3)]
         private double _desiredScalingFactor;
 
-        [field: ProtoMember(1)]
         [LocalizedDisplayName("SCALE_VALUE")]
         [IsUnsignedDouble(true)]
         [LocCategory("SCALE")]
-        [LegacyName("_scalingFactor")]
         public double ScalingFactor { get; set; }
 
         [IsUnsignedDouble(true)]

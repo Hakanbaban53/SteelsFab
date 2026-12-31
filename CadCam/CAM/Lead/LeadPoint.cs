@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
@@ -10,11 +9,9 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal abstract class LeadPoint : ICloneable
     {
         public enum MeetingPoint
@@ -26,126 +23,85 @@ namespace SteelsFab.CadCam.CAM.Lead
             DoesNotMeet
         }
 
-        [ProtoMember(1, AsReference = true)]
         private IDrawObject? _LeadInObject;
 
-        [ProtoMember(2, AsReference = true)]
         private IDrawObject? _LeadOutObject;
 
-        [ProtoMember(3, AsReference = true)]
         private List<IDrawObject> _drawObjects = [];
-        [ProtoMember(4)]
         public bool IsGeneratedBasedOnNewStrategy;
 
-        [ProtoMember(5)]
         public UnitPoint LineStartPoint;
 
-        [ProtoMember(6)]
         public UnitPoint LineEndPoint;
 
-        [ProtoMember(7)]
         public UnitPoint LeadInPoint;
 
-        [ProtoMember(8)]
         public UnitPoint LiloPointOnShape;
 
-        [ProtoMember(9)]
         public UnitPoint LiPointOnShape;
 
-        [ProtoMember(10)]
         public UnitPoint LoPointOnShape;
 
-        [ProtoMember(11)]
         public bool IsLiloPointOnShapeDifferent;
 
-        [ProtoMember(12)]
         public UnitPoint LeadOutPoint;
 
-        [ProtoMember(13, AsReference = true)]
         public CAMShapeTool? CamShape;
 
-        [ProtoMember(14)]
         public CommonEnums.ERotationDirection CuttingDirection;
 
-        [ProtoMember(15)]
         public CommonEnums.EOperationMode OperationMode;
 
-        [ProtoMember(16)]
         public UnitPoint LeadInArcCenterPoint;
 
-        [ProtoMember(17)]
         public UnitPoint LeadOutArcCenterPoint;
 
-        [ProtoMember(18)]
         public bool IsLeadInAsArcSelected;
 
-        [ProtoMember(19)]
         public bool IsLeadOutAsArcSelected;
 
-        [ProtoMember(20)]
         public double LeadInAngle;
 
-        [ProtoMember(21)]
         public double LeadOutAngle;
 
-        [ProtoMember(22)]
         public double LeadInRadius;
 
-        [ProtoMember(23)]
         public double LeadOutRadius;
 
-        [ProtoMember(24)]
         public double LeadInLength;
 
-        [ProtoMember(25)]
         public double LeadOutLength;
 
-        [ProtoMember(26)]
         public int CommonCutGroupIndex = -1;
 
-        [ProtoMember(27)]
         public double PreviousLeadInObjectAngle = -1.0;
 
-        [ProtoMember(28)]
         public UnitPoint PiercingHoleCenterPoint = UnitPoint.Empty;
 
-        [ProtoMember(29)]
         public double PiercingHoleRadius = -1.0;
 
-        [ProtoMember(31)]
         public BevelCuttingType Type;
 
-        [ProtoMember(41, AsReference = true)]
         private LeadObjectCuttingDirection? m_LeadObjectCuttingDirection;
 
-        [ProtoMember(30)]
         public CommonEnums.LeadPointType LeadPointType { get; set; }
 
-        [ProtoMember(32, AsReference = true)]
         public IDrawObject? LastCutEdge { get; private set; }
 
-        [ProtoMember(33)]
         public bool IsBevelPiercing { get; private set; }
 
-        [ProtoMember(34)]
         public bool IsOuterLead { get; set; }
 
-        [ProtoMember(35)]
         public double LeadInCAxisStartAngle { get; set; }
 
-        [ProtoMember(36)]
         public double LeadInCAxisEndAngle { get; set; }
 
-        [ProtoMember(37)]
         public double LeadOutCAxisStartAngle { get; set; }
 
-        [ProtoMember(38)]
         public double LeadOutCAxisEndAngle { get; set; }
 
-        [ProtoMember(39, AsReference = true)]
         public IDrawObject? OriginalDrawObject { get; set; }
 
-        [ProtoMember(40)]
         public bool IsModified { get; set; }
 
         public IDrawObject? LeadInObject
@@ -223,7 +179,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             get => _drawObjects; set => _drawObjects = value;
         }
 
-        [LegacyName("_cuttingDrawingObjects")]
         public List<IDrawObject>? CuttingDrawingObjects { get; set; } = [];
 
         public LeadObjectCuttingDirection LeadCuttingDirection
@@ -231,8 +186,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             get => m_LeadObjectCuttingDirection ??= new LeadObjectCuttingDirection(CuttingDirection); set => m_LeadObjectCuttingDirection = value;
         }
 
-        [field: ProtoMember(42, AsReference = true)]
-        [LegacyName("m_LeadObjectFlyCut")]
         public FlyCutData? FlyCutData { get; set; }
 
         public static void UpdateLeadObjectLength(LeadPoint leadPoint, IDrawObject? drawObject, bool isLeadOutSelected)

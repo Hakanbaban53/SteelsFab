@@ -8,25 +8,19 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoAddMarkingOption : IUndoRedoBase
     {
 
-        [ProtoMember(1, AsReference = true)]
         public MarkingOptions MarkingOptionType { get; set; }
 
-        [ProtoMember(2)]
         public Dictionary<string, List<CloseShapeTool>>? CamShapeAndMakedShapes { get; set; }
 
-        [ProtoMember(3)]
         public Dictionary<string, List<IDrawObject>>? DrawObjectsWithParentShapes { get; set; }
 
-        [ProtoMember(4)]
         public Dictionary<string, List<MappedData>>? CamShapeAndMarkedShapesMapping { get; set; }
 
         public UndoRedoAddMarkingOption(MarkingOptions markingOptions, Dictionary<string, List<CloseShapeTool>> camShapeAndMakedShapes)

@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Reports
         internal static ConsumableCostInfo LoadPrices(string path)
         {
             return ConfigurationOverrides.Load(path, () => new ConsumableCostInfo(),
-                SerializationHelper.XmlDeserialize<ConsumableCostInfo>);
+                ConfigurationOverrides.ReadLegacyPrices);
         }
 
         public static bool SaveConsumableCostInfo(ConsumableCostInfo prices)

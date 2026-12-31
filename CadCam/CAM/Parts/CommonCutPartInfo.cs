@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class CommonCutPartInfo : BasePartInfo
     {
-        [ProtoMember(1, AsReference = true)]
         public List<CommonCutType>? CommonCutTypes { get; set; }
 
         public CommonCutPartInfo()

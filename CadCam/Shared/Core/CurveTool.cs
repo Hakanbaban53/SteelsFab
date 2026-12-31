@@ -12,12 +12,10 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class CurveTool : IDrawObject
     {
         public CurveParameter CurveParam => (CurveParameter)ShapeParam;

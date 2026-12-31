@@ -9,11 +9,9 @@ using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
 using netDxf.Tables;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class AngularDimensionTool : CompositeDimensionTool
     {
         public AngularDimensionParameter AngularDimensionParameter => (AngularDimensionParameter)ShapeParam;

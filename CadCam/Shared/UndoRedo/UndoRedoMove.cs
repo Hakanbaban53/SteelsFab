@@ -5,17 +5,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-using ProtoBuf;
-
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoMove(UnitPoint moveOffset, IEnumerable<IDrawObject> items) : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _drawObjects = [.. items];
 
-        [ProtoMember(2)]
         private UnitPoint _offset = moveOffset;
 
         internal void Apply(bool undo)

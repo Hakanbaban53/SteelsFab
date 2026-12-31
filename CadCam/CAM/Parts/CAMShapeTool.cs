@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.ImportExport;
 using SteelsFab.CadCam.Shared.Canvases;
@@ -11,13 +10,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Lead;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia.Media;
 using SteelsFab.CadCam.CAM.Rendering;
 
@@ -48,8 +45,6 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public RectangleF CurrentLocation => CAMShapeParam.RequireClosedShapeOuterLayer().CurrentLocation;
 
-        [field: ProtoMember(8)]
-        [LegacyName("_DrawingFillColor")]
         public string? DrawingFillColor { get; set; } = TransparentFill;
 
         public UnitPoint DrawingOffset
@@ -84,8 +79,6 @@ namespace SteelsFab.CadCam.CAM.Parts
             get => CAMShapeParam.RequireClosedShapeOuterLayer().DistanceOffset; set => CAMShapeParam.RequireClosedShapeOuterLayer().DistanceOffset = value;
         }
 
-        [field: ProtoMember(9)]
-        [LegacyName("mRotation")]
         public int Rotation { get; set; } = 1;
 
         public double RotationAngle
@@ -100,29 +93,17 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public bool HasHoles => CAMShapeParam.ClosedShapeInnerObjects.Count > 0;
 
-        [field: ProtoMember(12)]
-        [LegacyName("mShapeIndex")]
         public int ShapeIndex { get; set; } = -1;
 
-        [field: ProtoMember(13)]
-        [LegacyName("mHoleIndex")]
         public int HoleIndex { get; set; } = -1;
 
         /// <summary>Gets or sets the part index stored independently of its hole index.</summary>
-        [field: ProtoMember(14)]
-        [LegacyName("mIDIndex")]
         public int IDIndex { get; set; } = -1;
 
-        [field: ProtoMember(15)]
-        [LegacyName("mUniqueID")]
         public string UniqueID { get; set; } = string.Empty;
 
-        [field: ProtoMember(17)]
-        [LegacyName("mGroupId")]
         public int GroupId { get; set; } = -1;
 
-        [field: ProtoMember(18)]
-        [LegacyName("mCommoncutGroupId")]
         public int CommoncutGroupId { get; set; } = DefaultCommonCutGroupId;
 
         public void UpdateMeasurements()
@@ -1575,10 +1556,7 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
             return null;
         }
-
-        [ProtoAfterDeserialization]
-        [OnDeserialized]
-        private void RestoreCommonCutGroup(StreamingContext streamingContext)
+        internal void RestoreCommonCutGroup()
         {
             if (CommoncutGroupId == -1)
             {

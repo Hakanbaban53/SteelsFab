@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.ImportExport;
 using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Sheets;
@@ -15,7 +16,6 @@ using Avalonia.Headless;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using PdfSharp.Pdf.IO;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.Data;
 using Xunit;
@@ -138,9 +138,9 @@ namespace SteelsFab.Tests
 
             Assert.Equal(prefix, settings.FileNamePrefix);
             using MemoryStream stream = new();
-            Serializer.Serialize(stream, settings);
+            DrawingJson.Serialize(stream, settings);
             stream.Position = 0;
-            Assert.Equal(prefix, Serializer.Deserialize<PdfExportSettings>(stream).FileNamePrefix);
+            Assert.Equal(prefix, DrawingJson.Deserialize<PdfExportSettings>(stream).FileNamePrefix);
         }
 
         [Fact]

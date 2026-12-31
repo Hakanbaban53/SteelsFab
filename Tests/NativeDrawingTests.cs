@@ -5,12 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using Avalonia;
 using netDxf.Entities;
-using ProtoBuf;
-using ProtoBuf.Meta;
 using SkiaSharp;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
@@ -22,24 +19,6 @@ namespace SteelsFab.Tests
     public sealed class NativeDrawingTests
     {
         internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
-
-        [Theory]
-        [InlineData("PBpayload", true)]
-        [InlineData("PB", true)]
-        [InlineData("PPpayload", false)]
-        [InlineData("P", false)]
-        [InlineData("", false)]
-        [InlineData("B", false)]
-        public void ProtobufHeaderRequiresBothMagicBytes(string prefix, bool expected)
-        {
-            using MemoryStream input = new(Encoding.ASCII.GetBytes(prefix));
-
-            Assert.Equal(expected, ProtobufDrawingFile.ReadHeader(input));
-            if (expected)
-            {
-                Assert.Equal(2, input.Position);
-            }
-        }
 
         [Fact]
         public void SavingACopyAndFailedWritesPreserveTheDrawingDirtyState()
@@ -79,20 +58,10 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public void NativePartBackgroundRetainsTheLegacyStringField()
+        public void NativePartBackgroundSurvivesTheJsonGraph()
         {
-            RuntimeTypeModel model = RuntimeTypeModel.Create();
-            NativeDrawingModel.RegisterParts(model);
-            // IPartInfo subtype 201 contains SinglePartInfo subtype 203 and the background string in field 8.
-            using MemoryStream legacy = new([0xCA, 0x0C, 12, 0xDA, 0x0C, 0, 0x42, 7, (byte)'#', (byte)'1',
-                (byte)'2', (byte)'3', (byte)'4', (byte)'5', (byte)'6']);
-            SinglePartInfo part = Assert.IsType<SinglePartInfo>(model.Deserialize(legacy, null, typeof(IPartInfo)));
-            Assert.Equal("#123456", part.BackgroundString);
-
-            using MemoryStream saved = new();
-            model.Serialize(saved, part);
-            saved.Position = 0;
-            SinglePartInfo reopened = Assert.IsType<SinglePartInfo>(model.Deserialize(saved, null, typeof(IPartInfo)));
+            SinglePartInfo part = new() { BackgroundString = "#123456" };
+            SinglePartInfo reopened = DrawingJson.DeepClone(part);
             Assert.Equal(part.BackgroundString, reopened.BackgroundString);
         }
 
@@ -122,29 +91,16 @@ namespace SteelsFab.Tests
         internal void NativeDrawingFontReadsAndWritesTheLegacySurrogate(
             string legacyPayload, string family, float size, CadFontStyle style, string expectedPayload)
         {
-            using MemoryStream data = new();
-            Serializer.Serialize(data, new LegacyDrawingFont { FontString = legacyPayload });
-            data.Position = 0;
-            CadFont font = Serializer.Deserialize<CadFont>(data);
-            Assert.Equal(family, font.FamilyName);
-            Assert.Equal(size, font.Size);
-            Assert.Equal(style, font.Style);
-
-            data.SetLength(0);
-            Serializer.Serialize(data, font);
-            data.Position = 0;
-            Assert.Equal(expectedPayload, Serializer.Deserialize<LegacyDrawingFont>(data).FontString);
-        }
-
-        [ProtoContract]
-        private sealed class LegacyDrawingFont
-        {
-            [ProtoMember(1)]
-            public string FontString { get; set; } = string.Empty;
+            CadFont font = new(CadFont.DefaultFamily, 10f) { FontString = legacyPayload };
+            CadFont reopened = DrawingJson.DeepClone(font);
+            Assert.Equal(family, reopened.FamilyName);
+            Assert.Equal(size, reopened.Size);
+            Assert.Equal(style, reopened.Style);
+            Assert.Equal(expectedPayload, reopened.FontString);
         }
 
         [Fact]
-        public void OldCcaRetainsWireDataAndSupportsAnEditRoundTrip()
+        public void JsonDrawingRetainsGeometryAndSupportsAnEditRoundTrip()
         {
             using FileStream original = File.OpenRead(Fixture);
             CancellationToken token = TestContext.Current.CancellationToken;
@@ -450,7 +406,7 @@ namespace SteelsFab.Tests
             _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(truncated, Fixture, token));
             using FileStream template = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "StandardParts", "MM", "Shape1.cca"));
             _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(template, Fixture, token));
-            using MemoryStream newer = new([.. original, 0xa0, 0x06, 0x01]);
+            using MemoryStream newer = new([.. original, (byte)'x']);
             _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(newer, Fixture, token));
         }
     }

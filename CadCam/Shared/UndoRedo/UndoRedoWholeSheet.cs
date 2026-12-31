@@ -1,18 +1,13 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.Shared.Core;
 using System.IO;
 using SteelsFab.CadCam.CAM.Sheets;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoWholeSheet(string oldSheetInfoPath) : IUndoRedoBase
     {
-        [ProtoMember(1)]
-        [LegacyName("_OldSheetInfoPath")]
         public string OldSheetInfoPath { get; private set; } = oldSheetInfoPath;
 
         public bool DoUndo(ICanvas canvas)

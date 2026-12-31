@@ -1,11 +1,9 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal abstract class CommonCutLeadPoint : LeadPoint
     {
         protected CommonCutLeadPoint(LeadPoint leadPoint)

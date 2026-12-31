@@ -10,13 +10,11 @@ using System.Linq;
 using SteelsFab.CommonResources;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia;
 using Avalonia.Media;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class ImageTool : IDrawObject, IDisposable
     {
         public ImageParameter ImageParameter => (ImageParameter)ShapeParam;

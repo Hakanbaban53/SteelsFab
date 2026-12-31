@@ -2,14 +2,11 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Diagnostics;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class CuttingToolParameter : IShapeParameter
     {
-        [ProtoMember(1, AsReference = true)]
         private CAMShapeTool? mCAMShape;
 
         public CAMShapeTool CAMShape

@@ -9,14 +9,11 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class BevelCloseShapeLeadPoint : LeadPoint
     {
-        [ProtoMember(1, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
         internal CloseShapeTool RequireOriginalSideCloseShape()
@@ -25,22 +22,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
-        [ProtoMember(2, AsReference = true)]
         public List<BevelLeadPoint> BevelLeadPoints { get; private set; }
 
         public List<List<IDrawObject>> LeadPointsObjectsCollection { get; private set; }
 
         [NonSerialized]
-        [ProtoMember(3, AsReference = true)]
         private List<NestedList<IDrawObject>>? storedContours;
 
-        [ProtoBeforeSerialization]
         internal void CaptureContours()
         {
             storedContours = LeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
         }
 
-        [ProtoAfterDeserialization]
         internal void RestoreContours()
         {
             LeadPointsObjectsCollection = storedContours?.ConvertAll(contour => contour.List ?? []) ?? [];

@@ -1,39 +1,27 @@
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class LightCurveParameter(double cx, double cy, double radius, double x1, double y1, double x2, double y2, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction) : IShapeParameter
     {
-        [ProtoMember(1)]
         public double Radius = radius;
 
-        [ProtoMember(2)]
         public double StartAngle = startAngle;
 
-        [ProtoMember(3)]
         public double EndAngle = endAngle;
 
-        [ProtoMember(4)]
         public CommonEnums.EArc3PDirection Direction = direction;
 
-        [ProtoMember(5)]
         public double X1 = x1;
 
-        [ProtoMember(6)]
         public double Y1 = y1;
 
-        [ProtoMember(7)]
         public double X2 = x2;
 
-        [ProtoMember(8)]
         public double Y2 = y2;
 
-        [ProtoMember(9)]
         public double CX = cx;
 
-        [ProtoMember(10)]
         public double CY = cy;
 
         public override UnitPoint[] Points

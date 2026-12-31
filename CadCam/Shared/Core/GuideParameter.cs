@@ -4,44 +4,31 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class GuideParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         private double GuideArrowHeadWidth = 20.0 * CommonConstants.MMScan;
 
-        [ProtoMember(2)]
         private double GuideArrowTailWidth = 20.0 * CommonConstants.MMScan;
 
-        [ProtoMember(3)]
         private double GuideArrowTailLength = 40.0 * CommonConstants.MMScan;
 
-        [ProtoMember(4)]
         public UnitPoint ArrowReferencePoint { get; set; }
 
-        [ProtoMember(5)]
         public double ArrowAngle { get; set; }
 
-        [ProtoMember(6, AsReference = true)]
         public LineTool? SelectedLine { get; set; }
 
-        [ProtoMember(7, AsReference = true)]
         public IDrawObject? SelectedObject { get; set; }
 
-        [ProtoMember(8, AsReference = true)]
         public CloseShapeTool? SelectedCloseShape { get; set; }
 
-        [ProtoMember(9, AsReference = true)]
         public List<IDrawObject>? GuideObjects { get; private set; }
 
-        [ProtoMember(10)]
         public CommonEnums.GuideType GuideType { get; set; }
 
-        [ProtoMember(11)]
         public CommonCutLeadGuideArrowDirections ArrowDirection { get; set; }
 
         public override UnitPoint[] Points

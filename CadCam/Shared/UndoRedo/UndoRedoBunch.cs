@@ -2,15 +2,12 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract]
     internal class UndoRedoBunch : IUndoRedoBase
     {
 
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IUndoRedoBase> _lstUndoRedoCommands;
 
         public UndoRedoBunch()

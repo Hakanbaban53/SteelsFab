@@ -7416,4 +7416,10 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Dotknij narożników linii odpadu</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Ten plik ma stary, uszkodzony lub nieobsługiwany format rysunku. Można otworzyć tylko nowy format rysunku JSON.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Nie można odczytać pliku zapasów blach „{0}”. Plik nie został zresetowany ani nadpisany.</value>
+  </data>
 </root>

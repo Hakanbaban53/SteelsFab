@@ -1,7 +1,4 @@
-using ProtoBuf;
-using SteelsFab.CadCam.Shared.ImportExport;
 using System.Diagnostics;
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -11,14 +8,11 @@ namespace SteelsFab.CadCam.Shared.Core
     internal partial class CloseShapeParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             DrawingObjects ??= [];
         }
 
-        [field: ProtoMember(3)]
-        [LegacyName("originalDrawingObjectMapping")]
         public Dictionary<int, string>? OriginalDrawingObjectMapping { get; set; } = [];
 
         public override UnitPoint[] Points

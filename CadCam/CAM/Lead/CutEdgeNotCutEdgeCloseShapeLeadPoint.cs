@@ -9,16 +9,13 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
     {
 
-        [ProtoMember(1, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
         internal CloseShapeTool RequireOriginalSideCloseShape()
@@ -27,10 +24,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
-        [ProtoMember(2, AsReference = true)]
         public List<CutEdgeNotCutEdgeLeadPoint> CutEdgeNotCutEdgeLeadPoints { get; private set; }
 
-        [ProtoMember(3)]
         public bool UpdateLeadPointDrawingObjectsCollection { get; set; }
 
         public CutEdgeNotCutEdgeCloseShapeLeadPoint()

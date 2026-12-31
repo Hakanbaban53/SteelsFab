@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                AtomicUserFile.Replace(FileName, output => ProtobufDrawingFile.Write(output, lstObjects));
+                AtomicUserFile.Replace(FileName, output => DrawingJson.Serialize(output, lstObjects));
                 return true;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
@@ -29,36 +29,18 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public List<IDrawObject> Open(string FileName)
         {
-            List<IDrawObject> result = [];
-            if (!File.Exists(FileName))
-            {
-                return result;
-            }
-            result = SerializationHelper.ProtoDeserialize<List<IDrawObject>>(FileName) ?? [];
-            result.ForEach(shape =>
-            {
-                shape.IsSelected = false;
-            });
-            return result;
+            return File.Exists(FileName) ? OpenDrawing(FileName) : [];
         }
 
         internal List<IDrawObject> OpenDrawing(string path)
         {
-            try
+            using FileStream input = File.OpenRead(path);
+            List<IDrawObject> shapes = NativeDrawingFile.Read(input, CancellationToken);
+            foreach (IDrawObject shape in shapes)
             {
-                using FileStream input = File.OpenRead(path);
-                List<IDrawObject> shapes = NativeDrawingFile.Read(input, CancellationToken);
-                foreach (IDrawObject shape in shapes)
-                {
-                    shape.IsSelected = false;
-                }
-
-                return shapes;
+                shape.IsSelected = false;
             }
-            catch (InvalidDataException)
-            {
-                return Open(path);
-            }
+            return shapes;
         }
 
         public List<IDrawObject> Open(string[] FileName)
@@ -68,12 +50,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static bool SaveCamShapes(List<CAMShapeTool> shapes, string path)
         {
-            return SerializationHelper.ProtoSerialize(shapes, path);
+            return SerializationHelper.JsonSerialize(shapes, path);
         }
 
         public static List<CAMShapeTool>? OpenCamShapes(string path)
         {
-            List<CAMShapeTool>? list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(path);
+            List<CAMShapeTool>? list = SerializationHelper.JsonDeserialize<List<CAMShapeTool>>(path);
             list?.ForEach(shape =>
             {
                 shape.IsSelected = false;

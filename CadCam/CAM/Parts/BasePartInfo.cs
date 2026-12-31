@@ -4,44 +4,31 @@ using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal abstract class BasePartInfo : IComparer<IPartInfo>, INotifyPropertyChanged, IPartInfo
     {
-        [ProtoMember(1)]
         private bool _isExcluded;
 
-        [ProtoMember(2)]
         private bool _isVisible = true;
 
-        [ProtoMember(3)]
         private int _totalParts;
 
-        [ProtoMember(4)]
         private int _nestedParts;
 
-        [ProtoMember(5)]
         private string? _title;
 
-        [ProtoMember(6)]
         private string? _drawingFillColor;
 
-        [ProtoMember(7)]
         private string? _data;
 
-        [ProtoMember(8)]
         private string? _backgroundString;
 
-        [ProtoMember(9, AsReference = true)]
         private IDrawObject? _part;
 
-        [ProtoMember(10)]
         private Dictionary<IPartInfo, int>? _parentParts;
 
-        [ProtoMember(11, AsReference = true)]
         private HashSet<IPartInfo>? _dependentParts;
 
         public virtual List<IDrawObject>? PreviewParts => null;

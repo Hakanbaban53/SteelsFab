@@ -1,0 +1,14 @@
+True|False|False
+sheet=0,0,130,100|home=0,-100
+contour=0|False|Rapid||0|7|0,0|120,20|0,0|0,0|0,0||True|CommoncutIgnore|entry=0,-100|exit=120,-80
+move=0,0|120,20|none|False|NaN,NaN|7||False|0|121.6552506059644|0
+motion=CommoncutIgnore|7|121.6552506059644|True|False|0,-100|120,-80
+contour=1|False|Feed||0|9|120,20|120,20|120,20|0,0|0,0||False|Loop|entry=120,-80|exit=120,-80
+move=120,20|20,20|none|False|NaN,NaN|9||False|0|100|0
+move=20,20|20,90|none|False|NaN,NaN|10||False|0|70|0
+move=20,90|120,90|none|False|NaN,NaN|11||False|0|100|0
+move=120,90|120,20|none|False|NaN,NaN|12||False|0|70|0
+motion=Loop|9|100|True|False|120,-80|20,-80
+motion=Loop|10|70|True|False|20,-80|20,-10
+motion=Loop|11|100|True|False|20,-10|120,-10
+motion=Loop|12|70|True|False|120,-10|120,-80

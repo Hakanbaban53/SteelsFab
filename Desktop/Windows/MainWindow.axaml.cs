@@ -5593,7 +5593,7 @@ namespace SteelsFab.Desktop.Windows
             bool saved = false;
             try
             {
-                if (!SheetHelper.SaveNestedSheet(canvas, nestPath) || !SerializationHelper.ProtoSerialize(stock, temporaryMetadata))
+                if (!SheetHelper.SaveNestedSheet(canvas, nestPath) || !SerializationHelper.JsonSerialize(stock, temporaryMetadata))
                 {
                     return false;
                 }

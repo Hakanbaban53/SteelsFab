@@ -4,26 +4,19 @@ using SteelsFab.CadCam.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Connections
 {
-    [ProtoContract]
     internal class ShapeData : IShapeMovement
     {
-        [ProtoMember(1, AsReference = true)]
         public List<IDrawObject>? ListOfRemovedObjects { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
         public IDrawObject? EffectiveObject1 { get; set; }
 
-        [ProtoMember(3, AsReference = true)]
         public IDrawObject? EffectiveObject2 { get; set; }
 
-        [ProtoMember(4)]
         public string? CamShapeId { get; set; }
 
-        [ProtoMember(5, AsReference = true)]
         public IRevertConnectionType? RevertConnectionType { get; set; }
 
         internal List<IDrawObject> RequireRemovedObjects()

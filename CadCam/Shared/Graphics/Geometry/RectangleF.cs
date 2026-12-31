@@ -1,25 +1,18 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
-    [ProtoContract]
     internal struct RectangleF : IEquatable<RectangleF>
     {
         public static readonly RectangleF Empty = new(0.0, 0.0, 0.0, 0.0);
 
         public static readonly RectangleF Null = new(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity);
-        [ProtoMember(2)]
         private PointF pt;
 
-        [ProtoMember(3)]
         private SizeF sz;
 
-        [field: ProtoMember(1)]
-        [LegacyName("id")]
         public int ID { readonly get; set; }
 
         public double X

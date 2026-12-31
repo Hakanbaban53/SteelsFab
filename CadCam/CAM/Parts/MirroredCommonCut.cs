@@ -1,13 +1,10 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal class MirroredCommonCut : CommonCutType
     {
-        [ProtoMember(1, AsReference = true)]
         public LineTool? RefLine { get; set; }
 
         internal LineTool RequireRefLine()

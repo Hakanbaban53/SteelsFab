@@ -109,7 +109,6 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
-                ProtoBufInitializer.Init();
                 MainWindow window = new();
                 MainWorkspace workspace = Field<MainWorkspace>(window, "workspace");
                 typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);

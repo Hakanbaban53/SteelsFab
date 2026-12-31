@@ -3,31 +3,24 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using Avalonia;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class RadiusDimensionParameter : CompositeDimensionParameter
     {
-        [ProtoMember(1, AsReference = true)]
         private IDrawObject? _TargetChildObject;
 
-        [ProtoMember(2)]
         private UnitPoint _CenterPoint;
 
-        [ProtoMember(3)]
         private UnitPoint _PointOnTargetObject;
 
         public UnitPoint PointOnTargetObject => _PointOnTargetObject;
 
         public UnitPoint CenterPoint => _CenterPoint;
 
-        [ProtoMember(4)]
         public UnitPoint Step1point { get; set; }
 
-        [ProtoMember(5)]
         public UnitPoint Step3point { get; set; }
 
         public RadiusDimensionParameter(UnitPoint mousePoint, IDrawObject targetObject)

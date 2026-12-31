@@ -2,17 +2,13 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
-    [ProtoContract]
     internal class UsedPortionTool : CAMShapeTool, IStaticObject
     {
-        [ProtoMember(1, AsReference = true)]
         public List<IDrawObject> UsedIDrawObjs { get; set; }
 
-        [ProtoMember(2)]
         public new bool IsSelected { get; set; }
 
         public UsedPortionTool()

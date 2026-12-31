@@ -11,16 +11,13 @@ using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia.Media;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Remnants
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class RemnantTool : IDrawObject
     {
-        [ProtoMember(1)]
         public bool IsValidRemnant = true;
 
         public RemnantParameter RemnantParam => (RemnantParameter)ShapeParam;

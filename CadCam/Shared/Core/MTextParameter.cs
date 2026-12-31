@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
@@ -6,77 +5,55 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.Serialization;
 using Avalonia;
-using ProtoBuf;
 using SkiaSharp;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     [TypeConverter(typeof(PropertyTypeConverter))]
-    [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
     internal class MTextParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         protected UnitPoint mFirstPoint;
 
-        [ProtoMember(2)]
         protected UnitPoint mThirdPoint;
 
-        [ProtoMember(3)]
         protected UnitPoint mSecondPoint;
 
-        [ProtoMember(4)]
         protected UnitPoint mFourthPoint;
 
-        [ProtoMember(5)]
         protected UnitPoint mMidPoint12;
 
-        [ProtoMember(6)]
         protected UnitPoint mMidPoint23;
 
-        [ProtoMember(7)]
         protected UnitPoint mMidPoint34;
 
-        [ProtoMember(8)]
         protected UnitPoint mMidPoint41;
 
-        [ProtoMember(9)]
         protected Graphics.Geometry.PointF mScalePoint;
 
-        [ProtoMember(10)]
         protected string? mText;
 
-        [ProtoMember(11)]
         protected double mAngle;
 
-        [ProtoMember(12)]
         protected double mFontSize = 1.0;
 
-        [ProtoMember(13)]
         [OptionalField]
         protected CadFontStyle cadFontStyle;
 
-        [ProtoMember(14)]
         [OptionalField]
         protected CadFont cadFont = new(CadFont.DefaultFamily, 10f, CadFontStyle.Regular);
 
-        [ProtoMember(15, AsReference = true)]
         public List<IDrawObject> lstShapePolyLines = [];
 
-        [ProtoMember(16)]
         private UnitPoint PreviousPS = UnitPoint.Empty;
 
-        [ProtoMember(17)]
         private UnitPoint PreviousPE = UnitPoint.Empty;
 
-        [ProtoMember(18)]
         private UnitPoint PreviousPF = UnitPoint.Empty;
 
-        [ProtoMember(19)]
         private UnitPoint PreviousPC = UnitPoint.Empty;
 
         [field: OptionalField]
-        [ProtoMember(20)]
         internal bool ContainsDxfFormatting { get; set; }
 
         [LocalizedDisplayName("FontStyle")]
@@ -299,23 +276,8 @@ namespace SteelsFab.CadCam.Shared.Core
             lstShapePolyLines = [.. source.lstShapePolyLines.Select(outline => outline.Clone())];
         }
 
-        // These fields are read only by the old binary drawing importer.
-        [OptionalField]
-        private LegacyDrawingFont? mFont;
-
-        [OptionalField]
-        private readonly CadFontStyle mFontStyle = CadFontStyle.Regular;
-
-        [ProtoAfterDeserialization]
-        [OnDeserialized]
-        private void OnDeserialized(StreamingContext context)
+        internal void OnDeserialized()
         {
-            if (mFont is { } legacyFont)
-            {
-                cadFont = legacyFont.Font;
-                cadFontStyle = mFontStyle;
-                mFont = null;
-            }
             cadFont ??= new CadFont(CadFont.DefaultFamily, (float)mFontSize, cadFontStyle);
             lstShapePolyLines ??= [];
         }

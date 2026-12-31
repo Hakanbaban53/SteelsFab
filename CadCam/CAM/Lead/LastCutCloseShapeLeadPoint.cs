@@ -8,12 +8,10 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class LastCutCloseShapeLeadPoint : LeadPoint
     {
         private static LastCutCloseShapeLeadPoint? MOldLeadPoint { get; set; }
@@ -26,10 +24,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static MultipleLastCutEdgeClickOrder MMultipleLastCutEdgeClickOrder { get; set; } = new();
 
-        [ProtoMember(1, AsReference = true)]
         public CloseShapeTool? OriginalTopCloseShape { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
         internal CloseShapeTool RequireOriginalSideCloseShape()
@@ -38,10 +34,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
-        [ProtoMember(3, AsReference = true)]
         public CloseShapeTool? OriginalBottomCloseShape { get; set; }
 
-        [ProtoMember(4, AsReference = true)]
         public List<LastCutEdgeLeadPoint> LastCutEdgeLeadPoints { get; private set; }
 
         public List<List<IDrawObject>> TopLeadPointsObjectsCollection { get; private set; }
@@ -51,18 +45,14 @@ namespace SteelsFab.CadCam.CAM.Lead
         public List<List<IDrawObject>> BottomLeadPointsObjectsCollection { get; private set; }
 
         [NonSerialized]
-        [ProtoMember(5, AsReference = true)]
         private List<NestedList<IDrawObject>>? storedTopContours;
 
         [NonSerialized]
-        [ProtoMember(6, AsReference = true)]
         private List<NestedList<IDrawObject>>? storedSideContours;
 
         [NonSerialized]
-        [ProtoMember(7, AsReference = true)]
         private List<NestedList<IDrawObject>>? storedBottomContours;
 
-        [ProtoBeforeSerialization]
         internal void CaptureContours()
         {
             storedTopContours = TopLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
@@ -70,7 +60,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             storedBottomContours = BottomLeadPointsObjectsCollection?.Select(contour => new NestedList<IDrawObject>(contour)).ToList();
         }
 
-        [ProtoAfterDeserialization]
         internal void RestoreContours()
         {
             TopLeadPointsObjectsCollection = storedTopContours?.ConvertAll(contour => contour.List ?? []) ?? [];

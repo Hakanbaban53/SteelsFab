@@ -6,7 +6,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using SteelsFab.Data.Providers;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -41,7 +40,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public static void SaveStockManager(StockManager stockManager)
         {
-            _ = SerializationHelper.XmlSerialize(StockFile.From(stockManager.StockSheetInfos), UserSettingsPaths.LegacySheetStock);
+            StockJson.Save(StockFile.From(stockManager.StockSheetInfos), StockJson.JsonPath(UserSettingsPaths.LegacySheetStock));
             if (!StockManager.IsStable)
             {
                 StockManager.IsStable = true;
@@ -50,11 +49,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public static StockManager? GetStockManager()
         {
-            if (!File.Exists(UserSettingsPaths.LegacySheetStock))
-            {
-                return null;
-            }
-            StockFile? file = SerializationHelper.XmlDeserialize<StockFile>(UserSettingsPaths.LegacySheetStock);
+            StockFile? file = StockJson.Load(UserSettingsPaths.LegacySheetStock);
             if (file == null)
             {
                 return null;

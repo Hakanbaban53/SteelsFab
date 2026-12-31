@@ -261,7 +261,6 @@ namespace SteelsFab.Desktop.Windows
 
         private static void InitializeWorkspaceRuntime()
         {
-            ProtoBufInitializer.Init();
             CommonConstants.Initialize();
             Configuration.ValidateConfiguration();
         }

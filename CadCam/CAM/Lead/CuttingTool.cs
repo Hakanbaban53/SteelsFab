@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
@@ -8,14 +7,11 @@ using System.Drawing;
 using System.IO;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class CuttingTool : IDrawObject
     {
-        [ProtoMember(6)]
         private double halfWidth;
 
         public CuttingToolParameter CuttingToolParam
@@ -27,27 +23,16 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        [ProtoMember(7)]
         public bool AlignCenter { get; set; }
 
-        [field: ProtoMember(1)]
-        [LegacyName("mIsValidCuttingToolShape")]
         public bool IsValidCuttingToolShape { get; set; } = true;
 
-        [field: ProtoMember(2)]
-        [LegacyName("mFillColor")]
         public Color FillColor { get; set; }
 
-        [field: ProtoMember(3)]
-        [LegacyName("mIdleColor")]
         public Color IdleColor { get; set; } = Color.Gray;
 
-        [field: ProtoMember(4)]
-        [LegacyName("mMovingColor")]
         public Color MovingColor { get; set; } = Color.Yellow;
 
-        [field: ProtoMember(5)]
-        [LegacyName("mCuttingColor")]
         public Color CuttingColor { get; set; } = Color.Red;
 
         public double HalfWidth

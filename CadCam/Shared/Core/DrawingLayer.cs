@@ -1,5 +1,3 @@
-using ProtoBuf;
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
@@ -10,24 +8,16 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class DrawingLayer : ICanvasLayer
     {
-        [field: ProtoMember(10)]
-        [LegacyName("_isSelectionDirty")]
         public bool IsSelectionDirty { get; set; }
 
-        [field: ProtoMember(12, AsReference = true)]
-        [LegacyName("_guideObjects")]
         public List<IDrawObject> GuideObjects { get; private set; } = [];
 
         [field: NonSerialized]
-        [LegacyName("_RTree")]
         public RTree RTree { get; private set; } = new();
 
         [field: NonSerialized]
-        [LegacyName("_LayerGeometry")]
         public LayerGeometryBase? LayerGeometry { get; set; }
 
-        [field: ProtoMember(7, AsReference = true)]
-        [LegacyName("_SelectedObjects")]
         public HashSet<IDrawObject> SelectedObjects { get; private set; } = [];
 
         public void AddGuideObject(IDrawObject guideObject)

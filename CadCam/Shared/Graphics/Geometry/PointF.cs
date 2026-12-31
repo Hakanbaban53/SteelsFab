@@ -1,18 +1,14 @@
 using System;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     [Description("Expand to see X and Y value for point.")]
     [TypeConverter(typeof(PointFConverter))]
-    [ProtoContract]
     internal struct PointF : IEquatable<PointF>
     {
-        [ProtoMember(1)]
         private double x;
 
-        [ProtoMember(2)]
         private double y;
 
         [NonSerialized]
@@ -105,8 +101,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             }
         }
 
-        [ProtoAfterDeserialization]
-        private void ResetCachedFlags()
+        internal void ResetCachedFlags()
         {
             localisEmpty = null;
             localisZero = null;

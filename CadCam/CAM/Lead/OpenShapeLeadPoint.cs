@@ -1,11 +1,9 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class OpenShapeLeadPoint : MarkingShapeLeadPoint
     {
         public OpenShapeLeadPoint()

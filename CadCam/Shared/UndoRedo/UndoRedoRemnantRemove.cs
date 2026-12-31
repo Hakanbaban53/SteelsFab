@@ -1,17 +1,13 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Remnants;
 using SteelsFab.CadCam.Shared.Core;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRemnantRemove(RemnantTool remnantTool, int remnantIndex) : IUndoRedoBase, IUndoRedoLeadBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly RemnantTool _RemnantTool = remnantTool;
 
-        [ProtoMember(2)]
         private readonly int _RemnantIndex = remnantIndex;
 
         public bool DoUndo(ICanvas canvas)

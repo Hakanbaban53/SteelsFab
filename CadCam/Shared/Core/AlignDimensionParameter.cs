@@ -3,21 +3,16 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using ProtoBuf;
 using Avalonia;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class AlignDimensionParameter : AxisDimensionParameter
     {
-        [ProtoMember(1)]
         public override UnitPoint Step1point { get; set; }
 
-        [ProtoMember(2)]
         public override UnitPoint Step2point { get; set; }
 
-        [ProtoMember(3)]
         public override UnitPoint Step3point { get; set; }
 
         public AlignDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject? targetChildObject)

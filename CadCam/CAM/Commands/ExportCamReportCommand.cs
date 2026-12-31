@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
             using (SaveFileDialogWithPreview otherSaveFileDialogWithPreview = saveFileDialogWithPreview)
             {
-                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[index])
+                SheetInfo sheet = SerializationHelper.JsonDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[index])
                     ?? throw new InvalidDataException("The sheet to export could not be read.");
                 otherSaveFileDialogWithPreview.SetOutputPreview(sheet);
                 otherSaveFileDialogWithPreview.cmbFileTypes.IsEnabled = false;

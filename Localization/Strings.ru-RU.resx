@@ -7414,4 +7414,10 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="TouchSelect.RemnantPath" xml:space="preserve">
     <value>Нажимайте на углы линии остатка</value>
   </data>
+  <data name="Drawing.UnsupportedNativeFormat" xml:space="preserve">
+    <value>Файл использует старый, повреждённый или неподдерживаемый формат чертежа. Можно открыть только новый формат чертежа JSON.</value>
+  </data>
+  <data name="Stock.InvalidFile" xml:space="preserve">
+    <value>Не удалось прочитать файл запасов листового металла «{0}». Файл не был сброшен или перезаписан.</value>
+  </data>
 </root>

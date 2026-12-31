@@ -11,11 +11,9 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class PolygonTool : IDrawObject
     {
         public PolygonParameter PolygonParam => (PolygonParameter)ShapeParam;

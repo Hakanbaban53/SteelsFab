@@ -1,19 +1,14 @@
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class InsertParameter : IShapeParameter
     {
-        [ProtoMember(1)]
         public double StartX { get; set; }
 
-        [ProtoMember(2)]
         public double StartY { get; set; }
 
-        [ProtoMember(3, AsReference = true)]
         public List<IDrawObject> InsertObjects { get; set; }
 
         public override UnitPoint[] Points

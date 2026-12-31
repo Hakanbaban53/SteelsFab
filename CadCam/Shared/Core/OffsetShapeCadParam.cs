@@ -1,13 +1,10 @@
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class OffsetShapeCadParam
     {
         [TypeConverter(typeof(OffsetValueConverter))]
-        [ProtoMember(1)]
         [LocalizedDescription("Specify_Offset_value")]
         [DefaultValue(5.0)]
         [LocalizedDisplayName("OffsetBy")]
@@ -15,7 +12,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [LocalizedDescription("should_keep_original_shape_or_replace")]
         [LocalizedDisplayName("KeepOriginalShape")]
-        [ProtoMember(2)]
         public bool KeepOriginalShape { get; set; }
 
         public OffsetShapeCadParam()

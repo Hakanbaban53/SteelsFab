@@ -7,11 +7,9 @@ using System.Text;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class DiameterDimensionTool : CompositeDimensionTool
     {
         public DiameterDimensionParameter DiameterDimensionParameter => (DiameterDimensionParameter)ShapeParam;

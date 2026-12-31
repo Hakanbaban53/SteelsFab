@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class RectangleLight
     {
         public static readonly RectangleLight Empty = new(double.NaN, double.NaN, double.NaN, double.NaN);
@@ -13,16 +11,12 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         public static readonly RectangleLight Zero = new(0.0, 0.0, 0.0, 0.0);
 
-        [ProtoMember(1)]
         public double Left;
 
-        [ProtoMember(2)]
         public double Top;
 
-        [ProtoMember(3)]
         public double Right;
 
-        [ProtoMember(4)]
         public double Bottom;
 
         public double Width => Right - Left;

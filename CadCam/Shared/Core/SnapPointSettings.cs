@@ -1,60 +1,41 @@
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class SnapPointSettings(bool vertexEnabled)
     {
-        [ProtoMember(1)]
         private bool? _VertexSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(2)]
         private bool? _MidPointSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(3)]
         private bool? _IntersectSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(4)]
         private bool? _CenterSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(5)]
         private bool? _QuadrantSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(6)]
         private bool? _DivisionSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(7)]
         private bool? _PerpendicularSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(8)]
         private bool? _TangentSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(9)]
         private bool? _NearestSnapPointEnable = false;
 
-        [ProtoMember(10)]
         private bool? _NodeSnapPointEnable = vertexEnabled;
 
-        [ProtoMember(11)]
         private bool? _TemporaryTrackSnapPointEnable = false;
 
-        [ProtoMember(12)]
         private bool? _ExtensionSnapPointEnable = false;
 
-        [ProtoMember(13)]
-        private bool? _IsAcquisitionModeAutomatic = null;
+        private bool? _IsAcquisitionModeAutomatic;
 
-        [ProtoMember(14)]
-        private bool? _TrackOrthogonallyOnly = null;
+        private bool? _TrackOrthogonallyOnly;
 
-        [ProtoMember(15, AsReference = true)]
         private List<double>? _IncrementAngles;
 
-        [ProtoMember(17)]
         private bool? _SnapPointEnable = true;
 
-        [ProtoMember(16)]
         public double PolarDistance { get; set; }
 
         public bool VertexSnapPointEnable

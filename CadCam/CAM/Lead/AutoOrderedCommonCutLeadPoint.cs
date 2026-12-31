@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.CommonCut;
@@ -9,24 +8,17 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal sealed class AutoOrderedCommonCutLeadPoint : LeadPoint
     {
-        [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
-        [ProtoMember(3)]
         public UnitPoint OriginalLiPointOnShape { get; set; }
 
-        [ProtoMember(4)]
         public UnitPoint OriginalLoPointOnShape { get; set; }
 
-        [field: ProtoMember(1)]
-        [LegacyName("mIsSliceCut")]
         public bool IsSliceCut { get; set; }
 
         public AutoOrderedCommonCutLeadPoint()

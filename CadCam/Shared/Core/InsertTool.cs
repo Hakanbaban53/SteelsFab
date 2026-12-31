@@ -11,11 +11,9 @@ using System.Linq;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class InsertTool : IDrawObject
     {
         private static int number = -1;

@@ -5,11 +5,9 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class MicroJointLeadPoint : LeadPoint
     {
         public MicroJointLeadPoint()

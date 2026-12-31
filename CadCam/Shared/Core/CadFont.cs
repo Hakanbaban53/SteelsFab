@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -14,7 +13,6 @@ namespace SteelsFab.CadCam.Shared.Core
         Strikeout = 8
     }
 
-    [ProtoContract]
     internal sealed class CadFont(string? familyName, float size, CadFontStyle style = CadFontStyle.Regular)
     {
         public const string DefaultFamily = "Microsoft Sans Serif";
@@ -24,7 +22,6 @@ namespace SteelsFab.CadCam.Shared.Core
         public CadFontStyle Style { get; private set; } = style;
 
         // Preserve the payload written by the former System.Drawing.Font surrogate.
-        [ProtoMember(1)]
         internal string? FontString
         {
             get => string.Create(CultureInfo.InvariantCulture, $"{FamilyName}:{Size}:{Style}");

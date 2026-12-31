@@ -9,12 +9,10 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using Avalonia;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class PointTool : IDrawObject
     {
         private readonly double pointRadius = Configuration.GetConfiguration().PointRadius;

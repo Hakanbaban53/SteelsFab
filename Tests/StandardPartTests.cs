@@ -75,7 +75,7 @@ namespace SteelsFab.Tests
             template.Inputs.Single(input => input.InputName == "d").InputValue = "102,5";
             using MemoryStream buffer = new();
             StandardPartLibHelper.WritePart(buffer, template);
-            Assert.StartsWith("PB", System.Text.Encoding.ASCII.GetString(buffer.GetBuffer(), 0, 2), StringComparison.Ordinal);
+            Assert.StartsWith("{\"Format\":\"SteelsFab.Json\",\"Version\":1,", System.Text.Encoding.UTF8.GetString(buffer.GetBuffer(), 0, (int)buffer.Length), StringComparison.Ordinal);
             buffer.Position = 0;
             StandardPartLibHelper.PartLibShape reopened = StandardPartLibHelper.ReadPart(buffer);
             CadDrawing part = CadDrawing.CreateStandardPart(reopened, CommonEnums.EMeasurementUnit.MM);

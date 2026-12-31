@@ -4,26 +4,19 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotateSingle : IUndoRedoBase
     {
-        [ProtoMember(1)]
         private readonly double _degree;
 
-        [ProtoMember(2)]
         private readonly UnitPoint _referencePoint;
 
-        [ProtoMember(3)]
         private readonly string _shapeId;
 
-        [ProtoMember(4)]
         private readonly bool _rotateLeadPoint;
 
-        [ProtoMember(5)]
         private readonly bool _rotateDimension;
 
         public UndoRedoRotateSingle(string shapeId, double degree, UnitPoint referencePoint, bool rotateLeadPoint)

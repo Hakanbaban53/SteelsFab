@@ -1,8 +1,8 @@
+using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.IO;
-using ProtoBuf;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -13,7 +13,6 @@ namespace SteelsFab.Tests
         [Fact]
         public void UndoStepsWithoutRedoValuesCanBeSavedAndOpened()
         {
-            ProtoBufInitializer.Init();
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
 
             _ = Reload(new UndoRedoShapeModify("cam", "contour", [line]));
@@ -26,7 +25,6 @@ namespace SteelsFab.Tests
         [Fact]
         public void MarkingStepsKeepOnlyTheValuesOfTheirOption()
         {
-            ProtoBufInitializer.Init();
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
             Dictionary<string, List<IDrawObject>> lines = new() { ["cam"] = [line] };
 
@@ -44,9 +42,9 @@ namespace SteelsFab.Tests
         private static T Reload<T>(T value)
         {
             using MemoryStream stream = new();
-            Serializer.Serialize(stream, value);
+            DrawingJson.Serialize(stream, value);
             stream.Position = 0;
-            return Serializer.Deserialize<T>(stream);
+            return DrawingJson.Deserialize<T>(stream);
         }
     }
 }

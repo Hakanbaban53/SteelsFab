@@ -12,12 +12,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using NetTopologySuite.Geometries.Utilities;
 using ContourRegion = NetTopologySuite.Geometries.Geometry;
 using SteelsFab.CadCam.CAM.Commands;
@@ -40,7 +38,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private object ContourLock => LazyInitializer.EnsureInitialized(ref contourLock);
 
-        [ProtoMember(8, AsReference = true)]
         private LeadPoint? mLeadPoint;
 
         [NonSerialized]
@@ -112,8 +109,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        [field: ProtoMember(1)]
-        [LegacyName("isOuterShape")]
         public bool IsOuterShape { get; set; } = true;
 
         public bool IsTopBevelDirty
@@ -171,8 +166,6 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        [field: ProtoMember(16, AsReference = true)]
-        [LegacyName("mChildren")]
         public List<CAMShapeTool> Children { get; private set; } = [];
 
         public RectangleF CurrentLocation => BoundingBox;
@@ -253,7 +246,6 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [field: NonSerialized]
-        [LegacyName("_mPolylinePointsAll")]
         public List<UnitPoint> PolylinePointsAll { get; set; } = [];
 
         public List<IShapeParameter> LineCurves
@@ -2769,9 +2761,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 ExceptionHelper.LogError(exception);
             }
         }
-
-        [OnDeserialized]
-        private void ResetDerivedGeometry(StreamingContext streamingContext)
+        internal void ResetDerivedGeometry()
         {
             mEdges = [];
             mLinesCurvesLightList = [];

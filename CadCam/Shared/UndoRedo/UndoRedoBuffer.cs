@@ -1,47 +1,32 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract]
     internal class UndoRedoBuffer : INotifyPropertyChanged
     {
-        [ProtoMember(4)]
         private bool _canUndo;
 
-        [ProtoMember(5)]
         private bool _canRedo;
 
-        [ProtoMember(6, AsReference = true)]
         private List<IUndoRedoBase> _undoBuffer = [];
 
-        [ProtoMember(7, AsReference = true)]
         private List<IUndoRedoBase> _redoBuffer = [];
 
-        [ProtoMember(8, AsReference = true)]
         private List<IUndoRedoBase> _commandBunchBuffer = [];
 
         private readonly object syncObj = new();
 
         [field: NonSerialized]
-        [LegacyName("geometryRevision")]
         internal long GeometryRevision { get; private set; }
 
-        [field: ProtoMember(1)]
-        [LegacyName("_canCapture")]
         public bool CanCapture { get; set; } = true;
 
-        [field: ProtoMember(2)]
-        [LegacyName("_dirty")]
         public bool Dirty { get; set; }
 
-        [field: ProtoMember(3)]
-        [LegacyName("_isCommandBunchStarted")]
         public bool IsCommandBunchStarted { get; private set; }
 
         public bool CanUndo

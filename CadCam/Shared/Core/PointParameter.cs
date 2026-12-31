@@ -1,10 +1,8 @@
 using System;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class PointParameter : IShapeParameter
     {
         private double mX;

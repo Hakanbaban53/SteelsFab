@@ -11,11 +11,9 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class OvalTool : IDrawObject
     {
         public OvalParameter OvalParam => (OvalParameter)ShapeParam;

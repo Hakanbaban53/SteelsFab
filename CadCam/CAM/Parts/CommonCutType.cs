@@ -1,20 +1,15 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract]
     internal abstract class CommonCutType
         : ICloneable
     {
-        [ProtoMember(1, AsReference = true)]
         public CAMShapeTool? ModifiedShape { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
         public CAMShapeTool? OriginalShape { get; set; }
 
-        [ProtoMember(3, AsReference = true)]
         public CommonCutType? Parent { get; set; }
 
         internal CAMShapeTool RequireModifiedShape()

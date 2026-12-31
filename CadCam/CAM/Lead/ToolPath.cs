@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
@@ -12,7 +11,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.Serialization;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
@@ -22,14 +20,13 @@ namespace SteelsFab.CadCam.CAM.Lead
         [NonSerialized]
         private bool _isToolPathDirty;
 
-        private Dictionary<string, LeadPoint> _originalDrawingObjects;
+        private readonly Dictionary<string, LeadPoint> _originalDrawingObjects;
 
-        private Dictionary<string, List<LeadPoint>> _originalDrawingObjectsEx;
+        private readonly Dictionary<string, List<LeadPoint>> _originalDrawingObjectsEx;
         [NonSerialized]
         private ToolPathGeometryDrawingObjects? _toolPathGeometryDrawingObjects;
 
         [field: NonSerialized]
-        [LegacyName("_parentCamCanvas")]
         public CamCanvas? ParentCamCanvas { get; set; }
 
         private UndoRedoBuffer UndoRedoBuffer => ParentCamCanvas?.DataModel.UndoRedoBuffer
@@ -1027,13 +1024,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelCuttingType.Bottom => camCanvas.ConfigurationSettings.ShowBevelBottomObjects,
                 _ => false,
             };
-        }
-
-        [OnDeserialized]
-        private void OnDeserialized(StreamingContext streamingContext)
-        {
-            _originalDrawingObjects ??= [];
-            _originalDrawingObjectsEx ??= [];
         }
 
         private int IndexOfLeadPoint(LeadPoint firstLeadPoint)

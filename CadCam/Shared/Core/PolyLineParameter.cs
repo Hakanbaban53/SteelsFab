@@ -1,4 +1,3 @@
-using System.Runtime.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,8 +9,7 @@ namespace SteelsFab.CadCam.Shared.Core
     internal partial class PolyLineParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
-        [OnDeserialized]
-        private void RestoreEmptyLists(StreamingContext context)
+        internal void RestoreEmptyLists()
         {
             mlstPolyLinePoints ??= [];
         }

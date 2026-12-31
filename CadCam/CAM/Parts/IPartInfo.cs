@@ -1,11 +1,9 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
-    [ProtoContract(AsReferenceDefault = true)]
     internal interface IPartInfo
         : ICloneable
     {

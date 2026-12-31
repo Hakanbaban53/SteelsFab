@@ -7,18 +7,14 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class MicroJointCloseShapeLeadPoint : LeadPoint
     {
-        [ProtoMember(1, AsReference = true)]
         public List<MicroJointLeadPoint> MicroJointLeadPoints { get; private set; }
 
-        [ProtoMember(2, AsReference = true)]
         public List<IDrawObject> ConnectingMicroJointObjects { get; set; } = [];
 
         public MicroJointCloseShapeLeadPoint()

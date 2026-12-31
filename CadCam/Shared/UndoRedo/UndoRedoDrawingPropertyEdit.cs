@@ -2,22 +2,17 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoDrawingPropertyEdit : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private readonly List<IShapeParameter> _oldShapeParam;
 
-        [ProtoMember(2, AsReference = true)]
         private readonly List<IShapeParameter> _newShapeParam;
 
         public List<ParameterPair> ParameterPairs;
 
-        [ProtoMember(3)]
         private readonly List<string> _shapeIdList;
 
         public UndoRedoDrawingPropertyEdit(List<string> shapeIdList, List<IShapeParameter> oldParameters, List<IShapeParameter> newParameters)

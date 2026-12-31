@@ -1,8 +1,8 @@
+using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.Shared.Core;
 using System.IO;
 using System.Linq;
 using SteelsFab.CadCam.CAM.Lead;
-using ProtoBuf;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -13,7 +13,6 @@ namespace SteelsFab.Tests
         [Fact]
         public void ReloadedContoursCanStillBeOrderedForCutting()
         {
-            ProtoBufInitializer.Init();
             CloseShapeTool contour = Reload(CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(new UnitPoint(0, 0), 5))));
 
             Assert.NotNull(contour.Children);
@@ -23,7 +22,6 @@ namespace SteelsFab.Tests
         [Fact]
         public void ReloadedBevelLeadsKeepTheirContours()
         {
-            ProtoBufInitializer.Init();
             BevelCloseShapeLeadPoint bevel = new();
             bevel.LeadPointsObjectsCollection.Add([Line()]);
             _ = Assert.Single(Assert.Single(Reload(bevel).LeadPointsObjectsCollection));
@@ -53,9 +51,9 @@ namespace SteelsFab.Tests
         private static T Reload<T>(T value)
         {
             using MemoryStream stream = new();
-            Serializer.Serialize(stream, value);
+            DrawingJson.Serialize(stream, value);
             stream.Position = 0;
-            return Serializer.Deserialize<T>(stream);
+            return DrawingJson.Deserialize<T>(stream);
         }
     }
 }

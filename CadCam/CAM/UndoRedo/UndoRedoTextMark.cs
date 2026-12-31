@@ -5,15 +5,12 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> markingsByPart) : IUndoRedoBase
     {
 
-        [ProtoMember(1)]
         private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = markingsByPart;
 
         public bool DoUndo(ICanvas canvas)

@@ -1,14 +1,11 @@
 using System;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract]
     internal class ConfigMeasurementUnitConverter
     {
         internal const double InchesPerMillimeter = 0.03937;
 
-        [ProtoMember(1)]
         public CommonEnums.EMeasurementUnit CurrentMeasurementUnit;
 
         public static double InchToMm(double value)

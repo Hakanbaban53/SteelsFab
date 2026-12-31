@@ -11,15 +11,12 @@ using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class SplineTool : IDrawObject
     {
-        [ProtoMember(1)]
         private UnitPoint mLastMouseDownPoint = UnitPoint.Empty;
 
         public SplineParameter SplineParam => (SplineParameter)ShapeParam;

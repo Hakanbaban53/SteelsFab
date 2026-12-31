@@ -20,7 +20,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Headless;
-using ProtoBuf;
 using SkiaSharp;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using SteelsFab.CadCam.CAM.Lead;
@@ -54,7 +53,6 @@ namespace SteelsFab.Tests
         [InlineData(true)]
         public void PartWithCornerLoopsStillContainsItsInterior(bool isArc)
         {
-            ProtoBufInitializer.Init();
             UnitPoint[] corners = [new(0, 0), new(200, 0), new(200, 200), new(0, 200)];
             CAMShapeTool part = new([.. corners.Select((start, index) =>
                 (IDrawObject)LineTool.GetLine(new LineParameter(start, corners[(index + 1) % corners.Length])))]);
@@ -81,9 +79,9 @@ namespace SteelsFab.Tests
             Assert.Equal(new[] { first, second }, cloned.Points);
 
             using MemoryStream stream = new();
-            Serializer.Serialize(stream, cloned);
+            DrawingJson.Serialize(stream, cloned);
             stream.Position = 0;
-            DimensionOwnerDetail reopened = Serializer.Deserialize<DimensionOwnerDetail>(stream);
+            DimensionOwnerDetail reopened = DrawingJson.Deserialize<DimensionOwnerDetail>(stream);
             Assert.Null(reopened.OwnerObject);
             Assert.Equal(new[] { first, second }, reopened.Points);
         }
@@ -1144,15 +1142,14 @@ namespace SteelsFab.Tests
         [Fact]
         public void NativeGuideRoundTripPreservesTheShapeAndItsSelectedEdge()
         {
-            ProtoBufInitializer.Init();
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(10, 20), new UnitPoint(110, 20)));
             GuideTool guide = GuideTool.GetGuide(new GuideParameter(
                 line, CommonEnums.GuideType.CommonCutLeadGuide, CommonCutLeadGuideArrowDirections.MidPointToStartPoint));
             using MemoryStream stream = new();
 
-            Serializer.Serialize<IDrawObject>(stream, guide);
+            DrawingJson.Serialize<IDrawObject>(stream, guide);
             stream.Position = 0;
-            GuideTool reopened = Assert.IsType<GuideTool>(Serializer.Deserialize<IDrawObject>(stream));
+            GuideTool reopened = Assert.IsType<GuideTool>(DrawingJson.Deserialize<IDrawObject>(stream));
 
             Assert.Equal(guide.ObjectType, reopened.ObjectType);
             Assert.Equal(guide.GuideParam.ArrowDirection, reopened.GuideParam.ArrowDirection);
@@ -1381,29 +1378,10 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
+        public void PreRenameBinaryDrawingIsRejectedInsteadOfBecomingAnEmptyDrawing()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-dimension.bin");
-            CompositeDimensionParameter? dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
-
-            Assert.NotNull(dimension);
-            Assert.Equal("Old drawing measurement", dimension.DimensionText);
-            Assert.Equal(23.75, dimension.MousePoint.XWhole);
-            Assert.Equal(-2.5, dimension.MousePoint.YWhole);
-        }
-
-        [Fact]
-        public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
-        {
-            // A .NET Framework System.Drawing.Font serialized by the former drawing format.
-            byte[] legacy = Convert.FromBase64String(
-                "AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0ZW0uRHJhd2luZy5Gb250BAAAAAROYW1lBFNpemUFU3R5bGUEVW5pdAEABAQLGFN5c3RlbS5EcmF3aW5nLkZvbnRTdHlsZQIAAAAbU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AgAAAAIAAAAGAwAAAAVBcmlhbAAASEEF/P///xhTeXN0ZW0uRHJhd2luZy5Gb250U3R5bGUBAAAAB3ZhbHVlX18ACAIAAAADAAAABfv///8bU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AQAAAAd2YWx1ZV9fAAgCAAAAAwAAAAs=");
-
-            using MemoryStream stream = new(legacy);
-            LegacyDrawingFont imported = Assert.IsType<LegacyDrawingFont>(LegacyDrawingReader.Read(stream));
-            Assert.Equal("Arial", imported.Font.FamilyName);
-            Assert.Equal(12.5f, imported.Font.Size);
-            Assert.Equal(CadFontStyle.Bold | CadFontStyle.Italic, imported.Font.Style);
+            _ = Assert.Throws<InvalidDataException>(() => SerializationHelper.JsonDeserialize<CompositeDimensionParameter>(path));
         }
 
         [Theory]
@@ -1544,19 +1522,14 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
-        public void UnitPointRetainsFullPrecisionAndProtobufFieldNumbers()
+        public void UnitPointRetainsFullPrecisionInTheJsonGraph()
         {
-            byte[] legacyPoint = [0x09, 0, 0, 0, 0, 0, 0, 0xF4, 0x3F, 0x11, 0, 0, 0, 0, 0, 0, 0x04, 0xC0];
-            using MemoryStream fixture = new(legacyPoint);
-            UnitPoint origin = Serializer.Deserialize<UnitPoint>(fixture);
+            UnitPoint origin = DrawingJson.DeepClone(new UnitPoint(1.25, -2.5));
             Assert.Equal(1.25, origin.XWhole);
             Assert.Equal(-2.5, origin.YWhole);
             Assert.True(origin.IsConnected(new UnitPoint(1.2500005, -2.5), .000001));
             Assert.False(origin.IsConnected(new UnitPoint(1.25001, -2.5), .000001));
-
-            using MemoryStream saved = new();
-            Serializer.Serialize(saved, origin);
-            Assert.Equal(legacyPoint, saved.ToArray());
+            Assert.Equal(DrawingJson.Encode(origin), DrawingJson.Encode(DrawingJson.DeepClone(origin)));
         }
 
         [Fact]

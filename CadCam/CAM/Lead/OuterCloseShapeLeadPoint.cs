@@ -4,11 +4,9 @@ using SteelsFab.CadCam.CAM.Toolpaths;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
     {
         public static bool IsClickedOnLoop { get; set; }

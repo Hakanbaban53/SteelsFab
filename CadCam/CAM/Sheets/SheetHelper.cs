@@ -11,7 +11,6 @@ using System.Drawing;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.Data;
 using SteelsFab.Data.Storage;
@@ -174,7 +173,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             string fileName = sheetInfo.FileName ?? GetFileName();
             try
             {
-                AtomicUserFile.Replace(fileName, output => ProtobufDrawingFile.Write(output, sheetInfo));
+                AtomicUserFile.Replace(fileName, output => DrawingJson.Serialize(output, sheetInfo));
                 return true;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
@@ -191,31 +190,18 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 return false;
             }
-            if (CamSheetDocument.IsSheetPath(path) || string.Equals(Path.GetExtension(path), ".cca", StringComparison.OrdinalIgnoreCase))
+            using FileStream input = File.OpenRead(path);
+            object? record = DrawingJson.Deserialize<object>(input);
+            if (record is SheetInfo sheet)
             {
-                try
-                {
-                    using FileStream input = File.OpenRead(path);
-                    otherSheetInfo = NativeDrawingFile.ReadSheet(input, CancellationToken.None);
-                    return true;
-                }
-                catch (InvalidDataException)
-                {
-                    // Older sheets can use the application's original serialized representation.
-                }
-                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-                {
-                    ExceptionHelper.LogError(error);
-                    return false;
-                }
-            }
-            SheetInfo? sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(path);
-            if (sheetInfo != null)
-            {
-                otherSheetInfo = sheetInfo;
+                otherSheetInfo = NativeDrawingFile.ValidateSheet(sheet);
                 return true;
             }
-            return false;
+            // CCA is also used for drawings. A valid drawing is not an invalid sheet.
+            return string.Equals(Path.GetExtension(path), ".cca", StringComparison.OrdinalIgnoreCase)
+                && record is List<IDrawObject>
+                ? false
+                : throw new InvalidDataException(Localization.LocalizedText.GetRequired("Drawing.UnsupportedNativeFormat"));
         }
 
         public static SheetInfo? LoadSheet(string path)

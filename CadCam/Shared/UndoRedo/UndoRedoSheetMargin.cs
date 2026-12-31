@@ -1,27 +1,18 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoSheetMargin(CommonEnums.MarginType marginType, double oldValue, double newValue) : IUndoRedoBase
     {
-        [ProtoMember(1)]
-        [LegacyName("_marginType")]
         private CommonEnums.MarginType MarginType { get; set; } = marginType;
 
-        [ProtoMember(2)]
-        [LegacyName("_oldMarginValue")]
         private double OldMarginValue { get; set; } = oldValue;
 
-        [ProtoMember(3)]
-        [LegacyName("_newMarginValue")]
         private double NewMarginValue { get; set; } = newValue;
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)

@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.ImportExport;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Toolpaths;
@@ -8,11 +7,9 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class LastCutEdgeLeadPoint : LeadPoint
     {
         private static bool isInnerCloseShape;
@@ -21,17 +18,12 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static List<CloseShapeTool> MLastCutCloseShapes { get; set; } = [];
 
-        [ProtoMember(1)]
-        [LegacyName("mIsNonTransitBevelEdgesCase")]
         private bool IsNonTransitBevelEdgesCase { get; set; }
 
-        [ProtoMember(2, AsReference = true)]
-        [LegacyName("targetCloseShape")]
         private CloseShapeTool? TargetCloseShape { get; set; }
 
         public CloseShapeTool? OriginalTargetCloseShape => TargetCloseShape;
 
-        [ProtoMember(3, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
         internal CloseShapeTool RequireOriginalSideCloseShape()
@@ -40,7 +32,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
-        [ProtoMember(4)]
         public bool HasLastCut { get; set; }
 
         public LastCutEdgeLeadPoint()

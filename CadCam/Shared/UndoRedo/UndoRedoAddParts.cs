@@ -2,15 +2,12 @@ using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 using SteelsFab.CadCam.CAM.Parts;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    [ProtoContract(SkipConstructor = true)]
     internal sealed class UndoRedoAddParts : IUndoRedoBase
     {
-        [ProtoMember(1, AsReference = true)]
         private List<SinglePartInfo> parts;
 
         internal UndoRedoAddParts(List<SinglePartInfo> parts)

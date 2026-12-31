@@ -141,7 +141,6 @@ namespace SteelsFab.Tests
 
         static DialogInteractionTests()
         {
-            ProtoBufInitializer.Init();
         }
 
         [Theory]
@@ -4980,7 +4979,6 @@ namespace SteelsFab.Tests
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nesting-history-");
             try
             {
-                ProtoBufInitializer.Init();
                 string path = Path.Combine(directory.FullName, "sheet.NEST");
                 CamSheetDocument.Create("Sheet", 500, 300).Save(path);
                 SheetInfo? sheet = SheetHelper.LoadSheet(path);

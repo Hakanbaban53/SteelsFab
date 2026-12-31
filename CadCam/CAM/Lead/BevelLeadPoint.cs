@@ -6,14 +6,11 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ProtoBuf;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    [ProtoContract]
     internal class BevelLeadPoint : LeadPoint
     {
-        [ProtoMember(1, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape;
 
         internal CloseShapeTool RequireOriginalSideCloseShape()
@@ -22,7 +19,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead point has no original side shape.");
         }
 
-        [ProtoMember(2)]
         private readonly bool isInnerCloseShape;
 
         private readonly double cuttingOffset;
