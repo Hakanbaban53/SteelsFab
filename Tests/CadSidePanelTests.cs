@@ -249,6 +249,21 @@ namespace SteelsFab.Tests
             Assert.Equal(["0 1 Plate 200 × 100", "1 1 Hole Ø12"], Describe(parts));
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AMirroredRoundedPlateStaysAPlate(bool sideways)
+        {
+            IDrawObject rounded = RoundedRectangle.Create(new RectangleF(0, 0, 200, 100), 15, Rectangle(0, 0, 200, 100));
+            CanvasCommandHelper.HandleFlipForCAD([rounded], sideways ? CommonEnums.EFlipType.XFlip : CommonEnums.EFlipType.YFlip);
+
+            DrawingParts parts = DrawingParts.Read([rounded, Circle(50, 50, 12)]);
+
+            Assert.Equal(["0 1 Plate 200 × 100", "1 1 Hole Ø12"], Describe(parts));
+            // Cutting reads outlines this way.
+            _ = Assert.Single(CloseShapeTool.GetClosedShape([rounded.Clone()], CommonConstants.MeetTolerance, keepOpenShapes: true, keepOriginals: true));
+        }
+
         [Fact]
         public async Task ReadingBesideTheDrawingGivesTheShapesOfTheDrawingItself()
         {

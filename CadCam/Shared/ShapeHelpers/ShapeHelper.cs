@@ -6680,8 +6680,39 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 { ObjectType: CommonEnums.EShape.Ellipse, ShapeParam: EllipseParameter ellipse } => (ellipse.GetRotatedStartPoint(), ellipse.GetRotatedEndPoint()),
                 { ObjectType: CommonEnums.EShape.Spline, ShapeParam: SplineParameter spline } when useSplineSamples =>
                     spline.SplinePoints is { Count: > 0 } samples ? (samples[0], samples[^1]) : null,
+                { ShapeParam: JointToolParameter { DrawingObjects: { Count: > 1 } pieces } } => GetJoinedEnds(pieces, useSplineSamples),
                 _ => shape.ShapeParam?.Points is { Length: > 0 } points ? (points[0], points[^1]) : null
             };
+        }
+
+        /// <summary>
+        /// Follows the pieces of a joined shape from the first to the last. Arcs always run the same way round, so after mirroring
+        /// they stand against the direction of the shape.
+        /// </summary>
+        private static (UnitPoint Start, UnitPoint End)? GetJoinedEnds(List<IDrawObject> pieces, bool useSplineSamples)
+        {
+            List<(UnitPoint Start, UnitPoint End)> ends = [.. pieces.Select(piece => GetEndpointCoordinates(piece, useSplineSamples)).OfType<(UnitPoint, UnitPoint)>()];
+            if (ends.Count == 0)
+            {
+                return null;
+            }
+
+            (UnitPoint start, UnitPoint at) = ends[0];
+            if (ends.Count > 1 && Gap(start, ends[1]) < Gap(at, ends[1]))
+            {
+                (start, at) = (at, start);
+            }
+
+            foreach ((UnitPoint from, UnitPoint to) in ends.Skip(1))
+            {
+                at = PointHelper.Distance(at, to) < PointHelper.Distance(at, from) ? from : to;
+            }
+            return (start, at);
+
+            static double Gap(UnitPoint point, (UnitPoint Start, UnitPoint End) piece)
+            {
+                return Math.Min(PointHelper.Distance(point, piece.Start), PointHelper.Distance(point, piece.End));
+            }
         }
 
         public static List<StartPointEndPointPair?> GetStartPointEdnPointPairCollection(IReadOnlyList<IDrawObject> drawObjects)
