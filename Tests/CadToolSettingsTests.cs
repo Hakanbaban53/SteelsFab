@@ -497,6 +497,8 @@ namespace SteelsFab.Tests
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();
+                // The tool saves its last choices, so an earlier test's choices must not become this test's defaults.
+                canvas.ConfigurationSettings.OffsetInputCadParam = new();
                 CadCanvasControl surface = new() { CurrentCanvas = canvas };
                 canvas.DirectXCanvas = surface;
                 DockPanel.SetDock(surface.SidePanel, Dock.Right);

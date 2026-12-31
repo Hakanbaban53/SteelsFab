@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -86,12 +87,33 @@ namespace SteelsFab.CadCam.Shared.ImportExport
             JsonSerializer.Serialize(stream, document, DrawingJsonContext.Default.DrawingDocument);
         }
 
+        /// <summary>Writes the same document gzip-compressed. Sheets repeat many member names and coordinates.</summary>
+        internal static void SerializeCompressed<T>(Stream stream, T value)
+        {
+            using GZipStream compressed = new(stream, CompressionLevel.Optimal, leaveOpen: true);
+            Serialize(compressed, value);
+        }
+
+        /// <summary>Reads plain or compressed documents, recognized by the gzip signature.</summary>
         internal static T Deserialize<T>(Stream stream)
         {
             ArgumentNullException.ThrowIfNull(stream);
+            if (!stream.CanSeek)
+            {
+                using MemoryStream copy = new();
+                stream.CopyTo(copy);
+                copy.Position = 0;
+                return Deserialize<T>(copy);
+            }
             try
             {
-                DrawingDocument document = JsonSerializer.Deserialize(stream, DrawingJsonContext.Default.DrawingDocument)
+                long start = stream.Position;
+                Span<byte> signature = stackalloc byte[2];
+                _ = stream.ReadAtLeast(signature, signature.Length, throwOnEndOfStream: false);
+                bool compressed = signature is [0x1F, 0x8B];
+                stream.Position = start;
+                using GZipStream? unpacked = compressed ? new(stream, CompressionMode.Decompress, leaveOpen: true) : null;
+                DrawingDocument document = JsonSerializer.Deserialize(unpacked ?? stream, DrawingJsonContext.Default.DrawingDocument)
                     ?? throw new InvalidDataException("The drawing is empty.");
                 if (document.Format != FormatName || document.Version != FormatVersion || document.Root == null
                     || document.Objects == null)

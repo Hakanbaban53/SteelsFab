@@ -4,6 +4,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Threading;
 using Avalonia;
@@ -190,7 +191,7 @@ namespace SteelsFab.Tests
             {
                 string destination = Path.Combine(directory.FullName, "copy.NEST");
                 sheet.Save(destination);
-                Assert.Equal(File.ReadAllBytes(fixture), File.ReadAllBytes(destination));
+                Assert.Equal(File.ReadAllText(fixture), SheetText(destination));
                 using FileStream saved = File.OpenRead(destination);
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(saved, TestContext.Current.CancellationToken);
                 Assert.Same(Assert.Single(reopened.ActiveLayer!.Objects), Assert.Single(reopened.PartsColletion!).Part);
@@ -358,7 +359,7 @@ namespace SteelsFab.Tests
             {
                 string path = Path.Combine(directory, "sheet.nest");
                 NativeDrawingFile.SaveSheet(path, sheet);
-                Assert.Equal(File.ReadAllBytes(fixture), File.ReadAllBytes(path));
+                Assert.Equal(File.ReadAllText(fixture), SheetText(path));
 
                 sheet.ReplicationCount = 2;
                 NativeDrawingFile.SaveSheet(path, sheet);
@@ -408,6 +409,14 @@ namespace SteelsFab.Tests
             _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(template, Fixture, token));
             using MemoryStream newer = new([.. original, (byte)'x']);
             _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(newer, Fixture, token));
+        }
+
+        // Compressed bytes can vary by platform. The document inside must not.
+        private static string SheetText(string path)
+        {
+            using GZipStream sheet = new(File.OpenRead(path), CompressionMode.Decompress);
+            using StreamReader reader = new(sheet);
+            return reader.ReadToEnd();
         }
     }
 }

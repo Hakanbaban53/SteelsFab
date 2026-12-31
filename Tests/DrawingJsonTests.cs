@@ -28,6 +28,34 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public void SheetsAreCompressedAndPlainSheetsStillOpen()
+        {
+            SheetInfo sheet = new() { SheetSize = new System.Drawing.SizeF(2000, 1000) };
+            using MemoryStream plain = new();
+            DrawingJson.Serialize(plain, sheet);
+            string path = Path.Combine(Directory.CreateTempSubdirectory("steelsfab-compressed-").FullName, "sheet.NEST");
+            try
+            {
+                NativeDrawingFile.SaveSheet(path, sheet);
+                byte[] saved = File.ReadAllBytes(path);
+
+                Assert.Equal([0x1F, 0x8B], saved[..2]);
+                Assert.True(saved.Length < plain.Length / 2);
+                foreach (byte[] content in new[] { saved, plain.ToArray() })
+                {
+                    using MemoryStream input = new(content);
+                    Assert.Equal(sheet.SheetSize, NativeDrawingFile.ReadSheet(input, TestContext.Current.CancellationToken).SheetSize);
+                }
+                using MemoryStream truncated = new(saved[..(saved.Length / 2)]);
+                _ = Assert.Throws<InvalidDataException>(() => NativeDrawingFile.ReadSheet(truncated, TestContext.Current.CancellationToken));
+            }
+            finally
+            {
+                Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
+            }
+        }
+
+        [Fact]
         public void ContourBackReferencesCanFormCycles()
         {
             CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromDrawObject(
