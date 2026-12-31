@@ -15,7 +15,6 @@ namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWindowRibbon : UserControl
     {
-        private const string ProjectUrl = "https://github.com/Zarestia-Dev/SteelsFab";
         private readonly Action about;
         private bool titleBar;
         private PointerPressedEventArgs? pressed;
@@ -61,7 +60,10 @@ namespace SteelsFab.Desktop.Windows
         private void ReportErrorButton_Click(object? sender, RoutedEventArgs e)
         {
             AppMenuButton.Flyout!.Hide();
-            _ = OpenBrowser(ProjectUrl);
+            if (ProductIdentity.RepositoryUri is { } repository)
+            {
+                _ = OpenBrowser(repository.AbsoluteUri.TrimEnd('/') + "/issues");
+            }
         }
 
         private void AboutButton_Click(object? sender, RoutedEventArgs e)
