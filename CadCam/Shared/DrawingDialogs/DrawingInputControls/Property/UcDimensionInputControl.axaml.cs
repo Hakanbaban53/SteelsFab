@@ -10,6 +10,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
     {
+        public new DimensionInputParameter InputParameter => (DimensionInputParameter)base.InputParameter!;
+
         public delegate void OnFirstPointButtonClick(object sender);
 
         public delegate void OnSecondPointButtonClick(object sender);

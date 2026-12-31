@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class OpenFileSelection : UserControl, IDisposable
     {
-        private sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
+        internal sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
 
         private readonly CamCanvas? camCanvas;
         private readonly UcDesktopFolderBrowser explorerTree;

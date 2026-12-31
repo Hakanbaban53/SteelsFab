@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcLineInputControl : UcDrawingPropertyInputControlBase
     {
+        public new LineInputParameter InputParameter => (LineInputParameter)base.InputParameter!;
+
         public UcLineInputControl() : this(new LineInputParameter(new LineParameter(new UnitPoint(0, 0), new UnitPoint(1, 0))))
         {
         }

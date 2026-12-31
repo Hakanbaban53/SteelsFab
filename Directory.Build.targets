@@ -1,0 +1,66 @@
+<Project>
+  <!-- Ordinary builds enforce this without a Native AOT publish. The compiler
+       checks binding paths; this check prevents opting back into reflection. -->
+  <UsingTask TaskName="ValidateSteelsFabCompiledBindings"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <XamlFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Method" Language="cs"><![CDATA[
+      public override bool Execute()
+      {
+        XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var reflectionBinding = new Regex(@"\{\s*(?:[\w]+:)?ReflectionBinding(?:Extension)?(?=[\s,}])");
+        foreach (var file in XamlFiles)
+        {
+            var path = file.GetMetadata("FullPath");
+            var extension = Path.GetExtension(path);
+            if (!extension.Equals(".axaml", StringComparison.OrdinalIgnoreCase) &&
+                !extension.Equals(".xaml", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var document = XDocument.Load(path, LoadOptions.SetLineInfo);
+            foreach (var element in document.Descendants())
+            {
+                var reflectionElement = element.Name.LocalName is "Binding" or "BindingExtension" or "ReflectionBinding" or "ReflectionBindingExtension";
+                var reflectionAttribute = element.Attributes().FirstOrDefault(attribute => reflectionBinding.IsMatch(attribute.Value));
+                var disabledCompilation = element.Attribute(xaml + "CompileBindings");
+                if (disabledCompilation != null &&
+                    disabledCompilation.Value.Equals("True", StringComparison.OrdinalIgnoreCase))
+                {
+                    disabledCompilation = null;
+                }
+
+                if (reflectionElement || reflectionAttribute != null || disabledCompilation != null)
+                {
+                    var location = (IXmlLineInfo)(reflectionAttribute ?? disabledCompilation ?? (XObject)element);
+                    Log.LogError(null, "SFABXAML001", null, path, location.LineNumber, location.LinePosition, 0, 0,
+                        "XAML bindings must be compiled. Remove ReflectionBinding / x:CompileBindings=False and specify the actual x:DataType.");
+                }
+            }
+        }
+        return !Log.HasLoggedErrors;
+      }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="ValidateCompiledBindings"
+          BeforeTargets="CompileAvaloniaXaml"
+          Condition="'@(AvaloniaResource)' != ''">
+    <Error Condition="'$(AvaloniaUseCompiledBindingsByDefault)' != 'true'"
+           Code="SFABXAML002"
+           Text="AvaloniaUseCompiledBindingsByDefault must remain true. Specify x:DataType instead of enabling reflection bindings." />
+    <ValidateSteelsFabCompiledBindings XamlFiles="@(AvaloniaResource)" />
+  </Target>
+</Project>

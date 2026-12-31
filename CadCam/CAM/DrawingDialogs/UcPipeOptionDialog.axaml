@@ -1,9 +1,8 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:generic="using:System.Collections.Generic" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
              xmlns:icons="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPipeOptionDialog" x:ClassModifier="internal"
-             x:CompileBindings="False" Loaded="Window_Loaded">
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPipeOptionDialog" xmlns:bindingTypes="using:SteelsFab.CadCam.CAM.DrawingDialogs" x:DataType="bindingTypes:UcPipeOptionDialog" x:ClassModifier="internal" Loaded="Window_Loaded">
   <UserControl.Styles>
     <Style Selector="TextBlock.pipe-setting-label">
       <Setter Property="TextWrapping" Value="Wrap" />
@@ -42,17 +41,17 @@
             <WrapPanel HorizontalAlignment="Center">
               <Grid Margin="6" MinWidth="230" ColumnDefinitions="*,1.2*" RowDefinitions="Auto,Auto,Auto,Auto">
                 <TextBlock Text="{DynamicResource Machine}" Classes="pipe-setting-label" />
-                <ComboBox Name="cmbMachine" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
-                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" SelectionChanged="OnMachineSelectionChanged" />
+                <ComboBox Name="cmbMachine" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
+                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" SelectionChanged="OnMachineSelectionChanged" />
                 <TextBlock Text="{DynamicResource Material}" Grid.Row="1" Classes="pipe-setting-label" />
                 <TextBlock Text="{DynamicResource MaterialType}" Grid.Row="2" Classes="pipe-setting-label" />
                 <TextBlock Text="{DynamicResource Thickness}" Grid.Row="3" Classes="pipe-setting-label" />
-                <ComboBox Name="cmbMateril" Grid.Row="1" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
-                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" SelectionChanged="OnMaterilSelectionChanged" />
-                <ComboBox Name="cmbMaterilType" Grid.Row="2" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
-                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" SelectionChanged="OnMaterilTypeSelectionChanged" />
-                <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{ReflectionBinding Key}"
-                          DisplayMemberBinding="{ReflectionBinding Value}" Classes="pipe-settings" />
+                <ComboBox Name="cmbMateril" Grid.Row="1" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
+                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" SelectionChanged="OnMaterilSelectionChanged" />
+                <ComboBox Name="cmbMaterilType" Grid.Row="2" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
+                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" SelectionChanged="OnMaterilTypeSelectionChanged" />
+                <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
+                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" />
               </Grid>
               <Grid Margin="6" MinWidth="230" ColumnDefinitions="*,1.2*" RowDefinitions="Auto,Auto">
                 <TextBlock Text="{DynamicResource PipeSheetLength}" Classes="pipe-setting-label" />

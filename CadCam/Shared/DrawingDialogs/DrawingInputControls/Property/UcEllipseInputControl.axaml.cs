@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcEllipseInputControl : UcDrawingPropertyInputControlBase
     {
+        public new EllipseInputParameter InputParameter => (EllipseInputParameter)base.InputParameter!;
+
         public UcEllipseInputControl() : this(new EllipseInputParameter(new EllipseParameter(new UnitPoint(0, 0), 2, 1, 0)))
         {
         }

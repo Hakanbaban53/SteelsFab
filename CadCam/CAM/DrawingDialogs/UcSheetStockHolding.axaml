@@ -1,7 +1,7 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:model="using:SteelsFab.CadCam.CAM.Sheets" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSheetStockHolding" x:ClassModifier="internal"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSheetStockHolding" x:DataType="model:SheetStockDetails" x:ClassModifier="internal"
              Loaded="UserControlBase_Loaded" Height="430"
              Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
@@ -42,13 +42,13 @@
                     </DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Binding="{ReflectionBinding Code}" />
-                <DataGridTextColumn Binding="{ReflectionBinding MaterialName}" />
-                <DataGridTextColumn Binding="{ReflectionBinding MaterialTypeName}" />
-                <DataGridTextColumn Binding="{ReflectionBinding MaterialThicknessName}" />
-                <DataGridTextColumn Binding="{ReflectionBinding Dimension}" />
-                <DataGridTextColumn Binding="{ReflectionBinding Quantity}" />
-                <DataGridTextColumn Binding="{ReflectionBinding Remnant}" />
+                <DataGridTextColumn Binding="{Binding Code}" />
+                <DataGridTextColumn Binding="{Binding MaterialName}" />
+                <DataGridTextColumn Binding="{Binding MaterialTypeName}" />
+                <DataGridTextColumn Binding="{Binding MaterialThicknessName}" />
+                <DataGridTextColumn Binding="{Binding Dimension}" />
+                <DataGridTextColumn Binding="{Binding Quantity}" />
+                <DataGridTextColumn Binding="{Binding Remnant}" />
               </DataGrid.Columns>
             </DataGrid>
             <Border Name="busyIndicator" IsVisible="False" Background="{DynamicResource ThemeSurface}">

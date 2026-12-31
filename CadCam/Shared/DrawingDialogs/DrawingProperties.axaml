@@ -1,7 +1,6 @@
-<UserControl x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingProperties" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingProperties" xmlns:bindingTypes="using:SteelsFab.CadCam.Shared.DrawingDialogs" x:DataType="bindingTypes:DrawingProperties" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:drawingInputControls="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-    x:CompileBindings="False">
+    xmlns:drawingInputControls="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls">
   <UserControl.Styles>
     <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />
     <Style Selector=":is(UserControl).touch TextBox.drawing-input-number">

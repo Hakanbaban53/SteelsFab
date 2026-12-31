@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
              x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.ToleranceSettings" x:ClassModifier="internal"
-             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+             Foreground="{DynamicResource ThemeText}">
   <StackPanel MaxWidth="650" HorizontalAlignment="Left">
     <HeaderedContentControl Classes="settings-group" Margin="5 15 5 5">
       <HeaderedContentControl.Header>

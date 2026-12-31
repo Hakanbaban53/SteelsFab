@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsFab.Desktop.Windows.CamExportButton"
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamExportButton" xmlns:bindingTypes="using:SteelsFab.Desktop.Windows" x:DataType="bindingTypes:CamExportButton"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsFab.Appearance"
              UseLayoutRounding="True">

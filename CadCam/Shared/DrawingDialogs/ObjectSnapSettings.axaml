@@ -4,8 +4,8 @@
              xmlns:local="using:SteelsFab.CadCam.Shared.DrawingDialogs"
              xmlns:appearance="using:SteelsFab.Appearance"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.ObjectSnapSettings" x:ClassModifier="internal"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.ObjectSnapSettings" x:DataType="local:ObjectSnapSettings" x:ClassModifier="internal"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
              SizeChanged="SnapSettingsSizeChanged">
   <UserControl.Styles>
     <Style Selector="CheckBox, RadioButton">
@@ -212,8 +212,8 @@
               <HeaderedContentControl Classes="application-dialog" Grid.Row="0" Grid.Column="0" Margin="5">
                 <HeaderedContentControl.IsEnabled>
                   <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
-                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
-                    <Binding Path="#cbExtensionSnapPoint.IsChecked" />
+                    <CompiledBindingExtension Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <CompiledBindingExtension Path="#cbExtensionSnapPoint.IsChecked" />
                   </MultiBinding>
                 </HeaderedContentControl.IsEnabled>
                 <HeaderedContentControl.Header>
@@ -227,8 +227,8 @@
               <HeaderedContentControl Classes="application-dialog" Grid.Row="1" Grid.Column="0" Margin="5">
                 <HeaderedContentControl.IsEnabled>
                   <MultiBinding Converter="{x:Static conv:BoolConverters.Or}">
-                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
-                    <Binding Path="#cbExtensionSnapPoint.IsChecked" />
+                    <CompiledBindingExtension Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <CompiledBindingExtension Path="#cbExtensionSnapPoint.IsChecked" />
                   </MultiBinding>
                 </HeaderedContentControl.IsEnabled>
                 <HeaderedContentControl.Header>
@@ -254,8 +254,8 @@
                 </HeaderedContentControl.Header>
                 <HeaderedContentControl.IsEnabled>
                   <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
-                    <Binding Path="#cbTemporaryTrackSnapPoint.IsChecked" />
-                    <Binding Path="#rbTrackAllPolarAngles.IsChecked" />
+                    <CompiledBindingExtension Path="#cbTemporaryTrackSnapPoint.IsChecked" />
+                    <CompiledBindingExtension Path="#rbTrackAllPolarAngles.IsChecked" />
                   </MultiBinding>
                 </HeaderedContentControl.IsEnabled>
                 <Grid HorizontalAlignment="Stretch">

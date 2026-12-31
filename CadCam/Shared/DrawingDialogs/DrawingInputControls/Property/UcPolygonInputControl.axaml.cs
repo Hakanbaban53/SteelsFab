@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcPolygonInputControl : UcDrawingPropertyInputControlBase
     {
+        public new PolygonInputParameter InputParameter => (PolygonInputParameter)base.InputParameter!;
+
         public UcPolygonInputControl()
         {
             InitializeComponent();

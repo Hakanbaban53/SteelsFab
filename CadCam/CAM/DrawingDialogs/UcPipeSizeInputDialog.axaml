@@ -1,4 +1,4 @@
-<base:PropertyDialogPanel xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPipeSizeInputDialog" x:ClassModifier="internal" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350" x:CompileBindings="False">
+<base:PropertyDialogPanel xmlns:model="using:SteelsFab.CadCam.CAM.Sheets" xmlns="https://github.com/avaloniaui" xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.Base" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPipeSizeInputDialog" x:DataType="model:NewSheetSize" x:ClassModifier="internal" Loaded="UcTextToolsInputDialog_Loaded" MinWidth="350">
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />

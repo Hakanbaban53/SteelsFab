@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsFab.Simulator.Core.SimulationInspector" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.Simulator.Core.SimulationInspector" x:DataType="sim:SimulationInspector" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:sim="using:SteelsFab.Simulator.Core" xmlns:forms="using:SteelsFab.CadCam.CAM.DrawingDialogs"
              FontSize="13" Foreground="{DynamicResource ThemeText}" UseLayoutRounding="True">

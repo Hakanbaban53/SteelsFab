@@ -1,5 +1,5 @@
-<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetSelection" x:ClassModifier="internal"
-        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:CompileBindings="False" SizeChanged="StockWindowSizeChanged">
+<UserControl xmlns:model="using:SteelsFab.CadCam.CAM.Sheets" x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetSelection" x:DataType="model:StockSheetInfo" x:ClassModifier="internal"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" SizeChanged="StockWindowSizeChanged">
   <UserControl.Styles>
     <Style Selector="DataGrid">
       <Setter Property="RowHeight" Value="32" />
@@ -76,37 +76,37 @@
                 <DataGridTextColumn Header="Machine" MinWidth="76" Width="Auto" IsVisible="False" Binding="{Binding MachineName}" />
                 <DataGridTextColumn Header="Material" MinWidth="92" Width="*" Binding="{Binding MaterialName}" />
                 <DataGridTemplateColumn Header="Thickness" MinWidth="83" Width="Auto" SortMemberPath="MaterialThickness" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding MaterialThickness}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="Length" MinWidth="76" Width="Auto" SortMemberPath="Width" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding Width}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="Width" MinWidth="76" Width="Auto" SortMemberPath="Height" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding Height}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="Quantity" MinWidth="82" Width="Auto" SortMemberPath="Quantity" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding Quantity}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="TotalWeight" MinWidth="95" Width="Auto" SortMemberPath="Weight" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding Weight}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="UnitPrice" MinWidth="84" Width="Auto" SortMemberPath="Cost" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding Cost}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="TotalPrice" MinWidth="86" Width="Auto" SortMemberPath="TotalCost" CanUserSort="True">
-                  <DataTemplate>
+                  <DataTemplate x:DataType="model:StockSheetInfo">
                     <TextBlock Classes="stock-number" Text="{Binding TotalCost}" />
                   </DataTemplate>
                 </DataGridTemplateColumn>

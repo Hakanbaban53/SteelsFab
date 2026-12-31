@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         public delegate void CloseWindowDelegate();
 
-        private class PartInfoItem : INotifyPropertyChanged
+        internal class PartInfoItem : INotifyPropertyChanged
         {
             public IDrawObject? Part { get; set; }
 

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         internal string? Title => (string?)Resources["ConsumableCost"];
         internal event Action? Finished;
 
-        private sealed class CurrencyOption(string code, string culture, string name)
+        internal sealed class CurrencyOption(string code, string culture, string name)
         {
             public string Code { get; } = code;
             public string Culture { get; } = culture;

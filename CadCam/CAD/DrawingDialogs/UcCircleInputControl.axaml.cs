@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class UcCircleInputControl : UcDrawingPropertyInputControlBase
     {
+        public new CircleInputParameter InputParameter => (CircleInputParameter)base.InputParameter!;
+
         public UcCircleInputControl() : this(new CircleInputParameter())
         {
         }

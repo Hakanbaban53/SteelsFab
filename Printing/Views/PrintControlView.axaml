@@ -102,17 +102,17 @@
             <StackPanel Name="PrintSettings">
               <TextBlock Text="{Binding #preview.PrinterLabel}" FontSize="16" FontWeight="SemiBold" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.PrinterChoiceLabel}" />
-              <ComboBox x:Name="PrinterChoice" ItemsSource="{Binding Printers}" DisplayMemberBinding="{ReflectionBinding FullName}"
+              <ComboBox x:Name="PrinterChoice" ItemsSource="{Binding Printers}" DisplayMemberBinding="{Binding FullName}"
                         SelectedItem="{Binding CurrentPrinter, Mode=OneWay}" SelectionChanged="PrinterChoice_SelectionChanged"
                         AutomationProperties.Name="{Binding #preview.PrinterChoiceLabel}" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.PaperChoiceLabel}" />
-              <ComboBox x:Name="PaperChoice" ItemsSource="{Binding PaperSizes}" DisplayMemberBinding="{ReflectionBinding PaperName}"
+              <ComboBox x:Name="PaperChoice" ItemsSource="{Binding PaperSizes}" DisplayMemberBinding="{Binding PaperName}"
                         SelectedItem="{Binding CurrentPaper, Mode=OneWay}" SelectionChanged="PaperChoice_SelectionChanged"
                         AutomationProperties.Name="{Binding #preview.PaperChoiceLabel}" />
               <TextBlock Margin="0,10,0,4" Text="{Binding #preview.OrientationChoiceLabel}" />
               <ComboBox x:Name="OrientationChoice"
                         ItemsSource="{Binding #preview.Orientations}"
-                        DisplayMemberBinding="{ReflectionBinding Value}" SelectedValueBinding="{ReflectionBinding Key}" SelectedValue="{Binding PageOrientation, Mode=OneWay}"
+                        DisplayMemberBinding="{Binding Value}" SelectedValueBinding="{Binding Key}" SelectedValue="{Binding PageOrientation, Mode=OneWay}"
                         SelectionChanged="OrientationChoice_SelectionChanged"
                         AutomationProperties.Name="{Binding #preview.OrientationChoiceLabel}" />
               <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ThemeDanger}"

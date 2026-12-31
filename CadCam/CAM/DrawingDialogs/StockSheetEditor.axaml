@@ -1,5 +1,5 @@
-<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetEditor" x:ClassModifier="internal"
-        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:CompileBindings="False"
+<UserControl xmlns:generic="using:System.Collections.Generic" xmlns:model="using:SteelsFab.CadCam.CAM.Sheets" x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetEditor" x:DataType="model:StockSheetInfo" x:ClassModifier="internal"
+        xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.Base" x:Name="FrmMain" Loaded="Window_Loaded">
   <UserControl.Styles>
     <Style Selector="Label">
@@ -67,11 +67,11 @@
             <Label Content="{DynamicResource Code}" />
             <TextBox Classes="application-dialog" GotFocus="OnTextboxGotFocus" Name="txtCode" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Code, Mode=TwoWay}" />
             <Label Grid.Row="1" Background="{DynamicResource ThemeRaised}" Content="{DynamicResource Machine}" />
-            <ComboBox Name="cmbMachine" Grid.Row="1" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MachineId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="OnMachineSelectionChanged" />
+            <ComboBox Name="cmbMachine" Grid.Row="1" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MachineId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="OnMachineSelectionChanged" />
             <Label Grid.Row="2" Content="{DynamicResource Material}" />
-            <ComboBox Name="cmbMaterial" Grid.Row="2" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" SelectedValue="{Binding MaterialId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="OnMaterialSelectionChanged" />
+            <ComboBox Name="cmbMaterial" Grid.Row="2" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" SelectedValue="{Binding MaterialId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="OnMaterialSelectionChanged" />
             <Label Grid.Row="3" Content="{DynamicResource Thickness}" Background="{DynamicResource ThemeRaised}" />
-            <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key}" DisplayMemberBinding="{Binding Value}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MaterialThicknessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Background="{DynamicResource ThemeRaised}" SelectedValue="{Binding MaterialThicknessId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             <Label Grid.Row="4" Content="{DynamicResource SheetLength}" />
             <base:PropertyInputBox Classes="application-dialog stock-number" GotFocus="OnTextboxGotFocus" x:Name="txtWidth" Rule="Positive" Grid.Row="4" Grid.Column="1" AllowNegative="False" IsEnabled="{Binding CanEditSheetProperties, ElementName=FrmMain}" Text="{Binding Width, Mode=TwoWay, UpdateSourceTrigger=Explicit, StringFormat='{}{0:0.000}'}" />
             <Label Grid.Row="5" Content="{DynamicResource SheetWidth}" Background="{DynamicResource ThemeRaised}" />

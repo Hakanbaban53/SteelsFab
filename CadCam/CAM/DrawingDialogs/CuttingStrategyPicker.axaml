@@ -1,8 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:appearance="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CuttingStrategyPicker" x:ClassModifier="internal"
-             x:CompileBindings="False">
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CuttingStrategyPicker" x:ClassModifier="internal">
   <StackPanel Spacing="8">
     <TextBlock Classes="caption" Text="{DynamicResource CuttingStartCorner}" />
     <!-- The corners around the preview pick where cutting starts. The tags name the axis directions, so

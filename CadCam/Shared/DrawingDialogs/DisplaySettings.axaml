@@ -1,9 +1,9 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:generic="using:System.Collections.Generic" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.CadCam.Shared.DrawingDialogs"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DisplaySettings" x:ClassModifier="internal"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False" SizeChanged="DisplaySizeChanged">
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DisplaySettings" x:DataType="local:DisplaySettings" x:ClassModifier="internal"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" SizeChanged="DisplaySizeChanged">
   <UserControl.Styles>
     <Style Selector="local|CanvasColorPicker.canvas-color TextBlock">
       <Setter Property="TextWrapping" Value="Wrap" />
@@ -231,7 +231,7 @@
               <Label Grid.Row="2" Grid.Column="0" Content="{DynamicResource Unit}" />
               <ComboBox Name="cmbMeasurementUnit" AutomationProperties.Name="{DynamicResource Unit}" Margin="0,2,2,2" Grid.Row="2" Grid.Column="1" Width="80" HorizontalAlignment="Left" />
               <Label Grid.Row="3" Grid.Column="0" Content="{DynamicResource Language}" />
-              <ComboBox Name="cmbLanguage" AutomationProperties.Name="{DynamicResource Language}" DisplayMemberBinding="{ReflectionBinding Value}" SelectedValueBinding="{ReflectionBinding Key}" Margin="0,2,2,2" Grid.Row="3" Grid.Column="1" Width="80" SelectedIndex="0" HorizontalAlignment="Left" />
+              <ComboBox Name="cmbLanguage" AutomationProperties.Name="{DynamicResource Language}" DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:String,x:String'}}" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:String,x:String'}}" Margin="0,2,2,2" Grid.Row="3" Grid.Column="1" Width="80" SelectedIndex="0" HorizontalAlignment="Left" />
               <Label Grid.Row="4" Grid.Column="0" Content="{DynamicResource RulerStyle}" HorizontalAlignment="Left" />
               <ComboBox Name="cmbRulerStyle" AutomationProperties.Name="{DynamicResource RulerStyle}" Grid.Row="4" Grid.Column="1"
                         Margin="0,2,2,2" Width="80" HorizontalAlignment="Left" IsEnabled="{Binding #chkShowRuler.IsChecked}" />

@@ -97,11 +97,11 @@
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="4">
         <RadioButton Name="SegmentParts" Classes="segment" IsChecked="True"
                      AutomationProperties.AutomationId="tabParts" AutomationProperties.Name="{DynamicResource Parts}">
-          <TextBlock><Run Text="{DynamicResource Parts}" /><Run Text=" · " /><Run Text="{ReflectionBinding CamPartsCount, Mode=OneWay}" /></TextBlock>
+          <TextBlock><Run Text="{DynamicResource Parts}" /><Run Text=" · " /><Run Text="{Binding CamPartsCount, Mode=OneWay}" /></TextBlock>
         </RadioButton>
         <RadioButton Name="SegmentSheets" Classes="segment"
                      AutomationProperties.AutomationId="tabSheets" AutomationProperties.Name="{DynamicResource Sheets}">
-          <TextBlock><Run Text="{DynamicResource Sheets}" /><Run Text=" · " /><Run Text="{ReflectionBinding CamSheetsCount, Mode=OneWay}" /></TextBlock>
+          <TextBlock><Run Text="{DynamicResource Sheets}" /><Run Text=" · " /><Run Text="{Binding CamSheetsCount, Mode=OneWay}" /></TextBlock>
         </RadioButton>
         <RadioButton Name="SegmentSettings" Classes="segment" Content="{DynamicResource Settings}"
                      AutomationProperties.AutomationId="tabJobSettings" />
