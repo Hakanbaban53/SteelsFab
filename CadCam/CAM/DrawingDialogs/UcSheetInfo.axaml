@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSheetInfo" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSheetInfo" xmlns:bindingTypes="using:SteelsFab.CadCam.CAM.DrawingDialogs" x:DataType="bindingTypes:UcSheetInfo" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="using:SteelsFab.CadCam.Shared.Controls"
              VerticalAlignment="Top" UseLayoutRounding="True" ToolTip.Placement="Top">

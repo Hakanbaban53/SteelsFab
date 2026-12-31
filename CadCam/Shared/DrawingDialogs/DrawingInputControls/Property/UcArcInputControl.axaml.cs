@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcArcInputControl : UcDrawingPropertyInputControlBase
     {
+        public new ArcInputParameter InputParameter => (ArcInputParameter)base.InputParameter!;
+
         public UcArcInputControl() : this(new ArcInputParameter(), CommonEnums.EShape.Arc)
         {
         }

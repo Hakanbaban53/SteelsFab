@@ -1,19 +1,19 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:generic="using:System.Collections.Generic" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcFileExplorer" x:ClassModifier="internal">
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcFileExplorer" xmlns:bindingTypes="using:SteelsFab.CadCam.Shared.DrawingDialogs" x:DataType="bindingTypes:UcFileExplorer" x:ClassModifier="internal">
   <Grid>
     <ListBox Name="lstFiles" BorderThickness="0" Background="{DynamicResource ThemeWindow}"
              AutomationProperties.Name="{DynamicResource FileListHeading}"
              SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-             TextSearch.TextBinding="{ReflectionBinding Value}" SelectionChanged="OnFilesSelectionChanged"
+             TextSearch.TextBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:String,x:String'}}" SelectionChanged="OnFilesSelectionChanged"
              DoubleTapped="OnFilesMouseDoubleClick" KeyDown="OnFilesKeyDown" IsTextSearchEnabled="True">
       <ListBox.ItemTemplate>
-        <DataTemplate>
+        <DataTemplate x:DataType="{x:Type generic:KeyValuePair, x:TypeArguments='x:String,x:String'}">
           <Grid ColumnDefinitions="Auto,*" Margin="2">
             <icons:AvaloniaCommandIcon IconName="open" Width="16" Height="16" Margin="0,0,7,0"
                                        Foreground="{DynamicResource ThemeMuted}" />
-            <TextBlock Grid.Column="1" Text="{ReflectionBinding Value}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:String,x:String'}}" TextWrapping="Wrap" VerticalAlignment="Center" />
           </Grid>
         </DataTemplate>
       </ListBox.ItemTemplate>

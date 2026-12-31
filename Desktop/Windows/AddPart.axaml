@@ -4,7 +4,7 @@
         xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
         xmlns:controls="using:SteelsFab.CadCam.Shared.Controls" xmlns:icons="using:SteelsFab.Appearance"
         xmlns:local="using:SteelsFab.Desktop.Windows"
-        x:Class="SteelsFab.Desktop.Windows.AddPart"
+        x:Class="SteelsFab.Desktop.Windows.AddPart" x:DataType="local:AddPart"
         Loaded="AddPart_Loaded" SizeChanged="PartWindow_SizeChanged">
   <UserControl.Resources>
     <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
@@ -146,7 +146,7 @@
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
               </ScrollViewer>
-              <DataGrid Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
+              <DataGrid x:DataType="local:AddPartDataGrid" Name="dgvShapeDetails" AutoGenerateColumns="False" SelectionMode="Extended"
                         HeadersVisibility="All" GridLinesVisibility="All" RowHeight="52" HorizontalScrollBarVisibility="Auto"
                         LoadingRow="NumberRow" KeyDown="ShapeDetailsGrid_KeyDown">
                 <DataGrid.ContextMenu>
@@ -159,36 +159,36 @@
                 <DataGrid.Columns>
                   <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate>
-                        <parts:ReportPartPreview Width="100" Height="50" FlowDirection="LeftToRight" DrawingShapes="{ReflectionBinding DrawingShapes}" />
+                      <DataTemplate x:DataType="local:AddPartDataGrid">
+                        <parts:ReportPartPreview Width="100" Height="50" FlowDirection="LeftToRight" DrawingShapes="{Binding DrawingShapes}" />
                       </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                   </DataGridTemplateColumn>
                   <DataGridTemplateColumn Width="48*" MinWidth="110" SortMemberPath="ShapeName">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding ShapeName}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBlock Text="{Binding ShapeName}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
-                      <DataTemplate><TextBox Text="{ReflectionBinding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBox Text="{Binding ShapeName, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                   </DataGridTemplateColumn>
-                  <local:PartQuantityColumn Width="Auto" MinWidth="82" Binding="{ReflectionBinding Quantity, Mode=TwoWay}" />
-                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Width}" />
-                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{ReflectionBinding Height}" />
+                  <local:PartQuantityColumn Width="Auto" MinWidth="82" Binding="{Binding Quantity, Mode=TwoWay}" />
+                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{Binding Width}" />
+                  <DataGridTextColumn Width="Auto" MinWidth="78" IsReadOnly="True" Binding="{Binding Height}" />
                   <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBlock Text="{Binding Notes.Note}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
-                      <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBox Text="{Binding Notes.Note, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                   </DataGridTemplateColumn>
                   <DataGridTemplateColumn Width="48*" SortMemberPath="Notes.Note1">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{ReflectionBinding Notes.Note1}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBlock Text="{Binding Notes.Note1}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
-                      <DataTemplate><TextBox Text="{ReflectionBinding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
+                      <DataTemplate x:DataType="local:AddPartDataGrid"><TextBox Text="{Binding Notes.Note1, Mode=TwoWay}" TextWrapping="Wrap" AcceptsReturn="True" /></DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                   </DataGridTemplateColumn>
                 </DataGrid.Columns>

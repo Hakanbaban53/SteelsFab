@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsFab.CadCam.Shared.DrawingDialogs"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.PdfReportSettings" x:ClassModifier="internal"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.PdfReportSettings" x:DataType="local:PdfReportSettings" x:ClassModifier="internal"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
              SizeChanged="ReportSettingsSizeChanged">
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
@@ -109,14 +109,14 @@
             </Grid>
           </HeaderedContentControl>
           <HeaderedContentControl Classes="application-dialog" Name="pdfNotesSection" BorderBrush="{DynamicResource ThemeBorder}" Grid.Row="1" Header="{DynamicResource UserData}" Padding="10">
-            <DataGrid Name="dgvShapeDetails" FontWeight="Normal" HeadersVisibility="Column"
+            <DataGrid x:DataType="local2:UcOptionDialog+PartInfoItem" Name="dgvShapeDetails" FontWeight="Normal" HeadersVisibility="Column"
                       GridLinesVisibility="Horizontal" Height="236"
                       HorizontalScrollBarVisibility="Auto" AutoGenerateColumns="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
                       AutomationProperties.Name="{DynamicResource UserData}">
               <DataGrid.Columns>
                 <DataGridTemplateColumn Width="82" IsReadOnly="True">
                   <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="local2:UcOptionDialog+PartInfoItem">
                       <local:ReportPartPreview Height="50" Width="68" Margin="5" VerticalAlignment="Center" DrawingShape="{Binding Part}" />
                     </DataTemplate>
                   </DataGridTemplateColumn.CellTemplate>

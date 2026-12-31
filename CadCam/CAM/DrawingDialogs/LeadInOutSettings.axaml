@@ -2,8 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
              xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.LeadInOutSettings" x:ClassModifier="internal"
-             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.LeadInOutSettings" x:DataType="local:LeadInOutSettings" x:ClassModifier="internal"
+             Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
     <Style Selector="TextBox.manual-kerf">
       <Setter Property="Background" Value="#A6E3C1" />

@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.CadCam.Shared.DrawingDialogs"
              xmlns:icons="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcDesktopFolderBrowser" x:ClassModifier="internal"
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcDesktopFolderBrowser" x:DataType="local:UcDesktopFolderBrowser" x:ClassModifier="internal"
              Loaded="UserControlBase_Loaded" SizeChanged="BrowserSizeChanged"
              Foreground="{DynamicResource ThemeText}">
   <ThemeVariantScope Name="themeScope">

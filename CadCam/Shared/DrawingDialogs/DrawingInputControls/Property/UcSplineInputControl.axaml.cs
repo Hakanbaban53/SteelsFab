@@ -9,6 +9,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
     {
+        public new SplineInputParameter InputParameter => (SplineInputParameter)base.InputParameter!;
+
         private bool flag;
 
         public int ControlPointsMatchCount { get; set; }

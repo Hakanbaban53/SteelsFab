@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsFab.Appearance"
-             x:Class="SteelsFab.Desktop.Windows.DrawingStatusBar" UseLayoutRounding="True">
+             x:Class="SteelsFab.Desktop.Windows.DrawingStatusBar" xmlns:bindingTypes="using:SteelsFab.Desktop.Windows" x:DataType="bindingTypes:DrawingStatusBar" UseLayoutRounding="True">
   <UserControl.Styles>
     <!-- One text size on the whole bar, so labels, numbers and messages share a baseline. -->
     <Style Selector="StackPanel#coordinates TextBlock">

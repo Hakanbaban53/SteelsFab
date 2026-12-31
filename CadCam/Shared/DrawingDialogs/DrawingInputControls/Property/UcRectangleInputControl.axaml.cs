@@ -8,6 +8,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcRectangleInputControl : UcDrawingPropertyInputControlBase
     {
+        public new RectangleInputParameter InputParameter => (RectangleInputParameter)base.InputParameter!;
+
         public UcRectangleInputControl()
         {
         }

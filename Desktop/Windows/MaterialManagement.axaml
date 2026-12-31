@@ -2,8 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.Desktop.Windows"
              xmlns:forms="using:SteelsFab.CadCam.CAM.DrawingDialogs"
-             x:Class="SteelsFab.Desktop.Windows.MaterialManagement"
-             x:CompileBindings="False" SizeChanged="MaterialSizeChanged"
+             x:Class="SteelsFab.Desktop.Windows.MaterialManagement" x:DataType="local:MaterialManagement" SizeChanged="MaterialSizeChanged"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
@@ -66,7 +65,7 @@
               <DataGrid.Columns>
                 <DataGridTemplateColumn Width="32" IsReadOnly="True">
                   <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="local:MaterialGridRow">
                       <Border BorderBrush="{Binding #machineEnabled.BorderBrush}" BorderThickness="1"
                               CornerRadius="4" Padding="2" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <CheckBox x:Name="machineEnabled" Classes="material-enable" Padding="0" MinWidth="0" AutomationProperties.Name="{DynamicResource IsEnable}"

@@ -3,7 +3,7 @@
              xmlns:appearance="using:SteelsFab.Appearance"
              xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
              x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CuttingStrategySettings" x:ClassModifier="internal"
-             Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
+             Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
     <Style Selector="Border.strategy-card">

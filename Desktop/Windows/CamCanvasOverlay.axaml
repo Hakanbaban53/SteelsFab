@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsFab.Desktop.Windows.CamCanvasOverlay"
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamCanvasOverlay" x:DataType="local:CamCanvasOverlay"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="using:SteelsFab.Appearance" xmlns:local="using:SteelsFab.Desktop.Windows"
              UseLayoutRounding="True">

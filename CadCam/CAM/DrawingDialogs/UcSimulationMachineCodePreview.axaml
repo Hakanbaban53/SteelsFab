@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSimulationMachineCodePreview" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcSimulationMachineCodePreview" x:DataType="local:UcSimulationMachineCodePreview" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs">
   <UserControl.Resources>
@@ -38,10 +38,10 @@
             AutomationProperties.AutomationId="dgvMain" AutomationProperties.Name="{DynamicResource MachineInstruction}"
             SelectionChanged="OnDgvMainSelectionChanged" LoadingRow="OnDgvMainLoadingRow">
     <DataGrid.Columns>
-      <DataGridTextColumn Width="Auto" MinWidth="46" Binding="{ReflectionBinding LineNumber}">
+      <DataGridTextColumn Width="Auto" MinWidth="46" Binding="{Binding LineNumber}">
         <DataGridTextColumn.Header><TextBlock Text="{DynamicResource No}" /></DataGridTextColumn.Header>
       </DataGridTextColumn>
-      <DataGridTextColumn Width="8*" Binding="{ReflectionBinding MachineCodeLine}">
+      <DataGridTextColumn Width="8*" Binding="{Binding MachineCodeLine}">
         <DataGridTextColumn.Header><TextBlock Text="{DynamicResource MachineInstruction}" /></DataGridTextColumn.Header>
       </DataGridTextColumn>
     </DataGrid.Columns>
