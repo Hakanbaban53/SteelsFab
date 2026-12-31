@@ -33,7 +33,7 @@ namespace SteelsFab.Desktop.Windows
         public MainWindowTopTools()
         {
             InitializeComponent();
-            TopFullTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
+            TopCadTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
             menus =
             [
                 TopArc, TopShapes, TopCorner, TopText,
@@ -279,7 +279,7 @@ namespace SteelsFab.Desktop.Windows
 
         internal void RefreshTouchLabels()
         {
-            TopFullTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
+            TopCadTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
             TopTouchStrip.Children.Clear();
             if (desktop || (!isCam && cadRow))
             {
@@ -367,6 +367,7 @@ namespace SteelsFab.Desktop.Windows
         {
             string? header = Resources.TryGetResource(label, ActualThemeVariant, out object? resource)
                 || TopFullTools.Resources.TryGetResource(label, ActualThemeVariant, out resource)
+                || TopCadTools.Resources.TryGetResource(label, ActualThemeVariant, out resource)
                 ? resource as string ?? label
                 : label;
             CommandToolButton button = new()

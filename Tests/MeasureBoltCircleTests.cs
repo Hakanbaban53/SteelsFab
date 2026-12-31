@@ -278,8 +278,8 @@ namespace SteelsFab.Tests
                     {
                         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
                         tools.RefreshTouchLabels();
-                        Assert.Equal(LocalizedText.GetRequired("CadMeasure.Title"), tools.TopFullTools.Resources["CadMeasure.Title"]);
-                        Assert.Equal(LocalizedText.GetRequired("CadBolt.Title"), tools.TopFullTools.Resources["CadBolt.Title"]);
+                        Assert.Equal(LocalizedText.GetRequired("CadMeasure.Title"), tools.btnMeasure.Header);
+                        Assert.Equal(LocalizedText.GetRequired("CadBolt.Title"), tools.TopCadTools.Resources["CadBolt.Title"]);
                     }
                 }
                 finally
