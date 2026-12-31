@@ -2039,6 +2039,9 @@ namespace SteelsFab.Desktop.Windows
             topTools.History = [sideTools.qabtnUndo, sideTools.qabtnRedo];
             topTools.PhoneJobCommands = [sideTools.btnNewJob, sideTools.qabtnSave];
             topTools.PhoneFileCommands = [sideTools.qabtnNew, sideTools.qabtnSave];
+            topTools.PhoneFileMenu = sideTools.LeftFileActions;
+            topTools.PhoneToolsHost = sideTools.PhoneMainTools;
+            topTools.CommandChosen += sideTools.CloseMenus;
             _ = sideTools.BottomToolPath.Bind(IsEnabledProperty, topTools.btnAutoToolPah.GetObservable(IsEnabledProperty));
             workspace.SideToolsHost.Child = sideTools;
             sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
@@ -2109,7 +2112,12 @@ namespace SteelsFab.Desktop.Windows
             topTools.RepeatedCommandHandler = TryCancelRepeatedTool;
             topTools.MenuOpened += (sender, _) =>
             {
-                sideTools.CloseMenus();
+                // On a phone these menus open from inside the tool list, which stays open under them.
+                if (commandLayout != CommandLayout.Phone)
+                {
+                    sideTools.CloseMenus();
+                }
+
                 if (ReferenceEquals(sender, topTools.btnBevelOperations))
                 {
                     RefreshBevelCuttingSequence();
@@ -5195,6 +5203,8 @@ namespace SteelsFab.Desktop.Windows
             DialogHelper.ApplyLocalizedResources(sideTools, "mainwindow");
             DialogHelper.ApplyThemeResources(topTools);
             DialogHelper.ApplyLocalizedResources(topTools, "mainwindow");
+            // On a phone these tools wait in a closed menu, where they do not reach the texts of the window.
+            DialogHelper.ApplyLocalizedResources(topTools.TopFullTools, "mainwindow");
             topTools.RefreshTouchLabels();
             ribbonMain!.UpdateThemeMenu(AppTheme.Mode.ToString());
             ribbonMain.UpdateVisibilityTooltip();

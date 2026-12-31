@@ -173,16 +173,20 @@ namespace SteelsFab.Desktop.Windows
             }
             ShowBarCommandsOnce();
             btnAutonestRemaningShape.IsVisible = btnTextMarkCam.IsVisible = isCam && !pipeCam;
-            UpdateMark();
+            // The CAD tools have Mark with its options.
+            qabtnMark.IsVisible = isCam;
             LeftToolScroll.Offset = default;
         }
 
-        /// <summary>A phone keeps these in the bars above and below the drawing, so its tool list does not repeat them.</summary>
+        /// <summary>
+        /// A phone keeps these in the bars above and below the drawing, so its tool list does not repeat them. The file commands
+        /// are all in the bar above.
+        /// </summary>
         private void ShowBarCommandsOnce()
         {
-            qabtnNew.IsVisible = !camMode && !phone;
-            btnNewJob.IsVisible = camMode && !phone;
-            qabtnSave.IsVisible = !phone;
+            FirstToolGroup.IsVisible = !phone;
+            qabtnNew.IsVisible = !camMode;
+            btnNewJob.IsVisible = camMode;
             btnAddPart.IsVisible = addPartOnRail && !(phone && camBar);
         }
 
@@ -214,6 +218,7 @@ namespace SteelsFab.Desktop.Windows
             if (moveButtons)
             {
                 PlaceBottomCommands();
+                PlaceFileCommands();
                 ShowBarCommandsOnce();
             }
 
@@ -242,14 +247,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 applyingLayout = false;
             }
-            UpdateMark();
             UpdateRailWidth();
-        }
-
-        /// <summary>The CAD row has Mark with its options, so the CAD rail leaves it out.</summary>
-        private void UpdateMark()
-        {
-            qabtnMark.IsVisible = camMode || phone;
         }
 
         private void UpdateRailWidth()
@@ -339,6 +337,26 @@ namespace SteelsFab.Desktop.Windows
 
             LeftRailContent.IsVisible = !phone;
             BottomTools.IsVisible = phone;
+        }
+
+        /// <summary>A phone opens every file command from one menu in the bar above the drawing.</summary>
+        private void PlaceFileCommands()
+        {
+            Panel rail = (Panel)LeftFileActions.Parent!;
+            _ = ((Panel)qabtnOpen.Parent!).Children.Remove(qabtnOpen);
+            if (phone)
+            {
+                FileMenu.Children.Insert(0, qabtnOpen);
+            }
+            else
+            {
+                rail.Children.Insert(rail.Children.IndexOf(qabtnSave), qabtnOpen);
+            }
+
+            Flyout menu = (Flyout)LeftFileActions.Flyout!;
+            menu.Placement = phone ? PlacementMode.BottomEdgeAlignedRight : PlacementMode.RightEdgeAlignedTop;
+            // A second tap on the button closes the menu instead of opening it again.
+            menu.OverlayDismissEventPassThrough = !phone;
         }
 
         internal void CloseMenus()

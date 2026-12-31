@@ -5,8 +5,9 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.Layout;
 using Avalonia.LogicalTree;
-using SteelsFab.Localization;
+using SteelsFab.CadCam;
 
 namespace SteelsFab.Desktop.Windows
 {
@@ -19,6 +20,7 @@ namespace SteelsFab.Desktop.Windows
         private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
         private bool desktop = true;
         private bool phone;
+        private ContentControl? phoneToolsHost;
 
         /// <summary>From this width a touch screen shows the CAD tools in one row; below it they do not fit.</summary>
         internal const double CadRowWidth = 1000;
@@ -31,8 +33,7 @@ namespace SteelsFab.Desktop.Windows
         public MainWindowTopTools()
         {
             InitializeComponent();
-            Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
-            Resources["CadBolt.Title"] = LocalizedText.GetRequired("CadBolt.Title");
+            TopFullTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
             menus =
             [
                 TopArc, TopShapes, TopCorner, TopText,
@@ -72,6 +73,23 @@ namespace SteelsFab.Desktop.Windows
 
         internal event EventHandler? MenuOpened;
 
+        /// <summary>A command was chosen, so the list it may have been chosen from closes.</summary>
+        internal event Action? CommandChosen;
+
+        /// <summary>The place in the phone's tool list for the drawing and cutting tools.</summary>
+        internal ContentControl? PhoneToolsHost
+        {
+            get => phoneToolsHost;
+            set
+            {
+                phoneToolsHost = value;
+                phoneToolsHost!.SizeChanged += (_, args) => SizeTiles(args.NewSize.Width);
+            }
+        }
+
+        /// <summary>The phone's file menu, opened from the strip above the drawing.</summary>
+        internal CommandToolButton? PhoneFileMenu { get; set; }
+
         internal void BindCommand(CommandToolButton button, Action<object> action)
         {
             commands.Add(button);
@@ -83,6 +101,7 @@ namespace SteelsFab.Desktop.Windows
                     return;
                 }
                 CloseMenus();
+                CommandChosen?.Invoke();
                 action(sender!);
             };
             if (string.IsNullOrEmpty(button.GroupName))
@@ -150,15 +169,12 @@ namespace SteelsFab.Desktop.Windows
             }
 
             CloseMenus();
-            if (desktop != isDesktop)
-            {
-                (desktop ? TopFullHost : TopPopupHost).Content = null;
-                (isDesktop ? TopFullHost : TopPopupHost).Content = TopFullTools;
-            }
             desktop = isDesktop;
             phone = isPhone;
+            PlaceTools();
             cadRow = fitsRow;
             PlaceCadTools();
+            SizeTiles(phoneToolsHost?.Bounds.Width ?? 0);
             UpdateStrips();
             // Touch screens have the tool path in the bar at the bottom or in the strip, always one tap away.
             btnAutoToolPah.IsVisible = desktop;
@@ -174,6 +190,34 @@ namespace SteelsFab.Desktop.Windows
             }
 
             RefreshTouchLabels();
+        }
+
+        /// <summary>The tools stand in the ribbon, in a popup under the strip, or on a phone in the tool list at the bottom.</summary>
+        private void PlaceTools()
+        {
+            ContentControl host = desktop ? TopFullHost : phone && PhoneToolsHost != null ? PhoneToolsHost : TopPopupHost;
+            if (TopFullTools.Parent != host)
+            {
+                ((ContentControl)TopFullTools.Parent!).Content = null;
+                host.Content = TopFullTools;
+            }
+
+            // The phone's bottom bar has these three itself.
+            btnLine.IsVisible = btnRectangle.IsVisible = btnCircle.IsVisible = !phone;
+        }
+
+        /// <summary>Tools in the phone's list are tiles, <see cref="ToolGroupPanel"/> places those below them in as many columns.</summary>
+        private void SizeTiles(double listWidth)
+        {
+            double width = Math.Floor(listWidth / 4);
+            foreach (CommandToolButton command in TopFullTools.GetLogicalDescendants().OfType<CommandToolButton>()
+                .Where(command => command.Classes.Contains("top-command") || command.Classes.Contains("cad-tool")))
+            {
+                command.Classes.Set("bottom-command", phone);
+                command.Classes.Set("tile", phone);
+                command.Width = phone && width > 0 ? width : double.NaN;
+            }
+            TopCamManagement.HorizontalAlignment = phone ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
         }
 
         /// <summary>The CAD tools stand in one row; screens too narrow for it keep them in a popup.</summary>
@@ -235,8 +279,7 @@ namespace SteelsFab.Desktop.Windows
 
         internal void RefreshTouchLabels()
         {
-            Resources["CadMeasure.Title"] = LocalizedText.GetRequired("CadMeasure.Title");
-            Resources["CadBolt.Title"] = LocalizedText.GetRequired("CadBolt.Title");
+            TopFullTools.SetTexts("CadMeasure.Title", "CadBolt.Title");
             TopTouchStrip.Children.Clear();
             if (desktop || (!isCam && cadRow))
             {
@@ -245,21 +288,24 @@ namespace SteelsFab.Desktop.Windows
 
             // Fingers have no Ctrl+Z, so undo and redo stay one tap away; beside the CAD row the left menu has them.
             AddTouchCommands(History);
-            if (isCam && phone)
+            if (phone)
             {
-                // Parts, tool path and simulation are in the phone's bottom bar.
-                AddTouchCommands(PhoneJobCommands);
+                // The bar above the drawing is for the file, the one below for the tools.
+                AddTouchCommands(isCam ? PhoneJobCommands : PhoneFileCommands);
+                if (PhoneFileMenu != null)
+                {
+                    AddTouchMenu(PhoneFileMenu, "LeftToolsFile", "open");
+                }
+
+                return;
             }
-            else if (isCam)
+
+            if (isCam)
             {
                 AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath");
                 AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
                 AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                 AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
-            }
-            else if (phone)
-            {
-                AddTouchCommands(PhoneFileCommands);
             }
             else
             {
@@ -267,7 +313,7 @@ namespace SteelsFab.Desktop.Windows
                 AddTouchMenu(TopArc, "Arc", "arc");
                 AddTouchCommands([btnTrim, btnOffsetShape, btnMeasure]);
             }
-            CommandToolButton allTools = isCam && phone
+            CommandToolButton allTools = isCam
                 ? AddTouchButton("TopCamTools", "cut-edge") : AddTouchButton("TopAllTools", "shape-library");
             allTools.Click += (_, _) =>
             {
@@ -320,6 +366,7 @@ namespace SteelsFab.Desktop.Windows
         private CommandToolButton AddTouchButton(string label, string icon)
         {
             string? header = Resources.TryGetResource(label, ActualThemeVariant, out object? resource)
+                || TopFullTools.Resources.TryGetResource(label, ActualThemeVariant, out resource)
                 ? resource as string ?? label
                 : label;
             CommandToolButton button = new()

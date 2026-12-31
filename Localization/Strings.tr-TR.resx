@@ -214,7 +214,7 @@
     <value>Eğik</value>
   </data>
   <data name="Messages.ARC" xml:space="preserve">
-    <value>ark</value>
+    <value>yay</value>
   </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Otomatik Ortak Cut</value>
@@ -928,7 +928,7 @@
     <value>Dosyayı Kaydet</value>
   </data>
   <data name="Messages.SCALLING_NOTE" xml:space="preserve">
-    <value>Ark için, Daire ve X ve Y den Poligon minimum değer olarak kabul edecektir.</value>
+    <value>Yay için, Daire ve X ve Y den Poligon minimum değer olarak kabul edecektir.</value>
   </data>
   <data name="Messages.SCALLING_VALUE_MESSAGE" xml:space="preserve">
     <value>Değeri 0 ile 100 arasında olmalıdır</value>
@@ -1927,10 +1927,10 @@
     <value>Elips Açısı</value>
   </data>
   <data name="Properties.Arc" xml:space="preserve">
-    <value>Ark</value>
+    <value>Yay</value>
   </data>
   <data name="Properties.ArcCenter" xml:space="preserve">
-    <value>Ark Merkezi</value>
+    <value>Yay Merkezi</value>
   </data>
   <data name="Properties.Bottom" xml:space="preserve">
     <value>Alt</value>
@@ -1954,7 +1954,7 @@
     <value>Merkezi Noktası</value>
   </data>
   <data name="Properties.Center_Of_Arc" xml:space="preserve">
-    <value>Ark Merkezi</value>
+    <value>Yay Merkezi</value>
   </data>
   <data name="Properties.Center_Point_of_Circle" xml:space="preserve">
     <value>Daire Merkez Noktası</value>
@@ -2065,7 +2065,7 @@
     <value>Font Style</value>
   </data>
   <data name="Properties.For_Arc_Circle_Polygon_minimum_value_X_Y" xml:space="preserve">
-    <value>Ark için,  X ve Y den Daire ve Poligon en az değer olarak kabul edecek</value>
+    <value>Yay için,  X ve Y den Daire ve Poligon en az değer olarak kabul edecek</value>
   </data>
   <data name="Properties.HasEmptyPoint" xml:space="preserve">
     <value>VarBoşNokta</value>
@@ -2146,7 +2146,7 @@
     <value>Radüs yarıçap ölçüsünü giriniz</value>
   </data>
   <data name="Properties.Radius_of_Arc" xml:space="preserve">
-    <value>Ark yarıçapı</value>
+    <value>Yay yarıçapı</value>
   </data>
   <data name="Properties.Radius_of_Circle" xml:space="preserve">
     <value>Daire yarıçap ölçüsünü giriniz.</value>
@@ -4022,13 +4022,13 @@
     <value>Yay</value>
   </data>
   <data name="Wpf.mainwindow.ArcCenter" xml:space="preserve">
-    <value>Ark: merkez</value>
+    <value>Yay: merkez</value>
   </data>
   <data name="Wpf.mainwindow.ArcTwoPoints" xml:space="preserve">
-    <value>Ark: 2 uç + yarıçap</value>
+    <value>Yay: 2 uç + yarıçap</value>
   </data>
   <data name="Wpf.mainwindow.ArcThreePoints" xml:space="preserve">
-    <value>Ark: 3 nokta</value>
+    <value>Yay: 3 nokta</value>
   </data>
   <data name="Wpf.mainwindow.Ascending" xml:space="preserve">
     <value>Artan</value>
@@ -4283,7 +4283,7 @@
     <value>Çizim komutları</value>
   </data>
   <data name="Wpf.mainwindow.DrawingTools" xml:space="preserve">
-    <value>Düzenleme Komutları</value>
+    <value>Çizim Araçları</value>
   </data>
   <data name="Wpf.mainwindow.Edge" xml:space="preserve">
     <value>kenar</value>

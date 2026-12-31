@@ -4676,7 +4676,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>Hurok módosítás</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
-    <value>Módosítása Tools</value>
+    <value>Módosító eszközök</value>
   </data>
   <data name="Wpf.mainwindow.MoveLead" xml:space="preserve">
     <value>Vezetés Mozgatása</value>

@@ -4728,7 +4728,7 @@
     <value>Изменить петлю</value>
   </data>
   <data name="Wpf.mainwindow.ModifyingTools" xml:space="preserve">
-    <value>Изменение Tools</value>
+    <value>Инструменты изменения</value>
   </data>
   <data name="Wpf.mainwindow.MoveLead" xml:space="preserve">
     <value>Переместить заход/выход</value>
