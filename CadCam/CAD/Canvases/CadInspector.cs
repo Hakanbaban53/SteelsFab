@@ -2,11 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using SteelsFab.CadCam.Shared.Controls;
 using Avalonia.Input.TextInput;
+using Avalonia.Markup.Xaml.MarkupExtensions;
+using SteelsFab.Appearance;
 using Avalonia.Layout;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
@@ -22,6 +25,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
     internal sealed class CadInspector : Border
     {
         private enum Field { Width, Height, Radius, Diameter, Length, Angle, X, Y, Left, Right, Top, Bottom, Across, Down }
+
+        // In the order of CadAlign.
+        private static readonly string[] AlignmentIcons =
+            ["align-left", "align-center", "align-right", "spread-across", "align-top", "align-middle", "align-bottom", "spread-down"];
 
         private readonly TextBlock title = new() { Classes = { "drawing-input-label" }, FontSize = 14 };
         private readonly WrapPanel fields = new();
@@ -94,7 +101,8 @@ namespace SteelsFab.CadCam.CAD.Canvases
             // The side panel keeps its place while a command works on the selection, but takes no values then.
             List<IDrawObject> selected = selecting || docked ? [.. source.DataModel.SelectedObjects] : [];
             (Field Field, double Value)[] values = selected.Count == 1 && selected[0].CanEditInCad ? Values(selected[0])
-                : EqualDiameter(selected) is { } diameter ? [(Field.Diameter, diameter)] : [];
+                : EqualDiameter(selected) is { } diameter ? [(Field.Diameter, diameter)]
+                : docked && SelectionResize.CanResize(selected) ? Values(RectangleHelper.GetExactBounds(selected)) : [];
             if (docked && ReadRelations(source, selected) is { } relations)
             {
                 values = [.. values, .. relations.Values.Select(entry => (Enum.Parse<Field>(entry.Relation.ToString()), entry.Value))];
@@ -180,6 +188,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             StackPanel sections = new();
+            _ = AddAlignment(sections);
             if (shown.Any(field => field is not (Field.X or Field.Y) && !IsRelation(field)))
             {
                 sections.Children.Add(CadSidePanel.Heading("CadPanel.Size"));
@@ -267,12 +276,61 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
             }
 
+            StackPanel alignment = new();
+            if (AddAlignment(alignment))
+            {
+                sections.Children.Add(alignment);
+            }
+
             if (relations.Children.Count > 0)
             {
                 sections.Children.Add(relations);
             }
 
             Child = sections;
+        }
+
+        /// <summary>Buttons that line up the selected pieces, when there are several.</summary>
+        private bool AddAlignment(StackPanel sections)
+        {
+            int pieces = SelectionResize.CanResize(shapes) ? DrawingParts.Pieces(shapes).Count : 0;
+            if (pieces < 2)
+            {
+                return false;
+            }
+
+            // Left stays left in languages that are read from the right.
+            UniformGrid buttons = new() { Columns = 4, FlowDirection = Avalonia.Media.FlowDirection.LeftToRight };
+            foreach (CadAlign how in Enum.GetValues<CadAlign>())
+            {
+                string text = LocalizedText.GetRequired($"CadAlign.{how}", CultureInfo.CurrentUICulture);
+                AvaloniaCommandIcon icon = new() { IconName = AlignmentIcons[(int)how], Width = 20, Height = 20 };
+                _ = icon.Bind(AvaloniaCommandIcon.ForegroundProperty, new DynamicResourceExtension("ThemeText"));
+                Button button = new()
+                {
+                    Name = $"align{how}",
+                    Content = icon,
+                    IsEnabled = pieces >= CadAlignment.Needed(how),
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalContentAlignment = HorizontalAlignment.Center,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    Classes = { "part-row", "align" }
+                };
+                ToolTip.SetTip(button, text);
+                AutomationProperties.SetName(button, text);
+                button.Click += (_, _) =>
+                {
+                    if (canvas is { } source)
+                    {
+                        CadAlignment.Apply(source, how);
+                        Follow(source);
+                    }
+                };
+                buttons.Children.Add(button);
+            }
+
+            sections.Children.AddRange([CadSidePanel.Heading("CadPanel.Align"), buttons]);
+            return true;
         }
 
         private static void AddPhoneRow(StackPanel sections, Field[] row, Dictionary<Field, TextBox> inputs)
@@ -303,6 +361,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
         private static bool IsRelation(Field field)
         {
             return field >= Field.Left;
+        }
+
+        private static (Field Field, double Value)[] Values(RectangleF bounds)
+        {
+            return [(Field.Width, bounds.Width), (Field.Height, bounds.Height), (Field.X, bounds.X), (Field.Y, bounds.Y)];
         }
 
         private static (Field Field, double Value)[] Values(IDrawObject shape)
@@ -394,9 +457,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     Record(source, owners, before, after);
                 }
             }
-            else if (owners.Count > 1)
+            else if (owners.Count > 1 && field == Field.Diameter)
             {
                 ApplyDiameter(source, owners, value);
+            }
+            else if (owners.Count > 1)
+            {
+                ApplyTogether(source, owners, field, value);
             }
             else
             {
@@ -404,6 +471,21 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
 
             Follow(source);
+        }
+
+        /// <summary>Moves the shapes together, or scales them evenly so that holes stay round.</summary>
+        private static void ApplyTogether(CadCanvas canvas, List<IDrawObject> shapes, Field field, double value)
+        {
+            RectangleF bounds = RectangleHelper.GetExactBounds(shapes);
+            double now = Values(bounds).First(entry => entry.Field == field).Value;
+            if (field is Field.X or Field.Y)
+            {
+                canvas.ReplaceShapes(shapes, [.. CadAlignment.Moved(shapes, field == Field.X ? new UnitPoint(value - now, 0) : new UnitPoint(0, value - now))]);
+            }
+            else if (now > 0)
+            {
+                canvas.ReplaceShapes(shapes, ScaleCommand.ScaleShapes(shapes, new UnitPoint(bounds.X, bounds.Y), value / now, value / now));
+            }
         }
 
         private static void ApplyDiameter(CadCanvas canvas, List<IDrawObject> circles, double diameter)

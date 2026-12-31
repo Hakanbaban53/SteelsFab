@@ -48,6 +48,36 @@
   <data name="CadPanel.Contour" xml:space="preserve">
     <value>Kontur</value>
   </data>
+  <data name="CadPanel.Hole" xml:space="preserve">
+    <value>Delik</value>
+  </data>
+  <data name="CadPanel.Align" xml:space="preserve">
+    <value>Hizala</value>
+  </data>
+  <data name="CadAlign.Left" xml:space="preserve">
+    <value>Sola hizala</value>
+  </data>
+  <data name="CadAlign.Center" xml:space="preserve">
+    <value>Yatayda ortala</value>
+  </data>
+  <data name="CadAlign.Right" xml:space="preserve">
+    <value>Sağa hizala</value>
+  </data>
+  <data name="CadAlign.Top" xml:space="preserve">
+    <value>Üste hizala</value>
+  </data>
+  <data name="CadAlign.Middle" xml:space="preserve">
+    <value>Dikeyde ortala</value>
+  </data>
+  <data name="CadAlign.Bottom" xml:space="preserve">
+    <value>Alta hizala</value>
+  </data>
+  <data name="CadAlign.SpreadAcross" xml:space="preserve">
+    <value>Yatayda eşit aralık</value>
+  </data>
+  <data name="CadAlign.SpreadDown" xml:space="preserve">
+    <value>Dikeyde eşit aralık</value>
+  </data>
   <data name="CadPanel.Size" xml:space="preserve">
     <value>Boyut</value>
   </data>

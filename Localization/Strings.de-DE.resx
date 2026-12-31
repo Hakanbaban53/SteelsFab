@@ -48,6 +48,36 @@
   <data name="CadPanel.Contour" xml:space="preserve">
     <value>Kontur</value>
   </data>
+  <data name="CadPanel.Hole" xml:space="preserve">
+    <value>Bohrung</value>
+  </data>
+  <data name="CadPanel.Align" xml:space="preserve">
+    <value>Ausrichten</value>
+  </data>
+  <data name="CadAlign.Left" xml:space="preserve">
+    <value>Links ausrichten</value>
+  </data>
+  <data name="CadAlign.Center" xml:space="preserve">
+    <value>Horizontal zentrieren</value>
+  </data>
+  <data name="CadAlign.Right" xml:space="preserve">
+    <value>Rechts ausrichten</value>
+  </data>
+  <data name="CadAlign.Top" xml:space="preserve">
+    <value>Oben ausrichten</value>
+  </data>
+  <data name="CadAlign.Middle" xml:space="preserve">
+    <value>Vertikal zentrieren</value>
+  </data>
+  <data name="CadAlign.Bottom" xml:space="preserve">
+    <value>Unten ausrichten</value>
+  </data>
+  <data name="CadAlign.SpreadAcross" xml:space="preserve">
+    <value>Gleiche Abstände horizontal</value>
+  </data>
+  <data name="CadAlign.SpreadDown" xml:space="preserve">
+    <value>Gleiche Abstände vertikal</value>
+  </data>
   <data name="CadPanel.Size" xml:space="preserve">
     <value>Größe</value>
   </data>

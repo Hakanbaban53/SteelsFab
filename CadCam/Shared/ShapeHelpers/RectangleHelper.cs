@@ -74,6 +74,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return RectangleLight.UnionAll(rectangleLights);
         }
 
+        /// <summary>The bounds of all shapes without the margin that hit tests add.</summary>
+        internal static RectangleF GetExactBounds(IReadOnlyList<IDrawObject> shapes)
+        {
+            return shapes.Skip(1).Aggregate(shapes[0].GetBoundingRectWOThreshold(),
+                (bounds, shape) => RectangleF.Union(bounds, shape.GetBoundingRectWOThreshold()));
+        }
+
         public static RectangleF GetBoundingRectangle(List<IDrawObject> drawObjects)
         {
             RectangleF rectangleF;

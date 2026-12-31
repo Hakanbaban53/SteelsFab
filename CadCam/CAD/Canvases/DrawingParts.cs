@@ -107,6 +107,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
             return new DrawingParts { Groups = groups, OpenContours = open };
         }
 
+        /// <summary>The shapes as the pieces they make up: each closed shape, and each run of shapes that touch.</summary>
+        internal static List<IReadOnlyList<IDrawObject>> Pieces(IEnumerable<IDrawObject> shapes)
+        {
+            ILookup<bool, IDrawObject> open = shapes.ToLookup(shape => IsContour(shape) && !shape.IsCloseShape);
+            return [.. open[false].Select(shape => new[] { shape }), .. Chains([.. open[true]]).Select(chain => chain.Shapes)];
+        }
+
         private static bool IsContour(IDrawObject shape)
         {
             return shape is not (GuideTool or ContourErrorTool or DimensionTool or CompositeDimensionTool) && shape.ObjectType is
