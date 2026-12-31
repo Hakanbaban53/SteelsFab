@@ -35,5 +35,13 @@ namespace SteelsFab.Desktop.Mobile
             | ConfigChanges.ScreenLayout | ConfigChanges.Density | ConfigChanges.KeyboardHidden | ConfigChanges.UiMode)]
     internal sealed class MainActivity : AvaloniaMainActivity
     {
+        // Before Android 12, Back finishes the activity and drops the open drawing. Keep it in the background instead.
+        public override void Finish()
+        {
+            if (!IsTaskRoot || !MoveTaskToBack(false))
+            {
+                base.Finish();
+            }
+        }
     }
 }
