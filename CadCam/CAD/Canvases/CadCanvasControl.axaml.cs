@@ -10,7 +10,6 @@ using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -478,34 +477,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     DrawGuides(renderTarget, cadCanvas);
                     cadCanvas.DrawSnapPoints(point => Display.DrawSnapPoint(renderTarget, point));
-                }
-                if (CurrentCanvas is not CadCanvas wPFCadCanvas)
-                {
-                    return;
-                }
-                List<ISnapPoint> list = [];
-                for (int index = 0; index < wPFCadCanvas.TemporaryTrackPointData.Count; index++)
-                {
-                    TemporaryTrackPointData temporaryTrackPointData = wPFCadCanvas.TemporaryTrackPointData[index];
-                    if (temporaryTrackPointData == null || temporaryTrackPointData.TemporaryTrackPoints.IsNullOrEmpty())
-                    {
-                        continue;
-                    }
-                    Collection<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
-                    for (int trackIndex = 0; trackIndex < temporaryTrackPoints.Count; trackIndex++)
-                    {
-                        ISnapPoint otherSnapPoint = temporaryTrackPoints[trackIndex];
-                        if (otherSnapPoint != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
-                        {
-                            otherSnapPoint.IsAcquired = false;
-                            if (wPFCadCanvas.SnapPoint != null && otherSnapPoint.SnapPoint.EqualsInPrecision4(wPFCadCanvas.SnapPoint.SnapPoint))
-                            {
-                                otherSnapPoint.IsAcquired = wPFCadCanvas.SnapPoint.IsAcquired;
-                            }
-                            Display.DrawSnapPoint(CanvasD2D.CanvasRenderTarget, otherSnapPoint);
-                            list.Add(otherSnapPoint);
-                        }
-                    }
                 }
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
