@@ -1,7 +1,11 @@
 name: Native AOT check
 
-# Started by hand only. Native compilation takes too long to run on every commit.
+# Runs beside CI on every commit. Only a run started by hand keeps the built packages for download.
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -65,13 +69,13 @@ jobs:
           dotnet publish Tests/NativeAot/SteelsFab.NativeAot.csproj $AOT_OPTIONS -o aot/check
           aot/check/SteelsFab.Tests aot/results Tests/Fixtures/Cad/contours.NEST
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && steps.desktop.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.desktop.outcome == 'success' }}
         with:
           name: SteelsFab-${{ matrix.rid }}-aot
           path: aot/*.tar.gz
           retention-days: 7
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
         with:
           name: results-${{ matrix.rid }}
           path: aot/results
