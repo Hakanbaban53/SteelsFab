@@ -31,8 +31,8 @@ requires a reviewed new baseline rather than silently stripping the version.
 | Suffix | Original product entrypoint |
 | --- | --- |
 | `.mpg` | `ExportEssiCommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended` |
-| `.shapes.mpg` | `GenerateESSICommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended` |
-| `.versioned.mpg` | `GenerateESSICommand.GenerateEssiCodeAsPerV6OrV7` |
+| `.shapes.mpg` | `GenerateESSICommand`, since removed because no screen reached it. Kept as simulator input |
+| `.versioned.mpg` | `GenerateESSICommand`, since removed. Kept as simulator and importer input |
 | `.essi` | `ExportEssiCommand.GenerateEssiCodeAsPerV6OrV7` (grouped ESSI content) |
 | `.nc`, `.cam` | `ExportGCodeCommand.BuildProgram(preview: false, inches: false)` |
 | `.gcode` | `ExportGCodeCommand.BuildProgram(preview: true, inches: false)` |

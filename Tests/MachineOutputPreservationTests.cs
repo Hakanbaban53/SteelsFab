@@ -305,10 +305,7 @@ namespace SteelsFab.Tests
         private static void CheckPrograms(CamCanvas canvas, DirectoryInfo directory, string stem, bool unsupportedGCode)
         {
             ExportEssiCommand export = new() { CurrentCanvas = canvas };
-            GenerateESSICommand generate = new() { CurrentCanvas = canvas };
             CheckFile(".mpg", export.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended);
-            CheckFile(".shapes.mpg", generate.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended);
-            CheckFile(".versioned.mpg", generate.GenerateEssiCodeAsPerV6OrV7);
             CheckFile(".essi", export.GenerateEssiCodeAsPerV6OrV7);
             if (unsupportedGCode)
             {

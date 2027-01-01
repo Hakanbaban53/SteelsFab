@@ -2560,10 +2560,6 @@ namespace SteelsFab.Desktop.Windows
                         ConvertSheetUnits(configuration.MeasurementUnit);
                     }
                     camCanvas.IsAddPart = false;
-                    if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME"), StringComparison.Ordinal))
-                    {
-                        camCanvas.NewFile();
-                    }
                     await StartNesting(configuration).ConfigureAwait(true);
                     ShowMaterialSummary();
                 };
@@ -4776,25 +4772,8 @@ namespace SteelsFab.Desktop.Windows
                         }
                     case CommonEnums.EApplicationMode.CAM:
                     case CommonEnums.EApplicationMode.PipeCam:
-                        {
-                            // Android cannot write back to the opened file by path, so it always asks where to save.
-                            string text = OwnerWindow == null ? string.Empty : Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
-                            if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
-                            {
-                                camCanvas.SaveEssi();
-                                camCanvas.IsDirty = false;
-                            }
-                            else if (text == camCanvas.GetUIMessage("CCM_FILE_EXT"))
-                            {
-                                camCanvas.SaveCam();
-                                camCanvas.IsDirty = false;
-                            }
-                            else
-                            {
-                                _ = SaveCurrentDocument();
-                            }
-                            break;
-                        }
+                        _ = SaveCurrentDocument();
+                        break;
                     default:
                         break;
                 }
@@ -5083,16 +5062,6 @@ namespace SteelsFab.Desktop.Windows
             })
             {
                 tool.IsEnabled = isEnabled;
-            }
-
-            if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME"), StringComparison.Ordinal))
-            {
-                string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
-                if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
-                {
-                    topTools.btnRepeatOnIdenicalParts.IsEnabled = false;
-                    topTools.btnMakeGroup.IsEnabled = false;
-                }
             }
         }
 

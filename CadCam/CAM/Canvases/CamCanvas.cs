@@ -3,7 +3,6 @@ using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.CAM.Remnants;
 using SteelsFab.CadCam.CAM.Toolpaths;
 using SteelsFab.CadCam.Shared.Canvases;
-using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.CadCam.Shared.UndoRedo;
@@ -23,9 +22,6 @@ using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Sheets;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using SteelsFab.Data;
 using SkiaSharp;
 using SteelsFab.CadCam.Shared.Core;
@@ -339,94 +335,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
         public IEnumerable<CAMShapeTool> GetCamShapes()
         {
             return DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>();
-        }
-
-        public void SaveCam()
-        {
-            if (FileName == GetUIMessage("DEFAULT_FILE_NAME"))
-            {
-                using SaveFileDialogWithPreview saveFileDialogWithPreview = new(CurrentApplicationMode, CommonEnums.FileExtension.CAM);
-                if (!saveFileDialogWithPreview.ShowForSave())
-                {
-                    return;
-                }
-                FileName = saveFileDialogWithPreview.GetFilePath();
-            }
-            try
-            {
-                SheetInfo sheet = SheetHelper.GetSheet(this);
-                sheet.FileName = FileName;
-                _ = SheetHelper.SaveSheet(sheet);
-            }
-            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
-            {
-                _ = Common.ShowMessage(ex.Message, "CCM_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-            }
-        }
-
-        public void SaveEssi()
-        {
-            if (!IsToolPathCurrent)
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
-                    CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                return;
-            }
-            try
-            {
-                NewDrawingObject = null;
-                MCommandHelper.HandleCancelMove();
-                Configuration configuration = Configuration.GetConfiguration();
-                if (configuration.RoundESSI)
-                {
-                    GenerateESSICommand generateESSICommand = new()
-                    {
-                        CurrentCanvas = this
-                    };
-                    generateESSICommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(FileName);
-                }
-                else
-                {
-                    GenerateESSICommand otherGenerateESSICommand = new()
-                    {
-                        CurrentCanvas = this
-                    };
-                    otherGenerateESSICommand.GenerateEssiCodeAsPerV6OrV7(FileName);
-                }
-            }
-            catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
-            {
-                _ = Common.ShowMessage(ex.Message, GetUIMessage("ESSI_FILE_EXT"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-            }
-        }
-
-        public void NewFile()
-        {
-            if (DataModel.DrawingObjects.Count > 0 && IsDirty)
-            {
-                switch (Common.ShowMessage(GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE"), GetUIMessage("SAVE_FILE"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question))
-                {
-                    case MessageBoxResult.Cancel:
-                        return;
-                    case MessageBoxResult.Yes:
-                        if (!string.IsNullOrEmpty(FileName))
-                        {
-                            string text = Path.GetExtension(FileName).ToUpperInvariant();
-                            if (text == GetUIMessage("ESSI_FILE_EXT"))
-                            {
-                                SaveEssi();
-                            }
-                        }
-                        else
-                        {
-                            SaveCam();
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
-            ResetJobDrawing();
         }
 
         internal void ResetJobDrawing()

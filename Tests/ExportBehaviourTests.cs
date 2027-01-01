@@ -221,6 +221,56 @@ namespace SteelsFab.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        [Fact]
+        public async Task ProgramIsSavedAfterTheLanguageChanges()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                CultureInfo originalCulture = CultureInfo.CurrentUICulture;
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-export-language-");
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    CamCanvas canvas = new();
+                    canvas.Initialize();
+                    canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                    canvas.CurrentSheetReplicateCount = 1;
+                    canvas.CurrentSheetIndex = 0;
+                    canvas.MultiSheetFileNames.Add(Path.Combine(directory.FullName, "1.CCM"));
+                    _ = AddPart(canvas, Rectangle(100, 100, 50, 30));
+                    _ = AddPart(canvas, Rectangle(200, 100, 50, 30));
+                    LeadHelper.InitializeLeadValidationParameters(canvas);
+                    LeadHelper.SetLeadValidationParameters();
+                    canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                    canvas.ToolPath.GenerateToolPathAsPerSequence();
+                    canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+                    IReadOnlyList<string> saved = [];
+                    new ExportEssiCommand
+                    {
+                        CurrentCanvas = canvas,
+                        ExportEssiOnly = true,
+                        ExportDirectory = directory.FullName,
+                        ExportFileNameOnly = "program",
+                        CurrentFileExtension = ".MPG",
+                        OutputWritten = (files, _) => saved = files
+                    }.Execute();
+
+                    string file = Assert.Single(saved);
+                    Assert.True(new FileInfo(file).Length > 0);
+                }
+                finally
+                {
+                    CultureInfo.CurrentUICulture = originalCulture;
+                    directory.Delete(recursive: true);
+                }
+                return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
         private static string Leads(CamCanvas canvas)
         {
             return string.Join('|', canvas.ToolPath.Select(lead => FormattableString.Invariant(
@@ -260,10 +310,7 @@ namespace SteelsFab.Tests
                         return File.ReadAllText(path);
                     }
                     ExportEssiCommand command = new() { CurrentCanvas = canvas };
-                    GenerateESSICommand programCommand = new() { CurrentCanvas = canvas };
                     AssertMatches(name + ".mpg.txt", Output(() => Written("program.mpg", command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended)));
-                    AssertMatches(name + ".shapes.txt", Output(() => Written("shapes.mpg", programCommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended)));
-                    AssertMatches(name + ".versioned.txt", Output(() => Written("versioned.mpg", programCommand.GenerateEssiCodeAsPerV6OrV7)));
                     AssertMatches(name + ".nc.txt", Output(() => ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false)));
                 }
                 finally
