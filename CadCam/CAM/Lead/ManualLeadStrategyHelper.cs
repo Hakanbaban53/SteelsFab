@@ -222,24 +222,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = isLeadOut
                 ? TryPlaceLeadInOnLine(leadPoint, drawObject, leadPoint.LiloPointOnShape, closeShape, ref isOnPoint, leadLocationStrategy, tryLeadAt)
                 : TryPlaceLeadOutOnLine(leadPoint, drawObject, leadPoint.LiloPointOnShape, closeShape, ref isOnPoint, leadLocationStrategy, tryLeadAt);
-            flag = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, allowIntersection: false);
-            if (!flag)
-            {
-                flag = false;
-                leadRejected = true;
-            }
-            if (isAllowedToValidate && flag)
-            {
-                if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                {
-                    flag = true;
-                }
-                else
-                {
-                    flag = false;
-                    leadRejected = true;
-                }
-            }
+            flag = !isAllowedToValidate || (LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, allowIntersection: false) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes));
+            leadRejected |= !flag;
             return flag;
         }
 
@@ -365,24 +349,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                circlePlaced = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: false);
-                if (!circlePlaced)
-                {
-                    circlePlaced = false;
-                    rejected = true;
-                }
-                if (isAllowedToValidate && circlePlaced)
-                {
-                    if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                    {
-                        circlePlaced = true;
-                    }
-                    else
-                    {
-                        circlePlaced = false;
-                        rejected = true;
-                    }
-                }
+                circlePlaced = !isAllowedToValidate || (LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: false) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes));
+                rejected |= !circlePlaced;
                 if (circlePlaced)
                 {
                     if (list != null && list.Count > 0)
@@ -729,20 +697,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                         bool flag = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: false);
                         if (!flag)
                         {
-                            flag = false;
                             skipValidation = true;
                         }
                         if (isAllowedToValidate && flag)
                         {
-                            if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                            {
-                                flag = true;
-                            }
-                            else
-                            {
-                                flag = false;
-                                skipValidation = true;
-                            }
+                            flag = !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes);
+                            skipValidation |= !flag;
                         }
                         if (flag)
                         {
@@ -891,24 +851,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                flag = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: true);
-                if (!flag)
-                {
-                    flag = false;
-                    isPlaced = true;
-                }
-                if (isAllowedToValidate && flag)
-                {
-                    if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                    {
-                        flag = true;
-                    }
-                    else
-                    {
-                        flag = false;
-                        isPlaced = true;
-                    }
-                }
+                flag = !isAllowedToValidate || (LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: true) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes));
+                isPlaced |= !flag;
                 if (flag)
                 {
                     List<IDrawObject> list = ShapeHelper.SplitObject(leadPoint.LiloPointOnShape, drawObject);
@@ -1335,20 +1279,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                         bool flag = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(firstCloseShape, ref leadPoint, allowIntersection: true);
                         if (!flag)
                         {
-                            flag = false;
                             isPlaced = true;
                         }
                         if (isAllowedToValidate && flag)
                         {
-                            if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                            {
-                                flag = true;
-                            }
-                            else
-                            {
-                                flag = false;
-                                isPlaced = true;
-                            }
+                            flag = !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes);
+                            isPlaced |= !flag;
                         }
                         if (flag)
                         {
@@ -1436,24 +1372,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = isLeadOut
                 ? TryPlaceLeadInAtStart(leadPoint, drawObject, closeShape, isOuter: true)
                 : TryPlaceLeadOutAtEnd(leadPoint, drawObject, closeShape, isOuter: true);
-            flag = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, allowIntersection: false);
-            if (!flag)
-            {
-                flag = false;
-                isUpdated = true;
-            }
-            if (isAllowedToValidate && flag)
-            {
-                if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                {
-                    flag = true;
-                }
-                else
-                {
-                    flag = false;
-                    isUpdated = true;
-                }
-            }
+            flag = !isAllowedToValidate || (LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, allowIntersection: false) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes));
+            isUpdated |= !flag;
             return flag;
         }
 
@@ -1472,20 +1392,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool isValid = !isAllowedToValidate || LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, !useArc);
                 if (!isValid)
                 {
-                    isValid = false;
                     isPlaced = true;
                 }
                 if (isAllowedToValidate && isValid)
                 {
-                    if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
-                    {
-                        isValid = true;
-                    }
-                    else
-                    {
-                        isValid = false;
-                        isPlaced = true;
-                    }
+                    isValid = !LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes);
+                    isPlaced |= !isValid;
                 }
                 UpdatePiercingHole(leadPoint);
                 return isValid;
@@ -1508,7 +1420,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool isValid = !allowValidation || LeadValidationHelper.IsValidLeadInOutPoints(closeShape, ref leadPoint, !useArc);
                 if (!isValid)
                 {
-                    isValid = false;
                     isPlaced = true;
                     LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
                 }

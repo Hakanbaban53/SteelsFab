@@ -1066,15 +1066,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             string id = firstLeadPoint.RequireOriginalDrawObject().Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
             {
-                int num = -1;
-                if (secondLeadPoint == null)
-                {
-                    num = IndexOfLeadPoint(firstLeadPoint);
-                }
-                else if (secondLeadPoint is not MarkingShapeLeadPoint)
-                {
-                    num = IndexOfLeadPoint(firstLeadPoint);
-                }
+                int num = secondLeadPoint is MarkingShapeLeadPoint ? -1 : IndexOfLeadPoint(firstLeadPoint);
                 if (num > -1)
                 {
                     _originalDrawingObjectsEx[id][num] = firstLeadPoint;
@@ -1090,12 +1082,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private void MergeBevelIntoContourIndex(LeadPoint firstLeadPoint, LeadPoint? secondLeadPoint = null)
+        private void MergeBevelIntoContourIndex(LeadPoint firstLeadPoint)
         {
             string id = firstLeadPoint.RequireOriginalDrawObject().Id;
             if (_originalDrawingObjectsEx.ContainsKey(id))
             {
-                int num = (secondLeadPoint != null) ? IndexOfLeadPoint(firstLeadPoint) : IndexOfLeadPoint(firstLeadPoint);
+                int num = IndexOfLeadPoint(firstLeadPoint);
                 if (num > -1)
                 {
                     if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
