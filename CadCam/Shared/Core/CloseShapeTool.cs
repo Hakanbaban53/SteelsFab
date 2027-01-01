@@ -41,9 +41,6 @@ namespace SteelsFab.CadCam.Shared.Core
         private LeadPoint? mLeadPoint;
 
         [NonSerialized]
-        private List<IShapeParameter> mLineCurvesParameters = [];
-
-        [NonSerialized]
         private RectangleF mBoundingBox = RectangleF.Null;
 
         [NonSerialized]
@@ -68,21 +65,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [NonSerialized]
         private List<Edge> mEdges = [];
-
-        public List<IShapeParameter> LineCurvesParameters
-        {
-            get
-            {
-                mLineCurvesParameters ??= [];
-                if (mLineCurvesParameters.Count == 0)
-                {
-                    mLineCurvesParameters.AddRange(ToShapeParameters(CloseShapeParam.DrawingObjects));
-                }
-                return mLineCurvesParameters;
-            }
-
-            set => mLineCurvesParameters = value;
-        }
 
         public LeadPoint? LeadPoint
         {
@@ -2137,7 +2119,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return parameters;
         }
 
-        /// <summary>Like <see cref="ToShapeParameters"/>, with the light weight types used for intersection tests.</summary>
+        /// <summary>The outline of each shape in the light weight types used for intersection tests.</summary>
         private static List<IShapeParameter> ToLightParameters(IEnumerable<IDrawObject> shapes)
         {
             List<IShapeParameter> parameters = [];
@@ -2922,27 +2904,6 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         /// <summary>The shapes' own lines, arcs and circles; other shapes become the lines of their outline.</summary>
-        private static List<IShapeParameter> ToShapeParameters(IEnumerable<IDrawObject> shapes)
-        {
-            List<IShapeParameter> parameters = [];
-            foreach (IDrawObject shape in TallestFirst(shapes))
-            {
-                if (shape.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Curve)
-                {
-                    parameters.Add(shape.ShapeParam);
-                }
-                else if (shape.ObjectType == CommonEnums.EShape.Arc)
-                {
-                    parameters.Add(((ArcParameter)shape.ShapeParam).GetCurveParameter());
-                }
-                else
-                {
-                    parameters.AddRange(LineParameter.GetLines(OutlinePoints(shape, byShapeKind: true)));
-                }
-            }
-            return parameters;
-        }
-
         private static IEnumerable<IDrawObject> TallestFirst(IEnumerable<IDrawObject> shapes)
         {
             return shapes.OrderByDescending(shape => shape.Maximum().YWhole - shape.Minimum().YWhole);

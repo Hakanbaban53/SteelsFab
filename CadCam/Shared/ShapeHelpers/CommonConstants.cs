@@ -114,8 +114,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public const string ReferenceLineId = "RefLine1";
 
-        public static readonly double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
-
         private static double DefaultInsideTestDistance()
         {
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 0.03937 : 0.1;

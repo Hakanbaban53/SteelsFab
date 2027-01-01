@@ -6,14 +6,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class OffsetHelper
     {
-        public enum DisconnectedPoints
-        {
-            S1S2,
-            E1E2,
-            S1E2,
-            E1S2
-        }
-
         public static LineParameter OffsetLine(LineParameter lineParameter, double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             ArgumentNullException.ThrowIfNull(lineParameter);

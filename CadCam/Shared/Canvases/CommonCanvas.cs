@@ -2214,28 +2214,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
             return true;
         }
 
-        public void ReadCCA(string path)
-        {
-            if (!File.Exists(path))
-            {
-                return;
-            }
-
-            List<IDrawObject> geometry = new CCAImportExport().OpenDrawing(path);
-            if (geometry.IsNullOrEmpty())
-            {
-                return;
-            }
-
-            DataModel.DeleteAllObject();
-            DataModel.UndoRedoBuffer.Clear();
-            SetShapes(geometry, moveToOrigin: false);
-            FileName = path;
-            DataModel.UndoRedoBuffer.Dirty = false;
-            IsDirty = false;
-            SetCommand(CommonEnums.ECommandType.Select);
-        }
-
         public void SetShapes(List<IDrawObject> drawObjects, bool moveToOrigin)
         {
             lock (setShapesLock)

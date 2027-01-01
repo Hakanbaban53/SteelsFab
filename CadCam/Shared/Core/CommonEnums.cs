@@ -252,23 +252,6 @@ namespace SteelsFab.CadCam.Shared.Core
             DeleteBevel = 38
         }
 
-        public enum EZoomType
-        {
-            ZoomIn,
-            ZoomOut,
-            ZoomNormal,
-            ZoomCustom
-        }
-
-        public enum EPanType
-        {
-            PanRight,
-            PanLeft,
-            PanTop,
-            PanBottom,
-            PanCustom
-        }
-
         public enum EDrawObjectMouseDown
         {
             Done,
@@ -436,13 +419,6 @@ namespace SteelsFab.CadCam.Shared.Core
             NearestMidPoint
         }
 
-        public enum ELeadInLeadOutType
-        {
-            Line,
-            Arc,
-            None
-        }
-
         public enum ERotationDirection
         {
             CCW,
@@ -551,21 +527,6 @@ namespace SteelsFab.CadCam.Shared.Core
             SingleLine
         }
 
-        [Flags]
-        public enum AutocadDimensionTypeFlag
-        {
-            Linear = 0,
-            Aligned = 1,
-            Angular = 2,
-            Diameter = Aligned | Angular,
-            Radius = 4,
-            Angular3Point = Aligned | Radius,
-            Ordinate = Angular | Radius,
-            BlockReference = 0x20,
-            OrdinteType = 0x40,
-            UserTextPosition = 0x80
-        }
-
         public enum BevelOperationMode
         {
             Normal,
@@ -628,14 +589,6 @@ namespace SteelsFab.CadCam.Shared.Core
             MoveOrigin,
             PipeSheetMargins,
             PipeSheetSize
-        }
-
-        public enum RectangleSide
-        {
-            Left,
-            Top,
-            Right,
-            Bottom
         }
 
         public enum SheetPosition
@@ -712,13 +665,6 @@ namespace SteelsFab.CadCam.Shared.Core
             TemporaryTracking = 1,
             CrossHairTracking,
             ExtentionTracking
-        }
-
-        public enum CompareObjectsBy
-        {
-            Id,
-            FamilyId,
-            UniqueId
         }
 
         public enum CutEdgeNotCutEdgeMode
@@ -833,21 +779,7 @@ namespace SteelsFab.CadCam.Shared.Core
             MultipleOwner
         }
 
-        public enum SearchElementBy
-        {
-            Name,
-            Tag
-        }
-
         public enum Quadrant
-        {
-            First,
-            Second,
-            Third,
-            Fourth
-        }
-
-        public enum MatrixType
         {
             First,
             Second,
@@ -876,19 +808,6 @@ namespace SteelsFab.CadCam.Shared.Core
             CAM,
             Static,
             Preview
-        }
-
-        public enum DrawingInputControlLocation
-        {
-            LeftTopCorner,
-            RightTopCorner
-        }
-
-        public enum FeedRateOptions
-        {
-            Include = 1,
-            Nochange78,
-            DonotIncludeAll
         }
 
         public enum SheetOperationMode

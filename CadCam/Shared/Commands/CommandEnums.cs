@@ -157,12 +157,5 @@ namespace SteelsFab.CadCam.Shared.Commands
             ESSI,
             GCode
         }
-
-        public enum ImageFormats
-        {
-            PNG,
-            BMP,
-            JPG
-        }
     }
 }

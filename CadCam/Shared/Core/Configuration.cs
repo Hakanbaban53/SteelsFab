@@ -33,8 +33,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static string strConfigurationFileName = string.Empty;
 
-        private static string strCadConfigurationFileName = string.Empty;
-
         private static string strPipeConfigurationFileName = string.Empty;
 
         private static string strCamConfigurationFileName = string.Empty;
@@ -281,18 +279,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     strConfigurationFileName = UserSettingsPaths.LegacyConfiguration(SettingsProfile.Application);
                 }
                 return strConfigurationFileName;
-            }
-        }
-
-        public static string CadConfigurationFileName
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(strCadConfigurationFileName))
-                {
-                    strCadConfigurationFileName = UserSettingsPaths.LegacyConfiguration(SettingsProfile.Cad);
-                }
-                return strCadConfigurationFileName;
             }
         }
 
