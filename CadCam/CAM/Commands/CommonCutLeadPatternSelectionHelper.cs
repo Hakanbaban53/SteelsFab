@@ -462,7 +462,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             do
             {
-                for (int i = 0; i < paths.ToList().Count; i++)
+                for (int i = 0; i < paths.Count; i++)
                 {
                     if (paths[i].NeedsContinuation)
                     {

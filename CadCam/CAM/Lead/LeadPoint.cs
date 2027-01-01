@@ -653,6 +653,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
+        private IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetPiercingHoleDrawingObjects()
+        {
+            if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
+            {
+                CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
+                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
+            }
+        }
+
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetBevelLeadPointIDrawObjs()
         {
             return GetLeadDrawingObjects();
@@ -660,11 +669,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetBevelLeadPointPiercingIDrawObjs()
         {
-            if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
-            {
-                CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
-            }
+            return GetPiercingHoleDrawingObjects();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLastCutEdgeLeadPointIDrawObjs()
@@ -674,11 +679,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLastcutEdgeLeadPointPiercingIDrawObjs()
         {
-            if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
-            {
-                CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
-            }
+            return GetPiercingHoleDrawingObjects();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointIDrawObjs()
@@ -688,11 +689,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()
         {
-            if (PiercingHoleCenterPoint != UnitPoint.Empty && PiercingHoleRadius != -1.0)
-            {
-                CircleParameter circlePara = new(PiercingHoleCenterPoint, PiercingHoleRadius);
-                yield return new Tuple<IDrawObject, CommonEnums.EDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.EDrawingColorType.ZeroPiercingHoleColor : CommonEnums.EDrawingColorType.PiercingHoleColor);
-            }
+            return GetPiercingHoleDrawingObjects();
         }
 
         public virtual bool IsZeroLeadIn()

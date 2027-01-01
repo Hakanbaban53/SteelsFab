@@ -403,10 +403,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         private static void GetMissingSheetObjects(ref PossibleCloseShape possibleCloseShape, ref List<IDrawObject> drawObjects, bool isReversed)
         {
-            for (int i = 0; i < possibleCloseShape.SheetObjects.ToList().Count && i != possibleCloseShape.SheetObjects.ToList().Count - 1; i++)
+            for (int i = 0; i < possibleCloseShape.SheetObjects.Count && i != possibleCloseShape.SheetObjects.Count - 1; i++)
             {
                 IDrawObject otherDrawObject = possibleCloseShape.SheetObjects[i];
-                int index = (i + 1) % possibleCloseShape.SheetObjects.ToList().Count;
+                int index = (i + 1) % possibleCloseShape.SheetObjects.Count;
                 IDrawObject secondDrawObject = possibleCloseShape.SheetObjects[index];
                 if (isReversed)
                 {
@@ -537,7 +537,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             PossibleCloseShape otherPossibleCloseShape = InitializePossibleCloseShape();
             int num = 0;
             int index = 0;
-            while (closeShapeObjects.ToList().Count > 0)
+            while (closeShapeObjects.Count > 0)
             {
                 bool hasChanged = false;
                 CloseShapeObject fourthCloseShapeObject = closeShapeObjects[index];

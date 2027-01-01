@@ -101,16 +101,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute())
-            {
-                MousePoint = mousePoint;
-                if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
-                {
-                    ShowLeadDialog();
-                }
-                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-                CurrentCanvas.DoInvalidate();
-            }
+            Execute(mousePoint, commandSenderType);
         }
 
         [MemberNotNullWhen(true, nameof(otherLeadPoint), nameof(SelectedLead))]

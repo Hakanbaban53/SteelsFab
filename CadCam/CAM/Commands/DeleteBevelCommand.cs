@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            for (int i = 0; i < drawingObject.BevelObjects.TopBevelAttachedObjects.ToList().Count; i++)
+                            for (int i = 0; i < drawingObject.BevelObjects.TopBevelAttachedObjects.Count; i++)
                             {
                                 IDrawObject drawObject = drawingObject.BevelObjects.TopBevelAttachedObjects[i];
                                 if (!(item.Id != drawObject.Id))
@@ -538,7 +538,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        for (int j = 0; j < otherDrawingObject.BevelObjects.BottomBevelAttachedObjects.ToList().Count; j++)
+                        for (int j = 0; j < otherDrawingObject.BevelObjects.BottomBevelAttachedObjects.Count; j++)
                         {
                             IDrawObject thirdDrawObject = otherDrawingObject.BevelObjects.BottomBevelAttachedObjects[j];
                             if (!(otherDrawObject.Id != thirdDrawObject.Id))

@@ -524,7 +524,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
         private static List<UnitPoint> RemoveLeftEdgeBacktracks(List<UnitPoint> unitPoints)
         {
             double tolerance = 0.001;
-            for (int i = 0; i < unitPoints.ToList().Count; i++)
+            for (int i = 0; i < unitPoints.Count; i++)
             {
                 UnitPoint item = unitPoints[i];
                 if (item.X.EqualsInPrecision(0.0, tolerance))

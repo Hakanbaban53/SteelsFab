@@ -72,15 +72,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute())
-            {
-                MousePoint = mousePoint;
-                if (CurrentCanvas is CadCanvas)
-                {
-                    HandleMouse(commandSenderType);
-                }
-                ShowCommandStatus();
-            }
+            Execute(mousePoint, commandSenderType);
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key)
