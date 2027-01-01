@@ -435,6 +435,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>Arc</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>No part can be paired. A part needs at least two copies left to place and a straight outer edge.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Auto Common Cut</value>
   </data>
@@ -4380,7 +4383,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Ascending</value>
   </data>
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
-    <value>Auto CommonCut</value>
+    <value>Auto Common Cut</value>
   </data>
   <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
     <value>AutoCommonCut Cutting Order</value>
@@ -4872,7 +4875,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Manual Part Cut</value>
   </data>
   <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>Manual CommonCut</value>
+    <value>Manual Common Cut</value>
   </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>Manual CommonCut Cutting Order</value>

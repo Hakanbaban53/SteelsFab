@@ -28,6 +28,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.CommonCut;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Sheets;
@@ -124,6 +125,8 @@ namespace SteelsFab.Desktop.Windows
 
         private BusyIndicatorManager? busyIndicatorManager;
         private ConvertToArcsCommand? convertToArcs;
+
+        private readonly List<CommonCutPair> commonCutPairs = [];
 
         private BusyIndicatorManager otherBusyIndicatorManager = null!;
 
@@ -2190,14 +2193,13 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnDeleteConnectedPartsAll, DeleteConnectedPartsAllButton_Click);
             BindTopCommand(topTools.btnAutoCommonCut, AutoCommonCutButton_Click);
             BindTopCommand(topTools.btnCommonCutBySelection, CommonCutBySelectionButton_Click);
-            BindTopCommand(topTools.btnRectangularCommonCut, RectangularCommonCutButton_Click);
+            BindTopCommand(topTools.btnCommonCut, (_, _) => StartRepeatedCommonCut(followsPointer: true));
+            BindTopCommand(topTools.btnRectangularCommonCut, (_, _) => StartRepeatedCommonCut(followsPointer: false));
             BindTopCommand(topTools.btnCommonCutExplode, CommonCutExplodeButton_Click);
             BindTopCommand(topTools.btnCommonCutByPattern, CommonCutByPatternButton_Click);
             BindTopCommand(topTools.btnCommonCutByPatternPathRemove, CommonCutByPatternPathRemoveButton_Click);
             BindTopCommand(topTools.btnCommonCutByPatternRemove, CommonCutByPatternRemoveButton_Click);
             BindTopCommand(topTools.btnCommonCutBySelectionToolPath, CommonCutBySelectionToolPathButton_Click);
-            BindTopCommand(topTools.btnCommonCut, CommonCutButton_Click);
-            BindTopCommand(topTools.btnAutoCommonCutPartCutOrer, AutoCommonCutPartCutOrerButton_Click);
             BindTopCommand(topTools.btnManualCommonCutPartCutOrer, ManualCommonCutPartCutOrerButton_Click);
             BindTopCommand(topTools.btnAutoRemnant, AutoRemnantButton_Click);
             BindTopCommand(topTools.btnManualRemnant, ManualRemnantButton_Click);
@@ -3177,10 +3179,15 @@ namespace SteelsFab.Desktop.Windows
             if (nestingCompletedEventArgument?.AddedCamShapes is List<CAMShapeTool> list)
             {
                 nestingCompletedEventArgument.StopWatch.Stop();
+                CommonCutPair.SplitOnSheets(commonCutPairs, camCanvas.MultiSheetFileNames);
+                // A nested pair stands for two parts.
+                list = [.. list, .. list.Where(shape => CommonCutPair.IsPair(commonCutPairs, shape))];
                 Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, camCanvas);
                 camCanvas.EnableMouseMove();
                 Dispatcher.UIThread.EnsureUIThread(() =>
                 {
+                    // The canvas still shows the nested pairs and is saved when a sheet is opened.
+                    _ = SheetHelper.LoadSheetToCanvas(camCanvas.CurrentSheetName, camCanvas);
                     ShowRemainingNestedSheets(singlePartInfosFromCamShapes, nestingCompletedEventArgument);
                 });
             }
@@ -3811,13 +3818,6 @@ namespace SteelsFab.Desktop.Windows
             UpdateToolPathButtons(isEnabled: true);
         }
 
-        private void AutoCommonCutPartCutOrerButton_Click(object? sender, RoutedEventArgs e)
-        {
-            RunCommand(new AutoCommonCutPartCuttingCommand());
-            CurrentCommand.Execute();
-            UpdateToolPathButtons(isEnabled: true);
-        }
-
         private void DeleteLoopButton_Click(object? sender, RoutedEventArgs e)
         {
             camCanvas.ClearStatusBarMessage();
@@ -4115,116 +4115,51 @@ namespace SteelsFab.Desktop.Windows
             camCanvas.DataModel.RemoveSelectedObjects();
         }
 
-        private void RectangularCommonCutButton_Click(object? sender, RoutedEventArgs e)
+        private void StartRepeatedCommonCut(bool followsPointer)
         {
-            RectangularCommonCutCommand rectangularCommonCutCommand = new();
-            RunCommand(rectangularCommonCutCommand);
+            RunCommand(new RectangularCommonCutCommand(followsPointer));
             CurrentCommand.Execute();
         }
 
-        private void CommonCutButton_Click(object? sender, RoutedEventArgs e)
+        private void AutoCommonCutButton_Click(object? sender, RoutedEventArgs e)
         {
-            CommonCutCommand commonCutCommand = new();
-            commonCutCommand.AutoCommonCutEventHandler += EnableToolPathTools;
-            RunCommand(commonCutCommand);
-            CurrentCommand.Execute();
-        }
-
-        private void EnableToolPathTools()
-        {
-            UpdateToolPathButtons(isEnabled: true);
-        }
-
-        private async void AutoCommonCutButton_Click(object? sender, RoutedEventArgs e)
-        {
-            if (camCanvas.PartsCollection.Count == 0)
-            {
-                return;
-            }
-            CommonCutSelection commonCutInput = new();
-            if (OwnerWindow is { } owner)
-            {
-                CommonCutInput dialog = new(commonCutInput);
-                DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner).ConfigureAwait(true);
-            }
-            else
-            {
-                commonCutInput.Classes.Add("touch");
-                await ShowWorkspaceDialog(commonCutInput, LocalizedText.Get("Wpf.commoncutinput.CommonCutInput"),
-                    handler => commonCutInput.Finished += handler, commonCutInput.FocusStrategy, width: 380, compact: true).ConfigureAwait(true);
-            }
-            if (commonCutInput.SelectedCommonCutType == CommonEnums.CommonCutType.None)
-            {
-                return;
-            }
             Configuration configuration = Configuration.GetConfiguration();
-            configuration.CommonCutStrategy = commonCutInput.SelectedCommonCutType;
-            Configuration.Save(configuration);
-            Configuration.ReadAndUpdateLastJobConfig();
-            List<NestingShapeGroup> list = [];
-            double distanceBetweenShapes = configuration.DistanceBetweenShapes;
-            double sheetWidth = configuration.SheetWidth;
-            double sheetHeight = configuration.SheetHeight;
-            CommonEnums.CommonCutType selectedCommonCutType = commonCutInput.SelectedCommonCutType;
-            List<CAMShapeTool> lstCloseShapes = [];
-            List<IPartInfo> partInfos = [];
-            foreach (SinglePartInfo singlePart in camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList())
+            double width = configuration.SheetWidth - configuration.SheetLeftMargin - configuration.SheetRightMargin - configuration.CuttingOffset;
+            double height = configuration.SheetHeight - configuration.SheetTopMargin - configuration.SheetBottomMargin - configuration.CuttingOffset;
+            List<CAMShapeTool> shapes = [];
+            List<NestingShapeGroup> groups = [];
+            void Nest(CAMShapeTool shape, int count)
             {
-                if (((IPartInfo)singlePart).RemainingParts < 2 || ((IPartInfo)singlePart).Exclude)
+                groups.Add(new(shape, count));
+                shapes.AddRange(Enumerable.Repeat(shape, count));
+            }
+
+            commonCutPairs.Clear();
+            foreach (SinglePartInfo info in camCanvas.PartsCollection.OfType<SinglePartInfo>())
+            {
+                if (info.Exclude || info.RemainingParts < 2 || info.Part is not CAMShapeTool source)
                 {
                     continue;
                 }
-                CAMShapeTool? cAMShapeTool = ((IPartInfo)singlePart).Part as CAMShapeTool;
-                if (((IPartInfo)singlePart).Data == null)
+                CAMShapeTool part = (CAMShapeTool)source.Clone();
+                part.Data = info.Data;
+                if (CommonCutPair.Create(part, width, height) is not { } pair)
                 {
                     continue;
                 }
-                cAMShapeTool!.Data = ((IPartInfo)singlePart).Data;
-                AutomaticCommonCut automaticCommonCut = new()
+                commonCutPairs.Add(pair);
+                Nest(NestingHelper.GetBestRotation(pair.Shape), info.RemainingParts / 2);
+                if (info.RemainingParts % 2 == 1)
                 {
-                    CurrentCanvas = camCanvas,
-                    SelectedCommonCutType = selectedCommonCutType,
-                    ShapeToCommonCut = cAMShapeTool
-                };
-                AutomaticCommonCut otherAutomaticCommonCut = automaticCommonCut;
-                otherAutomaticCommonCut.Execute();
-                if (otherAutomaticCommonCut.CommonCutShape == null)
-                {
-                    continue;
-                }
-                int num = ((IPartInfo)singlePart).RemainingParts / 2;
-                CAMShapeTool commonCutShape = otherAutomaticCommonCut.CommonCutShape;
-                NestingHelper.AddRotationsToRealShapes(commonCutShape);
-                NestingShapeGroup item = new(commonCutShape, num);
-                list.Add(item);
-                for (int i = 0; i < num; i++)
-                {
-                    lstCloseShapes.Add((otherAutomaticCommonCut.CommonCutShape.Clone() as CAMShapeTool)!);
-                }
-                if (num != 0)
-                {
-                    int parentPartCount = 1;
-                    List<object> commonCutParts = [];
-                    int partsPerGroup = 2;
-                    string? partData = cAMShapeTool.Data as string;
-                    if (cAMShapeTool.CAMShapeParam.CommonCutObjects.Count > 0)
-                    {
-                        CommonCutPartInfo? commonCutPartInfo = PartPanelHelper.GetPartInfoFromData(cAMShapeTool.Data as string, camCanvas) as CommonCutPartInfo;
-                        parentPartCount = commonCutPartInfo!.ParentParts!.Values.ElementAt(0);
-                        partData = commonCutPartInfo.ParentParts.Keys.Last().Data!;
-                    }
-                    for (int j = 0; j < partsPerGroup * parentPartCount; j++)
-                    {
-                        commonCutParts.Add(partData!);
-                    }
-                    CommonCutPartInfo otherCommonCutPartInfo = PartPanelHelper.CreateCommonCutPart(otherAutomaticCommonCut.CommonCutShape, commonCutParts, otherAutomaticCommonCut.CommonCutTypes, camCanvas);
-                    otherCommonCutPartInfo.NestedParts = num;
-                    partInfos.Add(otherCommonCutPartInfo);
+                    Nest(NestingHelper.GetBestRotation(part), 1);
                 }
             }
-            partInfos.ForEach(camCanvas.PartsCollection.Add);
-            AddNestedSheets(lstCloseShapes, list);
+            if (groups.Count == 0)
+            {
+                _ = camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("AUTO_COMMON_CUT_NO_PART"), LocalizedText.GetRequired("Wpf.mainwindow.AutoCommonCut"), MessageBoxIcon.Information);
+                return;
+            }
+            AddNestedSheets(shapes, groups);
         }
 
         private void AddNestedSheets(List<CAMShapeTool> lstCloseShapes, List<NestingShapeGroup> lstNestingShapeGroup)
@@ -5139,7 +5074,7 @@ namespace SteelsFab.Desktop.Windows
                 topTools.btnConvertLead, topTools.btnAutoRemnant, topTools.btnManualRemnant, topTools.btnDeleteRemnant,
                 topTools.btnDeleteRemnantAll, topTools.btnSaveRemnant, topTools.btnConnectPartsAutomatically,
                 topTools.btnConnectPartsManually, topTools.btnDeleteConnectedParts, topTools.btnDeleteConnectedPartsAll,
-                topTools.btnCommonCut, topTools.btnAutoCommonCut, topTools.btnAutoCommonCutPartCutOrer, topTools.btnAutoLoop,
+                topTools.btnCommonCut, topTools.btnAutoCommonCut, topTools.btnAutoLoop,
                 topTools.btnManualLoop, topTools.btnDeleteLoop, topTools.btnDeleteLoops, topTools.btnMicroJoint,
                 topTools.btnDeleteMicroJoint, topTools.btnDeleteMicroJointAll, topTools.btnCommonCutBySelection,
                 topTools.btnCommonCutExplode, topTools.btnCommonCutByPattern, topTools.btnCommonCutByPatternPathRemove,

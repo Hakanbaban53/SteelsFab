@@ -243,6 +243,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>łuk</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Nie można połączyć żadnej części w parę. Część musi mieć co najmniej dwie sztuki do rozmieszczenia i prostą krawędź zewnętrzną.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Auto Cut zwyczajowa</value>
   </data>

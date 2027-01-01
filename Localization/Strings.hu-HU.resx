@@ -246,6 +246,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>bárka</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Nincs párosítható alkatrész. Legalább két elhelyezendő példány és egy egyenes külső él szükséges.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Auto Közös Cut</value>
   </data>

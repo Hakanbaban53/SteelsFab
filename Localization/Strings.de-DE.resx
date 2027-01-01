@@ -246,6 +246,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>Bogen</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Kein Teil kann gepaart werden. Ein Teil braucht mindestens zwei noch zu platzierende Exemplare und eine gerade Außenkante.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Auto Gemeinsame Cut</value>
   </data>

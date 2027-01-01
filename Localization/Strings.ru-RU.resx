@@ -246,6 +246,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>дуга</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Нет деталей для объединения в пару. Нужны как минимум две неразмещённые копии детали и прямая внешняя кромка.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Авто Общие Cut</value>
   </data>

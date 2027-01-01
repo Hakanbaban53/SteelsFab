@@ -209,16 +209,15 @@
                   <local:CommandToolButton.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                       <StackPanel Classes="command-list" KeyboardNavigation.TabNavigation="Cycle">
-                        <local:CommandToolButton Name="btnAutoCommonCut" GroupName="CAM" IsVisible="False" Header="{DynamicResource AutoCommonCut}" IconName="auto-common-cut"/>
+                        <local:CommandToolButton Name="btnAutoCommonCut" GroupName="CAM" Header="{DynamicResource AutoCommonCut}" IconName="auto-common-cut"/>
                         <local:CommandToolButton Name="btnCommonCutBySelection" GroupName="CAM" Header="{DynamicResource CommonCut}" IconName="commoncutbyselection"/>
+                        <local:CommandToolButton Name="btnCommonCut" GroupName="CAM" Header="{DynamicResource ManualCommonCut}" IconName="comon-cut"/>
                         <local:CommandToolButton Name="btnRectangularCommonCut" GroupName="CAM" Header="{DynamicResource RectangularCommonCut}" IconName="rectangular-common-cut"/>
                         <local:CommandToolButton Name="btnCommonCutExplode" GroupName="CAM" Header="{DynamicResource CommoncutExplode}" IconName="explode"/>
                         <local:CommandToolButton Name="btnCommonCutByPattern" GroupName="CAM" IsVisible="False" Header="{DynamicResource CommoncutDefinePattern}" IconName="commonculeadtbypattern"/>
                         <local:CommandToolButton Name="btnCommonCutByPatternPathRemove" GroupName="CAM" IsVisible="False" Header="{DynamicResource DeletePattern}" IconName="single-delete-pattern"/>
                         <local:CommandToolButton Name="btnCommonCutByPatternRemove" GroupName="CAM" IsVisible="False" Header="{DynamicResource DeleteAllPattern}" IconName="delete-all-pattern"/>
                         <local:CommandToolButton Name="btnCommonCutBySelectionToolPath" GroupName="CAM" Header="{DynamicResource GenerateToolPath}" IconName="cutting-path-strategy"/>
-                        <local:CommandToolButton Name="btnCommonCut" GroupName="CAM" IsVisible="False" Header="{DynamicResource ManualCommonCut}" IconName="comon-cut"/>
-                        <local:CommandToolButton Name="btnAutoCommonCutPartCutOrer" GroupName="CAM" IsVisible="False" Header="{DynamicResource AutoCommonCutCuttingOrder}" IconName="autocommomcutcuttingorder"/>
                         <local:CommandToolButton Name="btnManualCommonCutPartCutOrer" GroupName="CAM" IsVisible="False" Header="{DynamicResource ManualCommonCutCuttingOrder}" IconName="manual-part-cut"/>
                       </StackPanel>
                     </Flyout>

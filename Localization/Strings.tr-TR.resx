@@ -246,6 +246,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>yay</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Eşlenebilecek parça yok. Parçanın yerleştirilecek en az iki kopyası ve düz bir dış kenarı olmalı.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Otomatik Ortak Cut</value>
   </data>

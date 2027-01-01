@@ -246,6 +246,9 @@
   <data name="Messages.ARC" xml:space="preserve">
     <value>arco</value>
   </data>
+  <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
+    <value>Nenhuma peça pode ser emparelhada. Uma peça precisa de pelo menos duas cópias por colocar e de uma aresta exterior reta.</value>
+  </data>
   <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
     <value>Auto comum Cut</value>
   </data>
