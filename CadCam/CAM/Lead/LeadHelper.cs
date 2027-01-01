@@ -4976,6 +4976,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             return firstDrawObjects;
         }
 
+        internal static void UpdatePiercingHole(LeadPoint leadPoint, Configuration? configuration)
+        {
+            if (HasLeadInPoint(leadPoint))
+            {
+                configuration ??= Configuration.GetConfiguration();
+                SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+            }
+        }
+
         internal static bool HasLeadInPoint(LeadPoint leadPoint)
         {
             return leadPoint != null && !leadPoint.LeadInPoint.IsEmpty && !(leadPoint.LeadInPoint == UnitPoint.Empty);

@@ -285,7 +285,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static Dictionary<int, IDrawObject> IndexSelectedEdges(CloseShapeTool closeShape, List<string> texts)
+        internal static Dictionary<int, IDrawObject> IndexSelectedEdges(CloseShapeTool closeShape, List<string> texts)
         {
             Dictionary<int, IDrawObject> dictionary = [];
             for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)
@@ -299,7 +299,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return dictionary;
         }
 
-        private static Dictionary<IDrawObject, UnitPoint> FindInnerBevelEdgeMidpoints(CloseShapeTool closeShape, List<string> texts)
+        internal static Dictionary<IDrawObject, UnitPoint> FindInnerBevelEdgeMidpoints(CloseShapeTool closeShape, List<string> texts)
         {
             Dictionary<IDrawObject, UnitPoint> dictionary = [];
             for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)

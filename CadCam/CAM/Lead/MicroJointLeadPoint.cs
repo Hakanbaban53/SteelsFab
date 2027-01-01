@@ -176,7 +176,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     flag = true;
                     isAllowedToValidate = false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             return false;
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     flag = true;
                     isAllowedToValidate = false;
                 }
-                UpdatePiercingHole(firstLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(firstLeadPoint, configuration);
                 return true;
             }
             return false;
@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     allowValidation = false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             return false;
@@ -387,7 +387,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     isAllowedToValidate = false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             return false;
@@ -432,15 +432,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : drawObject is ArcTool arcTool
                 ? arcTool.ArcParam.EndPoint
                 : drawObject is CircleTool circleTool ? circleTool.CircleParam.CenterPoint : UnitPoint.Null;
-        }
-
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
         }
 
         private static void PlaceLeadIn(IDrawObject drawObject, LeadPoint leadPoint, bool isInner, Configuration configuration, bool canUseAlternativeLeadSettings)

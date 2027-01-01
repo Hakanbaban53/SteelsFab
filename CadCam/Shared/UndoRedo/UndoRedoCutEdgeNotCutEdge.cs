@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
@@ -31,14 +30,14 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool RestoreOriginalShapes(IModel model)
         {
-            CloseShapeTool? closeShapeTool = FindCloseShape(model, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = UndoRedoHelper.FindCloseShape(model, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if (_originalShapes.Count > 0)
             {
-                CAMShapeTool? camShape = FindCamShape(model, _camShapeUniqId);
+                CAMShapeTool? camShape = UndoRedoHelper.FindCamShape(model, _camShapeUniqId);
                 _modifiedShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 ReplaceDrawObjects(camShape, closeShapeTool, _originalShapes);
             }
@@ -47,50 +46,18 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool RestoreModifiedShapes(IModel model)
         {
-            CloseShapeTool? closeShapeTool = FindCloseShape(model, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = UndoRedoHelper.FindCloseShape(model, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if ((_modifiedShapes ?? throw new UnreachableException("_modifiedShapes has no value.")).Count > 0)
             {
-                CAMShapeTool? camShape = FindCamShape(model, _camShapeUniqId);
+                CAMShapeTool? camShape = UndoRedoHelper.FindCamShape(model, _camShapeUniqId);
                 _originalShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 ReplaceDrawObjects(camShape, closeShapeTool, _modifiedShapes);
             }
             return true;
-        }
-
-        private static CAMShapeTool? FindCamShape(IModel model, string camShapeUniqId)
-        {
-            return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(camShapeUniqId, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
-        }
-
-        private static CloseShapeTool? FindCloseShape(IModel model, string camShapeUniqId, string closeShapeId)
-        {
-            CAMShapeTool? cAMShapeTool = FindCamShape(model, camShapeUniqId);
-            if (cAMShapeTool != null)
-            {
-                CloseShapeTool? result = null;
-                if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id == closeShapeId)
-                {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
-                }
-                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(contour => contour.Id == closeShapeId))
-                {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(otherContour => otherContour.Id == closeShapeId);
-                }
-                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(secondContour => secondContour.Id == closeShapeId))
-                {
-                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(thirdContour => thirdContour.Id == closeShapeId);
-                }
-                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(fourthContour => fourthContour.Id == closeShapeId))
-                {
-                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(fifthContour => fifthContour.Id == closeShapeId);
-                }
-                return result;
-            }
-            return null;
         }
 
         private static void ReplaceDrawObjects(CAMShapeTool? camShape, CloseShapeTool closeShape, List<IDrawObject>? drawObjects)

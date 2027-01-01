@@ -194,15 +194,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             return TryPlaceCornerLeadsKeepingEdits(drawObject, secondDrawObject, leadPoint, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput.BevelType, ref canRetry, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
         }
 
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
-        }
-
         protected override LeadPoint CloneMember()
         {
             LastCutEdgeLeadPoint lastCutEdgeLeadPoint = new(this, isCopy: true)
@@ -298,7 +289,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -388,7 +379,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 result = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false);
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return result;
         }
 
@@ -1702,7 +1693,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -1776,7 +1767,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag;
             bool isOuterShape = !isInnerCloseShape;
             flag = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return flag;
         }
 

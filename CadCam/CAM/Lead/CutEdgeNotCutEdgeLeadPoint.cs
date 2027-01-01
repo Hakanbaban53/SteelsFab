@@ -218,15 +218,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             return TryPlaceCornerLeads(drawObject, secondDrawObject, leadPoint, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput.BevelType, ref checkIntersection, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
         }
 
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration? configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
-        }
-
         private bool TryPlaceCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, bool isInnerCloseShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool canRetry, List<CAMShapeTool> camShapes, Func<bool>? warnIntersectionAction)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(firstDrawObject, bevelCuttingType);
@@ -270,7 +261,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -829,7 +820,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                UpdatePiercingHole(leadPoint, null);
+                LeadHelper.UpdatePiercingHole(leadPoint, null);
             }
             return flag;
         }
@@ -881,7 +872,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                UpdatePiercingHole(leadPoint, null);
+                LeadHelper.UpdatePiercingHole(leadPoint, null);
             }
             return flag;
         }
@@ -927,7 +918,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 canRetry = false;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 

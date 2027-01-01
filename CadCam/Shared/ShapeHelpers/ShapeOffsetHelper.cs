@@ -862,7 +862,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 UnitPoint unitPoint = new(otherHitX, otherHitY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
-                unitPoint = SelectArcAndArcIntersectionPoint(firstCurve, secondCurve, unitPoint, secondUnitPoint);
+                unitPoint = ShapeHelper.SelectArcAndArcIntersectionPoint(firstCurve, secondCurve, unitPoint, secondUnitPoint);
                 bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);
                 bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, unitPoint, CommonConstants.PointTolerance);
                 if (flag && isPointOnCurve)
@@ -892,21 +892,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
             }
             return list;
-        }
-
-        public static UnitPoint SelectArcAndArcIntersectionPoint(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
-        {
-            ArgumentNullException.ThrowIfNull(firstCurve);
-            bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            ArgumentNullException.ThrowIfNull(secondCurve);
-            bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool isFirstOnBoth = flag && isPointOnCurve;
-            bool isSecondOnFirst = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
-            bool isSecondOnSecond = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
-            bool isSecondOnBoth = isSecondOnFirst && isSecondOnSecond;
-            return isFirstOnBoth && isSecondOnBoth
-                ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
-                : isFirstOnBoth ? firstUnitPoint : isSecondOnBoth ? secondUnitPoint : !flag && !isPointOnCurve ? !isSecondOnFirst && !isSecondOnSecond ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool firstLine, LineTool secondLine, double length, bool useInternalJoin, UnitPoint unitPoint, CommonEnums.EArc3PDirection eArc3PDirection0)
@@ -1052,7 +1037,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             {
                                 ShapeHelper.SetContourEndpoint(first, intersection, atStart: true);
                                 ShapeHelper.SetContourEndpoint(second, intersection, atStart: false);
-                                KeepShapesBetween(drawObjects, i, j);
+                                ShapeHelper.KeepShapesBetween(drawObjects, i, j);
                             }
                             flag = true;
                             break;
@@ -1063,19 +1048,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     i = -1;
                 }
-            }
-        }
-
-        private static void KeepShapesBetween(List<IDrawObject> drawObjects, int firstIndex, int lastIndex)
-        {
-            int count = drawObjects.Count;
-            for (int i = lastIndex + 1; i < count; i++)
-            {
-                drawObjects.RemoveAt(lastIndex + 1);
-            }
-            for (int j = 0; j < firstIndex; j++)
-            {
-                drawObjects.RemoveAt(0);
             }
         }
 

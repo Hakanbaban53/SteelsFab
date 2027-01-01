@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Connections;
 using SteelsFab.CadCam.CAM.Parts;
-using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
@@ -82,7 +81,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             bool isFirstCorner = connectionStrategyInput.ConnectingResult1.IsClickedOnSPorEP;
             bool isSecondCorner = connectionStrategyInput.ConnectingResult2.IsClickedOnSPorEP;
-            double hitWidth = GetHitWidth(connectionStrategyInput.CamCanvas);
+            double hitWidth = ConnectPartCommandHelper.GetHitWidth(connectionStrategyInput.CamCanvas);
             ConnectionStrategy connectionStrategy;
             if (isFirstCorner && isSecondCorner)
             {
@@ -201,7 +200,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return result;
                 }
-                double hitWidth = GetHitWidth(camCanvas);
+                double hitWidth = ConnectPartCommandHelper.GetHitWidth(camCanvas);
                 if (hitWidth > 3.0)
                 {
                     hitWidth = 3.0;
@@ -664,23 +663,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ConnectPartCommandHelper.FindBoundaryIntersections(drawObject, lineParam);
         }
 
-        protected static double GetHitWidth(CommonCanvas canvas)
-        {
-            double hitWidth = 1.0;
-            CommonCanvas.Dispatcher.EnsureUIThreadSync(() =>
-            {
-                hitWidth = canvas.CoOrdinateSys.GetHitWidth();
-            });
-            if (hitWidth > 3.0)
-            {
-                hitWidth = 3.0;
-            }
-            return hitWidth;
-        }
-
         protected double GetHitWidth()
         {
-            return GetHitWidth(ConnectionStrategyInput.CamCanvas);
+            return ConnectPartCommandHelper.GetHitWidth(ConnectionStrategyInput.CamCanvas);
         }
 
         protected static IList<IDrawObject>? GetEffectingAndCornerShapes(ConnectingResult connectingResult, UnitPoint unitPoint, double hitWidth)

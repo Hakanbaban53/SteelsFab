@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
         }
 
-        private static List<DimensionOwnerDetail> CaptureOwnerDetails(CompositeDimensionTool compositeDimensionTool)
+        internal static List<DimensionOwnerDetail> CaptureOwnerDetails(CompositeDimensionTool compositeDimensionTool)
         {
             List<DimensionOwnerDetail> list = [];
             foreach (DimensionOwnerDetail dimensionOwnerDetail in compositeDimensionTool.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))

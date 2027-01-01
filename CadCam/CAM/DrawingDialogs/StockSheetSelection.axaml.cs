@@ -501,7 +501,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 if (stockRemnant.UsedPortionInfo is { } used)
                 {
-                    RotateUsedPortion(used, angle, offset);
+                    UcStockSheetSaveDialog.RotateUsedPortion(used, angle, offset);
                 }
                 RotateRemnantTexts(stockRemnant.RemnantMarkingTexts, angle, offset);
             }
@@ -593,22 +593,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo.GetUsedSheetDrawObjs(), eFlipType, rectangleF);
             stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
-        }
-
-        private static void RotateUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, double angle, UnitPoint offset)
-        {
-            List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo.UsedSheetPoints;
-            usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(firstUnitPoint =>
-            {
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, new UnitPoint(0.0, 0.0), angle);
-                return offset + rotatedPoint;
-            }).ToList())];
-            stockUsedPortionInfo.UsedSheetPoints = usedSheetPoints;
-            stockUsedPortionInfo.GetUsedSheetDrawObjs().ForEach(drawObject =>
-            {
-                drawObject.RotateShape(angle, new UnitPoint(0.0, 0.0));
-                drawObject.Move(offset);
-            });
         }
 
         private void ReloadStock()

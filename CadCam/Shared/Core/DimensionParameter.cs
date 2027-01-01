@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.Shared.Core
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionType = dimensionType;
             DimensionObjects = GetDimensionObjects();
-            DimensionText = GetDimensionValue(dimensionReferencePoint, otherDimensionReferencePoint, dimensionType);
+            DimensionText = CommonDimensionHelper.GetDimensionValue(dimensionReferencePoint, otherDimensionReferencePoint, dimensionType);
         }
 
         [Obsolete("Not in use now", true)]
@@ -219,26 +219,6 @@ namespace SteelsFab.CadCam.Shared.Core
             DimensionParameter dimensionParameter = new(DimensionReferencePoint1, DimensionReferencePoint2, DimensionLocationPoint, DimensionType, DimensionObjects, DimensionText);
             CloneExtraPropertiesTo(dimensionParameter);
             return dimensionParameter;
-        }
-
-        private static string GetDimensionValue(UnitPoint p1, UnitPoint p2, CommonEnums.DimensionType dimensionType)
-        {
-            double num = 0.0;
-            switch (dimensionType)
-            {
-                case CommonEnums.DimensionType.Horizontal:
-                    num = Math.Round(Math.Abs(p1.XWhole - p2.XWhole), 4);
-                    break;
-                case CommonEnums.DimensionType.Vertical:
-                    num = Math.Round(Math.Abs(p1.YWhole - p2.YWhole), 4);
-                    break;
-                case CommonEnums.DimensionType.Align:
-                    num = Math.Round(Math.Abs(PointHelper.Distance(p1, p2)), 4);
-                    break;
-                default:
-                    break;
-            }
-            return num.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
 
         private List<IDrawObject> GetDimensionObjects()

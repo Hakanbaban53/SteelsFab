@@ -24,7 +24,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAMShapeTool secondShape = strategy.CamShape2;
             ConnectingResult firstSelection = strategy.ConnectingResult1;
             ConnectingResult secondSelection = strategy.ConnectingResult2;
-            double hitWidth = GetHitWidth(strategy.CamCanvas);
+            double hitWidth = ConnectPartCommandHelper.GetHitWidth(strategy.CamCanvas);
 
             if (GetEffectingAndCornerShapes(secondSelection, strategy.Point2, hitWidth)
                 is not { Count: >= 2 } secondCorner)

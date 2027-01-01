@@ -1,10 +1,27 @@
+using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
+using System;
 using System.Collections.Generic;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     internal static class UndoRedoHelper
     {
+        internal static CAMShapeTool? FindCamShape(IModel model, string camShapeUniqId)
+        {
+            return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(camShapeUniqId, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+        }
+
+        internal static CloseShapeTool? FindCloseShape(IModel model, string camShapeUniqId, string closeShapeId)
+        {
+            CAMShapeParameter? part = FindCamShape(model, camShapeUniqId)?.CAMShapeParam;
+            return part == null ? null
+                : part.RequireClosedShapeOuterLayer().Id == closeShapeId ? part.ClosedShapeOuterLayer
+                : part.ClosedShapeInnerObjects.Find(contour => contour.Id == closeShapeId)
+                    ?? part.MarkingShapes.Find(contour => contour.Id == closeShapeId)
+                    ?? part.OpenShapes.Find(contour => contour.Id == closeShapeId);
+        }
+
         public static UnitPoint GetPointToEdit(IShapeParameter shapeParameter, int pointToEdit)
         {
             if (pointToEdit >= 0)
@@ -29,7 +46,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 {
                     return GetEllipseEditPoint(ellipseParameter, pointToEdit);
                 }
-                System.ArgumentNullException.ThrowIfNull(shapeParameter);
+                ArgumentNullException.ThrowIfNull(shapeParameter);
                 if (shapeParameter.Points.Length > pointToEdit)
                 {
                     return shapeParameter.Points[pointToEdit];
@@ -109,8 +126,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public static UndoRedoBunch? GetShapeChangesInUndoRedoBunch(IReadOnlyList<IDrawObject> firstDrawObjects, IReadOnlyList<IDrawObject> secondDrawObjects)
         {
             List<IUndoRedoBase> list = [];
-            System.ArgumentNullException.ThrowIfNull(firstDrawObjects);
-            System.ArgumentNullException.ThrowIfNull(secondDrawObjects);
+            ArgumentNullException.ThrowIfNull(firstDrawObjects);
+            ArgumentNullException.ThrowIfNull(secondDrawObjects);
             if (firstDrawObjects.Count != secondDrawObjects.Count)
             {
                 return null;

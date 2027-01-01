@@ -707,7 +707,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = leadHeader.AppendLine("5");
                         _ = leadBody.AppendLine(FormatMove(remnantLead.LeadInPoint, ref originPoint, ref positionX, ref positionY));
                         _ = leadFooter.AppendLine("6");
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                         _ = leadHeader.AppendLine("7");
                         UnitPoint[] polylinePoints = remnantTool.GetPolylinePoints(isAllPoints: true);
                         for (int j = 0; j < polylinePoints.Length; j++)
@@ -722,7 +722,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             _ = leadBody.AppendLine(FormatMove(remnantLead.LeadOutPoint, ref originPoint, ref positionX, ref positionY));
                         }
                         _ = leadFooter.AppendLine("8");
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                         continue;
                     }
                     _ = leadPoint.OriginalDrawObject;
@@ -753,7 +753,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         string leadInAxesText = FormatLeadInAxes(leadPoint.LeadInObject, bevelCuttingType);
                         _ = leadBody.AppendLine(leadInMove + leadInAxesText);
                         _ = leadFooter.AppendLine("6");
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                         _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking ? leadHeader.AppendLine("9") : leadHeader.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
@@ -1153,7 +1153,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                             _ = leadFooter.AppendLine("8");
                         }
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     }
                     else
                     {
@@ -1206,7 +1206,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             _ = leadBody.AppendLine(piercingLine);
                         }
                         _ = leadFooter.AppendLine("6");
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                         _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking ? leadHeader.AppendLine("9") : leadHeader.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
@@ -1868,7 +1868,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                             _ = leadFooter.AppendLine("8");
                         }
-                        FlushLead(leadHeader, leadBody, leadFooter, program);
+                        GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     }
                 }
                 else
@@ -1903,7 +1903,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = leadBody.AppendLine(bevelPiercingLine);
                     }
                     _ = leadFooter.AppendLine("6");
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking ? leadHeader.AppendLine("9") : leadHeader.AppendLine("7");
                     if (configuration.BevelSetting.HeightControl)
                     {
@@ -2422,7 +2422,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         _ = leadFooter.AppendLine("8");
                     }
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                 }
             }
             List<string> preparedLines = PrepareAxisProgram(program);
@@ -2862,7 +2862,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = leadHeader.AppendLine("5");
                     _ = leadBody.AppendLine(FormatMove(remnantLead.LeadInPoint, ref originPoint, ref positionX, ref positionY));
                     _ = leadFooter.AppendLine("6");
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     _ = leadHeader.AppendLine("7");
                     UnitPoint[] polylinePoints = remnantTool.GetPolylinePoints(isAllPoints: true);
                     for (int j = 0; j < polylinePoints.Length; j++)
@@ -2877,7 +2877,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = leadBody.AppendLine(FormatMove(remnantLead.LeadOutPoint, ref originPoint, ref positionX, ref positionY));
                     }
                     _ = leadFooter.AppendLine("8");
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     continue;
                 }
                 _ = leadPoint.OriginalDrawObject;
@@ -2885,7 +2885,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = leadHeader.AppendLine("5");
                 _ = leadBody.AppendLine(FormatMove(leadPoint.LeadInPoint, ref originPoint, ref positionX, ref positionY));
                 _ = leadFooter.AppendLine("6");
-                FlushLead(leadHeader, leadBody, leadFooter, program);
+                GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                 _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking
                     ? leadHeader.AppendLine("9")
                     : leadHeader.AppendLine("7");
@@ -3055,7 +3055,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     _ = leadFooter.AppendLine("8");
                 }
-                FlushLead(leadHeader, leadBody, leadFooter, program);
+                GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
             }
             List<string>? lines = program.ToList();
             lines = RoundSmallMoves(lines);
@@ -3119,7 +3119,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = leadHeader.AppendLine("5");
                     _ = leadBody.AppendLine(FormatMove(remnantLead.LeadInPoint, ref originPoint, ref positionX, ref positionY));
                     _ = leadFooter.AppendLine("6");
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     _ = leadHeader.AppendLine("7");
                     UnitPoint[] polylinePoints = remnantTool.GetPolylinePoints(isAllPoints: true);
                     for (int j = 0; j < polylinePoints.Length; j++)
@@ -3134,7 +3134,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = leadBody.AppendLine(FormatMove(remnantLead.LeadOutPoint, ref originPoint, ref positionX, ref positionY));
                     }
                     _ = leadFooter.AppendLine("8");
-                    FlushLead(leadHeader, leadBody, leadFooter, program);
+                    GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     continue;
                 }
                 _ = leadPoint.OriginalDrawObject;
@@ -3142,7 +3142,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = leadHeader.AppendLine("5");
                 _ = leadBody.AppendLine(FormatMove(leadPoint.LeadInPoint, ref originPoint, ref positionX, ref positionY));
                 _ = leadFooter.AppendLine("6");
-                FlushLead(leadHeader, leadBody, leadFooter, program);
+                GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                 _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking
                     ? leadHeader.AppendLine("9")
                     : leadHeader.AppendLine("7");
@@ -3320,7 +3320,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     _ = leadFooter.AppendLine("8");
                 }
-                FlushLead(leadHeader, leadBody, leadFooter, program);
+                GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
             }
             IReadOnlyList<string> resolvedLines = ESSIImportExport.ResolvedESSIFileDAngleData(program);
             if (!resolvedLines.IsNullOrEmpty())
@@ -3371,28 +3371,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             _ = program.AppendLine(CultureInfo.CurrentCulture, $"Origin {Workspace.OriginPoint.X}|{Workspace.OriginPoint.Y}");
             _ = program.AppendLine("4");
-        }
-
-        private static void FlushLead(StringBuilder leadHeader, StringBuilder leadBody, StringBuilder leadFooter, StringBuilder program)
-        {
-            if (leadBody.IsNullOrEmpty())
-            {
-                _ = leadHeader.Clear();
-                _ = leadFooter.Clear();
-                return;
-            }
-            if (!leadHeader.IsNullOrEmpty())
-            {
-                _ = program.AppendLine(leadHeader.ToString().Trim());
-                _ = leadHeader.Clear();
-            }
-            _ = program.AppendLine(leadBody.ToString().Trim());
-            if (!leadFooter.IsNullOrEmpty())
-            {
-                _ = program.AppendLine(leadFooter.ToString().Trim());
-                _ = leadFooter.Clear();
-            }
-            _ = leadBody.Clear();
         }
 
         private static void SaveProgram(string path, StringBuilder program)

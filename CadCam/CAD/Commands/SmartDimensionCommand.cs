@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         firstPoint = ShapeHelper.GetStartPoint(drawObject);
                         secondPoint = ShapeHelper.GetEndPoint(drawObject);
-                        OrderBottomUp(ref firstPoint, ref secondPoint);
+                        CommonDimensionHelper.DecideLineStartPointEndPoint(ref firstPoint, ref secondPoint);
                         CommonEnums.DimensionType? onlyAxis = OnlyAxis(firstPoint, secondPoint);
                         isTypeAutomatic &= onlyAxis == null;
                         CommonEnums.DimensionType dimensionType = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
@@ -290,14 +290,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.JoinTool => true,
                 _ => false,
             };
-        }
-
-        private static void OrderBottomUp(ref UnitPoint mousePoint, ref UnitPoint unitPoint)
-        {
-            if (mousePoint.YWhole > unitPoint.YWhole)
-            {
-                (unitPoint, mousePoint) = (mousePoint, unitPoint);
-            }
         }
 
         protected override void ClearPicks()

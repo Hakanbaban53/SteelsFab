@@ -1137,20 +1137,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static Dictionary<int, IDrawObject> IndexSelectedEdges(CloseShapeTool closeShape, List<string> selectedIds)
-        {
-            Dictionary<int, IDrawObject> dictionary = [];
-            for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)
-            {
-                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[i];
-                if (selectedIds.Contains(drawObject.Id))
-                {
-                    dictionary.Add(i, drawObject);
-                }
-            }
-            return dictionary;
-        }
-
         private void MapSelectedEdges(Dictionary<CloseShapeTool, List<IDrawObject>> edgesByIndex)
         {
             _ = new Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>();
@@ -1160,30 +1146,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<string> ids = [.. item.Value.Select(drawObject => drawObject.Id)];
                 if (key.IsOuterShape)
                 {
-                    Dictionary<int, IDrawObject> selected = IndexSelectedEdges(key, ids);
+                    Dictionary<int, IDrawObject> selected = BevelCommand.IndexSelectedEdges(key, ids);
                     _ = CloseShapeBevelShapeIndexMapping.TryAdd(key, selected);
                 }
                 else
                 {
-                    Dictionary<IDrawObject, UnitPoint> selected = MapEdgeMidpoints(key, ids);
+                    Dictionary<IDrawObject, UnitPoint> selected = BevelCommand.FindInnerBevelEdgeMidpoints(key, ids);
                     _ = InnerCloseShapeBevelShapeIndexMapping.TryAdd(key, selected);
                 }
             }
-        }
-
-        private static Dictionary<IDrawObject, UnitPoint> MapEdgeMidpoints(CloseShapeTool closeShape, List<string> selectedIds)
-        {
-            Dictionary<IDrawObject, UnitPoint> dictionary = [];
-            for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)
-            {
-                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[i];
-                if (selectedIds.Contains(drawObject.Id))
-                {
-                    UnitPoint midPoint = ShapeHelper.GetMidPoint(drawObject);
-                    dictionary.Add(drawObject, midPoint);
-                }
-            }
-            return dictionary;
         }
 
         private static Dictionary<CloseShapeTool, List<string>>? MatchEdgesByIndex(List<CloseShapeTool> closeShapes, Dictionary<int, IDrawObject> edgesByIndex)

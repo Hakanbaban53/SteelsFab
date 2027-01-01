@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
         }
 
-        private static void RotateUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, double degree, UnitPoint offSet)
+        internal static void RotateUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, double degree, UnitPoint offSet)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo.UsedSheetPoints;
             usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(firstUnitPoint =>

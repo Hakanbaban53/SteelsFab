@@ -1,5 +1,4 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 
@@ -26,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             : this(degree, referencePoint)
         {
             ArgumentNullException.ThrowIfNull(dimensionToolV);
-            _Dimensions.Add(dimensionToolV, CaptureOwnerDetails(dimensionToolV));
+            _Dimensions.Add(dimensionToolV, UndoRedoMoveCompositeDimension.CaptureOwnerDetails(dimensionToolV));
         }
 
         public UndoRedoRotateCompositeDimension(double rotationAngle, UnitPoint referencePoint, IReadOnlyList<CompositeDimensionTool> compositeDimensions)
@@ -35,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             ArgumentNullException.ThrowIfNull(compositeDimensions);
             foreach (CompositeDimensionTool item in compositeDimensions)
             {
-                _Dimensions.Add(item, CaptureOwnerDetails(item));
+                _Dimensions.Add(item, UndoRedoMoveCompositeDimension.CaptureOwnerDetails(item));
             }
         }
 
@@ -81,23 +80,6 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     item.OwnerObject.RotateShape(degree, unitPoint);
                 }
             }
-        }
-
-        private static List<DimensionOwnerDetail> CaptureOwnerDetails(CompositeDimensionTool compositeDimensionTool)
-        {
-            List<DimensionOwnerDetail> list = [];
-            foreach (DimensionOwnerDetail dimensionOwnerDetail in compositeDimensionTool.DimensionParameter.DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value."))
-            {
-                if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
-                {
-                    list.Add(dimensionOwnerDetail.Clone(cloneOwner: true));
-                }
-                else
-                {
-                    list.Add(new DimensionOwnerDetail(null, []));
-                }
-            }
-            return list;
         }
     }
 }

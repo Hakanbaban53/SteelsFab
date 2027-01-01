@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint point = strategy.Point2;
             corner = strategy.CornerConnectingPoint1;
             double lineOffset = strategy.LineOffset;
-            double hitWidth = GetHitWidth(strategy.CamCanvas);
+            double hitWidth = ConnectPartCommandHelper.GetHitWidth(strategy.CamCanvas);
             int connectionIndex = strategy.ConnectionIndex;
             CamCanvas camCanvas = strategy.CamCanvas;
             LineTool? firstGuide = null;

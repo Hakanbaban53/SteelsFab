@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     Point point = points[num % points.Count];
                     Point thirdPoint = Midpoint(result.X, result.Y, point.X, point.Y);
-                    double directionAngle = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
+                    double directionAngle = LineHelper.LineAngleR(result.X, result.Y, point.X, point.Y, 0.0);
                     Point fourthPoint = OffsetPoint(thirdPoint.X, thirdPoint.Y, directionAngle + (Math.PI / 2.0), distance);
                     if (!IsInsidePolygon(points, fourthPoint))
                     {
@@ -47,31 +47,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static Point Midpoint(double startX, double startY, double pointX, double pointY)
         {
             return new Point((startX + pointX) / 2.0, (startY + pointY) / 2.0);
-        }
-
-        private static double DirectionAngle(double startX, double startY, double pointX, double pointY, double angleStep)
-        {
-            if (startX == pointX)
-            {
-                return !(startY > pointY) ? !(startY < pointY) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
-            }
-            double num = pointX - startX;
-            double deltaY = pointY - startY;
-            double angle = Math.Atan(deltaY / num);
-            if (num < 0.0)
-            {
-                angle += Math.PI;
-            }
-            if (num > 0.0 && deltaY < 0.0)
-            {
-                angle += Math.PI * 2.0;
-            }
-            if (angleStep != 0.0)
-            {
-                double stepCount = Math.Round(angle / angleStep);
-                angle = angleStep * stepCount;
-            }
-            return angle;
         }
 
         private static bool IsInsidePolygon(IReadOnlyList<Point> points, Point testPoint)

@@ -2352,26 +2352,26 @@ namespace SteelsFab.CadCam.CAM.Commands
             WriteProgramFile(fileName, stringBuilder);
         }
 
-        private static void AppendCutBlock(StringBuilder firstStringBuilder, StringBuilder secondStringBuilder, StringBuilder thirdStringBuilder, StringBuilder fourthStringBuilder)
+        internal static void AppendCutBlock(StringBuilder leadHeader, StringBuilder leadBody, StringBuilder leadFooter, StringBuilder program)
         {
-            if (secondStringBuilder.IsNullOrEmpty())
+            if (leadBody.IsNullOrEmpty())
             {
-                _ = firstStringBuilder.Clear();
-                _ = thirdStringBuilder.Clear();
+                _ = leadHeader.Clear();
+                _ = leadFooter.Clear();
                 return;
             }
-            if (!firstStringBuilder.IsNullOrEmpty())
+            if (!leadHeader.IsNullOrEmpty())
             {
-                _ = fourthStringBuilder.AppendLine(firstStringBuilder.ToString().Trim());
-                _ = firstStringBuilder.Clear();
+                _ = program.AppendLine(leadHeader.ToString().Trim());
+                _ = leadHeader.Clear();
             }
-            _ = fourthStringBuilder.AppendLine(secondStringBuilder.ToString().Trim());
-            if (!thirdStringBuilder.IsNullOrEmpty())
+            _ = program.AppendLine(leadBody.ToString().Trim());
+            if (!leadFooter.IsNullOrEmpty())
             {
-                _ = fourthStringBuilder.AppendLine(thirdStringBuilder.ToString().Trim());
-                _ = thirdStringBuilder.Clear();
+                _ = program.AppendLine(leadFooter.ToString().Trim());
+                _ = leadFooter.Clear();
             }
-            _ = secondStringBuilder.Clear();
+            _ = leadBody.Clear();
         }
 
         private static void WriteProgramFile(string fileName, StringBuilder stringBuilder)

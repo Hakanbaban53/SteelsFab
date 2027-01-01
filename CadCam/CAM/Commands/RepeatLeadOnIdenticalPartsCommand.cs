@@ -272,12 +272,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             else if (selectedLeadPoint.Type == BevelCuttingType.Side)
             {
                 selectedLeadPoint.LeadPoint.LeadInObject = leadObject;
-                SetPiercingHole(selectedLeadPoint.LeadPoint, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(selectedLeadPoint.LeadPoint, CurrentCanvas.ConfigurationSettings);
             }
             else
             {
                 (selectedLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).LeadInObject = leadObject;
-                SetPiercingHole(selectedLeadPoint.ChildLeadPoint, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(selectedLeadPoint.ChildLeadPoint, CurrentCanvas.ConfigurationSettings);
             }
             return true;
         }
@@ -348,14 +348,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             LeadHelper.SetManualCuttingOrderWithIdenticalParts(hitObject, camShape, point, camCanvas, ApplyOnSamePositionParts);
             camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-        }
-
-        private static void SetPiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
         }
     }
 }

@@ -3807,7 +3807,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return placed;
         }
@@ -3927,7 +3927,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return updated;
         }
@@ -4025,7 +4025,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (updated)
             {
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return updated;
         }
@@ -5663,7 +5663,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam));
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -5768,7 +5768,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (placed)
             {
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             return placed;
@@ -5927,7 +5927,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -6301,7 +6301,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.AddRange(list);
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, otherConfiguration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, otherConfiguration);
                             }
                             return isValid;
                         }
@@ -6452,7 +6452,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(otherDrawObjects);
                             leadPoint.DrawObjects.Clear();
                             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                            UpdatePiercingHole(leadPoint, otherConfiguration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, otherConfiguration);
                         }
                         return isBisectorValid;
                     }
@@ -6550,7 +6550,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.AddRange(fourthDrawObjects);
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, otherConfiguration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, otherConfiguration);
                                 if (i == 315)
                                 {
                                 }
@@ -6668,7 +6668,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, fifthShapeParam));
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, otherConfiguration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, otherConfiguration);
                             }
                             return flag;
                         }
@@ -6843,7 +6843,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     contourToReorder.CloseShapeParam.DrawingObjects.AddRange(otherDrawObjects);
                                     secondLeadPoint.DrawObjects.Clear();
                                     secondLeadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                    UpdatePiercingHole(secondLeadPoint, otherConfiguration);
+                                    LeadHelper.UpdatePiercingHole(secondLeadPoint, otherConfiguration);
                                 }
                                 return isValid;
                             }
@@ -7020,7 +7020,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.AddRange(thirdDrawObjects);
                                 secondLeadPoint.DrawObjects.Clear();
                                 secondLeadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(secondLeadPoint, otherConfiguration);
+                                LeadHelper.UpdatePiercingHole(secondLeadPoint, otherConfiguration);
                             }
                             return isBisectorValid;
                         }
@@ -7119,7 +7119,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     contourToReorder.CloseShapeParam.DrawingObjects.AddRange(fourthDrawObjects);
                                     secondLeadPoint.DrawObjects.Clear();
                                     secondLeadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                    UpdatePiercingHole(secondLeadPoint, otherConfiguration);
+                                    LeadHelper.UpdatePiercingHole(secondLeadPoint, otherConfiguration);
                                     if (i == 315)
                                     {
                                     }
@@ -7243,7 +7243,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, fifthShapeParam));
                 secondLeadPoint.DrawObjects.Clear();
                 secondLeadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                UpdatePiercingHole(secondLeadPoint, otherConfiguration);
+                LeadHelper.UpdatePiercingHole(secondLeadPoint, otherConfiguration);
             }
             if (startAngle == 315.0)
             {
@@ -7355,7 +7355,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, configuration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             }
                             return isValid;
                         }
@@ -7452,7 +7452,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, configuration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             }
                             return isBisectorValid;
                         }
@@ -7538,7 +7538,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.AddRange(otherDrawObjects);
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, configuration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                                 if (i == 315)
                                 {
                                 }
@@ -7642,7 +7642,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam));
                                 leadPoint.DrawObjects.Clear();
                                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                                UpdatePiercingHole(leadPoint, configuration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             }
                             return flag;
                         }
@@ -7758,7 +7758,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 }
                 return placed;
             }
@@ -7847,7 +7847,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         return false;
                     }
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 }
                 return flag;
             }
@@ -8199,7 +8199,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return placed;
         }
@@ -8952,7 +8952,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam));
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -9103,7 +9103,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -9573,7 +9573,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (placed)
             {
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return placed;
         }
@@ -10552,7 +10552,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 return flag;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -10660,7 +10660,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     contourToReorder.CloseShapeParam.DrawingObjects.Clear();
                     contourToReorder.CloseShapeParam.DrawingObjects.AddRange(contour.CloseShapeParam.DrawingObjects);
                 }
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             return placed;
@@ -10791,7 +10791,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -10909,7 +10909,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contour.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
                                 return isStraightValid;
                             }
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                         }
                         return isStraightValid;
                     }
@@ -11053,7 +11053,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contour.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
                                 return isBisectorValid;
                             }
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                         }
                         return isBisectorValid;
                     }
@@ -11158,7 +11158,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 contourToReorder.CloseShapeParam.DrawingObjects.AddRange(contour.CloseShapeParam.DrawingObjects);
                                 continue;
                             }
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             if (j == 315)
                             {
                             }
@@ -11287,7 +11287,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     contourToReorder.CloseShapeParam.DrawingObjects.AddRange(contour.CloseShapeParam.DrawingObjects);
                                     continue;
                                 }
-                                UpdatePiercingHole(leadPoint, configuration);
+                                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             }
                             return flag;
                         }
@@ -11469,7 +11469,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (placed)
             {
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             }
             return placed;
         }
@@ -12232,7 +12232,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 return flag;
             }
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -12499,7 +12499,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-            UpdatePiercingHole(leadPoint, configuration);
+            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
@@ -12569,15 +12569,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             value = resetValue;
             leadOutRadius = resetValue;
             secondValue = resetValue;
-        }
-
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
         }
 
         private static void SaveEdgeEndpoints(LineTool edgeLine, LineTool precedingLine)

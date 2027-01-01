@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, leadInAngleOpposite, isDegrees: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                     return true;
                 }
                 leadPoint.IsLeadOutAsArcSelected = false;
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadInLength = leadInChord;
                 leadPoint.LeadInRadius = leadInRadius;
                 leadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             leadPoint.IsLeadOutAsArcSelected = true;
@@ -223,7 +223,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, oppositeAngle, isDegrees: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadInPoint);
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                     return true;
                 }
                 leadPoint.IsLeadOutAsArcSelected = false;
@@ -267,7 +267,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadInLength = leadInChord;
                 leadPoint.LeadInRadius = leadInRadius;
                 leadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             leadPoint.IsLeadOutAsArcSelected = true;
@@ -325,7 +325,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                     return true;
                 }
                 leadPoint.IsLeadOutAsArcSelected = false;
@@ -360,7 +360,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadInLength = leadInChord;
                 leadPoint.LeadInRadius = radius;
                 leadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             leadPoint.IsLeadOutAsArcSelected = true;
@@ -407,7 +407,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
-                    UpdatePiercingHole(leadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                     return true;
                 }
                 leadPoint.IsLeadOutAsArcSelected = false;
@@ -441,7 +441,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LeadInLength = leadInChord;
                 leadPoint.LeadInRadius = leadInRadius;
                 leadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(leadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                 return true;
             }
             leadPoint.IsLeadOutAsArcSelected = true;
@@ -539,14 +539,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, otherLeadInLength, oppositeRadialAngle, isDegrees: true);
                             leadPoint.LeadInLength = otherLeadInLength;
                             leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             return true;
                         }
                         leadPoint.IsLeadInAsArcSelected = true;
                         CurveTool drawObject = curve;
                         double leadInChord = LeadConversionHelper.MeasureLeadChord(firstDrawObject);
                         double leadInRadius = 3.0 * num;
-                        leadInRadius = LimitArcRadiusForSmallHole(leadInRadius, drawObject);
+                        leadInRadius = LeadConversionHelper.LimitArcRadiusForSmallHole(leadInRadius, drawObject);
                         double leadInCircumference = 6.28 * leadInRadius;
                         if (leadInChord > leadInCircumference)
                         {
@@ -574,7 +574,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 isPlacementValid = false;
                                 continue;
                             }
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             return true;
                         }
                         leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
@@ -592,7 +592,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, shiftedAngle, isDegrees: true);
                             leadPoint.LeadInLength = leadInLength;
                             leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
-                            UpdatePiercingHole(leadPoint, configuration);
+                            LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                             return true;
                         }
                         leadPoint.IsLeadInAsArcSelected = true;
@@ -620,7 +620,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
                             leadPoint.LeadInArcCenterPoint = leadPoint.LiloPointOnShape;
                         }
-                        UpdatePiercingHole(leadPoint, configuration);
+                        LeadHelper.UpdatePiercingHole(leadPoint, configuration);
                         return true;
                     }
             }
@@ -656,7 +656,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveTool drawObject = curve;
                         double leadOutChord = LeadConversionHelper.MeasureLeadChord(firstDrawObject);
                         double otherLeadOutRadius = 3.0 * num;
-                        otherLeadOutRadius = LimitArcRadiusForSmallHole(otherLeadOutRadius, drawObject);
+                        otherLeadOutRadius = LeadConversionHelper.LimitArcRadiusForSmallHole(otherLeadOutRadius, drawObject);
                         double leadOutCircumference = 6.28 * otherLeadOutRadius;
                         if (leadOutChord > leadOutCircumference)
                         {
@@ -770,7 +770,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bevelLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(bevelLeadPoint.LiPointOnShape, leadInLength, oppositeAngle, isDegrees: true);
                     bevelLeadPoint.LeadInLength = leadInLength;
                     bevelLeadPoint.LeadInAngle = LineHelper.LineAngle(bevelLeadPoint.LeadInPoint, bevelLeadPoint.LiPointOnShape);
-                    UpdatePiercingHole(bevelLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                     return true;
                 }
                 bevelLeadPoint.IsLeadOutAsArcSelected = false;
@@ -802,7 +802,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bevelLeadPoint.LeadInLength = leadInChord;
                 bevelLeadPoint.LeadInRadius = leadInRadius;
                 bevelLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(bevelLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                 return true;
             }
             bevelLeadPoint.IsLeadOutAsArcSelected = true;
@@ -863,7 +863,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bevelLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(bevelLeadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                     bevelLeadPoint.LeadInLength = leadInLength;
                     bevelLeadPoint.LeadInAngle = LineHelper.LineAngle(bevelLeadPoint.LeadInPoint, bevelLeadPoint.LiPointOnShape);
-                    UpdatePiercingHole(bevelLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                     return true;
                 }
                 bevelLeadPoint.IsLeadOutAsArcSelected = false;
@@ -925,7 +925,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bevelLeadPoint.LeadInLength = leadChord;
                 bevelLeadPoint.LeadInRadius = leadInRadius;
                 bevelLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(bevelLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                 return true;
             }
             bevelLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1015,7 +1015,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bevelLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(bevelLeadPoint.LiPointOnShape, leadInLength, num, isDegrees: true);
                     bevelLeadPoint.LeadInLength = leadInLength;
                     bevelLeadPoint.LeadInAngle = LineHelper.LineAngle(bevelLeadPoint.LeadInPoint, bevelLeadPoint.LiloPointOnShape);
-                    UpdatePiercingHole(bevelLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                     return true;
                 }
                 bevelLeadPoint.IsLeadOutAsArcSelected = false;
@@ -1044,7 +1044,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bevelLeadPoint.LeadInLength = leadInChord;
                 bevelLeadPoint.LeadInRadius = leadInRadius;
                 bevelLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(bevelLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                 return true;
             }
             bevelLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1107,7 +1107,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bevelLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(bevelLeadPoint.LiPointOnShape, leadInLength, oppositeAngle, isDegrees: true);
                     bevelLeadPoint.LeadInLength = leadInLength;
                     bevelLeadPoint.LeadInAngle = LineHelper.LineAngle(bevelLeadPoint.LeadInPoint, bevelLeadPoint.LiPointOnShape);
-                    UpdatePiercingHole(bevelLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                     return true;
                 }
                 bevelLeadPoint.IsLeadOutAsArcSelected = false;
@@ -1169,7 +1169,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bevelLeadPoint.LeadInLength = leadInChord;
                 bevelLeadPoint.LeadInRadius = leadInRadius;
                 bevelLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(bevelLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(bevelLeadPoint, configuration);
                 return true;
             }
             bevelLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1249,7 +1249,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(lastCutEdgeLeadPoint.LiPointOnShape, leadInLength, oppositeAngle, isDegrees: true);
                     lastCutEdgeLeadPoint.LeadInLength = leadInLength;
                     lastCutEdgeLeadPoint.LeadInAngle = LineHelper.LineAngle(lastCutEdgeLeadPoint.LeadInPoint, lastCutEdgeLeadPoint.LiPointOnShape);
-                    UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
                 }
                 lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = false;
@@ -1281,7 +1281,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lastCutEdgeLeadPoint.LeadInLength = leadInChord;
                 lastCutEdgeLeadPoint.LeadInRadius = leadInRadius;
                 lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                 return true;
             }
             lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1343,7 +1343,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     lastCutEdgeLeadPoint.LeadInLength = leadInChord;
                     lastCutEdgeLeadPoint.LeadInRadius = leadInRadius;
                     lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
-                    UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
                 }
                 lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1388,7 +1388,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(lastCutEdgeLeadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                 lastCutEdgeLeadPoint.LeadInLength = leadInLength;
                 lastCutEdgeLeadPoint.LeadInAngle = LineHelper.LineAngle(lastCutEdgeLeadPoint.LeadInPoint, lastCutEdgeLeadPoint.LiloPointOnShape);
-                UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                 return true;
             }
             lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = false;
@@ -1433,7 +1433,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(lastCutEdgeLeadPoint.LiPointOnShape, leadInLength, leadInDirection, isDegrees: true);
                     lastCutEdgeLeadPoint.LeadInLength = leadInLength;
                     lastCutEdgeLeadPoint.LeadInAngle = LineHelper.LineAngle(lastCutEdgeLeadPoint.LeadInPoint, lastCutEdgeLeadPoint.LiPointOnShape);
-                    UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
                 }
                 lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = false;
@@ -1486,7 +1486,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lastCutEdgeLeadPoint.LeadInLength = leadChord;
                 lastCutEdgeLeadPoint.LeadInRadius = leadInRadius;
                 lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
-                UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                 return true;
             }
             lastCutEdgeLeadPoint.IsLeadOutAsArcSelected = true;
@@ -1564,7 +1564,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     lastCutEdgeLeadPoint.LeadInLength = leadInLength;
                     lastCutEdgeLeadPoint.LeadInRadius = offsetBy;
                     lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
-                    UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
                 }
                 return false;
@@ -1584,7 +1584,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lastCutEdgeLeadPoint.LeadInLength = leadInChord;
                 lastCutEdgeLeadPoint.LeadInRadius = chordRadius;
                 lastCutEdgeLeadPoint.LeadInAngle = leadInNormalAngle;
-                UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                 return true;
             }
             return false;
@@ -1629,7 +1629,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     lastCutEdgeLeadPoint.LeadInLength = arcLeadInLength;
                     lastCutEdgeLeadPoint.LeadInRadius = leadInRadius;
                     lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
-                    UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                    LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
                 }
                 return false;
@@ -1644,33 +1644,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(lastCutEdgeLeadPoint.LiPointOnShape, leadInLength, normalAngle, isDegrees: true);
                 lastCutEdgeLeadPoint.LeadInLength = leadInLength;
                 lastCutEdgeLeadPoint.LeadInAngle = LineHelper.LineAngle(lastCutEdgeLeadPoint.LeadInPoint, lastCutEdgeLeadPoint.LiloPointOnShape);
-                UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
+                LeadHelper.UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                 return true;
             }
             return false;
-        }
-
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
-        }
-
-        private static double LimitArcRadiusForSmallHole(double leadInRadius, IDrawObject? drawObject)
-        {
-            if (drawObject == null)
-            {
-                return leadInRadius;
-            }
-            double num = LeadFormulas.GetRadius(drawObject);
-            double diameter = num * 2.0;
-            if (diameter.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
-            {
-                leadInRadius = diameter / 4.0;
-            }
-            return leadInRadius;
         }
     }
 }

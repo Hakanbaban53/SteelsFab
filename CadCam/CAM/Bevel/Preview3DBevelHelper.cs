@@ -1987,7 +1987,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 {
                                     break;
                                 }
-                                KeepRange(edges, index, otherIndex);
+                                ShapeHelper.KeepShapesBetween(edges, index, otherIndex);
                             }
                             trimmed = true;
                             break;
@@ -2027,19 +2027,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     curve.CurveParam.EndPoint = point;
                 }
-            }
-        }
-
-        private static void KeepRange(List<IDrawObject> drawObjects, int index, int otherIndex)
-        {
-            int count = drawObjects.Count;
-            for (int i = otherIndex + 1; i < count; i++)
-            {
-                drawObjects.RemoveAt(otherIndex + 1);
-            }
-            for (int j = 0; j < index; j++)
-            {
-                drawObjects.RemoveAt(0);
             }
         }
 

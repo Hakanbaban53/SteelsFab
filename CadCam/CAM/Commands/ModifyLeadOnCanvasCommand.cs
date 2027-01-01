@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 edited.LeadInObject = geometry;
-                UpdatePiercingHole(edited, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(edited, CurrentCanvas.ConfigurationSettings);
             }
             AdjustBevelAngles(edited.Type, geometry, angleDelta, !leadOut);
             edited.IsModified = true;
@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (leadIn)
             {
-                UpdatePiercingHole(target, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(target, CurrentCanvas.ConfigurationSettings);
             }
             target.IsModified = true;
             return true;
@@ -1582,7 +1582,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 edited.LeadInObject = geometry;
                 edited.LeadInLength = length;
-                UpdatePiercingHole(edited, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(edited, CurrentCanvas.ConfigurationSettings);
             }
             edited.IsModified = true;
             return true;
@@ -1810,7 +1810,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 leadPoint.LeadInObject = drawObject;
                 leadPoint.LeadInLength = length;
-                UpdatePiercingHole(leadPoint, CurrentCanvas.ConfigurationSettings);
+                LeadHelper.UpdatePiercingHole(leadPoint, CurrentCanvas.ConfigurationSettings);
             }
             return true;
         }
@@ -1876,15 +1876,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             return candidate.FamilyId == contour.FamilyId;
-        }
-
-        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration configuration)
-        {
-            if (LeadHelper.HasLeadInPoint(leadPoint))
-            {
-                configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
-            }
         }
 
     }
