@@ -136,7 +136,7 @@ namespace SteelsFab.Tests
                 Assert.Equal(default, Room());
                 Assert.False(ribbon.DocumentTitle.IsVisible);
                 ribbon.SetTitleBar(true);
-                Assert.Equal(System.OperatingSystem.IsMacOS() ? new Thickness(78, 0, 0, 0) : new Thickness(0, 0, 135, 0), Room());
+                Assert.Equal(OperatingSystem.IsMacOS() ? new Thickness(78, 0, 0, 0) : new Thickness(0, 0, 135, 0), Room());
                 Assert.True(ribbon.DocumentTitle.IsVisible);
                 ribbon.SetTitleBar(false);
                 Assert.Equal(default, Room());
@@ -312,8 +312,10 @@ namespace SteelsFab.Tests
                 }
                 Assert.Equal(sheets, (int)count.GetValue(workspace)!);
 
-                string stock = ApplicationExtensions.SheetStockHoldingDirectory();
-                string[] before = Directory.Exists(stock) ? Directory.GetFiles(stock) : [];
+                // The default stock folder is the desktop of whoever runs the tests.
+                Configuration settings = Configuration.GetConfiguration();
+                string previousStock = settings.SheetStockHoldingDirectoryPath;
+                string stock = settings.SheetStockHoldingDirectoryPath = Directory.CreateTempSubdirectory("steelsfab-stock-").FullName;
                 DirectoryInfo chosen = Directory.CreateTempSubdirectory("steelsfab-chosen-");
                 StoragePicker storage = StoragePicker.Create(choice, chosen.FullName);
                 FieldInfo provider = typeof(TopLevel).GetField("_storageProvider", Hidden)!;
@@ -340,7 +342,7 @@ namespace SteelsFab.Tests
                     Assert.True(save.IsCompleted);
                     await save.ConfigureAwait(true);
 
-                    string[] kept = [.. Directory.GetFiles(stock).Except(before)];
+                    string[] kept = Directory.GetFiles(stock);
                     string[] written = Directory.GetFiles(chosen.FullName);
                     bool cancelled = choice == "cancel";
                     Assert.Equal(!cancelled, told);
@@ -359,10 +361,8 @@ namespace SteelsFab.Tests
                 finally
                 {
                     DialogHelper.PresentInline = present;
-                    foreach (string path in Directory.GetFiles(stock).Except(before))
-                    {
-                        File.Delete(path);
-                    }
+                    settings.SheetStockHoldingDirectoryPath = previousStock;
+                    Directory.Delete(stock, recursive: true);
                     chosen.Delete(recursive: true);
 
                     // Later tests share the application mode and the remembered tab.

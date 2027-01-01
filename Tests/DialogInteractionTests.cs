@@ -82,6 +82,7 @@ namespace SteelsFab.Tests
         }
     }
 
+    [StartInCad]
     [CollectionDefinition(nameof(DialogInteractionTests), DisableParallelization = true)]
     public sealed class DialogInteractionTestGroup;
 
