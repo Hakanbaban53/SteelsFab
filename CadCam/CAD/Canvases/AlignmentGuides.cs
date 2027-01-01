@@ -101,11 +101,11 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 {
                     continue;
                 }
-                Consider(second.Right + gap, [first, second]);
-                Consider(first.X - gap - moving.Width, [first, second]);
+                Consider(second.Right + gap, first, second);
+                Consider(first.X - gap - moving.Width, first, second);
                 if (gap > moving.Width)
                 {
-                    Consider(first.Right + ((gap - moving.Width) / 2), [first, second]);
+                    Consider(first.Right + ((gap - moving.Width) / 2), first, second);
                 }
             }
 
@@ -118,12 +118,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
             RectangleF[] ordered = [.. boxes.Append(placed).OrderBy(box => box.X)];
             return (left - moving.X, [.. DistanceX(ordered[0], ordered[1]), .. DistanceX(ordered[1], ordered[2])]);
 
-            void Consider(double x, RectangleF[] neighbours)
+            void Consider(double x, RectangleF first, RectangleF second)
             {
                 if (Math.Abs(x - moving.X) <= tolerance && (best == null || Math.Abs(x - moving.X) < Math.Abs(best.Value - moving.X)))
                 {
                     best = x;
-                    boxes = neighbours;
+                    boxes = [first, second];
                 }
             }
         }

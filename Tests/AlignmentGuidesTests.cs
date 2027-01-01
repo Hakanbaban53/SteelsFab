@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -52,6 +53,40 @@ namespace SteelsFab.Tests
 
             Assert.Equal(-0, result.OffsetX ?? 0, 6);
             Assert.Equal([36.0, 36.0], result.Lines.Where(line => line.Distance.HasValue).Select(line => line.Distance!.Value));
+        }
+
+        [Theory]
+        [InlineData(62.5, -2.5, 20)]
+        [InlineData(64, 1, 25)]
+        public void SpacingKeepsTheFirstTieButUsesACloserLaterPair(double x, double offset, double gap)
+        {
+            GuideResult result = AlignmentGuides.Align(new RectangleF(x, 22.5, 10, 44),
+                [new RectangleF(0, 0, 10, 100), new RectangleF(30, 0, 10, 100),
+                    new RectangleF(100, 0, 10, 100), new RectangleF(140, 0, 10, 100)], 5);
+
+            Assert.Equal(offset, result.OffsetX!.Value, 6);
+            Assert.Null(result.OffsetY);
+            Assert.Equal([gap, gap], result.Lines.Select(line => line.Distance!.Value));
+        }
+
+        [Fact]
+        public void UnmatchedSpacingDoesNotAllocateNeighboursForEveryCandidate()
+        {
+            RectangleF[] others = [.. Enumerable.Range(0, 1_000).Select(i => new RectangleF(i * 30, 0, 10, 10))];
+            RectangleF moving = new(1_000_003, 2.25, 4, 4.4);
+            // Warm up the same path before measuring managed allocations, not wall-clock time.
+            for (int i = 0; i < 5; i++)
+            {
+                _ = AlignmentGuides.Align(moving, others, .1);
+            }
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            GuideResult result = AlignmentGuides.Align(moving, others, .1);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+            Assert.Null(result.OffsetX);
+            Assert.Null(result.OffsetY);
+            Assert.Empty(result.Lines);
+            Assert.True(allocated < 450_000, $"Alignment allocated {allocated:N0} bytes for 1,000 boxes.");
         }
 
         [Fact]
