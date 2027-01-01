@@ -93,7 +93,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             Workspace.MCommandHelper.HandleCancelMove();
             Configuration configuration = Configuration.GetConfiguration();
-            _ = configuration.PdfExportSettings.FileNamePrefix;
             string? exportDirectory = ExportDirectory;
             string? exportFileNameOnly = ExportFileNameOnly;
             StockHelper.UpdateSheetStock(Workspace, currentSheetOnly: false);
@@ -121,7 +120,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             Workspace.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
-            _ = ExportDirectory;
             string? exportFileNameOnly = ExportFileNameOnly;
             ReportSaved([.. SaveEverySheet(exportFileNameOnly).Where(file => !string.IsNullOrEmpty(file))]);
         }
@@ -143,7 +141,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             Configuration configuration = Configuration.GetConfiguration();
             Workspace.SaveShapesToMultiSheetDirectory();
             configuration.RoundESSI = false;
-            _ = configuration.PdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.ESSI);
             _ = fileNameSuggestion.ToUpper(CultureInfo.CurrentCulture).Equals((suggestedName ?? throw new UnreachableException("ExportFileNameOnly has no value.")).Trim().ToUpper(CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string[] savedFiles = new string[Workspace.MultiSheetFileNames.Count];
@@ -725,7 +722,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                         continue;
                     }
-                    _ = leadPoint.OriginalDrawObject;
                     if (!LeadPoint.HasSideAndBevelTransition(leadPoint.DrawObjects))
                     {
                         IBevel? sideBevel = leadPoint.DrawObjects[0].ShapeParam.Bevel;
@@ -2880,7 +2876,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     continue;
                 }
-                _ = leadPoint.OriginalDrawObject;
                 originPoint = new UnitPoint(positionX, positionY);
                 _ = leadHeader.AppendLine("5");
                 _ = leadBody.AppendLine(FormatMove(leadPoint.LeadInPoint, ref originPoint, ref positionX, ref positionY));
@@ -3137,7 +3132,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     GenerateESSICommand.AppendCutBlock(leadHeader, leadBody, leadFooter, program);
                     continue;
                 }
-                _ = leadPoint.OriginalDrawObject;
                 originPoint = new UnitPoint(positionX, positionY);
                 _ = leadHeader.AppendLine("5");
                 _ = leadBody.AppendLine(FormatMove(leadPoint.LeadInPoint, ref originPoint, ref positionX, ref positionY));

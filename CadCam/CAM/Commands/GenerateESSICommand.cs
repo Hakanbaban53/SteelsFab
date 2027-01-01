@@ -697,7 +697,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 if (otherLeadPoint.LeadInObject is { } stationaryLeadIn && stationaryLeadIn.ShapeParam.Bevel is { } stationaryBevel)
                                 {
                                     double cAxisStartAngle = stationaryBevel.CAxisStartAngle;
-                                    _ = stationaryBevel.CAxisEndAngle;
                                     line = FormatStationaryBevel(stationaryLeadIn, cAxisStartAngle, bevelCuttingType);
                                     if (string.IsNullOrEmpty(line))
                                     {
@@ -2145,7 +2144,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     AppendCutBlock(firstStringBuilder, secondStringBuilder, thirdStringBuilder, stringBuilder);
                     continue;
                 }
-                _ = leadPoint.OriginalDrawObject;
                 unitPoint = new UnitPoint(penX, penY);
                 _ = firstStringBuilder.AppendLine("5");
                 _ = secondStringBuilder.AppendLine(ExportEssiCommand.FormatMove(leadPoint.LeadInPoint, ref unitPoint, ref penX, ref penY));

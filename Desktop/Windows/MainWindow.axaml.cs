@@ -2471,7 +2471,6 @@ namespace SteelsFab.Desktop.Windows
             for (int i = 0; i < selectedShapes.Count; i++)
             {
                 AddPartDataGrid addPartDataGrid = selectedShapes[i];
-                _ = addPartDataGrid.ShapeName;
                 string filePath = addPartDataGrid.FilePath;
                 if (!File.Exists(filePath))
                 {
@@ -2678,7 +2677,6 @@ namespace SteelsFab.Desktop.Windows
                                 camCanvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.PipeCam);
                                 ApplyConfigurationToCanvas();
                             }
-                            _ = camCanvas.IsAddPart;
                             if (!camCanvas.IsAddPart)
                             {
                                 FileManager.DeleteFiles(ApplicationPaths.MultiSheetDirectory);

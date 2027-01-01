@@ -334,7 +334,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(cuttingObjects)
                 ?? throw new InvalidOperationException("Cutting objects must not be empty.");
-            _ = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             leadPoint.IsOuterLead = !isInner;
             List<IDrawObject> list = [.. drawingObjects];

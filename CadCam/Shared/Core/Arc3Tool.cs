@@ -216,9 +216,7 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int j = 1; j < lastIndex; j++)
             {
                 _ = list[j].XWhole;
-                _ = Arc3Param.CenterPoint.XWhole;
                 _ = list[j].YWhole;
-                _ = Arc3Param.CenterPoint.YWhole;
                 unitPoints.Add(new UnitPoint(list[j].XWhole, list[j].YWhole));
             }
             unitPoints.Insert(0, list.First());
@@ -281,9 +279,7 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int j = 1; j < lastIndex; j++)
             {
                 _ = list[j].XWhole;
-                _ = Arc3Param.CenterPoint.XWhole;
                 _ = list[j].YWhole;
-                _ = Arc3Param.CenterPoint.YWhole;
                 unitPoints.Add(new UnitPoint(list[j].XWhole, list[j].YWhole));
             }
             unitPoints.Insert(0, list.First());

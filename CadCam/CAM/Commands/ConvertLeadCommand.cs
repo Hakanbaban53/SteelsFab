@@ -179,7 +179,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 bool useManual = camCanvas.ConfigurationSettings.UseManualLeadInLeadOutSettings;
-                _ = selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject;
                 if (useManual)
                 {
                     ConvertWithManualSettings(camCanvas, selectedLeadPoint);
@@ -233,7 +232,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
 
-            _ = camCanvas.ConfigurationSettings.DefaultLeadSettings;
             CloseShapeTool closeShapeTool = selectedLeadPoint.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
             LeadPoint leadPoint = selectedLeadPoint.LeadPoint;
             if (leadPoint is MicroJointCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint)

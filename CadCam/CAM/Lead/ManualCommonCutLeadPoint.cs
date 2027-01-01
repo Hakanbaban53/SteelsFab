@@ -29,7 +29,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             IDrawObject targetShape = leadPointInput.RequireTargetShape();
             CAMShapeTool targetCamShape = leadPointInput.RequireTargetCamShape();
-            _ = leadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = leadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer();

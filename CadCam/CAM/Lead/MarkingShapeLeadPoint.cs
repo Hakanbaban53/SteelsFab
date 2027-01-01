@@ -251,8 +251,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static void PlaceMarkingLeadOnCurve(IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration)
         {
             CurveTool? curveTool = drawObject as CurveTool;
-            _ = leadPoint.LeadInLength;
-            _ = leadPoint.LeadInRadius;
             double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             double lineAngle = LineHelper.LineAngle((curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             if (configuration.UseManualLeadInLeadOutSettings)
@@ -393,7 +391,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.LeadInRadius = leadInRadius;
             int baseIndex = 0;
             double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
-            _ = configuration.UseManualLeadInLeadOutSettings;
             leadPoint.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * cuttingOffset;
             num = leadInRadius * 2.0 * 3.14 / 5.0;

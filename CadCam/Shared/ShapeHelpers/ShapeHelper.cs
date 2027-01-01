@@ -80,7 +80,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         UnitPoint[] points = drawobject.ShapeParam.Points;
                         int num = points.Length;
-                        _ = array.Length;
                         if (points.Except(array).Count() < num)
                         {
                             cadCanvas.DataModel.AddObjectToSelectedList(drawobject);
@@ -128,7 +127,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 catch (CustomException ex)
                 {
-                    _ = ex.Shapes;
                     _ = Common.ShowMessage(ex.Message, CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return false;
                 }
@@ -3192,10 +3190,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static void BevelOffsetCloseShape(BevelCuttingType bevelCuttingType, ref CloseShapeTool? closeShape, OffsetShape offsetShape, bool isUniform, bool resolveLoops)
         {
             ArgumentNullException.ThrowIfNull(offsetShape);
-            _ = offsetShape.OffsetBy;
             bool offsetInside = offsetShape.OffsetInside;
             ArgumentNullException.ThrowIfNull(closeShape);
-            _ = closeShape.IsOuterShape;
             if (closeShape.CloseShapeParam.DrawingObjects.Count == 1 && closeShape.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShape.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.Rectangle)
             {
                 IBevel? bevel = closeShape.CloseShapeParam.DrawingObjects[0].ShapeParam.Bevel;
@@ -4272,13 +4268,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     firstLine.LineParam.EndPoint = otherUnitPoint;
                     secondLine.LineParam.StartPoint = otherUnitPoint;
-                    _ = firstLine.BevelOperationMode;
                     if (firstLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         firstLine.LineParam.Bevel = null;
                         firstLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     }
-                    _ = secondLine.BevelOperationMode;
                     if (secondLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         secondLine.LineParam.Bevel = null;

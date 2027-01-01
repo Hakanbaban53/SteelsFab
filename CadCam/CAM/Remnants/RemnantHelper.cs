@@ -265,7 +265,6 @@ namespace SteelsFab.CadCam.CAM.Remnants
                 if (rectangleFs.Count == 0 && !otherRectangleF.IsZero)
                 {
                     RectangleF topRightmost = otherRectangleF;
-                    _ = topRightmost.Left;
                     double num = sheet.Height - topRightmost.Bottom;
                     double rightGap = sheet.Width - topRightmost.Right;
                     UnitPoint thirdUnitPoint = new(sheet.X, topRightmost.Bottom);

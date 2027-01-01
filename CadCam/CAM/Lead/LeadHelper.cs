@@ -3219,7 +3219,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             foreach (CAMShapeTool item in camShapes)
             {
                 CloseShapeTool contour = item.CAMShapeParam.RequireClosedShapeOuterLayer();
-                _ = contour.CloseShapeParam.DrawingObjects.Count;
                 CloseShapeTool closeShape = contour.CloneWithSameId();
                 StartContoursAtLeadPoint(leadPoints, ref contour, ref closeShape);
                 foreach (CloseShapeTool markingShape in item.CAMShapeParam.MarkingShapes)
@@ -3628,7 +3627,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 drawObject.ShapeParam.Bevel.CAxisStartAngle = pipeCAxis;
                 drawObject.ShapeParam.Bevel.CAxisEndAngle = pipeCAxis;
-                _ = drawObject.ShapeParam.Bevel.IsTemp;
             }
         }
 
@@ -5599,7 +5597,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 num = 3.0;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            _ = configuration.BevelSetting.BevelCuttingSequence;
             ToolPath toolPath = camCanvas.ToolPath;
             LeadPointValidityInput leadPointValidityInput = new(checkIntersection: true);
             int toolPathCount = toolPath.Count;

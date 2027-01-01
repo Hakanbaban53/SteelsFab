@@ -1804,7 +1804,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
             }
             catch (CustomException ex)
             {
-                _ = ex.Shapes;
                 _ = Common.ShowMessage(ex.Message, GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))

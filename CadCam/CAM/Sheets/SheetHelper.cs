@@ -417,7 +417,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
         public static void SaveEmptyObjectsToFile(string fileName, CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(camCanvas);
-            _ = camCanvas.ConfigurationSettings;
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
             camCanvas.CreateRemnantMarkingTexts();
             SheetInfo sheetInfo = new()

@@ -1933,8 +1933,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return true;
             }
-            _ = firstDrawObject.BevelOperationMode;
-            _ = secondDrawObject.BevelOperationMode;
             UnitPoint firstUnitPoint = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
             switch (meetingPoint)

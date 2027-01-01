@@ -67,7 +67,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             Configuration configuration = Configuration.GetConfiguration();
             PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
-            _ = pdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.PDF);
             _ = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(ExportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             ExecutingCanvas.NewDrawingObject = null;

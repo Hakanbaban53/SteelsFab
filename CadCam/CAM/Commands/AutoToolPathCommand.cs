@@ -48,7 +48,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         public void GenerateToolPathForSelectedSheet(CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(camCanvas);
-            _ = camCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
@@ -72,7 +71,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         public void GenerateToolPathForAllSheet(CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(camCanvas);
-            _ = camCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, forceShow: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);

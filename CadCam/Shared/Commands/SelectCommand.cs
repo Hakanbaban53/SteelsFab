@@ -349,7 +349,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void FinishSelectionRectangle()
         {
-            _ = HitList;
             if (CurrentCanvas.SelectionRectangle != null)
             {
                 _ = CurrentCanvas.SelectionRectangle.ScreenRect();
@@ -536,7 +535,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         return null;
                     }
-                    _ = CurrentCanvas.SelectionRectangle.Type;
                     rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
                     otherDrawObjects = HitList;
                 }
@@ -582,7 +580,6 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (CurrentCanvas.SelectionRectangle != null)
             {
                 rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
-                _ = CurrentCanvas.SelectionRectangle.Type;
                 CurrentCanvas.SelectionRectangle = null;
                 drawObjects = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
             }

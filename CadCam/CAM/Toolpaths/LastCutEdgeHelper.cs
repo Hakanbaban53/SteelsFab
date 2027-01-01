@@ -658,10 +658,6 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 return false;
             }
-            if (bevelCuttingType == BevelCuttingType.Side)
-            {
-                _ = drawObject.OperationMode.Mode;
-            }
             drawObject.ShapeParam.IsLastCut = true;
             if (leadPoint != null)
             {

@@ -420,7 +420,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(drawObject);
             leadPoint.IsLeadInAsArcSelected = false;
-            _ = leadPoint.LeadInRadius;
             double leadInLength = leadPoint.LeadInLength;
             double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (isInnerCloseShape)
@@ -453,7 +452,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(drawObject);
             leadPoint.IsLeadInAsArcSelected = false;
-            _ = leadPoint.LeadInRadius;
             double num = leadPoint.LeadInLength;
             double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (leadPoint.IsModified && leadPoint.LeadInObject is LineTool)
@@ -499,8 +497,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         private void PlaceLeadInOnCurve(CurveTool curve, LeadPoint leadPoint, Configuration configuration)
         {
             leadPoint.IsLeadInAsArcSelected = false;
-            _ = leadPoint.LeadInRadius;
-            _ = leadPoint.LeadInLength;
             double num = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             double leadInLength;
@@ -573,7 +569,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         private void RestoreLeadInOnCurve(CurveTool curve, LeadPoint leadPoint, Configuration configuration)
         {
             leadPoint.IsLeadInAsArcSelected = false;
-            _ = leadPoint.LeadInRadius;
             double num = leadPoint.LeadInLength;
             double lineAngle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             double offset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);

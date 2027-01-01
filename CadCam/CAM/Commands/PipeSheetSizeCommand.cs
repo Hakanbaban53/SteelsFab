@@ -39,7 +39,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             double bottom = 0.0;
             Configuration configuration = Configuration.GetConfiguration();
             double num = configuration.SheetWidth;
-            _ = configuration.SheetHeight;
             if (wPFCamCanvas.GetCamShapes().Any())
             {
                 foreach (CAMShapeTool camShape in wPFCamCanvas.GetCamShapes())

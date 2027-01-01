@@ -976,7 +976,6 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             List<List<IDrawObject>> list = [];
             shapes = ShapeHelper.ConvertShapesToLinesAndCurvesCAD(shapes);
-            _ = shapes.Count;
             while (shapes.Count > 0)
             {
                 List<IDrawObject> drawObjects = [];

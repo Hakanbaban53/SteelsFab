@@ -2529,7 +2529,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
         {
             double num = ScanStep(camShape.CAMShapeParam.RequireClosedShapeOuterLayer());
             double verticalScanDistance = 1.0 * CommonConstants.MMScan;
-            _ = firstRectangleF.Right;
             _ = firstRectangleF.Bottom - (halfShapeSpacing * 2.0);
             double height = RectangleHelper.GetBoundingRectangle(camShapes.ToList()).Height;
             if (placedCount == -1)
@@ -2580,7 +2579,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             List<CAMShapeTool>? otherCamShapes = null;
             string text = string.Empty;
             bool flag = false;
-            _ = camCanvas.ConfigurationSettings.DistanceBetweenShapes;
             for (int i = 0; i < currentStrips.Count; i++)
             {
                 List<NestingCell> nestingCells = currentStrips[i].Cells;

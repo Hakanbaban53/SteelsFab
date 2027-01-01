@@ -108,7 +108,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             ArrangeContour(contour);
-            _ = class2.SegmentIndex;
             CAMShapeTool camShape = class2.CamShape;
             MousePoint = class2.Point;
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(contour);
@@ -337,9 +336,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
                             _ = selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID;
-                            _ = closedShapeOuterLayer.Id;
                             CloseShapeTool closeShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, includeBevels: true);
-                            _ = closeShape.CloseShapeParam.DrawingObjects;
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
                             IDrawObject? otherDrawObject = list.FirstOrDefault(secondDrawObject => secondDrawObject.FamilyId == previousNonLoopShape.FamilyId);
                             IDrawObject? drawObject = list.FirstOrDefault(secondDrawObject => secondDrawObject.FamilyId == nextNonLoopShape.FamilyId);

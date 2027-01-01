@@ -2352,7 +2352,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             foreach (LeadPoint otherLeadPoint in childLeadPoints)
                             {
-                                _ = otherLeadPoint;
                                 CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects.CloneWithSameId());
                                 if (closeShapeTool != null)
                                 {

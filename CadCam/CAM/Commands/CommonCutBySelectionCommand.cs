@@ -198,14 +198,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonEnums.EOperationMode mode = secondLine.OperationMode.Mode;
             CommonEnums.EOperationMode otherMode = firstLine.OperationMode.Mode;
             UnitPoint otherUnitPoint = unitPoint;
-            _ = secondLine.LineParam.StartPoint;
-            _ = secondLine.LineParam.EndPoint;
-            _ = firstLine.LineParam.StartPoint;
-            _ = firstLine.LineParam.EndPoint;
             _ = commonCanvas.MCoOrdinateSystem.GetHitWidth();
             _ = secondCamShape.Clone();
-            _ = firstLine.LineParam.Length;
-            _ = secondLine.LineParam.Length;
             UnitPoint offSet = ComputeAlignmentOffset(firstCamShape, firstLine, secondCamShape, secondLine, flipFirst);
             secondCamShape.Move(offSet);
             otherUnitPoint += offSet;

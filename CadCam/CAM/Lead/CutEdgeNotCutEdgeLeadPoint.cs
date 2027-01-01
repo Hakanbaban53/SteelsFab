@@ -1003,7 +1003,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadInDirection = (angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (angleBetweenLines / 2.0));
             }
             UnitPoint startPoint = curve.CurveParam.StartPoint;
-            _ = LeadHelper.MaterialThickness;
             leadPoint.LiPointOnShape = startPoint;
             leadInRadius = 3.0 * num;
             otherLeadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;

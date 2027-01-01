@@ -64,7 +64,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
-            _ = ExportDirectory;
             string? stem = ExportFileNameOnly;
             SheetHelper.ExecuteOnSheets(camCanvas,
                 (canvas, sheet, index, isMultiple) => ExportSheet(canvas, sheet, stem, index, isMultiple),

@@ -167,10 +167,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             for (int i = 0; i < list.Count; i++)
             {
                 LineTool lineTool = list[i];
-                if (list.Count > 1 && i != 0)
-                {
-                    _ = list.Count;
-                }
                 List<UnitPoint> otherUnitPoints = IntersectWithLine(ellipse, lineTool.LineParam, onEllipseOnly, isCloseShape);
                 if (otherUnitPoints.Count != 0)
                 {

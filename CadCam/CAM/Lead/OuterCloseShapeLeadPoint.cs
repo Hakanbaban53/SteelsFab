@@ -59,7 +59,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         public OuterCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput, int shapeIndexAtPoint, UnitPoint meetPoint)
             : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings(), isInner: false)
         {
-            _ = newLeadPointInput.TargetShape;
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
             IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;

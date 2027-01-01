@@ -209,8 +209,6 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double num;
             num = ConversionHelper.DegressToRadians(0.0);
-            _ = StartAngle;
-            _ = EndAngle;
             if (pointToChange == 1)
             {
                 Radius = PointHelper.Distance(CenterPoint, point);

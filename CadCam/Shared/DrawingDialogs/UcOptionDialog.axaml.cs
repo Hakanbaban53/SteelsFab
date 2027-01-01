@@ -1821,8 +1821,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void FillLanguages()
         {
-            Configuration configuration = Configuration.GetConfiguration();
-            _ = configuration.CurrentLanguage;
             Dictionary<string, string> dictionary = new()
             {
                 { CommonEnums.ELanguare.English.ToString(), OptionText("English") },

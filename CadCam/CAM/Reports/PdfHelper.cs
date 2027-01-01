@@ -393,7 +393,6 @@ namespace SteelsFab.CadCam.CAM.Reports
             AddVerticalSpace(section, 8);
             _ = new Dictionary<string, string>();
             _ = Math.Round(nestingReportSheet.SheetWeight, 4);
-            _ = nestingReportSheet.TotalPartsWeight;
             double value = nestingReportSheet.TotalCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
             TimeSpan timeSpan = TimeSpan.FromSeconds(value);
             DisplayTimeDetails displayTimeDetails = new(nestingReportSheet.PiercingTime, nestingReportSheet.LeadInLeadOutTime, timeSpan, nestingReportSheet.RapidTraversingTime, nestingReportSheet.ExtraTime.LoopsCuttingTime, nestingReportSheet.ExtraTime.MicroJointCuttingTime, nestingReportSheet.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet.MarkingTime);
@@ -673,7 +672,6 @@ namespace SteelsFab.CadCam.CAM.Reports
                 AddWrappedValueText(nestingReportSheet.Parts[i].Note, wrap: true, 15, row19.Cells[8]);
                 AddWrappedValueText(nestingReportSheet.Parts[i].Note1, wrap: true, 15, row19.Cells[9]);
             }
-            _ = pdfExportSettings.ShowExtraCutting;
             Row row21 = table15.AddRow();
             row21.Height = 20;
             AddHeaderLabel(Localized("TOTAL"), row21.Cells[0], isBold: true);

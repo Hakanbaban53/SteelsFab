@@ -1998,7 +1998,6 @@ namespace SteelsFab.Desktop.Windows
             {
                 return closeShapes;
             }
-            _ = closeShapes.Count;
             List<CloseShapeTool> list = [];
             foreach (CloseShapeTool item in closeShapes)
             {

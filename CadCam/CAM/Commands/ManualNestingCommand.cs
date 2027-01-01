@@ -129,9 +129,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void RotateTowards(UnitPoint unitPoint)
         {
-            _ = ManualNesting.CurrentShapeShadow;
-            _ = ManualNesting.CurrentShape;
-            _ = ManualNesting.CurrentShapeOffsetted;
             double rotationAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(referencePoint, unitPoint, 0.0));
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = referencePoint;

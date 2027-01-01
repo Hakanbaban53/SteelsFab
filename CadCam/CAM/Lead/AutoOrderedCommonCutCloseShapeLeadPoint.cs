@@ -54,7 +54,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            _ = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             IsOuterLead = true;
             CamShape = targetCamShape;
@@ -74,8 +73,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput.RequireTargetCamShape();
             CloseShapeTool closeShapeTool = newLeadPointManuallyInput.RequireTargetCloseShape();
-            _ = newLeadPointManuallyInput.MousePoint;
-            _ = newLeadPointManuallyInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointManuallyInput.IsAllowedToValidate;
             IsOuterLead = true;
             CamShape = targetCamShape;
@@ -96,7 +93,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            _ = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();

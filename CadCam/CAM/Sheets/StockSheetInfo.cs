@@ -236,7 +236,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
                 KeyValuePair<int, string> keyValuePair = (MMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(entry => entry.Key == MMachineId);
-                _ = keyValuePair.Key;
                 if (keyValuePair.Key != 0)
                 {
                     MMachineId = keyValuePair.Key;
