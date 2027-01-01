@@ -160,6 +160,36 @@ namespace SteelsFab.Tests
         }
 
         [Theory]
+        [InlineData(0, 60, 1)]
+        [InlineData(1, 60, 1)]
+        [InlineData(2, 80, 1)]
+        [InlineData(3, 60, 1)]
+        [InlineData(0, 20, 3)]
+        [InlineData(1, 20, 3)]
+        [InlineData(2, 20, 3)]
+        [InlineData(3, 20, 3)]
+        public void BranchesThatLeanOnEachOtherShareOneHoleInTheMainPipe(int connection, double branchDiameter, int holes)
+        {
+            PipeConnection.Template template = (PipeConnection.Template)connection;
+            double[] values = Array.ConvertAll(PipeConnection.DefaultDimensions(template), value => (double)value);
+            values[10] = values[15] = values[20] = branchDiameter;
+            Line[] cuts = [.. PipeConnection.Calculate(template, values).Drawings![0].Lines
+                .Where(line => PipeCalculations.IsCutLine(line) && line.GetRenk > 1)];
+
+            // A new outline starts wherever a line does not continue from the end of the one before it.
+            int[] starts = [.. Enumerable.Range(0, cuts.Length).Where(i => i == 0 ||
+                cuts[i].GetStartPointX != cuts[i - 1].GetEndPointX || cuts[i].GetStartPointY != cuts[i - 1].GetEndPointY)];
+            Assert.Equal(holes, starts.Length);
+            Assert.Equal(3, cuts.Select(line => line.GetRenk).Distinct().Count());
+            for (int i = 0; i < starts.Length; i++)
+            {
+                Line last = cuts[(i + 1 < starts.Length ? starts[i + 1] : cuts.Length) - 1];
+                Assert.Equal(cuts[starts[i]].GetStartPointX, last.GetEndPointX, 4);
+                Assert.Equal(cuts[starts[i]].GetStartPointY, last.GetEndPointY, 4);
+            }
+        }
+
+        [Theory]
         [InlineData(0)]
         [InlineData(1)]
         public void SelectedConnectionDevelopmentCopiesTheDxfEdgesInModelCoordinates(int selected)

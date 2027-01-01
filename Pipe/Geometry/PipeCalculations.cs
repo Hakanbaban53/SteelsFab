@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Operation.OverlayNG;
+using Region = NetTopologySuite.Geometries.Geometry;
 
 namespace SteelsFab.Pipe.Geometry
 {
@@ -1175,14 +1178,16 @@ namespace SteelsFab.Pipe.Geometry
             double diameter = branches[0].Diameter, angle = branches[0].Angle, length = branches[0].Length;
             double otherDiameter = branches[1].Diameter, otherAngle = branches[1].Angle, otherLength = branches[1].Length;
             double secondDiameter = branches[2].Diameter, secondAngle = branches[2].Angle, secondLength = branches[2].Length;
+            List<List<Line>> holes = [];
             for (int i = 0; i < branches.Length; i++)
             {
                 if (branches[i].Diameter > 0.0)
                 {
                     double shift = Math.PI * mainDiameter / 360.0 * (90.0 - branches[i].Angle);
-                    AddHole(lines[0], indices[0], num, branches[i].Diameter / 2.0, 0.0, branchPosition, shift, circleSteps / 2.0, i + 2, i == 0);
+                    holes.Add(Hole(num, branches[i].Diameter / 2.0, 0.0, branchPosition, shift, circleSteps / 2.0, i + 2, i == 0));
                 }
             }
+            AddHoles(holes, lines[0], indices[0]);
             AddMainOutline(num, mainLength, branchPosition, lines[0], indices[0]);
             double branchRadius = diameter / 2.0;
             double secondCutLength;
@@ -2012,10 +2017,8 @@ namespace SteelsFab.Pipe.Geometry
         // The holes of all three branches and the outline of the unrolled main pipe.
         private static void AddMainDevelopment(double radius, double mainLength, double branchPosition, Branch[] branches, ArrayList lines, ArrayList indices)
         {
-            for (int i = 0; i < branches.Length; i++)
-            {
-                AddHole(lines, indices, radius, branches[i].Diameter / 2.0, 90.0 - branches[i].Angle, branchPosition, 0.0, 360.0, i + 2, false);
-            }
+            AddHoles([.. branches.Select((branch, i) =>
+                Hole(radius, branch.Diameter / 2.0, 90.0 - branch.Angle, branchPosition, 0.0, 360.0, i + 2, false))], lines, indices);
             AddMainOutline(radius, mainLength, branchPosition, lines, indices);
         }
 
@@ -2030,13 +2033,14 @@ namespace SteelsFab.Pipe.Geometry
         }
 
         // The hole a branch, leaning by "lean" degrees from square, cuts into the unrolled main pipe.
-        private static void AddHole(ArrayList lines, ArrayList indices, double radius, double branchRadius, double lean, double branchPosition, double shift, double steps, int color, bool onlyBeforeAxis)
+        private static List<Line> Hole(double radius, double branchRadius, double lean, double branchPosition, double shift, double steps, int color, bool onlyBeforeAxis)
         {
             double half = radius * Math.Atan(branchRadius / radius / Math.Sqrt(1.0 - (branchRadius / radius * (branchRadius / radius))));
             double step = half / steps;
             double slope = lean * ToRadians;
             double startX = 0.0;
             double startY = 0.0;
+            List<Line> hole = [];
 
             void Next(double along, double side, bool draw)
             {
@@ -2046,7 +2050,7 @@ namespace SteelsFab.Pipe.Geometry
                 double y = along + (Math.PI * 2.0 * radius / 2.0) + shift;
                 if (draw && (!onlyBeforeAxis || x < 0.0))
                 {
-                    AddLine(lines, indices, new Line(startX, startY, x, y, color));
+                    hole.Add(new Line(startX, startY, x, y, color));
                 }
                 startX = x;
                 startY = y;
@@ -2063,6 +2067,70 @@ namespace SteelsFab.Pipe.Geometry
             // The last step rarely lands exactly on the start, so close the hole.
             onlyBeforeAxis = false;
             Next(-1.0 * half, -1.0, true);
+            return hole;
+        }
+
+        // Adds the holes of the branches. Branches that lean on each other share one opening, so the torch must follow the
+        // outline around all of them and never cross metal that is already gone. A hole that stands alone is left as it is.
+        private static void AddHoles(List<List<Line>> holes, ArrayList lines, ArrayList indices)
+        {
+            Dictionary<Coordinate, int> owners = [];
+            List<Region> regions = [];
+            List<(int First, List<Line> Outline)> outlines = [];
+            for (int i = 0; i < holes.Count; i++)
+            {
+                List<Line> hole = holes[i];
+                if (!IsChain(hole))
+                {
+                    outlines.Add((i, hole));
+                    continue;
+                }
+                Coordinate[] ring = [.. hole.Select(line => new Coordinate(line.GetStartPointX, line.GetStartPointY)),
+                    new Coordinate(hole[0].GetStartPointX, hole[0].GetStartPointY)];
+                foreach (Coordinate point in ring)
+                {
+                    _ = owners.TryAdd(point, i);
+                }
+                regions.Add(new Polygon(new LinearRing(ring)));
+            }
+
+            Region openings = OverlayNGRobust.Union(regions);
+            for (int i = 0; i < openings.NumGeometries; i++)
+            {
+                Coordinate[] ring = ((Polygon)openings.GetGeometryN(i)).ExteriorRing.Coordinates;
+                int[] members = [.. ring.Where(owners.ContainsKey).Select(point => owners[point]).Distinct()];
+                outlines.Add((members.Min(), members.Length == 1 ? holes[members[0]] : Outline(ring, members[0])));
+            }
+
+            foreach (Line line in outlines.OrderBy(outline => outline.First).SelectMany(outline => outline.Outline))
+            {
+                AddLine(lines, indices, line);
+            }
+
+            static bool IsChain(List<Line> hole)
+            {
+                return hole.Count > 2 && hole.Zip(hole.Skip(1)).All(pair =>
+                    pair.First.GetEndPointX == pair.Second.GetStartPointX && pair.First.GetEndPointY == pair.Second.GetStartPointY);
+            }
+
+            // Every edge keeps the colour of the branch it belongs to. Only the points where two holes cross have no owner.
+            List<Line> Outline(Coordinate[] ring, int owner)
+            {
+                List<Line> outline = [];
+                for (int i = 1; i < ring.Length; i++)
+                {
+                    if (owners.TryGetValue(ring[i], out int end))
+                    {
+                        owner = end;
+                    }
+                    else if (owners.TryGetValue(ring[i - 1], out int start))
+                    {
+                        owner = start;
+                    }
+                    outline.Add(new Line(ring[i - 1].X, ring[i - 1].Y, ring[i].X, ring[i].Y, holes[owner][0].GetRenk));
+                }
+                return outline;
+            }
         }
 
         // Depth at which the wall of a pipe of radius "radius", at "along" on its circumference, meets a pipe of radius "otherRadius".
