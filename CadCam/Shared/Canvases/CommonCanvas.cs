@@ -1864,7 +1864,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 return false;
             }
-            selectedFile = Path.ChangeExtension(selectedFile, ".DXF");
+            selectedFile = FileManager.GetDxfPath(selectedFile);
             try
             {
                 if (drawObjects == null)
@@ -1911,7 +1911,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 FileName = otherSaveFileDialogWithPreview.GetFilePath();
             }
-            FileName = Path.ChangeExtension(FileName, ".DXF");
+            FileName = FileManager.GetDxfPath(FileName);
             try
             {
                 DataModel.Save(FileName);
@@ -1951,14 +1951,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
             DoInvalidate();
         }
 
-        public bool SaveDXF(bool isSaveAs)
+        public bool SaveDXF()
         {
-            FileName = Path.ChangeExtension(FileName, ".DXF");
-            if (!FileName.Contains(GetUIMessage("DXF_FILE_EXT"), StringComparison.Ordinal) || isSaveAs)
-            {
-                _ = Path.GetDirectoryName(FileName);
-                _ = Path.GetFileName(FileName);
-            }
+            FileName = FileManager.GetDxfPath(FileName);
             try
             {
                 DataModel.Save(FileName);

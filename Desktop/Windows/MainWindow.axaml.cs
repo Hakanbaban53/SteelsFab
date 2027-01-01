@@ -4824,7 +4824,7 @@ namespace SteelsFab.Desktop.Windows
                             bool flag = false;
                             if (text == cadCanvas.GetUIMessage("DXF_FILE_EXT"))
                             {
-                                flag = cadCanvas.SaveDXF(isSaveAs: true);
+                                flag = cadCanvas.SaveDXF();
                             }
                             else
                             {
@@ -5064,7 +5064,7 @@ namespace SteelsFab.Desktop.Windows
             string? splineNotice = null;
             bool saveInPlace = saveCurrentDxf && string.Equals(Path.GetExtension(originalPath), ".dxf", StringComparison.OrdinalIgnoreCase);
             bool saved = saveInPlace
-                ? cadCanvas.SaveDXF(isSaveAs: true)
+                ? cadCanvas.SaveDXF()
                 : cadCanvas.SaveCadCommon(ref savedPath, out splineNotice);
             if (saved && saveInPlace)
             {

@@ -249,6 +249,17 @@ namespace SteelsFab.CadCam.Shared.Core
             return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
         }
 
+        /// <summary>
+        /// The DXF file a drawing is written to. A file that is already there keeps the letter case of its extension,
+        /// because plate.dxf and plate.DXF are two files on Linux.
+        /// </summary>
+        internal static string GetDxfPath(string path)
+        {
+            bool isDxf = ".DXF".Equals(Path.GetExtension(path), StringComparison.OrdinalIgnoreCase);
+            string fallback = isDxf ? path : Path.ChangeExtension(path, ".DXF");
+            return new[] { fallback, Path.ChangeExtension(path, ".DXF"), Path.ChangeExtension(path, ".dxf") }.FirstOrDefault(File.Exists, fallback);
+        }
+
         internal static bool IsObsoleteDrawingPath(string? path)
         {
             return Path.GetExtension(path)?.ToUpperInvariant() is ".CCA" or ".PIPE";

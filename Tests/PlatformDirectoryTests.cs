@@ -327,6 +327,32 @@ namespace SteelsFab.Tests
         }
 
         [Theory]
+        [InlineData("plate.dxf", "plate.dxf")]
+        [InlineData("plate.DXF", "plate.DXF")]
+        [InlineData("plate.dxf", "plate")]
+        [InlineData("plate.DXF", "plate")]
+        public void SavingADrawingWritesTheFileThatWasOpened(string existing, string saved)
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-case-");
+            try
+            {
+                string opened = Path.Combine(directory.FullName, existing);
+                File.WriteAllText(opened, "before");
+
+                string target = FileManager.GetDxfPath(Path.Combine(directory.FullName, saved));
+                File.WriteAllText(target, "after");
+
+                Assert.Equal("after", File.ReadAllText(opened));
+                _ = Assert.Single(directory.GetFiles());
+                Assert.Equal(Path.Combine(directory.FullName, "new.DXF"), FileManager.GetDxfPath(Path.Combine(directory.FullName, "new")));
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
+        [Theory]
         [InlineData("DXF")]
         [InlineData("GCode")]
         [InlineData("ESSI")]

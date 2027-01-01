@@ -384,6 +384,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 fileName += extension;
             }
             mFilePath = Path.Combine(directory, fileName);
+            if (format == CommonEnums.FileExtension.DXF)
+            {
+                mFilePath = FileManager.GetDxfPath(mFilePath);
+            }
             if (saveToStock || ConfirmSave())
             {
                 // The XY preview has no torch commands, so it never becomes the default.
