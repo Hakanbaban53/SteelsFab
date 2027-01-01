@@ -22,6 +22,7 @@ namespace SteelsFab.Pipe.Editors
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             Preview = preview;
+            preview.TopTools = viewTools;
             viewport.Child = preview;
             AutomationProperties.SetName(views, PipeEditorText.PipeText("3DViewDirection"));
             views.ItemsSource = new ViewPreset[]

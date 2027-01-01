@@ -1910,6 +1910,47 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task DrawCounterStartsBelowTheToolsOverTheView()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                using PipePreviewControl pipe = new();
+                using SceneSurface scene = new();
+                SimulationViewport simulation = new();
+                simulation.SetSceneSurface(scene);
+                foreach ((SceneView view, Control pane, string tools) in new (SceneView, Control, string)[]
+                {
+                    (pipe, new PipeModelPane(pipe), "viewTools"),
+                    (scene, simulation, "ViewTools")
+                })
+                {
+                    Assert.Equal(4, view.LabelTop);
+                    Window window = new() { Content = pane };
+                    window.Show();
+                    try
+                    {
+                        foreach (Size size in new Size[] { new(360, 440), new(900, 600) })
+                        {
+                            window.Width = size.Width;
+                            window.Height = size.Height;
+                            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                            Border bar = pane.FindControl<Border>(tools)!;
+                            Assert.True(bar.Bounds.Height > 0);
+                            Assert.True(view.LabelTop >= bar.Bounds.Bottom, $"Counter at {view.LabelTop}, tools {bar.Bounds}.");
+                        }
+                    }
+                    finally
+                    {
+                        window.Close();
+                    }
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task PipeAssemblyKeepsTheCameraAndGuidesWhenToolsMoveBesideTheModel()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

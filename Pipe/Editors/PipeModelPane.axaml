@@ -19,7 +19,7 @@
     <Border Classes="floating" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Padding="3">
       <ComboBox Name="views" Classes="plain" Width="118" AutomationProperties.AutomationId="AssemblyView" />
     </Border>
-    <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="3">
+    <Border Name="viewTools" Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Padding="3">
       <StackPanel Orientation="Horizontal" Spacing="2">
         <Button Name="zoomOut" Classes="round small zoom">
           <PathIcon Data="{DynamicResource IconMinus}" Width="16" Height="16" />

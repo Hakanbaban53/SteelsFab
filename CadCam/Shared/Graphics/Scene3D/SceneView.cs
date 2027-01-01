@@ -47,6 +47,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
             };
         }
 
+        /// <summary>Gets or sets the tools lying over the top of the view. The draw counter and the fallback message start below them.</summary>
+        internal Control? TopTools { get; set; }
+
+        internal double LabelTop => TopTools is { IsVisible: true } tools && tools.TranslatePoint(new Point(0, tools.Bounds.Height), this) is { } bottom
+            ? Math.Max(0, bottom.Y) + 4
+            : 4;
+
         internal bool CanSubmitGpuFrame => gpu != null;
         internal bool IsGpuActive { get; private set; }
         protected bool IsSceneDisposed { get; private set; }
@@ -364,8 +371,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
                     MaxTextWidth = Math.Max(1, Bounds.Width - 16)
                 };
                 double x = right ? Bounds.Width - text.Width - 12 : 4;
-                context.FillRectangle(background as IBrush ?? Brushes.White, new Rect(x, 4, text.Width + 8, text.Height + 8));
-                context.DrawText(text, new Point(x + 4, 8));
+                double y = owner.LabelTop;
+                context.FillRectangle(background as IBrush ?? Brushes.White, new Rect(x, y, text.Width + 8, text.Height + 8));
+                context.DrawText(text, new Point(x + 4, y + 4));
             }
         }
 

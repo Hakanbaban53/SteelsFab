@@ -13,7 +13,7 @@
                      ToolTip.Tip="{DynamicResource SimOrbitView}" IsChecked="True" AutomationProperties.AutomationId="OrbitView" />
       </StackPanel>
     </Border>
-    <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
+    <Border Name="ViewTools" Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
       <Button Name="btnFitToScreen" Classes="round" ToolTip.Tip="{DynamicResource SimFit}"
               AutomationProperties.Name="{DynamicResource SimFit}" AutomationProperties.AutomationId="btnFitToScreen">
         <PathIcon Data="{StaticResource IconFit}" Width="18" Height="18" />

@@ -21,6 +21,7 @@ namespace SteelsFab.Simulator.Core
         internal void SetSceneSurface(SceneSurface surface)
         {
             AutomationProperties.SetAutomationId(surface, "SimulationScene");
+            surface.TopTools = ViewTools;
             SceneLayout.Children.Insert(0, surface);
         }
     }
