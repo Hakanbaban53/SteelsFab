@@ -27,6 +27,8 @@ normalization is performed. `.nc` and `.cam` contain the same AJAN program;
 The fixture-local `.gitattributes` disables checkout newline conversion.
 Changing a product version in the header intentionally changes the bytes and
 requires a reviewed new baseline rather than silently stripping the version.
+For 0.1.5 only the header line of the 20 regenerated `.mpg` and `.essi` files
+changed. `.shapes.mpg` and `.versioned.mpg` are inputs and keep 0.1.4.
 
 | Suffix | Original product entrypoint |
 | --- | --- |
