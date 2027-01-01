@@ -268,7 +268,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             string extension = Path.GetExtension(filePath).ToUpperInvariant();
             return extension is ".PDF" or ".XLSX"
                 ? ConfirmReportSave(dialog, canvas, filePath, extension == ".XLSX")
-                : ConfirmOverwrite(dialog, canvas.MultiSheetFileNames.Count, filePath, canvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
+                : ConfirmOverwrite(dialog, canvas, filePath, canvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
         }
 
         private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
@@ -383,7 +383,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return File.Exists(bevelSummary) ? bevelSummary : null;
         }
 
-        private bool ConfirmOverwrite(SaveFileDialogWithPreview saveFileDialogWithPreview, int multiSheetFileNamesCount, string filePath, string symbolBetweenFileNameAndNumber)
+        private bool ConfirmOverwrite(SaveFileDialogWithPreview saveFileDialogWithPreview, CamCanvas canvas, string filePath, string symbolBetweenFileNameAndNumber)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(filePath);
             string extension = Path.GetExtension(filePath);
@@ -395,7 +395,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
+            int multiSheetFileNamesCount = canvas.MultiSheetFileNames.Count;
             bool isMultiSheet = multiSheetFileNamesCount > 1;
+            bool savesReport = saveFileDialogWithPreview.SelectedFormat == CommonEnums.FileExtension.ESSIPDF;
+            string firstPath = string.Empty;
             string path = string.Empty;
             for (int i = fileCounterV; i <= fileCounterV + multiSheetFileNamesCount; i++)
             {
@@ -406,11 +409,22 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
                 }
+                if (i == fileCounterV)
+                {
+                    firstPath = path;
+                }
                 if (File.Exists(path))
                 {
                     flag = true;
                     break;
                 }
+            }
+            // The PDF takes its name from the first ESSI file, so it can replace a report even when no ESSI file is there.
+            if (!flag && savesReport && FindReportConflict(Path.ChangeExtension(firstPath, ".pdf"), pdfExportSettings, pdfExportSettings,
+                CountReportSheets(canvas, isMultiSheet), isMultiSheet) is string report)
+            {
+                flag = true;
+                path = report;
             }
             if (!flag)
             {
@@ -431,6 +445,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return false;
             }
             existingCounter = FindExistingFileCounter(filePath, symbolBetweenFileNameAndNumber);
+            if (savesReport)
+            {
+                existingCounter = Math.Max(existingCounter, FindExistingFileCounter(Path.ChangeExtension(filePath, ".pdf"), symbolBetweenFileNameAndNumber));
+            }
             return true;
         }
 
