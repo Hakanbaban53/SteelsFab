@@ -496,8 +496,6 @@ namespace SteelsFab.CadCam.Shared.Core
             configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy5;
             configuration.InnerXAxisDirection = CommonEnums.AxisDirection.Positive;
             configuration.InnerYAxisDirection = CommonEnums.AxisDirection.Positive;
-            configuration.PdfExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
-            configuration.ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings();
             configuration.PointRadius = 0.3;
             configuration.EssiDistanceTolerance = 0.1;
             configuration.PipeDiameter = 100.0;

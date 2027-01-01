@@ -52,6 +52,28 @@ namespace SteelsFab.Tests
             }
         }
 
+        /// <summary>The simulator reads the same file as the desktop, which stores single export settings such as the file counter.</summary>
+        [Fact]
+        public void SimulatorReadsSingleExportSettings()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-sim-export-");
+            try
+            {
+                string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
+                Configuration saved = Configuration.CreateApplicationDefaults();
+                saved.PdfExportSettings.FileCounterV7 = 7;
+                ConfigurationOverrides.Save(path, saved, Configuration.CreateApplicationDefaults());
+
+                Configuration profile = ConfigurationOverrides.Load(path, Configuration.CreateSimulationDefaults);
+
+                Assert.Equal(7, profile.PdfExportSettings.FileCounterV7);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
         /// <summary>Two drilling marks: the torch goes from the first to the second, not back to the corner of the sheet.</summary>
         [Fact]
         public void TravelAfterADrillingMarkStartsAtTheMark()

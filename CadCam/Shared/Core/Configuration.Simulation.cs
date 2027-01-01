@@ -1,4 +1,5 @@
 using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Storage;
 using System;
@@ -149,13 +150,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return MaterialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
         }
 
-        private static Configuration CreateSimulationDefaults()
+        internal static Configuration CreateSimulationDefaults()
         {
             return new()
             {
                 UseOffsetFromDatabase = true,
                 SimulationKerf = -1,
-                SimulationKerfIsReal = true
+                SimulationKerfIsReal = true,
+                PdfExportSettings = PdfExportSettings.GetDefaultPdfExportSettings(),
+                ExcelExportSettings = PdfExportSettings.GetDefaultPdfExportSettings()
             };
         }
     }
