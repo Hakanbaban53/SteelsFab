@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
+using NetTopologySuite.Algorithm;
+using NetTopologySuite.Algorithm.Locate;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Prepared;
 using AffineTransformation = NetTopologySuite.Geometries.Utilities.AffineTransformation;
@@ -104,7 +106,41 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance)
         {
-            return region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
+            Coordinate location = new(point.X, point.Y);
+            if (region.IsEmpty)
+            {
+                return region.IsWithinDistance(RegionFactory.CreatePoint(location), boundaryTolerance);
+            }
+            NetTopologySuite.Geometries.Envelope reach = new(location);
+            reach.ExpandBy(boundaryTolerance * 2);
+            return region.EnvelopeInternal.Intersects(reach) &&
+                (SimplePointInAreaLocator.Locate(location, region) != NtsLocation.Exterior || IsNearBoundary(region, location, reach, boundaryTolerance));
+        }
+
+        private static bool IsNearBoundary(Region region, Coordinate location, NetTopologySuite.Geometries.Envelope reach, double tolerance)
+        {
+            for (int i = 0; i < region.NumGeometries; i++)
+            {
+                Polygon polygon = (Polygon)region.GetGeometryN(i);
+                if (IsNearLine(polygon.ExteriorRing) || polygon.InteriorRings.Any(IsNearLine))
+                {
+                    return true;
+                }
+            }
+            return false;
+
+            bool IsNearLine(LineString line)
+            {
+                Coordinate[] corners = line.Coordinates;
+                for (int i = 1; i < corners.Length; i++)
+                {
+                    if (reach.Intersects(corners[i - 1], corners[i]) && DistanceComputer.PointToSegment(location, corners[i - 1], corners[i]) <= tolerance)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
         }
 
         /// <returns>Whether the region contains the point, or null when the point is within the given distance of its boundary.</returns>

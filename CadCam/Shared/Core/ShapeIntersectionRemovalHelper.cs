@@ -163,9 +163,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static IReadOnlyList<IShapeParameter> GetBoundaryCandidates(RectangleF overlap, CloseShapeTool contour, CircleParameter? circle)
         {
-            return circle != null
-                ? [circle]
-                : ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref overlap, contour.LineCurvesLight);
+            return circle != null ? [circle] : contour.LineCurvesLightIn(overlap);
         }
 
         private static bool HasPolylinePointInside(CloseShapeTool boundary, CloseShapeTool tested, CircleParameter? boundaryCircle)

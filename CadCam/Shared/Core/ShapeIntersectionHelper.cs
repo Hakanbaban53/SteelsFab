@@ -15,21 +15,28 @@ namespace SteelsFab.CadCam.Shared.Core
             Parallel
         }
 
-        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangle, IReadOnlyList<IShapeParameter> shapeParameters)
+        /// <summary>The shapes that reach into the rectangle once moved by the offset. Shapes outside it are not copied.</summary>
+        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangle, IReadOnlyList<IShapeParameter> shapeParameters, UnitPoint offset = default)
         {
             ArgumentNullException.ThrowIfNull(shapeParameters);
             List<IShapeParameter> list = [];
+            bool isMoved = !offset.IsZero;
             foreach (IShapeParameter item in shapeParameters)
             {
-                bool intersects = item switch
+                if (item is LightLineParameter line)
                 {
-                    LightLineParameter line => RectangleLineIntersectionExtended(ref rectangle, line),
-                    LightCurveParameter curve => RectangleCurveIntersectionExtended(ref rectangle, curve),
-                    _ => false
-                };
-                if (intersects)
+                    if (RectangleLineIntersectionExtended(ref rectangle, line.X1 + offset.XWhole, line.Y1 + offset.YWhole, line.X2 + offset.XWhole, line.Y2 + offset.YWhole))
+                    {
+                        list.Add(isMoved ? line.MovedCopy(offset) : line);
+                    }
+                }
+                else if (item is LightCurveParameter)
                 {
-                    list.Add(item);
+                    LightCurveParameter curve = (LightCurveParameter)(isMoved ? item.MovedCopy(offset) : item);
+                    if (RectangleCurveIntersectionExtended(ref rectangle, curve))
+                    {
+                        list.Add(curve);
+                    }
                 }
             }
             return list;

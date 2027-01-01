@@ -118,6 +118,54 @@ namespace SteelsFab.CadCam.Shared.Core
             path.AddPath(contour);
         }
 
+        /// <returns>
+        /// Whether the filled contour contains the point, or null when the point is too near an edge to tell from the chords of its arcs.
+        /// </returns>
+        internal bool? ContainsAwayFromEdges(Point point, double margin)
+        {
+            if (EllipseRadii is Size radii)
+            {
+                double fromCenter = Point.Distance(point, Start);
+                return Transform == null && radii.Width == radii.Height && Math.Abs(fromCenter - radii.Width) > margin ? fromCenter < radii.Width : null;
+            }
+            if (Transform != null)
+            {
+                return null;
+            }
+
+            bool inside = false;
+            Point from = Start;
+            foreach (Segment segment in Segments.Append(new Segment(Start)))
+            {
+                Point to = segment.End;
+                Vector chord = to - from;
+                double lengthSquared = chord.SquaredLength;
+                double reach = margin;
+                if (segment.Radius is double arcRadius)
+                {
+                    double radius = Math.Max(Math.Max(arcRadius, segment.RadiusY ?? 0), Math.Sqrt(lengthSquared) / 2);
+                    reach += segment.IsLargeArc || segment.RadiusY != null ? radius * 2 : radius - Math.Sqrt(Math.Max(0, (radius * radius) - (lengthSquared / 4)));
+                }
+
+                double along = lengthSquared > 0 ? Math.Clamp(Vector.Dot(point - from, chord) / lengthSquared, 0, 1) : 0;
+                Vector distance = point - (from + (chord * along));
+                // The negated comparison also leaves contours with invalid numbers to the region.
+                if (!(distance.SquaredLength > reach * reach))
+                {
+                    return null;
+                }
+
+                if ((from.Y > point.Y) != (to.Y > point.Y) && point.X < from.X + (chord.X * (point.Y - from.Y) / chord.Y))
+                {
+                    inside = !inside;
+                }
+
+                from = to;
+            }
+
+            return inside;
+        }
+
         internal static Geometry? CreateGeometry(IDrawObject item, bool retainFigures = false)
         {
             return CreateGeometry(DescribeCadContours(item), retainFigures);

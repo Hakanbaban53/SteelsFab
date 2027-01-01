@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.Shared.Core
     internal abstract partial class IShapeParameter
     {
         [NonSerialized]
-        private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>> dicNonCalculativeSnapPoints = [];
+        private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>>? dicNonCalculativeSnapPoints;
 
         public ICanvasLayer? Layer
         {
@@ -72,13 +72,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void AddNonCalculativeSnapPoints(CommonEnums.SnapPointType type, List<ISnapPoint> snapPoints)
         {
-            dicNonCalculativeSnapPoints[type] = snapPoints;
+            (dicNonCalculativeSnapPoints ??= [])[type] = snapPoints;
         }
 
         public List<ISnapPoint> GetNonCalculativeSnapPoints(SnapPointSettings snapPointSettings)
         {
             List<ISnapPoint> list = [];
-            if (dicNonCalculativeSnapPoints.Count == 0)
+            if (dicNonCalculativeSnapPoints == null)
             {
                 return list;
             }
@@ -132,6 +132,13 @@ namespace SteelsFab.CadCam.Shared.Core
         public abstract void AddOffset(UnitPoint offset);
 
         public abstract IShapeParameter CloneParameter();
+
+        internal IShapeParameter MovedCopy(UnitPoint offset)
+        {
+            IShapeParameter copy = CloneParameter();
+            copy.AddOffset(offset);
+            return copy;
+        }
 
         public void CloneExtraPropertiesTo(IShapeParameter shapeParam)
         {
@@ -187,7 +194,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (IsDirty && Layer != null)
             {
                 Layer.IsDirty = IsDirty;
-                dicNonCalculativeSnapPoints = [];
+                dicNonCalculativeSnapPoints = null;
             }
         }
 

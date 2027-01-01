@@ -1677,6 +1677,56 @@ namespace SteelsFab.Tests
             Assert.Equal(0, ShapeIntersectionHelper.LineCurveLineCurveInsideRemovalVerticalDistanceExtended([crossing], [], 5, 0.03));
         }
 
+        [Fact]
+        public void BoundaryClippingMovesOnlyTheShapesItReturns()
+        {
+            RectangleF clip = new(0, 0, 5, 5);
+            LightLineParameter line = new(-11, -8, -4, -8);
+
+            LightLineParameter moved = Assert.IsType<LightLineParameter>(Assert.Single(
+                ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref clip, [line, new LightLineParameter(0, 0, 5, 0)], new UnitPoint(10, 10))));
+
+            Assert.Equal((-1, 2, 6, 2), (moved.X1, moved.Y1, moved.X2, moved.Y2));
+            Assert.Equal(-11, line.X1);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void QuickPointTestAgreesWithTheContourRegion(bool largeArc)
+        {
+            // A plate with a notch whose corner is an arc, and a disc segment that is mostly arc.
+            CanvasContour contour = largeArc
+                ? new(new Avalonia.Point(10, 0), [new(new Avalonia.Point(20, 0), 12, IsLargeArc: true, Clockwise: true)])
+                : new(new Avalonia.Point(0, 0), [new(new Avalonia.Point(40, 0)), new(new Avalonia.Point(40, 20)), new(new Avalonia.Point(30, 30), 10, Clockwise: true),
+                    new(new Avalonia.Point(20, 30)), new(new Avalonia.Point(20, 10)), new(new Avalonia.Point(0, 10))]);
+            NetTopologySuite.Geometries.Geometry region = ShapeClippingHelper.CreateRegion(contour, 0.001);
+            int settled = 0;
+            for (double x = -20; x <= 60; x += 0.7)
+            {
+                for (double y = -40; y <= 40; y += 0.7)
+                {
+                    Avalonia.Point point = new(x, y);
+                    if (contour.ContainsAwayFromEdges(point, margin: 0.05) is { } inside)
+                    {
+                        settled++;
+                        Assert.Equal(ShapeClippingHelper.ContainsPoint(region, point, boundaryTolerance: 0.01), inside);
+                    }
+                }
+            }
+            Assert.InRange(settled, 8000, 13225);
+        }
+
+        [Theory]
+        [InlineData(0.005, true)]
+        [InlineData(0.02, false)]
+        public void RegionContainsPointsWithinTheToleranceOfItsEdge(double distance, bool inside)
+        {
+            CanvasContour contour = new(new Avalonia.Point(0, 0), [new(new Avalonia.Point(10, 0)), new(new Avalonia.Point(10, 10)), new(new Avalonia.Point(0, 10))]);
+
+            Assert.Equal(inside, ShapeClippingHelper.ContainsPoint(ShapeClippingHelper.CreateRegion(contour, 0.001), new(10 + distance, 5), boundaryTolerance: 0.01));
+        }
+
         [Theory]
         [InlineData(false)]
         [InlineData(true)]

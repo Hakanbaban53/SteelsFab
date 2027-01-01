@@ -238,11 +238,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     mLinesCurvesList.AddRange(ToLineCurveCopies(CloseShapeParam.DrawingObjects));
                 }
-                return _geometryOffset.IsZero ? mLinesCurvesList : [.. mLinesCurvesList.Select(MovedCopy)];
+                return _geometryOffset.IsZero ? mLinesCurvesList : [.. mLinesCurvesList.Select(shape => shape.MovedCopy(_geometryOffset))];
             }
         }
 
-        public List<IShapeParameter> LineCurvesLight
+        public List<IShapeParameter> LineCurvesLight => _geometryOffset.IsZero ? LineCurvesLightBeforeMove : [.. LineCurvesLightBeforeMove.Select(shape => shape.MovedCopy(_geometryOffset))];
+
+        private List<IShapeParameter> LineCurvesLightBeforeMove
         {
             get
             {
@@ -250,15 +252,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     mLinesCurvesLightList.AddRange(ToLightParameters(CloseShapeParam.DrawingObjects));
                 }
-                return _geometryOffset.IsZero ? mLinesCurvesLightList : [.. mLinesCurvesLightList.Select(MovedCopy)];
+                return mLinesCurvesLightList;
             }
         }
 
-        private IShapeParameter MovedCopy(IShapeParameter shape)
+        /// <summary>The lines and curves of this contour that reach into the area.</summary>
+        internal IReadOnlyList<IShapeParameter> LineCurvesLightIn(RectangleF area)
         {
-            IShapeParameter copy = shape.CloneParameter();
-            copy.AddOffset(_geometryOffset);
-            return copy;
+            return ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref area, LineCurvesLightBeforeMove, _geometryOffset);
         }
 
         public List<Edge> Edges
@@ -304,15 +305,19 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             lock (_geomSyncLock)
             {
-                analysisContour ??= CanvasContour.PrepareContour(CloseShapeParam.DrawingObjects, useFullPrecision: true);
                 analysisRegions ??= [];
                 if (!analysisRegions.TryGetValue(tolerance, out ContourRegion? region))
                 {
-                    analysisRegions.Add(tolerance, region = ShapeClippingHelper.CreateRegion(analysisContour, tolerance));
+                    analysisRegions.Add(tolerance, region = ShapeClippingHelper.CreateRegion(GetContourBeforeMove(), tolerance));
                 }
 
                 return region;
             }
+        }
+
+        private CanvasContour? GetContourBeforeMove()
+        {
+            return analysisContour ??= CanvasContour.PrepareContour(CloseShapeParam.DrawingObjects, useFullPrecision: true);
         }
 
         internal ContourRelation CompareContour(CloseShapeTool other, double tolerance = 0.25)
@@ -888,7 +893,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     return false;
                 }
                 Avalonia.Point point = new(Math.Round(unitPoint.XWhole, 6) - _geometryOffset.XWhole, Math.Round(-unitPoint.YWhole, 6) + _geometryOffset.YWhole);
-                return ShapeClippingHelper.ContainsPoint(GetContourRegionBeforeMove(0.001), point, boundaryTolerance: 0.01);
+                // Building the region is expensive and only settles points that are right at the contour.
+                return GetContourBeforeMove()?.ContainsAwayFromEdges(point, margin: 0.05) ??
+                    ShapeClippingHelper.ContainsPoint(GetContourRegionBeforeMove(0.001), point, boundaryTolerance: 0.01);
             }
         }
 
