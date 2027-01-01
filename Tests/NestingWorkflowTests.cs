@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using SteelsFab.CadCam.CAM.Commands;
 using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System.IO;
@@ -12,7 +14,9 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.Desktop.Windows;
 using Xunit;
@@ -220,6 +224,111 @@ namespace SteelsFab.Tests
                 canvas.DataModel.UndoRedoBuffer.Dirty = false;
                 window.Close();
                 return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        /// <summary>
+        /// The phone keeps the nesting in the sheet stock and writes the same sheets where the user chose; cancelling the
+        /// choice saves nothing.
+        /// </summary>
+        [Theory]
+        [InlineData("file")]
+        [InlineData("folder")]
+        [InlineData("cancel")]
+        [InlineData("failure")]
+        public async Task SavingANestingWithoutWindowsAsksWhereToWriteIt(string choice)
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                MainWindow window = new();
+                MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
+                // The startup tip is modal and would hold the test.
+                typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
+                window.Show();
+                CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
+                MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain", Hidden)!.GetValue(workspace)!;
+                ribbon.SelectedTabIndex = 1;
+                canvas.ObjConfiguration = Configuration.GetConfigurationByApplicationMode(CommonEnums.EApplicationMode.CAM);
+                canvas.ConfigurationSettings.SheetWidth = 150;
+                canvas.ConfigurationSettings.SheetHeight = 150;
+                int sheets = choice == "folder" ? 2 : 1;
+                // The phone shows its dialogs on a layer over the workspace.
+                Control content = (Control)workspace.Content!;
+                workspace.Content = null;
+                workspace.Content = new Grid { Children = { content } };
+                PropertyInfo count = typeof(MainWorkspace).GetProperty("CamSheetsCount", Hidden)!;
+                for (int attempt = 0; attempt < 2 && (int)count.GetValue(workspace)! < sheets; attempt++)
+                {
+                    _ = typeof(MainWorkspace).GetMethod("LoadStockSheet", Hidden)!.Invoke(workspace, [null, 150d, 150d]);
+                    Dispatcher.UIThread.RunJobs();
+                }
+                Assert.Equal(sheets, (int)count.GetValue(workspace)!);
+
+                string stock = ApplicationExtensions.SheetStockHoldingDirectory();
+                string[] before = Directory.Exists(stock) ? Directory.GetFiles(stock) : [];
+                DirectoryInfo chosen = Directory.CreateTempSubdirectory("steelsfab-chosen-");
+                StoragePicker storage = StoragePicker.Create(choice, chosen.FullName);
+                FieldInfo provider = typeof(TopLevel).GetField("_storageProvider", Hidden)!;
+                provider.SetValue(window, storage);
+                List<string> shown = [];
+                Action<string, string, CommonEnums.MessageBoxIcon>? present = DialogHelper.PresentInline;
+                DialogHelper.PresentInline = (text, _, _) => shown.Add(text);
+                try
+                {
+                    Task save = (Task)typeof(MainWorkspace).GetMethod("SaveCamWithStorage", Hidden)!
+                        .Invoke(workspace, [CommonEnums.FileExtension.CCA, false])!;
+                    bool told = false;
+                    for (int attempt = 0; attempt < 400 && !save.IsCompleted; attempt++)
+                    {
+                        await Task.Delay(25, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                        Dispatcher.UIThread.RunJobs();
+                        if (window.GetVisualDescendants().OfType<DialogMessage>().FirstOrDefault() is { } message)
+                        {
+                            told = true;
+                            message.GetVisualDescendants().OfType<Button>().First(button => button.IsVisible)
+                                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        }
+                    }
+                    Assert.True(save.IsCompleted);
+                    await save.ConfigureAwait(true);
+
+                    string[] kept = [.. Directory.GetFiles(stock).Except(before)];
+                    string[] written = Directory.GetFiles(chosen.FullName);
+                    bool cancelled = choice == "cancel";
+                    Assert.Equal(!cancelled, told);
+                    Assert.Empty(shown);
+                    Assert.Equal(cancelled ? 0 : sheets, kept.Count(path => path.EndsWith(".ssh", StringComparison.Ordinal)));
+                    Assert.Equal(cancelled || choice == "failure" ? 0 : sheets, written.Length);
+                    byte[][] stocked = [.. kept.Where(NestFileActivation.IsNestFile).Select(File.ReadAllBytes)];
+                    Assert.All(written, path =>
+                    {
+                        Assert.True(NestFileActivation.IsNestFile(path));
+                        Assert.Contains(stocked, sheet => sheet.AsSpan().SequenceEqual(File.ReadAllBytes(path)));
+                        Assert.NotNull(SheetHelper.LoadSheet(path));
+                    });
+                    Assert.True(((Control)typeof(MainWorkspace).GetField("workspace", Hidden)!.GetValue(workspace)!).IsEnabled);
+                }
+                finally
+                {
+                    DialogHelper.PresentInline = present;
+                    foreach (string path in Directory.GetFiles(stock).Except(before))
+                    {
+                        File.Delete(path);
+                    }
+                    chosen.Delete(recursive: true);
+
+                    // Later tests share the application mode and the remembered tab.
+                    ribbon.SelectedTabIndex = 0;
+
+                    // Closing with unsaved work would ask whether to save it.
+                    typeof(MainWorkspace).GetField("camWorkspaceChanged", Hidden)!.SetValue(workspace, false);
+                    canvas.DataModel.UndoRedoBuffer.Dirty = false;
+                    window.Close();
+                }
+
+                return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
