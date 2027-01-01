@@ -78,7 +78,7 @@ After any deletion, also run the unused-member check from "Removing code" and re
 
 ## Cross-platform CI
 
-The GitHub Actions workflow uses the SDK from `global.json`. The Windows, Linux, and macOS runners build the full solution, run the existing test suite, and verify that Avalonia opens a DXF with an isolated profile. The Linux startup check uses Xvfb. The `native-aot` job compiles the desktop app and simulator with Native AOT on Windows and macOS for every commit and runs the checks in `Tests/NativeAot`. It keeps the built packages only when started by hand. Run source builds unless the task explicitly requests release packaging.
+The GitHub Actions workflow uses the SDK from `global.json`. The Windows, Linux, and macOS runners build the full solution, run the existing test suite, and verify that Avalonia opens a DXF with an isolated profile. The Linux startup check uses Xvfb. The `native-aot` job compiles the desktop app and simulator with Native AOT on Windows, macOS, and Linux for every commit and runs the checks in `Tests/NativeAot`. It keeps the built packages only when started by hand. The `android-aot` job compiles the Android apps with Native AOT and runs the app and the graphics probe on an emulator. Releases publish every target with `-p:PublishAot=true`. Run source builds unless the task explicitly requests release packaging.
 
 ## Screen rendering
 

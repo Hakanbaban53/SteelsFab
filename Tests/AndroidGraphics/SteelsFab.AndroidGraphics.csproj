@@ -7,7 +7,7 @@
     <ApplicationTitle>SteelsFab Graphics Probe</ApplicationTitle>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
-    <PublishTrimmed>false</PublishTrimmed>
+    <PublishTrimmed Condition="'$(PublishAot)' != 'true'">false</PublishTrimmed>
     <PublishReadyToRun>false</PublishReadyToRun>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>

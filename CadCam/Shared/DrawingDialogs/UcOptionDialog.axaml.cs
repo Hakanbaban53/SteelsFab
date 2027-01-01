@@ -7,6 +7,7 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -355,6 +356,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private SheetTextBox TxtSheetRightMargin => sheetMarginSettings.txtSheetRightMargin;
         private SheetTextBox TxtDistanceBetweenShapes => sheetMarginSettings.txtDistanceBetweenShapes;
 
+        // The grid finds these properties by name to edit and sort. Native AOT removes them unless they are listed here.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(PartInfoItem))]
         public UcOptionDialog()
         {
             InitializeComponent();

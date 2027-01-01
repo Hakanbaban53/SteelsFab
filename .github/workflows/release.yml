@@ -58,11 +58,12 @@ jobs:
             platform: windows
             arch: arm64
             rid: win-arm64
-          - runner: ubuntu-24.04
+          # The native executable needs the C library of the machine that built it, so the oldest runner reaches the most distributions.
+          - runner: ubuntu-22.04
             platform: linux
             arch: x64
             rid: linux-x64
-          - runner: ubuntu-24.04-arm
+          - runner: ubuntu-22.04-arm
             platform: linux
             arch: arm64
             rid: linux-arm64
@@ -89,7 +90,7 @@ jobs:
 
       - name: Publish application
         shell: bash
-        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:Version="$VERSION" -warnaserror -o "$RUNNER_TEMP/publish"
+        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:PublishAot=true -p:Version="$VERSION" -o "$RUNNER_TEMP/publish"
 
       - name: Install Windows packaging tools
         if: matrix.platform == 'windows'
@@ -179,7 +180,7 @@ jobs:
           java-version: '21'
       - uses: android-actions/setup-android@v4
       - name: Install Android build tools
-        run: sdkmanager "platform-tools" "build-tools;35.0.0"
+        run: sdkmanager "platform-tools" "build-tools;35.0.0" "ndk;27.2.12479018"
       - name: Install Android workload
         run: dotnet workload install android
       - name: Build SteelsFab Android app with integrated simulator
@@ -188,7 +189,8 @@ jobs:
           set -euo pipefail
           dotnet publish Desktop/Android/SteelsFab.Desktop.Android.csproj \
             -c Release -f net11.0-android -r android-arm64 --self-contained \
-            -p:Version="$VERSION" -p:AndroidPackageFormats=apk -warnaserror
+            -p:PublishAot=true -p:AndroidNdkDirectory="$ANDROID_HOME/ndk/27.2.12479018" \
+            -p:Version="$VERSION" -p:AndroidPackageFormats=apk
           apk=$(find Desktop/Android/bin/Release -type f -name '*-Signed.apk' | head -n 1)
           [[ -n "$apk" && -f "$apk" ]]
           mkdir -p release

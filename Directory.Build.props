@@ -83,6 +83,23 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
 
+  <!-- Native AOT publish, selected with -p:PublishAot=true. Ordinary builds keep the strict analysis above.
+       The trim and AOT warnings that remain come from third-party packages, so they are logged and do not stop the publish. -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <RunAnalyzers>false</RunAnalyzers>
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>false</EnableAotAnalyzer>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+
+  <!-- Avalonia 12.2 gives XAML helpers names that XML cannot hold, and the Android SDK writes every name to XML while it trims the Java code.
+       The publish fails unless that trimming is off. Remove this after https://github.com/AvaloniaUI/Avalonia/issues/23117 is fixed. -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true' And $(MSBuildProjectName.EndsWith('.Android'))">
+    <_AndroidTrimmableTypemapTrimJavaCode>false</_AndroidTrimmableTypemapTrimJavaCode>
+  </PropertyGroup>
+
   <!-- Project-specific dependency groups -->
   <PropertyGroup>
     <UsesCadLibs Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam'">true</UsesCadLibs>

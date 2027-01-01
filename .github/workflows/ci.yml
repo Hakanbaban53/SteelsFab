@@ -132,15 +132,14 @@ jobs:
             rid: win-x64
           - os: macos-latest
             rid: osx-arm64
+          # The native executable needs the C library of the machine that built it, so the oldest runner reaches the most distributions.
+          - os: ubuntu-22.04
+            rid: linux-x64
     defaults:
       run:
         shell: bash
     env:
-      # The remaining trim and AOT warnings come from third-party packages. They are listed in the log and do not stop the build.
-      AOT_OPTIONS: >-
-        -c Release -r ${{ matrix.rid }} -p:PublishAot=true -p:PublishReadyToRun=false
-        -p:RunAnalyzers=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false
-        -p:TreatWarningsAsErrors=false -p:TrimmerSingleWarn=false
+      AOT_OPTIONS: -c Release -r ${{ matrix.rid }} -p:PublishAot=true
     steps:
       - uses: actions/checkout@v7
         with:
@@ -156,7 +155,7 @@ jobs:
         run: |
           for document in legacy-r12.DXF contours.NEST; do
             export STEELSFAB_PROFILE_ROOT="$PWD/aot/profile-$document"
-            time aot/app/SteelsFab --verify-startup "Tests/Fixtures/Cad/$document"
+            time ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} aot/app/SteelsFab --verify-startup "Tests/Fixtures/Cad/$document"
             echo "Opened $document"
           done
       - name: Report the package size without debug files
@@ -166,12 +165,12 @@ jobs:
           du -sk aot/app
           tar -czf aot/SteelsFab-${{ matrix.rid }}-aot.tar.gz -C aot/app .
           ls -l aot/*.tar.gz
-      - name: Check PDF, pipe table, dimensions, NEST, and 3D in native code
+      - name: Check PDF, tables, dimensions, NEST, and 3D in native code
         if: ${{ !cancelled() }}
         timeout-minutes: 40
         run: |
           dotnet publish Tests/NativeAot/SteelsFab.NativeAot.csproj $AOT_OPTIONS -o aot/check
-          aot/check/SteelsFab.Tests aot/results Tests/Fixtures/Cad/contours.NEST
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} aot/check/SteelsFab.Tests aot/results Tests/Fixtures/Cad/contours.NEST
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.desktop.outcome == 'success' }}
         with:
@@ -183,5 +182,55 @@ jobs:
         with:
           name: results-${{ matrix.rid }}
           path: aot/results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Android Native AOT needs an ARM64 phone for the real package. The emulator runs the same code compiled for x64.
+  android-aot:
+    name: Native AOT on android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android tools
+        run: |
+          sdkmanager "platform-tools" "build-tools;35.0.0" "ndk;27.2.12479018"
+          dotnet workload install android
+      - name: Publish the ARM64 app and the x64 emulator apps
+        run: |
+          options="-c Release -f net11.0-android -p:PublishAot=true -p:AndroidPackageFormats=apk -p:AndroidNdkDirectory=$ANDROID_HOME/ndk/27.2.12479018"
+          dotnet publish Desktop/Android/SteelsFab.Desktop.Android.csproj $options -r android-arm64 -o apk/arm64
+          dotnet publish Simulator/Android/SteelsFab.Simulator.Android.csproj $options -r android-arm64 -o apk/simulator-arm64
+          dotnet publish Desktop/Android/SteelsFab.Desktop.Android.csproj $options -r android-x64 -o apk/x64
+          dotnet publish Tests/AndroidGraphics/SteelsFab.AndroidGraphics.csproj $options -r android-x64 -o apk/probe
+          ls -l apk/*/*-Signed.apk
+      - name: Allow the emulator to use hardware virtualization
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Open a NEST file in the app and draw 3D in the graphics probe
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: bash scripts/verify_android_app.sh apk/x64/com.steelsfab.app-Signed.apk apk/probe/com.steelsfab.graphicsprobe-Signed.apk apk/results
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: results-android
+          path: apk/results
           if-no-files-found: ignore
           retention-days: 7
