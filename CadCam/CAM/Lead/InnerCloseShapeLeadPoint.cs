@@ -24,7 +24,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(updateLeadPointInput);
             CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(updateLeadPointInput);
             CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();

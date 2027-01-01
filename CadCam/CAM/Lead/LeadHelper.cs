@@ -485,7 +485,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : LeadPointFactory.RecreateCloseShapeLeadAtAngle(updateLeadPointInput, hitWidth, isInnerContour);
         }
 
-        internal static bool TryMoveLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, List<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
+        internal static bool TryMoveLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, IReadOnlyList<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
         {
             if (IsSliceCutLeadPoint(otherLeadPoint))
             {
@@ -613,7 +613,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryMoveMirroredLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, List<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
+        private static bool TryMoveMirroredLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, IReadOnlyList<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
         {
             if (IsSliceCutLeadPoint(otherLeadPoint))
             {
@@ -2191,7 +2191,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return CreateLeadPoint<AutoOrderedCommonCutCloseShapeLeadPoint>(newLeadPointInput);
         }
 
-        internal static bool TryMoveSliceCutLeadPoint(CamCanvas camCanvas, LeadPoint leadPoint, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
+        internal static bool TryMoveSliceCutLeadPoint(CamCanvas camCanvas, LeadPoint leadPoint, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, IReadOnlyList<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
         {
             if (dragDistance > 3.0)
             {
@@ -2269,7 +2269,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        internal static bool TryMoveMirroredSliceCutLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
+        internal static bool TryMoveMirroredSliceCutLeadPoint(CamCanvas camCanvas, LeadPoint otherLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double dragDistance, IReadOnlyList<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
         {
             if (dragDistance > 3.0)
             {
@@ -3700,7 +3700,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             return unitPoint;
         }
 
-        private static List<LeadPoint>? GenerateToolPath(CamCanvas camCanvas, List<CAMShapeTool> firstCamShapes, List<CAMShapeTool> secondCamShapes)
+        private static List<LeadPoint>? GenerateToolPath(CamCanvas camCanvas, List<CAMShapeTool> firstCamShapes, List<CAMShapeTool> secondCamShapes,
+            BoundsIndex<CAMShapeTool>? partIndex = null)
         {
             try
             {
@@ -3732,6 +3733,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                     List<LeadPoint> leadPoints = [];
+                    partIndex ??= OtherParts.CreateIndex(secondCamShapes);
                     UnitPoint secondUnitPoint = UnitPoint.Empty;
                     UnitPoint unitPoint = UnitPoint.Empty;
                     List<BevelCuttingType> bevelCuttingSequence = configurationSettings.BevelSetting.BevelCuttingSequence;
@@ -3765,9 +3767,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             EnableSideCuttingForPart(targetCamShape);
                         }
-                        newLeadPointInput.NestedShapes = firstCamShapes.Count == secondCamShapes.Count
-                            ? [.. firstCamShapes.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID != targetCamShape.UniqueID)]
-                            : [.. secondCamShapes.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID != targetCamShape.UniqueID)];
+                        List<CAMShapeTool> otherShapes = firstCamShapes.Count == secondCamShapes.Count ? firstCamShapes : secondCamShapes;
+                        newLeadPointInput.NestedShapes = new OtherParts([.. otherShapes.Where(shape => shape.UniqueID != targetCamShape.UniqueID)], partIndex, targetCamShape);
                         List<LeadPoint>? otherLeadPoints = CreateMarkingLeadPointsForMarkingShapes(newLeadPointInput, targetCamShape);
                         if (otherLeadPoints != null && otherLeadPoints.Count > 0)
                         {
@@ -4028,7 +4029,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     if (closeShapeTool.Children.Count > 0)
                     {
-                        List<LeadPoint>? otherLeadPoints = GenerateToolPath(camCanvas, closeShapeTool.Children, camShapes);
+                        List<LeadPoint>? otherLeadPoints = GenerateToolPath(camCanvas, closeShapeTool.Children, camShapes, (newLeadPointInput.NestedShapes as OtherParts)?.Index);
                         if (otherLeadPoints != null && otherLeadPoints.Count > 0)
                         {
                             leadPoints.AddRange(otherLeadPoints);
@@ -5021,7 +5022,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return leadPoint is BevelCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint or AutoOrderedCommonCutCloseShapeLeadPoint;
         }
 
-        internal static Tuple<bool, bool> ValidateNewCommonCutLead(AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutLeadPoint? leadPoint, List<CAMShapeTool> camShapes, ref bool hasIntersection)
+        internal static Tuple<bool, bool> ValidateNewCommonCutLead(AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutLeadPoint? leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool hasIntersection)
         {
             Tuple<bool, bool> result = Tuple.Create(item1: false, item2: true);
             if (autoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null)
@@ -5096,7 +5097,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        internal static Tuple<bool, bool> ValidateEditedCommonCutLead(bool isLeadOutSelected, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutLeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool hasIntersection)
+        internal static Tuple<bool, bool> ValidateEditedCommonCutLead(bool isLeadOutSelected, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutLeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool hasIntersection)
         {
             Tuple<bool, bool> result = Tuple.Create(item1: false, item2: true);
             if (autoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null)

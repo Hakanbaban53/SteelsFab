@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalSideCloseShape = newLeadPointInput.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             IsOuterLead = !isInner;
             Type = newLeadPointInput.BevelType;
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             bool needsCAxisSplit = false;
             UnitPoint mousePoint = updateLeadPointInput.MousePoint;
@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalSideCloseShape = bevelCloseShapeLeadPoint.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             bool needsCAxisSplit = false;
             UnitPoint mousePoint = updateLeadPointInput.MousePoint;
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             throw new LeadPointFailedException();
         }
 
-        private bool TryBuildNew(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, NewLeadPointInput secondNewLeadPointInput, bool isInner, List<CAMShapeTool> camShapes, bool splitByCAxis)
+        private bool TryBuildNew(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, NewLeadPointInput secondNewLeadPointInput, bool isInner, IReadOnlyList<CAMShapeTool> camShapes, bool splitByCAxis)
         {
             List<CloseShapeTool> list = BevelShapeHelper.GroupIntoCloseShapes(DrawObjects);
             if (splitByCAxis)
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool TryBuildUpdated(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, UpdateLeadPointInput secondUpdateLeadPointInput, List<CAMShapeTool> camShapes, bool needsCAxisSplit)
+        private bool TryBuildUpdated(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, UpdateLeadPointInput secondUpdateLeadPointInput, IReadOnlyList<CAMShapeTool> camShapes, bool needsCAxisSplit)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects])
                 ?? throw new LeadPointFailedException();
@@ -594,7 +594,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
-        public static LeadPoint? CreateTransformedBevelLead(BevelCuttingType bevelCuttingType, CAMShapeTool camShapeTool, CloseShapeTool originalSideCloseShape, CloseShapeTool closeShape, Configuration configuration, bool isInner, List<CAMShapeTool> camShapes, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = null)
+        public static LeadPoint? CreateTransformedBevelLead(BevelCuttingType bevelCuttingType, CAMShapeTool camShapeTool, CloseShapeTool originalSideCloseShape, CloseShapeTool closeShape, Configuration configuration, bool isInner, IReadOnlyList<CAMShapeTool> camShapes, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = null)
         {
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShape, camShapeTool, camShapes, leadPointValidityInput, null, configuration)

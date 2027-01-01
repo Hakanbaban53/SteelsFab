@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static double MExtraOffsetDistance { get; set; }
 
-        internal static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, LeadPoint leadPoint, List<CAMShapeTool> nestedShapes, ref bool isAllowedToValidate, Func<bool>? func, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt, bool canUseAlternativeLeadSettings, bool moveOnly = false)
+        internal static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> nestedShapes, ref bool isAllowedToValidate, Func<bool>? func, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt, bool canUseAlternativeLeadSettings, bool moveOnly = false)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
@@ -3153,7 +3153,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int otherDrawObjectIndex, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool isAllowedToValidate, ref bool leadRejected, bool canUseAlternativeLeadSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt, bool useFallback = true)
+        private static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int otherDrawObjectIndex, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool isAllowedToValidate, ref bool leadRejected, bool canUseAlternativeLeadSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt, bool useFallback = true)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
             ArgumentNullException.ThrowIfNull(contour);
@@ -3467,7 +3467,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : flag;
         }
 
-        internal static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, LeadPoint leadPoint, LeadPoint? mOldLeadPoint, List<CAMShapeTool> nestedShapes, double hitWidth, int shapeIndexAtPoint, UnitPoint meetPoint, ref bool isAllowedToValidate, Func<bool>? func, bool canUseAlternativeLeadSettings, bool isClickedOnLoop, CommonEnums.TryLeadAt tryLeadAt, bool useFallback = false)
+        internal static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType, LeadPoint leadPoint, LeadPoint? mOldLeadPoint, IReadOnlyList<CAMShapeTool> nestedShapes, double hitWidth, int shapeIndexAtPoint, UnitPoint meetPoint, ref bool isAllowedToValidate, Func<bool>? func, bool canUseAlternativeLeadSettings, bool isClickedOnLoop, CommonEnums.TryLeadAt tryLeadAt, bool useFallback = false)
         {
             MOldLeadPoint = mOldLeadPoint;
             ArgumentNullException.ThrowIfNull(leadPoint);
@@ -3607,7 +3607,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             };
         }
 
-        private static bool TryPlaceOuterLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int shapeIndexAtPoint, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt)
+        private static bool TryPlaceOuterLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int shapeIndexAtPoint, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt)
         {
             if (shapeIndexAtPoint < 0 || shapeIndexAtPoint >= drawObjects.Count)
             {
@@ -3823,7 +3823,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint liloPointOnShape = updateLeadPointInput.RequireOldLeadPoint().LiloPointOnShape;
             BevelCuttingType bevelType = updateLeadPointInput.BevelType;
             CommonEnums.TryLeadAt tryLeadAt = updateLeadPointInput.TryLeadAt;
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             Configuration configuration = Configuration.GetConfiguration();
             IDrawObject? secondDrawObject = firstDrawObjects.FirstOrDefault(fifthDrawObject => !fifthDrawObject.ShapeParam.IsGeneratedObject() && fifthDrawObject.ShapeParam.Bevel != null);
             MExtraOffsetDistance = GetExtraOffsetDistance(secondDrawObject, bevelType);
@@ -3932,7 +3932,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return updated;
         }
 
-        private static bool GetBevelInnerCloseShapeLeadPointUsingFormulasV2(UpdateLeadPointInput updateLeadPointInput, IReadOnlyList<IDrawObject> firstDrawObjects, int startIndex, UnitPoint meetPoint, List<IDrawObject> secondDrawObjects, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool isAllowedToValidate, ref bool leadRejected, bool useAlternativeSettings, bool validate)
+        private static bool GetBevelInnerCloseShapeLeadPointUsingFormulasV2(UpdateLeadPointInput updateLeadPointInput, IReadOnlyList<IDrawObject> firstDrawObjects, int startIndex, UnitPoint meetPoint, List<IDrawObject> secondDrawObjects, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, ref LeadPoint leadPoint, ref bool isAllowedToValidate, ref bool leadRejected, bool useAlternativeSettings, bool validate)
         {
             ArgumentNullException.ThrowIfNull(updateLeadPointInput);
             ArgumentNullException.ThrowIfNull(firstDrawObjects);
@@ -4162,7 +4162,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return isValid;
         }
 
-        private static bool TryPlaceOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryPlaceOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength = 0.0;
@@ -4274,7 +4274,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength = 0.0;
@@ -4385,7 +4385,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryPlaceOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double otherLeadOutLength = 0.0;
@@ -4550,7 +4550,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength = 0.0;
             double otherLeadOutLength = 0.0;
@@ -4721,7 +4721,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceOuterCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryPlaceOuterCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;
@@ -4884,7 +4884,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceOuterCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt)
+        private static bool TryPlaceOuterCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy, CommonEnums.TryLeadAt tryLeadAt)
         {
             double leadInLength = 0.0;
             double otherLeadOutLength = 0.0;
@@ -5337,7 +5337,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateOuterCurveLead(CurveTool curve, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy)
+        private static bool TryUpdateOuterCurveLead(CurveTool curve, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy)
         {
             double otherLeadInLength = 0.0;
             double secondLeadOutLength = 0.0;
@@ -5506,7 +5506,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceOuterCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy)
+        private static bool TryPlaceOuterCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings, CommonEnums.LeadLocationStrategy leadLocationStrategy)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;
@@ -5667,7 +5667,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryUpdateOuterCircleLead(CircleTool circle, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateOuterCircleLead(CircleTool circle, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;
@@ -5774,7 +5774,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceOuterEllipseLead(EllipseTool ellipse, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryPlaceOuterEllipseLead(EllipseTool ellipse, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;
@@ -7277,12 +7277,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static bool TryPlaceCommonCutInnerLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int objectIndex, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        internal static bool TryPlaceCommonCutInnerLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int objectIndex, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             return TryPlaceCommonCutInnerLeadsByShapeType(bevelCuttingType, drawObjects, objectIndex, contour, contourToReorder, nestedShapes, configuration, ref leadPoint, ref validate, ref leadRejected);
         }
 
-        internal static bool TryPlaceAlternativeCommonCutInnerLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int index, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool useAlternative, bool canUseAlternativeLeadSettings)
+        internal static bool TryPlaceAlternativeCommonCutInnerLeads(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int index, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool useAlternative, bool canUseAlternativeLeadSettings)
         {
             if (configuration.UseManualLeadInLeadOutSettings)
             {
@@ -8038,7 +8038,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceCommonCutInnerLeadsByShapeType(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int index, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerLeadsByShapeType(BevelCuttingType bevelCuttingType, List<IDrawObject> drawObjects, int index, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             if (index < 0 || index >= drawObjects.Count)
             {
@@ -8307,7 +8307,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceCommonCutInnerLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
         {
             double leadInLength;
             double otherLeadOutLength = 0.0;
@@ -8468,7 +8468,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceCommonCutInnerCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;
@@ -8626,7 +8626,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceCommonCutInnerCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             double leadInLength = 0.0;
             double otherLeadOutLength = 0.0;
@@ -8805,7 +8805,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryPlaceCommonCutInnerCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             double leadInRadius = 0.0;
             double leadInLength;
@@ -8956,7 +8956,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryPlaceCommonCutInnerEllipseLead(EllipseTool ellipse, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryPlaceCommonCutInnerEllipseLead(EllipseTool ellipse, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             double leadInRadius = 0.0;
             double leadInLength;
@@ -9689,7 +9689,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateBevelOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateBevelOuterLineLineLead(LineTool edgeLine, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool acrossTransition, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength;
@@ -9914,7 +9914,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateBevelOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateBevelOuterLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength = 0.0;
@@ -10333,7 +10333,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateBevelOuterCurveLead(CurveTool curve, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateBevelOuterCurveLead(CurveTool curve, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength = 0.0;
@@ -10556,7 +10556,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryUpdateBevelOuterCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateBevelOuterCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength;
             double leadOutLength = 0.0;
@@ -11603,7 +11603,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateFormulaInnerLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
+        private static bool TryUpdateFormulaInnerLineCurveLead(LineTool edgeLine, CurveTool precedingCurve, CurveTool? transitionCurve, UnitPoint meetPoint, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, int originalObjectCount, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected)
         {
             double leadInLength;
             double leadLength = 0.0;
@@ -11959,7 +11959,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return placed;
         }
 
-        private static bool TryUpdateFormulaInnerCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryUpdateFormulaInnerCurveCurveLead(CurveTool edgeCurve, CurveTool precedingCurve, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             double leadInRadius = 0.0;
             double arcLeadInLength = 0.0;
@@ -12236,7 +12236,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool TryUpdateFormulaInnerCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
+        private static bool TryUpdateFormulaInnerCircleLead(CircleTool circle, CloseShapeTool contour, CloseShapeTool contourToReorder, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, ref bool validate, ref bool leadRejected)
         {
             double leadInRadius = 0.0;
             double leadInLength;
@@ -12664,7 +12664,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadEdgePair = null;
         }
 
-        private static bool TryUpdateOuterCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, List<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
+        private static bool TryUpdateOuterCurveLineLead(CurveTool edgeCurve, LineTool precedingLine, UnitPoint meetPoint, CloseShapeTool contour, IReadOnlyList<CAMShapeTool> nestedShapes, Configuration configuration, ref LeadPoint leadPoint, bool allowRetry, ref bool validate, ref bool leadRejected, bool useAlternativeSettings)
         {
             double leadInLength = 0.0;
             double leadOutLength = 0.0;

@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public Configuration Configuration { get; set; }
 
-        public UpdateLeadPointInput(IDrawObject? drawObject, CAMShapeTool? camShapeTool, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput, Func<bool>? func, LeadPoint? leadPoint, UnitPoint mousePoint, Configuration configuration)
+        public UpdateLeadPointInput(IDrawObject? drawObject, CAMShapeTool? camShapeTool, IReadOnlyList<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput, Func<bool>? func, LeadPoint? leadPoint, UnitPoint mousePoint, Configuration configuration)
             : base(drawObject, camShapeTool, camShapeTools, leadPointValidityInput, func)
         {
             MousePoint = mousePoint;

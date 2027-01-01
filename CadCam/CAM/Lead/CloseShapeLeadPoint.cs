@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
             CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
             UnitPoint mousePoint = updateLeadPointInput.MousePoint;
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             CamShape = targetCamShape;
             IsOuterLead = !isInner;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CAMShapeTool targetCamShape = newLeadPointManuallyInput.RequireTargetCamShape();
             CloseShapeTool closeShapeTool = newLeadPointManuallyInput.RequireTargetCloseShape();
             UnitPoint mousePoint = newLeadPointManuallyInput.MousePoint;
-            List<CAMShapeTool> nestedShapes = newLeadPointManuallyInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointManuallyInput.NestedShapesOrEmpty;
             CamShape = targetCamShape;
             IsOuterLead = !isInner;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);

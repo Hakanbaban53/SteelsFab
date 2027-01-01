@@ -329,7 +329,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             // A lead inside the part only has to miss the parts nested within that contour.
             RectangleF contourBounds = leadPoint.OriginalDrawObject is CloseShapeTool contour ? contour.CurrentLocation : RectangleF.Empty;
             (IShapeParameter leadIn, IShapeParameter leadOut) = LeadShapes(leadPoint, leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, turnedArc, turnedArc);
-            return nestedShapes.Where(shape => contourBounds.Contains(shape.BoundingBox))
+            return PartsNear(nestedShapes, contourBounds).Where(shape => contourBounds.Contains(shape.BoundingBox))
                 .Any(shape => ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(shape.CAMShapeParam.RequireClosedShapeOuterLayer(), leadIn, leadOut));
         }
 
@@ -340,7 +340,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool LeadsHitSurroundingHole(IReadOnlyList<CAMShapeTool> nestedShapes, LeadPoint lead, (IShapeParameter In, IShapeParameter Out) leads)
         {
-            foreach (CAMShapeTool shape in nestedShapes
+            RectangleF bounds = GetNonEmptyBounds(LeadObject(leads.In), LeadObject(leads.Out));
+            foreach (CAMShapeTool shape in PartsNear(nestedShapes, bounds)
                 .Where(shape => shape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideExtended(lead.RequireCamShape().CenterOfGravityPoint))
                 .OrderBy(shape => shape.Area()))
             {
@@ -379,11 +380,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : null;
         }
 
+        private static IEnumerable<CAMShapeTool> PartsNear(IReadOnlyList<CAMShapeTool> parts, RectangleF area)
+        {
+            return parts is OtherParts others ? others.Near(area) : parts;
+        }
+
         private static bool LeadsHitNestedShapes(IReadOnlyList<CAMShapeTool> nestedShapes, (IShapeParameter In, IShapeParameter Out) leads)
         {
             (IShapeParameter leadIn, IShapeParameter leadOut) = leads;
             RectangleF bounds = GetNonEmptyBounds(LeadObject(leadIn), LeadObject(leadOut));
-            foreach (CAMShapeTool shape in nestedShapes)
+            foreach (CAMShapeTool shape in PartsNear(nestedShapes, bounds))
             {
                 CloseShapeTool outer = shape.CAMShapeParam.RequireClosedShapeOuterLayer();
                 List<CloseShapeTool> inners = shape.CAMShapeParam.ClosedShapeInnerObjects;

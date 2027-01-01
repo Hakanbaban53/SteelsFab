@@ -305,7 +305,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return bevelLeadPoint;
         }
 
-        private bool TryPlaceCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool canRetry, List<CAMShapeTool> camShapes, Func<bool>? warnIntersectionAction)
+        private bool TryPlaceCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool canRetry, IReadOnlyList<CAMShapeTool> camShapes, Func<bool>? warnIntersectionAction)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(firstDrawObject, bevelCuttingType);
             leadPoint.LiPointOnShape = liPointOnShape;
@@ -356,7 +356,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private bool TryUpdateCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, bool isInnerCloseShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool canRetry, List<CAMShapeTool> camShapes, Func<bool>? warnIntersectionAction)
+        private bool TryUpdateCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, bool isInnerCloseShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool canRetry, IReadOnlyList<CAMShapeTool> camShapes, Func<bool>? warnIntersectionAction)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(firstDrawObject, bevelCuttingType);
             leadPoint.LiPointOnShape = liPointOnShape;
@@ -982,7 +982,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return OriginalSideCloseShape;
         }
 
-        private bool TryPlaceOuterContourLead(NewLeadPointInput newLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool checkIntersections, Func<bool>? warnIntersectionAction, bool canUseAlternativeLeadSettings)
+        private bool TryPlaceOuterContourLead(NewLeadPointInput newLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool checkIntersections, Func<bool>? warnIntersectionAction, bool canUseAlternativeLeadSettings)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
@@ -1090,7 +1090,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool TryUpdateOuterContourLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool canUseAlternativeLeadSettings, bool validate)
+        private bool TryUpdateOuterContourLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool canUseAlternativeLeadSettings, bool validate)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);

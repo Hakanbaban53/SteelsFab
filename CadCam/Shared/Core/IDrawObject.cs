@@ -211,7 +211,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static string GetUniqueId()
         {
-            return DateTime.Now.Ticks + "-" + NewCounter();
+            return DateTime.UtcNow.Ticks + "-" + NewCounter();
         }
 
         private static long NewCounter()

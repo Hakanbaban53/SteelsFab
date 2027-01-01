@@ -1597,7 +1597,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryPlaceContourLead(bool isSliceCut, NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, List<IDrawObject>? drawObjects = null)
         {
             bool flag = false;
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isLiloPointOnShapeDifferent = drawObjects != null && drawObjects.Count > 0;
             leadPoint.IsOuterLead = false;
             leadPoint.IsLiloPointOnShapeDifferent = isLiloPointOnShapeDifferent;
@@ -1625,7 +1625,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private bool TryPlaceInnerCommonCutLead(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint)
         {
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             leadPoint.IsOuterLead = false;
             leadPoint.IsLiloPointOnShapeDifferent = false;
             newLeadPointInput.CanUseAlternativeLeadSettings = false;
@@ -1649,7 +1649,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private bool TryPlaceAlternativeInnerCommonCutLead(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint)
         {
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             leadPoint.IsOuterLead = false;
             leadPoint.IsLiloPointOnShapeDifferent = false;
             List<IDrawObject> list = [.. leadPoint.DrawObjects];

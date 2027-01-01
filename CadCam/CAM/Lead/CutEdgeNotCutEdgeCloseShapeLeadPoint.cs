@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public static LeadPoint? MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camShapeTool, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, Configuration configuration, bool ignoreIntersection, List<CAMShapeTool> camShapes, CutEdgeNotCutEdgeCloseShapeLeadPoint? otherCutEdgeNotCutEdgeCloseShapeLeadPoint = null)
+        public static LeadPoint? MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camShapeTool, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, Configuration configuration, bool ignoreIntersection, IReadOnlyList<CAMShapeTool> camShapes, CutEdgeNotCutEdgeCloseShapeLeadPoint? otherCutEdgeNotCutEdgeCloseShapeLeadPoint = null)
         {
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(secondCloseShape, camShapeTool, camShapes, leadPointValidityInput, null, configuration)

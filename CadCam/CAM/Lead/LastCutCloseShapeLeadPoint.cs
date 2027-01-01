@@ -2163,7 +2163,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
-        public static LeadPoint? CreateTransformedLastCutLead(CAMShapeTool camShapeTool, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, Configuration configuration, bool allowIntersection, List<CAMShapeTool> camShapes, LastCutCloseShapeLeadPoint? otherLastCutCloseShapeLeadPoint = null)
+        public static LeadPoint? CreateTransformedLastCutLead(CAMShapeTool camShapeTool, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, Configuration configuration, bool allowIntersection, IReadOnlyList<CAMShapeTool> camShapes, LastCutCloseShapeLeadPoint? otherLastCutCloseShapeLeadPoint = null)
         {
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(secondCloseShape, camShapeTool, camShapes, leadPointValidityInput, null, configuration)

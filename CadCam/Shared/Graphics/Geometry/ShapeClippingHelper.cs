@@ -107,6 +107,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
         }
 
+        /// <returns>Whether the region contains the point, or null when the point is within the given distance of its boundary.</returns>
+        internal static ContourRelation? LocateAwayFromBoundary(Region region, Avalonia.Point point, double distance)
+        {
+            NetTopologySuite.Geometries.Point location = RegionFactory.CreatePoint(new Coordinate(point.X, point.Y));
+            return region.IsEmpty || region.Boundary.IsWithinDistance(location, distance) ? null
+                : region.Contains(location) ? ContourRelation.Contains : ContourRelation.Disjoint;
+        }
+
         internal static Region CircleRegion(Avalonia.Point center, double radius)
         {
             if (radius <= 0)

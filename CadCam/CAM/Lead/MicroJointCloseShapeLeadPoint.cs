@@ -343,7 +343,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
-        public static LeadPoint? CreateTransformedMicroJointLead(CAMShapeTool camShapeTool, CloseShapeTool closeShape, Configuration configuration, bool isCopy, List<CAMShapeTool> camShapes)
+        public static LeadPoint? CreateTransformedMicroJointLead(CAMShapeTool camShapeTool, CloseShapeTool closeShape, Configuration configuration, bool isCopy, IReadOnlyList<CAMShapeTool> camShapes)
         {
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShape, camShapeTool, camShapes, leadPointValidityInput, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration)

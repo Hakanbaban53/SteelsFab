@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
             CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Select(drawObject => drawObject.Clone())];
@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDirection = (!isInner) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW;
             CloseShapeTool originalDrawObject = updateLeadPointInput.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             DrawObjects = updateLeadPointInput.RequireOldLeadPoint().DrawObjects;
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool allowValidation, bool isInner, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? func)
+        public static bool GetMicroJointLeadForCutEdgeNotCutEdge(LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool allowValidation, bool isInner, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? func)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
             ArgumentNullException.ThrowIfNull(configuration);
@@ -115,7 +115,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private static bool TryApplyAutomaticLead(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool keepResult, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? warnIntersectionAction)
+        private static bool TryApplyAutomaticLead(LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool keepResult, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? warnIntersectionAction)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
             if (closeShapeTool is null)
@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool TryApplyUpdatedLead(LeadPoint firstLeadPoint, LeadPoint secondLeadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool keepResult, CloseShapeTool closeShape, Configuration configuration, bool isModified, Func<bool>? warnIntersectionAction)
+        private static bool TryApplyUpdatedLead(LeadPoint firstLeadPoint, LeadPoint secondLeadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool keepResult, CloseShapeTool closeShape, Configuration configuration, bool isModified, Func<bool>? warnIntersectionAction)
         {
             List<IDrawObject> drawObjects = firstLeadPoint.DrawObjects.CloneWithSameId();
             if (firstLeadPoint.LeadCuttingDirection.ManualCuttingDirection != firstLeadPoint.CuttingDirection)
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool TryApplyLeadOnSide(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool allowValidation, bool isInner, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? callback)
+        private static bool TryApplyLeadOnSide(LeadPoint leadPoint, IReadOnlyList<CAMShapeTool> camShapes, ref bool allowValidation, bool isInner, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? callback)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
             if (closeShapeTool is null)

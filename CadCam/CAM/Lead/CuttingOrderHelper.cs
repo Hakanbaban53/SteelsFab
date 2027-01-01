@@ -50,6 +50,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
+                BoundsIndex<CloseShapeTool> holes = new([.. otherCamShapes.SelectMany(camShapeTool => camShapeTool.CAMShapeParam.ClosedShapeInnerObjects)],
+                    hole => [hole.BoundingBox]);
                 for (int shapeIndex = 0; shapeIndex < camShapes.Count; shapeIndex++)
                 {
                     CAMShapeTool camShape = camShapes[shapeIndex];
@@ -58,10 +60,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                         continue;
                     }
                     CloseShapeTool? closeShape = null;
-                    foreach (CloseShapeTool item in otherCamShapes.SelectMany(camShapeTool => from closeShapeTool in camShapeTool.CAMShapeParam.ClosedShapeInnerObjects
-                                                                                              where closeShapeTool.BoundingBox.ContainsIn4Precision(camShape.BoundingBox)
-                                                                                              where closeShape == null || closeShape.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
-                                                                                              select closeShapeTool))
+                    foreach (CloseShapeTool item in from closeShapeTool in holes.Near(camShape.BoundingBox)
+                                                    where closeShapeTool.BoundingBox.ContainsIn4Precision(camShape.BoundingBox)
+                                                    where closeShape == null || closeShape.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
+                                                    select closeShapeTool)
                     {
                         closeShape = item;
                     }

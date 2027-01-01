@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings(), isInner: false)
         {
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             CloseShapeTool closeShapeTool = newLeadPointInput.TargetShape as CloseShapeTool
                 ?? throw new ArgumentException("TargetShape must be a close-shape tool.", nameof(newLeadPointInput));
@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             _ = newLeadPointInput.TargetShape;
             CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(updateLeadPointInput);
             CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            IReadOnlyList<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
             bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closeShapeTool = updateLeadPointInput.TargetShape as CloseShapeTool
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
-        public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camShapeTool, CloseShapeTool closeShape, Configuration configuration, List<CAMShapeTool> camShapes)
+        public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camShapeTool, CloseShapeTool closeShape, Configuration configuration, IReadOnlyList<CAMShapeTool> camShapes)
         {
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShape, camShapeTool, camShapes, leadPointValidityInput, null, configuration)

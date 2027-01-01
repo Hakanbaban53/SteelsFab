@@ -819,6 +819,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     radius = num;
                 }
                 Avalonia.Point center = new(Math.Round(unitPoint.XWhole, 6), Math.Round(-unitPoint.YWhole, 6));
+                // Curves split to a thousandth settle every point that is not right at the contour, with far fewer corners.
+                if (ShapeClippingHelper.LocateAwayFromBoundary(GetContourRegion(0.001), center, radius + 0.01) is { } relation)
+                {
+                    return relation;
+                }
                 ContourRegion region = GetContourRegion(0.000001);
                 return ShapeClippingHelper.Classify(region, ShapeClippingHelper.CircleRegion(center, radius));
             }
