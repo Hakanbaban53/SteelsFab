@@ -175,7 +175,7 @@ namespace SteelsFab.Simulator.Core
                         }
                     }
                 }
-                previous = ToSurface(document.PreviewExit(contour));
+                previous = ToSurface(document.Exit(contour));
             }
             PlannedTrace.Points = trace;
             PlannedTravel.Points = travel;

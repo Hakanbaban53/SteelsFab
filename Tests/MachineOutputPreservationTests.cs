@@ -361,7 +361,7 @@ namespace SteelsFab.Tests
             for (int i = 0; i < job.Contours.Count; i++)
             {
                 EssiSimulationContour contour = job.Contours[i];
-                Add($"contour={i}|{contour.IsMarking}|{contour.ProgramMotion}|{contour.ShapeId}|{contour.FeedRate:R}|{contour.TravelLine}|{Point(contour.LeadIn)}|{Point(contour.LeadOut)}|{Point(contour.Contact)}|{Point(contour.LeadInArcCenter)}|{Point(contour.LeadOutArcCenter)}|{contour.CircleCounterClockwise}|{document.OpenContours[i]}|{document.Operations[i]}|entry={Point(document.Entry(i))}|exit={Point(document.PreviewExit(i))}");
+                Add($"contour={i}|{contour.IsMarking}|{contour.ProgramMotion}|{contour.ShapeId}|{contour.FeedRate:R}|{contour.TravelLine}|{Point(contour.LeadIn)}|{Point(contour.LeadOut)}|{Point(contour.Contact)}|{Point(contour.LeadInArcCenter)}|{Point(contour.LeadOutArcCenter)}|{contour.CircleCounterClockwise}|{document.OpenContours[i]}|{document.Operations[i]}|entry={Point(document.Entry(i))}|exit={Point(contour.LeadOut + (document.Entry(i) - contour.LeadIn))}");
                 foreach (EssiSimulationMove move in contour.Moves)
                 {
                     Add($"move={Point(move.Start)}|{Point(move.End)}|{(move.Center.HasValue ? Point(move.Center.Value) : "none")}|{move.CounterClockwise}|{Point(move.Bevel)}|{move.Line}|{move.FeedOverride}|{move.IsCircle}|{move.Radius:R}|{move.Length:R}|{move.Sweep:R}");

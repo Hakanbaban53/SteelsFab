@@ -112,9 +112,10 @@ namespace SteelsFab.Simulator.Core
             return playback[contour].Entry;
         }
 
-        internal UnitPoint PreviewExit(int contour)
+        /// <summary>Where the torch is after the contour. The lead-out does not tell: a drilling mark is a single move without one.</summary>
+        internal UnitPoint Exit(int contour)
         {
-            return Job.Contours[contour].LeadOut + plotOffset;
+            return Motions[contour] is [.., { } last] ? last.PointAt(1) : Entry(contour);
         }
 
         internal SimulationTimeline BuildTimeline(PlaybackParameters parameters)

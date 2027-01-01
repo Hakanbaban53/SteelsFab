@@ -52,6 +52,20 @@ namespace SteelsFab.Tests
             }
         }
 
+        /// <summary>Two drilling marks: the torch goes from the first to the second, not back to the corner of the sheet.</summary>
+        [Fact]
+        public void TravelAfterADrillingMarkStartsAtTheMark()
+        {
+            string codes = string.Join('\n', "3", "SteelsFab", "Sheet 3000X1500", "MildSteel", "30A", "+0.5", "+1", "Origin 0|0", "4",
+                "5", "+358+405", "6", "9", "-6+0", "10", "5", "+506+0", "6", "9", "-6+0", "10", "0");
+
+            SimulationDocument document = new(Fixture("marks.mpg"), codes);
+
+            Assert.Equal(2, document.Motions.Length);
+            Assert.Equal(document.Motions[0][^1].PointAt(1), document.Exit(0));
+            Assert.Equal(50.6, document.Entry(1).X - document.Exit(0).X, 6);
+        }
+
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
