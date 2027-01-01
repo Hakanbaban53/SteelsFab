@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using BindingFlags = System.Reflection.BindingFlags;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -3520,6 +3521,73 @@ namespace SteelsFab.Tests
                 Assert.False(part.NeedToPreviewBevel);
                 return true;
             }, token).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task FullBevelCanBeUndoneAndRedone()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                CAMShapeTool? part = CAMShapeTool.CreateCAMShape([
+                    LineTool.GetLine(new LineParameter(new UnitPoint(20, 20), new UnitPoint(220, 20))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(220, 20), new UnitPoint(220, 170))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(220, 170), new UnitPoint(20, 170))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(20, 170), new UnitPoint(20, 20))),
+                    CircleTool.GetCircle(new CircleParameter(new UnitPoint(120, 95), 30))]);
+                Assert.NotNull(part);
+                part.UniqueID = IDrawObject.GenerateNewID("UID");
+                canvas.DataModel.AddObject(part);
+                canvas.DataModel.UndoRedoBuffer.Clear();
+
+                await ApplyFullBevel(45).ConfigureAwait(true);
+                Assert.Equal([45, 45, 45, 45, 45], TopAngles());
+                Assert.True(canvas.DataModel.CanUndo());
+                await ApplyFullBevel(30).ConfigureAwait(true);
+                Assert.Equal([30, 30, 30, 30, 30], TopAngles());
+
+                Assert.True(canvas.DataModel.DoUndo(canvas));
+                Assert.Equal([45, 45, 45, 45, 45], TopAngles());
+                Assert.True(canvas.DataModel.DoUndo(canvas));
+                Assert.Equal([0, 0, 0, 0, 0], TopAngles());
+                Assert.False(BevelShapeHelper.HasAnyBevelCloseShape(part));
+                Assert.False(canvas.DataModel.CanUndo());
+
+                Assert.True(canvas.DataModel.DoRedo(canvas));
+                Assert.Equal([45, 45, 45, 45, 45], TopAngles());
+                Assert.True(BevelShapeHelper.HasAnyBevelCloseShape(part));
+                return true;
+
+                Task ApplyFullBevel(double angle)
+                {
+                    canvas.DataModel.ActiveLayer.ClearSelectedObjects();
+                    canvas.DataModel.AddObjectToSelectedList(part);
+                    canvas.PresentBevelInput = form =>
+                    {
+                        form.BevelOffsetInput.TopAngle = angle;
+                        form.BevelOffsetInput.TopHeight = 5;
+                        form.BevelOffsetInput.SideHeight = 5;
+                        form.BevelOffsetInput.BottomAngle = 0;
+                        form.BevelOffsetInput.BottomHeight = 0;
+                        form.BevelOffsetInput.Mode = 2;
+                        typeof(BevelInputWithPreview).GetProperty("ApplyOperationMode", BindingFlags.Instance | BindingFlags.NonPublic)!
+                            .SetValue(form, CommonEnums.ApplyOperationMode.OnlyCurrentPart);
+                        return Task.CompletedTask;
+                    };
+                    return new BevelCommand { CurrentCanvas = canvas }.ApplyBevel();
+                }
+
+                double[] TopAngles()
+                {
+                    CloseShapeTool[] contours = [part.CAMShapeParam.RequireClosedShapeOuterLayer(), .. part.CAMShapeParam.ClosedShapeInnerObjects];
+                    return [.. contours.SelectMany(contour => contour.CloseShapeParam.DrawingObjects)
+                        .Where(edge => !edge.ShapeParam.IsGeneratedObject()).Select(edge => edge.ShapeParam.Bevel?.TopAngle ?? 0)];
+                }
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
         [Fact]

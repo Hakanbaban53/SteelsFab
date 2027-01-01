@@ -322,58 +322,20 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void ApplyBevelToContour(CAMShapeTool camShape, IBevel bevel)
         {
-            _ = Configuration.GetConfiguration();
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), includeBevels: true);
-            List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            if (BevelShapeHelper.HasAnyBevelCloseShape(camShape.CAMShapeParam.ClosedShapeOuterLayer))
+            List<CloseShapeTool> contours = [camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), .. camShape.CAMShapeParam.ClosedShapeInnerObjects];
+            foreach (CloseShapeTool contour in contours)
             {
-                changed = true;
+                CloseShapeTool before = ShapeHelper.CloneCloseShapeWithSameId(contour, includeBevels: true);
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, contour.Id,
+                    before.TopBevelCloseShape, before.BottomBevelCloseShape, before.CloseShapeParam.DrawingObjects));
             }
-            if (changed)
+
+            new DeleteBevelCommand { CurrentCanvas = CurrentCanvas }.DeleteBothBevelForBevelCommand(camShape);
+            foreach (IDrawObject edge in contours.SelectMany(contour => contour.CloseShapeParam.DrawingObjects))
             {
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                BevelAssignment.Assign(edge, bevel, ref changed);
             }
             changed = false;
-            foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
-            {
-                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject, includeBevels: true);
-                drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-                bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-                if (BevelShapeHelper.HasAnyBevelCloseShape(closedShapeInnerObject))
-                {
-                    changed = true;
-                }
-                if (changed)
-                {
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, closedShapeInnerObject.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-                }
-                changed = false;
-            }
-            DeleteBevelCommand deleteBevelCommand = new()
-            {
-                CurrentCanvas = CurrentCanvas
-            };
-            DeleteBevelCommand otherDeleteBevelCommand = deleteBevelCommand;
-            otherDeleteBevelCommand.DeleteBothBevelForBevelCommand(camShape);
-            foreach (IDrawObject drawingObject in camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
-            {
-                BevelAssignment.Assign(drawingObject, bevel, ref changed);
-            }
-            foreach (CloseShapeTool otherClosedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
-            {
-                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(otherClosedShapeInnerObject, includeBevels: true);
-                drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-                bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-                foreach (IDrawObject otherDrawingObject in otherClosedShapeInnerObject.CloseShapeParam.DrawingObjects)
-                {
-                    BevelAssignment.Assign(otherDrawingObject, bevel, ref changed);
-                }
-                changed = false;
-            }
         }
 
         private void AssignBevel(IDrawObject drawObject, IBevel bevel)
