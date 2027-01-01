@@ -34,8 +34,6 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private int splineCount;
 
-        private bool flag;
-
         private readonly int progressIntervalMs = 300;
 
         private int convertedCount;
@@ -320,26 +318,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             secondDrawObjects = [];
             totalContourCount = CountConvertedContours();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            DateTime now = DateTime.Now;
-            _ = Task.Factory.StartNew(() =>
+            using (new Timer(_ => ReportConversionProgress(), null, progressIntervalMs, progressIntervalMs))
             {
-                flag = true;
-                while (flag)
+                _ = Parallel.ForEach(lookup, entry =>
                 {
-                    if (HasElapsed(now, progressIntervalMs))
-                    {
-                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / totalContourCount, secondUiMessage, uiMessage);
-                        now = DateTime.Now;
-                    }
-                    Thread.Sleep(100);
-                }
-            }, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default);
-            _ = Parallel.ForEach(lookup, entry =>
-            {
-                ConvertToArcs(entry.Key, entry.Value);
-            });
+                    ConvertToArcs(entry.Key, entry.Value);
+                });
+            }
             IsCancellationRequested(nestingTaskContext);
-            flag = false;
             lookup = null;
             CurrentCanvas.DataModel.DeleteSelectedObjects();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, secondDrawObjects);
@@ -700,9 +686,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static bool HasElapsed(DateTime now, int intervalMs)
+        private void ReportConversionProgress()
         {
-            return (DateTime.Now - now).TotalMilliseconds > intervalMs;
+            nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / totalContourCount, secondUiMessage, uiMessage);
         }
 
         private void CountShapesByType(List<IDrawObject> drawObjects)
