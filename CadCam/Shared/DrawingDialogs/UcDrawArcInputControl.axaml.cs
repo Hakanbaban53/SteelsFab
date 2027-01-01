@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Control? otherFocusedElement = GetFocusedElement();
                         if (otherFocusedElement != null && otherFocusedElement.Equals(txtRadius))
                         {
-                            MoveFocus(txtRadius, txtStartAngle, CanMoveFocusFromRadius(txtRadius));
+                            MoveFocus(txtRadius, txtStartAngle, HasNewValue(txtRadius, Radius.Value));
                         }
                         break;
                     }
@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Control? secondFocusedElement = GetFocusedElement();
                         if (secondFocusedElement != null && secondFocusedElement.Equals(txtStartAngle))
                         {
-                            MoveFocus(txtStartAngle, txtEndAngle, CanMoveFocusFromStartAngle(txtStartAngle));
+                            MoveFocus(txtStartAngle, txtEndAngle, HasNewValue(txtStartAngle, StartAngle.Value));
                         }
                         break;
                     }
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         if (focusedElement.Equals(txtCenterPointX))
                         {
-                            MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
+                            MoveFocus(txtCenterPointX, txtCenterPointY, HasNewValue(txtCenterPointX, CenterPoint.Point.X));
                             if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 MoveFocus(txtCenterPointY, txtRadius);
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         else if (focusedElement.Equals(txtCenterPointY))
                         {
-                            MoveFocus(txtCenterPointY, txtRadius, CanMoveFocusFromCenterPointY(txtCenterPointY));
+                            MoveFocus(txtCenterPointY, txtRadius, HasNewValue(txtCenterPointY, CenterPoint.Point.Y));
                             if (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 CenterPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);

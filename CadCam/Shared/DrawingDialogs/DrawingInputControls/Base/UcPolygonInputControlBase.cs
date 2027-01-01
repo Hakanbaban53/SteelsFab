@@ -76,21 +76,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
-        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
-        protected virtual bool CanMoveFocusFromRadius(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
         protected virtual void OnCenterPointXLostFocus(TextBox textBox)
         {
             if (IsLostFocusEligible(textBox))

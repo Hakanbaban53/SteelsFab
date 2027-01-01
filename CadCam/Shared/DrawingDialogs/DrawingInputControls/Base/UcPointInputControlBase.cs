@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using Avalonia.Controls;
 using SteelsFab.CadCam.Shared.Commands;
@@ -31,16 +30,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
-        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
         protected virtual void OnCenterPointXLostFocus(TextBox textBox)
         {
             if (IsLostFocusEligible(textBox))
@@ -70,7 +59,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
             if (focusedElement.Equals(txtCenterPointX))
             {
-                MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
+                MoveFocus(txtCenterPointX, txtCenterPointY, HasNewValue(txtCenterPointX, CenterPoint.Point.X));
                 if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                 {
                     MoveFocus(txtCenterPointY, null);

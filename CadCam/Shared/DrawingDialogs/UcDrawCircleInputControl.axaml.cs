@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         if (focusedElement.Equals(txtCenterPointX))
                         {
-                            MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
+                            MoveFocus(txtCenterPointX, txtCenterPointY, HasNewValue(txtCenterPointX, CenterPoint.Point.X));
                             if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 MoveFocus(txtCenterPointY, txtRadius);
@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         else if (focusedElement.Equals(txtCenterPointY))
                         {
-                            MoveFocus(txtCenterPointY, txtRadius, CanMoveFocusFromCenterPointY(txtCenterPointY));
+                            MoveFocus(txtCenterPointY, txtRadius, HasNewValue(txtCenterPointY, CenterPoint.Point.Y));
                             if (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 CenterPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);

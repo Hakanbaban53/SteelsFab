@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
             {
                 if (focusedElement.Equals(txtLength))
                 {
-                    MoveFocus(txtLength, txtAngle, CanMoveFocusFromAngle(txtAngle));
+                    MoveFocus(txtLength, txtAngle, HasNewValue(txtAngle, Angle.Value));
                 }
                 else if (focusedElement.Equals(txtAngle))
                 {

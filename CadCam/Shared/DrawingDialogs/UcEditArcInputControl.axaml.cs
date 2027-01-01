@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Control? otherFocusedElement = GetFocusedElement();
                         if (otherFocusedElement != null && otherFocusedElement.Equals(txtRadius))
                         {
-                            MoveFocus(txtRadius, txtStartAngle, CanMoveFocusFromRadius(txtRadius));
+                            MoveFocus(txtRadius, txtStartAngle, HasNewValue(txtRadius, Radius.Value));
                         }
                         break;
                     }
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Control? secondFocusedElement = GetFocusedElement();
                         if (secondFocusedElement != null && secondFocusedElement.Equals(txtStartAngle))
                         {
-                            MoveFocus(txtStartAngle, txtEndAngle, CanMoveFocusFromStartAngle(txtStartAngle));
+                            MoveFocus(txtStartAngle, txtEndAngle, HasNewValue(txtStartAngle, StartAngle.Value));
                         }
                         break;
                     }

@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Control? otherFocusedElement = GetFocusedElement();
                         if (otherFocusedElement != null && otherFocusedElement.Equals(txtYRadius))
                         {
-                            MoveFocus(txtYRadius, txtXRadius, CanMoveFocusFromYRadius(txtYRadius));
+                            MoveFocus(txtYRadius, txtXRadius, HasNewValue(txtYRadius, YRadius.Value));
                         }
                         break;
                     }

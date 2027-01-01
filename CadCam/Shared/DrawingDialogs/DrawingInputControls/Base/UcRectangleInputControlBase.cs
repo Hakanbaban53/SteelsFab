@@ -1,7 +1,5 @@
-using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using Avalonia.Controls;
-using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
@@ -69,21 +67,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 otherDoubleProperty.ResetStatus();
             }
-        }
-
-        protected virtual bool CanMoveFocusFromStartPointX(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
-        protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
-        }
-
-        protected virtual bool CanMoveFocusFromWidth(TextBox textBox)
-        {
-            return IsLostFocusEligible(textBox) && (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !RectangleWidth.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnStartPointXLostFocus(TextBox textBox)

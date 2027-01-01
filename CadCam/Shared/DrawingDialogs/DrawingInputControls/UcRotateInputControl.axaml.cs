@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                         }
                         if (focusedElement.Equals(txtReferencePointX))
                         {
-                            MoveFocus(txtReferencePointX, txtReferencePointY, CanMoveFocusFromReferencePointX(txtReferencePointX));
+                            MoveFocus(txtReferencePointX, txtReferencePointY, HasNewValue(txtReferencePointX, ReferencePoint.Point.X));
                             if (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 MoveFocus(txtReferencePointY, txtAngle);
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                         }
                         else if (focusedElement.Equals(txtReferencePointY))
                         {
-                            MoveFocus(txtReferencePointY, txtAngle, CanMoveFocusFromReferencePointY(txtReferencePointY));
+                            MoveFocus(txtReferencePointY, txtAngle, HasNewValue(txtReferencePointY, ReferencePoint.Point.Y));
                             if (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
                             {
                                 ReferencePoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);

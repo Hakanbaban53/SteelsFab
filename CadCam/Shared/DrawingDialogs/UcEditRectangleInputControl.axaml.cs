@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (focusedElement.Equals(txtWidth))
             {
-                MoveFocus(txtWidth, txtHeight, CanMoveFocusFromWidth(txtWidth));
+                MoveFocus(txtWidth, txtHeight, HasNewValue(txtWidth, RectangleWidth.Value));
                 if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked)
                 {
                     MoveFocus(txtHeight, null);
