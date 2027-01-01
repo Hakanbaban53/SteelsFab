@@ -350,7 +350,6 @@ namespace SteelsFab.Simulator.Core
             {
                 PlaybackState.Playing => "SimPlaying",
                 PlaybackState.Paused => "SimPaused",
-                PlaybackState.Ready => "SimReady",
                 _ => "SimReady"
             };
             if (playbackStatusKey != status)

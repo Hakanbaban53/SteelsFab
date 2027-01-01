@@ -87,10 +87,6 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
                 MouseButton.Right when modifiers == KeyModifiers.Control => DragMode.Zoom,
                 MouseButton.Right when modifiers == KeyModifiers.Alt && Pose.OrthographicWidth <= 0 => DragMode.FieldOfView,
                 MouseButton.Right when IsRotationEnabled => DragMode.Rotate,
-                MouseButton.None
-                    or MouseButton.Left
-                    or MouseButton.XButton1
-                    or MouseButton.XButton2 => DragMode.None,
                 _ => DragMode.None
             };
             if (drag == DragMode.None)
@@ -125,10 +121,6 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
                 DragMode.Rotate => pose.Rotate(delta, pivot),
                 DragMode.Pan => pose.Pan(delta, ViewSize, pivot),
                 DragMode.FieldOfView => pose.ChangeFieldOfView(delta.Y * 0.01),
-                DragMode.None
-                    or DragMode.Zoom
-                    or DragMode.ZoomRectangle
-                    or DragMode.Pinch => pose.Zoom(delta.Y * 0.01, pivot),
                 _ => pose.Zoom(delta.Y * 0.01, pivot)
             });
             return true;

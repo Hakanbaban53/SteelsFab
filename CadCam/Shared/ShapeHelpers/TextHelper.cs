@@ -169,7 +169,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     case SKPathVerb.Close:
                         FinishContour();
                         break;
-                    case SKPathVerb.Done:
                     default:
                         break;
                 }

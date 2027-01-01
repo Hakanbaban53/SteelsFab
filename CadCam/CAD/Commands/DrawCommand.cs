@@ -128,12 +128,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step1:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_CENTER_POINT");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step2:
-                        case CommandEnums.CommandStatusExtended.Step3:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -154,10 +148,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -185,11 +175,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step2:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_NEXT_POINT") + " (" + CurrentCanvas.GetStatusBarMessage("PRESS_ENTER_TO_END") + ")";
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step3:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -210,10 +195,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_AND_ANGLE");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -234,10 +215,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -261,9 +238,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step4:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
                         default:
                             break;
                     }
@@ -284,10 +258,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH_AND_ANGLE");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -308,10 +278,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_MAJOR_RADIUS");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -332,10 +298,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_RADIUS_VALUE");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -356,10 +318,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_RADIUS_VALUE");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
@@ -380,28 +338,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_THE_END_POINT");
                             break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
                         default:
                             break;
                     }
                     break;
-                case CommonEnums.EShape.PolyLine or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                    CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                    CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -489,24 +429,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         firstUnitPoint = arcParameter.CenterPoint;
                         break;
-                    case CommonEnums.EShape.Line or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
-                        CommonEnums.EShape.PolyLine or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                        CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                        CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                        CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                        CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                        CommonEnums.EShape.RectangleUsingHeightWidth or
-                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                        CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
-                        CommonEnums.EShape.PolygonUsingInputDialog or CommonEnums.EShape.EllipseUsingInputDialog or
-                        CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                        CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                        CommonEnums.EShape.TextMark:
                     default:
                         break;
                 }
@@ -579,22 +501,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     }
                     break;
-                case CommonEnums.EShape.Line or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
-                    CommonEnums.EShape.PolyLine or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                    CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                    CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or
-                    CommonEnums.EShape.MText or CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -653,8 +559,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandSenderType.MouseUp:
                     HandleMouseUp();
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }
@@ -811,16 +715,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
-                case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -952,17 +846,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
-                case CommonEnums.EShape.PolyLine or CommonEnums.EShape.ClosedShape or
-                    CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                    CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     CompleteFirstClick();
@@ -1164,19 +1047,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
-                case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                    CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                    CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -1266,24 +1136,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                             ucDrawingInputControlBase?.OnContinue(CurrentCommandStatusExtended);
                             break;
-                        case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
-                            CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
-                            CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                            CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
-                            CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or
-                            CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                            CommonEnums.EShape.RectangleUsingHeightWidth or
-                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
-                            CommonEnums.EShape.PolygonUsingInputDialog or
-                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             break;
                     }
@@ -1413,19 +1265,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     }
                     break;
-                case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                    CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or
-                    CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                    CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                    CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                 default:
                     break;
             }

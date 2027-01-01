@@ -52,9 +52,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         editor.Execute(mousePoint, CommandEnums.CommandSenderType.MouseMove);
                     }
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseUp:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }

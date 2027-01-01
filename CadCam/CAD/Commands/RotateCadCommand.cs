@@ -79,7 +79,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         break;
-                    case CommandEnums.CommandSenderType.None:
                     default:
                         break;
                 }
@@ -144,10 +143,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     message = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

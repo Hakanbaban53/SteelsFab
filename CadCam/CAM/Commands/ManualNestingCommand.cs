@@ -42,9 +42,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandSenderType.MouseUp:
                     PlaceCurrentPart();
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDown:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }
@@ -63,9 +60,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     case CommandEnums.CommandSenderType.MouseUp:
                         PlaceCurrentPart();
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDown:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }

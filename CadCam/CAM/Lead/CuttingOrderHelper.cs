@@ -136,7 +136,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CommonEnums.CuttingStrategy.Strategy2 => SortByColumnsZigZag(items, part => part.BoundingBox, configuration.XAxisDirection, configuration.YAxisDirection),
                 CommonEnums.CuttingStrategy.Strategy3 => SortByRows(items, part => part.BoundingBox, configuration.XAxisDirection, configuration.YAxisDirection),
                 CommonEnums.CuttingStrategy.Strategy4 => SortByRowsZigZag(items, part => part.BoundingBox, configuration.XAxisDirection, configuration.YAxisDirection),
-                CommonEnums.CuttingStrategy.Strategy5 => [.. items],
                 _ => [.. items],
             };
             foreach (CAMShapeTool item in list.Where(camShape => camShape.CAMShapeParam.ClosedShapeInnerObjects.Count > 0))
@@ -179,7 +178,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         result = SortByRowsZigZag(camShapes, part => part.BoundingBox, firstAxisDirection, secondAxisDirection);
                         break;
-                    case CommonEnums.CuttingStrategy.Strategy5:
                     default:
                         break;
                 }
@@ -266,7 +264,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CommonEnums.CuttingStrategy.Strategy4 => up
                     ? (part, other) => part.Bottom.Round() <= other.Top.Round()
                     : (part, other) => part.Top.Round() >= other.Bottom.Round(),
-                CommonEnums.CuttingStrategy.Strategy1 or CommonEnums.CuttingStrategy.Strategy3 or CommonEnums.CuttingStrategy.Strategy5 => null,
                 _ => null,
             };
             if (isBehind == null)
@@ -909,9 +906,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                             case CommonEnums.TryLeadAt.MidPoint:
                                 return curve.CurveParam.ArcCenter;
-                            case CommonEnums.TryLeadAt.StartPoint:
-                            case CommonEnums.TryLeadAt.EndPoint:
-                            case CommonEnums.TryLeadAt.IntersectionPoint:
                             default:
                                 break;
                         }
@@ -1142,7 +1136,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             return deltaX.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
-                    case CommonEnums.CuttingStrategy.Strategy5:
                     default:
                         break;
                 }
@@ -1169,7 +1162,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             return horizontalOffset.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
-                    case CommonEnums.CuttingStrategy.Strategy5:
                     default:
                         break;
                 }
@@ -1196,7 +1188,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             return rightOffset.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomLeft;
-                    case CommonEnums.CuttingStrategy.Strategy5:
                     default:
                         break;
                 }
@@ -1223,7 +1214,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             return forwardOffset.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomLeft : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomLeft;
-                    case CommonEnums.CuttingStrategy.Strategy5:
                     default:
                         break;
                 }

@@ -72,11 +72,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CompleteDimensionTool(CurrentCanvas);
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

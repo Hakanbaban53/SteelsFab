@@ -128,10 +128,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -179,12 +175,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Radius.SetValue(polygonParameter.Radius);
                     }
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -227,11 +217,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtSides, txtCenterPointX, txtCenterPointY);
                     SetFocus(txtRadius);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

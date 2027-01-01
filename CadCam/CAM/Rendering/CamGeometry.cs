@@ -135,7 +135,6 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
                         otherObjects.Add(drawingObject);
                         continue;
-                    case CommonEnums.CutEdgeNotCutEdgeMode.None:
                     default:
                         break;
                 }
@@ -156,7 +155,6 @@ namespace SteelsFab.CadCam.CAM.Rendering
                         case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
                             otherObjects.Add(otherDrawingObject);
                             continue;
-                        case CommonEnums.CutEdgeNotCutEdgeMode.None:
                         default:
                             break;
                     }

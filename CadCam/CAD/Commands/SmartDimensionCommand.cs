@@ -70,12 +70,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ClearPicks();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -151,21 +145,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Curve:
                     ShowRadiusDimension(mousePoint, otherDrawObject, secondDrawObject);
                     break;
-                case CommonEnums.EShape.Ellipse or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                    CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                    CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                    CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or
-                    CommonEnums.EShape.MText or CommonEnums.EShape.RectangleUsingHeightWidth or
-                    CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.LineUsingInputDialog or
-                    CommonEnums.EShape.CircleUsingInputDialog or CommonEnums.EShape.PolygonUsingInputDialog or
-                    CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                    CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                    CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -212,10 +191,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         dimensionToolV = AlignDimensionTool.GetDimesion(alignDimensionParameter);
                         break;
                     }
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }
@@ -313,37 +288,6 @@ namespace SteelsFab.CadCam.CAD.Commands
             return drawObject != null && drawObject.ObjectType switch
             {
                 CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.JoinTool => true,
-                CommonEnums.EShape.Ellipse
-                    or CommonEnums.EShape.Text
-                    or CommonEnums.EShape.ClosedShape
-                    or CommonEnums.EShape.LeadInLeadOut
-                    or CommonEnums.EShape.CuttingTool
-                    or CommonEnums.EShape.BezierCurve
-                    or CommonEnums.EShape.PolyBezierCurve
-                    or CommonEnums.EShape.Remnant
-                    or CommonEnums.EShape.Dimension
-                    or CommonEnums.EShape.Insert
-                    or CommonEnums.EShape.Spline
-                    or CommonEnums.EShape.MText
-                    or CommonEnums.EShape.RectangleUsingHeightWidth
-                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.EShape.LineUsingInputDialog
-                    or CommonEnums.EShape.CircleUsingInputDialog
-                    or CommonEnums.EShape.PolygonUsingInputDialog
-                    or CommonEnums.EShape.EllipseUsingInputDialog
-                    or CommonEnums.EShape.ErrorTool
-                    or CommonEnums.EShape.Point
-                    or CommonEnums.EShape.Oval
-                    or CommonEnums.EShape.RadiusSlot
-                    or CommonEnums.EShape.CommonCutGuide
-                    or CommonEnums.EShape.CommonCutLeadGuide
-                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.EShape.Square
-                    or CommonEnums.EShape.EquilateralTriangle
-                    or CommonEnums.EShape.Triangle
-                    or CommonEnums.EShape.IrregularShape
-                    or CommonEnums.EShape.Image
-                    or CommonEnums.EShape.TextMark => false,
                 _ => false,
             };
         }

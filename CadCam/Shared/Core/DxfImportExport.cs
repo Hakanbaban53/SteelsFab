@@ -584,11 +584,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     CommonEnums.DimensionType.Horizontal => Math.Abs(source.SecondReferencePoint.XWhole - source.FirstReferencePoint.XWhole),
                     CommonEnums.DimensionType.Vertical => Math.Abs(source.SecondReferencePoint.YWhole - source.FirstReferencePoint.YWhole),
-                    CommonEnums.DimensionType.Diagonal
-                        or CommonEnums.DimensionType.Align
-                        or CommonEnums.DimensionType.Angular
-                        or CommonEnums.DimensionType.Diameter
-                        or CommonEnums.DimensionType.Radius => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint),
                     _ => PointHelper.Distance(source.FirstReferencePoint, source.SecondReferencePoint)
                 };
                 TextParameter parameter = label.TextParam;
@@ -1074,7 +1069,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         };
                         return VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
                     }
-                case CommonEnums.DimensionType.Diagonal:
                 default:
                     return null;
                 case CommonEnums.DimensionType.Align:

@@ -46,9 +46,6 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 CommonEnums.EOperationMode.Marking => 100,
                 CommonEnums.EOperationMode.OpenShape => 40,
-                CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop or CommonEnums.EOperationMode.MicroJoint => 93,
-                CommonEnums.EOperationMode.CommonCutConsider
-                    or CommonEnums.EOperationMode.CommoncutIgnore => 93,
                 _ => 93,
             };
         }

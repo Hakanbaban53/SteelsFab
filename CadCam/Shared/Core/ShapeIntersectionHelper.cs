@@ -1678,7 +1678,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return 0;
                     }
                     return 2;
-                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     if (LineHelper.IsFloatingPointInLine(ref fixedLine.X1, ref fixedLine.Y1, ref fixedLine.X2, ref fixedLine.Y2, ref ix, ref iy, ref tolerance) && LineHelper.IsFloatingPointInLine(ref movingLine.X1, ref movingLine.Y1, ref movingLine.X2, ref movingLine.Y2, ref ix, ref iy, ref tolerance))
@@ -2133,7 +2132,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return 0;
                     }
                     return 2;
-                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     return 1;
@@ -2715,7 +2713,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return 0;
                     }
                     return 2;
-                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     return 1;

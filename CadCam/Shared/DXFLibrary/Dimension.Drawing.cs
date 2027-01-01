@@ -36,11 +36,6 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     AddReplace(15, CircumferencePoint.X);
                     AddReplace(25, CircumferencePoint.Y);
                     break;
-                case CommonEnums.DimensionType.Horizontal:
-                case CommonEnums.DimensionType.Vertical:
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Align:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

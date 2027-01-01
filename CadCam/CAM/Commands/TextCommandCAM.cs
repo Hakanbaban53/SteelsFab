@@ -207,7 +207,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         MarkOtherParts(camShape, otherCamShapes, ApplyOperationMode != CommonEnums.ApplyOperationMode.AllIdenticalParts, markings, location);
                     }
                     break;
-                case CommonEnums.ApplyOperationMode.Cancel:
                 default:
                     break;
             }
@@ -597,7 +596,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         IsForRemnantMarking = true
                     };
                     break;
-                case TextCommand.TextToolsCommandType.TextToVectorTool:
                 default:
                     break;
             }
@@ -709,7 +707,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 case IntersectionDetectionHelper.IntersectionResult.IsInside:
                                     markingFailType = MarkingFailType.MarkingShapeIsOutOfShape;
                                     return false;
-                                case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                 default:
                                     break;
                             }
@@ -718,7 +715,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                         markingFailType = MarkingFailType.MarkingShapeIsBigger;
                         return false;
-                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                     default:
                         break;
                 }

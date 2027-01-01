@@ -60,9 +60,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandSenderType.MouseMove:
                     PreviewAtPointer(canvas);
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseUp:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }

@@ -185,12 +185,6 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
                     break;
-                case CommonEnums.DimensionType.Horizontal:
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Align:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

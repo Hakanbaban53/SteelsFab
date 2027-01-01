@@ -130,7 +130,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     BevelCuttingType.Top => contour.TopBevelCloseShape ?? contour,
                     BevelCuttingType.Bottom => contour.BottomBevelCloseShape ?? contour,
-                    BevelCuttingType.Side => contour,
                     _ => contour
                 };
                 sideContour = lastCut.OriginalSideCloseShape;

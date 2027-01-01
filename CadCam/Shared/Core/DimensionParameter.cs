@@ -235,10 +235,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 case CommonEnums.DimensionType.Align:
                     num = Math.Round(Math.Abs(PointHelper.Distance(p1, p2)), 4);
                     break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }
@@ -270,8 +266,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 case CommonEnums.DimensionType.Diameter:
                     result = DiameterDimensionHelper.GetDimensionObjects(@object, dimensionLocationPoint, DimensionType);
                     break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

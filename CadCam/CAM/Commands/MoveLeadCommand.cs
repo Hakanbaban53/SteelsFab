@@ -101,7 +101,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
                     MoveLeadInParts(camCanvas, part, contour, point, hit.IsInnerContour, samePositionOnly: false);
                     break;
-                case CommonEnums.ApplyOperationMode.Cancel:
                 default:
                     break;
             }

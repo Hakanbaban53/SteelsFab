@@ -67,11 +67,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     secondEmpty = CurrentCanvas.GetStatusBarMessage("CLICK_ON_ARROW_TO_SELECT_DIRECTION") + ", " + CurrentCanvas.GetStatusBarMessage("PRESS_I_TO_START_NEW_PATTERN");
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

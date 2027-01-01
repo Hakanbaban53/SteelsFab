@@ -235,7 +235,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 return;
                             }
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }

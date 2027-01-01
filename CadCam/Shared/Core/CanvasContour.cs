@@ -232,15 +232,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
                     contour = DescribePoints(item.ShapeParam.Points);
                     break;
-                case CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
-                    CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or
-                    CommonEnums.EShape.RectangleUsingHeightWidth or CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                    CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
-                    CommonEnums.EShape.PolygonUsingInputDialog or CommonEnums.EShape.EllipseUsingInputDialog or
-                    CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                    CommonEnums.EShape.IrregularShape or CommonEnums.EShape.TextMark:
                 default:
                     contour = DescribePoints(item.ShapeParam.Points);
                     break;
@@ -432,10 +423,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 CommonEnums.EOperationMode.Cutting => cutting,
                 CommonEnums.EOperationMode.Marking => marking,
                 CommonEnums.EOperationMode.OpenShape => open,
-                CommonEnums.EOperationMode.Loop
-                    or CommonEnums.EOperationMode.MicroJoint
-                    or CommonEnums.EOperationMode.CommonCutConsider
-                    or CommonEnums.EOperationMode.CommoncutIgnore => null,
                 _ => null
             };
         }

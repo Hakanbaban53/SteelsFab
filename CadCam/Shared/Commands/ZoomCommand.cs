@@ -19,9 +19,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 case CommandEnums.CommandSenderType.MouseDownRight:
                     canvas.ZoomAt(mousePoint, zoomIn: false);
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseMove:
-                case CommandEnums.CommandSenderType.MouseUp:
                 default:
                     break;
             }

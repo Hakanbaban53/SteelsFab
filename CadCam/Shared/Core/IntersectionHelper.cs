@@ -904,7 +904,6 @@ namespace SteelsFab.CadCam.Shared.Core
                             : 2;
                     }
                     return 2;
-                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     return 1;

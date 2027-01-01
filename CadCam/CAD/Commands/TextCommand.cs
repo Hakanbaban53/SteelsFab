@@ -118,9 +118,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandSenderType.MouseMove:
                     CurrentCanvas.DoInvalidate();
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseUp:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }

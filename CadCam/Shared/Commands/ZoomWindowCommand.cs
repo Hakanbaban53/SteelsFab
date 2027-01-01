@@ -23,8 +23,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case CommandEnums.CommandSenderType.MouseUp:
                         FinishZoomWindow();
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }

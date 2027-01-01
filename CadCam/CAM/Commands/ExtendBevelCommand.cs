@@ -68,11 +68,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     secondEmpty = CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_CTRL_PLUS_TO_MEET_OBJECTS");
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

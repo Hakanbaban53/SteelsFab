@@ -229,7 +229,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 CadRelation.Right => (1, 0),
                 CadRelation.Top => (0, -1),
                 CadRelation.Bottom => (0, 1),
-                CadRelation.Across or CadRelation.Down => throw new ArgumentOutOfRangeException(nameof(edge)),
                 _ => throw new ArgumentOutOfRangeException(nameof(edge))
             };
             LineString ray = boundary.Factory.CreateLineString([new Coordinate(x, y), new Coordinate(x + (dx * reach), y + (dy * reach))]);

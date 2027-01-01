@@ -136,7 +136,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     CommonEnums.FlyCutAxisOption.XAxisCuttingDirection => [[.. Rightward(lines), .. Leftward(lines)], [.. Upward(lines), .. Downward(lines)]],
                     CommonEnums.FlyCutAxisOption.YAxisCuttingDirection => [[.. Upward(lines), .. Downward(lines)], [.. Rightward(lines), .. Leftward(lines)]],
-                    CommonEnums.FlyCutAxisOption.Cancel => [[], []],
                     _ => [[], []],
                 };
         }

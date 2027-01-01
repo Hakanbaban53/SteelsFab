@@ -332,7 +332,6 @@ namespace SteelsFab.Tests
                             scope + "." + member.Tag.ToString(CultureInfo.InvariantCulture));
                     }
                     return;
-                case JsonValueKind.Undefined:
                 default:
                     Assert.Fail("Unexpected fixture JSON.");
                     return;

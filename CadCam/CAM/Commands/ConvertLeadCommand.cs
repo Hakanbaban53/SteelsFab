@@ -87,7 +87,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
                     ConvertOnIdenticalParts(wPFCamCanvas, leadPoint, samePositionOnly: false);
                     break;
-                case CommonEnums.ApplyOperationMode.Cancel:
                 default:
                     break;
             }

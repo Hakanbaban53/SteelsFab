@@ -167,11 +167,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandStatusExtended.Step2:
                     message = "Completed";
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

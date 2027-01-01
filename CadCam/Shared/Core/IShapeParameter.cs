@@ -175,7 +175,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return true;
                     }
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }

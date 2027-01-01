@@ -285,10 +285,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.EOperationMode.CommoncutIgnore:
                         perimeter -= CalculatePerimeter(current);
                         break;
-                    case CommonEnums.EOperationMode.Cutting:
-                    case CommonEnums.EOperationMode.Marking:
-                    case CommonEnums.EOperationMode.OpenShape:
-                    case CommonEnums.EOperationMode.CommonCutConsider:
                     default:
                         break;
                 }

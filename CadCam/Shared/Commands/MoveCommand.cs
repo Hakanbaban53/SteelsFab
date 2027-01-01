@@ -164,12 +164,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 case CommandEnums.CommandStatusExtended.Step2:
                     HandleMouseMove(CommandParam.MousePoint);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -211,7 +205,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 case CommandEnums.CommandSenderType.MouseUp:
                     FinishDrag();
                     break;
-                case CommandEnums.CommandSenderType.None:
                 default:
                     break;
             }
@@ -265,10 +258,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case CommandEnums.CommandStatusExtended.Step3:
                         message = CurrentCanvas.GetStatusBarMessage("INPUT_DISTANCE_AND_ANGLE");
                         break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
                     default:
                         break;
                 }
@@ -290,10 +279,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case CommandEnums.CommandStatusExtended.Step3:
                         message = CurrentCanvas.GetStatusBarMessage("INPUT_DISTANCE_BETWEEN_ANGLE");
                         break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
                     default:
                         break;
                 }

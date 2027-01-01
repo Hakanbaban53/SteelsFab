@@ -77,7 +77,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         ApplyToOtherParts(otherShapes, referenceShape, samePositionOnly: ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts);
                     }
                     break;
-                case CommonEnums.ApplyOperationMode.Cancel:
                 default:
                     break;
             }

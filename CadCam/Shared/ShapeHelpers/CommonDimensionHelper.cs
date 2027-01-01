@@ -42,10 +42,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 case CommonEnums.DimensionType.Align:
                     result = HitUtil.LineEndpoint(firstUnitPoint, num, offsetBy, isRounded: false);
                     break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }
@@ -66,10 +62,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 case CommonEnums.DimensionType.Align:
                     num = Math.Round(Math.Abs(PointHelper.Distance(firstUnitPoint, secondUnitPoint)), 4);
                     break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

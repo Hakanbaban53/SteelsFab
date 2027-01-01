@@ -102,8 +102,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         defaults = CreatePipeDefaults;
                         getModeProfile = GetPipeConfiguration;
                         break;
-                    case CommonEnums.EApplicationMode.CAD:
-                    case CommonEnums.EApplicationMode.PipeCad:
                     default:
                         path = ConfigurationFileName;
                         defaults = CreateApplicationDefaults;

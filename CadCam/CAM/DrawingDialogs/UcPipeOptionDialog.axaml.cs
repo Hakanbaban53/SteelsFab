@@ -225,7 +225,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     case CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy:
                         tabCuttingDirection.IsVisible = true;
                         break;
-                    case CommonEnums.PipeOptionDialogTabs.PipeSimulation:
                     default:
                         break;
                 }

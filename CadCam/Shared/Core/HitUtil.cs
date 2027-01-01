@@ -361,11 +361,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case ResolveIntersectionStatus.Parallel:
                         resolveIntersectionStatus = LineHelper.GetParallelLinesIntersectionType(line.LineParam, lineParameter, resolveTolerance, ref firstUnitPoint);
                         break;
-                    case ResolveIntersectionStatus.NonIntersecting:
-                    case ResolveIntersectionStatus.Shape1InsideShape2:
-                    case ResolveIntersectionStatus.Shape2InsideShape1:
-                    case ResolveIntersectionStatus.ShapeClosed:
-                    case ResolveIntersectionStatus.Overlaps:
                     default:
                         break;
                 }

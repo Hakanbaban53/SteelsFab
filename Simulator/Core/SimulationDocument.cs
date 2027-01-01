@@ -68,7 +68,6 @@ namespace SteelsFab.Simulator.Core
                     ProgramMotionKind.Rapid => CommonEnums.EOperationMode.CommoncutIgnore,
                     ProgramMotionKind.Feed => CommonEnums.EOperationMode.Loop,
                     ProgramMotionKind.Cut => CommonEnums.EOperationMode.Cutting,
-                    ProgramMotionKind.Mark or null => operation,
                     _ => operation
                 };
                 Operations[i] = operation;
@@ -104,7 +103,6 @@ namespace SteelsFab.Simulator.Core
             {
                 ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
                 ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
-                ProgramMotionKind.Cut or ProgramMotionKind.Mark or null => null,
                 _ => null
             };
         }

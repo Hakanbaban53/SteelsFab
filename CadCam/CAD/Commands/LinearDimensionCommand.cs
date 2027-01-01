@@ -82,11 +82,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ClearPicks();
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -119,12 +114,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandStatusExtended.Step2:
                     secondPick = selection;
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -179,11 +168,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         dimensionToolV = VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
                         break;
                     }
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Align:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }
@@ -418,11 +402,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.DimensionType.Vertical:
                     result = VerticalDimensionTool.GetDimesion(new VerticalDimensionParameter(mousePoint, firstPoint, secondPoint, first.Owner, second.Owner));
                     break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Align:
-                case CommonEnums.DimensionType.Angular:
-                case CommonEnums.DimensionType.Diameter:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

@@ -103,11 +103,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
                 default:
                     break;
             }
@@ -162,11 +157,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EndAngle.SetValue(arcParameter.EndAngle);
                     mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, roundToWhole: false);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
                 default:
                     break;
             }
@@ -200,11 +190,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY, txtRadius, txtStartAngle);
                     SetFocus(txtEndAngle);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
                 default:
                     break;
             }

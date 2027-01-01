@@ -86,8 +86,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 IconKind.Error => ("detecterror", "ThemeDanger"),
                 IconKind.Warning => ("detecterror", "ThemeWarning"),
                 IconKind.Question => ("help", "ThemeAccent"),
-                IconKind.None
-                    or IconKind.Information => ("about", "ThemeAccent"),
                 _ => ("about", "ThemeAccent")
             };
             imgMessageBoxIcon.IconName = name;

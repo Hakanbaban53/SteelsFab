@@ -115,9 +115,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandSenderType.MouseUp:
                     HandleSelectionStep();
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDown:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }

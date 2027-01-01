@@ -195,9 +195,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                         CollisionStatus otherCollisionStatus = new(CollisionStatus.IntersectionStatus.Intersection);
                                         return CommonCutGeometry.ToNestingResult(otherCollisionStatus);
                                     }
-                                case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                                case IntersectionDetectionHelper.IntersectionResult.IsInside:
-                                case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                 default:
                                     break;
                             }

@@ -69,10 +69,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         break;
                     case CommandEnums.CommandType.RemnantDelete:
                         break;
-                    case CommandEnums.CommandType.DimensionHorizontal or CommandEnums.CommandType.DimensionVertical or
-                        CommandEnums.CommandType.DimensionDiagonal or CommandEnums.CommandType.MirrorHorizontal or
-                        CommandEnums.CommandType.MirroVertical or CommandEnums.CommandType.DimensionPolar or
-                        CommandEnums.CommandType.DimensionAngular or CommandEnums.CommandType.DimensionDiameter:
                     default:
                         break;
                 }
@@ -102,9 +98,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandSenderType.MouseMove:
                     PreviewRemnantPoint(mousePoint);
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseUp:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }

@@ -184,7 +184,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     case BevelCuttingType.Bottom:
                         isOuterShape = !closeShape.IsOuterShape;
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -246,7 +245,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 case BevelCuttingType.Bottom:
                     result = closeShape.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.BottomHeight > 0.0);
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }
@@ -391,7 +389,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 case BevelCuttingType.Bottom:
                     contour.IsBottomBevelDirty = offsetContour.IsBottomBevelDirty;
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }
@@ -434,7 +431,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                     orphaned.AddRange(offsetEdge.BevelObjects.BottomBevelAttachedObjects);
                                 }
                                 break;
-                            case BevelCuttingType.Side:
                             default:
                                 break;
                         }
@@ -469,7 +465,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 edge.BevelObjects.BottomBevelAttachedObjects.AddRange(offsetEdge.BevelObjects.BottomBevelAttachedObjects);
                             }
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -490,7 +485,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     case BevelCuttingType.Bottom:
                         edge.BevelObjects.BottomBevelAttachedObjects.AddRange(bevelObjects);
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -566,7 +560,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         case BevelCuttingType.Bottom:
                             drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -746,7 +739,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShape);
                         GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShape.BottomBevelCloseShape);
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }

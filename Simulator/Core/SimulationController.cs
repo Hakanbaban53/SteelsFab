@@ -630,8 +630,6 @@ namespace SteelsFab.Simulator.Core
                 null => piercing,
                 CommonEnums.EOperationMode.Marking => marking,
                 CommonEnums.EOperationMode.OpenShape => openShape,
-                CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.Loop or CommonEnums.EOperationMode.MicroJoint
-                    or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore => cut,
                 _ => cut
             };
         }

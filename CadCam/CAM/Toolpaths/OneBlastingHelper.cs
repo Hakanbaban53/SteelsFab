@@ -357,7 +357,6 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             item.ShapeParam.Bevel.BottomAngle = 0.0;
                             item.ShapeParam.Bevel.BottomHeight = 0.0;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -522,7 +521,6 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         case HitUtil.ResolveIntersectionStatus.ShapeClosed:
                             return;
-                        case HitUtil.ResolveIntersectionStatus.NonIntersecting:
                         default:
                             continue;
                         case HitUtil.ResolveIntersectionStatus.Shape1InsideShape2:

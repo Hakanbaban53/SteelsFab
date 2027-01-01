@@ -162,7 +162,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         break;
                     }
-                case CommonEnums.CheckLeadPointValidation.None:
                 default:
                     break;
             }
@@ -195,46 +194,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     CommonEnums.EShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)drawObject),
                     CommonEnums.EShape.Curve => (CurveTool)drawObject,
-                    CommonEnums.EShape.Line
-                        or CommonEnums.EShape.Circle
-                        or CommonEnums.EShape.Rectangle
-                        or CommonEnums.EShape.Ellipse
-                        or CommonEnums.EShape.PolyLine
-                        or CommonEnums.EShape.Polygon
-                        or CommonEnums.EShape.Text
-                        or CommonEnums.EShape.ClosedShape
-                        or CommonEnums.EShape.LeadInLeadOut
-                        or CommonEnums.EShape.CAMShape
-                        or CommonEnums.EShape.CuttingTool
-                        or CommonEnums.EShape.Arc2
-                        or CommonEnums.EShape.Arc3
-                        or CommonEnums.EShape.BezierCurve
-                        or CommonEnums.EShape.PolyBezierCurve
-                        or CommonEnums.EShape.Remnant
-                        or CommonEnums.EShape.Dimension
-                        or CommonEnums.EShape.Insert
-                        or CommonEnums.EShape.Spline
-                        or CommonEnums.EShape.MText
-                        or CommonEnums.EShape.RectangleUsingHeightWidth
-                        or CommonEnums.EShape.RectangleUsingStartPointEndPoint
-                        or CommonEnums.EShape.LineUsingInputDialog
-                        or CommonEnums.EShape.CircleUsingInputDialog
-                        or CommonEnums.EShape.PolygonUsingInputDialog
-                        or CommonEnums.EShape.EllipseUsingInputDialog
-                        or CommonEnums.EShape.ErrorTool
-                        or CommonEnums.EShape.Point
-                        or CommonEnums.EShape.Oval
-                        or CommonEnums.EShape.RadiusSlot
-                        or CommonEnums.EShape.CommonCutGuide
-                        or CommonEnums.EShape.CommonCutLeadGuide
-                        or CommonEnums.EShape.CommonCutLeadDirectionGuide
-                        or CommonEnums.EShape.JoinTool
-                        or CommonEnums.EShape.Square
-                        or CommonEnums.EShape.EquilateralTriangle
-                        or CommonEnums.EShape.Triangle
-                        or CommonEnums.EShape.IrregularShape
-                        or CommonEnums.EShape.Image
-                        or CommonEnums.EShape.TextMark => null,
                     _ => null
                 };
                 if (curve == null)

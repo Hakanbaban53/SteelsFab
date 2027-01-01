@@ -87,12 +87,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 case CommonEnums.EShape.JoinTool:
                     drawObject = JoinTool.GetJoinTool((JointToolParameter)shapeParam);
                     break;
-                case CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                    CommonEnums.EShape.ErrorTool or CommonEnums.EShape.CommonCutGuide or
-                    CommonEnums.EShape.CommonCutLeadGuide or CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                    CommonEnums.EShape.TextMark:
                 default:
                     break;
             }
@@ -135,29 +129,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 CommonEnums.EShape.Point => CreateShape(shape, new PointParameter(point)),
                 CommonEnums.EShape.Oval => CreateShape(shape, new OvalParameter(point)),
                 CommonEnums.EShape.RadiusSlot => CreateShape(shape, new RadiusSlotParameter(point)),
-                CommonEnums.EShape.ClosedShape
-                    or CommonEnums.EShape.LeadInLeadOut
-                    or CommonEnums.EShape.CAMShape
-                    or CommonEnums.EShape.Dimension
-                    or CommonEnums.EShape.Insert
-                    or CommonEnums.EShape.MText
-                    or CommonEnums.EShape.RectangleUsingHeightWidth
-                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.EShape.LineUsingInputDialog
-                    or CommonEnums.EShape.CircleUsingInputDialog
-                    or CommonEnums.EShape.PolygonUsingInputDialog
-                    or CommonEnums.EShape.EllipseUsingInputDialog
-                    or CommonEnums.EShape.ErrorTool
-                    or CommonEnums.EShape.CommonCutGuide
-                    or CommonEnums.EShape.CommonCutLeadGuide
-                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.EShape.JoinTool
-                    or CommonEnums.EShape.Square
-                    or CommonEnums.EShape.EquilateralTriangle
-                    or CommonEnums.EShape.Triangle
-                    or CommonEnums.EShape.IrregularShape
-                    or CommonEnums.EShape.Image
-                    or CommonEnums.EShape.TextMark => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
                 _ => throw new NotSupportedException("ShapeFactory: Invalid Shape Request.  Please add Shape in Factory."),
             };
         }

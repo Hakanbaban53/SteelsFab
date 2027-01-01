@@ -137,11 +137,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.CanvasLayers.DimensionLayer:
                         undoRedoBuffer.AddCommand(new UndoRedoRemove(this, [.. SelectedObjects]));
                         break;
-                    case CommonEnums.CanvasLayers.BackgroundLayer:
-                    case CommonEnums.CanvasLayers.InformerLayer:
-                    case CommonEnums.CanvasLayers.SnapPointLayer:
-                    case CommonEnums.CanvasLayers.CrossHairLinesLayer:
-                    case CommonEnums.CanvasLayers.TemporaryLayer:
                     default:
                         break;
                 }

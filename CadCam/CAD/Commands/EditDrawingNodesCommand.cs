@@ -68,8 +68,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                             PlaceDraggedNode();
                         }
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }
@@ -631,8 +629,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                     endNeighbors = FindConnectedNodes(ShapeHelper.GetEndPoint(selected.DrawingObject), candidates);
                     break;
-                case CommonEnums.DrawingObjectPointType.MidPoint:
-                case CommonEnums.DrawingObjectPointType.CenterPoint:
                 default:
                     break;
             }
@@ -695,8 +691,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     start = arcParameter.StartPoint;
                     end = newPoint;
                     break;
-                case CommonEnums.DrawingObjectPointType.MidPoint:
-                case CommonEnums.DrawingObjectPointType.CenterPoint:
                 default:
                     break;
             }

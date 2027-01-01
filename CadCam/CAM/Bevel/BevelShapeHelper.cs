@@ -88,7 +88,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             switch (bevelType)
             {
-                case BevelCuttingType.Side:
                 default:
                     return false;
                 case BevelCuttingType.Top:
@@ -162,7 +161,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 break;
                             }
                             return false;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -199,7 +197,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         num = bevel.BottomAngle;
                         topHeight = bevel.BottomHeight;
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -234,7 +231,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 return false;
                             }
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -263,7 +259,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     case BevelCuttingType.Bottom:
                         num = bevel.BottomHeight;
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -302,7 +297,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 case BevelCuttingType.Bottom:
                                     topHeight = drawingObject.ShapeParam.Bevel.BottomHeight;
                                     break;
-                                case BevelCuttingType.Side:
                                 default:
                                     break;
                             }
@@ -372,7 +366,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         case BevelCuttingType.Bottom:
                             num = firstBevel.TopHeight;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -389,7 +382,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             bottomHeight = nextBevel.TopHeight;
                             topHeight = nextBevel.BottomHeight;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -420,7 +412,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     BevelCuttingType.Top => closeShape.TopBevelCloseShape,
                     BevelCuttingType.Bottom => closeShape.BottomBevelCloseShape,
-                    BevelCuttingType.Side => null,
                     _ => null,
                 }
                 : null;
@@ -445,7 +436,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         case BevelCuttingType.Bottom:
                             item.ShapeParam.Bevel.OffsetBottomBevel = isOffset;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -460,7 +450,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 BevelCuttingType.Top => GetDistinctObjects(drawObjects, item => (item.BevelObjects.TopBevelObject, item.BevelObjects.TopBevelAttachedObjects)),
                 BevelCuttingType.Bottom => GetDistinctObjects(drawObjects, item => (item.BevelObjects.BottomBevelObject, item.BevelObjects.BottomBevelAttachedObjects)),
-                BevelCuttingType.Side => throw new ArgumentOutOfRangeException(nameof(bevelType)),
                 _ => throw new ArgumentOutOfRangeException(nameof(bevelType)),
             };
         }
@@ -676,7 +665,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             topAngle = secondDrawObject.ShapeParam.Bevel.BottomAngle;
                             secondBevelHeight = secondDrawObject.ShapeParam.Bevel.BottomHeight;
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -1017,7 +1005,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 case BevelCuttingType.Bottom:
                     result = [.. beveled.Where(edge => edge.ShapeParam.Bevel is { } bevel && bevel.BottomAngle == angle && bevel.BottomHeight == height)];
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }
@@ -1092,7 +1079,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 List<BevelCuttingType> bevelCuttingSequence = bevelSetting.BevelCuttingSequence;
                 switch (bevelType)
                 {
-                    case BevelCuttingType.Side:
                     default:
                         if ((bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Top) || (bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Top && bevelCuttingSequence[2] == BevelCuttingType.Side) || (bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Side))
                         {
@@ -1137,7 +1123,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 switch (bevelType)
                 {
-                    case BevelCuttingType.Side:
                     default:
                         if ((bevelCuttingTypes[0] == BevelCuttingType.Bottom && bevelCuttingTypes[1] == BevelCuttingType.Side && bevelCuttingTypes[2] == BevelCuttingType.Top) || (bevelCuttingTypes[0] == BevelCuttingType.Bottom && bevelCuttingTypes[1] == BevelCuttingType.Top && bevelCuttingTypes[2] == BevelCuttingType.Side) || (bevelCuttingTypes[0] == BevelCuttingType.Top && bevelCuttingTypes[1] == BevelCuttingType.Bottom && bevelCuttingTypes[2] == BevelCuttingType.Side))
                         {

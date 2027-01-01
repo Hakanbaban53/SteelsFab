@@ -620,7 +620,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 case CommonEnums.EApplicationMode.CAD:
                     GetConfiguration().ActivateMeasurementContext();
                     break;
-                case CommonEnums.EApplicationMode.PipeCad:
                 default:
                     break;
             }
@@ -1326,7 +1325,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return RulerStyle switch
             {
                 CommonEnums.RulerStyle.Thin => 30,
-                CommonEnums.RulerStyle.Thick => 50,
                 _ => 50,
             };
         }

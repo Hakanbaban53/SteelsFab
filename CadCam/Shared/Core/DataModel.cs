@@ -190,10 +190,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.CanvasLayers.TemporaryLayer:
                         TemporaryLayer.AddObject(drawobject);
                         return;
-                    case CommonEnums.CanvasLayers.ActiveLayer:
-                    case CommonEnums.CanvasLayers.InformerLayer:
-                    case CommonEnums.CanvasLayers.InActiveLayer:
-                    case CommonEnums.CanvasLayers.SnapPointLayer:
                     default:
                         break;
                 }
@@ -243,10 +239,6 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                         }
                         break;
-                    case CommonEnums.CanvasLayers.ActiveLayer:
-                    case CommonEnums.CanvasLayers.InformerLayer:
-                    case CommonEnums.CanvasLayers.InActiveLayer:
-                    case CommonEnums.CanvasLayers.SnapPointLayer:
                     default:
                         if (!HasLayer(layer))
                         {
@@ -336,11 +328,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         case CommonEnums.CanvasLayers.DimensionLayer:
                             UndoRedoBuffer.AddCommand(new UndoRedoRemove(layer, objShape));
                             break;
-                        case CommonEnums.CanvasLayers.BackgroundLayer:
-                        case CommonEnums.CanvasLayers.InformerLayer:
-                        case CommonEnums.CanvasLayers.SnapPointLayer:
-                        case CommonEnums.CanvasLayers.CrossHairLinesLayer:
-                        case CommonEnums.CanvasLayers.TemporaryLayer:
                         default:
                             break;
                     }
@@ -384,7 +371,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
                         break;
-                    case CommonEnums.CanvasLayers.TemporaryLayer:
                     default:
                         break;
                 }
@@ -426,7 +412,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
                         break;
-                    case CommonEnums.CanvasLayers.TemporaryLayer:
                     default:
                         break;
                 }

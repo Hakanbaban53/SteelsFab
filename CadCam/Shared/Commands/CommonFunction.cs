@@ -46,7 +46,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CommonEnums.ELanguare.Portugese => "pt-PT",
                 CommonEnums.ELanguare.Spanish => "es-ES",
                 CommonEnums.ELanguare.German => "de-DE",
-                CommonEnums.ELanguare.English => "en-US",
                 _ => "en-US"
             });
         }

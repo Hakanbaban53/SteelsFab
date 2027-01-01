@@ -103,11 +103,6 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 CommonEnums.EOperationMode.Cutting => ProductionRole.Cut,
                 CommonEnums.EOperationMode.Marking => ProductionRole.Marking,
-                CommonEnums.EOperationMode.OpenShape
-                    or CommonEnums.EOperationMode.Loop
-                    or CommonEnums.EOperationMode.MicroJoint
-                    or CommonEnums.EOperationMode.CommonCutConsider
-                    or CommonEnums.EOperationMode.CommoncutIgnore => ProductionRole.Unspecified,
                 _ => ProductionRole.Unspecified
             }
             : ProductionRole;
@@ -258,10 +253,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.EOperationMode.OpenShape:
                         DrawShapeDx(target, canvas, target.DisplayBrush.OpenShapeBrush, null, target.StrokeWidth);
                         break;
-                    case CommonEnums.EOperationMode.Cutting:
-                    case CommonEnums.EOperationMode.Loop:
-                    case CommonEnums.EOperationMode.CommonCutConsider:
-                    case CommonEnums.EOperationMode.CommoncutIgnore:
                     default:
                         DrawShapeDx(target, canvas, target.DisplayBrush.DrawingBrush, null, target.StrokeWidth);
                         break;

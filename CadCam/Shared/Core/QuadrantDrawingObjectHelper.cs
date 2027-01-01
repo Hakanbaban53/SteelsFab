@@ -18,7 +18,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeCloseShapeWithPerimeter(AddErrorData(result, drawObject), drawObject)),
                     CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeCloseShape(drawObject)),
                     CommonEnums.QuadrantWiseOperationType.GetContour => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeContour(drawObject)),
-                    CommonEnums.QuadrantWiseOperationType.CreateCamShape => null,
                     _ => null,
                 };
         }

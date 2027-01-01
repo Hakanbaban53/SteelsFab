@@ -64,7 +64,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                     break;
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }
@@ -305,8 +304,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return angular2LineDimension;
                     }
                     return null;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     return null;
                 case CommonEnums.DimensionType.Diameter:

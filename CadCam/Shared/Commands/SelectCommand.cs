@@ -101,8 +101,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case CommandEnums.CommandSenderType.MouseUp:
                         HandlePointerUp();
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }

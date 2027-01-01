@@ -63,11 +63,6 @@ internal class LeadFormulas
                 radius = 3.0 * input.LeadSize;
                 length = (radius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
                 break;
-            case CommonEnums.LeadFormulaType.LineLine:
-            case CommonEnums.LeadFormulaType.LineArc:
-            case CommonEnums.LeadFormulaType.ArcLine:
-            case CommonEnums.LeadFormulaType.ArcArc:
-            case CommonEnums.LeadFormulaType.Ellipse:
             default:
                 break;
         }
@@ -95,11 +90,6 @@ internal class LeadFormulas
                 radius = 3.0 * input.LeadSize;
                 length = (1.5 * input.LeadSize) + input.ExtraOffset;
                 break;
-            case CommonEnums.LeadFormulaType.LineLine:
-            case CommonEnums.LeadFormulaType.LineArc:
-            case CommonEnums.LeadFormulaType.ArcLine:
-            case CommonEnums.LeadFormulaType.ArcArc:
-            case CommonEnums.LeadFormulaType.Ellipse:
             default:
                 break;
         }
@@ -155,9 +145,6 @@ internal class LeadFormulas
                 outRadius = 2.0 * input.LeadSize;
                 outLength = (outRadius * 2.0 * 3.14 / 4.0) + input.ExtraOffset;
                 break;
-            case CommonEnums.LeadFormulaType.Ellipse:
-            case CommonEnums.LeadFormulaType.OnlyLine:
-            case CommonEnums.LeadFormulaType.OnlyArc:
             default:
                 break;
         }
@@ -189,11 +176,6 @@ internal class LeadFormulas
                 length = (radius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
                 FitLeadInToHole(input, ref radius, ref length);
                 break;
-            case CommonEnums.LeadFormulaType.LineLine:
-            case CommonEnums.LeadFormulaType.LineArc:
-            case CommonEnums.LeadFormulaType.ArcLine:
-            case CommonEnums.LeadFormulaType.ArcArc:
-            case CommonEnums.LeadFormulaType.Ellipse:
             default:
                 break;
         }
@@ -219,11 +201,6 @@ internal class LeadFormulas
                 radius = millimeter;
                 length = millimeter;
                 break;
-            case CommonEnums.LeadFormulaType.LineLine:
-            case CommonEnums.LeadFormulaType.LineArc:
-            case CommonEnums.LeadFormulaType.ArcLine:
-            case CommonEnums.LeadFormulaType.ArcArc:
-            case CommonEnums.LeadFormulaType.Ellipse:
             default:
                 break;
         }
@@ -271,9 +248,6 @@ internal class LeadFormulas
                 outRadius = millimeter;
                 outLength = millimeter;
                 break;
-            case CommonEnums.LeadFormulaType.Ellipse:
-            case CommonEnums.LeadFormulaType.OnlyLine:
-            case CommonEnums.LeadFormulaType.OnlyArc:
             default:
                 break;
         }
@@ -331,43 +305,6 @@ internal class LeadFormulas
                 CommonEnums.EShape.Arc3 => ((Arc3Parameter)drawObject.ShapeParam).Radius,
                 CommonEnums.EShape.Circle => ((CircleParameter)drawObject.ShapeParam).Radius,
                 CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 => ((ArcParameter)drawObject.ShapeParam).Radius,
-                CommonEnums.EShape.Line
-                    or CommonEnums.EShape.Rectangle
-                    or CommonEnums.EShape.Ellipse
-                    or CommonEnums.EShape.PolyLine
-                    or CommonEnums.EShape.Polygon
-                    or CommonEnums.EShape.Text
-                    or CommonEnums.EShape.ClosedShape
-                    or CommonEnums.EShape.LeadInLeadOut
-                    or CommonEnums.EShape.CAMShape
-                    or CommonEnums.EShape.CuttingTool
-                    or CommonEnums.EShape.BezierCurve
-                    or CommonEnums.EShape.PolyBezierCurve
-                    or CommonEnums.EShape.Remnant
-                    or CommonEnums.EShape.Dimension
-                    or CommonEnums.EShape.Insert
-                    or CommonEnums.EShape.Spline
-                    or CommonEnums.EShape.MText
-                    or CommonEnums.EShape.RectangleUsingHeightWidth
-                    or CommonEnums.EShape.RectangleUsingStartPointEndPoint
-                    or CommonEnums.EShape.LineUsingInputDialog
-                    or CommonEnums.EShape.CircleUsingInputDialog
-                    or CommonEnums.EShape.PolygonUsingInputDialog
-                    or CommonEnums.EShape.EllipseUsingInputDialog
-                    or CommonEnums.EShape.ErrorTool
-                    or CommonEnums.EShape.Point
-                    or CommonEnums.EShape.Oval
-                    or CommonEnums.EShape.RadiusSlot
-                    or CommonEnums.EShape.CommonCutGuide
-                    or CommonEnums.EShape.CommonCutLeadGuide
-                    or CommonEnums.EShape.CommonCutLeadDirectionGuide
-                    or CommonEnums.EShape.JoinTool
-                    or CommonEnums.EShape.Square
-                    or CommonEnums.EShape.EquilateralTriangle
-                    or CommonEnums.EShape.Triangle
-                    or CommonEnums.EShape.IrregularShape
-                    or CommonEnums.EShape.Image
-                    or CommonEnums.EShape.TextMark => 0.0,
                 _ => 0.0,
             };
     }

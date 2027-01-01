@@ -82,12 +82,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     ((Arc3Parameter)drawingObject.ShapeParam).P3 = mousePoint;
                     MinRadius = (Length.Value / 2.0).RoundToThreePrecision();
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -181,10 +175,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = StartPoint.Point;
                     break;
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -213,12 +203,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         return true;
                     }
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -250,11 +234,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtStartPointX, txtStartPointY, txtLength, txtAngle);
                     SetFocus(txtRadius);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

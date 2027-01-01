@@ -201,11 +201,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
-                    OperationMode.Cutting
-                        or OperationMode.Loop
-                        or OperationMode.MicroJoint
-                        or OperationMode.CommonCutConsider
-                        or OperationMode.CommoncutIgnore => colors.DrawingColor,
                     _ => colors.DrawingColor
                 };
                 target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
@@ -224,11 +219,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
-                    OperationMode.Cutting
-                        or OperationMode.Loop
-                        or OperationMode.MicroJoint
-                        or OperationMode.CommonCutConsider
-                        or OperationMode.CommoncutIgnore => colors.DrawingColor,
                     _ => colors.DrawingColor
                 }
             };

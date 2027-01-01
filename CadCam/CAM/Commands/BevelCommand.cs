@@ -240,7 +240,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Top, isOffset: true);
                                         }
                                         break;
-                                    case BevelCuttingType.Side:
                                     default:
                                         break;
                                 }
@@ -411,7 +410,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case BevelCuttingType.Bottom:
                     list = BevelShapeHelper.FindEdgesWithBevel(BevelCuttingType.Bottom, bevel.BottomAngle, bevel.BottomHeight, secondDrawObjects);
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }
@@ -559,7 +557,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         break;
                     }
-                case CommonEnums.ApplyOperationMode.Cancel:
                 default:
                     break;
             }

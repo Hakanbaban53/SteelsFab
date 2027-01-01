@@ -262,7 +262,6 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 CollisionStatus.IntersectionStatus.NoIntersection => new ShapeIntersectionResult(CommonEnums.EIntersectionResult.NotIntersect),
                 CollisionStatus.IntersectionStatus.Intersection => new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsIntersect, collision.CollisionRemovalDistanceY),
-                CollisionStatus.IntersectionStatus.IsInside => new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsInSide, collision.CollisionRemovalDistanceY),
                 _ => new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsInSide, collision.CollisionRemovalDistanceY)
             };
         }

@@ -122,21 +122,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
             {
                 SnapPointType.OriginSnapPoint => colors.OriginPointColor,
                 SnapPointType.AcquiredSnapPoint => colors.AcquiredSnapPointColor,
-                SnapPointType.GridSnapPoint
-                    or SnapPointType.CenterSnapPoint
-                    or SnapPointType.DivisionSnapPoint
-                    or SnapPointType.FromSnapPoint
-                    or SnapPointType.IntersectSnapPoint
-                    or SnapPointType.InsertionSnapPoint
-                    or SnapPointType.MidPointSnapPoint
-                    or SnapPointType.NearestSnapPoint
-                    or SnapPointType.NodeSnapPoint
-                    or SnapPointType.PerpendicularSnapPoint
-                    or SnapPointType.QuadrantSnapPoint
-                    or SnapPointType.TangentSnapPoint
-                    or SnapPointType.VertexSnapPoint
-                    or SnapPointType.TemporaryTrackSnapPoint
-                    or SnapPointType.ExtensionSnapPoint => colors.SnapPointColor,
                 _ => colors.SnapPointColor,
             };
             DrawMarker(geometry, color, CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);

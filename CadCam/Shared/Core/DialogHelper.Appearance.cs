@@ -60,8 +60,6 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     CommonEnums.MessageBoxButtons.Ok or CommonEnums.MessageBoxButtons.DoNotShowAgainOk => CommonEnums.MessageBoxResult.Ok,
                     CommonEnums.MessageBoxButtons.YesNo => CommonEnums.MessageBoxResult.No,
-                    CommonEnums.MessageBoxButtons.OkCancel or CommonEnums.MessageBoxButtons.ContinueCancel
-                        or CommonEnums.MessageBoxButtons.YesNoCancel => CommonEnums.MessageBoxResult.Cancel,
                     _ => CommonEnums.MessageBoxResult.Cancel
                 };
             }

@@ -1109,7 +1109,6 @@ namespace SteelsFab.Desktop.Windows
             return rulerStyle switch
             {
                 CommonEnums.RulerStyle.Thin => 30.0,
-                CommonEnums.RulerStyle.Thick => 50.0,
                 _ => 50.0,
             };
         }
@@ -2661,7 +2660,6 @@ namespace SteelsFab.Desktop.Windows
                 await ShowAddPart(addPart).ConfigureAwait(true);
                 switch (addPart.NestingType)
                 {
-                    case CommonEnums.NestingAlgorithm.Cancel:
                     default:
                         _ = Configuration.TryCommitJobSettings(CurrentAppMode, configuration);
                         ucPipeOptionDialog = null;
@@ -2765,10 +2763,6 @@ namespace SteelsFab.Desktop.Windows
                     }
                     ShowNestedSheets(addPart, TimeSpan.Zero);
                     break;
-                case CommonEnums.NestingAlgorithm.Cancel:
-                case CommonEnums.NestingAlgorithm.BestFitAutoNesting:
-                case CommonEnums.NestingAlgorithm.IsEditShape:
-                case CommonEnums.NestingAlgorithm.OpenNestFile:
                 default:
                     throw new ArgumentOutOfRangeException(nameof(addPart), addPart.NestingType, null);
                 case CommonEnums.NestingAlgorithm.QuickFitAutoNesting:
@@ -4803,7 +4797,6 @@ namespace SteelsFab.Desktop.Windows
                 case CommonEnums.EApplicationMode.PipeCam:
                     await DeleteSelectedCamSheets().ConfigureAwait(true);
                     break;
-                case CommonEnums.EApplicationMode.PipeCad:
                 default:
                     break;
             }
@@ -4869,7 +4862,6 @@ namespace SteelsFab.Desktop.Windows
                             }
                             break;
                         }
-                    case CommonEnums.EApplicationMode.PipeCad:
                     default:
                         break;
                 }
@@ -4952,7 +4944,6 @@ namespace SteelsFab.Desktop.Windows
                             flag = SaveCamWorkspace(CurrentAppMode, closing: false);
                             break;
                         }
-                    case CommonEnums.EApplicationMode.PipeCad:
                     default:
                         break;
                 }

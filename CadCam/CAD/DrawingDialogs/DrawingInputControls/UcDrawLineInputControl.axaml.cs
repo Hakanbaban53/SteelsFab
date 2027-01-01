@@ -104,11 +104,6 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
                         }
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -169,11 +164,6 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
                     StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = StartPoint.Point;
                     break;
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -222,12 +212,6 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

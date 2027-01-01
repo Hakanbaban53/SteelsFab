@@ -711,7 +711,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     case BevelCuttingType.Bottom:
                         offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -776,7 +775,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         }
                         offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }
@@ -1993,7 +1991,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             }
                             trimmed = true;
                             break;
-                        case HitUtil.ResolveIntersectionStatus.NonIntersecting:
                         default:
                             continue;
                     }
@@ -2445,7 +2442,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 case BevelCuttingType.Bottom:
                     flag = bevel.BottomHeight > 0.0 && bevel.BottomAngle > 0.0;
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }
@@ -2462,7 +2458,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         case BevelCuttingType.Bottom:
                             isContourInside = IsContourInside(secondCloseShape, firstCloseShape);
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }
@@ -2484,7 +2479,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         case BevelCuttingType.Bottom:
                             isContourInside = IsContourInside(firstCloseShape, secondCloseShape);
                             break;
-                        case BevelCuttingType.Side:
                         default:
                             break;
                     }

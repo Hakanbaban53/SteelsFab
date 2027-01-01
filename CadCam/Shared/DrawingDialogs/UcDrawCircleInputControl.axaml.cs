@@ -93,12 +93,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         break;
                     }
                 // Step2 needs nothing here: typed values are already applied.
-                case CommandEnums.CommandStatusExtended.Step2:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -143,11 +137,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     CenterPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = CenterPoint.Point;
                     break;
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -181,12 +170,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY);
                     SetFocus(txtDiameter);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

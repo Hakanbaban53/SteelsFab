@@ -206,7 +206,6 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                             dimension.ShapeParam.Layer = layer;
                             break;
                         }
-                    case CommonEnums.DimensionType.Diagonal:
                     default:
                         break;
                 }

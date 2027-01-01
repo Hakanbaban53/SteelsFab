@@ -1000,7 +1000,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.CuttingStrategy.Strategy4:
                     RbtnOuterStrategy4.IsChecked = true;
                     break;
-                case CommonEnums.CuttingStrategy.Strategy5:
                 default:
                     break;
             }

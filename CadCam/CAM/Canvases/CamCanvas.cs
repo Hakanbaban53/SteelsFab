@@ -422,9 +422,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
                             SaveCam();
                         }
                         break;
-                    case MessageBoxResult.None:
-                    case MessageBoxResult.Ok:
-                    case MessageBoxResult.No:
                     default:
                         break;
                 }
@@ -480,7 +477,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     PartSort.Size => nameof(IPartInfo.Part),
                     PartSort.Quantity => nameof(IPartInfo.TotalParts),
                     PartSort.RemainingQuantity => nameof(IPartInfo.RemainingParts),
-                    PartSort.Manual => null,
                     _ => null
                 };
                 if (sortProperty != null && (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == sortProperty))

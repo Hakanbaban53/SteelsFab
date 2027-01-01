@@ -953,7 +953,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     BevelCuttingType.Top => candidate.BevelObjects.TopBevelObject,
                     BevelCuttingType.Bottom => candidate.BevelObjects.BottomBevelObject,
-                    BevelCuttingType.Side => null,
                     _ => null
                 };
                 if (edge == null)
@@ -1120,7 +1119,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case BevelCuttingType.Bottom:
                     ArgumentNullException.ThrowIfNull(drawObject);
                     return drawObject.ShapeParam.Bevel is { SideHeight: 0.0, TopHeight: 0.0, BottomHeight: > 0.0 };
-                case BevelCuttingType.Side:
                 default:
                     return false;
             }
@@ -1701,7 +1699,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                         return ShapeHelper.GetEndPoint(firstDrawObject);
                     }
                     return UnitPoint.Empty;
-                case MeetingPoint.DoesNotMeet:
                 default:
                     return UnitPoint.Empty;
             }
@@ -1737,7 +1734,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             lineParam.EndPoint = unitPoint;
                             otherLineParam.EndPoint = unitPoint;
                             break;
-                        case MeetingPoint.DoesNotMeet:
                         default:
                             break;
                     }
@@ -1762,7 +1758,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             lineParameter.EndPoint = unitPoint;
                             curveParameter.EndPoint = unitPoint;
                             break;
-                        case MeetingPoint.DoesNotMeet:
                         default:
                             break;
                     }
@@ -1787,7 +1782,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             otherCurveParameter.EndPoint = unitPoint;
                             otherLineParameter.EndPoint = unitPoint;
                             break;
-                        case MeetingPoint.DoesNotMeet:
                         default:
                             break;
                     }
@@ -1812,7 +1806,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                             thirdCurveParameter.EndPoint = unitPoint;
                             fourthCurveParameter.EndPoint = unitPoint;
                             break;
-                        case MeetingPoint.DoesNotMeet:
                         default:
                             break;
                     }
@@ -1932,7 +1925,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                     firstUnitPoint = firstEndPoint;
                     secondUnitPoint = secondEndPoint;
                     break;
-                case MeetingPoint.DoesNotMeet:
                 default:
                     break;
             }
@@ -1966,7 +1958,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                     firstUnitPoint = ShapeHelper.GetEndPoint(firstDrawObject);
                     secondUnitPoint = ShapeHelper.GetEndPoint(secondDrawObject);
                     break;
-                case MeetingPoint.DoesNotMeet:
                 default:
                     break;
             }

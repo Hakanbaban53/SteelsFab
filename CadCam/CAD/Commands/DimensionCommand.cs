@@ -51,10 +51,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandType.DimensionVertical:
                     DimensionType = CommonEnums.DimensionType.Vertical;
                     break;
-                case CommandEnums.CommandType.DimensionDiagonal or CommandEnums.CommandType.MirrorHorizontal or
-                    CommandEnums.CommandType.MirroVertical or CommandEnums.CommandType.RemnantAuto or
-                    CommandEnums.CommandType.RemnantManual or CommandEnums.CommandType.RemnantDelete or
-                    CommandEnums.CommandType.RemnantDeleteAll or CommandEnums.CommandType.RemnantSave:
                 default:
                     break;
             }
@@ -87,9 +83,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     case CommandEnums.CommandSenderType.MouseUp:
                         PickPoint();
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDown:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }
@@ -124,7 +117,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CommonEnums.DimensionType.Align => "POLAR_DIMENSION",
                 CommonEnums.DimensionType.Angular => "ANGULAR_DIMENSION",
                 CommonEnums.DimensionType.Diameter => "DIAMETER_DIMENSION",
-                CommonEnums.DimensionType.Diagonal or CommonEnums.DimensionType.Radius => null,
                 _ => null,
             };
             (CommandEnums.CommandStatusExtended, string)[] steps = DimensionType switch
@@ -146,7 +138,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
                     (CommandEnums.CommandStatusExtended.Step1, "SELECT_OBJECT"),
                 ],
-                CommonEnums.DimensionType.Diagonal or CommonEnums.DimensionType.Radius => [],
                 _ => [],
             };
             ShowStepStatus(title, steps);
@@ -213,7 +204,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Diagonal:
                             break;
-                        case CommonEnums.DimensionType.Radius:
                         default:
                             break;
                     }
@@ -256,8 +246,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Diagonal:
                             break;
-                        case CommonEnums.DimensionType.Diameter:
-                        case CommonEnums.DimensionType.Radius:
                         default:
                             break;
                     }
@@ -271,11 +259,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CommandParam = new DimensionParameter();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -378,8 +361,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.NewDrawingObject = drawObject;
                         break;
                     }
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Radius:
                 default:
                     break;
             }

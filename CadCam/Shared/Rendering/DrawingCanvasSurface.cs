@@ -463,14 +463,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
                 PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-                PointerUpdateKind.XButton1Pressed
-                    or PointerUpdateKind.XButton2Pressed
-                    or PointerUpdateKind.LeftButtonReleased
-                    or PointerUpdateKind.MiddleButtonReleased
-                    or PointerUpdateKind.RightButtonReleased
-                    or PointerUpdateKind.XButton1Released
-                    or PointerUpdateKind.XButton2Released
-                    or PointerUpdateKind.Other => MouseButton.None,
                 _ => MouseButton.None,
             };
             PointerPressedEventArgs? previous = CurrentPointerPress;
@@ -551,14 +543,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonReleased => MouseButton.Middle,
                 PointerUpdateKind.RightButtonReleased => MouseButton.Right,
-                PointerUpdateKind.LeftButtonPressed
-                    or PointerUpdateKind.MiddleButtonPressed
-                    or PointerUpdateKind.RightButtonPressed
-                    or PointerUpdateKind.XButton1Pressed
-                    or PointerUpdateKind.XButton2Pressed
-                    or PointerUpdateKind.XButton1Released
-                    or PointerUpdateKind.XButton2Released
-                    or PointerUpdateKind.Other => MouseButton.None,
                 _ => MouseButton.None,
             };
             if (ReleasePointer(GetPointer(e), button, () =>
@@ -673,9 +657,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     EventHandler? onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
                     onDown?.Invoke(this, EventArgs.Empty);
                     break;
-                case MouseButton.None:
-                case MouseButton.XButton1:
-                case MouseButton.XButton2:
                 default:
                     break;
             }
@@ -702,9 +683,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 case MouseButton.Left:
                     OnMouseLeftUp?.Invoke(this, EventArgs.Empty);
                     break;
-                case MouseButton.None:
-                case MouseButton.XButton1:
-                case MouseButton.XButton2:
                 default:
                     break;
             }
@@ -886,8 +864,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
                 CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
                 CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
-                CommonEnums.CursorType.HourGlass
-                    or CommonEnums.CursorType.DefaultArrow => new Cursor(StandardCursorType.Arrow),
                 _ => new Cursor(StandardCursorType.Arrow),
             };
             Cursor? previous = canvasCursor;

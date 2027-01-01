@@ -85,12 +85,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         camShape = cAMShapeTool;
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -172,7 +166,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 _ = DeleteBevelFromParts(otherCamShapes, camShape, sameRotationOnly: false, removalType, camCanvas);
                             }
                             break;
-                        case CommonEnums.ApplyOperationMode.Cancel:
                         default:
                             break;
                     }
@@ -884,7 +877,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     flag = false;
                                 }
                                 break;
-                            case BevelCuttingType.Side:
                             default:
                                 break;
                         }
@@ -1114,7 +1106,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     flag = false;
                                 }
                                 break;
-                            case BevelCuttingType.Side:
                             default:
                                 break;
                         }

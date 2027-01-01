@@ -147,7 +147,6 @@ namespace SteelsFab.CadCam.CAM.Parts
                 case BevelCuttingType.Bottom:
                     firstCloseShape.SetBottomBevelCloseShape(closeShapeTool);
                     break;
-                case BevelCuttingType.Side:
                 default:
                     break;
             }

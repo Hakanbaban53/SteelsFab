@@ -558,7 +558,6 @@ namespace SteelsFab.CadCam.Shared.Storage
                 WireKind.Double => 0.0,
                 WireKind.Single => 0.0f,
                 WireKind.Integer => ParseInteger(type, 0),
-                WireKind.Message or WireKind.Collection or WireKind.String or WireKind.Nullable => null,
                 _ => null
             };
         }

@@ -338,8 +338,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             Operation.Marking => colors.MarkingColor,
                             Operation.OpenShape => colors.OpenShapeColor,
-                            Operation.Cutting or Operation.Loop or Operation.MicroJoint
-                                or Operation.CommonCutConsider or Operation.CommoncutIgnore => colors.DrawingColor,
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), strokeWidth));
@@ -415,8 +413,6 @@ namespace SteelsFab.CadCam.Shared.Core
                             Operation.OpenShape => operationColors ? Colors.Red : colors.OpenShapeColor,
                             _ when operationColors => Colors.Blue,
                             _ when item is CompositeDimensionTool => colors.DimensionColor,
-                            Operation.Cutting or Operation.Loop or Operation.MicroJoint
-                                or Operation.CommonCutConsider or Operation.CommoncutIgnore => colors.DrawingColor,
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale), fillCamParts);

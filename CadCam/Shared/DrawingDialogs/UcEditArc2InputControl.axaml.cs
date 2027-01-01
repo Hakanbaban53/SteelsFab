@@ -31,12 +31,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 CommandEnums.CommandStatusExtended.Step2 => txtLength,
                 CommandEnums.CommandStatusExtended.Step3 => txtRadius,
-                CommandEnums.CommandStatusExtended.None
-                    or CommandEnums.CommandStatusExtended.Select
-                    or CommandEnums.CommandStatusExtended.OperationFailed
-                    or CommandEnums.CommandStatusExtended.EditProperty
-                    or CommandEnums.CommandStatusExtended.Step1
-                    or CommandEnums.CommandStatusExtended.Step4 => txtStartPointX,
                 _ => txtStartPointX,
             });
         }
@@ -98,12 +92,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         MinRadius = (PointHelper.Distance((arc3Parameter ?? throw new UnreachableException("arc3Parameter has no value.")).P1, arc3Parameter.P3) / 2.0).RoundToThreePrecision();
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -173,12 +161,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Radius.SetValue(arc3Parameter.Radius);
                     }
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -207,12 +189,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtStartPointX, txtStartPointY, txtLength, txtAngle);
                     SetFocus(txtRadius);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

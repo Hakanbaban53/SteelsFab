@@ -483,8 +483,6 @@ namespace SteelsFab.CadCam.Shared.Core
                     ShadowCopyOfCAMShapes = [];
                     ResetManualNesting();
                     break;
-                case CommonEnums.CanvasType.Static:
-                case CommonEnums.CanvasType.Preview:
                 default:
                     break;
             }
@@ -1167,8 +1165,6 @@ namespace SteelsFab.CadCam.Shared.Core
                                         return true;
                                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                                         return true;
-                                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                     default:
                                         break;
                                 }
@@ -1186,8 +1182,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         return true;
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                         return true;
-                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                     default:
                         break;
                 }
@@ -1453,8 +1447,6 @@ namespace SteelsFab.CadCam.Shared.Core
                                         num = -1;
                                         hasContainment = true;
                                         break;
-                                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                     default:
                                         if (!hasContainment && intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside)
                                         {
@@ -1474,8 +1466,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
                         return true;
-                    case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                    case IntersectionDetectionHelper.IntersectionResult.Parallel:
                     default:
                         break;
                 }
@@ -1571,7 +1561,6 @@ namespace SteelsFab.CadCam.Shared.Core
             ManualNestingCollisionResult manualNestingCollisionResult = (flag = secondCloseShape.BoundingArea < firstCloseShape.BoundingArea) ? ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter) : ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(secondCloseShape, firstCloseShape, checkMovingOuter, checkFixedOuter);
             switch (manualNestingCollisionResult.IntersectionResult)
             {
-                case IntersectionDetectionHelper.IntersectionResult.Parallel:
                 default:
                     return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
                 case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
@@ -1828,7 +1817,6 @@ namespace SteelsFab.CadCam.Shared.Core
                         (closeShape.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).Move(unitPoint);
                         closeShape.BottomBevelCloseShape.UpdateMeasurementsAndLocation();
                         break;
-                    case BevelCuttingType.Side:
                     default:
                         break;
                 }

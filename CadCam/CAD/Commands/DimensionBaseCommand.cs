@@ -163,9 +163,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                         OnPlaceClick(mousePoint);
                     }
                     break;
-                case CommandEnums.CommandSenderType.None:
-                case CommandEnums.CommandSenderType.MouseDown:
-                case CommandEnums.CommandSenderType.MouseDownRight:
                 default:
                     break;
             }
@@ -192,11 +189,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommandEnums.CommandStatusExtended.Step3:
                     EditDimension(() => EditTextPoint(mousePoint));
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }

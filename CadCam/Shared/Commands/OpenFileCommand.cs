@@ -123,9 +123,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                         };
                         CurrentCanvas.DoInvalidate();
                         break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseUp:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
                     default:
                         break;
                 }
@@ -316,9 +313,6 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
                 CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
-                CommonEnums.MessageBoxResult.None => null,
-                CommonEnums.MessageBoxResult.Ok => null,
-                CommonEnums.MessageBoxResult.Cancel => null,
                 _ => null
             };
         }

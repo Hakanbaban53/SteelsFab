@@ -63,7 +63,6 @@ namespace SteelsFab.Simulator.Core
             {
                 PlaybackState.Playing => "Pause",
                 PlaybackState.Paused => "Resume",
-                PlaybackState.Ready => "Play",
                 _ => "Play"
             }];
             ToolTip.SetTip(PlaybackControls.btnPlayPause, action);

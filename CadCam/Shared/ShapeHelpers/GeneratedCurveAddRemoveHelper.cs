@@ -786,7 +786,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 BevelCuttingType.Top => isOuterContour,
                 BevelCuttingType.Bottom => !isOuterContour,
-                BevelCuttingType.Side => true,
                 _ => true
             };
         }

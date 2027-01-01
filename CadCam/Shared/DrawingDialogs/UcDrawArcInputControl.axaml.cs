@@ -125,9 +125,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         break;
                     }
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
                 default:
                     break;
             }
@@ -153,9 +150,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.Step1:
                     CenterPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     break;
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
                 default:
                     break;
             }
@@ -236,9 +230,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     CenterPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = CenterPoint.Point;
                     break;
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
                 default:
                     break;
             }
@@ -267,12 +258,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         return true;
                     }
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step1:
-                case CommandEnums.CommandStatusExtended.Step4:
                 default:
                     break;
             }
@@ -309,10 +294,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY, txtRadius, txtStartAngle);
                     SetFocus(txtEndAngle);
                     break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
                 default:
                     break;
             }

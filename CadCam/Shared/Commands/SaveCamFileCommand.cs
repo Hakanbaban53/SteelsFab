@@ -295,9 +295,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
                         path = FindNumberedReportPath(path, naming, report, reportSheetCount, multipleSheets);
                         break;
-                    case MessageBoxResult.None:
-                    case MessageBoxResult.Ok:
-                    case MessageBoxResult.Cancel:
                     default:
                         return false;
                 }

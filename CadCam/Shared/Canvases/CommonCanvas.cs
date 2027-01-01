@@ -745,9 +745,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                                 break;
                             case CommonEnums.DimensionType.Diagonal:
                                 break;
-                            case CommonEnums.DimensionType.Angular:
-                            case CommonEnums.DimensionType.Diameter:
-                            case CommonEnums.DimensionType.Radius:
                             default:
                                 break;
                         }
@@ -784,22 +781,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                         case CommonEnums.EShape.RectangleUsingHeightWidth:
                             SetStatusBarMessage(GetUIMessage("SELECT_FIRST_POINT"));
                             break;
-                        case CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                            CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
-                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                            CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                            CommonEnums.EShape.LineUsingInputDialog or CommonEnums.EShape.CircleUsingInputDialog or
-                            CommonEnums.EShape.PolygonUsingInputDialog or
-                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             break;
                     }
@@ -834,22 +815,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case CommandEnums.CommandStatus.DrawWithInputDialog:
                     switch (CurrentShape)
                     {
-                        case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or
-                            CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
-                            CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
-                            CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                            CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
-                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                            CommonEnums.EShape.Curve or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or CommonEnums.EShape.ErrorTool or
-                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or CommonEnums.EShape.RadiusSlot or
-                            CommonEnums.EShape.CommonCutGuide or CommonEnums.EShape.CommonCutLeadGuide or
-                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
                         default:
                             if (NewDrawingObject != null)
                             {
@@ -1123,8 +1088,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case CommonEnums.EOperationStatus.MoveLeadInLeadOut:
                 case CommonEnums.EOperationStatus.DrawRemnant:
                     break;
-                case CommonEnums.EOperationStatus.SelectObject1:
-                case CommonEnums.EOperationStatus.SelectObject2:
                 default:
                     break;
             }
@@ -1157,36 +1120,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                         DoInvalidate();
                     }
                     break;
-                case CommonEnums.EOperationStatus.None or CommonEnums.EOperationStatus.Select or
-                    CommonEnums.EOperationStatus.Pan or CommonEnums.EOperationStatus.Move or
-                    CommonEnums.EOperationStatus.Draw or CommonEnums.EOperationStatus.Edit or
-                    CommonEnums.EOperationStatus.EditNode or CommonEnums.EOperationStatus.Copy or
-                    CommonEnums.EOperationStatus.Rotate or CommonEnums.EOperationStatus.Scale or
-                    CommonEnums.EOperationStatus.TrimExtendStarted or
-                    CommonEnums.EOperationStatus.TrimExtendSelectObjects or
-                    CommonEnums.EOperationStatus.TrimExtendSelectTrimToLine or
-                    CommonEnums.EOperationStatus.TrimCompleted or CommonEnums.EOperationStatus.OffsetStarted or
-                    CommonEnums.EOperationStatus.OffsetSelectObjects or
-                    CommonEnums.EOperationStatus.OffsetSelectOffsetValue or
-                    CommonEnums.EOperationStatus.OffsetSelectOffsetSide or
-                    CommonEnums.EOperationStatus.OffsetSelectionDone or
-                    CommonEnums.EOperationStatus.MeetLinesStarted or
-                    CommonEnums.EOperationStatus.MeetLinesSelectLine1 or
-                    CommonEnums.EOperationStatus.MeetLinesSelectLine2 or
-                    CommonEnums.EOperationStatus.LineToArcStarted or
-                    CommonEnums.EOperationStatus.LineToArcSelectObjects or
-                    CommonEnums.EOperationStatus.LineToArcSelectionDone or CommonEnums.EOperationStatus.ZoomStarted or
-                    CommonEnums.EOperationStatus.OffsetShapeStarted or
-                    CommonEnums.EOperationStatus.OffsetShapeSelectObjects or
-                    CommonEnums.EOperationStatus.OffsetShapeSelectOffsetSide or
-                    CommonEnums.EOperationStatus.OffsetShapeSelectOffsetValue or
-                    CommonEnums.EOperationStatus.OffsetShapeSelectionDone or
-                    CommonEnums.EOperationStatus.DeleteLeadsAndAutoGenerate or
-                    CommonEnums.EOperationStatus.RotateCAMShape or CommonEnums.EOperationStatus.ManualCuttingOrder or
-                    CommonEnums.EOperationStatus.MoveLeadInLeadOut or CommonEnums.EOperationStatus.DrawRemnant or
-                    CommonEnums.EOperationStatus.DimensionPoint1 or CommonEnums.EOperationStatus.DimensionPoint2 or
-                    CommonEnums.EOperationStatus.DimensionCalculate or CommonEnums.EOperationStatus.SelectObject1 or
-                    CommonEnums.EOperationStatus.SelectObject2:
                 default:
                     break;
             }
