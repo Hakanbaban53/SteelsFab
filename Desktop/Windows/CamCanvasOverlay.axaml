@@ -3,6 +3,7 @@
              xmlns:icons="using:SteelsFab.Appearance" xmlns:local="using:SteelsFab.Desktop.Windows"
              UseLayoutRounding="True">
   <UserControl.Styles>
+    <StyleInclude Source="MainWindowCommandStyles.axaml" />
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
     <!-- The controls beside the drawing stay quiet: a plain surface without edge or shadow, which shows only over the sheet. -->
     <Style Selector="Border.quiet">
@@ -108,8 +109,8 @@
               <TextBlock Name="SpacingValue" FontWeight="SemiBold" />
             </StackPanel>
             <Button.Flyout>
-              <Flyout Placement="TopEdgeAlignedLeft">
-                <StackPanel Spacing="6" Width="180">
+              <Flyout Placement="TopEdgeAlignedLeft" FlyoutPresenterClasses="command-menu">
+                <StackPanel Spacing="6" Width="180" Margin="8">
                   <TextBlock Name="SpacingLabel" Text="{DynamicResource PartSpacing}" />
                   <StackPanel Orientation="Horizontal" Spacing="6">
                     <TextBox Name="CamPartSpacing" Width="90" MinHeight="36" TextAlignment="Right" FlowDirection="LeftToRight"

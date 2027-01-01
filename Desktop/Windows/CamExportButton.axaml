@@ -4,6 +4,7 @@
              UseLayoutRounding="True">
   <UserControl.Styles>
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+    <StyleInclude Source="MainWindowCommandStyles.axaml" />
     <Style Selector="Button.pill.split">
       <Setter Property="MinHeight" Value="44" />
     </Style>
@@ -20,8 +21,8 @@
             AutomationProperties.AutomationId="CamExportOptions">
       <icons:AvaloniaCommandIcon IconName="setting" Width="20" Height="20" Foreground="{Binding $parent[Button].Foreground}" />
       <Button.Flyout>
-        <Flyout Placement="TopEdgeAlignedRight">
-          <StackPanel Width="320">
+        <Flyout Placement="TopEdgeAlignedRight" FlyoutPresenterClasses="command-menu">
+          <StackPanel Width="320" Margin="8">
             <ScrollViewer MaxHeight="430" HorizontalScrollBarVisibility="Disabled">
               <StackPanel Name="Options" Spacing="6" />
             </ScrollViewer>
