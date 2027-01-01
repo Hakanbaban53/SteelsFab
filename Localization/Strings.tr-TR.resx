@@ -249,12 +249,6 @@
   <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
     <value>Eşlenebilecek parça yok. Parçanın yerleştirilecek en az iki kopyası ve düz bir dış kenarı olmalı.</value>
   </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
-    <value>Otomatik Ortak Cut</value>
-  </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
-    <value>Seçilen nesne için otomatik ortak kesim girişi oluşturulamadı.</value>
-  </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Otomatik Takımyolu Jeneratör</value>
   </data>
@@ -3028,24 +3022,6 @@
   <data name="Wpf.addstandardpart.concave corners" xml:space="preserve">
     <value>İçbükey köşeler</value>
   </data>
-  <data name="Wpf.commoncutinput.Cancel" xml:space="preserve">
-    <value>Kapat</value>
-  </data>
-  <data name="Wpf.commoncutinput.CommonCutInput" xml:space="preserve">
-    <value>Otomatik Ortak Kesim</value>
-  </data>
-  <data name="Wpf.commoncutinput.Ok" xml:space="preserve">
-    <value>Uygula</value>
-  </data>
-  <data name="Wpf.commoncutinput.SelectCommoncutStrategy" xml:space="preserve">
-    <value>Ortak Kesim Seçimleri</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy1" xml:space="preserve">
-    <value>Seçim1</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy2" xml:space="preserve">
-    <value>Seçim2</value>
-  </data>
   <data name="Wpf.flycutoptionwindow.Apply" xml:space="preserve">
     <value>Uygula</value>
   </data>
@@ -3432,27 +3408,6 @@
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Üçgen köşe</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
-    <value>Kapat</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
-    <value>Aynalama ile</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MovementFirst" xml:space="preserve">
-    <value>Taşıma ile</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MultipleLines" xml:space="preserve">
-    <value>Çoklu Hatları</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Ok" xml:space="preserve">
-    <value>Uygula</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
-    <value>Döndürme ile</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
-    <value>Tek Hat</value>
   </data>
   <data name="Wpf.frmmessageboxextended.Cancel" xml:space="preserve">
     <value>Kapat</value>
@@ -4069,9 +4024,6 @@
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
     <value>Otomatik Ortak Kesim</value>
   </data>
-  <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
-    <value>Otomatik Ortak Kesim Sırası</value>
-  </data>
   <data name="Wpf.mainwindow.AutoLoop" xml:space="preserve">
     <value>Otomatik Dönüş</value>
   </data>
@@ -4597,9 +4549,6 @@
   <data name="Wpf.mainwindow.ManualAutoToolPathForPart" xml:space="preserve">
     <value>Şekil Kesim Sırası</value>
   </data>
-  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>Manuel Ortak Kesim</value>
-  </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>Manuel CommonCut Kesme al</value>
   </data>
@@ -4788,6 +4737,9 @@
   </data>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Dikdörtgen</value>
+  </data>
+  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
+    <value>Manuel Ortak Kesim</value>
   </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Dikdörtgen Ortak Kesim</value>

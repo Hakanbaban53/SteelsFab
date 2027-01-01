@@ -1125,51 +1125,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static void SetAutoCommonCutCuttingOrder(ref CAMShapeTool camShapeTool, CamCanvas camCanvas)
-        {
-            LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
-            ArgumentNullException.ThrowIfNull(camCanvas);
-            ArgumentNullException.ThrowIfNull(camShapeTool);
-            Configuration configurationSettings = camCanvas.ConfigurationSettings;
-            NewLeadPointInput newLeadPointInput = new(null, camShapeTool, [], leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configurationSettings);
-            if (Enumerable.Any(camShapeTool.CAMShapeParam.CommonCutObjects, drawObject => drawObject is PolyLineTool))
-            {
-                for (int num = 0; num < camShapeTool.CAMShapeParam.CommonCutObjects.Count; num++)
-                {
-                    if (camShapeTool.CAMShapeParam.CommonCutObjects[num] is not PolyLineTool)
-                    {
-                        continue;
-                    }
-                    if (camShapeTool.CAMShapeParam.CommonCutObjects[num] is not PolyLineTool polyLineTool)
-                    {
-                        continue;
-                    }
-                    List<LineTool> list = PolylineHelper.DividePolyLineToLines(polyLineTool);
-                    camShapeTool.CAMShapeParam.CommonCutObjects.RemoveAt(num);
-                    list.Reverse();
-                    foreach (LineTool item in list)
-                    {
-                        camShapeTool.CAMShapeParam.CommonCutObjects.Insert(num, item);
-                    }
-                    num += list.Count - 1;
-                }
-            }
-            CAMShapeTool shape = camShapeTool;
-            string? shapeData = shape.Data?.ToString();
-            if (shapeData is not null && camCanvas.PartsCollection.FirstOrDefault(partInfo => partInfo is CommonCutPartInfo && partInfo is not ConnectedPartInfo && partInfo.Data?.ToString() == shapeData) is CommonCutPartInfo commonCutPartInfo)
-            {
-                if (commonCutPartInfo.Clone() is not CommonCutPartInfo commonCutPartInfoClone)
-                {
-                    return;
-                }
-                List<LeadPoint>? leads = CommonCutLeadHelper.CreateLeads(camShapeTool, commonCutPartInfoClone, newLeadPointInput);
-                if (leads != null)
-                {
-                    camCanvas.ToolPath.AddRange(leads);
-                }
-            }
-        }
-
         public static void SetManualCommonCutCuttingOrder(CAMShapeTool camShapeTool, UnitPoint rotatedPoint, CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(camCanvas);

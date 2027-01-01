@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
@@ -11,143 +10,6 @@ namespace SteelsFab.CadCam.CAM.Commands
     /// <summary>How two part outlines touch, shared by the free and the rectangular common cut commands.</summary>
     internal static class CommonCutCollision
     {
-        public static bool TrySplitSharedEdges(List<ShapesMatrixEntry> entries, CloseShapeTool shape, HashSet<string> intersectedIds, HashSet<string> commonIds, out List<string> sameLineIds, bool keepEdges, bool markSingle)
-        {
-            sameLineIds = [];
-            RectangleF rectangleF = shape.BoundingBox;
-            rectangleF.Inflate(1.0, 1.0);
-            ShapesMatrixEntry[] candidates = [.. entries.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF))];
-            foreach (ShapesMatrixEntry item in candidates)
-            {
-                CloseShapeTool associatedCloseShape = item.AssociatedCloseShape;
-                List<string> sameSegmentIds = [];
-                Dictionary<string, List<string>> lookup = [];
-                ManualNestingCollisionResult manualNestingCollisionResult = Collide(associatedCloseShape, shape, sameSegmentIds, lookup);
-                if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                {
-                    return false;
-                }
-            }
-            foreach (ShapesMatrixEntry shapesMatrixEntry in candidates)
-            {
-                CloseShapeTool otherAssociatedCloseShape = shapesMatrixEntry.AssociatedCloseShape;
-                List<string> otherSameSegmentIds = [];
-                Dictionary<string, List<string>> overlapIds = [];
-                ManualNestingCollisionResult otherManualNestingCollisionResult = Collide(otherAssociatedCloseShape, shape, otherSameSegmentIds, overlapIds);
-                if (otherManualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                {
-                    continue;
-                }
-                if (!keepEdges && overlapIds.Count > 0)
-                {
-                    List<CommonCutLine> list = [];
-                    List<CommonCutLine> commonCutLines = [];
-                    List<string> texts = [.. overlapIds.Keys.Distinct()];
-                    List<IDrawObject> source = [.. otherAssociatedCloseShape.CloseShapeParam.DrawingObjects.Where(otherDrawObject => texts.Contains(otherDrawObject.Id))];
-                    List<string> otherTexts = [.. overlapIds.Values.SelectMany(result => result).Distinct()];
-                    List<IDrawObject> otherSource = [.. shape.CloseShapeParam.DrawingObjects.Where(secondDrawObject => otherTexts.Contains(secondDrawObject.Id))];
-                    List<UnitPoint> unitPoints =
-                    [
-                        .. source.SelectMany(thirdDrawObject => thirdDrawObject.ShapeParam.Points),
-                        .. otherSource.SelectMany(fourthDrawObject => fourthDrawObject.ShapeParam.Points),
-                    ];
-                    List<UnitPoint> secondSource = [.. unitPoints.Distinct(new UnitPointComparer(1E-05))];
-                    unitPoints = [.. from point in secondSource
-                             orderby point.X, point.Y
-                             select point];
-                    UnitPoint unitPoint = unitPoints.First();
-                    UnitPoint[] otherUnitPoints = new UnitPoint[2];
-                    otherUnitPoints[0] = unitPoint;
-                    foreach (UnitPoint otherUnitPoint in unitPoints.Skip(1))
-                    {
-                        otherUnitPoints[1] = otherUnitPoint;
-                        LineTool line = LineTool.GetLine(new LineParameter(otherUnitPoints[0], otherUnitPoints[1]));
-                        bool flag = source.Cast<LineTool>().Any(otherLineTool => LineHelper.IsPointInLine(otherLineTool.LineParam, otherUnitPoints[0], 0.001) && LineHelper.IsPointInLine(otherLineTool.LineParam, otherUnitPoints[1], 0.001));
-                        bool hasSharedLine;
-                        bool isShared = (hasSharedLine = otherSource.Cast<LineTool>().Any(secondLineTool => LineHelper.IsPointInLine(secondLineTool.LineParam, otherUnitPoints[0], 0.001) && LineHelper.IsPointInLine(secondLineTool.LineParam, otherUnitPoints[1], 0.001))) & flag;
-                        if (flag)
-                        {
-                            list.Add(new CommonCutLine
-                            {
-                                Line = line,
-                                IsShared = isShared
-                            });
-                        }
-                        if (hasSharedLine)
-                        {
-                            commonCutLines.Add(new CommonCutLine
-                            {
-                                Line = line,
-                                IsShared = isShared
-                            });
-                        }
-                        otherUnitPoints[0] = otherUnitPoint;
-                    }
-                    _ = shape.CloseShapeParam.DrawingObjects.RemoveAll(fifthDrawObject => otherTexts.Contains(fifthDrawObject.Id));
-                    shape.CloseShapeParam.DrawingObjects.AddRange(commonCutLines.Select(commonCutLine => commonCutLine.Line));
-                    foreach (string commonId in from otherCommonCutLine in commonCutLines
-                                                where otherCommonCutLine.IsShared
-                                                select otherCommonCutLine.Line.Id)
-                    {
-                        _ = commonIds.Add(commonId);
-                    }
-                    shape.ForceUpdate();
-                    _ = shapesMatrixEntry.AllEdges.RemoveAll(otherEdge => texts.Contains(otherEdge.DrawObject.Id));
-                    _ = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects.RemoveAll(sixthDrawObject => texts.Contains(sixthDrawObject.Id));
-                    shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects.AddRange(list.Select(secondCommonCutLine => secondCommonCutLine.Line));
-                    shapesMatrixEntry.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
-                    shapesMatrixEntry.AllEdges.AddRange(list.Select(thirdCommonCutLine => new Edge(thirdCommonCutLine.Line)));
-                    foreach (string addedId in from fourthCommonCutLine in list
-                                               where fourthCommonCutLine.IsShared
-                                               select fourthCommonCutLine.Line.Id)
-                    {
-                        shapesMatrixEntry.AddCommonDrawObjId(addedId);
-                    }
-                    shapesMatrixEntry.AssociatedCloseShape.ForceUpdate();
-                }
-                if (otherSameSegmentIds.Count == 0)
-                {
-                    continue;
-                }
-                foreach (string otherSameSegmentId in otherSameSegmentIds)
-                {
-                    _ = intersectedIds.Add(otherSameSegmentId);
-                }
-                if (otherSameSegmentIds.Count == 1 && !markSingle)
-                {
-                    int num = shape.CloseShapeParam.DrawingObjects.FindIndex(seventhDrawObject => seventhDrawObject.Id.Equals(otherSameSegmentIds.First(), StringComparison.Ordinal));
-                    if (num > -1)
-                    {
-                        sameLineIds.Add(shape.CloseShapeParam.DrawingObjects[num].Id);
-                    }
-                    UnitPoint otherStart = shape.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.First();
-                    UnitPoint otherEnd = shape.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.Last();
-                    int index = shapesMatrixEntry.AllEdges.FindIndex(edge => HasEnds(edge, otherStart, otherEnd));
-                    if (index > -1)
-                    {
-                        shapesMatrixEntry.AddCommonDrawObjId(shapesMatrixEntry.AllEdges[index].DrawObject.Id);
-                    }
-                    continue;
-                }
-                sameLineIds.AddRange(otherSameSegmentIds);
-                foreach (IDrawObject drawObject in sameLineIds.SelectMany(lineId => shape.CloseShapeParam.DrawingObjects.Where(eighthDrawObject => eighthDrawObject.Id.Equals(lineId, StringComparison.Ordinal))))
-                {
-                    LineTool lineTool = (LineTool)drawObject;
-                    UnitPoint start = lineTool.LineParam.StartPoint;
-                    UnitPoint end = lineTool.LineParam.EndPoint;
-                    foreach (ShapesMatrixEntry entry in entries)
-                    {
-                        foreach (Edge edge in entry.AllEdges.Where(edge => HasEnds(edge, start, end)).ToList())
-                        {
-                            entry.AddCommonDrawObjId(edge.DrawObject.Id);
-                            edge.IsAdded = true;
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-
         public static ManualNestingCollisionResult Collide(CloseShapeTool first, CloseShapeTool second, List<string> sameSegmentIds, Dictionary<string, List<string>>? overlapIds)
         {
             RectangleF currentLocation = first.CurrentLocation;
@@ -311,9 +173,5 @@ namespace SteelsFab.CadCam.CAM.Commands
             return shape.IsPointInside(point) && !shape.IsPointOn(point, isAllPoints: true);
         }
 
-        private static bool HasEnds(Edge edge, UnitPoint start, UnitPoint end)
-        {
-            return (edge.StartPoint.IsEqual(start) && edge.EndPoint.IsEqual(end)) || (edge.StartPoint.IsEqual(end) && edge.EndPoint.IsEqual(start));
-        }
     }
 }

@@ -438,12 +438,6 @@
   <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
     <value>No part can be paired. A part needs at least two copies left to place and a straight outer edge.</value>
   </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
-    <value>Auto Common Cut</value>
-  </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
-    <value>Auto common cut lead generation failed for the selected object.</value>
-  </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Autotoolpath Generated</value>
   </data>
@@ -3239,24 +3233,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.addstandardpart.concave corners" xml:space="preserve">
     <value>Concave corners</value>
   </data>
-  <data name="Wpf.commoncutinput.Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Wpf.commoncutinput.CommonCutInput" xml:space="preserve">
-    <value>CommonCut Input</value>
-  </data>
-  <data name="Wpf.commoncutinput.Ok" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-  <data name="Wpf.commoncutinput.SelectCommoncutStrategy" xml:space="preserve">
-    <value>Select Commoncut Strategy</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy1" xml:space="preserve">
-    <value>Strategy 1</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy2" xml:space="preserve">
-    <value>Strategy 2</value>
-  </data>
   <data name="Wpf.flycutoptionwindow.Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
@@ -3643,27 +3619,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Triangular Corner</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
-    <value>Mirror First</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MovementFirst" xml:space="preserve">
-    <value>Movement First</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MultipleLines" xml:space="preserve">
-    <value>Multiple Lines</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Ok" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
-    <value>Rotation First</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
-    <value>Single Line</value>
   </data>
   <data name="Wpf.frmmessageboxextended.Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -4385,9 +4340,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
     <value>Auto Common Cut</value>
   </data>
-  <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
-    <value>AutoCommonCut Cutting Order</value>
-  </data>
   <data name="Wpf.mainwindow.AutoLoop" xml:space="preserve">
     <value>Auto Loop</value>
   </data>
@@ -4874,9 +4826,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Wpf.mainwindow.ManualAutoToolPathForPart" xml:space="preserve">
     <value>Manual Part Cut</value>
   </data>
-  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>Manual Common Cut</value>
-  </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>Manual CommonCut Cutting Order</value>
   </data>
@@ -5062,6 +5011,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Rectangle</value>
+  </data>
+  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
+    <value>Manual Common Cut</value>
   </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Rectangular Common Cut</value>

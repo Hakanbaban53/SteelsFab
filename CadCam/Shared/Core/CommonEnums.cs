@@ -514,19 +514,6 @@ namespace SteelsFab.CadCam.Shared.Core
             SliceCut
         }
 
-        public enum ManualCommonCutType
-        {
-            MirrorFirst,
-            RotationFirst,
-            MovementFirst
-        }
-
-        public enum ManualCommonCutLevel
-        {
-            MultipleLines,
-            SingleLine
-        }
-
         public enum BevelOperationMode
         {
             Normal,

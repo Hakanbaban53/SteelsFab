@@ -249,12 +249,6 @@
   <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
     <value>Kein Teil kann gepaart werden. Ein Teil braucht mindestens zwei noch zu platzierende Exemplare und eine gerade Außenkante.</value>
   </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
-    <value>Auto Gemeinsame Cut</value>
-  </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
-    <value>Auto gemeinsamen Schnitt Lead-Generierung ist fehlgeschlagen für das ausgewählte Objekt.</value>
-  </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Autotoolpath generiert</value>
   </data>
@@ -3006,24 +3000,6 @@
   <data name="Wpf.addstandardpart.YRadius" xml:space="preserve">
     <value>Y-Radius</value>
   </data>
-  <data name="Wpf.commoncutinput.Cancel" xml:space="preserve">
-    <value>Abbruch</value>
-  </data>
-  <data name="Wpf.commoncutinput.CommonCutInput" xml:space="preserve">
-    <value>GEMEİNSAME SCHNİTT EİNGABE</value>
-  </data>
-  <data name="Wpf.commoncutinput.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.commoncutinput.SelectCommoncutStrategy" xml:space="preserve">
-    <value>GEMEINSAME SCHNİTTSTRATEGIE WÄHLEN</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy1" xml:space="preserve">
-    <value>STRATEGIE 1</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy2" xml:space="preserve">
-    <value>STRATEGIE 2</value>
-  </data>
   <data name="Wpf.flycutoptionwindow.Apply" xml:space="preserve">
     <value>Bewerben</value>
   </data>
@@ -3410,27 +3386,6 @@
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Dreieckige Ecke</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
-    <value>Abbruch</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
-    <value>SPİEGELUNG ZUERST</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MovementFirst" xml:space="preserve">
-    <value>BEWEGUNG ZUERST</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MultipleLines" xml:space="preserve">
-    <value>MEHRERE ZEILEN</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
-    <value>ACHSDREHUNG ZUERST</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
-    <value>ENZELNE LINIEN</value>
   </data>
   <data name="Wpf.frmmessageboxextended.Cancel" xml:space="preserve">
     <value>Stornieren</value>
@@ -4152,9 +4107,6 @@
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
     <value>Gemeinsamer Auto. Schnitt</value>
   </data>
-  <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
-    <value>Gemeinsame Auto. Schnitt- reihenfolge</value>
-  </data>
   <data name="Wpf.mainwindow.AutoLoop" xml:space="preserve">
     <value>Automatische Schleife</value>
   </data>
@@ -4632,9 +4584,6 @@
   <data name="Wpf.mainwindow.ManualAutoToolPathForPart" xml:space="preserve">
     <value>Handbuch Teil Cut</value>
   </data>
-  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>Manuelle CommonCut</value>
-  </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>Manuelle CommonCut Schneiden Sortieren</value>
   </data>
@@ -4820,6 +4769,9 @@
   </data>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Rechteck</value>
+  </data>
+  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
+    <value>Manuelle CommonCut</value>
   </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Rechteckige Gemeinsame Cut</value>

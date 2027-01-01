@@ -249,12 +249,6 @@
   <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
     <value>لا توجد قطعة يمكن إقرانها. تحتاج القطعة إلى نسختين على الأقل بانتظار الوضع وحافة خارجية مستقيمة.</value>
   </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
-    <value>قطع مشترك تلقائي</value>
-  </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
-    <value>فشل إنشاء مدخل القطع المشترك تلقائيًا للعنصر المحدد.</value>
-  </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>تم إنشاء مسار القطع تلقائيًا</value>
   </data>
@@ -2816,24 +2810,6 @@
   <data name="Wpf.addstandardpart.YRadius" xml:space="preserve">
     <value>نصف القطر Y</value>
   </data>
-  <data name="Wpf.commoncutinput.Cancel" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
-  <data name="Wpf.commoncutinput.CommonCutInput" xml:space="preserve">
-    <value>إدخال القطع المشترك</value>
-  </data>
-  <data name="Wpf.commoncutinput.Ok" xml:space="preserve">
-    <value>موافق</value>
-  </data>
-  <data name="Wpf.commoncutinput.SelectCommoncutStrategy" xml:space="preserve">
-    <value>تحديد استراتيجية القطع المشترك</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy1" xml:space="preserve">
-    <value>الاستراتيجية 1</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy2" xml:space="preserve">
-    <value>الاستراتيجية 2</value>
-  </data>
   <data name="Wpf.flycutoptionwindow.Apply" xml:space="preserve">
     <value>تطبيق</value>
   </data>
@@ -3220,27 +3196,6 @@
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>زاوية مثلثة</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
-    <value>المرآة أولًا</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MovementFirst" xml:space="preserve">
-    <value>النقل أولًا</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MultipleLines" xml:space="preserve">
-    <value>خطوط متعددة</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Ok" xml:space="preserve">
-    <value>موافق</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
-    <value>التدوير أولًا</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
-    <value>خط واحد</value>
   </data>
   <data name="Wpf.frmmessageboxextended.Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -3962,9 +3917,6 @@
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
     <value>قطع مشترك تلقائي</value>
   </data>
-  <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
-    <value>ترتيب قطع القطع المشترك التلقائي</value>
-  </data>
   <data name="Wpf.mainwindow.AutoLoop" xml:space="preserve">
     <value>حلقة تلقائية</value>
   </data>
@@ -4442,9 +4394,6 @@
   <data name="Wpf.mainwindow.ManualAutoToolPathForPart" xml:space="preserve">
     <value>قطع يدوي للقطعة</value>
   </data>
-  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>قطع مشترك يدوي</value>
-  </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>ترتيب قطع القطع المشترك اليدوي</value>
   </data>
@@ -4630,6 +4579,9 @@
   </data>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>مستطيل</value>
+  </data>
+  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
+    <value>قطع مشترك يدوي</value>
   </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>قطع مشترك مستطيل</value>

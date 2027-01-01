@@ -249,12 +249,6 @@
   <data name="Messages.AUTO_COMMON_CUT_NO_PART" xml:space="preserve">
     <value>Нет деталей для объединения в пару. Нужны как минимум две неразмещённые копии детали и прямая внешняя кромка.</value>
   </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION" xml:space="preserve">
-    <value>Авто Общие Cut</value>
-  </data>
-  <data name="Messages.AUTO_COMMON_CUT_LEAD_GENERATION_FAILED" xml:space="preserve">
-    <value>Авто общего поколение сечение жилы не удалось для выбранного объекта.</value>
-  </data>
   <data name="Messages.Autotoolpath_Generated" xml:space="preserve">
     <value>Авто траекторий генератора</value>
   </data>
@@ -3077,24 +3071,6 @@
   <data name="Wpf.addstandardpart.YRadius" xml:space="preserve">
     <value>Y-Радиус</value>
   </data>
-  <data name="Wpf.commoncutinput.Cancel" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
-  <data name="Wpf.commoncutinput.CommonCutInput" xml:space="preserve">
-    <value>Совмещенный рез</value>
-  </data>
-  <data name="Wpf.commoncutinput.Ok" xml:space="preserve">
-    <value>хорошо</value>
-  </data>
-  <data name="Wpf.commoncutinput.SelectCommoncutStrategy" xml:space="preserve">
-    <value>Выбор направление резки</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy1" xml:space="preserve">
-    <value>Вариант 1</value>
-  </data>
-  <data name="Wpf.commoncutinput.Strategy2" xml:space="preserve">
-    <value>Вариант 2</value>
-  </data>
   <data name="Wpf.flycutoptionwindow.Apply" xml:space="preserve">
     <value>Подтвердить</value>
   </data>
@@ -3481,27 +3457,6 @@
   </data>
   <data name="Wpf.frmloopsettingdialog.TriangluarCorner" xml:space="preserve">
     <value>Треугольный угол</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Cancel" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MirrorFirst" xml:space="preserve">
-    <value>Зеркало</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MovementFirst" xml:space="preserve">
-    <value>Движение</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.MultipleLines" xml:space="preserve">
-    <value>Несколько линий</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.Ok" xml:space="preserve">
-    <value>хорошо</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.RotationFirst" xml:space="preserve">
-    <value>Поворот</value>
-  </data>
-  <data name="Wpf.frmmanualcommoncutinputdialog.SingleLine" xml:space="preserve">
-    <value>Одна линия</value>
   </data>
   <data name="Wpf.frmmessageboxextended.Cancel" xml:space="preserve">
     <value>Отмена</value>
@@ -4223,9 +4178,6 @@
   <data name="Wpf.mainwindow.AutoCommonCut" xml:space="preserve">
     <value>Авт. общий рез</value>
   </data>
-  <data name="Wpf.mainwindow.AutoCommonCutCuttingOrder" xml:space="preserve">
-    <value>Автоматический порядок общего реза</value>
-  </data>
   <data name="Wpf.mainwindow.AutoLoop" xml:space="preserve">
     <value>Автопетля</value>
   </data>
@@ -4700,9 +4652,6 @@
   <data name="Wpf.mainwindow.ManualAutoToolPathForPart" xml:space="preserve">
     <value>Порядок резки вручную</value>
   </data>
-  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
-    <value>Общий рез</value>
-  </data>
   <data name="Wpf.mainwindow.ManualCommonCutCuttingOrder" xml:space="preserve">
     <value>Ручная CommonCut резание</value>
   </data>
@@ -4888,6 +4837,9 @@
   </data>
   <data name="Wpf.mainwindow.Rectangle" xml:space="preserve">
     <value>Прямоугольник</value>
+  </data>
+  <data name="Wpf.mainwindow.ManualCommonCut" xml:space="preserve">
+    <value>Общий рез</value>
   </data>
   <data name="Wpf.mainwindow.RectangularCommonCut" xml:space="preserve">
     <value>Общий рез прямоугольников</value>

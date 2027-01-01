@@ -9,7 +9,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    /// <summary>Geometry shared by the free and the rectangular common cut commands.</summary>
+    /// <summary>Geometry of the repeated common cut.</summary>
     internal static class CommonCutGeometry
     {
         // Extra line relations, outside the named values of IntersectionResult.

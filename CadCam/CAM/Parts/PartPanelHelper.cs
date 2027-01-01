@@ -208,48 +208,6 @@ namespace SteelsFab.CadCam.CAM.Parts
             return connectedPartInfo;
         }
 
-        public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camShapeTool, IReadOnlyList<object?> dataValues, List<CommonCutType> commonCutTypes, CamCanvas camCanvas)
-        {
-            Dictionary<IPartInfo, int> dictionary = [];
-            foreach (string? item in dataValues.Cast<string?>())
-            {
-                IPartInfo? partInfoFromData = GetPartInfoFromData(item, camCanvas);
-                if (partInfoFromData != null)
-                {
-                    if (!dictionary.TryGetValue(partInfoFromData, out int value))
-                    {
-                        dictionary.Add(partInfoFromData, 1);
-                    }
-                    else
-                    {
-                        dictionary[partInfoFromData] = ++value;
-                    }
-                }
-            }
-            ArgumentNullException.ThrowIfNull(camShapeTool);
-            CommonCutPartInfo commonCutPartInfo = new(camShapeTool, dictionary)
-            {
-                Title = camShapeTool.ShapeName,
-                Data = (camShapeTool.Data ?? throw new UnreachableException("Data has no value.")).ToString() ?? string.Empty,
-                CommonCutTypes = commonCutTypes
-            };
-            int num = -1;
-            foreach (KeyValuePair<IPartInfo, int> partEntry in dictionary)
-            {
-                if (partEntry.Key != null)
-                {
-                    IPartInfo key = partEntry.Key;
-                    int possibleCount = key.RemainingParts / partEntry.Value;
-                    if (num > possibleCount || num == -1)
-                    {
-                        num = possibleCount;
-                    }
-                }
-            }
-            commonCutPartInfo.TotalParts = num;
-            return commonCutPartInfo;
-        }
-
         public static int GetRemainingShapeCount(IPartInfo partInfo, int currentSheetReplicateCount)
         {
             if (partInfo is SinglePartInfo)

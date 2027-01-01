@@ -2,16 +2,11 @@ using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
-using SteelsFab.CommonResources;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using SteelsFab.CadCam.CAM.Commands;
 
 /// <summary>Creates and places the lead points of common cut parts.</summary>
 internal static class CommonCutLeadHelper
@@ -35,10 +30,6 @@ internal static class CommonCutLeadHelper
         public bool Superseded { get; set; }
     }
 
-    /// <summary>One open cut of a part, with the contours that are cut around the same time.</summary>
-    private sealed record ContourNeighbours(CloseShapeTool Contour, List<CloseShapeTool> Inner,
-        List<CloseShapeTool> Marking, List<CloseShapeTool> Open);
-
     /// <summary>A common cut already reached from the clicked one.</summary>
     private sealed record CommonCutLink(int Index, CAMShapeTool Shape, CommonCutType Type);
 
@@ -58,6 +49,35 @@ internal static class CommonCutLeadHelper
         UnitPoint basePoint = ToBasePoint(hit, point);
         Dictionary<CommonCutType, UnitPoint> offsets = [];
         return [.. commonCuts.Select(commonCut => FromBasePoint(commonCut, basePoint, offsets))];
+    }
+
+    private static void GetMirroredShape(ref CAMShapeTool camShapeTool, LineTool line)
+    {
+        ArgumentNullException.ThrowIfNull(camShapeTool);
+        CloseShapeTool secondContour = camShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
+        ArgumentNullException.ThrowIfNull(line);
+        LineMirror.Mirror(secondContour, line);
+        camShapeTool.CAMShapeParam.ClosedShapeOuterLayer = secondContour;
+        for (int i = 0; i < camShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
+        {
+            CloseShapeTool contour = camShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i];
+            LineMirror.Mirror(contour, line);
+            camShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i] = contour;
+        }
+        for (int j = 0; j < camShapeTool.CAMShapeParam.MarkingShapes.Count; j++)
+        {
+            CloseShapeTool closeShape = camShapeTool.CAMShapeParam.MarkingShapes[j];
+            LineMirror.Mirror(closeShape, line);
+            camShapeTool.CAMShapeParam.MarkingShapes[j] = closeShape;
+        }
+        for (int k = 0; k < camShapeTool.CAMShapeParam.OpenShapes.Count; k++)
+        {
+            CloseShapeTool otherContour = camShapeTool.CAMShapeParam.OpenShapes[k];
+            LineMirror.Mirror(otherContour, line);
+            camShapeTool.CAMShapeParam.OpenShapes[k] = otherContour;
+        }
+        List<IDrawObject> shapes = [.. camShapeTool.CAMShapeParam.CommonCutObjects];
+        LineMirror.Mirror(shapes, line);
     }
 
     private static UnitPoint LocationOf(CAMShapeTool shape)
@@ -202,182 +222,9 @@ internal static class CommonCutLeadHelper
         return copies;
     }
 
-    internal static List<LeadPoint>? CreateLeads(CAMShapeTool shape, CommonCutPartInfo part, NewLeadPointInput input)
-    {
-        try
-        {
-            List<LeadPoint> leads = [];
-            void Add(LeadPoint? lead)
-            {
-                if (lead != null)
-                {
-                    leads.Add(lead);
-                }
-            }
-            NewLeadPointInput InputFor(CloseShapeTool target)
-            {
-                return new(target, input.TargetCamShape, input.NestedShapesOrEmpty, input.Validity, input.WarnIntersectionAction, input.Configuration);
-            }
-            void AddInnerLeads(List<CloseShapeTool> contours)
-            {
-                foreach (CloseShapeTool contour in contours)
-                {
-                    input.TargetShape = contour;
-                    Add(LeadPointFactory.CreateInnerCloseShapeLead(input));
-                }
-            }
-
-            List<ContourNeighbours> neighbours = FindNeighbours(shape, part);
-            List<CloseShapeTool> allInner = [.. shape.CAMShapeParam.ClosedShapeInnerObjects];
-            shape.CAMShapeParam.ClosedShapeInnerObjects.Clear();
-            if (allInner.Count != neighbours.Sum(entry => entry.Inner.Count))
-            {
-                // Holes that no cut claims come first.
-                shape.CAMShapeParam.ClosedShapeInnerObjects.AddRange(allInner.Where(contour =>
-                    !neighbours.Any(entry => entry.Inner.Any(claimed => claimed.Id == contour.Id))));
-                if (shape.CAMShapeParam.ClosedShapeInnerObjects.Count > 0)
-                {
-                    shape.CAMShapeParam.ClosedShapeInnerObjects = CuttingOrderHelper.GetInnerCloseShapesInCuttingOrder(shape.CAMShapeParam.ClosedShapeInnerObjects, input.Configuration);
-                    AddInnerLeads(shape.CAMShapeParam.ClosedShapeInnerObjects);
-                }
-            }
-            List<IDrawObject> outlines = [shape.CAMShapeParam.RequireClosedShapeOuterLayer()];
-            outlines = [.. outlines.Union(shape.CAMShapeParam.CommonCutObjects)];
-            if (neighbours.Count > outlines.Count)
-            {
-                shape.CAMShapeParam.ClosedShapeInnerObjects = allInner;
-                _ = Common.ShowMessage(CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_FAILED"), CustomResourceManager.GetUIMessage("AUTO_COMMON_CUT_LEAD_GENERATION_CAPTION"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                return null;
-            }
-            for (int i = 0; i < neighbours.Count; i++)
-            {
-                ContourNeighbours entry = neighbours[i];
-                foreach (CloseShapeTool marking in entry.Marking)
-                {
-                    Add(LeadPointFactory.CreateMarkingShapeLead(InputFor(marking)));
-                }
-                if (entry.Inner.Count > 0)
-                {
-                    List<CloseShapeTool> ordered = CuttingOrderHelper.GetInnerCloseShapesInCuttingOrder(entry.Inner, input.Configuration);
-                    shape.CAMShapeParam.ClosedShapeInnerObjects.AddRange(ordered);
-                    AddInnerLeads(ordered);
-                }
-                foreach (CloseShapeTool open in entry.Open)
-                {
-                    Add(LeadPointFactory.CreateOpenShapeLead(InputFor(open)));
-                }
-                input.TargetShape = entry.Contour;
-                Add(LeadPointFactory.CreateAutoOrderedCommonCutLead(isSliceCut: false, input, null, outlines[i]));
-            }
-            return leads;
-        }
-        catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
-        {
-            ExceptionHelper.LogError(exception);
-            return null;
-        }
-    }
-
-    /// <summary>Splits the part's edges into the cuts that each common cut position contributes.</summary>
-    private static List<ContourNeighbours> FindNeighbours(CAMShapeTool shape, CommonCutPartInfo part)
-    {
-        List<ContourNeighbours> result = [];
-        List<CloseShapeTool> innerContours = [.. shape.CAMShapeParam.ClosedShapeInnerObjects];
-        Dictionary<UnitPoint, IDrawObject> outerEdges = ArrangeClockwise(shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects).ToDictionary(MiddleOf, edge => edge);
-        Dictionary<UnitPoint, IDrawObject> commonEdges = ArrangeClockwise(shape.CAMShapeParam.CommonCutObjects).ToDictionary(MiddleOf, edge => edge);
-        _ = AlignWithShape(shape, part);
-        List<CommonCutType> commonCuts = SortByGrid([.. part.RequireCommonCutTypes()]);
-        List<List<IDrawObject>> outlines = [.. commonCuts.Select(commonCut =>
-            ArrangeClockwise(commonCut.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects))];
-        for (int i = 0; i < commonCuts.Count; i++)
-        {
-            // Every edge of the part is taken by the first position that has it.
-            List<IDrawObject> edges = [];
-            foreach (IDrawObject edge in outlines[i])
-            {
-                UnitPoint middle = MiddleOf(edge);
-                if (!TakeEdge(outerEdges, middle, edges))
-                {
-                    _ = TakeEdge(commonEdges, middle, edges);
-                }
-            }
-            if (edges.Count == 0)
-            {
-                continue;
-            }
-            CAMShapeTool placed = commonCuts[i].RequireModifiedShape();
-            List<CloseShapeTool> inner = [];
-            foreach (CloseShapeTool hole in placed.CAMShapeParam.ClosedShapeInnerObjects)
-            {
-                RectangleF area = hole.BoundingBox;
-                area.Inflate(CommonConstants.MMScan, CommonConstants.MMScan);
-                inner.AddRange(innerContours.Where(contour => area.ContainsIn4Precision(contour.BoundingBox)));
-            }
-            List<CloseShapeTool> marking = [.. placed.CAMShapeParam.MarkingShapes];
-            List<CloseShapeTool> open = [.. placed.CAMShapeParam.OpenShapes];
-            edges.ForEach(edge => edge.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape);
-            List<CloseShapeTool> cuts = OpenShapeHelper.GetOpenShapes(edges);
-            cuts.ForEach(cut => cut.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape);
-            result.Add(new ContourNeighbours(cuts.First(), inner, marking, open));
-            result.AddRange(cuts.Skip(1).Select(cut => new ContourNeighbours(cut, [], marking, open)));
-        }
-        return result;
-    }
-
-    private static bool TakeEdge(Dictionary<UnitPoint, IDrawObject> available, UnitPoint middle, List<IDrawObject> taken)
-    {
-        KeyValuePair<UnitPoint, IDrawObject> found = available.FirstOrDefault(edge => edge.Key.EqualsInPrecision(middle, 0.001));
-        if (found.Equals(default(KeyValuePair<UnitPoint, IDrawObject>)))
-        {
-            return false;
-        }
-        taken.Add(found.Value);
-        _ = available.Remove(found.Key);
-        return true;
-    }
-
-    /// <summary>Orders the common cuts column by column, moving them out of <paramref name="commonCuts"/>.</summary>
-    internal static List<CommonCutType> SortByGrid(List<CommonCutType> commonCuts)
-    {
-        RectangleF bounds = Bounds(commonCuts);
-        double height = commonCuts[0].RequireModifiedShape().BoundingBox.Height;
-        double width = commonCuts[0].RequireModifiedShape().BoundingBox.Width;
-        double rows = bounds.Height / height;
-        double columns = bounds.Width / width;
-        List<CommonCutType> sorted = [];
-        for (int column = 0; column < columns && commonCuts.Count > 0; column++)
-        {
-            for (int row = 0; row < rows && commonCuts.Count > 0; row++)
-            {
-                RectangleF cell = new(bounds.Left + (width * column), bounds.Top + (height * row), width, height);
-                for (int i = 0; i < commonCuts.Count; i++)
-                {
-                    CommonCutType commonCut = commonCuts[i];
-                    if (cell.Contains(new PointF(commonCut.RequireModifiedShape().BoundingBoxCenter.X, commonCut.RequireModifiedShape().BoundingBoxCenter.Y)))
-                    {
-                        sorted.Add(commonCut);
-                        commonCuts.RemoveAt(i);
-                        i--;
-                    }
-                }
-            }
-        }
-        return sorted;
-    }
-
     private static RectangleF Bounds(List<CommonCutType> commonCuts)
     {
         return RectangleHelper.GetBoundingRectangle(commonCuts.Select(commonCut => commonCut.RequireModifiedShape()).ToList());
-    }
-
-    private static UnitPoint MiddleOf(IDrawObject edge)
-    {
-        return edge is ArcTool arc ? arc.ArcParam.ArcCenter : edge.GetCenterPoint();
-    }
-
-    private static List<IDrawObject> ArrangeClockwise(List<IDrawObject> edges)
-    {
-        return ShapeHelper.ConvertCurveToArc(ShapeHelper.ArrangeShapesInContinuousOrder(edges, CommonEnums.EArc3PDirection.kCW));
     }
 
     /// <summary>Places a copy of the part's lead on every contour that matches the clicked one.</summary>
@@ -530,7 +377,7 @@ internal static class CommonCutLeadHelper
         CommonCutType change = to is NormalCommonCut ? from : to;
         if (change is MirroredCommonCut mirrored)
         {
-            CommonCutCommand.GetMirroredShape(ref source, mirrored.RequireRefLine());
+            GetMirroredShape(ref source, mirrored.RequireRefLine());
             _ = MoveOnto(source, target);
             point = LineMirror.Mirror(point, mirrored.RequireRefLine());
         }
