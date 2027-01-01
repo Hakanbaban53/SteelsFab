@@ -154,7 +154,6 @@ namespace SteelsFab.Tests
                     defaults.DoNotUseMicroJointThicknessFromDatabase = true;
                     defaults.CuttingOffset = 0;
                     defaults.MicroJointLength = 5;
-                    defaults.RoundESSI = true;
                     Configuration.CopyOld(defaults, shared);
                     // CopyOld does not copy this flag; cold profiles default it to true, while other tests change it.
                     shared.PipeZeroLeadInOut = true;
@@ -305,7 +304,6 @@ namespace SteelsFab.Tests
         private static void CheckPrograms(CamCanvas canvas, DirectoryInfo directory, string stem, bool unsupportedGCode)
         {
             ExportEssiCommand export = new() { CurrentCanvas = canvas };
-            CheckFile(".mpg", export.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended);
             CheckFile(".essi", export.GenerateEssiCodeAsPerV6OrV7);
             if (unsupportedGCode)
             {

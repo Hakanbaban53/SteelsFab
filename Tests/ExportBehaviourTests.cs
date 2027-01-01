@@ -310,7 +310,7 @@ namespace SteelsFab.Tests
                         return File.ReadAllText(path);
                     }
                     ExportEssiCommand command = new() { CurrentCanvas = canvas };
-                    AssertMatches(name + ".mpg.txt", Output(() => Written("program.mpg", command.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended)));
+                    AssertMatches(name + ".mpg.txt", Output(() => Written("program.mpg", command.GenerateEssiCodeAsPerV6OrV7)));
                     AssertMatches(name + ".nc.txt", Output(() => ExportGCodeCommand.BuildProgram(canvas.ToolPath, preview: false, inches: false)));
                 }
                 finally
@@ -371,8 +371,7 @@ namespace SteelsFab.Tests
             List<string> identifiers = [];
             for (int i = 1; i < lines.Length; i++)
             {
-                if (lines[i - 1] == "3" && lines[i].Length == 6 && !lines[i].All(c => c == '+' || char.IsAsciiDigit(c)) &&
-                    lines[i].All(c => char.IsAsciiLetterOrDigit(c) || c is '+' or '/'))
+                if (lines[i - 1] == "3" && lines[i].Split('|') is [{ Length: 6 } id, _] && id.All(c => char.IsAsciiLetterOrDigit(c) || c is '+' or '/'))
                 {
                     if (!identifiers.Contains(lines[i]))
                     {
