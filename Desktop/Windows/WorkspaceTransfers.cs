@@ -56,12 +56,7 @@ namespace SteelsFab.Desktop.Windows
             string name = Path.GetFileNameWithoutExtension(camCanvas.FileName);
             if (chosen == CommonEnums.FileExtension.CCA)
             {
-                // Nestings are kept in the application's own sheet stock, so no folder is needed.
-                SaveCam(new SaveCamFileCommand(CurrentAppMode)
-                {
-                    Destination = (name + FileManager.GetFileExtension(chosen), chosen),
-                    SaveNesting = nesting => SaveCamNesting(nesting, showSuccess: true)
-                });
+                await SaveNestingWithStorage(storage, title, name).ConfigureAwait(true);
                 return;
             }
 
@@ -117,6 +112,87 @@ namespace SteelsFab.Desktop.Windows
                 configuration.ExportDirectoryPath = exportDirectory;
                 Configuration.Save(configuration);
                 output.Delete(recursive: true);
+                workspace.IsEnabled = true;
+            }
+        }
+
+        /// <summary>
+        /// Keeps the nesting in the sheet stock and writes the same sheets where the user chooses, because the stock folder
+        /// is private to the application on a phone.
+        /// </summary>
+        private async Task SaveNestingWithStorage(IStorageProvider storage, string title, string name)
+        {
+            workspace.IsEnabled = false;
+            DirectoryInfo copies = Directory.CreateTempSubdirectory("steelsfab-nest-");
+            IStorageFile? document = null;
+            IStorageFolder? folder = null;
+            bool inStock = false;
+            try
+            {
+                // Each sheet is a file of its own, so several sheets need a folder.
+                if (CamSheetsCount > 1 || !storage.CanSave)
+                {
+                    IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(
+                        new FolderPickerOpenOptions { Title = title }).ConfigureAwait(true);
+                    folder = folders.Count == 0 ? null : folders[0];
+                }
+                else
+                {
+                    document = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+                    {
+                        Title = title,
+                        // Android adds the default extension to the suggested name itself.
+                        SuggestedFileName = name,
+                        DefaultExtension = "nest",
+                        FileTypeChoices = [new FilePickerFileType("NEST")
+                        {
+                            Patterns = ["*.nest"],
+                            MimeTypes = ["application/octet-stream"]
+                        }]
+                    }).ConfigureAwait(true);
+                }
+
+                if ((document == null && folder == null) || !this.IsAttachedToVisualTree())
+                {
+                    return;
+                }
+
+                SaveCam(new SaveCamFileCommand(CurrentAppMode)
+                {
+                    Destination = (name + FileManager.GetFileExtension(CommonEnums.FileExtension.CCA), CommonEnums.FileExtension.CCA),
+                    SaveNesting = nesting => inStock = SaveCamNesting(nesting, showSuccess: false, copies)
+                });
+                if (!inStock)
+                {
+                    return;
+                }
+
+                string saved = CommonFunction.GetUIMessage("SHEET_NESTING_SAVED");
+                if (document != null)
+                {
+                    await CopyToFile(copies.EnumerateFiles().Single(), document).ConfigureAwait(true);
+                    saved += Environment.NewLine + string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Diagnostics.SavedFile")!, document.Name);
+                }
+                else if (await CopyToFolder(copies, folder!).ConfigureAwait(true))
+                {
+                    saved += Environment.NewLine + string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Diagnostics.SavedFile")!, folder!.Name);
+                }
+
+                _ = await ShowWorkspaceMessage(saved, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information).ConfigureAwait(true);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                ExceptionHelper.LogError(exception);
+                string message = inStock
+                    ? CommonFunction.GetUIMessage("SHEET_NESTING_SAVED") + Environment.NewLine + exception.Message : exception.Message;
+                _ = await ShowWorkspaceMessage(message, CommonFunction.GetUIMessage("EXPORT_ERROR"),
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error).ConfigureAwait(true);
+            }
+            finally
+            {
+                document?.Dispose();
+                folder?.Dispose();
+                copies.Delete(recursive: true);
                 workspace.IsEnabled = true;
             }
         }
@@ -198,12 +274,22 @@ namespace SteelsFab.Desktop.Windows
             {
                 using IStorageFile target = await folder.CreateFileAsync(file.Name).ConfigureAwait(true)
                     ?? throw new IOException(CommonFunction.GetUIMessage("OPERATION_FAILED"));
-                using Stream input = file.OpenRead();
-                using Stream output = await target.OpenWriteAsync().ConfigureAwait(true);
-                await input.CopyToAsync(output).ConfigureAwait(true);
+                await CopyToFile(file, target).ConfigureAwait(true);
             }
 
             return true;
+        }
+
+        private static async Task CopyToFile(FileInfo source, IStorageFile target)
+        {
+            using Stream input = source.OpenRead();
+            using Stream output = await target.OpenWriteAsync().ConfigureAwait(true);
+            if (output.CanSeek)
+            {
+                output.SetLength(0);
+            }
+
+            await input.CopyToAsync(output).ConfigureAwait(true);
         }
 
         /// <summary>Lists the written files and offers to simulate the machine program among them.</summary>

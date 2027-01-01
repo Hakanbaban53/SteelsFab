@@ -5475,9 +5475,9 @@ namespace SteelsFab.Desktop.Windows
             CurrentCommand.Execute();
         }
 
-        private bool SaveCamNesting(string name, bool showSuccess)
+        private bool SaveCamNesting(string name, bool showSuccess, DirectoryInfo? copies = null)
         {
-            if (!SaveSheetStock(camCanvas, name))
+            if (!SaveSheetStock(camCanvas, name, copies))
             {
                 _ = DialogHelper.ShowMessage(OwnerWindow, CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), CommonFunction.GetUIMessage("ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return false;
@@ -5489,7 +5489,7 @@ namespace SteelsFab.Desktop.Windows
             return true;
         }
 
-        private static bool SaveSheetStock(CamCanvas canvas, string name)
+        private static bool SaveSheetStock(CamCanvas canvas, string name, DirectoryInfo? copies = null)
         {
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
             _ = Directory.CreateDirectory(directory);
@@ -5513,7 +5513,7 @@ namespace SteelsFab.Desktop.Windows
                         SheetHelper.SetCanvasSize(canvas, sheet);
                     }
                     string stockName = UniqueStockName(name, ".ssh", directory, i + 1);
-                    if (!SaveStockDetails(stockName, Path.Combine(directory, stockName + ".ssh"), canvas))
+                    if (!SaveStockDetails(stockName, Path.Combine(directory, stockName + ".ssh"), canvas, copies))
                     {
                         return false;
                     }
@@ -5556,7 +5556,7 @@ namespace SteelsFab.Desktop.Windows
             return candidateName;
         }
 
-        private static bool SaveStockDetails(string stockName, string metadataPath, CamCanvas canvas)
+        private static bool SaveStockDetails(string stockName, string metadataPath, CamCanvas canvas, DirectoryInfo? copies)
         {
             Configuration settings = canvas.ConfigurationSettings;
             DataSet machine = MachineMaster.FetchByMachineID(settings.MachineId);
@@ -5594,6 +5594,10 @@ namespace SteelsFab.Desktop.Windows
                 if (!SheetHelper.SaveNestedSheet(canvas, nestPath) || !SerializationHelper.JsonSerialize(stock, temporaryMetadata))
                 {
                     return false;
+                }
+                if (copies != null)
+                {
+                    File.Copy(nestPath, Path.Combine(copies.FullName, stockName + ".nest"));
                 }
                 File.Move(temporaryMetadata, metadataPath);
                 saved = true;
