@@ -118,3 +118,70 @@ jobs:
               throw "Startup verification failed for '$document' with exit code $exitCode."
             }
           }
+
+  # Every commit must still compile with Native AOT. Only a run started by hand keeps the built packages for download.
+  native-aot:
+    name: Native AOT on ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: macos-latest
+            rid: osx-arm64
+    defaults:
+      run:
+        shell: bash
+    env:
+      # The remaining trim and AOT warnings come from third-party packages. They are listed in the log and do not stop the build.
+      AOT_OPTIONS: >-
+        -c Release -r ${{ matrix.rid }} -p:PublishAot=true -p:PublishReadyToRun=false
+        -p:RunAnalyzers=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false
+        -p:TreatWarningsAsErrors=false -p:TrimmerSingleWarn=false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Publish desktop and simulator
+        id: desktop
+        run: dotnet publish Desktop/SteelsFab.Desktop.csproj $AOT_OPTIONS -o aot/app
+      - name: Open DXF and NEST files in the native desktop app
+        timeout-minutes: 3
+        run: |
+          for document in legacy-r12.DXF contours.NEST; do
+            export STEELSFAB_PROFILE_ROOT="$PWD/aot/profile-$document"
+            time aot/app/SteelsFab --verify-startup "Tests/Fixtures/Cad/$document"
+            echo "Opened $document"
+          done
+      - name: Report the package size without debug files
+        run: |
+          find aot/app \( -name '*.pdb' -o -name '*.dbg' -o -name '*.dSYM' \) -prune -exec rm -rf {} +
+          test -f aot/app/Simulator/SteelsFabSimulator || test -f aot/app/Simulator/SteelsFabSimulator.exe
+          du -sk aot/app
+          tar -czf aot/SteelsFab-${{ matrix.rid }}-aot.tar.gz -C aot/app .
+          ls -l aot/*.tar.gz
+      - name: Check PDF, pipe table, dimensions, NEST, and 3D in native code
+        if: ${{ !cancelled() }}
+        timeout-minutes: 40
+        run: |
+          dotnet publish Tests/NativeAot/SteelsFab.NativeAot.csproj $AOT_OPTIONS -o aot/check
+          aot/check/SteelsFab.Tests aot/results Tests/Fixtures/Cad/contours.NEST
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.desktop.outcome == 'success' }}
+        with:
+          name: SteelsFab-${{ matrix.rid }}-aot
+          path: aot/*.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+        with:
+          name: results-${{ matrix.rid }}
+          path: aot/results
+          if-no-files-found: ignore
+          retention-days: 7
