@@ -158,19 +158,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
-                    {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                        Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                        Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
+                        mousePoint = FollowPointer(StartPoint.Point, mousePoint, Length, Angle);
                     }
                     else if (!splineParameter.ControlPoints.IsNullOrEmpty())
                     {

@@ -11,6 +11,7 @@ using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using SteelsFab.Desktop.Windows;
@@ -104,6 +105,42 @@ namespace SteelsFab.Tests
                 Assert.Equal(dy, line.LineParam.StartPoint.Y, 6);
                 Assert.Equal(100 + dx, line.LineParam.EndPoint.X, 6);
                 Assert.Equal(dy, line.LineParam.EndPoint.Y, 6);
+                window.Close();
+            });
+        }
+
+        /// <summary>A typed value used to hold the spline and arc end where it was, because the other value never read the pointer.</summary>
+        [Theory]
+        [InlineData(false, "txtLength", "120", 0, 120)]
+        [InlineData(true, "txtLength", "120", 0, 120)]
+        [InlineData(false, "txtAngle", "0", 60, 0)]
+        [InlineData(true, "txtAngle", "0", 60, 0)]
+        public Task SplineAndArcEndsFollowThePointerWithATypedValue(bool arc, string field, string typed, double x, double y)
+        {
+            return OnUiThread(() =>
+            {
+                UcDrawingInputControlBase input = arc
+                    ? new UcDrawArc2InputControl(CommandEnums.CommandStatusExtended.Step2)
+                    : new UcEditSplineInputControl(CommandEnums.CommandStatusExtended.Step2);
+                Window window = new() { Content = input, Width = 800, Height = 600 };
+                window.Show();
+                UnitPoint origin = new(0, 0);
+                IDrawObject preview = arc
+                    ? Arc3Tool.GetArc(new Arc3Parameter(CommonEnums.EArc3Type.kArc3P132, origin, origin, origin))
+                    : LineTool.GetLine(new LineParameter(origin, new UnitPoint(30, 0)));
+                input.OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended.Step2, origin, preview);
+                _ = input.GetMousePoint(CommandEnums.CommandStatusExtended.Step2, new UnitPoint(30, 0), preview);
+                Dispatcher.UIThread.RunJobs();
+                TextBox box = input.FindControl<TextBox>(field)!;
+                Assert.True(box.Focus());
+                box.SelectAll();
+                window.KeyTextInput(typed);
+                Dispatcher.UIThread.RunJobs();
+
+                UnitPoint end = input.GetMousePoint(CommandEnums.CommandStatusExtended.Step2, new UnitPoint(0, 60), preview);
+
+                Assert.Equal(x, end.X, 6);
+                Assert.Equal(y, end.Y, 6);
                 window.Close();
             });
         }

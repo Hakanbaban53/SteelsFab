@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsFab.CadCam.Shared.Commands;
@@ -126,25 +125,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
-                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
-                    {
-                        Angle.SetValue(LineHelper.LineAngle(ReferencePoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        Length.SetValue(PointHelper.Distance(ReferencePoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else
-                    {
-                        Length.SetValue(PointHelper.Distance(ReferencePoint.Point, mousePoint));
-                        Angle.SetValue(LineHelper.LineAngle(ReferencePoint.Point, mousePoint));
-                    }
+                    mousePoint = FollowPointer(ReferencePoint.Point, mousePoint, Length, Angle);
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Step1:

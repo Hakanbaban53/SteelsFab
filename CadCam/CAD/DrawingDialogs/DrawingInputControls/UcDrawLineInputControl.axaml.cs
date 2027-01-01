@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsFab.CadCam.Shared.Commands;
@@ -135,19 +134,9 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
                     {
                         return mousePoint;
                     }
-                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
-                    {
-                        Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
+                        mousePoint = FollowPointer(StartPoint.Point, mousePoint, Length, Angle);
                     }
                     else
                     {

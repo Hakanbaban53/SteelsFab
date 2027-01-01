@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.CadCam.Shared.Core;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -19,6 +20,24 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
         public event System.EventHandler? ValueTyped;
 
         public string? ResourceName { get; set; }
+
+        /// <summary>Moves the end of a line with the pointer. A typed length or angle stays as typed and the other value follows the pointer.</summary>
+        internal static UnitPoint FollowPointer(UnitPoint start, UnitPoint pointer, DoubleProperty length, DoubleProperty angle)
+        {
+            bool isLengthTyped = length.Status == CommandEnums.InputPropertyStatus.Locked;
+            bool isAngleTyped = angle.Status == CommandEnums.InputPropertyStatus.Locked;
+            if (!isLengthTyped)
+            {
+                length.SetValue(PointHelper.Distance(start, pointer));
+            }
+            if (!isAngleTyped)
+            {
+                angle.SetValue(LineHelper.LineAngle(start, pointer));
+            }
+            return isLengthTyped || isAngleTyped
+                ? HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle.Value), length.Value, roundToWhole: false)
+                : pointer;
+        }
 
         public UcDrawingInputControlBase()
         {

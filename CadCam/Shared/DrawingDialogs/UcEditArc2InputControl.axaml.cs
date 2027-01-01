@@ -111,25 +111,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
-                    if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
-                    {
-                        Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-                    {
-                        Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, roundToWhole: false);
-                    }
-                    else
-                    {
-                        Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
-                        Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
-                    }
+                    mousePoint = FollowPointer(StartPoint.Point, mousePoint, Length, Angle);
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
