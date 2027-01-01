@@ -8,6 +8,23 @@ namespace SteelsFab.Tests
 {
     public class ContourQueryTests
     {
+        /// <summary>Nesting moves a part many times and asks for its inside before the move is written to its edges.</summary>
+        [Fact]
+        public void AMovedContourContainsPointsWhereItIsNow()
+        {
+            UnitPoint[] corners = [new(0, 0), new(100, 0), new(100, 50), new(0, 50)];
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromDrawObject(
+                PolyLineTool.GetPolyLine(new PolyLineParameter([.. corners, corners[0]])));
+            Assert.True(contour.IsPointInside(new UnitPoint(50, 25)));
+
+            contour.MoveShape(new UnitPoint(200, 30));
+
+            Assert.False(contour.IsPointInside(new UnitPoint(50, 25)));
+            Assert.True(contour.IsPointInside(new UnitPoint(250, 55)));
+            contour.UpdateMeasurementsAndLocation();
+            Assert.True(contour.IsPointInside(new UnitPoint(250, 55)));
+        }
+
         [Theory]
         [InlineData(50, 50, true)]
         [InlineData(0, 50, true)]

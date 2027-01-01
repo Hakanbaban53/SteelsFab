@@ -238,20 +238,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     mLinesCurvesList.AddRange(ToLineCurveCopies(CloseShapeParam.DrawingObjects));
                 }
-                if (!_geometryOffset.IsZero)
-                {
-                    List<IShapeParameter> list = [];
-                    {
-                        foreach (IShapeParameter mLinesCurves in mLinesCurvesList)
-                        {
-                            IShapeParameter shapeParameter = mLinesCurves.CloneParameter();
-                            shapeParameter.AddOffset(_geometryOffset);
-                            list.Add(shapeParameter);
-                        }
-                        return list;
-                    }
-                }
-                return mLinesCurvesList;
+                return _geometryOffset.IsZero ? mLinesCurvesList : [.. mLinesCurvesList.Select(MovedCopy)];
             }
         }
 
@@ -263,21 +250,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     mLinesCurvesLightList.AddRange(ToLightParameters(CloseShapeParam.DrawingObjects));
                 }
-                if (!_geometryOffset.IsZero)
-                {
-                    List<IShapeParameter> list = [];
-                    {
-                        foreach (IShapeParameter mLinesCurvesLight in mLinesCurvesLightList)
-                        {
-                            IShapeParameter shapeParameter = mLinesCurvesLight.CloneParameter();
-                            shapeParameter.AddOffset(_geometryOffset);
-                            list.Add(shapeParameter);
-                        }
-                        return list;
-                    }
-                }
-                return mLinesCurvesLightList;
+                return _geometryOffset.IsZero ? mLinesCurvesLightList : [.. mLinesCurvesLightList.Select(MovedCopy)];
             }
+        }
+
+        private IShapeParameter MovedCopy(IShapeParameter shape)
+        {
+            IShapeParameter copy = shape.CloneParameter();
+            copy.AddOffset(_geometryOffset);
+            return copy;
         }
 
         public List<Edge> Edges
@@ -311,6 +292,18 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             lock (_geomSyncLock)
             {
+                ContourRegion region = GetContourRegionBeforeMove(tolerance);
+                return _geometryOffset.IsZero
+                    ? region
+                    : AffineTransformation.TranslationInstance(_geometryOffset.XWhole, -_geometryOffset.YWhole).Transform(region);
+            }
+        }
+
+        /// <summary>The region without the pending move of this contour, so a moving contour keeps its region.</summary>
+        private ContourRegion GetContourRegionBeforeMove(double tolerance)
+        {
+            lock (_geomSyncLock)
+            {
                 analysisContour ??= CanvasContour.PrepareContour(CloseShapeParam.DrawingObjects, useFullPrecision: true);
                 analysisRegions ??= [];
                 if (!analysisRegions.TryGetValue(tolerance, out ContourRegion? region))
@@ -318,9 +311,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     analysisRegions.Add(tolerance, region = ShapeClippingHelper.CreateRegion(analysisContour, tolerance));
                 }
 
-                return _geometryOffset.IsZero
-                    ? region
-                    : AffineTransformation.TranslationInstance(_geometryOffset.XWhole, -_geometryOffset.YWhole).Transform(region);
+                return region;
             }
         }
 
@@ -896,8 +887,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return false;
                 }
-                Avalonia.Point point = new(Math.Round(unitPoint.XWhole, 6), Math.Round(-unitPoint.YWhole, 6));
-                return ShapeClippingHelper.ContainsPoint(GetContourRegion(0.001), point, boundaryTolerance: 0.01);
+                Avalonia.Point point = new(Math.Round(unitPoint.XWhole, 6) - _geometryOffset.XWhole, Math.Round(-unitPoint.YWhole, 6) + _geometryOffset.YWhole);
+                return ShapeClippingHelper.ContainsPoint(GetContourRegionBeforeMove(0.001), point, boundaryTolerance: 0.01);
             }
         }
 
