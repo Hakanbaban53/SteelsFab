@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
@@ -38,6 +39,18 @@ namespace SteelsFab.Tests
 
             _ = Assert.Throws<ArgumentNullException>(() => command.DoUndo(null!));
             _ = Assert.Throws<ArgumentNullException>(() => command.DoRedo(null!));
+        }
+
+        /// <summary>A mark or remnant that is no longer at its index is reported as not undone instead of throwing.</summary>
+        [Fact]
+        public void RemovingAMissingTextMarkOrRemnantFailsWithoutThrowing()
+        {
+            CamCanvas canvas = new() { RemanantMarkingTexts = [null!], RemnantShapes = [null!] };
+
+            Assert.False(new UndoRedoTextMarkAdd(null!, 1).DoUndo(canvas));
+            Assert.False(new UndoRedoTextMarkRemove(null!, 1).DoRedo(canvas));
+            Assert.False(new UndoRedoRemnantAdd(null!, 1).DoUndo(canvas));
+            Assert.False(new UndoRedoRemnantRemove(null!, 1).DoRedo(canvas));
         }
 
         /// <summary>Rejects a missing action without disabling undo capture.</summary>

@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 if (wPFCamCanvas.RemnantShapes != null && wPFCamCanvas.RemnantShapes.Count != 0)
                 {
-                    if (wPFCamCanvas.RemnantShapes.Count < _RemnantIndex)
+                    if (wPFCamCanvas.RemnantShapes.Count <= _RemnantIndex)
                     {
                         return false;
                     }

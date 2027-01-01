@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 {
                     return false;
                 }
-                if (wPFCamCanvas.RemanantMarkingTexts.Count < _TextMarkToolIndex)
+                if (wPFCamCanvas.RemanantMarkingTexts.Count <= _TextMarkToolIndex)
                 {
                     return false;
                 }

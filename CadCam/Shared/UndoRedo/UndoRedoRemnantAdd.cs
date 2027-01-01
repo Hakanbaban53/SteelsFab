@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 {
                     return false;
                 }
-                if (wPFCamCanvas.RemnantShapes.Count < _RemnantIndex)
+                if (wPFCamCanvas.RemnantShapes.Count <= _RemnantIndex)
                 {
                     return false;
                 }
