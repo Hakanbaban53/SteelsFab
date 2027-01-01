@@ -128,22 +128,10 @@ namespace SteelsFab.CadCam.CAM.Parts
                 InvalidateOverlayGeometry();
                 isDirty = true;
                 CAMShapeParam.RequireClosedShapeOuterLayer().UpdateMeasurementsAndLocation();
-                _ = Parallel.ForEach(CAMShapeParam.ClosedShapeInnerObjects, shape =>
-                {
-                    shape.UpdateMeasurementsAndLocation();
-                });
-                _ = Parallel.ForEach(CAMShapeParam.MarkingShapes, shape =>
-                {
-                    shape.UpdateMeasurementsAndLocation();
-                });
-                _ = Parallel.ForEach(CAMShapeParam.OpenShapes, shape =>
-                {
-                    shape.UpdateMeasurementsAndLocation();
-                });
-                _ = Parallel.ForEach(CAMShapeParam.CommonCutObjects, drawObject =>
-                {
-                    drawObject.ShapeParam.AddOffset(GeometryOffset);
-                });
+                CAMShapeParam.ClosedShapeInnerObjects.ForEach(shape => shape.UpdateMeasurementsAndLocation());
+                CAMShapeParam.MarkingShapes.ForEach(shape => shape.UpdateMeasurementsAndLocation());
+                CAMShapeParam.OpenShapes.ForEach(shape => shape.UpdateMeasurementsAndLocation());
+                CAMShapeParam.CommonCutObjects.ForEach(drawObject => drawObject.ShapeParam.AddOffset(GeometryOffset));
                 CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape?.UpdateMeasurementsAndLocation();
                 CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
                 foreach (CloseShapeTool closedShapeInnerObject in CAMShapeParam.ClosedShapeInnerObjects)

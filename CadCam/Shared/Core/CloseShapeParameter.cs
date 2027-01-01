@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -50,10 +49,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void AddOffset(UnitPoint offset)
         {
-            _ = Parallel.ForEach(DrawingObjects, objDraw =>
+            foreach (IDrawObject shape in DrawingObjects)
             {
-                objDraw.ShapeParam.AddOffset(offset);
-            });
+                shape.ShapeParam.AddOffset(offset);
+            }
         }
 
         public override IShapeParameter CloneParameter()
