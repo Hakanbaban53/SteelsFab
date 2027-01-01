@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                AtomicUserFile.Replace(FileName, output => DrawingJson.Serialize(output, lstObjects));
+                AtomicUserFile.Replace(FileName, output => DrawingJson.SerializeDetached(output, lstObjects));
                 return true;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))

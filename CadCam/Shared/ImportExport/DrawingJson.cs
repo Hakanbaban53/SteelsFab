@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.Shared.ImportExport
@@ -75,16 +76,27 @@ namespace SteelsFab.CadCam.Shared.ImportExport
 
         internal static void Serialize<T>(Stream stream, T value)
         {
+            Serialize(stream, value, new GraphWriter());
+        }
+
+        /// <summary>Writes shapes on their own. The layer a shape is drawn on refers to every other shape of the drawing, so it is left out.</summary>
+        internal static void SerializeDetached(Stream stream, List<IDrawObject> shapes)
+        {
+            Serialize(stream, shapes, new GraphWriter { OmitLayers = true });
+        }
+
+        private static void Serialize<T>(Stream stream, T value, GraphWriter writer)
+        {
             ArgumentNullException.ThrowIfNull(stream);
-            GraphWriter writer = new();
-            DrawingDocument document = new()
-            {
-                Format = FormatName,
-                Version = FormatVersion,
-                Root = writer.Value(value, typeof(T)),
-                Objects = writer.Objects
-            };
-            JsonSerializer.Serialize(stream, document, DrawingJsonContext.Default.DrawingDocument);
+            WrittenValue root = writer.Value(value, typeof(T));
+            using Utf8JsonWriter json = new(stream);
+            json.WriteStartObject();
+            json.WriteString(nameof(DrawingDocument.Format), FormatName);
+            json.WriteNumber(nameof(DrawingDocument.Version), FormatVersion);
+            json.WritePropertyName(nameof(DrawingDocument.Root));
+            root.Write(json);
+            writer.WriteObjects(json);
+            json.WriteEndObject();
         }
 
         /// <summary>Writes the same document gzip-compressed. Sheets repeat many member names and coordinates.</summary>
@@ -232,17 +244,42 @@ namespace SteelsFab.CadCam.Shared.ImportExport
             });
         }
 
+        /// <summary>A reference to an object record, a scalar, or neither for null. Written like a <see cref="DrawingValue"/>.</summary>
+        private readonly record struct WrittenValue(int Reference, DrawingCodec? Scalar, string? Text)
+        {
+            internal void Write(Utf8JsonWriter json)
+            {
+                json.WriteStartObject();
+                if (Reference != 0)
+                {
+                    json.WriteNumber(nameof(DrawingValue.Reference), Reference);
+                }
+                else if (Scalar != null)
+                {
+                    json.WriteString(nameof(DrawingValue.Type), Scalar.Name);
+                    json.WriteString(nameof(DrawingValue.Text), Text);
+                }
+                json.WriteEndObject();
+            }
+        }
+
+        /// <summary>
+        /// Numbers the objects of a graph, then writes their records in that order. A sheet has millions of values,
+        /// so they are kept as plain arrays until they are written.
+        /// </summary>
         private sealed class GraphWriter
         {
+            private const int FlushSize = 1 << 16;
             private readonly Dictionary<object, int> references = new(ReferenceEqualityComparer.Instance);
+            private readonly List<(DrawingCodec Codec, WrittenValue[] Values)> objects = [];
             private int depth;
-            internal List<DrawingNode> Objects { get; } = [];
+            internal bool OmitLayers { get; init; }
 
-            internal DrawingValue Value(object? value, Type declaredType)
+            internal WrittenValue Value(object? value, Type declaredType)
             {
-                if (value == null)
+                if (value == null || (OmitLayers && value is ICanvasLayer))
                 {
-                    return new DrawingValue();
+                    return default;
                 }
                 if (!codecs.TryGetValue(value.GetType(), out DrawingCodec? codec))
                 {
@@ -250,39 +287,110 @@ namespace SteelsFab.CadCam.Shared.ImportExport
                 }
                 if (codec.Format != null)
                 {
-                    return new DrawingValue { Type = codec.Name, Text = codec.Format(value) };
+                    return new WrittenValue(0, codec, codec.Format(value));
                 }
                 if (references.TryGetValue(value, out int reference))
                 {
-                    return new DrawingValue { Reference = reference };
+                    return new WrittenValue(reference, null, null);
                 }
                 if (++depth > 1024)
                 {
                     throw new InvalidDataException("The drawing graph is too deeply nested.");
                 }
-                DrawingNode node = new() { Id = Objects.Count + 1, Type = codec.Name };
-                references.Add(value, node.Id);
-                Objects.Add(node);
+                int id = objects.Count + 1;
+                references.Add(value, id);
+                objects.Add((codec, []));
                 codec.Before?.Invoke(value);
+                objects[id - 1] = (codec, Contents(value, codec));
+                depth--;
+                return new WrittenValue(id, null, null);
+            }
+
+            /// <summary>The fields in the order of the members, the items, or each key followed by its value.</summary>
+            private WrittenValue[] Contents(object value, DrawingCodec codec)
+            {
                 if (codec.Entries != null)
                 {
-                    node.Entries = [.. codec.Entries(value).Select(pair => new DrawingEntry
+                    List<WrittenValue> entries = [];
+                    foreach ((object? key, object? item) in codec.Entries(value))
                     {
-                        Key = Value(pair.Key, codec.KeyType!),
-                        Value = Value(pair.Value, codec.ItemType!)
-                    })];
+                        entries.Add(Value(key, codec.KeyType!));
+                        entries.Add(Value(item, codec.ItemType!));
+                    }
+                    return [.. entries];
                 }
-                else if (codec.Enumerate != null)
+                if (codec.Enumerate != null)
                 {
-                    node.Items = [.. codec.Enumerate(value).Select(item => Value(item, codec.ItemType!))];
+                    List<WrittenValue> items = [];
+                    foreach (object? item in codec.Enumerate(value))
+                    {
+                        items.Add(Value(item, codec.ItemType!));
+                    }
+                    return [.. items];
                 }
-                else
+                WrittenValue[] fields = new WrittenValue[codec.Members.Length];
+                for (int index = 0; index < fields.Length; index++)
                 {
-                    node.Fields = codec.Members.ToDictionary(member => member.Key,
-                        member => Value(member.Get(value), member.Type), StringComparer.Ordinal);
+                    DrawingMember member = codec.Members[index];
+                    fields[index] = Value(member.Get(value), member.Type);
                 }
-                depth--;
-                return new DrawingValue { Reference = node.Id };
+                return fields;
+            }
+
+            internal void WriteObjects(Utf8JsonWriter json)
+            {
+                json.WriteStartArray(nameof(DrawingDocument.Objects));
+                for (int index = 0; index < objects.Count; index++)
+                {
+                    (DrawingCodec codec, WrittenValue[] values) = objects[index];
+                    json.WriteStartObject();
+                    json.WriteNumber(nameof(DrawingNode.Id), index + 1);
+                    json.WriteString(nameof(DrawingNode.Type), codec.Name);
+                    if (codec.Entries != null)
+                    {
+                        WriteEntries(json, values);
+                    }
+                    else if (codec.Enumerate != null)
+                    {
+                        json.WriteStartArray(nameof(DrawingNode.Items));
+                        foreach (WrittenValue item in values)
+                        {
+                            item.Write(json);
+                        }
+                        json.WriteEndArray();
+                    }
+                    else
+                    {
+                        json.WriteStartObject(nameof(DrawingNode.Fields));
+                        for (int field = 0; field < values.Length; field++)
+                        {
+                            json.WritePropertyName(codec.Members[field].Key);
+                            values[field].Write(json);
+                        }
+                        json.WriteEndObject();
+                    }
+                    json.WriteEndObject();
+                    if (json.BytesPending > FlushSize)
+                    {
+                        json.Flush();
+                    }
+                }
+                json.WriteEndArray();
+            }
+
+            private static void WriteEntries(Utf8JsonWriter json, WrittenValue[] values)
+            {
+                json.WriteStartArray(nameof(DrawingNode.Entries));
+                for (int index = 0; index < values.Length; index += 2)
+                {
+                    json.WriteStartObject();
+                    json.WritePropertyName(nameof(DrawingEntry.Key));
+                    values[index].Write(json);
+                    json.WritePropertyName(nameof(DrawingEntry.Value));
+                    values[index + 1].Write(json);
+                    json.WriteEndObject();
+                }
+                json.WriteEndArray();
             }
         }
 

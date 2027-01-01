@@ -926,6 +926,7 @@ namespace SteelsFab.Desktop.Windows
             foreach (IDrawObject original in source)
             {
                 IDrawObject copy = original.Clone();
+                copy.ShapeParam.Layer = null;
                 if (copy.Id == original.Id)
                 {
                     copy.Id = IDrawObject.GenerateNewID(copy.ObjectType.ToString());

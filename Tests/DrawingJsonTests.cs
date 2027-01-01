@@ -55,6 +55,31 @@ namespace SteelsFab.Tests
             }
         }
 
+        /// <summary>Each part sent to the nesting is saved on its own, so its size must not grow with the drawing it comes from.</summary>
+        [Fact]
+        public void PartFilesDoNotHoldTheRestOfTheDrawing()
+        {
+            DrawingLayer layer = new(CommonEnums.CanvasLayers.ActiveLayer, isSelectable: true);
+            List<IDrawObject> drawing = [.. Enumerable.Range(0, 50).Select(index =>
+                CircleTool.GetCircle(new CircleParameter(new UnitPoint(index * 10, 0), 4)))];
+            drawing.ForEach(layer.AddObject);
+            string directory = Directory.CreateTempSubdirectory("steelsfab-part-").FullName;
+            try
+            {
+                string path = Path.Combine(directory, "part.CCA");
+                Assert.True(new CCAImportExport().Save([drawing[3]], path));
+
+                Assert.DoesNotContain("DrawingLayer", File.ReadAllText(path), System.StringComparison.Ordinal);
+                IDrawObject reopened = Assert.Single(new CCAImportExport().Open(path));
+                Assert.Equal(((CircleParameter)drawing[3].ShapeParam).CenterPoint, ((CircleParameter)reopened.ShapeParam).CenterPoint);
+                Assert.Same(layer, drawing[3].ShapeParam.Layer);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
         [Fact]
         public void ContourBackReferencesCanFormCycles()
         {

@@ -47,12 +47,16 @@ namespace SteelsFab.CadCam.CAD.Commands
         // Returns the marks to delete because they are drawn anew. Without overwrite, marked circles are dropped from the list instead.
         protected List<IDrawObject> ReplaceExistingMarks(List<CircleTool> circles, IReadOnlyList<IDrawObject> marks)
         {
-            List<PointTool> points = [.. marks.Where(mark => mark.ObjectType == CommonEnums.EShape.Point).Cast<PointTool>()];
+            ShapesByPlace<PointTool> points = new();
+            foreach (PointTool point in marks.Where(mark => mark.ObjectType == CommonEnums.EShape.Point).Cast<PointTool>())
+            {
+                points.Add(point.PointParam.Point, point);
+            }
             List<LineTool> lines = [.. marks.Where(mark => mark.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>()];
             List<IDrawObject> replaced = [];
             _ = circles.RemoveAll(circle =>
             {
-                PointTool? point = points.FirstOrDefault(candidate => IsMatching(candidate.PointParam.Point, circle.CircleParam.CenterPoint));
+                PointTool? point = points.Find(circle.CircleParam.CenterPoint);
                 List<IDrawObject> found = point != null ? [point] : [.. GetCrossLinesOnCircle(circle, lines) ?? []];
                 if (found.Count == 0)
                 {
@@ -63,29 +67,30 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return true;
                 }
                 replaced.AddRange(found);
-                _ = point != null ? points.Remove(point) : lines.RemoveAll(found.Contains) > 0;
+                if (point != null)
+                {
+                    points.Remove(point.PointParam.Point, point);
+                }
+                else
+                {
+                    _ = lines.RemoveAll(found.Contains);
+                }
                 return false;
             });
             return replaced;
         }
 
-        protected List<CircleTool> GetDistinctCircles(IReadOnlyList<CircleTool> circles)
+        // Of circles around the same center only the largest gets a mark.
+        protected static List<CircleTool> GetDistinctCircles(IReadOnlyList<CircleTool> circles)
         {
+            ShapesByPlace<CircleTool> distinct = new();
             List<CircleTool> list = [];
-            List<UnitPoint> unitPoints = [];
-            using IEnumerator<CircleTool> enumerator = circles.OrderByDescending(circleTool => circleTool.CircleParam.Radius).GetEnumerator();
-            while (enumerator.MoveNext())
+            foreach (CircleTool circle in circles.OrderByDescending(circle => circle.CircleParam.Radius))
             {
-                CircleTool circle = enumerator.Current;
-                bool func(UnitPoint unitPoint)
+                if (distinct.Find(circle.CircleParam.CenterPoint) == null)
                 {
-                    return IsMatching(unitPoint, circle.CircleParam.CenterPoint);
-                }
-
-                if (!unitPoints.Any(func))
-                {
+                    distinct.Add(circle.CircleParam.CenterPoint, circle);
                     list.Add(circle);
-                    unitPoints.Add(circle.CircleParam.CenterPoint);
                 }
             }
             return list;
@@ -122,6 +127,50 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected static bool IsMatching(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             return firstUnitPoint.IsConnected(secondUnitPoint, 0.001);
+        }
+
+        /// <summary>Finds the shape at a place without comparing it with all others. Cells are wider than the distance that still matches.</summary>
+        private sealed class ShapesByPlace<T> where T : class
+        {
+            private const double CellSize = 0.01;
+            private readonly Dictionary<(long Column, long Row), List<(UnitPoint Place, T Shape)>> cells = [];
+
+            public void Add(UnitPoint place, T shape)
+            {
+                (long, long) cell = CellOf(place);
+                if (!cells.TryGetValue(cell, out List<(UnitPoint, T)>? entries))
+                {
+                    cells[cell] = entries = [];
+                }
+                entries.Add((place, shape));
+            }
+
+            public void Remove(UnitPoint place, T shape)
+            {
+                _ = cells[CellOf(place)].RemoveAll(entry => entry.Shape == shape);
+            }
+
+            public T? Find(UnitPoint place)
+            {
+                (long column, long row) = CellOf(place);
+                for (long x = column - 1; x <= column + 1; x++)
+                {
+                    for (long y = row - 1; y <= row + 1; y++)
+                    {
+                        if (cells.TryGetValue((x, y), out List<(UnitPoint Place, T Shape)>? entries)
+                            && entries.Find(entry => IsMatching(entry.Place, place)).Shape is { } shape)
+                        {
+                            return shape;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            private static (long Column, long Row) CellOf(UnitPoint place)
+            {
+                return ((long)System.Math.Floor(place.XWhole / CellSize), (long)System.Math.Floor(place.YWhole / CellSize));
+            }
         }
     }
 }
