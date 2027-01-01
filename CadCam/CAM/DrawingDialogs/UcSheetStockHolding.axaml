@@ -8,7 +8,6 @@
     <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/DataGrids.axaml" />
     <Style Selector="Button.stock-archive-action">
       <Setter Property="Margin" Value="0,0,5,5" />
-      <Setter Property="Height" Value="26" />
       <Setter Property="Width" Value="100" />
     </Style>
   </UserControl.Styles>
