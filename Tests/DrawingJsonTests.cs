@@ -191,6 +191,30 @@ namespace SteelsFab.Tests
             _ = Assert.Throws<InvalidDataException>(() => DrawingJson.Decode(Encoding.UTF8.GetBytes(ambiguous)));
         }
 
+        [Theory]
+        [InlineData("\"Type\":\"float64\"", "\"Type\":\"float64\",\"Type\":\"float64\"")]
+        [InlineData("\"Type\":\"float64\"", "\"Type\":\"float64\",\"Other\":\"1\"")]
+        [InlineData("{\"Type\":\"float64\",\"Text\":\"2\"}", "null")]
+        public void MalformedValuesAreRejected(string valid, string malformed)
+        {
+            string document = Encoding.UTF8.GetString(DrawingJson.Encode(new UnitPoint(1, 2)));
+            Assert.Contains(valid, document, System.StringComparison.Ordinal);
+
+            _ = Assert.Throws<InvalidDataException>(() =>
+                DrawingJson.Decode(Encoding.UTF8.GetBytes(document.Replace(valid, malformed, System.StringComparison.Ordinal))));
+        }
+
+        [Fact]
+        public void FieldsOpenInAnyOrder()
+        {
+            JsonObject document = JsonNode.Parse(DrawingJson.Encode(new UnitPoint(1, 2)))!.AsObject();
+            JsonObject fields = document["Objects"]![0]!["Fields"]!.AsObject();
+            document["Objects"]![0]!["Fields"] = new JsonObject(fields.Reverse().Select(field =>
+                new System.Collections.Generic.KeyValuePair<string, JsonNode?>(field.Key, field.Value!.DeepClone())));
+
+            Assert.Equal(new UnitPoint(1, 2), DrawingJson.Decode(Encoding.UTF8.GetBytes(document.ToJsonString())));
+        }
+
         [Fact]
         public void UnsupportedVersionsFieldsTypesAndDanglingReferencesAreRejected()
         {

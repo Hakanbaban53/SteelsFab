@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.Shared.ImportExport
                     throw new InvalidDataException(LocalizedText.GetRequired("Drawing.UnsupportedNativeFormat"));
                 }
                 GraphReader reader = new(document.Objects);
-                object? result = reader.Value(document.Root);
+                object? result = reader.Value(document.Root.Value);
                 reader.Complete();
                 return result is T typed ? typed
                     : result == null && default(T) == null ? default!
@@ -424,10 +424,6 @@ namespace SteelsFab.CadCam.Shared.ImportExport
 
             internal object? Value(DrawingValue value)
             {
-                if (value == null)
-                {
-                    throw new InvalidDataException("Invalid null drawing value.");
-                }
                 if (value.Reference is { } reference)
                 {
                     if (reference < 1 || reference > nodes.Count || value.Type != null || value.Text != null)
@@ -483,17 +479,29 @@ namespace SteelsFab.CadCam.Shared.ImportExport
                 else
                 {
                     if (node.Fields == null || node.Items != null || node.Entries != null
-                        || node.Fields.Count != codec.Members.Length)
+                        || node.Fields.Length != codec.Members.Length)
                     {
                         throw new InvalidDataException("The drawing contains missing or unsupported fields.");
                     }
-                    foreach (DrawingMember member in codec.Members)
+                    for (int field = 0; field < codec.Members.Length; field++)
                     {
-                        member.Set(target, Value(node.Fields[member.Key]));
+                        DrawingMember member = codec.Members[field];
+                        member.Set(target, Value(Field(node.Fields, member.Key, field)));
                     }
                 }
                 states[index] = 2;
                 depth--;
+            }
+
+            /// <summary>Fields are written in the order of the members, so the expected position is tried first.</summary>
+            private static DrawingValue Field(KeyValuePair<string, DrawingValue>[] fields, string key, int position)
+            {
+                if (fields[position].Key == key)
+                {
+                    return fields[position].Value;
+                }
+                int index = Array.FindIndex(fields, field => field.Key == key);
+                return index >= 0 ? fields[index].Value : throw new InvalidDataException("The drawing contains missing or unsupported fields.");
             }
 
             internal void Complete()
@@ -553,23 +561,25 @@ namespace SteelsFab.CadCam.Shared.ImportExport
     internal sealed class DrawingNode
     {
         public int Id { get; set; }
+
+        [JsonConverter(typeof(DrawingJson.NameConverter))]
         public string? Type { get; set; }
-        public Dictionary<string, DrawingValue>? Fields { get; set; }
+
+        [JsonConverter(typeof(DrawingJson.FieldsConverter))]
+        public KeyValuePair<string, DrawingValue>[]? Fields { get; set; }
+
+
         public List<DrawingValue>? Items { get; set; }
         public List<DrawingEntry>? Entries { get; set; }
     }
 
-    internal sealed class DrawingValue
-    {
-        public int? Reference { get; set; }
-        public string? Type { get; set; }
-        public string? Text { get; set; }
-    }
+    [JsonConverter(typeof(DrawingJson.ValueConverter))]
+    internal readonly record struct DrawingValue(int? Reference, string? Type, string? Text);
 
     internal sealed class DrawingEntry
     {
-        public DrawingValue Key { get; set; } = new();
-        public DrawingValue Value { get; set; } = new();
+        public DrawingValue Key { get; set; }
+        public DrawingValue Value { get; set; }
     }
 
     [JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, AllowDuplicateProperties = false,
