@@ -42,6 +42,27 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task ThicknessChoicesShowTheirNumber()
+        {
+            await OnUiThread(() =>
+            {
+                foreach (Control screen in new Control[] { new SheetSizeSettings(), new StockSheetEditor(), new UcPipeOptionDialog() })
+                {
+                    ComboBox choices = screen.FindControl<ComboBox>("cmbThickness")!;
+                    KeyValuePair<int, double> thickness = new(51, 0.5);
+                    TextBlock label = new() { DataContext = thickness };
+                    TextBlock value = new() { DataContext = thickness };
+                    using IDisposable labelBinding = label.Bind(TextBlock.TextProperty,
+                        Assert.IsType<CompiledBinding>(choices.DisplayMemberBinding));
+                    using IDisposable valueBinding = value.Bind(TextBlock.TextProperty,
+                        Assert.IsType<CompiledBinding>(choices.SelectedValueBinding));
+                    Assert.Equal(thickness.Value.ToString(CultureInfo.CurrentCulture), label.Text);
+                    Assert.Equal("51", value.Text);
+                }
+            }).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task MachineCodeColumnsReadTheRowRatherThanTheViewModel()
         {
             await OnUiThread(() =>

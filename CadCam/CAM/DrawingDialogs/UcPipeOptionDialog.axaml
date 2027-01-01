@@ -50,8 +50,8 @@
                           DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" SelectionChanged="OnMaterilSelectionChanged" />
                 <ComboBox Name="cmbMaterilType" Grid.Row="2" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
                           DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" SelectionChanged="OnMaterilTypeSelectionChanged" />
-                <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}"
-                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:String'}}" Classes="pipe-settings" />
+                <ComboBox Name="cmbThickness" Grid.Row="3" Grid.Column="1" SelectedValueBinding="{Binding Key, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:Double'}}"
+                          DisplayMemberBinding="{Binding Value, DataType={x:Type generic:KeyValuePair, x:TypeArguments='x:Int32,x:Double'}}" Classes="pipe-settings" />
               </Grid>
               <Grid Margin="6" MinWidth="230" ColumnDefinitions="*,1.2*" RowDefinitions="Auto,Auto">
                 <TextBlock Text="{DynamicResource PipeSheetLength}" Classes="pipe-setting-label" />
