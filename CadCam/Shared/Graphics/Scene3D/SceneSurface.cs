@@ -8,6 +8,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using SteelsFab.CadCam.Shared.Core;
@@ -44,8 +45,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         private ViewportProjection lastProjection;
         private Vector3 lastAmbient;
         private ViewportCamera pose = new(new(0, 0, 10), new(0, 0, -10), new(0, 1, 1));
-        private static readonly Pen TargetPen = new(Brushes.Gray, 1);
-        private static readonly Pen SelectionPen = new(Brushes.DodgerBlue, 1, DashStyle.Dash);
+        private static readonly ImmutablePen TargetPen = new(Brushes.Gray.ToImmutable(), 1);
+        private static readonly ImmutablePen SelectionPen = new(Brushes.DodgerBlue.ToImmutable(), 1, DashStyle.Dash.ToImmutable());
         private Rect? selection;
         private SceneOverlay overlay;
         private (string Text, Vector3 Position)[] labels = [];

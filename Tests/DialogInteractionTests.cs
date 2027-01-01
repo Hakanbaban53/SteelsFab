@@ -1912,6 +1912,8 @@ namespace SteelsFab.Tests
         [Fact]
         public async Task DrawCounterStartsBelowTheToolsOverTheView()
         {
+            // A thread that never shows a window may use the view cube first.
+            await Task.Run(() => RuntimeHelpers.RunClassConstructor(typeof(ViewportGizmos).TypeHandle), CancellationToken.None).ConfigureAwait(true);
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>

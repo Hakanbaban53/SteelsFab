@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
         internal static readonly Face Bottom = new("D", -Vector3.UnitZ, -Vector3.UnitY, Color.FromRgb(107, 106, 255));
 
         private static readonly Face[] Faces = [Front, Back, Left, Right, Top, Bottom];
-        private static readonly Pen Ring = new(new ImmutableSolidColorBrush(Color.FromUInt32(0xff929292)), 6);
+        private static readonly ImmutablePen Ring = new(new ImmutableSolidColorBrush(Color.FromUInt32(0xff929292)), 6);
 
         internal static void DrawAxes(DrawingContext context, ViewportCamera camera, Color labels)
         {
