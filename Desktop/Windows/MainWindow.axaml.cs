@@ -6462,6 +6462,10 @@ namespace SteelsFab.Desktop.Windows
         {
             BevelCommand bevelCommand = new();
             RunCommand(bevelCommand);
+            if (camCanvas.CurrentCommand != bevelCommand)
+            {
+                return; // No part is selected; the canvas has already said so.
+            }
             await bevelCommand.ApplyBevel().ConfigureAwait(true);
             if (!bevelCommand.IsCanceled)
             {
