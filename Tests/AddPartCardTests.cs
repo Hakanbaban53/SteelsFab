@@ -13,6 +13,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsFab.CadCam.Shared.Controls;
 using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.Desktop.Windows;
 using Xunit;
 
@@ -71,6 +72,45 @@ namespace SteelsFab.Tests
                     await form.EndPresentation().ConfigureAwait(true);
                     // The compositor is shared, so nothing drawn here may be left for the thread of the next test.
                     Dispatcher.UIThread.RunJobs();
+                }
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task TheStartFolderListsItsDrawingsWithoutBeingReselected()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                string folder = Directory.CreateTempSubdirectory("steelsfab-start-folder-").FullName;
+                await File.WriteAllTextAsync(Path.Combine(folder, "plate.dxf"), string.Empty, CancellationToken.None).ConfigureAwait(true);
+                AddPart form = new() { IsAddPart = true };
+                Configuration settings = Configuration.GetConfiguration();
+                string previous = settings.OpenFileDialogFolderPath;
+                UcDesktopFolderBrowser browser = form.FindControl<UcDesktopFolderBrowser>("wPFExplorerTree1")!;
+                browser.SetSelectedFilePath(folder);
+                browser.FileExplorer.BindFiles(string.Empty, string.Empty);
+                settings.OpenFileDialogFolderPath = folder;
+                Window host = new() { Width = 1000, Height = 700, Content = form };
+                DialogHelper.ApplyThemeResources(host);
+                try
+                {
+                    form.StartPresentation();
+                    host.Show();
+                    Dispatcher.UIThread.RunJobs();
+
+                    ListBox files = browser.FileExplorer.FindControl<ListBox>("lstFiles")!;
+                    Assert.Equal("plate.dxf", Assert.IsType<KeyValuePair<string, string>>(Assert.Single(files.Items)).Value);
+                }
+                finally
+                {
+                    settings.OpenFileDialogFolderPath = previous;
+                    host.Close();
+                    await form.EndPresentation().ConfigureAwait(true);
+                    Dispatcher.UIThread.RunJobs();
+                    Directory.Delete(folder, recursive: true);
                 }
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);

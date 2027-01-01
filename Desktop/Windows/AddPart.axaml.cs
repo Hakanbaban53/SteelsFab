@@ -515,7 +515,7 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void RefreshFileList(object? sender, EventArgs e)
+        private void RefreshFileList(object? sender = null, EventArgs? e = null)
         {
             if (!FormClosed)
             {
@@ -970,6 +970,8 @@ namespace SteelsFab.Desktop.Windows
             List<NestingShape>? parts = CurrentConfiguration.LastNestingShapes?.ToList();
             btnOpenNestFile.IsVisible = false;
             wPFExplorerTree1.SetSelectedFilePath(CurrentConfiguration.OpenFileDialogFolderPath);
+            // The browser may have started in this folder, before this window listened for a change.
+            RefreshFileList();
             if (IsAddPart)
             {
                 return;
