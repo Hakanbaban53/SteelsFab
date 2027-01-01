@@ -529,7 +529,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     number = PartPanelHelper.GetRemainingShapeCount(partInfoFromData, wPFCamCanvas.CurrentSheetReplicateCount);
                     CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
                     CurrentCanvas.DataModel.DeleteSelectedObjects();
-                    Configuration configuration = Configuration.GetConfiguration();
+                    Configuration configuration = CurrentCanvas.ConfigurationSettings;
                     double num = configuration.SheetWidth - configuration.SheetLeftMargin - configuration.SheetRightMargin;
                     double usableHeight = configuration.SheetHeight - configuration.SheetTopMargin - configuration.SheetBottomMargin;
                     double sheetLeftMargin = configuration.SheetLeftMargin;
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     // The grid replaces the picked shape only, so the rest of the selection stays on the sheet.
                     CurrentCanvas.DataModel.RemoveFromSelectedObjectList(drawObjects.Skip(1));
                     CurrentCanvas.DataModel.DeleteSelectedObjects();
-                    Configuration otherConfiguration = Configuration.GetConfiguration();
+                    Configuration otherConfiguration = CurrentCanvas.ConfigurationSettings;
                     double usableWidth = otherConfiguration.SheetWidth - otherConfiguration.SheetLeftMargin - otherConfiguration.SheetRightMargin;
                     double pairUsableHeight = otherConfiguration.SheetHeight - otherConfiguration.SheetTopMargin - otherConfiguration.SheetBottomMargin;
                     double otherSheetLeftMargin = otherConfiguration.SheetLeftMargin;

@@ -128,6 +128,10 @@ namespace SteelsFab.Tests
                 canvas.DirectXCanvas = surface;
                 canvas.ConfigurationSettings.SheetWidth = 2000;
                 canvas.ConfigurationSettings.SheetHeight = 1000;
+                // The saved settings hold another, smaller sheet; only the one on the canvas counts.
+                Configuration saved = Configuration.GetConfiguration();
+                (double width, double height) = (saved.SheetWidth, saved.SheetHeight);
+                (saved.SheetWidth, saved.SheetHeight) = (500, 300);
                 CAMShapeTool part = new([.. Outline([.. Plate.Select(corner => corner + new UnitPoint(300, 300))])]) { Data = "part" };
                 canvas.PartsCollection.Add(new SinglePartInfo { Data = "part", TotalParts = 9, NestedParts = 1, RealPart = part });
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, part);
@@ -163,6 +167,8 @@ namespace SteelsFab.Tests
                     }
                     command.Execute(path[^1], CommandEnums.CommandSenderType.MouseUp);
                 }
+
+                (saved.SheetWidth, saved.SheetHeight) = (width, height);
 
                 List<CAMShapeTool> parts = canvas.GetCurrentCamShapes();
                 Assert.Equal(3, parts.Count);
