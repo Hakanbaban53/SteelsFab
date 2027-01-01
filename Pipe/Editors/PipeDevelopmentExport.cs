@@ -44,7 +44,7 @@ namespace SteelsFab.Pipe.Editors
                     }
 
                     path = FileManager.SelectSaveFile(window, PipeEditorText.PipeText("ExportPipeDevelopment"),
-                        initialDirectory: null, fileName: string.Empty, CommonEnums.FileExtension.DXF);
+                        initialDirectory: null, fileName: drawing.Name, CommonEnums.FileExtension.DXF);
                 }
 
                 if (string.IsNullOrEmpty(path))
