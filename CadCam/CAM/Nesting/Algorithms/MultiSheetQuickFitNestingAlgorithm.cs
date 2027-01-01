@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                             {
                                 int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
-                                PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
+                                PlaceRepeatedGroup(otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
                                 camCanvas.DoInvalidate();
                                 ConsumeGroupByShapeId(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
                                 otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - possibleQuantity;
@@ -470,7 +470,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         if (nextGroup.PossibleQuantity > 0 && hasNoEarlierGroup)
                         {
                             int placedCount = nextGroup.PossibleQuantity;
-                            PlaceRepeatedGroup(ref nextGroup, camCanvas, ref placedCount);
+                            PlaceRepeatedGroup(nextGroup, camCanvas, ref placedCount);
                             camCanvas.DoInvalidate();
                             ConsumeGroupByShapeId(placedCount, nextGroup, ref lstCloseShapes);
                             nextGroup.PossibleQuantity -= nextGroup.PossibleQuantity - placedCount;
@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                         {
                             int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
-                            PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
+                            PlaceRepeatedGroup(otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
                             camCanvas.DoInvalidate();
                             ConsumeGroupByShapeId(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
                             otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - possibleQuantity;

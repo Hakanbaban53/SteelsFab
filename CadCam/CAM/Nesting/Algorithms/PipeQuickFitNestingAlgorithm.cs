@@ -36,7 +36,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.IsInSide)
                         {
                             ThrowIfCancelled();
-                            shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(closeShape, camShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
                             double verticalDistance = shapeIntersectionResult.VerticalDistance;
                             NestingHelper.MoveShapeToResolveIntersection(camShapeTool, verticalDistance, verticalScanDistance);
                             if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camShapeTool))
@@ -220,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                             {
                                 int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
-                                PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
+                                PlaceRepeatedGroup(otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
                                 camCanvas.DoInvalidate();
                                 ConsumeGroupByShapeId(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
                                 otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - possibleQuantity;
