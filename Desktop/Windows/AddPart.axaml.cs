@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -95,6 +96,9 @@ namespace SteelsFab.Desktop.Windows
 
         public List<AddPartDataGrid> SelectedShapes => [.. addPartDataGrids.OrderByDescending(addPartDataGrid => addPartDataGrid.Width * addPartDataGrid.Height)];
 
+        // The grid finds these properties by name to edit and sort. Native AOT removes them unless they are listed here.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(AddPartDataGrid))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ExtraInfo))]
         public AddPart()
         {
             InitializeComponent();

@@ -5,6 +5,7 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
@@ -43,6 +44,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<MessageBoxResult>>? ShowMessage { get; set; }
         internal Func<string, Func<string, Task<bool>>, Task<bool?>>? ExportStock { get; set; }
 
+        // The grid finds these properties by name to edit and sort. Native AOT removes them unless they are listed here.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(StockSheetInfo))]
         public StockSheetSelection()
         {
             StockManager.ReInit();

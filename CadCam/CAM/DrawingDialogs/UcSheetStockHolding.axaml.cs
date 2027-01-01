@@ -3,6 +3,7 @@ using System.IO.Compression;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -46,6 +47,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
         }
 
+        // The grid finds these properties by name to edit and sort. Native AOT removes them unless they are listed here.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(SheetStockDetails))]
         public UcSheetStockHolding(CamCanvas? canvas)
         {
             camCanvas = canvas;

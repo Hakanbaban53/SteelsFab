@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -10,6 +11,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
     {
         private int currentLineIndex = -1;
 
+        // The grid finds these properties by name to edit and sort. Native AOT removes them unless they are listed here.
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(MachineCode))]
         public UcSimulationMachineCodePreview()
         {
             InitializeComponent();

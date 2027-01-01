@@ -17,6 +17,7 @@ using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
 using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.CAM.Reports;
@@ -26,6 +27,7 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.Data.Model;
 using SteelsFab.Data.Providers;
 using SteelsFab.Data.Storage;
+using SteelsFab.Desktop.Windows;
 using SteelsFab.Pipe.Editors;
 using SteelsFab.Pipe.Geometry;
 using PdfSharp.Pdf;
@@ -64,6 +66,8 @@ internal static class Program
         Run("aether", Aether);
         Run("property-grid", PropertyGrid);
         Run("datagrid", DataGrid);
+        Run("part-table", PartTable);
+        Run("report-notes", ReportNotes);
         Run("pdf", Pdf);
         Run("nest", Nest);
         Run("3d", ThreeD);
@@ -246,6 +250,53 @@ internal static class Program
             image.Save(Path.Combine(output, "datagrid.png"), PngBitmapEncoderOptions.Default);
         }
         window.Close();
+    }
+
+    private static void PartTable()
+    {
+        AddPart form = new();
+        DataGrid grid = form.FindControl<DataGrid>("dgvShapeDetails")!;
+        ObservableCollection<AddPartDataGrid> parts = (ObservableCollection<AddPartDataGrid>)grid.ItemsSource!;
+        AddPartDataGrid part = new() { ShapeName = "1003", Quantity = 1, Width = 100, Height = 100, Notes = new ExtraInfo { Note = "a", Note1 = "b" }, DrawingShapes = [] };
+        parts.Add(part);
+        Window window = new() { Content = form, Width = 1000, Height = 700 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        EditCell(grid, part, 1, "1003", "1004");
+        EditCell(grid, part, 2, "1", "25");
+        EditCell(grid, part, 5, "a", "note");
+        EditCell(grid, part, 6, "b", "note 1");
+        Require(part is { ShapeName: "1004", Quantity: 25, Notes: { Note: "note", Note1: "note 1" } }, "part table writes to the part");
+        window.Close();
+    }
+
+    private static void ReportNotes()
+    {
+        PdfReportSettings settings = new();
+        DataGrid grid = settings.FindControl<DataGrid>("dgvShapeDetails")!;
+        UcOptionDialog.PartInfoItem row = new() { Title = "1003", Note = "a", Note1 = "b" };
+        grid.ItemsSource = new[] { row };
+        Window window = new() { Content = settings, Width = 900, Height = 900 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        EditCell(grid, row, 2, "a", "note");
+        EditCell(grid, row, 3, "b", "note 1");
+        Require(row is { Note: "note", Note1: "note 1" }, "report table writes to the part");
+        window.Close();
+    }
+
+    private static void EditCell(DataGrid grid, object row, int column, string before, string after)
+    {
+        grid.SelectedItem = row;
+        grid.CurrentColumn = grid.Columns[column];
+        grid.ScrollIntoView(row, grid.Columns[column]);
+        grid.UpdateLayout();
+        Require(grid.BeginEdit(), $"begin edit in column {column}");
+        Dispatcher.UIThread.RunJobs();
+        TextBox editor = grid.GetVisualDescendants().OfType<TextBox>().First(control => control.IsVisible && control.Text == before);
+        editor.Text = after;
+        Require(grid.CommitEdit(DataGridEditingUnit.Row, true), $"commit edit in column {column}");
+        Dispatcher.UIThread.RunJobs();
     }
 
     private static void Nest()

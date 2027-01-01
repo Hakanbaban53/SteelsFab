@@ -5,12 +5,14 @@
     <!-- The projects under test expose their internals to this assembly name. -->
     <AssemblyName>SteelsFab.Tests</AssemblyName>
     <IsPackable>false</IsPackable>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../CadCam/SteelsFab.CadCam.csproj" />
     <ProjectReference Include="../../Pipe/SteelsFab.Pipe.csproj" />
+    <ProjectReference Include="../../Desktop/SteelsFab.Desktop.csproj" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <PackageReference Include="Prism.Core" Version="9.0.537" />
