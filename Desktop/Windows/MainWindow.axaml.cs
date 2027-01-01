@@ -4985,7 +4985,6 @@ namespace SteelsFab.Desktop.Windows
             cadCanvas.FileName = cadCanvas.GetUIMessage("DEFAULT_FILE_NAME");
             UpdateImageOpacityPanel();
             FitCanvasToWindow();
-            IDrawObject.ResetToNewFile();
         }
 
         private void UpdateDocumentTitle()

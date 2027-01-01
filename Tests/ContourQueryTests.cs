@@ -25,6 +25,15 @@ namespace SteelsFab.Tests
             Assert.True(contour.IsPointInside(new UnitPoint(250, 55)));
         }
 
+        /// <summary>Two shapes with the same id are taken for one. The former 32-bit ids repeated within a few hundred thousand shapes.</summary>
+        [Fact]
+        public void ShapeIdsDoNotRepeat()
+        {
+            const int count = 300_000;
+
+            Assert.Equal(count, Enumerable.Range(0, count).Select(_ => IDrawObject.GenerateNewID("CAM")).Distinct().Count());
+        }
+
         [Theory]
         [InlineData(50, 50, true)]
         [InlineData(0, 50, true)]

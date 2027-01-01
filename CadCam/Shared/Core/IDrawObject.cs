@@ -8,10 +8,12 @@ using SteelsFab.CadCam.Shared.Rendering;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
@@ -27,7 +29,8 @@ namespace SteelsFab.CadCam.Shared.Core
             mlstParentObjects ??= [];
         }
 
-        private static long DrawingObjectsCounter;
+        // Counting from a random start keeps ids distinct within a session and, in practice, between saved files.
+        private static int lastId = RandomNumberGenerator.GetInt32(int.MaxValue);
 
         public string MarkingGroupId { get; set; } = string.Empty;
 
@@ -199,29 +202,15 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static string GenerateNewID(string prefix)
         {
-            string uniqueId = GetUniqueId();
-            return prefix + "_" + HashManager.Instance.Compute(uniqueId);
+            return prefix + "_" + GenerateNewID();
         }
 
+        /// <summary>Six characters, because the machine program carries the id of each part.</summary>
         private static string GenerateNewID()
         {
-            string uniqueId = GetUniqueId();
-            return HashManager.Instance.Compute(uniqueId);
-        }
-
-        private static string GetUniqueId()
-        {
-            return DateTime.UtcNow.Ticks + "-" + NewCounter();
-        }
-
-        private static long NewCounter()
-        {
-            return Interlocked.Increment(ref DrawingObjectsCounter);
-        }
-
-        public static void ResetToNewFile()
-        {
-            DrawingObjectsCounter = 0L;
+            Span<byte> bytes = stackalloc byte[sizeof(int)];
+            BinaryPrimitives.WriteInt32BigEndian(bytes, Interlocked.Increment(ref lastId));
+            return Convert.ToBase64String(bytes)[..^2];
         }
 
         public void AssignNewIdForgroup()
