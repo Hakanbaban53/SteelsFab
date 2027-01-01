@@ -43,348 +43,119 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool TryBuildCommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
-            IDrawObject drawObject = leadPoint.DrawObjects.First();
-            List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
-            ShapeHelper.ConnectShapes(ref shapesToLinesAndCurves);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(shapesToLinesAndCurves);
-            if (direction == CommonEnums.EArc3PDirection.kCCW)
-            {
-                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
-            }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
-            closeShapeTool.Id = closeShape.Id;
-            closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-            List<UnitPoint>? list = null;
-            if (drawObject.ShapeParam is PolyLineParameter)
-            {
-                list = ((PolyLineParameter)drawObject.ShapeParam).PolylinePoints;
-            }
-            else if (drawObject.ShapeParam is LineParameter)
-            {
-                list = [.. ((LineParameter)drawObject.ShapeParam).Points];
-            }
-            LineParameter? lineParameter = null;
-            for (int i = 0; i < (list ?? throw new UnreachableException("list has no value.")).Count - 1; i++)
-            {
-                lineParameter = new LineParameter(list[i], list[i + 1]);
-            }
-            int num = -1;
-            int firstShapeIndex = -1;
-            UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
-            for (int j = 0; j < shapesToLinesAndCurves.Count; j++)
-            {
-                IDrawObject otherDrawObject = shapesToLinesAndCurves[j];
-                bool flag = false;
-                switch (otherDrawObject.ObjectType)
-                {
-                    case CommonEnums.EShape.Curve:
-                        {
-                            CurveParameter curveParameter = (CurveParameter)otherDrawObject.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    case CommonEnums.EShape.Line:
-                        {
-                            LineParameter otherLineParameter = (LineParameter)otherDrawObject.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(otherLineParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    default:
-                        break;
-                }
-                if (flag)
-                {
-                    firstShapeIndex = j;
-                    num = j;
-                    break;
-                }
-            }
-            int secondShapeIndex = -1;
-            UnitPoint endPoint = lineParameter.EndPoint;
-            for (int k = 0; k < shapesToLinesAndCurves.Count; k++)
-            {
-                IDrawObject thirdDrawObject = shapesToLinesAndCurves[k];
-                bool isConnected = false;
-                switch (thirdDrawObject.ObjectType)
-                {
-                    case CommonEnums.EShape.Curve:
-                        {
-                            CurveParameter otherCurveParameter = (CurveParameter)thirdDrawObject.ShapeParam;
-                            isConnected = endPoint.EqualsInPrecision(otherCurveParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    case CommonEnums.EShape.Line:
-                        {
-                            LineParameter thirdLineParameter = (LineParameter)thirdDrawObject.ShapeParam;
-                            isConnected = endPoint.EqualsInPrecision(thirdLineParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    default:
-                        break;
-                }
-                if (isConnected)
-                {
-                    secondShapeIndex = k;
-                    break;
-                }
-            }
-            if ((firstShapeIndex == -1 && secondShapeIndex > -1) || (firstShapeIndex > -1 && secondShapeIndex == -1))
-            {
-                firstShapeIndex = (firstShapeIndex != -1 || secondShapeIndex <= -1) ? firstShapeIndex : secondShapeIndex;
-                secondShapeIndex = (secondShapeIndex != -1 || firstShapeIndex <= -1) ? secondShapeIndex : firstShapeIndex;
-                num = firstShapeIndex;
-            }
-            if (num == -1)
+            if (!TryFindCut(leadPoint, closeShape, out List<IDrawObject> contour, out LineParameter cut, out int first, out int second))
             {
                 return false;
             }
-            if (secondShapeIndex == -1)
+            if (first == second)
             {
-                secondShapeIndex = (shapesToLinesAndCurves.Count / 2) + firstShapeIndex;
-                if (secondShapeIndex > shapesToLinesAndCurves.Count - 1)
-                {
-                    secondShapeIndex = secondShapeIndex - shapesToLinesAndCurves.Count - 1;
-                }
+                SetContourFromOneEnd(leadPoint, StartingAt(contour, second), cut);
+                return true;
             }
-            List<IDrawObject> drawObjects = [];
-            List<IDrawObject> otherDrawObjects = [];
-            if (firstShapeIndex > secondShapeIndex)
-            {
-                drawObjects.AddRange([.. shapesToLinesAndCurves.Skip(firstShapeIndex)]);
-                drawObjects.AddRange([.. shapesToLinesAndCurves.Take(secondShapeIndex)]);
-                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Skip(secondShapeIndex).Take(firstShapeIndex - secondShapeIndex)]);
-            }
-            else if (firstShapeIndex == secondShapeIndex)
-            {
-                for (int l = secondShapeIndex; l < shapesToLinesAndCurves.Count; l++)
-                {
-                    drawObjects.Add(shapesToLinesAndCurves[l]);
-                }
-                for (int m = 0; m < secondShapeIndex; m++)
-                {
-                    drawObjects.Add(shapesToLinesAndCurves[m]);
-                }
-            }
-            else
-            {
-                drawObjects.AddRange([.. shapesToLinesAndCurves.Skip(firstShapeIndex).Take(secondShapeIndex - firstShapeIndex)]);
-                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Skip(secondShapeIndex)]);
-                otherDrawObjects.AddRange([.. shapesToLinesAndCurves.Take(firstShapeIndex)]);
-            }
-            if (firstShapeIndex == secondShapeIndex)
-            {
-                if (ShapeHelper.GetDirection(drawObjects) == CommonEnums.EArc3PDirection.kCW)
-                {
-                    drawObjects.Reverse();
-                }
-                UnitPoint firstPoint = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject fourthDrawObject = (!firstPoint.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                drawObjects.Insert(0, fourthDrawObject);
-                bool isStartOfAnyShape = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
-                bool isEndStart = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
-                if (isStartOfAnyShape && !isEndStart)
-                {
-                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
-                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];
-                }
-                else
-                {
-                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points[0];
-                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
-                }
-            }
-            else
-            {
-                if (ShapeHelper.GetDirection(otherDrawObjects) == CommonEnums.EArc3PDirection.kCW)
-                {
-                    otherDrawObjects.Reverse();
-                }
-                IDrawObject secondDrawObject = (!drawObjects[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                drawObjects.Add(secondDrawObject);
-                drawObjects.AddRange(otherDrawObjects);
-                leadPoint.LiPointOnShape = secondDrawObject.ShapeParam.Points.Last();
-                leadPoint.LoPointOnShape = secondDrawObject.ShapeParam.Points[0];
-            }
-            leadPoint.DrawObjects.Clear();
-            leadPoint.DrawObjects.AddRange(drawObjects);
-            return true;
-        }
 
-        private static bool IsStartOfAnyShape(UnitPoint unitPoint, List<IDrawObject> drawObjects)
-        {
-            bool result = false;
-            foreach (IDrawObject item in drawObjects)
+            List<IDrawObject> drawObjects = StartingAt(contour, first);
+            int length = (second - first + contour.Count) % contour.Count;
+            List<IDrawObject> rest = drawObjects.GetRange(length, contour.Count - length);
+            drawObjects.RemoveRange(length, contour.Count - length);
+            if (ShapeHelper.GetDirection(rest) == CommonEnums.EArc3PDirection.kCW)
             {
-                switch (item.ObjectType)
-                {
-                    case CommonEnums.EShape.Curve:
-                        {
-                            CurveParameter curveParameter = (CurveParameter)item.ShapeParam;
-                            result = unitPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001 * CommonConstants.MMScan);
-                            break;
-                        }
-                    case CommonEnums.EShape.Line:
-                        {
-                            LineParameter lineParameter = (LineParameter)item.ShapeParam;
-                            result = unitPoint.EqualsInPrecision(lineParameter.StartPoint, 0.001 * CommonConstants.MMScan);
-                            break;
-                        }
-                    default:
-                        break;
-                }
+                rest.Reverse();
             }
-            return result;
+            IDrawObject line = CreateLine(drawObjects[0].ShapeParam.Points.First().IsEqual(cut.EndPoint) ? cut : new LineParameter(cut.EndPoint, cut.StartPoint));
+            drawObjects.Add(line);
+            drawObjects.AddRange(rest);
+            leadPoint.LiPointOnShape = line.ShapeParam.Points.Last();
+            leadPoint.LoPointOnShape = line.ShapeParam.Points[0];
+            ReplaceDrawObjects(leadPoint, drawObjects);
+            return true;
         }
 
         private static bool TryBuildType2CommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
-            IDrawObject drawObject = leadPoint.DrawObjects.First();
-            List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
-            ShapeHelper.ConnectShapes(ref shapesToLinesAndCurves);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(shapesToLinesAndCurves);
-            if (direction == CommonEnums.EArc3PDirection.kCCW)
-            {
-                ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
-            }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
-            closeShapeTool.Id = closeShape.Id;
-            closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-            List<UnitPoint>? list = null;
-            if (drawObject.ShapeParam is PolyLineParameter)
-            {
-                list = ((PolyLineParameter)drawObject.ShapeParam).PolylinePoints;
-            }
-            else if (drawObject.ShapeParam is LineParameter)
-            {
-                list = [.. ((LineParameter)drawObject.ShapeParam).Points];
-            }
-            LineParameter? lineParameter = null;
-            for (int i = 0; i < (list ?? throw new UnreachableException("list has no value.")).Count - 1; i++)
-            {
-                lineParameter = new LineParameter(list[i], list[i + 1]);
-            }
-            int num = -1;
-            int firstShapeIndex = -1;
-            UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
-            for (int j = 0; j < shapesToLinesAndCurves.Count; j++)
-            {
-                IDrawObject otherDrawObject = shapesToLinesAndCurves[j];
-                bool flag = false;
-                switch (otherDrawObject.ObjectType)
-                {
-                    case CommonEnums.EShape.Curve:
-                        {
-                            CurveParameter curveParameter = (CurveParameter)otherDrawObject.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    case CommonEnums.EShape.Line:
-                        {
-                            LineParameter otherLineParameter = (LineParameter)otherDrawObject.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(otherLineParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    default:
-                        break;
-                }
-                if (flag)
-                {
-                    firstShapeIndex = j;
-                    num = j;
-                    break;
-                }
-            }
-            int secondShapeIndex = -1;
-            UnitPoint endPoint = lineParameter.EndPoint;
-            for (int k = 0; k < shapesToLinesAndCurves.Count; k++)
-            {
-                IDrawObject thirdDrawObject = shapesToLinesAndCurves[k];
-                bool isConnected = false;
-                switch (thirdDrawObject.ObjectType)
-                {
-                    case CommonEnums.EShape.Curve:
-                        {
-                            CurveParameter otherCurveParameter = (CurveParameter)thirdDrawObject.ShapeParam;
-                            isConnected = endPoint.EqualsInPrecision(otherCurveParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    case CommonEnums.EShape.Line:
-                        {
-                            LineParameter thirdLineParameter = (LineParameter)thirdDrawObject.ShapeParam;
-                            isConnected = endPoint.EqualsInPrecision(thirdLineParameter.StartPoint, 0.001);
-                            break;
-                        }
-                    default:
-                        break;
-                }
-                if (isConnected)
-                {
-                    secondShapeIndex = k;
-                    break;
-                }
-            }
-            if ((firstShapeIndex == -1 && secondShapeIndex > -1) || (firstShapeIndex > -1 && secondShapeIndex == -1))
-            {
-                firstShapeIndex = (firstShapeIndex != -1 || secondShapeIndex <= -1) ? firstShapeIndex : secondShapeIndex;
-                secondShapeIndex = (secondShapeIndex != -1 || firstShapeIndex <= -1) ? secondShapeIndex : firstShapeIndex;
-                num = firstShapeIndex;
-            }
-            if (num == -1)
+            if (!TryFindCut(leadPoint, closeShape, out List<IDrawObject> contour, out LineParameter cut, out int first, out int second))
             {
                 return false;
             }
-            List<IDrawObject> drawObjects = [];
-            List<IDrawObject> source = [.. shapesToLinesAndCurves];
-            secondShapeIndex++;
-            if (secondShapeIndex <= shapesToLinesAndCurves.Count)
+            List<IDrawObject> drawObjects = StartingAt(contour, second);
+            if (first == second + 1)
             {
-                drawObjects.AddRange([.. source.Skip(secondShapeIndex - 1)]);
-                drawObjects.AddRange(source.Take(secondShapeIndex - 1));
+                SetContourFromOneEnd(leadPoint, drawObjects, cut);
+                return true;
             }
-            else if (firstShapeIndex == secondShapeIndex)
+
+            IDrawObject line = CreateLine(new LineParameter(cut.EndPoint, cut.StartPoint));
+            drawObjects.Insert(0, line);
+            leadPoint.LiPointOnShape = line.ShapeParam.Points.Last();
+            leadPoint.LoPointOnShape = line.ShapeParam.Points[0];
+            ReplaceDrawObjects(leadPoint, drawObjects);
+            return true;
+        }
+
+        /// <summary>Finds the shapes of the clockwise contour that start at either end of the common cut. An end that meets none takes the other's.</summary>
+        private static bool TryFindCut(LeadPoint leadPoint, CloseShapeTool closeShape, out List<IDrawObject> contour, out LineParameter cut, out int first, out int second)
+        {
+            contour = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
+            ShapeHelper.ConnectShapes(ref contour);
+            if (ShapeHelper.GetDirection(contour) == CommonEnums.EArc3PDirection.kCCW)
             {
-                for (int l = secondShapeIndex; l < shapesToLinesAndCurves.Count; l++)
-                {
-                    drawObjects.Add(shapesToLinesAndCurves[l]);
-                }
-                for (int m = 0; m < secondShapeIndex; m++)
-                {
-                    drawObjects.Add(shapesToLinesAndCurves[m]);
-                }
+                ShapeHelper.ReverseShapes(ref contour);
             }
-            if (firstShapeIndex == secondShapeIndex)
+            IReadOnlyList<UnitPoint> points = leadPoint.DrawObjects.First().ShapeParam switch
             {
-                if (ShapeHelper.GetDirection(drawObjects) == CommonEnums.EArc3PDirection.kCW)
-                {
-                    drawObjects.Reverse();
-                }
-                UnitPoint firstPoint = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject fourthDrawObject = (!firstPoint.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                drawObjects.Insert(0, fourthDrawObject);
-                bool isStartOfAnyShape = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
-                bool isEndStart = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
-                if (isStartOfAnyShape && !isEndStart)
-                {
-                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
-                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];
-                }
-                else
-                {
-                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points[0];
-                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
-                }
-            }
-            else
+                PolyLineParameter polyline => polyline.PolylinePoints,
+                LineParameter line => line.Points,
+                _ => throw new UnreachableException("A common cut is a line or a polyline.")
+            };
+            cut = new LineParameter(points[^2], points[^1]);
+            UnitPoint start = cut.StartPoint, end = cut.EndPoint;
+            first = contour.FindIndex(shape => StartOf(shape)?.EqualsInPrecision(start, 0.001) == true);
+            second = contour.FindIndex(shape => StartOf(shape)?.EqualsInPrecision(end, 0.001) == true);
+            first = first < 0 ? second : first;
+            second = second < 0 ? first : second;
+            return first >= 0;
+        }
+
+        private static List<IDrawObject> StartingAt(List<IDrawObject> contour, int index)
+        {
+            return [.. contour.Skip(index), .. contour.Take(index)];
+        }
+
+        private static void SetContourFromOneEnd(LeadPoint leadPoint, List<IDrawObject> drawObjects, LineParameter cut)
+        {
+            if (ShapeHelper.GetDirection(drawObjects) == CommonEnums.EArc3PDirection.kCW)
             {
-                _ = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
-                drawObjects.Insert(0, shape);
-                leadPoint.LiPointOnShape = shape.ShapeParam.Points.Last();
-                leadPoint.LoPointOnShape = shape.ShapeParam.Points[0];
+                drawObjects.Reverse();
             }
+            IDrawObject line = CreateLine(drawObjects[0].ShapeParam.Points.First().EqualsInPrecision(cut.EndPoint, 0.001) ? cut : new LineParameter(cut.EndPoint, cut.StartPoint));
+            drawObjects.Insert(0, line);
+            UnitPoint from = line.ShapeParam.Points[0], to = line.ShapeParam.Points.Last();
+            UnitPoint lastStart = drawObjects.Select(StartOf).Last(point => point != null)!.Value;
+            double tolerance = 0.001 * CommonConstants.MMScan;
+            (leadPoint.LiPointOnShape, leadPoint.LoPointOnShape) = from.EqualsInPrecision(lastStart, tolerance) && !to.EqualsInPrecision(lastStart, tolerance)
+                ? (to, from)
+                : (from, to);
+            ReplaceDrawObjects(leadPoint, drawObjects);
+        }
+
+        private static IDrawObject CreateLine(LineParameter line)
+        {
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Line, line);
+        }
+
+        private static void ReplaceDrawObjects(LeadPoint leadPoint, List<IDrawObject> drawObjects)
+        {
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(drawObjects);
-            return true;
+        }
+
+        private static UnitPoint? StartOf(IDrawObject shape)
+        {
+            return shape.ObjectType switch
+            {
+                CommonEnums.EShape.Curve => ((CurveParameter)shape.ShapeParam).StartPoint,
+                CommonEnums.EShape.Line => ((LineParameter)shape.ShapeParam).StartPoint,
+                _ => null
+            };
         }
 
         protected override LeadPoint CloneMember()

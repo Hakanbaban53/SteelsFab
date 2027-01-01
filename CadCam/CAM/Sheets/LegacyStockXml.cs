@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml;
@@ -63,135 +64,89 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 : (string?)element.Attribute(XName.Get("nil", "http://www.w3.org/2001/XMLSchema-instance")) == "true" ? null : element.Value;
         }
 
+        /// <summary>The fields of a stock element, checked to be without a namespace, not repeated and complete.</summary>
+        private static IEnumerable<XElement> Fields(XElement element, params string[] required)
+        {
+            HashSet<string> seen = [];
+            return element.Elements().Any(child => child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
+                ? throw new InvalidDataException("Unknown namespace or duplicate stock field.")
+                : !seen.IsSupersetOf(required) ? throw new InvalidDataException("Missing stock value.") : element.Elements();
+        }
+
         private static StockFileSheet ReadStockFileSheet(XElement element)
         {
             StockFileSheet value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "StockSheetInfoId", "MachineId", "MaterialId", "MaterialThicknessId", "MaterialThickness", "Height", "Width", "Quantity", "IsBlocked", "Cost", "Date"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
-                switch (child.Name.LocalName)
-                {
-                    case "StockSheetInfoId":
-                        value.StockSheetInfoId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "Code":
-                        value.Code = Text(child);
-                        break;
-                    case "MachineId":
-                        value.MachineId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MachineName":
-                        value.MachineName = Text(child);
-                        break;
-                    case "MaterialId":
-                        value.MaterialId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MaterialName":
-                        value.MaterialName = Text(child);
-                        break;
-                    case "MaterialThicknessId":
-                        value.MaterialThicknessId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MaterialThickness":
-                        value.MaterialThickness = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Height":
-                        value.Height = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Width":
-                        value.Width = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Quantity":
-                        value.Quantity = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "UserData":
-                        value.UserData = Text(child);
-                        break;
-                    case "IsBlocked":
-                        value.IsBlocked = XmlConvert.ToBoolean(Text(child)!);
-                        break;
-                    case "Cost":
-                        value.Cost = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Date":
-                        value.Date = XmlConvert.ToDateTime(Text(child)!, XmlDateTimeSerializationMode.RoundtripKind);
-                        break;
-                    case "MeasurementUnit":
-                        value.MeasurementUnit = Text(child);
-                        break;
-                    default:
-                        throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
-                }
+                ReadSheetField(value, child);
             }
-            return !seen.Contains("StockSheetInfoId") || !seen.Contains("MachineId") || !seen.Contains("MaterialId") || !seen.Contains("MaterialThicknessId") || !seen.Contains("MaterialThickness") || !seen.Contains("Height") || !seen.Contains("Width") || !seen.Contains("Quantity") || !seen.Contains("IsBlocked") || !seen.Contains("Cost") || !seen.Contains("Date")
-                ? throw new InvalidDataException("Missing stock value.")
-                : value;
+            return value;
+        }
+
+        private static void ReadSheetField(StockFileSheet value, XElement child)
+        {
+            switch (child.Name.LocalName)
+            {
+                case "StockSheetInfoId":
+                    value.StockSheetInfoId = XmlConvert.ToInt32(Text(child)!);
+                    break;
+                case "Code":
+                    value.Code = Text(child);
+                    break;
+                case "MachineId":
+                    value.MachineId = XmlConvert.ToInt32(Text(child)!);
+                    break;
+                case "MachineName":
+                    value.MachineName = Text(child);
+                    break;
+                case "MaterialId":
+                    value.MaterialId = XmlConvert.ToInt32(Text(child)!);
+                    break;
+                case "MaterialName":
+                    value.MaterialName = Text(child);
+                    break;
+                case "MaterialThicknessId":
+                    value.MaterialThicknessId = XmlConvert.ToInt32(Text(child)!);
+                    break;
+                case "MaterialThickness":
+                    value.MaterialThickness = XmlConvert.ToDouble(Text(child)!);
+                    break;
+                case "Height":
+                    value.Height = XmlConvert.ToDouble(Text(child)!);
+                    break;
+                case "Width":
+                    value.Width = XmlConvert.ToDouble(Text(child)!);
+                    break;
+                case "Quantity":
+                    value.Quantity = XmlConvert.ToInt32(Text(child)!);
+                    break;
+                case "UserData":
+                    value.UserData = Text(child);
+                    break;
+                case "IsBlocked":
+                    value.IsBlocked = XmlConvert.ToBoolean(Text(child)!);
+                    break;
+                case "Cost":
+                    value.Cost = XmlConvert.ToDouble(Text(child)!);
+                    break;
+                case "Date":
+                    value.Date = XmlConvert.ToDateTime(Text(child)!, XmlDateTimeSerializationMode.RoundtripKind);
+                    break;
+                case "MeasurementUnit":
+                    value.MeasurementUnit = Text(child);
+                    break;
+                default:
+                    throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
+            }
         }
 
         private static StockFileUsedSheet ReadStockFileUsedSheet(XElement element)
         {
             StockFileUsedSheet value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "StockSheetInfoId", "MachineId", "MaterialId", "MaterialThicknessId", "MaterialThickness", "Height", "Width", "Quantity", "IsBlocked", "Cost", "Date", "RemainingSheetWidth", "RemainingSheetHeight"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
-                    case "StockSheetInfoId":
-                        value.StockSheetInfoId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "Code":
-                        value.Code = Text(child);
-                        break;
-                    case "MachineId":
-                        value.MachineId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MachineName":
-                        value.MachineName = Text(child);
-                        break;
-                    case "MaterialId":
-                        value.MaterialId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MaterialName":
-                        value.MaterialName = Text(child);
-                        break;
-                    case "MaterialThicknessId":
-                        value.MaterialThicknessId = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "MaterialThickness":
-                        value.MaterialThickness = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Height":
-                        value.Height = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Width":
-                        value.Width = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Quantity":
-                        value.Quantity = XmlConvert.ToInt32(Text(child)!);
-                        break;
-                    case "UserData":
-                        value.UserData = Text(child);
-                        break;
-                    case "IsBlocked":
-                        value.IsBlocked = XmlConvert.ToBoolean(Text(child)!);
-                        break;
-                    case "Cost":
-                        value.Cost = XmlConvert.ToDouble(Text(child)!);
-                        break;
-                    case "Date":
-                        value.Date = XmlConvert.ToDateTime(Text(child)!, XmlDateTimeSerializationMode.RoundtripKind);
-                        break;
-                    case "MeasurementUnit":
-                        value.MeasurementUnit = Text(child);
-                        break;
                     case "UsedPortionInfo":
                         value.UsedPortionInfo = TextIsNil(child) ? null : ReadStockFilePortion(child);
                         break;
@@ -213,24 +168,18 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         }
                         break;
                     default:
-                        throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
+                        ReadSheetField(value, child);
+                        break;
                 }
             }
-            return !seen.Contains("StockSheetInfoId") || !seen.Contains("MachineId") || !seen.Contains("MaterialId") || !seen.Contains("MaterialThicknessId") || !seen.Contains("MaterialThickness") || !seen.Contains("Height") || !seen.Contains("Width") || !seen.Contains("Quantity") || !seen.Contains("IsBlocked") || !seen.Contains("Cost") || !seen.Contains("Date") || !seen.Contains("RemainingSheetWidth") || !seen.Contains("RemainingSheetHeight")
-                ? throw new InvalidDataException("Missing stock value.")
-                : value;
+            return value;
         }
 
         private static StockFilePortion ReadStockFilePortion(XElement element)
         {
             StockFilePortion value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "UsedSheetPoints":
@@ -256,13 +205,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
         private static StockFilePoint ReadStockFilePoint(XElement element)
         {
             StockFilePoint value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "X", "Y", "XWhole", "YWhole"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "X":
@@ -281,21 +225,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
                 }
             }
-            return !seen.Contains("X") || !seen.Contains("Y") || !seen.Contains("XWhole") || !seen.Contains("YWhole")
-                ? throw new InvalidDataException("Missing stock value.")
-                : value;
+            return value;
         }
 
         private static StockFileRectangle ReadStockFileRectangle(XElement element)
         {
             StockFileRectangle value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "ID", "X", "Y", "Width", "Height"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "ID":
@@ -323,21 +260,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
                 }
             }
-            return !seen.Contains("ID") || !seen.Contains("X") || !seen.Contains("Y") || !seen.Contains("Width") || !seen.Contains("Height")
-                ? throw new InvalidDataException("Missing stock value.")
-                : value;
+            return value;
         }
 
         private static StockFileCorner ReadStockFileCorner(XElement element)
         {
             StockFileCorner value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "X", "Y"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "X":
@@ -350,19 +280,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
                 }
             }
-            return !seen.Contains("X") || !seen.Contains("Y") ? throw new InvalidDataException("Missing stock value.") : value;
+            return value;
         }
 
         private static StockFileExtent ReadStockFileExtent(XElement element)
         {
             StockFileExtent value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "Width", "Height"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "Width":
@@ -375,19 +300,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
                 }
             }
-            return !seen.Contains("Width") || !seen.Contains("Height") ? throw new InvalidDataException("Missing stock value.") : value;
+            return value;
         }
 
         private static StockFileMarkingText ReadStockFileMarkingText(XElement element)
         {
             StockFileMarkingText value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "TextInputParameter":
@@ -406,13 +326,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
         private static StockFileTextInput ReadStockFileTextInput(XElement element)
         {
             StockFileTextInput value = new();
-            System.Collections.Generic.HashSet<string> seen = [];
-            foreach (XElement child in element.Elements())
+            foreach (XElement child in Fields(element, "FontHeight", "TextWidth", "SkewAngle", "FontAngle"))
             {
-                if (child.Name.NamespaceName.Length != 0 || !seen.Add(child.Name.LocalName))
-                {
-                    throw new InvalidDataException("Unknown namespace or duplicate stock field.");
-                }
                 switch (child.Name.LocalName)
                 {
                     case "Text":
@@ -440,9 +355,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         throw new InvalidDataException($"Unknown stock field '{child.Name}'.");
                 }
             }
-            return !seen.Contains("FontHeight") || !seen.Contains("TextWidth") || !seen.Contains("SkewAngle") || !seen.Contains("FontAngle")
-                ? throw new InvalidDataException("Missing stock value.")
-                : value;
+            return value;
         }
         private static bool TextIsNil(XElement element)
         {

@@ -117,45 +117,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ShapeHelper.ReverseShapes(ref shapesToLinesAndCurves);
             }
             leadPoint.DrawObjects = shapesToLinesAndCurves;
-            IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject otherDrawObject = leadPoint.DrawObjects.Last();
-            switch (drawObject.ObjectType)
-            {
-                case CommonEnums.EShape.Curve:
-                    leadPoint.IsLiloPointOnShapeDifferent = true;
-                    leadPoint.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    PlaceMarkingLeadOnCurve(drawObject, leadPoint, configuration);
-                    break;
-                case CommonEnums.EShape.Line:
-                    leadPoint.IsLiloPointOnShapeDifferent = true;
-                    leadPoint.LiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-                    PlaceMarkingLeadOnLine(drawObject, leadPoint, configuration);
-                    break;
-                case CommonEnums.EShape.Circle:
-                    leadPoint.IsLiloPointOnShapeDifferent = false;
-                    PlaceMarkingLeadOnCircle(drawObject, leadPoint, configuration);
-                    break;
-                default:
-                    break;
-                case CommonEnums.EShape.Ellipse:
-                    leadPoint.IsLiloPointOnShapeDifferent = false;
-                    PlaceMarkingLeadOnEllipse(drawObject, leadPoint, configuration);
-                    break;
-            }
-            switch (otherDrawObject.ObjectType)
-            {
-                case CommonEnums.EShape.Line:
-                case CommonEnums.EShape.Curve:
-                    leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(otherDrawObject);
-                    leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
-                    return true;
-                default:
-                    return false;
-                case CommonEnums.EShape.Circle:
-                case CommonEnums.EShape.Ellipse:
-                    leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
-                    return true;
-            }
+            return TryPlaceMarkingLead(shapesToLinesAndCurves, leadPoint, configuration);
         }
 
         private static bool TryPlaceUpdatedMarkingLead(UnitPoint unitPoint, LeadPoint leadPoint, Configuration configuration)
@@ -171,6 +133,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref drawObjects);
             }
+            return TryPlaceMarkingLead(drawObjects, leadPoint, configuration);
+        }
+
+        private static bool TryPlaceMarkingLead(List<IDrawObject> drawObjects, LeadPoint leadPoint, Configuration configuration)
+        {
             IDrawObject drawObject = drawObjects.First();
             IDrawObject otherDrawObject = drawObjects.Last();
             switch (drawObject.ObjectType)

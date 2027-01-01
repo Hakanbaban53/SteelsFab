@@ -146,273 +146,89 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            double xWhole = CurveParam.CenterPoint.XWhole;
-            double yWhole = CurveParam.CenterPoint.YWhole;
-            double radius = CurveParam.Radius;
-            double num = CurveParam.StartAngle;
+            double sweepAngle = Math.Abs(CurveParam.SweepAngle);
+            return GetPolylinePoints(isAllPoints ? (int)sweepAngle : sweepAngle < 10.0 ? sweepAngle : sweepAngle / 10.0);
+        }
+
+        public override UnitPoint[] GetPolyLinePointsForDirection()
+        {
+            return GetPolylinePoints(segmentCount: 4.0);
+        }
+
+        private UnitPoint[] GetPolylinePoints(double segmentCount)
+        {
+            double startAngle = CurveParam.StartAngle;
             double endAngle = CurveParam.EndAngle;
-            if (num < 0.0)
-            {
-                num += 360.0;
-            }
-            if (endAngle < 0.0)
-            {
-                endAngle += 360.0;
-            }
-            num %= 360.0;
-            endAngle %= 360.0;
-            List<UnitPoint> list = [];
-            double absoluteSweepAngle = Math.Abs(CurveParam.SweepAngle);
-            double segmentCount = absoluteSweepAngle / 10.0;
-            if (absoluteSweepAngle < 10.0)
-            {
-                segmentCount = absoluteSweepAngle;
-            }
-            double sweepValue = absoluteSweepAngle;
-            if (isAllPoints)
-            {
-                segmentCount = (int)sweepValue;
-            }
-            double roundedSweep = Math.Round(sweepValue);
+            startAngle = (startAngle < 0.0 ? startAngle + 360.0 : startAngle) % 360.0;
+            endAngle = (endAngle < 0.0 ? endAngle + 360.0 : endAngle) % 360.0;
+            double roundedSweep = Math.Round(Math.Abs(CurveParam.SweepAngle));
             roundedSweep = (roundedSweep == 0.0) ? 1.0 : roundedSweep;
             double angleStep = roundedSweep / (segmentCount - 2.0) * (Math.PI / 180.0);
             if (angleStep < 0.0)
             {
                 angleStep = Math.PI / 180.0;
             }
-            double startRadians = num * (Math.PI / 180.0);
-            double endRadians = endAngle * (Math.PI / 180.0);
-            UnitPoint item = new()
-            {
-                X = (Math.Cos(startRadians) * radius) + xWhole,
-                Y = (Math.Sin(startRadians) * radius) + yWhole
-            };
-            list.Add(item);
+            double start = startAngle * (Math.PI / 180.0);
+            double end = endAngle * (Math.PI / 180.0);
+            List<UnitPoint> list = [PointAt(start)];
             if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
-                if (num < endAngle)
+                double from = start;
+                if (startAngle < endAngle)
                 {
-                    for (double angle = startRadians - angleStep; angle >= 0.0; angle -= angleStep)
+                    for (double angle = start - angleStep; angle >= 0.0; angle -= angleStep)
                     {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(angle) * radius) + xWhole,
-                            Y = (Math.Sin(angle) * radius) + yWhole
-                        };
-                        list.Add(item);
+                        list.Add(PointAt(angle));
                     }
-                    for (double radians = (Math.PI * 2.0) - angleStep; radians > endRadians; radians -= angleStep)
-                    {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(radians) * radius) + xWhole,
-                            Y = (Math.Sin(radians) * radius) + yWhole
-                        };
-                        list.Add(item);
-                    }
+                    from = Math.PI * 2.0;
                 }
-                else
+                for (double angle = from - angleStep; angle > end; angle -= angleStep)
                 {
-                    for (double loweringRadians = startRadians - angleStep; loweringRadians > endRadians; loweringRadians -= angleStep)
-                    {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(loweringRadians) * radius) + xWhole,
-                            Y = (Math.Sin(loweringRadians) * radius) + yWhole
-                        };
-                        list.Add(item);
-                    }
-                }
-            }
-            else if (num > endAngle)
-            {
-                for (double upperRadians = startRadians + angleStep; upperRadians <= Math.PI * 2.0; upperRadians += angleStep)
-                {
-                    item = new UnitPoint
-                    {
-                        X = (Math.Cos(upperRadians) * radius) + xWhole,
-                        Y = (Math.Sin(upperRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
-                }
-                for (double lowerRadians = angleStep; lowerRadians < endRadians; lowerRadians += angleStep)
-                {
-                    item = new UnitPoint
-                    {
-                        X = (Math.Cos(lowerRadians) * radius) + xWhole,
-                        Y = (Math.Sin(lowerRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
+                    list.Add(PointAt(angle));
                 }
             }
             else
             {
-                for (double spanRadians = startRadians + angleStep; spanRadians < endRadians; spanRadians += angleStep)
+                double from = start;
+                if (startAngle > endAngle)
                 {
-                    item = new UnitPoint
+                    for (double angle = start + angleStep; angle <= Math.PI * 2.0; angle += angleStep)
                     {
-                        X = (Math.Cos(spanRadians) * radius) + xWhole,
-                        Y = (Math.Sin(spanRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
+                        list.Add(PointAt(angle));
+                    }
+                    from = 0.0;
+                }
+                for (double angle = from + angleStep; angle < end; angle += angleStep)
+                {
+                    list.Add(PointAt(angle));
                 }
             }
-            item = new UnitPoint
-            {
-                X = (Math.Cos(endRadians) * radius) + xWhole,
-                Y = (Math.Sin(endRadians) * radius) + yWhole
-            };
-            list.Add(item);
+            list.Add(PointAt(end));
             if (list.Count <= 2)
             {
                 return [.. list];
             }
-            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
-            double distance = PointHelper.Distance(firstUnitPoint, CurveParam.CenterPoint);
-            double radialOffset = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
-            List<UnitPoint> unitPoints = [];
-            int lastIndex = list.Count - 1;
-            for (int i = 1; i < lastIndex; i++)
+
+            // The points between the ends move outwards, so that the lines between them touch the arc instead of cutting it short.
+            UnitPoint center = CurveParam.CenterPoint;
+            double radius = CurveParam.Radius;
+            double distance = PointHelper.Distance(LineHelper.LineMidpoint(list[1], list[2]), center);
+            double radialOffset = (radius * radius / distance) - radius;
+            for (int i = 1; i < list.Count - 1; i++)
             {
-                UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
-                double offsetX = radialOffset * unitPoint.XWhole / CurveParam.Radius;
-                double offsetY = radialOffset * unitPoint.YWhole / CurveParam.Radius;
-                unitPoints.Add(list[i] + new UnitPoint(offsetX, offsetY));
+                UnitPoint spoke = list[i] - center;
+                list[i] += new UnitPoint(radialOffset * spoke.XWhole / radius, radialOffset * spoke.YWhole / radius);
             }
-            unitPoints.Insert(0, list.First());
-            unitPoints.Add(list.Last());
-            return [.. unitPoints];
+            return [.. list];
         }
 
-        public override UnitPoint[] GetPolyLinePointsForDirection()
+        private UnitPoint PointAt(double radians)
         {
-            double xWhole = CurveParam.CenterPoint.XWhole;
-            double yWhole = CurveParam.CenterPoint.YWhole;
-            double radius = CurveParam.Radius;
-            double num = CurveParam.StartAngle;
-            if (num < 0.0)
+            return new UnitPoint
             {
-                num += 360.0;
-            }
-            double endAngle = CurveParam.EndAngle;
-            if (endAngle < 0.0)
-            {
-                endAngle += 360.0;
-            }
-            num %= 360.0;
-            endAngle %= 360.0;
-            List<UnitPoint> list = [];
-            double a = Math.Abs(CurveParam.SweepAngle);
-            int pointCount = 4;
-            double roundedSweep = Math.Round(a);
-            roundedSweep = (roundedSweep == 0.0) ? 1.0 : roundedSweep;
-            double angleStep = roundedSweep / (pointCount - 2) * (Math.PI / 180.0);
-            if (angleStep < 0.0)
-            {
-                angleStep = Math.PI / 180.0;
-            }
-            double startRadians = num * (Math.PI / 180.0);
-            double endRadians = endAngle * (Math.PI / 180.0);
-            UnitPoint item = new()
-            {
-                X = (Math.Cos(startRadians) * radius) + xWhole,
-                Y = (Math.Sin(startRadians) * radius) + yWhole
+                X = (Math.Cos(radians) * CurveParam.Radius) + CurveParam.CenterPoint.XWhole,
+                Y = (Math.Sin(radians) * CurveParam.Radius) + CurveParam.CenterPoint.YWhole
             };
-            list.Add(item);
-            if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
-            {
-                if (num < endAngle)
-                {
-                    for (double radians = startRadians - angleStep; radians >= 0.0; radians -= angleStep)
-                    {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(radians) * radius) + xWhole,
-                            Y = (Math.Sin(radians) * radius) + yWhole
-                        };
-                        list.Add(item);
-                    }
-                    for (double topRadians = (Math.PI * 2.0) - angleStep; topRadians > endRadians; topRadians -= angleStep)
-                    {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(topRadians) * radius) + xWhole,
-                            Y = (Math.Sin(topRadians) * radius) + yWhole
-                        };
-                        list.Add(item);
-                    }
-                }
-                else
-                {
-                    for (double downRadians = startRadians - angleStep; downRadians > endRadians; downRadians -= angleStep)
-                    {
-                        item = new UnitPoint
-                        {
-                            X = (Math.Cos(downRadians) * radius) + xWhole,
-                            Y = (Math.Sin(downRadians) * radius) + yWhole
-                        };
-                        list.Add(item);
-                    }
-                }
-            }
-            else if (num > endAngle)
-            {
-                for (double upperRadians = startRadians + angleStep; upperRadians <= Math.PI * 2.0; upperRadians += angleStep)
-                {
-                    item = new UnitPoint
-                    {
-                        X = (Math.Cos(upperRadians) * radius) + xWhole,
-                        Y = (Math.Sin(upperRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
-                }
-                for (double lowerRadians = angleStep; lowerRadians < endRadians; lowerRadians += angleStep)
-                {
-                    item = new UnitPoint
-                    {
-                        X = (Math.Cos(lowerRadians) * radius) + xWhole,
-                        Y = (Math.Sin(lowerRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
-                }
-            }
-            else
-            {
-                for (double spanRadians = startRadians + angleStep; spanRadians < endRadians; spanRadians += angleStep)
-                {
-                    item = new UnitPoint
-                    {
-                        X = (Math.Cos(spanRadians) * radius) + xWhole,
-                        Y = (Math.Sin(spanRadians) * radius) + yWhole
-                    };
-                    list.Add(item);
-                }
-            }
-            item = new UnitPoint
-            {
-                X = (Math.Cos(endRadians) * radius) + xWhole,
-                Y = (Math.Sin(endRadians) * radius) + yWhole
-            };
-            list.Add(item);
-            if (list.Count <= 2)
-            {
-                return [.. list];
-            }
-            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(list[1], list[2]);
-            double distance = PointHelper.Distance(firstUnitPoint, CurveParam.CenterPoint);
-            double radialOffset = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
-            List<UnitPoint> unitPoints = [];
-            int lastIndex = list.Count - 1;
-            for (int i = 1; i < lastIndex; i++)
-            {
-                UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
-                double offsetX = radialOffset * unitPoint.XWhole / CurveParam.Radius;
-                double offsetY = radialOffset * unitPoint.YWhole / CurveParam.Radius;
-                unitPoints.Add(list[i] + new UnitPoint(offsetX, offsetY));
-            }
-            unitPoints.Insert(0, list.First());
-            unitPoints.Add(list.Last());
-            return [.. unitPoints];
         }
 
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
