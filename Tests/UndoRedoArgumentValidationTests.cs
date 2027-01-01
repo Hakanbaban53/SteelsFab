@@ -101,26 +101,12 @@ namespace SteelsFab.Tests
             _ = Assert.Throws<ArgumentNullException>(() => command.DoRedo(null!));
         }
 
-        /// <summary>Validates revert inputs before the catch and preserves the disabled no-op path.</summary>
-        [Fact]
-        public void PerformRevertCadRejectsNullInputsOnlyWhenEnabled()
-        {
-            MarkingCommandOptionHelper.PerformRevertCad(null!, null!, null!, false);
-
-            ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertCad(null!, null!, null!, true));
-
-            Assert.Equal("canvas", exception.ParamName);
-        }
-
-        /// <summary>Validates marking-helper canvases while preserving disabled and empty no-op paths.</summary>
         [Fact]
         public void MarkingHelpersRejectMissingCanvasOnActivePaths()
         {
             Dictionary<string, List<MappedData>> emptyMapping = [];
-            MarkingCommandOptionHelper.PerformRevertCam(null!, default, emptyMapping, true);
             _ = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertCam(null!, default, emptyMapping, false));
+                MarkingCommandOptionHelper.PerformRevertCam(null!, default, emptyMapping));
 
             Tuple<string, List<IDrawObject>>[] noHoles = [];
             MarkingCommandOptionHelper.FindAndPeformRevertMarkingForCam(null!, false, noHoles);
@@ -129,9 +115,7 @@ namespace SteelsFab.Tests
             _ = Assert.Throws<ArgumentNullException>(() =>
                 MarkingCommandOptionHelper.FilterLeadGeneratedShapesForRevert(null!, noHoles, out _));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, [], 0, false, false, out _));
-            _ = Assert.Throws<ArgumentNullException>(() =>
-                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, [], 0, true, false, out _));
+                MarkingCommandOptionHelper.PerformRevertOperation(null!, default, [], 0, false, out _));
         }
     }
 }

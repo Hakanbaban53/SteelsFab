@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Avalonia.Headless;
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Commands;
 using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using Xunit;
 
@@ -113,6 +116,58 @@ namespace SteelsFab.Tests
             Assert.True(isMarked());
             Assert.True(remove.DoRedo(canvas));
             Assert.False(isMarked());
+        }
+
+        [Theory]
+        [InlineData((int)MarkingOptions.MarkDrillingPoint, 2, 1, 0)]
+        [InlineData((int)MarkingOptions.PierceDrillingPoint, 2, 0, 1)]
+        [InlineData((int)MarkingOptions.MarkCirclePoint, 1, 1, 0)]
+        [InlineData((int)MarkingOptions.MarkCenterCross, 2, 2, 0)]
+        public async Task MarkingAPartChangesOnlyTheSmallHoleAndCanBeTakenBack(int optionValue, int holes, int marks, int pierces)
+        {
+            MarkingOptions option = (MarkingOptions)optionValue;
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new() { CurrentApplicationMode = CommonEnums.EApplicationMode.CAM };
+                canvas.Initialize();
+                CAMShapeTool part = new([
+                    CircleTool.GetCircle(new CircleParameter(new UnitPoint(100, 100), 90)),
+                    CircleTool.GetCircle(new CircleParameter(new UnitPoint(70, 100), 5)),
+                    CircleTool.GetCircle(new CircleParameter(new UnitPoint(130, 100), 20))])
+                {
+                    UniqueID = IDrawObject.GenerateNewID("UID")
+                };
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, part);
+                (int, int, int) Layers()
+                {
+                    CAMShapeParameter layers = part.CAMShapeParam;
+                    return (layers.ClosedShapeInnerObjects.Count, layers.MarkingShapes.Count, layers.OpenShapes.Count);
+                }
+                void Run(OperationType operation)
+                {
+                    MarkingCommand command = MarkingCommand.CreateInstance(option, new MarkingCommandArgs
+                    {
+                        CurrentOperationType = operation,
+                        SelectedMarkingOption = option,
+                        SelectedMarkingValue = 20,
+                        ShapesToPerformMarking = [part]
+                    })!;
+                    command.CurrentCanvas = canvas;
+                    command.Execute();
+                }
+
+                Run(OperationType.Apply);
+                Assert.Equal((holes, marks, pierces), Layers());
+                _ = canvas.DataModel.DoUndo(canvas);
+                Assert.Equal((2, 0, 0), Layers());
+                _ = canvas.DataModel.DoRedo(canvas);
+                Assert.Equal((holes, marks, pierces), Layers());
+                Run(OperationType.Revert);
+                Assert.Equal((2, 0, 0), Layers());
+                return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
     }
 }

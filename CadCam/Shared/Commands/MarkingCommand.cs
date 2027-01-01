@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                 switch (markingOptions)
                 {
                     case MarkingOptions.MarkDrillingPoint:
-                        result = new MarkDrillingCommand(markingCommandArgs);
+                        result = new DrillingCommand(markingCommandArgs, CommonEnums.EOperationMode.Marking);
                         break;
                     case MarkingOptions.PierceDrillingPoint:
-                        result = new PierceDrillingCommand(markingCommandArgs);
+                        result = new DrillingCommand(markingCommandArgs, CommonEnums.EOperationMode.OpenShape);
                         break;
                     case MarkingOptions.MarkCirclePoint:
                         result = new MarkCirclePointCommand(markingCommandArgs);
