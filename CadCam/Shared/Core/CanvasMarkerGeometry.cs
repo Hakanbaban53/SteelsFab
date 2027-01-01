@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
@@ -7,9 +8,16 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class CanvasMarkerGeometry
     {
-        private static readonly Dictionary<SnapPointType, Geometry> SnapPoints = CreateSnapPoints();
+        // A geometry belongs to the thread that creates it, so every thread that draws needs its own.
+        [ThreadStatic]
+        private static Dictionary<SnapPointType, Geometry>? snapPoints;
 
-        internal static Geometry OrientationIndicator { get; } = StreamGeometry.Parse(
+        [ThreadStatic]
+        private static Geometry? orientationIndicator;
+
+        private static Dictionary<SnapPointType, Geometry> SnapPoints => snapPoints ??= CreateSnapPoints();
+
+        internal static Geometry OrientationIndicator => orientationIndicator ??= StreamGeometry.Parse(
             "M -3,-3 H 3 V 3 H -3 Z M 3,0 H 37 M 32,-5 L 37,0 M 32,5 L 37,0 M 43,-4 L 51,4 M 43,4 L 51,-4 " +
             "M 0,-3 V -37 M -5,-32 L 0,-37 M 5,-32 L 0,-37 M -4,-51 L 0,-47 M 4,-51 L 0,-47 M 0,-47 V -42");
 
