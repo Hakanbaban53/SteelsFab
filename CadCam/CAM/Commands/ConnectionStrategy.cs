@@ -485,11 +485,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (!IsLineIntersecting(innerEdges, connectionLine.LineParam) && !IsLineIntersecting(innerEdges, otherConnectionLine.LineParam))
                 {
                     List<CAMShapeTool> camShapes = [.. ConnectionStrategyInput.CamCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()];
-                    RemoveParticipantShapes(camShapes, firstShape);
-                    RemoveParticipantShapes(camShapes, secondShape);
+                    ConnectPartsAutomaticallyCommand.RemoveFromObstacles(camShapes, firstShape);
+                    ConnectPartsAutomaticallyCommand.RemoveFromObstacles(camShapes, secondShape);
                     foreach (CAMShapeTool addedPart in ConnectionStrategyInput.AddedCamShapes ?? [])
                     {
-                        RemoveParticipantShapes(camShapes, addedPart);
+                        ConnectPartsAutomaticallyCommand.RemoveFromObstacles(camShapes, addedPart);
                     }
                     int i = 0;
                     while (true)
@@ -599,21 +599,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             return CollisionStatus.IntersectionStatus.NoIntersection;
-        }
-
-        private static void RemoveParticipantShapes(List<CAMShapeTool> camShapes, CAMShapeTool camShape)
-        {
-            if (camShapes.Contains(camShape))
-            {
-                _ = camShapes.Remove(camShape);
-            }
-            else if (!camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
-            {
-                camShape.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes().ForEach(item =>
-                {
-                    _ = camShapes.Remove(item);
-                });
-            }
         }
 
         protected IReadOnlyList<PossibleConnectionObject> FindIntersectionsOnShapes(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint,

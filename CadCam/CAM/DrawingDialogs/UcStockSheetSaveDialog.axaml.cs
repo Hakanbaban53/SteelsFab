@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             RectangleF rectangleF = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                FlipUsedPortion(usedPortionInfo, CommonEnums.EFlipType.YFlip, rectangleF);
+                StockSheetSelection.FlipUsedPortion(usedPortionInfo, CommonEnums.EFlipType.YFlip, rectangleF);
             }
             FlipRemnantTexts(selected.RemnantMarkingTexts, CommonEnums.EFlipType.YFlip, rectangleF);
             imgPrev.Invalidate();
@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             RectangleF rectangleF = new(0.0, 0.0, selected.Width, selected.Height);
             if (selected.UsedPortionInfo is { } usedPortionInfo)
             {
-                FlipUsedPortion(usedPortionInfo, CommonEnums.EFlipType.XFlip, rectangleF);
+                StockSheetSelection.FlipUsedPortion(usedPortionInfo, CommonEnums.EFlipType.XFlip, rectangleF);
             }
             FlipRemnantTexts(selected.RemnantMarkingTexts, CommonEnums.EFlipType.XFlip, rectangleF);
             imgPrev.Invalidate();
@@ -210,12 +210,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 }
             }
             imgPrev.RemnantTextTools = list;
-        }
-
-        private static void FlipUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
-        {
-            MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo.GetUsedSheetDrawObjs(), eFlipType, rectangleF);
-            stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
         }
 
         internal static void RotateUsedPortion(StockUsedPortionInfo stockUsedPortionInfo, double degree, UnitPoint offSet)

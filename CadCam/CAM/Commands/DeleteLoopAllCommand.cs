@@ -59,14 +59,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> originalObjects = originalContour.CloseShapeParam.DrawingObjects;
             CloseShapeTool? originalTop = originalContour.TopBevelCloseShape;
             CloseShapeTool? originalBottom = originalContour.BottomBevelCloseShape;
-            ArrangeInOrder(contour);
+            DeleteLoopCommand.ArrangeContour(contour);
             if (hasTopLoops)
             {
-                ArrangeInOrder(contour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value."));
+                DeleteLoopCommand.ArrangeContour(contour.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value."));
             }
             if (hasBottomLoops)
             {
-                ArrangeInOrder(contour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value."));
+                DeleteLoopCommand.ArrangeContour(contour.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value."));
             }
             bool sideDeleted = false;
             bool topDeleted = false;
@@ -324,13 +324,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             contour.CloseShapeParam.DrawingObjects.Clear();
             contour.CloseShapeParam.DrawingObjects.AddRange(leadPoint.DrawObjects);
             return !LoopHelper.HasLoops(leadPoint.DrawObjects) || LoopHelper.DeleteLoopsAutomatic(contour, bevelCuttingType, parentContour);
-        }
-
-        private static void ArrangeInOrder(CloseShapeTool contour)
-        {
-            List<IDrawObject> ordered = ShapeHelper.ArrangeShapesInContinuousOrder(contour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
-            contour.CloseShapeParam.DrawingObjects.Clear();
-            contour.CloseShapeParam.DrawingObjects.AddRange(ordered);
         }
     }
 }

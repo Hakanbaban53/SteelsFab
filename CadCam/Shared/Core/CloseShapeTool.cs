@@ -535,7 +535,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [.. list];
         }
 
-        private static bool IsSameWholeNumberPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        internal static bool IsSameWholeNumberPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             return Convert.ToInt32(firstUnitPoint.X) == Convert.ToInt32(secondUnitPoint.X) && Convert.ToInt32(firstUnitPoint.Y) == Convert.ToInt32(secondUnitPoint.Y);
         }

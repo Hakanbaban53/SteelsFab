@@ -1,4 +1,5 @@
 using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
@@ -412,7 +413,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
             for (int i = 0; i < unitPoints.Count; i++)
             {
                 UnitPoint unitPoint = unitPoints[i];
-                UnitPoint secondUnitPoint = StickPointInsideRectBorder(rectangleF, unitPoint);
+                UnitPoint secondUnitPoint = CommonCutGeometry.ClampInside(rectangleF, unitPoint);
                 if (!secondUnitPoint.IsEqual(unitPoint))
                 {
                     if (secondUnitPoint.X.EqualsInPrecision4(rectangleF.Right))
@@ -439,7 +440,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                     {
                         flag = false;
                         UnitPoint otherUnitPoint = otherUnitPoints.Last();
-                        list.Add(StickPointInsideRectBorder(rectangleF, otherUnitPoint));
+                        list.Add(CommonCutGeometry.ClampInside(rectangleF, otherUnitPoint));
                         otherUnitPoints.Clear();
                     }
                     if (!list.Any(existingPoint => existingPoint.EqualsInPrecision4(secondUnitPoint)))
@@ -518,32 +519,6 @@ namespace SteelsFab.CadCam.CAM.Remnants
                 movedPoint.XWhole -= num;
                 unitPoints[^1] = movedPoint;
             }
-        }
-
-        public static UnitPoint StickPointInsideRectBorder(RectangleF border, UnitPoint unitPoint)
-        {
-            double num = unitPoint.XWhole - border.Left;
-            double rightGap = border.Right - unitPoint.XWhole;
-            double topGap = unitPoint.YWhole - border.Top;
-            double bottomGap = border.Bottom - unitPoint.YWhole;
-            UnitPoint result = unitPoint;
-            if (topGap < 0.0)
-            {
-                result.YWhole -= topGap;
-            }
-            if (rightGap < 0.0)
-            {
-                result.XWhole += rightGap;
-            }
-            if (bottomGap < 0.0)
-            {
-                result.YWhole += bottomGap;
-            }
-            if (num < 0.0)
-            {
-                result.XWhole -= num;
-            }
-            return result;
         }
 
         private static List<UnitPoint> RemoveLeftEdgeBacktracks(List<UnitPoint> unitPoints)

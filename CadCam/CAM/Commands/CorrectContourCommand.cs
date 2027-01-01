@@ -364,21 +364,10 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static List<IDrawObject> SortByLength(IEnumerable<IDrawObject> drawObjects)
         {
-            Dictionary<IDrawObject, double> lengths = drawObjects.ToDictionary(drawObject => drawObject, GetPolylineLength);
+            Dictionary<IDrawObject, double> lengths = drawObjects.ToDictionary(drawObject => drawObject, ShapeHelper.GetPolylineLength);
             return [.. from entry in lengths
                     orderby entry.Value
                     select entry.Key];
-        }
-
-        private static double GetPolylineLength(IDrawObject drawObject)
-        {
-            UnitPoint[] points = drawObject.GetPolylinePoints(isAllPoints: false);
-            double length = 0.0;
-            for (int i = 0; i < points.Length - 1; i++)
-            {
-                length += PointHelper.Distance(points[i], points[i + 1]);
-            }
-            return length;
         }
 
         private void AnalyzeContours(List<IDrawObject>? selection = null)

@@ -512,7 +512,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return Math.Round(value, 1) * 10.0;
         }
 
-        private static string FormatOffset(UnitPoint target, ref UnitPoint current)
+        internal static string FormatOffset(UnitPoint target, ref UnitPoint current)
         {
             UnitPoint move = target - current;
             current = target;
@@ -525,7 +525,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ((essiX >= 0.0) ? ("+" + xText) : xText) + ((essiY >= 0.0) ? ("+" + yText) : yText);
         }
 
-        private static string FormatMove(UnitPoint target, ref UnitPoint current, ref double positionX, ref double positionY)
+        internal static string FormatMove(UnitPoint target, ref UnitPoint current, ref double positionX, ref double positionY)
         {
             UnitPoint move = target - current;
             current = target;
@@ -3452,7 +3452,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return hasMiddleLoop && edge != null && middleLoopObjects != null && middleLoopObjects.Contains(edge);
         }
 
-        private static bool HasLength(IDrawObject? edge)
+        internal static bool HasLength(IDrawObject? edge)
         {
             if (edge == null)
             {

@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return leadPoint == null || leadPoint is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(drawObject => drawObject.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
         }
 
-        private static void ArrangeContour(CloseShapeTool closeShape)
+        internal static void ArrangeContour(CloseShapeTool closeShape)
         {
             List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
             closeShape.CloseShapeParam.DrawingObjects.Clear();

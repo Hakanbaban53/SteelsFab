@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            point = RemnantHelper.StickPointInsideRectBorder(SheetBoundRect, point);
+            point = CommonCutGeometry.ClampInside(SheetBoundRect, point);
             if (camCanvas.RemnantShape is not { } existingRemnantShape)
             {
                 camCanvas.RemnantShapes ??= [];
@@ -446,7 +446,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (camCanvas.RemnantShape != null)
             {
                 point = SnapToAxis(point);
-                point = RemnantHelper.StickPointInsideRectBorder(SheetBoundRect, point);
+                point = CommonCutGeometry.ClampInside(SheetBoundRect, point);
                 camCanvas.RemnantShape.OnMouseMove(camCanvas, point);
                 camCanvas.DoInvalidate();
             }

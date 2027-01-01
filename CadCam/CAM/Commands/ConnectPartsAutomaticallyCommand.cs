@@ -546,7 +546,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return IsLineSelfIntersecting(edges, line);
         }
 
-        private static void RemoveFromObstacles(List<CAMShapeTool> obstacles, CAMShapeTool camShape)
+        internal static void RemoveFromObstacles(List<CAMShapeTool> obstacles, CAMShapeTool camShape)
         {
             if (obstacles.Contains(camShape))
             {

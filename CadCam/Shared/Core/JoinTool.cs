@@ -304,32 +304,27 @@ namespace SteelsFab.CadCam.Shared.Core
         /// <summary>Turns the lists so that <paramref name="points"/> starts where <paramref name="chain"/> ends.</summary>
         private static bool TryAlign(List<UnitPoint> chain, List<UnitPoint> points)
         {
-            if (IsSameWholePoint(chain[^1], points[0]))
+            if (CloseShapeTool.IsSameWholeNumberPoint(chain[^1], points[0]))
             {
                 return true;
             }
-            if (IsSameWholePoint(chain[^1], points[^1]))
+            if (CloseShapeTool.IsSameWholeNumberPoint(chain[^1], points[^1]))
             {
                 points.Reverse();
                 return true;
             }
-            if (IsSameWholePoint(chain[0], points[0]))
+            if (CloseShapeTool.IsSameWholeNumberPoint(chain[0], points[0]))
             {
                 chain.Reverse();
                 return true;
             }
-            if (IsSameWholePoint(chain[0], points[^1]))
+            if (CloseShapeTool.IsSameWholeNumberPoint(chain[0], points[^1]))
             {
                 chain.Reverse();
                 points.Reverse();
                 return true;
             }
             return false;
-        }
-
-        private static bool IsSameWholePoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
-        {
-            return Convert.ToInt32(firstUnitPoint.X) == Convert.ToInt32(secondUnitPoint.X) && Convert.ToInt32(firstUnitPoint.Y) == Convert.ToInt32(secondUnitPoint.Y);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)

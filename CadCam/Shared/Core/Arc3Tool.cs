@@ -109,17 +109,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return Arc3Param.CenterPoint;
         }
 
-        public override void RotateShape(double degree, UnitPoint referencePoint)
-        {
-            UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
-            for (int i = 0; i < ShapeParam.Points.Length; i++)
-            {
-                ref UnitPoint reference = ref array[i];
-                reference = PointHelper.GetRotatedPoint(ShapeParam.Points[i], referencePoint, degree);
-            }
-            ShapeParam.Points = array;
-        }
-
         public override UnitPoint Minimum()
         {
             ArcParameter arcParameter = new(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);

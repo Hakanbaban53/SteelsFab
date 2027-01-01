@@ -683,21 +683,10 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private static List<IDrawObject> SortByLength(IEnumerable<IDrawObject> drawObjects)
         {
-            Dictionary<IDrawObject, double> source = drawObjects.ToDictionary(drawObject => drawObject, PolylineLength);
+            Dictionary<IDrawObject, double> source = drawObjects.ToDictionary(drawObject => drawObject, ShapeHelper.GetPolylineLength);
             return [.. from pair in source
                     orderby pair.Value
                     select pair.Key];
-        }
-
-        private static double PolylineLength(IDrawObject drawObject)
-        {
-            UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: false);
-            double num = 0.0;
-            for (int i = 0; i < polylinePoints.Length - 1; i++)
-            {
-                num += PointHelper.Distance(polylinePoints[i], polylinePoints[i + 1]);
-            }
-            return num;
         }
 
         private static void RefreshPolygonPoints(PolygonTool polygon)
