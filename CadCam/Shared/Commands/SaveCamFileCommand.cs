@@ -46,6 +46,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (CurrentCanvas is CamCanvas canvas)
             {
                 SaveCamFile(canvas);
+                // The exports end the save themselves; a saved nesting or a closed window leaves it as the running command.
+                if (ReferenceEquals(canvas.CurrentCommand, this))
+                {
+                    canvas.SetCommand(new NoneCommand());
+                }
             }
         }
 

@@ -352,7 +352,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 target = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
                 {
                     Title = title,
-                    SuggestedFileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
+                    // Android adds the extension to this name, even when it is already there.
+                    SuggestedFileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}",
                     DefaultExtension = "zip",
                     FileTypeChoices = [ArchiveFileType]
                 }).ConfigureAwait(true);
