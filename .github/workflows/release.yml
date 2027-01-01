@@ -90,7 +90,7 @@ jobs:
 
       - name: Publish application
         shell: bash
-        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:PublishAot=true -p:Version="$VERSION" -o "$RUNNER_TEMP/publish"
+        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:PublishAot=true -p:Version="$VERSION" -o "$RUNNER_TEMP/publish" ${{ matrix.rid == 'win-x64' && '-m:1' || '' }}
 
       - name: Install Windows packaging tools
         if: matrix.platform == 'windows'

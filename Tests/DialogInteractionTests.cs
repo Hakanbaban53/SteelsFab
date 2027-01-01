@@ -2475,7 +2475,8 @@ namespace SteelsFab.Tests
                 window.Show();
                 try
                 {
-                    await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(true);
+                    // Only guards against a hang: a busy Windows CI machine has needed more than 10 seconds.
+                    await ready.Task.WaitAsync(TimeSpan.FromSeconds(60)).ConfigureAwait(true);
                     Assert.NotEmpty(pages!.Children);
 
                     Button? close = preview.FindControl<Button>("ClosePreviewButton");
