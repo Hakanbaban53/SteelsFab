@@ -69,8 +69,8 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
         // Whether a shape whose left side has passed the sheet counts as not fitting.
         private protected virtual bool StopsAtSheetEdge => false;
 
-        // The next set of shapes that nest well together.
-        private protected abstract bool FitInsideShapeHoleQuicklyExtendedForExcluded(CAMShapeTool camShape, CloseShapeTool hole, IReadOnlyList<CAMShapeTool> others);
+        // Whether a shape is measured again after every step in a hole. The rounding decides where it ends up.
+        private protected virtual bool RemeasuresInHoles => false;
 
         private protected virtual void OnHoleCandidateRejected(CAMShapeTool candidate)
         {
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                                     NestingHelper.MoveShapeTo(ref attempt, ref lastPlaced);
                                 }
                                 NestingHelper.MoveAndUpdateShape(ref attempt, attempt.DistanceOffset);
-                                if (!FitInsideShapeHoleQuicklyExtendedForExcluded(attempt, hole, placedInHoles))
+                                if (!TryMoveClearInHole(attempt, hole, placedInHoles))
                                 {
                                     OnHoleCandidateRejected(attempt);
                                     lastTries[i] = attempt;
@@ -190,6 +190,90 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             NestingShapeGroup nestingShapeGroup = new(members);
             UpdatePossibleQuantity(available, nestingShapeGroup);
             return nestingShapeGroup;
+        }
+
+        /// <summary>
+        /// Moves the shape up, then right, until it is inside the hole and clear of the shapes already there.
+        /// </summary>
+        private bool TryMoveClearInHole(CAMShapeTool camShape, CloseShapeTool hole, List<CAMShapeTool> placedInHole)
+        {
+            RectangleF holeBounds = hole.CurrentLocation;
+            CloseShapeTool outline = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
+            bool clearOfOthers = false;
+            while (holeBounds.ContainsIn4Precision(camShape.CurrentLocation) && hole.Area() >= camShape.Area())
+            {
+                ShapeIntersectionResult inHole = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(hole, outline);
+                if (inHole.IntersectionResult == CommonEnums.EIntersectionResult.IsInSide && clearOfOthers)
+                {
+                    return true;
+                }
+                while (inHole.IntersectionResult != CommonEnums.EIntersectionResult.IsInSide)
+                {
+                    StepInHole(camShape, holeBounds, inHole.VerticalDistance);
+                    double overhangWidth = camShape.CurrentLocation.Right - holeBounds.Right;
+                    if (overhangWidth > 0.0)
+                    {
+                        double overhangHeight = 0.0 - camShape.CurrentLocation.Bottom + holeBounds.Bottom;
+                        double rightStripArea = overhangWidth * holeBounds.Height;
+                        double topStripArea = (camShape.CurrentLocation.Width - overhangWidth) * overhangHeight;
+                        if (!(rightStripArea <= topStripArea))
+                        {
+                            return false;
+                        }
+                    }
+                    if (RemeasuresInHoles)
+                    {
+                        camShape.UpdateMeasurementsAndLocation();
+                    }
+                    inHole = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(hole, outline);
+                }
+                if (RemeasuresInHoles)
+                {
+                    NestingHelper.MoveAndUpdateShape(ref camShape, camShape.DistanceOffset);
+                }
+                for (int i = 0; i < placedInHole.Count; i++)
+                {
+                    ThrowIfCancelled();
+                    CAMShapeTool other = placedInHole[i];
+                    if (!other.CurrentLocation.IntersectsWith(camShape.CurrentLocation))
+                    {
+                        continue;
+                    }
+                    CloseShapeTool otherOutline = other.CAMShapeParam.RequireClosedShapeOuterLayer();
+                    ShapeIntersectionResult collision = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(otherOutline, outline);
+                    if (collision.IntersectionResult == CommonEnums.EIntersectionResult.NotIntersect)
+                    {
+                        continue;
+                    }
+                    while (collision.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
+                    {
+                        StepInHole(camShape, holeBounds, collision.VerticalDistance);
+                        if (!(camShape.CurrentLocation.Right <= holeBounds.Right))
+                        {
+                            return false;
+                        }
+                        if (RemeasuresInHoles)
+                        {
+                            camShape.UpdateMeasurementsAndLocation();
+                        }
+                        collision = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(otherOutline, outline);
+                    }
+                    // The shape moved, so check all the others again.
+                    i = -1;
+                }
+                clearOfOthers = true;
+            }
+            return false;
+        }
+
+        private void StepInHole(CAMShapeTool camShape, RectangleF holeBounds, double verticalDistance)
+        {
+            ThrowIfCancelled();
+            NestingHelper.MoveShapeToResolveIntersection(camShape, verticalDistance, verticalScanDistance);
+            if (!NestingHelper.IsShapeInsideSheet(ref holeBounds, camShape))
+            {
+                NestingHelper.MoveShapeToAbsoluteLocation(camShape, camShape.CurrentLocation.Left + horizontalScanDistance, holeBounds.Location.Y);
+            }
         }
 
         private protected NestingTaskContext TaskContext => taskContextOrNull ?? throw new UnreachableException("Nesting has not started.");
@@ -1925,75 +2009,59 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     select (CAMShapeTool)cAMShapeTool.Clone()];
         }
 
+        private static CAMShapeTool UprightCopyAtOrigin(CAMShapeTool camShape)
+        {
+            CAMShapeTool copy = (CAMShapeTool)camShape.Clone();
+            copy.RotateShape(0.0 - copy.RotationAngle, copy.BoundingBoxCenter);
+            copy.UpdateMeasurements();
+            copy.Rotation = 0;
+            NestingHelper.MoveAndUpdateShape(ref copy, new UnitPoint(0.0 - copy.CurrentLocation.Left, 0.0 - copy.CurrentLocation.Top));
+            return copy;
+        }
+
+        /// <summary>
+        /// Groups the placed shape with the available shapes that fit in its holes. <paramref name="fillers"/> is that
+        /// group without the placed shape.
+        /// </summary>
+        private bool TryBuildHoleFill(CAMShapeTool camShape, List<CAMShapeTool> available, out NestingShapeGroup group, out NestingShapeGroup fillers)
+        {
+            group = BuildGroup([camShape, .. UniqueShapesAtOrigin(available).Where(shape => shape.Id != camShape.Id)], available);
+            fillers = new NestingShapeGroup([.. group.Shapes.Skip(1).Select(shape => (CAMShapeTool)shape.Clone())]);
+            if (fillers.Shapes.Count == 0)
+            {
+                return false;
+            }
+            UpdatePossibleSetQuantity(available, fillers);
+            return fillers.PossibleQuantity > 0;
+        }
+
         private protected void FillRemainingPartGaps(CamCanvas camCanvas, List<CAMShapeTool> firstCamShapes, CAMShapeTool camShape, List<CAMShapeTool> secondCamShapes)
         {
-            if (firstCamShapes.Count == 0)
+            List<CAMShapeTool> targets = [.. firstCamShapes.Where(shape => shape.Id == camShape.Id)];
+            if (targets.Count == 0)
             {
                 return;
             }
-            camShape = (CAMShapeTool)camShape.Clone();
-            camShape.RotateShape(0.0 - camShape.RotationAngle, camShape.BoundingBoxCenter);
-            camShape.UpdateMeasurements();
-            camShape.Rotation = 0;
-            NestingHelper.MoveAndUpdateShape(ref camShape, new UnitPoint(0.0 - camShape.CurrentLocation.Left, 0.0 - camShape.CurrentLocation.Top));
-            int num = 0;
-            List<CAMShapeTool> list = [.. firstCamShapes.Where(camShapeTool => camShapeTool.Id == camShape.Id)];
-            List<CAMShapeTool> camShapes = UniqueShapesAtOrigin(secondCamShapes);
-            _ = camShapes.RemoveAll(camShapeTool => camShapeTool.Id == camShape.Id);
-            while (num < list.Count)
+            camShape = UprightCopyAtOrigin(camShape);
+            int next = 0;
+            while (next < targets.Count && TryBuildHoleFill(camShape, secondCamShapes, out NestingShapeGroup group, out NestingShapeGroup fillers))
             {
-                camShapes.Insert(0, camShape);
-                NestingShapeGroup nestingShapeGroup = BuildGroup([.. camShapes], secondCamShapes);
-                if (nestingShapeGroup.Shapes.Count < 2)
+                for (int left = fillers.PossibleQuantity; left > 0 && next < targets.Count; left--, next++)
                 {
-                    break;
-                }
-                List<CAMShapeTool> otherCamShapes = [];
-                nestingShapeGroup.Shapes.Skip(1).ToList().ForEach(camShapeTool =>
-                {
-                    otherCamShapes.Add((CAMShapeTool)camShapeTool.Clone());
-                });
-                NestingShapeGroup otherNestingShapeGroup = new(otherCamShapes);
-                UpdatePossibleSetQuantity(secondCamShapes, otherNestingShapeGroup);
-                int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
-                if (possibleQuantity == 0)
-                {
-                    break;
-                }
-                for (int index = num; index < list.Count; index++)
-                {
-                    CAMShapeTool cAMShapeTool = list[index];
-                    List<CAMShapeTool> thirdCamShapes = [];
-                    nestingShapeGroup.Shapes.ForEach(camShapeTool =>
+                    CAMShapeTool target = targets[next];
+                    List<CAMShapeTool> copies = [.. group.Shapes.Select(shape => (CAMShapeTool)shape.Clone())];
+                    RotatePlacedShapes(copies, target.RotationAngle, camCanvas);
+                    NestingHelper.MoveShapesCenterToSpecificLocation(ref copies, target.BoundingBoxCenter);
+                    foreach (CAMShapeTool copy in copies.Skip(1))
                     {
-                        thirdCamShapes.Add((CAMShapeTool)camShapeTool.Clone());
-                    });
-                    RotatePlacedShapes(thirdCamShapes, cAMShapeTool.RotationAngle, camCanvas);
-                    NestingHelper.MoveShapesCenterToSpecificLocation(ref thirdCamShapes, cAMShapeTool.BoundingBoxCenter);
-                    thirdCamShapes.RemoveAt(0);
-                    using (List<CAMShapeTool>.Enumerator enumerator = thirdCamShapes.GetEnumerator())
-                    {
-                        while (enumerator.MoveNext())
+                        CloseShapeTool outline = copy.CAMShapeParam.RequireClosedShapeOuterLayer();
+                        if (!firstCamShapes.Any(shape => ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(outline, shape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection))
                         {
-                            Func<CAMShapeTool, bool>? func = null;
-                            CAMShapeTool otherCamShape = enumerator.Current;
-                            func = camShapeTool => ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(otherCamShape.CAMShapeParam.RequireClosedShapeOuterLayer(), camShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection;
-                            if (!firstCamShapes.Any(func))
-                            {
-                                firstCamShapes.Add(otherCamShape);
-                                _ = secondCamShapes.Remove(secondCamShapes.First(camShapeTool => camShapeTool.Id == otherCamShape.Id));
-                            }
+                            firstCamShapes.Add(copy);
+                            _ = secondCamShapes.Remove(secondCamShapes.First(shape => shape.Id == copy.Id));
                         }
                     }
-                    possibleQuantity--;
-                    num++;
-                    if (index == list.Count - 1 || possibleQuantity == 0)
-                    {
-                        break;
-                    }
                 }
-                camShapes = UniqueShapesAtOrigin(secondCamShapes);
-                _ = camShapes.RemoveAll(camShapeTool => camShapeTool.Id == camShape.Id);
             }
         }
 
@@ -2003,95 +2071,52 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 return;
             }
-            if (placedShapes.Last().Clone() is not CAMShapeTool camShape || camShape.Id != placedGroups.Last().Shapes[0].Id)
+            CAMShapeTool camShape = UprightCopyAtOrigin(placedShapes.Last());
+            if (camShape.Id != placedGroups.Last().Shapes[0].Id)
             {
                 return;
             }
-            camShape.RotateShape(0.0 - camShape.RotationAngle, camShape.BoundingBoxCenter);
-            camShape.UpdateMeasurements();
-            camShape.Rotation = 0;
-            NestingHelper.MoveAndUpdateShape(ref camShape, new UnitPoint(0.0 - camShape.CurrentLocation.Left, 0.0 - camShape.CurrentLocation.Top));
-            int num = 0;
-            List<CAMShapeTool> list = [.. placedShapes.Where(cAMShapeTool => cAMShapeTool.Id == camShape.Id)];
-            List<CAMShapeTool> camShapes = UniqueShapesAtOrigin(firstCamShapes);
-            _ = camShapes.RemoveAll(cAMShapeTool => cAMShapeTool.Id == camShape.Id);
-            while (num < list.Count)
+            List<CAMShapeTool> targets = [.. placedShapes.Where(shape => shape.Id == camShape.Id)];
+            int next = 0;
+            while (next < targets.Count && TryBuildHoleFill(camShape, firstCamShapes, out NestingShapeGroup group, out NestingShapeGroup fillers))
             {
-                camShapes.Insert(0, camShape);
-                NestingShapeGroup nestingShapeGroup = BuildGroup([.. camShapes], firstCamShapes);
-                if (nestingShapeGroup.Shapes.Count < 2)
+                int perSheet = fillers.PossibleQuantity / camCanvas.CurrentSheetReplicateCount;
+                fillers.PossibleQuantity = perSheet;
+                if (perSheet == 0)
                 {
                     break;
                 }
-                List<CAMShapeTool> otherCamShapes = [];
-                nestingShapeGroup.Shapes.Skip(1).ToList().ForEach(cAMShapeTool =>
-                {
-                    otherCamShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
-                });
-                NestingShapeGroup otherNestingShapeGroup = new(otherCamShapes);
-                UpdatePossibleSetQuantity(firstCamShapes, otherNestingShapeGroup);
-                int placedCount = otherNestingShapeGroup.PossibleQuantity = Math.Floor(otherNestingShapeGroup.PossibleQuantity.ConvertToSingleSafe() / camCanvas.CurrentSheetReplicateCount.ConvertToSingleSafe()).ConvertToInt32Safe();
-                if (placedCount == 0)
-                {
-                    break;
-                }
-                int filledCount = placedCount;
-                for (int index = num; index < list.Count; index++)
+                int left = perSheet;
+                for (; left > 0 && next < targets.Count; next++)
                 {
                     ThrowIfCancelled();
-                    CAMShapeTool shape = list[index];
-                    List<CAMShapeTool> thirdCamShapes = [];
-                    nestingShapeGroup.Shapes.ForEach(cAMShapeTool =>
+                    CAMShapeTool target = targets[next];
+                    if (HasShapeInHole(camCanvas, target))
                     {
-                        thirdCamShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
-                    });
-                    double sizeWidth = shape.RotationAngle - thirdCamShapes[0].RotationAngle;
-                    double rotationAngle = shape.RotationAngleAdjusted - thirdCamShapes[0].RotationAngleAdjusted;
-                    RotatePlacedShapes(thirdCamShapes, sizeWidth, camCanvas);
-                    RotatePlacedShapes(thirdCamShapes, rotationAngle, camCanvas);
-                    IEnumerable<CAMShapeTool> enumerable = camCanvas.DataModel.ActiveDrawingObjects.Where(drawObject => !string.Equals(drawObject.Id, shape.Id, StringComparison.Ordinal)).Cast<CAMShapeTool>();
-                    bool flag = false;
-                    foreach (CAMShapeTool item in enumerable)
-                    {
-                        if (shape.BoundingArea < item.BoundingArea)
-                        {
-                            continue;
-                        }
-                        foreach (CloseShapeTool closedShapeInnerObject in shape.CAMShapeParam.ClosedShapeInnerObjects)
-                        {
-                            if (!(closedShapeInnerObject.BoundingArea < item.BoundingArea) && closedShapeInnerObject.BoundingBox.Contains(item.BoundingBox))
-                            {
-                                flag = true;
-                                break;
-                            }
-                        }
-                        if (flag)
-                        {
-                            break;
-                        }
-                    }
-                    if (flag)
-                    {
-                        num++;
                         continue;
                     }
-                    NestingHelper.MoveShapesCenterToSpecificLocation(ref thirdCamShapes, shape.BoundingBoxCenter);
-                    thirdCamShapes.RemoveAt(0);
-                    AddAllToSheet(camCanvas, thirdCamShapes);
-                    placedCount--;
-                    num++;
-                    if (index == list.Count - 1 || placedCount == 0)
-                    {
-                        break;
-                    }
+                    List<CAMShapeTool> copies = [.. group.Shapes.Select(shape => (CAMShapeTool)shape.Clone())];
+                    double angle = target.RotationAngle - copies[0].RotationAngle;
+                    double adjustedAngle = target.RotationAngleAdjusted - copies[0].RotationAngleAdjusted;
+                    RotatePlacedShapes(copies, angle, camCanvas);
+                    RotatePlacedShapes(copies, adjustedAngle, camCanvas);
+                    NestingHelper.MoveShapesCenterToSpecificLocation(ref copies, target.BoundingBoxCenter);
+                    copies.RemoveAt(0);
+                    AddAllToSheet(camCanvas, copies);
+                    left--;
                 }
                 camCanvas.DoInvalidate();
-                int addedCount = (filledCount - placedCount) * camCanvas.CurrentSheetReplicateCount;
-                placedCount = otherNestingShapeGroup.PossibleQuantity - addedCount;
-                ConsumeGroup(placedCount, otherNestingShapeGroup, ref firstCamShapes);
-                camShapes = UniqueShapesAtOrigin(firstCamShapes);
-                _ = camShapes.RemoveAll(cAMShapeTool => cAMShapeTool.Id == camShape.Id);
+                int addedCount = (perSheet - left) * camCanvas.CurrentSheetReplicateCount;
+                ConsumeGroup(perSheet - addedCount, fillers, ref firstCamShapes);
             }
+        }
+
+        private static bool HasShapeInHole(CamCanvas camCanvas, CAMShapeTool camShape)
+        {
+            return camCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().Any(item =>
+                !string.Equals(item.Id, camShape.Id, StringComparison.Ordinal)
+                && !(camShape.BoundingArea < item.BoundingArea)
+                && camShape.CAMShapeParam.ClosedShapeInnerObjects.Exists(hole => !(hole.BoundingArea < item.BoundingArea) && hole.BoundingBox.Contains(item.BoundingBox)));
         }
 
         private List<CAMShapeTool> FillBesideRepeats(List<CAMShapeTool> firstCamShapes, double width, double height, int currentSheetReplicateCount, List<CAMShapeTool> secondCamShapes, bool isSingleStrip, bool isSingleCell, out List<CAMShapeTool> thirdCamShapes)
