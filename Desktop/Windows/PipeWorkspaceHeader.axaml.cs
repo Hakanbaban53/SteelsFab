@@ -176,7 +176,8 @@ namespace SteelsFab.Desktop.Windows
             IStorageFile? file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = (string)Resources["PipeSaveDraft"]!,
-                SuggestedFileName = "pipe-draft.pipejob",
+                // Android adds the extension to this name, even when it is already there.
+                SuggestedFileName = "pipe-draft",
                 DefaultExtension = "pipejob",
                 FileTypeChoices = [new FilePickerFileType((string)Resources["PipeSaveDraft"]!) { Patterns = ["*.pipejob"] }]
             }).ConfigureAwait(true);

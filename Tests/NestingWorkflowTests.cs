@@ -176,6 +176,53 @@ namespace SteelsFab.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task SavingANestingLeavesNoEmptyCardOverTheSheet(bool saved)
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                MainWindow window = new();
+                MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
+                // The startup tip is modal and would hold the test.
+                typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
+                window.Show();
+                CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
+                MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain", Hidden)!.GetValue(workspace)!;
+                ribbon.SelectedTabIndex = 1;
+                CamCanvasOverlay overlay = (CamCanvasOverlay)typeof(MainWorkspace).GetField("camOverlay", Hidden)!.GetValue(workspace)!;
+                string? name = null;
+                SaveCamFileCommand command = new(CommonEnums.EApplicationMode.CAM)
+                {
+                    Destination = ("sheet" + FileManager.GetFileExtension(CommonEnums.FileExtension.CCA), CommonEnums.FileExtension.CCA),
+                    SaveNesting = nesting =>
+                    {
+                        name = nesting;
+                        return saved;
+                    }
+                };
+
+                _ = typeof(MainWorkspace).GetMethod("SaveCam", Hidden)!.Invoke(workspace, [command]);
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Equal("sheet", name);
+                Assert.Equal(saved, command.WorkspaceSaved);
+                Assert.False(overlay.TouchTools.TaskCard.IsVisible);
+
+                // Later tests share the application mode and the remembered tab.
+                ribbon.SelectedTabIndex = 0;
+
+                // Closing with unsaved work would ask whether to save it.
+                typeof(MainWorkspace).GetField("camWorkspaceChanged", Hidden)!.SetValue(workspace, false);
+                canvas.DataModel.UndoRedoBuffer.Dirty = false;
+                window.Close();
+                return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
         [Fact]
         public async Task RectangularCommonCutReplacesOnlyThePickedPart()
         {
