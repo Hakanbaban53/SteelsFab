@@ -227,6 +227,52 @@ namespace SteelsFab.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        [Theory]
+        [InlineData("ESSIPDF", "program.pdf", true)]
+        [InlineData("ESSIPDF", "program.mpg", true)]
+        [InlineData("ESSIPDF", "other.pdf", false)]
+        [InlineData("ESSI", "program.pdf", false)]
+        public async Task SavingAProgramAsksBeforeReplacingAnythingItWrites(string formatName, string existing, bool asks)
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                CommonEnums.FileExtension format = Enum.Parse<CommonEnums.FileExtension>(formatName);
+                string folder = Directory.CreateTempSubdirectory("steelsfab-replace-").FullName;
+                await File.WriteAllTextAsync(Path.Combine(folder, existing), "kept", TestContext.Current.CancellationToken).ConfigureAwait(true);
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                using SaveFileDialogWithPreview dialog = new(CommonEnums.EApplicationMode.CAM, format);
+                typeof(SaveFileDialogWithPreview).GetProperty("SelectedFormat", Hidden)!.SetValue(dialog, format);
+                dialog.SetConfirmedFilePath(Path.Combine(folder, "program.mpg"));
+                int questions = 0;
+                // Closing the question is the same as cancelling the save.
+                using IDisposable answer = Window.WindowOpenedEvent.AddClassHandler<MessageBoxWindow>((question, _) =>
+                {
+                    questions++;
+                    Dispatcher.UIThread.Post(question.Close);
+                });
+                try
+                {
+                    dialog.Show();
+                    SaveCamFileCommand command = new(CommonEnums.EApplicationMode.CAM) { CurrentCanvas = canvas };
+                    object? confirmed = typeof(SaveCamFileCommand).GetMethod("ConfirmSave", Hidden)!.Invoke(command, [dialog]);
+
+                    Assert.Equal(!asks, confirmed);
+                    Assert.Equal(asks ? 1 : 0, questions);
+                    Assert.Equal("kept", await File.ReadAllTextAsync(Path.Combine(folder, existing), TestContext.Current.CancellationToken).ConfigureAwait(true));
+                }
+                finally
+                {
+                    dialog.Close();
+                    Dispatcher.UIThread.RunJobs();
+                    Directory.Delete(folder, recursive: true);
+                }
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
         /// <summary>
         /// The phone keeps the nesting in the sheet stock and writes the same sheets where the user chose; cancelling the
         /// choice saves nothing.
