@@ -189,14 +189,14 @@ internal sealed class GraphicsProbeView : Grid
 
         protected override void OnOpenGlDeinit(GlInterface gl)
         {
-            renderer?.Dispose();
+            renderer?.ReleaseResources();
             renderer = null;
             Log.Info(GraphicsProbeApp.Tag, $"cleanup egl activation={activation}");
         }
 
         protected override void OnOpenGlLost()
         {
-            renderer?.Abandon();
+            renderer?.Dispose();
             renderer = null;
             Log.Info(GraphicsProbeApp.Tag, $"lost egl activation={activation}");
         }
