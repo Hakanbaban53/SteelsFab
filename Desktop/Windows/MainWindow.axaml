@@ -17,6 +17,8 @@
       </Style>
       <Style Selector="^:has-titlebar /template/ StackPanel#PART_OverlayPanel > Button">
         <Setter Property="Height" Value="34" />
+        <!-- A window button that keeps the focus leaves the keyboard shortcuts dead. -->
+        <Setter Property="Focusable" Value="False" />
       </Style>
       <Style Selector="^:has-titlebar /template/ Button#PART_MinimizeButton, ^:has-titlebar /template/ Button#PART_MaximizeButton">
         <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
