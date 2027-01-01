@@ -118,7 +118,7 @@ namespace SteelsFab.Tests
             UnitPoint[] expectedStarts = [start, curveStart, curveEnd, upperRight, upperLeft];
 
             List<IDrawObject>? joined = Preview3DBevelHelper.JoinOffsetEdges(edges, edges,
-                useInternalJoin, CommonEnums.EArc3PDirection.kCCW);
+                useInternalJoin);
 
             Assert.NotNull(joined);
             Assert.Equal(edges.Length, joined.Count);
@@ -144,9 +144,9 @@ namespace SteelsFab.Tests
             GuideTool guide = GuideTool.GetGuide(new GuideParameter());
 
             Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second], [first],
-                useInternalJoin: false, CommonEnums.EArc3PDirection.kCCW));
+                useInternalJoin: false));
             Assert.Null(Preview3DBevelHelper.JoinOffsetEdges([first, second, guide], [first, second, guide],
-                useInternalJoin: false, CommonEnums.EArc3PDirection.kCCW));
+                useInternalJoin: false));
             Assert.Equal(joint, first.LineParam.EndPoint);
             Assert.Equal(joint, second.LineParam.StartPoint);
         }

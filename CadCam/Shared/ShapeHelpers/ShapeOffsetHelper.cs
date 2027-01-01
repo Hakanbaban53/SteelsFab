@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    AlignCurveToCurve((CurveTool)drawObject, (CurveTool)otherDrawObject);
+                    ShapeHelper.ConnectCurveToCurve((CurveTool)drawObject, (CurveTool)otherDrawObject);
                 }
             }
         }
@@ -502,89 +502,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         break;
                     default:
                         break;
-                }
-            }
-        }
-
-        private static void AlignCurveToCurve(CurveTool firstCurve, CurveTool secondCurve)
-        {
-            if (firstCurve.CurveParam.StartPoint.IsConnected(secondCurve.CurveParam.EndPoint))
-            {
-                firstCurve.CurveParam.ChangeParameterOrder();
-                secondCurve.CurveParam.ChangeParameterOrder();
-            }
-            else if (firstCurve.CurveParam.StartPoint.IsConnected(secondCurve.CurveParam.StartPoint))
-            {
-                firstCurve.CurveParam.ChangeParameterOrder();
-            }
-            else if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.EndPoint))
-            {
-                secondCurve.CurveParam.ChangeParameterOrder();
-            }
-            else
-            {
-                if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.StartPoint))
-                {
-                    return;
-                }
-                List<VertexConnection> vertexConnections = [];
-                double naN = double.NaN;
-                if (firstCurve.CurveParam.StartPoint.IsConnected(secondCurve.CurveParam.EndPoint, CommonConstants.ArrangeTolerance, ref naN))
-                {
-                    vertexConnections.Add(new VertexConnection
-                    {
-                        Type = VertexConnection.ConnectionType.StartEnd,
-                        Distance = naN
-                    });
-                }
-                if (firstCurve.CurveParam.StartPoint.IsConnected(secondCurve.CurveParam.StartPoint, CommonConstants.ArrangeTolerance, ref naN))
-                {
-                    vertexConnections.Add(new VertexConnection
-                    {
-                        Type = VertexConnection.ConnectionType.StartStart,
-                        Distance = naN
-                    });
-                }
-                if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.EndPoint, CommonConstants.ArrangeTolerance, ref naN))
-                {
-                    vertexConnections.Add(new VertexConnection
-                    {
-                        Type = VertexConnection.ConnectionType.EndEnd,
-                        Distance = naN
-                    });
-                }
-                if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.StartPoint, CommonConstants.ArrangeTolerance, ref naN))
-                {
-                    vertexConnections.Add(new VertexConnection
-                    {
-                        Type = VertexConnection.ConnectionType.EndStart,
-                        Distance = naN
-                    });
-                }
-                if (vertexConnections.Count == 0)
-                {
-                    return;
-                }
-                VertexConnection? vertexConnection = vertexConnections.FirstOrDefault(otherVertexConnection => otherVertexConnection.Distance == vertexConnections.Min(secondVertexConnection => secondVertexConnection.Distance));
-                if (vertexConnection != null)
-                {
-                    switch (vertexConnection.Type)
-                    {
-                        case VertexConnection.ConnectionType.StartStart:
-                            firstCurve.CurveParam.ChangeParameterOrder();
-                            break;
-                        case VertexConnection.ConnectionType.StartEnd:
-                            firstCurve.CurveParam.ChangeParameterOrder();
-                            secondCurve.CurveParam.ChangeParameterOrder();
-                            break;
-                        case VertexConnection.ConnectionType.EndEnd:
-                            secondCurve.CurveParam.ChangeParameterOrder();
-                            break;
-                        case VertexConnection.ConnectionType.EndStart:
-                            break;
-                        default:
-                            break;
-                    }
                 }
             }
         }
@@ -1186,13 +1103,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (eArc3PDirection == CommonEnums.EArc3PDirection.kCW)
                 {
                     eArc3PDirection = CommonEnums.EArc3PDirection.kCCW;
-                    ReverseShapes(ref secondDrawObjects);
+                    ShapeHelper.ReverseShapes(ref secondDrawObjects);
                 }
             }
             else if (eArc3PDirection == CommonEnums.EArc3PDirection.kCCW)
             {
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-                ReverseShapes(ref secondDrawObjects);
+                ShapeHelper.ReverseShapes(ref secondDrawObjects);
             }
             List<IDrawObject> drawObjects = [];
             for (int j = 0; j < secondDrawObjects.Count; j++)
@@ -1406,19 +1323,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(otherDrawObjects);
             if (eArc3PDirection0 != direction)
             {
-                ReverseShapes(ref otherDrawObjects);
+                ShapeHelper.ReverseShapes(ref otherDrawObjects);
             }
             return otherDrawObjects;
-        }
-
-        public static void ReverseShapes(ref List<IDrawObject> drawObjects)
-        {
-            ArgumentNullException.ThrowIfNull(drawObjects);
-            drawObjects.Reverse();
-            for (int i = 0; i < drawObjects.Count; i++)
-            {
-                drawObjects[i].ShapeParam.ChangeParameterOrder();
-            }
         }
     }
 }

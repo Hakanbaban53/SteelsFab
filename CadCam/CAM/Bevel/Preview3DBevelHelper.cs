@@ -493,8 +493,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(otherCloseShape);
                     GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(thirdCloseShape, HasNoEdgeAppliedBevel);
                     GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(fourthCloseShape, HasNoEdgeAppliedBevel);
-                    OffsetBevelledEdges(thirdCloseShape, otherCloseShape, BevelCuttingType.Top, eArc3PDirection);
-                    OffsetBevelledEdges(fourthCloseShape, otherCloseShape, BevelCuttingType.Bottom, eArc3PDirection);
+                    OffsetBevelledEdges(thirdCloseShape, otherCloseShape, BevelCuttingType.Top);
+                    OffsetBevelledEdges(fourthCloseShape, otherCloseShape, BevelCuttingType.Bottom);
                     break;
                 case 1:
                 case 2:
@@ -739,7 +739,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static void OffsetBevelledEdges(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection direction)
+        private static void OffsetBevelledEdges(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType)
         {
             double offsetBy = 0.0;
             bool flag = firstCloseShape.IsOuterShape;
@@ -805,8 +805,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 OneBlastingHelper.JoinSeparatedLines(drawObjects, secondCloseShape.CloseShapeParam.DrawingObjects);
             }
-            List<IDrawObject>? edges = JoinOffsetEdges(list, firstCloseShape.CloseShapeParam.DrawingObjects,
-                flag, direction);
+            List<IDrawObject>? edges = JoinOffsetEdges(list, firstCloseShape.CloseShapeParam.DrawingObjects, flag);
             if (edges != null)
             {
                 TrimOffsetIntersections(edges);
@@ -818,7 +817,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         }
 
         internal static List<IDrawObject>? JoinOffsetEdges(IReadOnlyList<IDrawObject> offsetEdges,
-            IReadOnlyList<IDrawObject> referenceEdges, bool useInternalJoin, CommonEnums.EArc3PDirection direction)
+            IReadOnlyList<IDrawObject> referenceEdges, bool useInternalJoin)
         {
             List<IDrawObject> contour = [];
             List<IDrawObject>? joined = null;
@@ -852,7 +851,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         return null;
                     }
 
-                    joined = JoinOffsetPair(edge, next, previous, endPoint, useInternalJoin, direction);
+                    joined = JoinOffsetPair(edge, next, previous, endPoint, useInternalJoin);
                 }
 
                 if (joined is not { Count: > 0 } ||
@@ -875,29 +874,18 @@ namespace SteelsFab.CadCam.CAM.Bevel
         }
 
         private static List<IDrawObject>? JoinOffsetPair(IDrawObject edge, IDrawObject next, IDrawObject? previous,
-            UnitPoint joint, bool useInternalJoin, CommonEnums.EArc3PDirection direction)
+            UnitPoint joint, bool useInternalJoin)
         {
-            if (edge.ObjectType is not (CommonEnums.EShape.Line or CommonEnums.EShape.Curve) ||
-                next.ObjectType is not (CommonEnums.EShape.Line or CommonEnums.EShape.Curve))
-            {
-                return null;
-            }
-
-            const double offset = 0.0;
-            return (edge.CloneDrawingObjectWithSameId(), next.CloneDrawingObjectWithSameId()) switch
-            {
-                (LineTool first, LineTool second) => useInternalJoin
-                    ? MeetLinesInternal(first, second, offset, useInternalJoin, joint, direction)
-                    : MeetLines(first, second, offset, useInternalJoin, joint, direction),
-                (LineTool first, CurveTool second) => useInternalJoin
-                    ? MeetLineCurveInternal(first, second, offset, useInternalJoin, joint, direction)
-                    : MeetLineCurve(first, second, offset, useInternalJoin, joint, direction),
-                (CurveTool first, LineTool second) when previous is null or CurveTool => useInternalJoin
-                    ? MeetCurveLineInternal(previous as CurveTool ?? first, second, offset, useInternalJoin, joint, direction)
-                    : MeetCurveLine(previous as CurveTool ?? first, second, offset, useInternalJoin, joint, direction),
-                (CurveTool first, CurveTool second) => MeetCurveCurve(first, second, offset, useInternalJoin, joint, direction),
-                _ => null
-            };
+            return (edge.ObjectType, next.ObjectType) is not (CommonEnums.EShape.Line or CommonEnums.EShape.Curve, CommonEnums.EShape.Line or CommonEnums.EShape.Curve)
+                ? null
+                : (edge.CloneDrawingObjectWithSameId(), next.CloneDrawingObjectWithSameId()) switch
+                {
+                    (LineTool first, LineTool second) => MeetLines(first, second, useInternalJoin, joint),
+                    (LineTool first, CurveTool second) => MeetLineCurve(first, second, useInternalJoin, joint),
+                    (CurveTool first, LineTool second) when previous is null or CurveTool => MeetCurveLine(previous as CurveTool ?? first, second, useInternalJoin, joint),
+                    (CurveTool first, CurveTool second) => MeetCurveCurve(first, second, joint),
+                    _ => null
+                };
         }
 
         private static bool IsClockwiseCurve(IDrawObject edge)
@@ -934,594 +922,208 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return true;
         }
 
-        public static List<IDrawObject> MeetLines(LineTool firstLine, LineTool secondLine, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetLines(LineTool first, LineTool second, bool useInternalJoin, UnitPoint joint)
         {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(firstLine);
-            ArgumentNullException.ThrowIfNull(secondLine);
-            if (firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.StartPoint, CommonConstants.MeetTolerance))
+            UnitPoint start = first.LineParam.EndPoint;
+            UnitPoint end = second.LineParam.StartPoint;
+            if (start.IsConnected(end, CommonConstants.MeetTolerance))
             {
-                firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
-                list.Add(firstLine);
-                list.Add(secondLine);
-                return list;
+                first.LineParam.EndPoint = end;
+                return [first, second];
             }
-            UnitPoint otherUnitPoint = UnitPoint.Empty;
-            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref otherUnitPoint, requireOnFirst: true, requireOnSecond: true))
+            UnitPoint hit = UnitPoint.Empty;
+            if (!LineHelper.LinesIntersect(first.LineParam.StartPoint, start, end, second.LineParam.EndPoint, ref hit, requireOnFirst: true, requireOnSecond: true))
             {
-                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                if (flag && isPointInLine)
+                return [first, ArcBridge(new CurveParameter(start, joint, end), joint, checkCenter: false) ?? LineBridge(start, end), second];
+            }
+            bool isOnFirst = LineHelper.IsPointInLine(first.LineParam.StartPoint, start, hit, CommonConstants.PointTolerance);
+            bool isOnSecond = LineHelper.IsPointInLine(end, second.LineParam.EndPoint, hit, CommonConstants.PointTolerance);
+            if (useInternalJoin ? isOnFirst || isOnSecond : isOnFirst && isOnSecond)
+            {
+                first.LineParam.EndPoint = hit;
+                second.LineParam.StartPoint = hit;
+                ClearNormalBevel(first);
+                ClearNormalBevel(second);
+                return [first, second];
+            }
+            IDrawObject bridge = LineBridge(start, end);
+            if (isOnFirst || isOnSecond)
+            {
+                LineTool crossed = isOnFirst ? first : second;
+                if (!IntersectionHelper.ContainsPointOnEdge(crossed, bridge.ShapeParam.Points.First()) ||
+                    !IntersectionHelper.ContainsPointOnEdge(crossed, bridge.ShapeParam.Points.Last()))
                 {
-                    firstLine.LineParam.EndPoint = otherUnitPoint;
-                    secondLine.LineParam.StartPoint = otherUnitPoint;
-                    if (firstLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        firstLine.LineParam.Bevel = null;
-                        firstLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (secondLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        secondLine.LineParam.Bevel = null;
-                        secondLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(firstLine);
-                    list.Add(secondLine);
+                    return [first, bridge, second];
                 }
-                else if (flag)
+                if (isOnFirst)
                 {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
-                    bool secondContainsPoint = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                    if (containsPointOnEdge && secondContainsPoint)
-                    {
-                        firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
-                        list.Add(firstLine);
-                        list.Add(secondLine);
-                    }
-                    else
-                    {
-                        list.Add(firstLine);
-                        list.Add(drawObject);
-                        list.Add(secondLine);
-                    }
-                }
-                else if (isPointInLine)
-                {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool containsFirstPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
-                    bool containsLastPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
-                    if (containsFirstPoint && containsLastPoint)
-                    {
-                        secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
-                        list.Add(firstLine);
-                        list.Add(secondLine);
-                    }
-                    else
-                    {
-                        list.Add(firstLine);
-                        list.Add(shape);
-                        list.Add(secondLine);
-                    }
+                    first.LineParam.EndPoint = end;
                 }
                 else
                 {
-                    if (offset == 0.0)
-                    {
-                        double num = PointHelper.Distance(joint, firstLine.LineParam.EndPoint);
-                        double distance = PointHelper.Distance(joint, secondLine.LineParam.StartPoint);
-                        if (num.RoundToSmallPrecision().EqualsInPrecision4(distance.RoundToSmallPrecision()))
-                        {
-                            offset = num.RoundToSmallPrecision();
-                        }
-                    }
-                    if (offset > 0.0)
-                    {
-                        LineTool line = LineTool.GetLine(new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        List<IDrawObject> drawObjects = [firstLine, line, secondLine];
-                        CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(drawObjects);
-                        CurveParameter curveParameter = new(joint, offset, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, direction)
-                        {
-                            IsGenerated = true
-                        };
-                        CurveParameter shapeParam = curveParameter;
-                        CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(firstLine.LineParam.EndPoint, joint, secondLine.LineParam.StartPoint);
-                        if (otherDirection == CommonEnums.PointDirection.Collinear)
-                        {
-                            shapeParam.CenterPoint = UnitPoint.Empty;
-                        }
-                        if (!shapeParam.CenterPoint.IsNaN)
-                        {
-                            IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                            otherShape.ShapeParam.Bevel = null;
-                            otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                            list.Add(firstLine);
-                            list.Add(otherShape);
-                            list.Add(secondLine);
-                        }
-                        else
-                        {
-                            IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                            thirdShape.ShapeParam.Bevel = null;
-                            thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                            list.Add(firstLine);
-                            list.Add(thirdShape);
-                            list.Add(secondLine);
-                        }
-                    }
-                    else
-                    {
-                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        fourthShape.ShapeParam.Bevel = null;
-                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(firstLine);
-                        list.Add(fourthShape);
-                        list.Add(secondLine);
-                    }
+                    second.LineParam.StartPoint = start;
                 }
+                return [first, second];
             }
-            else
+            double radius = PointHelper.Distance(joint, start).RoundToSmallPrecision();
+            if (radius > 0.0 && radius.EqualsInPrecision4(PointHelper.Distance(joint, end).RoundToSmallPrecision()))
             {
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter otherCurveParameter = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter otherShapeParam = otherCurveParameter;
-                CommonEnums.PointDirection secondDirection = PointHelper.GetDirection(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint);
-                if (secondDirection == CommonEnums.PointDirection.Collinear)
-                {
-                    otherShapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!otherShapeParam.CenterPoint.IsNaN)
-                {
-                    IDrawObject otherDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
-                    otherDrawObject.ShapeParam.Bevel = null;
-                    otherDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstLine);
-                    list.Add(otherDrawObject);
-                    list.Add(secondLine);
-                }
-                else
-                {
-                    IDrawObject secondDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    secondDrawObject.ShapeParam.Bevel = null;
-                    secondDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstLine);
-                    list.Add(secondDrawObject);
-                    list.Add(secondLine);
-                }
+                CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection([first, LineTool.GetLine(new LineParameter(start, end)), second]);
+                bridge = ArcBridge(new CurveParameter(joint, radius, start, end, direction), joint, checkCenter: false) ?? bridge;
             }
-            return list;
+            return [first, bridge, second];
         }
 
-        public static List<IDrawObject> MeetLineCurve(LineTool first, CurveTool curve, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetLineCurve(LineTool line, CurveTool curve, bool useInternalJoin, UnitPoint joint)
         {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(first);
-            ArgumentNullException.ThrowIfNull(curve);
-            if (first.LineParam.EndPoint.IsConnected(curve.CurveParam.StartPoint, CommonConstants.MeetTolerance))
+            UnitPoint start = line.LineParam.EndPoint;
+            UnitPoint end = curve.CurveParam.StartPoint;
+            if (start.IsConnected(end, CommonConstants.MeetTolerance))
             {
-                first.LineParam.EndPoint = curve.CurveParam.StartPoint;
-                list.Add(first);
-                list.Add(curve);
-                return list;
+                line.LineParam.EndPoint = end;
+                return [line, curve];
+            }
+            bool useArc = true;
+            if (TryFindLineCurveHit(line, curve, nearEnd: true, out UnitPoint hit))
+            {
+                bool isOnLine = LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, hit, CommonConstants.PointTolerance);
+                bool isOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, hit, CommonConstants.LineIntersectionTolerance);
+                if (isOnLine && isOnCurve)
+                {
+                    line.LineParam.EndPoint = hit;
+                    curve.CurveParam.StartPoint = hit;
+                    ClearNormalBevel(line);
+                    ClearNormalBevel(curve);
+                    return [line, curve];
+                }
+                useArc = !isOnLine && !isOnCurve && !useInternalJoin;
+            }
+            IDrawObject? bridge = useArc ? ArcBridge(new CurveParameter(start, joint, end), joint) : null;
+            return [line, bridge ?? LineBridge(start, end), curve];
+        }
+
+        private static List<IDrawObject> MeetCurveLine(CurveTool curve, LineTool line, bool useInternalJoin, UnitPoint joint)
+        {
+            UnitPoint start = curve.CurveParam.EndPoint;
+            UnitPoint end = line.LineParam.StartPoint;
+            if (start.IsConnected(end, CommonConstants.MeetTolerance))
+            {
+                curve.CurveParam.EndPoint = end;
+                return [curve, line];
+            }
+            bool useArc = true;
+            if (TryFindLineCurveHit(line, curve, nearEnd: false, out UnitPoint hit))
+            {
+                bool isOnLine = LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, hit, CommonConstants.PointTolerance);
+                bool isOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, hit, CommonConstants.LineIntersectionTolerance);
+                if (isOnLine && isOnCurve)
+                {
+                    line.LineParam.StartPoint = hit;
+                    curve.CurveParam.EndPoint = hit;
+                    ClearNormalBevel(line);
+                    ClearNormalBevel(curve);
+                    return [curve, line];
+                }
+                useArc = !isOnLine && !isOnCurve && !useInternalJoin;
+            }
+            IDrawObject? bridge = useArc ? ArcBridge(new CurveParameter(start, joint, end), joint) : null;
+            return [curve, bridge ?? LineBridge(start, end), line];
+        }
+
+        private static List<IDrawObject> MeetCurveCurve(CurveTool first, CurveTool second, UnitPoint joint)
+        {
+            CurveParameter firstCurve = first.CurveParam;
+            CurveParameter secondCurve = second.CurveParam;
+            if (firstCurve.EndPoint.IsConnected(secondCurve.StartPoint, CommonConstants.MeetTolerance))
+            {
+                firstCurve.EndPoint = secondCurve.StartPoint;
+                return [first, second];
             }
             double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
-            if (num == 0)
+            if (CircleHelper.CircleCirlceIntersection(firstCurve.CenterPoint.X, firstCurve.CenterPoint.Y, firstCurve.Radius, secondCurve.CenterPoint.X, secondCurve.CenterPoint.Y, secondCurve.Radius, ref firstX, ref firstY, ref secondX, ref secondY) != 0)
             {
-                LineTool secondLine = EndSegmentOfCurve(curve, atStart: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
+                UnitPoint hit = ChooseJoinPoint(first, second, new UnitPoint(firstX, firstY), new UnitPoint(secondX, secondY));
+                if (firstCurve.EndPoint.IsConnected(hit, CommonConstants.MeetTolerance))
                 {
-                    IsGenerated = true
-                };
-                CurveParameter shapeParam = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(first.LineParam.EndPoint, joint, curve.CurveParam.StartPoint);
-                if (direction == CommonEnums.PointDirection.Collinear)
-                {
-                    shapeParam.CenterPoint = UnitPoint.Empty;
+                    firstCurve.EndPoint = hit;
                 }
-                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
+                if (secondCurve.StartPoint.IsConnected(hit, CommonConstants.MeetTolerance))
                 {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(drawObject);
-                    list.Add(curve);
+                    secondCurve.StartPoint = hit;
                 }
-                else
+                bool isOnFirst = ArcHelper.IsPointOnCurve(firstCurve, hit, CommonConstants.PointTolerance);
+                bool isOnSecond = ArcHelper.IsPointOnCurve(secondCurve, hit, CommonConstants.PointTolerance);
+                if (isOnFirst && isOnSecond)
                 {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(shape);
-                    list.Add(curve);
+                    ArcHelper.ConnectCurvesToIntersectPoint(firstCurve, secondCurve, hit);
+                    return [first, second];
+                }
+                if (isOnFirst || isOnSecond)
+                {
+                    return [first, LineBridge(firstCurve.EndPoint, secondCurve.StartPoint), second];
                 }
             }
-            else
+            CurveParameter arc = new(firstCurve.EndPoint, joint, secondCurve.StartPoint);
+            if (firstCurve.Direction == secondCurve.Direction)
             {
-                UnitPoint otherUnitPoint = new(firstX, firstY);
-                UnitPoint second = new(secondX, secondY);
-                if (num == 2)
-                {
-                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(first, otherUnitPoint, second, true);
-                }
-                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointOnCurve;
-                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
-                {
-                    first.LineParam.EndPoint = otherUnitPoint;
-                    curve.CurveParam.StartPoint = otherUnitPoint;
-                    if (first.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        first.ShapeParam.Bevel = null;
-                        first.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        curve.ShapeParam.Bevel = null;
-                        curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(first);
-                    list.Add(curve);
-                }
-                else if (isPointOnCurve)
-                {
-                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    otherShape.ShapeParam.Bevel = null;
-                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(otherShape);
-                    list.Add(curve);
-                }
-                else if (flag)
-                {
-                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    thirdShape.ShapeParam.Bevel = null;
-                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(thirdShape);
-                    list.Add(curve);
-                }
-                else
-                {
-                    LineTool line = EndSegmentOfCurve(curve, atStart: true);
-                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
-                    {
-                        IsGenerated = true
-                    };
-                    CurveParameter otherShapeParam = otherCurveParameter;
-                    CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint);
-                    if (otherDirection == CommonEnums.PointDirection.Collinear)
-                    {
-                        otherShapeParam.CenterPoint = UnitPoint.Empty;
-                    }
-                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
-                    {
-                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
-                        fourthShape.ShapeParam.Bevel = null;
-                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(first);
-                        list.Add(fourthShape);
-                        list.Add(curve);
-                    }
-                    else
-                    {
-                        IDrawObject otherDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                        otherDrawObject.ShapeParam.Bevel = null;
-                        otherDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(first);
-                        list.Add(otherDrawObject);
-                        list.Add(curve);
-                    }
-                }
+                arc.Direction = firstCurve.Direction;
             }
-            return list;
+            IDrawObject bridge = Math.Round(Math.Abs(arc.StartAngle - arc.EndAngle), 1) < 0.1
+                ? LineBridge(firstCurve.EndPoint, secondCurve.StartPoint)
+                : ArcBridge(arc, joint) ?? LineBridge(first.GetPolylinePoints(isAllPoints: true)[^1], second.GetPolylinePoints(isAllPoints: true)[0]);
+            return [first, bridge, second];
         }
 
-        public static List<IDrawObject> MeetCurveLine(CurveTool curve, LineTool second, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        private static bool TryFindLineCurveHit(LineTool line, CurveTool curve, bool nearEnd, out UnitPoint hit)
         {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(curve);
-            ArgumentNullException.ThrowIfNull(second);
-            if (curve.CurveParam.EndPoint.IsConnected(second.LineParam.StartPoint, CommonConstants.MeetTolerance))
-            {
-                curve.CurveParam.EndPoint = second.LineParam.StartPoint;
-                list.Add(curve);
-                list.Add(second);
-                return list;
-            }
             double firstX = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
-            if (num == 0)
+            int count = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius,
+                line.LineParam.StartPoint.X, line.LineParam.StartPoint.Y, line.LineParam.EndPoint.X, line.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
+            hit = new UnitPoint(firstX, firstY);
+            if (count == 2)
             {
-                LineTool firstLine = EndSegmentOfCurve(curve, atStart: false);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter shapeParam = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint);
-                if (direction == CommonEnums.PointDirection.Collinear)
-                {
-                    shapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
-                {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(drawObject);
-                    list.Add(second);
-                }
-                else
-                {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(shape);
-                    list.Add(second);
-                }
+                hit = IntersectionHelper.ChooseLineCurveIntersection(line, hit, new UnitPoint(secondX, secondY), nearEnd);
             }
-            else
-            {
-                UnitPoint otherUnitPoint = new(firstX, firstY);
-                UnitPoint otherSecond = new(secondX, secondY);
-                if (num == 2)
-                {
-                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(second, otherUnitPoint, otherSecond, false);
-                }
-                bool flag = LineHelper.IsPointInLine(second.LineParam.StartPoint, second.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointOnCurve;
-                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
-                {
-                    second.LineParam.StartPoint = otherUnitPoint;
-                    curve.CurveParam.EndPoint = otherUnitPoint;
-                    if (second.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        second.ShapeParam.Bevel = null;
-                        second.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        curve.ShapeParam.Bevel = null;
-                        curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(curve);
-                    list.Add(second);
-                }
-                else if (isPointOnCurve)
-                {
-                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    otherShape.ShapeParam.Bevel = null;
-                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(otherShape);
-                    list.Add(second);
-                }
-                else if (flag)
-                {
-                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    thirdShape.ShapeParam.Bevel = null;
-                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(thirdShape);
-                    list.Add(second);
-                }
-                else
-                {
-                    LineTool line = EndSegmentOfCurve(curve, atStart: false);
-                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter otherCurveParameter = new(curve.CurveParam.EndPoint, thirdUnitPoint, second.LineParam.StartPoint)
-                    {
-                        IsGenerated = true
-                    };
-                    CurveParameter otherShapeParam = otherCurveParameter;
-                    CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(curve.CurveParam.EndPoint, thirdUnitPoint, second.LineParam.StartPoint);
-                    if (otherDirection == CommonEnums.PointDirection.Collinear)
-                    {
-                        otherShapeParam.CenterPoint = UnitPoint.Empty;
-                    }
-                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
-                    {
-                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
-                        fourthShape.ShapeParam.Bevel = null;
-                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(curve);
-                        list.Add(fourthShape);
-                        list.Add(second);
-                    }
-                    else
-                    {
-                        IDrawObject otherDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                        otherDrawObject.ShapeParam.Bevel = null;
-                        otherDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(curve);
-                        list.Add(otherDrawObject);
-                        list.Add(second);
-                    }
-                }
-            }
-            return list;
+            return count != 0;
         }
 
-        public static List<IDrawObject> MeetCurveCurve(CurveTool firstCurve, CurveTool secondCurve, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        /// <summary>An arc around the joint that fills the gap between two edges. Null when the arc would be flat or off center.</summary>
+        private static IDrawObject? ArcBridge(CurveParameter arc, UnitPoint joint, bool checkCenter = true)
         {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(firstCurve);
-            ArgumentNullException.ThrowIfNull(secondCurve);
-            if (firstCurve.CurveParam.EndPoint.IsConnected(secondCurve.CurveParam.StartPoint, CommonConstants.MeetTolerance))
+            arc.IsGenerated = true;
+            if (PointHelper.GetDirection(arc.StartPoint, joint, arc.EndPoint) == CommonEnums.PointDirection.Collinear)
             {
-                firstCurve.CurveParam.EndPoint = secondCurve.CurveParam.StartPoint;
-                list.Add(firstCurve);
-                list.Add(secondCurve);
-                return list;
+                arc.CenterPoint = UnitPoint.Empty;
             }
-            double firstX = 0.0;
-            double firstY = 0.0;
-            double secondX = 0.0;
-            double secondY = 0.0;
-            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
-            {
-                LineTool lineTool = EndSegmentOfCurve(firstCurve, atStart: false);
-                LineTool secondLine = EndSegmentOfCurve(secondCurve, atStart: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(firstCurve.CurveParam.EndPoint, unitPoint, secondCurve.CurveParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter shapeParam = curveParameter;
-                if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
-                {
-                    shapeParam.Direction = CommonEnums.EArc3PDirection.kCW;
-                }
-                else if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
-                {
-                    shapeParam.Direction = CommonEnums.EArc3PDirection.kCCW;
-                }
-                if (Math.Round(Math.Abs(shapeParam.StartAngle - shapeParam.EndAngle), 1) < 0.1)
-                {
-                    LineTool line = LineTool.GetLine(new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
-                    line.ShapeParam.Bevel = null;
-                    line.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstCurve);
-                    list.Add(line);
-                    list.Add(secondCurve);
-                    return list;
-                }
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(firstCurve.CurveParam.EndPoint, unitPoint, secondCurve.CurveParam.StartPoint);
-                if (direction == CommonEnums.PointDirection.Collinear)
-                {
-                    shapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
-                {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstCurve);
-                    list.Add(drawObject);
-                    list.Add(secondCurve);
-                }
-                else
-                {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineTool.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstCurve);
-                    list.Add(shape);
-                    list.Add(secondCurve);
-                }
-            }
-            else
-            {
-                UnitPoint otherUnitPoint = new(firstX, firstY);
-                UnitPoint secondUnitPoint = new(secondX, secondY);
-                otherUnitPoint = ChooseJoinPoint(firstCurve, secondCurve, otherUnitPoint, secondUnitPoint);
-                if (firstCurve.CurveParam.EndPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
-                {
-                    firstCurve.CurveParam.EndPoint = otherUnitPoint;
-                }
-                if (secondCurve.CurveParam.StartPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
-                {
-                    secondCurve.CurveParam.StartPoint = otherUnitPoint;
-                }
-                bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, otherUnitPoint, CommonConstants.PointTolerance);
-                if (flag && isPointOnCurve)
-                {
-                    ArcHelper.ConnectCurvesToIntersectPoint(firstCurve.CurveParam, secondCurve.CurveParam, otherUnitPoint);
-                    list.Add(firstCurve);
-                    list.Add(secondCurve);
-                }
-                else if (!flag && !isPointOnCurve)
-                {
-                    LineTool firstLine = EndSegmentOfCurve(firstCurve, atStart: false);
-                    LineTool otherSecondLine = EndSegmentOfCurve(secondCurve, atStart: true);
-                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, otherSecondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter otherCurveParameter = new(firstCurve.CurveParam.EndPoint, thirdUnitPoint, secondCurve.CurveParam.StartPoint)
-                    {
-                        IsGenerated = true
-                    };
-                    CurveParameter otherShapeParam = otherCurveParameter;
-                    if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
-                    {
-                        otherShapeParam.Direction = CommonEnums.EArc3PDirection.kCW;
-                    }
-                    else if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
-                    {
-                        otherShapeParam.Direction = CommonEnums.EArc3PDirection.kCCW;
-                    }
-                    if (Math.Round(Math.Abs(otherShapeParam.StartAngle - otherShapeParam.EndAngle), 1) < 0.1)
-                    {
-                        LineTool otherLine = LineTool.GetLine(new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
-                        otherLine.ShapeParam.Bevel = null;
-                        otherLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(firstCurve);
-                        list.Add(otherLine);
-                        list.Add(secondCurve);
-                        return list;
-                    }
-                    CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(firstCurve.CurveParam.EndPoint, thirdUnitPoint, secondCurve.CurveParam.StartPoint);
-                    if (otherDirection == CommonEnums.PointDirection.Collinear)
-                    {
-                        otherShapeParam.CenterPoint = UnitPoint.Empty;
-                    }
-                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
-                    {
-                        IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
-                        otherShape.ShapeParam.Bevel = null;
-                        otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(firstCurve);
-                        list.Add(otherShape);
-                        list.Add(secondCurve);
-                    }
-                    else
-                    {
-                        IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, otherSecondLine.LineParam.StartPoint));
-                        thirdShape.ShapeParam.Bevel = null;
-                        thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        list.Add(firstCurve);
-                        list.Add(thirdShape);
-                        list.Add(secondCurve);
-                    }
-                }
-                else
-                {
-                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
-                    fourthShape.ShapeParam.Bevel = null;
-                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstCurve);
-                    list.Add(fourthShape);
-                    list.Add(secondCurve);
-                }
-            }
-            return list;
+            return arc.CenterPoint.IsNaN || (checkCenter && !arc.ArcCenter.EqualsInPrecision(joint, CommonConstants.ArrangeTolerance))
+                ? null
+                : WithoutBevel(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, arc));
         }
 
-        private static LineTool EndSegmentOfCurve(CurveTool curve, bool atStart)
+        private static IDrawObject LineBridge(UnitPoint start, UnitPoint end)
         {
-            UnitPoint[] polylinePoints = curve.GetPolylinePoints(isAllPoints: true);
-            List<UnitPoint> list = atStart ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 3)];
-            return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(list[0], list.Last()));
+            return WithoutBevel(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(start, end)));
+        }
+
+        private static IDrawObject WithoutBevel(IDrawObject edge)
+        {
+            edge.ShapeParam.Bevel = null;
+            edge.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+            return edge;
+        }
+
+        private static void ClearNormalBevel(IDrawObject edge)
+        {
+            if (edge.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
+            {
+                _ = WithoutBevel(edge);
+            }
         }
 
         private static UnitPoint ChooseJoinPoint(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -1535,408 +1137,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return useFirstPoint && useSecondPoint
                 ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
                 : useFirstPoint ? firstUnitPoint : useSecondPoint ? secondUnitPoint : !flag && !isPointOnCurve ? !secondOnFirstCurve && !secondOnSecondCurve ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
-        }
-
-        private static List<IDrawObject> MeetLinesInternal(LineTool firstLine, LineTool secondLine, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
-        {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(firstLine);
-            ArgumentNullException.ThrowIfNull(secondLine);
-            if (firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.StartPoint, CommonConstants.MeetTolerance))
-            {
-                firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
-                list.Add(firstLine);
-                list.Add(secondLine);
-                return list;
-            }
-            UnitPoint otherUnitPoint = UnitPoint.Empty;
-            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref otherUnitPoint, requireOnFirst: true, requireOnSecond: true))
-            {
-                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                if (!flag && !isPointInLine)
-                {
-                    if (flag)
-                    {
-                        IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        drawObject.ShapeParam.Bevel = null;
-                        drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
-                        bool secondContainsPoint = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                        if (containsPointOnEdge && secondContainsPoint)
-                        {
-                            firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
-                            list.Add(firstLine);
-                            list.Add(secondLine);
-                        }
-                        else
-                        {
-                            list.Add(firstLine);
-                            list.Add(drawObject);
-                            list.Add(secondLine);
-                        }
-                    }
-                    else if (isPointInLine)
-                    {
-                        IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        shape.ShapeParam.Bevel = null;
-                        shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool containsFirstPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
-                        bool containsLastPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
-                        if (containsFirstPoint && containsLastPoint)
-                        {
-                            secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
-                            list.Add(firstLine);
-                            list.Add(secondLine);
-                        }
-                        else
-                        {
-                            list.Add(firstLine);
-                            list.Add(shape);
-                            list.Add(secondLine);
-                        }
-                    }
-                    else
-                    {
-                        if (offset == 0.0)
-                        {
-                            double num = PointHelper.Distance(joint, firstLine.LineParam.EndPoint);
-                            double distance = PointHelper.Distance(joint, secondLine.LineParam.StartPoint);
-                            if (num.RoundToSmallPrecision().EqualsInPrecision4(distance.RoundToSmallPrecision()))
-                            {
-                                offset = num.RoundToSmallPrecision();
-                            }
-                        }
-                        if (offset > 0.0)
-                        {
-                            LineTool line = LineTool.GetLine(new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                            List<IDrawObject> drawObjects = [firstLine, line, secondLine];
-                            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(drawObjects);
-                            CurveParameter curveParameter = new(joint, offset, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, direction)
-                            {
-                                IsGenerated = true
-                            };
-                            CurveParameter shapeParam = curveParameter;
-                            CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(firstLine.LineParam.EndPoint, joint, secondLine.LineParam.StartPoint);
-                            if (otherDirection == CommonEnums.PointDirection.Collinear)
-                            {
-                                shapeParam.CenterPoint = UnitPoint.Empty;
-                            }
-                            if (!shapeParam.CenterPoint.IsNaN)
-                            {
-                                IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                                otherShape.ShapeParam.Bevel = null;
-                                otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                                list.Add(firstLine);
-                                list.Add(otherShape);
-                                list.Add(secondLine);
-                            }
-                            else
-                            {
-                                IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                                thirdShape.ShapeParam.Bevel = null;
-                                thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                                list.Add(firstLine);
-                                list.Add(thirdShape);
-                                list.Add(secondLine);
-                            }
-                        }
-                        else
-                        {
-                            IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                            fourthShape.ShapeParam.Bevel = null;
-                            fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                            list.Add(firstLine);
-                            list.Add(fourthShape);
-                            list.Add(secondLine);
-                        }
-                    }
-                }
-                else
-                {
-                    firstLine.LineParam.EndPoint = otherUnitPoint;
-                    secondLine.LineParam.StartPoint = otherUnitPoint;
-                    if (firstLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        firstLine.LineParam.Bevel = null;
-                        firstLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (secondLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        secondLine.LineParam.Bevel = null;
-                        secondLine.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(firstLine);
-                    list.Add(secondLine);
-                }
-            }
-            else
-            {
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter otherCurveParameter = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter otherShapeParam = otherCurveParameter;
-                CommonEnums.PointDirection secondDirection = PointHelper.GetDirection(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint);
-                if (secondDirection == CommonEnums.PointDirection.Collinear)
-                {
-                    otherShapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!otherShapeParam.CenterPoint.IsNaN)
-                {
-                    IDrawObject otherDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
-                    otherDrawObject.ShapeParam.Bevel = null;
-                    otherDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstLine);
-                    list.Add(otherDrawObject);
-                    list.Add(secondLine);
-                }
-                else
-                {
-                    IDrawObject secondDrawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    secondDrawObject.ShapeParam.Bevel = null;
-                    secondDrawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(firstLine);
-                    list.Add(secondDrawObject);
-                    list.Add(secondLine);
-                }
-            }
-            return list;
-        }
-
-        private static List<IDrawObject> MeetLineCurveInternal(LineTool first, CurveTool curve, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
-        {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(first);
-            ArgumentNullException.ThrowIfNull(curve);
-            if (first.LineParam.EndPoint.IsConnected(curve.CurveParam.StartPoint, CommonConstants.MeetTolerance))
-            {
-                first.LineParam.EndPoint = curve.CurveParam.StartPoint;
-                list.Add(first);
-                list.Add(curve);
-                return list;
-            }
-            double firstX = 0.0;
-            double firstY = 0.0;
-            double secondX = 0.0;
-            double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
-            if (num == 0)
-            {
-                LineTool secondLine = EndSegmentOfCurve(curve, atStart: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter shapeParam = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(first.LineParam.EndPoint, joint, curve.CurveParam.StartPoint);
-                if (direction == CommonEnums.PointDirection.Collinear)
-                {
-                    shapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
-                {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(drawObject);
-                    list.Add(curve);
-                }
-                else
-                {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(shape);
-                    list.Add(curve);
-                }
-            }
-            else
-            {
-                UnitPoint otherUnitPoint = new(firstX, firstY);
-                UnitPoint second = new(secondX, secondY);
-                if (num == 2)
-                {
-                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(first, otherUnitPoint, second, true);
-                }
-                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointOnCurve;
-                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
-                {
-                    first.LineParam.EndPoint = otherUnitPoint;
-                    curve.CurveParam.StartPoint = otherUnitPoint;
-                    if (first.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        first.ShapeParam.Bevel = null;
-                        first.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        curve.ShapeParam.Bevel = null;
-                        curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(first);
-                    list.Add(curve);
-                }
-                else if (isPointOnCurve)
-                {
-                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    otherShape.ShapeParam.Bevel = null;
-                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(otherShape);
-                    list.Add(curve);
-                }
-                else if (flag)
-                {
-                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    thirdShape.ShapeParam.Bevel = null;
-                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(thirdShape);
-                    list.Add(curve);
-                }
-                else
-                {
-                    LineTool line = EndSegmentOfCurve(curve, atStart: true);
-                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
-                    {
-                        IsGenerated = true
-                    };
-                    CurveParameter thirdCurveParameter = otherCurveParameter;
-                    CommonEnums.PointDirection otherDirection = PointHelper.GetDirection(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint);
-                    if (otherDirection == CommonEnums.PointDirection.Collinear)
-                    {
-                        thirdCurveParameter.CenterPoint = UnitPoint.Empty;
-                    }
-                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    fourthShape.ShapeParam.Bevel = null;
-                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(first);
-                    list.Add(fourthShape);
-                    list.Add(curve);
-                }
-            }
-            return list;
-        }
-
-        private static List<IDrawObject> MeetCurveLineInternal(CurveTool curve, LineTool second, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
-        {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(curve);
-            ArgumentNullException.ThrowIfNull(second);
-            if (curve.CurveParam.EndPoint.IsConnected(second.LineParam.StartPoint, CommonConstants.MeetTolerance))
-            {
-                curve.CurveParam.EndPoint = second.LineParam.StartPoint;
-                list.Add(curve);
-                list.Add(second);
-                return list;
-            }
-            double firstX = 0.0;
-            double firstY = 0.0;
-            double secondX = 0.0;
-            double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref firstX, ref firstY, ref secondX, ref secondY);
-            if (num == 0)
-            {
-                LineTool firstLine = EndSegmentOfCurve(curve, atStart: false);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
-                {
-                    IsGenerated = true
-                };
-                CurveParameter shapeParam = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint);
-                if (direction == CommonEnums.PointDirection.Collinear)
-                {
-                    shapeParam.CenterPoint = UnitPoint.Empty;
-                }
-                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
-                {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                    drawObject.ShapeParam.Bevel = null;
-                    drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(drawObject);
-                    list.Add(second);
-                }
-                else
-                {
-                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    shape.ShapeParam.Bevel = null;
-                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(shape);
-                    list.Add(second);
-                }
-            }
-            else
-            {
-                UnitPoint otherUnitPoint = new(firstX, firstY);
-                UnitPoint otherSecond = new(secondX, secondY);
-                if (num == 2)
-                {
-                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(second, otherUnitPoint, otherSecond, false);
-                }
-                bool flag = LineHelper.IsPointInLine(second.LineParam.StartPoint, second.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
-                bool isPointOnCurve;
-                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
-                {
-                    second.LineParam.StartPoint = otherUnitPoint;
-                    curve.CurveParam.EndPoint = otherUnitPoint;
-                    if (second.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        second.ShapeParam.Bevel = null;
-                        second.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
-                    {
-                        curve.ShapeParam.Bevel = null;
-                        curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    }
-                    list.Add(curve);
-                    list.Add(second);
-                }
-                else if (isPointOnCurve)
-                {
-                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    otherShape.ShapeParam.Bevel = null;
-                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(otherShape);
-                    list.Add(second);
-                }
-                else if (flag)
-                {
-                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    thirdShape.ShapeParam.Bevel = null;
-                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(thirdShape);
-                    list.Add(second);
-                }
-                else
-                {
-                    LineTool line = EndSegmentOfCurve(curve, atStart: false);
-                    UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
-                    _ = new CurveParameter(curve.CurveParam.EndPoint, p, second.LineParam.StartPoint)
-                    {
-                        IsGenerated = true
-                    };
-                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
-                    fourthShape.ShapeParam.Bevel = null;
-                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    list.Add(curve);
-                    list.Add(fourthShape);
-                    list.Add(second);
-                }
-            }
-            return list;
         }
 
         internal static void TrimOffsetIntersections(List<IDrawObject> edges)
