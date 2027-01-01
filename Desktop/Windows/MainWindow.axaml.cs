@@ -688,7 +688,21 @@ namespace SteelsFab.Desktop.Windows
                     break;
                 case ".NEST":
                     {
-                        SheetInfo? sheet = SheetHelper.LoadSheet(path);
+                        SheetInfo? sheet;
+                        try
+                        {
+                            sheet = SheetHelper.LoadSheet(path);
+                        }
+                        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+                        {
+                            ExceptionHelper.LogError(error);
+                            if (!VerifyStartup)
+                            {
+                                await ShowCamJobMessage(error.Message, CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION"), MessageBoxIcon.Warning).ConfigureAwait(true);
+                            }
+
+                            break;
+                        }
                         if (sheet?.ActiveLayer == null || sheet.InformerLayer == null ||
                             !float.IsFinite(sheet.SheetSize.Width) || sheet.SheetSize.Width <= 0 ||
                             !float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Height <= 0)

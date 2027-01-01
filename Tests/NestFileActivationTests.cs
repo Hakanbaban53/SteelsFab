@@ -1,13 +1,19 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.Desktop.Windows;
+using SteelsFab.Localization;
 using Xunit;
 
 namespace SteelsFab.Tests
@@ -15,6 +21,9 @@ namespace SteelsFab.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class NestFileActivationTests
     {
+        /// <summary>Version 0.1.4 wrote protobuf behind this header.</summary>
+        private static readonly byte[] OldFormat = [(byte)'P', (byte)'B', 10, 0];
+
         [Fact]
         public async Task CancellingIncomingSheetPreservesTheUnsavedJob()
         {
@@ -49,6 +58,81 @@ namespace SteelsFab.Tests
                     typeof(MainWorkspace).GetField("camWorkspaceChanged", hidden)!.SetValue(workspace, false);
                     canvas.DataModel.UndoRedoBuffer.Dirty = false;
                     window.Close();
+                }
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
+        [Fact]
+        public async Task NestFileFromVersion014ExplainsItselfAndKeepsTheWindowOpen()
+        {
+            string path = Path.Combine(Directory.CreateTempSubdirectory("steelsfab-old-nest-").FullName, "old.NEST");
+            await File.WriteAllBytesAsync(path, OldFormat, TestContext.Current.CancellationToken).ConfigureAwait(true);
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable scope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+                List<string> shown = [];
+                Action<string, string, CommonEnums.MessageBoxIcon>? original = DialogHelper.PresentInline;
+                MainWindow window = new(path, false);
+                MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", hidden)!.GetValue(window)!;
+                typeof(MainWorkspace).GetField("startupDrawingTipHandled", hidden)!.SetValue(workspace, true);
+                try
+                {
+                    DialogHelper.PresentInline = (text, _, _) => shown.Add(text);
+                    window.Show();
+                    Dispatcher.UIThread.RunJobs();
+                    await workspace.InitialDrawingOpened.ConfigureAwait(true);
+                    Assert.Equal([LocalizedText.GetRequired("Drawing.UnsupportedNativeFormat")], shown);
+                    Assert.True(window.IsVisible);
+                }
+                finally
+                {
+                    DialogHelper.PresentInline = original;
+                    window.Close();
+                }
+                return true;
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+            Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
+        }
+
+        [Fact]
+        public async Task StockSheetFromVersion014DoesNotHideTheOthers()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable scope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                Configuration settings = Configuration.GetConfiguration();
+                string previous = settings.SheetStockHoldingDirectoryPath;
+                string stock = settings.SheetStockHoldingDirectoryPath = Directory.CreateTempSubdirectory("steelsfab-stock-").FullName;
+                List<string> shown = [];
+                Action<string, string, CommonEnums.MessageBoxIcon>? original = DialogHelper.PresentInline;
+                Window window = new() { Width = 900, Height = 600 };
+                try
+                {
+                    DialogHelper.PresentInline = (text, _, _) => shown.Add(text);
+                    await File.WriteAllBytesAsync(Path.Combine(stock, "old.ssh"), OldFormat, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                    Assert.True(SerializationHelper.JsonSerialize(new SheetStockDetails { Code = "new", SheetFilePath = "new.nest" }, Path.Combine(stock, "new.ssh")));
+                    UcSheetStockHolding list = new();
+                    window.Content = list;
+                    window.Show();
+                    DataGrid grid = list.FindControl<DataGrid>("dgSheetStock")!;
+                    for (int attempt = 0; attempt < 200 && shown.Count == 0; attempt++)
+                    {
+                        await Task.Delay(25, TestContext.Current.CancellationToken).ConfigureAwait(true);
+                        Dispatcher.UIThread.RunJobs();
+                    }
+                    Assert.Equal("new", Assert.Single(grid.ItemsSource!.Cast<SheetStockDetails>()).Code);
+                    Assert.Contains("old", Assert.Single(shown), StringComparison.Ordinal);
+                }
+                finally
+                {
+                    DialogHelper.PresentInline = original;
+                    settings.SheetStockHoldingDirectoryPath = previous;
+                    window.Close();
+                    Directory.Delete(stock, recursive: true);
                 }
                 return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);

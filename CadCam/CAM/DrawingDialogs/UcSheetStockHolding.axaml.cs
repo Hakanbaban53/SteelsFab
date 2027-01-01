@@ -6,6 +6,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -88,9 +89,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private async Task LoadStockListAsync()
         {
             SetBusy(LocalizedText.Get("Common.PleaseWait"));
+            List<string> unreadable = [];
             try
             {
-                List<SheetStockDetails> list = await Task.Run(ReadStockList).ConfigureAwait(true);
+                List<SheetStockDetails> list = await Task.Run(() => ReadStockList(unreadable)).ConfigureAwait(true);
                 if (disposed)
                 {
                     return;
@@ -110,6 +112,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     ResetBusy();
                 }
+            }
+            if (unreadable.Count > 0 && !disposed)
+            {
+                _ = ShowMessage(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Drawing.NestingOpenFailed"), string.Join(", ", unreadable)),
+                    ResourceText("SheetStockHolding"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
         }
 
@@ -216,12 +223,26 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             previous?.Dispose();
         }
 
-        private static List<SheetStockDetails> ReadStockList()
+        private static List<SheetStockDetails> ReadStockList(List<string> unreadable)
         {
-            DirectoryInfo directory = new(ApplicationExtensions.SheetStockHoldingDirectory());
-            return [.. directory.GetFiles("*.ssh").OrderBy(file => file.LastWriteTime)
-                .Where(file => File.Exists(file.FullName))
-                .Select(file => ReadStockDetails(file.FullName)).OfType<SheetStockDetails>()];
+            List<SheetStockDetails> stocks = [];
+            foreach (FileInfo file in new DirectoryInfo(ApplicationExtensions.SheetStockHoldingDirectory()).GetFiles("*.ssh").OrderBy(file => file.LastWriteTime))
+            {
+                try
+                {
+                    if (ReadStockDetails(file.FullName) is { } stock)
+                    {
+                        stocks.Add(stock);
+                    }
+                }
+                catch (InvalidDataException error)
+                {
+                    // Version 0.1.4 stored stock in another format. One such sheet must not hide the others.
+                    ExceptionHelper.LogError(error);
+                    unreadable.Add(Path.GetFileNameWithoutExtension(file.Name));
+                }
+            }
+            return stocks;
         }
 
         private static SheetStockDetails? ReadStockDetails(string path)
