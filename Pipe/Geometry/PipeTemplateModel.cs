@@ -7,8 +7,7 @@ namespace SteelsFab.Pipe.Geometry
 {
     internal static class PipeTemplateModel
     {
-        internal static PipePreviewPart[] Build(int template, double[] values, IEnumerable<VesselRadialPipes> radial,
-            IEnumerable<ExpertPipes> expert)
+        internal static PipePreviewPart[] Build(int template, double[] values, IEnumerable<VesselRadialPipes> radial)
         {
             float radius = (float)(values[1] * .5);
             switch (template)
@@ -42,9 +41,6 @@ namespace SteelsFab.Pipe.Geometry
                     }
                 case 9:
                     return RadialVessel(values[1] * .5, values[2], radial);
-                case 10:
-                    return RadialAssembly(radius, values[2], expert.Select(branch => (branch.pipediameter, branch.pipelength,
-                        branch.offsetlengthK, branch.zaxisangleW, branch.radialangleVz)));
                 case 12:
                     return [new PipePreviewPart(Vector3.Zero, Vector3.UnitY * (float)values[3], (float)values[2] * .5f, radius, 0, 0)];
                 default:
@@ -101,23 +97,6 @@ namespace SteelsFab.Pipe.Geometry
             Vector3 center = new((float)before, 0, (float)offset);
             PipePreviewBranch branch = new(center, Direction(angle), (float)branchLength, (float)branchDiameter * .5f, 0, 1, 1);
             return Assemble(Vector3.Zero, Vector3.UnitX * (float)(before + after), radius, 0, [branch]);
-        }
-
-        private static PipePreviewPart[] RadialAssembly(float radius, double length,
-            IEnumerable<(double Diameter, double Length, double Station, double Angle, double Rotation)> branches)
-        {
-            List<PipePreviewBranch> legs = [];
-            foreach ((double Diameter, double Length, double Station, double Angle, double Rotation) in branches)
-            {
-                double rotation = Radians(Rotation);
-                Vector3 radial = new(0, (float)Math.Cos(rotation), (float)Math.Sin(rotation));
-                double angle = Radians(Angle);
-                Vector3 axis = (Vector3.UnitX * (float)Math.Cos(angle)) + (radial * (float)Math.Sin(angle));
-                Vector3 center = Vector3.UnitX * (float)Station;
-                legs.Add(new PipePreviewBranch(center, axis, (float)Length, (float)Diameter * .5f,
-                    0, 1 + (legs.Count % 3), legs.Count + 1));
-            }
-            return Assemble(Vector3.Zero, Vector3.UnitX * (float)length, radius, 0, legs);
         }
 
         private static PipePreviewPart[] RadialVessel(double radius, double length, IEnumerable<VesselRadialPipes> branches)

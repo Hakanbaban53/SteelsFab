@@ -20,10 +20,6 @@ namespace SteelsFab.Pipe.Geometry
 
         private const double ToRadians = 0.0174532925;
 
-        protected double Circumference;
-
-        protected double PipeLength;
-
         protected double ToRadian = 0.0174532925;
 
         public double HA;
@@ -123,7 +119,7 @@ namespace SteelsFab.Pipe.Geometry
             }
         }
 
-        public void CalculateTwoPieceElbow(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
+        public static void CalculateTwoPieceElbow(double Diameter, double Angle, double alength, double blength, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
         {
             double num = Diameter / 2.0;
             double stepDegrees;
@@ -132,8 +128,6 @@ namespace SteelsFab.Pipe.Geometry
             double currentOffset;
             double stepRadians;
             double arcStepLength = Math.PI * 2.0 * num / 360.0;
-            Circumference = Math.PI * 2.0 * num;
-            PipeLength = alength;
             Angle = 90.0 - (Angle / 2.0);
             double endOffset = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
             startY = 0.0;
@@ -274,7 +268,7 @@ namespace SteelsFab.Pipe.Geometry
             AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - Clength + (secondCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
         }
 
-        public void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
+        public static void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
         {
             double num = 0.0;
             double complementAngle = 90.0;
@@ -302,11 +296,6 @@ namespace SteelsFab.Pipe.Geometry
                 lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
                 pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) + (sectionDepth * (1.0 / Math.Cos(complementAngle * degreesToRadians)));
-                if (arcPosition is > 0.0 and < 1.0)
-                {
-                    PipeLength = pipeLength;
-                    Circumference = pipeLength;
-                }
                 if (arcPosition != -1.0 * arcStart)
                 {
                     AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
@@ -334,7 +323,6 @@ namespace SteelsFab.Pipe.Geometry
             AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             pipeLength = 0.0;
             double branchCircumference = Math.PI * 2.0 * branchRadius;
-            int roundedCircumference = (int)branchCircumference;
             double shiftedOffset;
             double minimumLength = 0.0;
             double initialLength = 0.0;
@@ -364,10 +352,6 @@ namespace SteelsFab.Pipe.Geometry
                 chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * num)) / 4.0)) / branchRadius);
                 sectionDepth = Math.Sqrt((mainRadius * mainRadius) - (shiftedOffset * shiftedOffset));
                 pipeLength = (chordOffset * Math.Tan(complementAngle * degreesToRadians)) + (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
-                if (arcPosition == roundedCircumference / 4 * 3)
-                {
-                    Circumference = pipeLength;
-                }
                 if (arcPosition != 0.0 + (Math.PI * num))
                 {
                     AddLine(otherDrwList, otherObjIdentifier, new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * num)));
@@ -380,7 +364,7 @@ namespace SteelsFab.Pipe.Geometry
             AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
         }
 
-        public void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
+        public static void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
         {
             double num = diameterA / 2.0;
             double branchRadius = diameterB / 2.0;
@@ -406,11 +390,6 @@ namespace SteelsFab.Pipe.Geometry
                 lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
                 pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) + (sectionDepth * (1.0 / Math.Cos(angle * degreesToRadians)));
-                if (arcPosition is > 0.0 and < 1.0)
-                {
-                    PipeLength = pipeLength;
-                    Circumference = pipeLength;
-                }
                 if (arcPosition != -1.0 * arcStart)
                 {
                     AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
@@ -438,7 +417,6 @@ namespace SteelsFab.Pipe.Geometry
             AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             pipeLength = 0.0;
             double branchCircumference = Math.PI * 2.0 * branchRadius;
-            int roundedCircumference = (int)branchCircumference;
             double shiftedOffset;
             double minimumLength = 0.0;
             double initialLength = 0.0;
@@ -468,10 +446,6 @@ namespace SteelsFab.Pipe.Geometry
                 chordOffset = branchRadius * Math.Sin((arcPosition + ((branchCircumference + (Math.PI * offset)) / 4.0)) / branchRadius);
                 sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
                 pipeLength = (chordOffset * Math.Tan(angle * degreesToRadians)) + (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
-                if (arcPosition == roundedCircumference / 4 * 3)
-                {
-                    Circumference = pipeLength;
-                }
                 if (arcPosition != 0.0 + (Math.PI * offset))
                 {
                     AddLine(otherDrwList, otherObjIdentifier, new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * offset)));
@@ -519,247 +493,6 @@ namespace SteelsFab.Pipe.Geometry
                 AddLine(lines[i + 1], indices[i + 1], new Line(lowest - profile[^1].Depth, circumference, far, circumference, 1));
                 AddLine(lines[i + 1], indices[i + 1], new Line(far, circumference, far, 0.0, i + 2));
                 AddLine(lines[i + 1], indices[i + 1], new Line(far, 0.0, lowest - profile[0].Depth, 0.0, 1));
-            }
-        }
-
-        public void CalculateExpertPipeConnection(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
-        {
-            double num = diameterA / 2.0;
-            double branchRadius;
-            double firstComplement;
-            double secondComplement;
-            double endY;
-            double circumference;
-            double secondLength;
-            double lengthDifference;
-            double startX = 0.0;
-            double startY = 0.0;
-            double wrappedPosition = 0.0;
-            int hasWrapped = 0;
-            int crossingState = 0;
-            double degreesToRadians = 0.0174532925;
-            double radialOffset;
-            double halfCircumference = Math.PI * num;
-            double outerChord;
-            double innerChord;
-            double sectionDepth;
-            double arcLimit;
-            for (int i = 0; i <= 0; i++)
-            {
-                ExpertPipes expertPipes = (ExpertPipes)PipesArray[i]!;
-                ExpertPipes otherExpertPipes = (ExpertPipes)PipesArray[i + 1]!;
-                if (i == 0)
-                {
-                    drwList[0] = [];
-                    objIdentifier[0] = [];
-                }
-                drwList[i + 1] = [];
-                objIdentifier[i + 1] = [];
-                branchRadius = expertPipes.pipediameter / 2.0;
-                double secondBranchRadius = otherExpertPipes.pipediameter / 2.0;
-                firstComplement = 90.0 - expertPipes.zaxisangleW;
-                secondComplement = 90.0 - otherExpertPipes.zaxisangleW;
-                radialOffset = Math.PI * 2.0 * num / 360.0 * expertPipes.radialangleVz;
-                arcLimit = num * Math.Atan(branchRadius / num / Math.Sqrt(1.0 - (branchRadius / num * (branchRadius / num))));
-                for (endY = -1.0 * arcLimit; endY <= arcLimit; endY++)
-                {
-                    outerChord = num * Math.Sin(endY / num);
-                    sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 1;
-                        hasWrapped = 1;
-                    }
-                    else if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 1;
-                        hasWrapped = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 0;
-                    }
-                    if (endY != -1.0 * arcLimit && crossingState == 0)
-                    {
-                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                    }
-                    startX = circumference - expertPipes.offsetlengthK;
-                    startY = wrappedPosition;
-                }
-                hasWrapped = 0;
-                for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY--)
-                {
-                    outerChord = num * Math.Sin(endY / num);
-                    sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 1;
-                        hasWrapped = 1;
-                    }
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 1;
-                        hasWrapped = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 0;
-                    }
-                    if (crossingState == 0)
-                    {
-                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                    }
-                    startX = circumference - expertPipes.offsetlengthK;
-                    startY = wrappedPosition;
-                }
-                endY = -1.0 * arcLimit;
-                outerChord = num * Math.Sin(endY / num);
-                sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
-                AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                arcLimit = num * Math.Atan(secondBranchRadius / num / Math.Sqrt(1.0 - (secondBranchRadius / num * (secondBranchRadius / num))));
-                for (endY = -1.0 * arcLimit; endY <= arcLimit; endY++)
-                {
-                    outerChord = num * Math.Sin(endY / num);
-                    sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 1;
-                        hasWrapped = 1;
-                    }
-                    else if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 1;
-                        hasWrapped = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 0;
-                    }
-                    if (endY != -1.0 * arcLimit && crossingState == 0)
-                    {
-                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                    }
-                    startX = circumference - expertPipes.offsetlengthK;
-                    startY = wrappedPosition;
-                }
-                hasWrapped = 0;
-                for (endY = 1.0 * arcLimit; endY >= -1.0 * arcLimit; endY--)
-                {
-                    outerChord = num * Math.Sin(endY / num);
-                    sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
-                    circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 1;
-                        hasWrapped = 1;
-                    }
-                    if (endY + halfCircumference + radialOffset > Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num);
-                        crossingState = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 1)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 1;
-                        hasWrapped = 0;
-                    }
-                    else if (endY + halfCircumference + radialOffset < Math.PI * 2.0 * num && hasWrapped == 0)
-                    {
-                        wrappedPosition = endY + halfCircumference + radialOffset;
-                        crossingState = 0;
-                    }
-                    if (crossingState == 0)
-                    {
-                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                    }
-                    startX = circumference - expertPipes.offsetlengthK;
-                    startY = wrappedPosition;
-                }
-                endY = -1.0 * arcLimit;
-                outerChord = num * Math.Sin(endY / num);
-                sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
-                circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-                wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
-                AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                AddLine(drwList[0], objIdentifier[0], new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-                AddLine(drwList[0], objIdentifier[0], new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
-                AddLine(drwList[0], objIdentifier[0], new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
-                AddLine(drwList[0], objIdentifier[0], new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
-                double roundedCircumference = (int)(Math.PI * 2.0 * branchRadius);
-                int wholeCircumference = (int)roundedCircumference;
-                double shiftedOffset;
-                double minimumLength = 0.0;
-                for (endY = 0.0; endY <= roundedCircumference; endY++)
-                {
-                    shiftedOffset = branchRadius * Math.Cos(endY / branchRadius);
-                    innerChord = branchRadius * Math.Sin(endY / branchRadius);
-                    sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
-                    circumference = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                    if (endY == 0.0)
-                    {
-                        minimumLength = circumference;
-                    }
-                    else if (circumference < minimumLength)
-                    {
-                        minimumLength = circumference;
-                    }
-                }
-                startY = 0.0;
-                startX = 0.0;
-                for (endY = 0.0; endY <= roundedCircumference; endY++)
-                {
-                    shiftedOffset = branchRadius * Math.Cos(endY / branchRadius);
-                    innerChord = branchRadius * Math.Sin(endY / branchRadius);
-                    sectionDepth = Math.Sqrt((num * num) - (shiftedOffset * shiftedOffset));
-                    circumference = (innerChord * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                    secondLength = (innerChord * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-                    lengthDifference = secondLength - circumference;
-                    if (lengthDifference <= 0.0)
-                    {
-                        circumference -= lengthDifference;
-                    }
-                    if (endY == wholeCircumference / 4 * 3)
-                    {
-                        Circumference = circumference;
-                    }
-                    if (endY != 0.0)
-                    {
-                        AddLine(drwList[i + 1], objIdentifier[i + 1], new Line(startX, startY, circumference, endY));
-                    }
-                    startY = endY;
-                    startX = circumference;
-                }
             }
         }
 

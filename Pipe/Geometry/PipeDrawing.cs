@@ -8,7 +8,7 @@ namespace SteelsFab.Pipe.Geometry
 {
     internal static class PipeDrawing
     {
-        internal static PipeDrawingResult Calculate(int template, double[] values, ArrayList radialBranches, ArrayList expertBranches)
+        internal static PipeDrawingResult Calculate(int template, double[] values, ArrayList radialBranches)
         {
             if (values[1] < (template == 12 ? 0 : 0.001))
             {
@@ -115,7 +115,6 @@ namespace SteelsFab.Pipe.Geometry
                 2 or 12 => 1,
                 3 or 4 => 3,
                 9 => radialBranches.Count + 1,
-                10 => expertBranches.Count + 1,
                 _ => 0
             };
             ArrayList[] geometry = [.. Enumerable.Range(0, count).Select(_ => new ArrayList())];
@@ -134,7 +133,7 @@ namespace SteelsFab.Pipe.Geometry
                             return new PipeDrawingResult(values[3] < minimum ? 3 : 4,
                                 $"{PipeText("MinimumPipeLength")} {Format(minimum)} mm.");
                         }
-                        calculator.CalculateTwoPieceElbow(values[1], values[2], values[3], values[4], geometry[0], indices[0], geometry[1], indices[1]);
+                        PipeCalculations.CalculateTwoPieceElbow(values[1], values[2], values[3], values[4], geometry[0], indices[0], geometry[1], indices[1]);
                         break;
                     }
                 case 2:
@@ -149,11 +148,11 @@ namespace SteelsFab.Pipe.Geometry
                         geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2]);
                     break;
                 case 5:
-                    calculator.CalculateAngledOffsetConnection(values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[16],
+                    PipeCalculations.CalculateAngledOffsetConnection(values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[16],
                         geometry[0], indices[0], geometry[1], indices[1]);
                     break;
                 case 6:
-                    calculator.CalculateRightAngleConnection(values[1], values[2], values[3], values[4], values[5], values[16],
+                    PipeCalculations.CalculateRightAngleConnection(values[1], values[2], values[3], values[4], values[5], values[16],
                         geometry[0], indices[0], geometry[1], indices[1]);
                     break;
                 case 7:
@@ -172,9 +171,6 @@ namespace SteelsFab.Pipe.Geometry
                     }
                 case 9:
                     PipeCalculations.CalculateVesselWithRadialBranches(values[1], values[2], values[16], radialBranches, geometry, indices);
-                    break;
-                case 10:
-                    calculator.CalculateExpertPipeConnection(values[1], values[2], expertBranches, geometry, indices);
                     break;
                 case 12:
                     if (values[2] <= values[1] || values[3] <= 0)
@@ -199,7 +195,7 @@ namespace SteelsFab.Pipe.Geometry
             {
                 return new PipeDrawingResult(4, PipeText("TheCutExtendsPastTheMain"));
             }
-            PipePreviewPart[] assembly = PipeTemplateModel.Build(template, values, radialBranches.Cast<VesselRadialPipes>(), expertBranches.Cast<ExpertPipes>());
+            PipePreviewPart[] assembly = PipeTemplateModel.Build(template, values, radialBranches.Cast<VesselRadialPipes>());
             if (!PipeTemplateModel.TryGetBounds(assembly, out _, out _))
             {
                 return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceAValid3DAssembly"));
@@ -228,8 +224,8 @@ namespace SteelsFab.Pipe.Geometry
                 (5 or 6, 1) => PipeText("BBranchPipe"),
                 (7, 0) => PipeText("FlatSurface"),
                 (7, 1) => PipeText("AngledPipe"),
-                (9 or 10, 0) => PipeText("AMainVessel"),
-                (9 or 10, _) => $"{PipeText("Branch")} {index}",
+                (9, 0) => PipeText("AMainVessel"),
+                (9, _) => $"{PipeText("Branch")} {index}",
                 (12, _) => PipeText("Cone"),
                 _ => $"{PipeText("Part")} {index + 1}"
             };
@@ -264,8 +260,8 @@ namespace SteelsFab.Pipe.Geometry
                 (7, 1) => (PipeText("PipeDiameterMm"), 1),
                 (7, 2) => (PipeText("PipeLengthMm"), 1),
                 (7, 3) => (PipeText("SurfaceAngle"), 0),
-                (9 or 10, 1) => (PipeText("AVesselDiameterMm"), 0),
-                (9 or 10, 2) => (PipeText("AVesselLengthMm"), 0),
+                (9, 1) => (PipeText("AVesselDiameterMm"), 0),
+                (9, 2) => (PipeText("AVesselLengthMm"), 0),
                 (12, 1) => (PipeText("D1TopDiameterMm"), 0),
                 (12, 2) => (PipeText("D2BaseDiameterMm"), 0),
                 (12, 3) => (PipeText("HHeightMm"), 0),

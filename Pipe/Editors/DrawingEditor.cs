@@ -293,7 +293,7 @@ namespace SteelsFab.Pipe.Editors
                 radialPipeList = new ArrayList(branches);
             }
 
-            PipeDrawingResult result = PipeDrawing.Calculate(secim, values, radialPipeList, []);
+            PipeDrawingResult result = PipeDrawing.Calculate(secim, values, radialPipeList);
             if (!result.Succeeded)
             {
                 ShowInputError(parameterFields.GetValueOrDefault(result.ErrorField), result.Error);

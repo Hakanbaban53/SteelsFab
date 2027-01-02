@@ -11,8 +11,7 @@ namespace SteelsFab.Pipe.Geometry
         internal static PipePreviewPart[] Drawing(int template)
         {
             return PipeTemplateModel.Build(template, PipeDrawingDefaults.Dimensions(template),
-                template == 9 ? PipeDrawingDefaults.VesselBranches() : [],
-                []);
+                template == 9 ? PipeDrawingDefaults.VesselBranches() : []);
         }
 
         internal const int Width = 480;

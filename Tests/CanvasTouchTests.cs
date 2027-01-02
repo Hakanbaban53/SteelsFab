@@ -141,7 +141,7 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
-                PipeDrawingResult pipe = PipeDrawing.Calculate(2, PipeDrawingDefaults.Dimensions(2), [], []);
+                PipeDrawingResult pipe = PipeDrawing.Calculate(2, PipeDrawingDefaults.Dimensions(2), []);
                 using PipePreviewControl model = new();
                 model.SetModel(pipe.Model!);
                 Control view = flat ? new PipeDevelopmentView { Drawing = pipe.Drawings![0] } : model;

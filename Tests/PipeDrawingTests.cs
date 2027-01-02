@@ -265,7 +265,7 @@ namespace SteelsFab.Tests
             Array.Resize(ref dimensions, 17);
             dimensions[16] = 360;
             ArrayList branches = [with(template == 9 ? PipeDrawingDefaults.VesselBranches() : [])];
-            return PipeDrawing.Calculate(template, dimensions, branches, []);
+            return PipeDrawing.Calculate(template, dimensions, branches);
         }
     }
 }

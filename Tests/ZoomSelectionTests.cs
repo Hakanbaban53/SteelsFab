@@ -91,7 +91,7 @@ namespace SteelsFab.Tests
             {
                 Configuration settings = Configuration.GetConfiguration();
                 bool original = settings.IsReverseZoom;
-                PipeDrawingResult pipe = PipeDrawing.Calculate(2, PipeDrawingDefaults.Dimensions(2), [], []);
+                PipeDrawingResult pipe = PipeDrawing.Calculate(2, PipeDrawingDefaults.Dimensions(2), []);
                 using PipePreviewControl model = new();
                 model.SetModel(pipe.Model!);
                 Control view = flat ? new PipeDevelopmentView { Drawing = pipe.Drawings![0] } : model;
