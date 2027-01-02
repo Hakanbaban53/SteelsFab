@@ -30,14 +30,10 @@ namespace SteelsFab.Pipe.Geometry
 
         public static void CalculateCylinder(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
         {
-            int ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * (Diameter / 2.0)));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, 0.0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - alength, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * (Diameter / 2.0)));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 1));
+            AddLine(drwList, objIdentifier, new Line(0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, 0.0));
+            AddLine(drwList, objIdentifier, new Line(0.0 - alength, 0.0, 0.0, 0.0, 1));
         }
 
         public void CalculatePipeOnFlatSurface(double Diameter, double clength, double Angle, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
@@ -57,7 +53,6 @@ namespace SteelsFab.Pipe.Geometry
             double stepRadians;
             double endOffset = Angle == 0.0 ? 0.0 : Diameter * Math.Tan(angleRadians);
             double previousOffset = 0.0;
-            int ix;
             for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
                 stepRadians = stepDegrees * 0.0174532925;
@@ -69,17 +64,14 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(previousX - num, startY + previousOffset, arcX - num, currentOffset + previousOffset, 0));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(previousX - num, startY + previousOffset, arcX - num, currentOffset + previousOffset, 0));
                 }
                 previousX = arcX;
                 startY = currentOffset;
             }
             startY = 0.0;
-            ix = otherDrwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0, 0.0, 0.0 - clength + endOffset, 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, 0.0, 0.0 - clength + endOffset, 0.0, 1));
             double curveScale = num * Math.Abs(Math.Tan(angleRadians));
             // Chord error for R*cos(theta)*tan(angle) is bounded by R*|tan(angle)|*h^2/8.
             // Keep the development within the 0.05 mm geometric budget used by this path.
@@ -91,14 +83,12 @@ namespace SteelsFab.Pipe.Geometry
             {
                 stepRadians = 2.0 * Math.PI * sample / sampleCount;
                 currentOffset = -num * Math.Cos(stepRadians) * Math.Tan(angleRadians);
-                ix = otherDrwList.Add(new Line(0.0 - previousX - (clength - (endOffset / 2.0)), startY,
+                AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - previousX - (clength - (endOffset / 2.0)), startY,
                     0.0 - currentOffset - (clength - (endOffset / 2.0)), stepRadians * num, 0));
-                _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
                 previousX = currentOffset;
                 startY = stepRadians * num;
             }
-            ix = otherDrwList.Add(new Line(0.0 - clength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
         }
 
         public void CalculateCone(double BuyukR, double R1, double H, ArrayList drwList, ArrayList objIdentifier)
@@ -129,8 +119,7 @@ namespace SteelsFab.Pipe.Geometry
             {
                 (double X, double Y) = outline[i];
                 (double X, double Y) to = outline[(i + 1) % outline.Length];
-                int index = drwList.Add(new Line(X, Y, to.X, to.Y));
-                _ = objIdentifier.Add(new DrawingObject(2, index));
+                AddLine(drwList, objIdentifier, new Line(X, Y, to.X, to.Y));
             }
         }
 
@@ -149,32 +138,24 @@ namespace SteelsFab.Pipe.Geometry
             double endOffset = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
             startY = 0.0;
             previousX = 0.0;
-            int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - alength + endOffset, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0, 0.0, 0.0 - blength + endOffset, 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0 - alength + endOffset, 0.0, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, 0.0, 0.0 - blength + endOffset, 0.0, 1));
             for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
                 stepRadians = stepDegrees * 0.0174532925;
                 currentOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(Angle * 0.0174532925);
                 if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - previousX - (alength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (alength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = otherDrwList.Add(new Line(0.0 - previousX - (blength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (blength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(0.0 - previousX - (alength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (alength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - previousX - (blength - (endOffset / 2.0)), startY, 0.0 - currentOffset - (blength - (endOffset / 2.0)), stepDegrees * arcStepLength, 0));
                 }
                 previousX = currentOffset;
                 startY = stepDegrees * arcStepLength;
             }
-            ix = drwList.Add(new Line(0.0 - alength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - blength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0 - alength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - blength + endOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
         }
 
         public static void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier, ArrayList secondDrwList, ArrayList secondObjIdentifier)
@@ -193,28 +174,22 @@ namespace SteelsFab.Pipe.Geometry
             double cutOffset = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
             startY = 0.0;
             previousX = 0.0;
-            int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - endSegmentLength + cutOffset, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0, 0.0, 0.0 - middleSegmentLength + cutOffset, 0.0, 0));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0 - endSegmentLength + cutOffset, 0.0, 0));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0, 0.0, 0.0 - middleSegmentLength + cutOffset, 0.0, 0));
             for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
                 stepRadians = stepDegrees * 0.0174532925;
                 currentOffset = num * Math.Cos(stepRadians) * Math.Tan(Angle * 0.0174532925);
                 if (stepDegrees != 0.0)
                 {
-                    ix = otherDrwList.Add(new Line(0.0 - previousX - (cutOffset / 2.0), startY, 0.0 - currentOffset - (cutOffset / 2.0), stepDegrees * arcStepLength, 0));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - previousX - (cutOffset / 2.0), startY, 0.0 - currentOffset - (cutOffset / 2.0), stepDegrees * arcStepLength, 0));
                 }
                 previousX = currentOffset;
                 startY = stepDegrees * arcStepLength;
             }
-            ix = otherDrwList.Add(new Line(0.0 - cutOffset, Math.PI * 2.0 * num, ((0.0 - rlength) * 2.0) + cutOffset, Math.PI * 2.0 * num, 0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - cutOffset, Math.PI * 2.0 * num, ((0.0 - rlength) * 2.0) + cutOffset, Math.PI * 2.0 * num, 0));
             startY = 0.0;
             previousX = 0.0;
             for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
@@ -223,22 +198,16 @@ namespace SteelsFab.Pipe.Geometry
                 currentOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(Angle * 0.0174532925);
                 if (stepDegrees != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - previousX - (endSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (endSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = otherDrwList.Add(new Line(0.0 - previousX - ((rlength * 2.0) - (cutOffset / 2.0)), startY, 0.0 - currentOffset - ((rlength * 2.0) - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = secondDrwList.Add(new Line(0.0 - previousX - (middleSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (middleSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
-                    _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(0.0 - previousX - (endSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (endSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - previousX - ((rlength * 2.0) - (cutOffset / 2.0)), startY, 0.0 - currentOffset - ((rlength * 2.0) - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
+                    AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - previousX - (middleSegmentLength - (cutOffset / 2.0)), startY, 0.0 - currentOffset - (middleSegmentLength - (cutOffset / 2.0)), stepDegrees * arcStepLength, 0));
                 }
                 previousX = currentOffset;
                 startY = stepDegrees * arcStepLength;
             }
-            ix = drwList.Add(new Line(0.0 - endSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(((0.0 - rlength) * 2.0) + cutOffset, 0.0, 0.0 - cutOffset, 0.0, 0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0 - middleSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0 - endSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(((0.0 - rlength) * 2.0) + cutOffset, 0.0, 0.0 - cutOffset, 0.0, 0));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - middleSegmentLength + cutOffset, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
         }
 
         public static void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier, ArrayList secondDrwList, ArrayList secondObjIdentifier)
@@ -265,18 +234,12 @@ namespace SteelsFab.Pipe.Geometry
             double thirdCutDepth = Diameter / Math.Tan((90.0 - thirdCutAngle) * 0.0174532925);
             startY = 0.0;
             previousX = 0.0;
-            int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0 - Blength + (firstCutDepth / 2.0), 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0, 0.0, 0.0 - Dlength + (thirdCutDepth / 2.0), 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0, 0.0, 0.0 - Clength + (secondCutDepth / 2.0), 0.0, 1));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0 - Blength + (firstCutDepth / 2.0), 0.0, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0, 0.0, 0.0 - Dlength + (thirdCutDepth / 2.0), 0.0, 1));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0, 0.0, 0.0 - Clength + (secondCutDepth / 2.0), 0.0, 1));
             for (stepDegrees = 0.0; stepDegrees <= 360.0; stepDegrees++)
             {
                 stepRadians = stepDegrees * 0.0174532925;
@@ -287,12 +250,9 @@ namespace SteelsFab.Pipe.Geometry
                     thirdOffset = -1.0 * (num * Math.Cos(stepRadians)) * Math.Tan(thirdCutAngle * 0.0174532925);
                     if (stepDegrees != 0.0)
                     {
-                        ix = drwList.Add(new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
-                        _ = objIdentifier.Add(new DrawingObject(2, ix));
-                        ix = otherDrwList.Add(new Line(0.0 - thirdPreviousX - Dlength, startY, 0.0 - thirdOffset - Dlength, stepDegrees * arcStepLength, 0));
-                        _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-                        ix = secondDrwList.Add(new Line(0.0 - secondPreviousX - Clength, startY, 0.0 - secondOffset - Clength, stepDegrees * arcStepLength, 0));
-                        _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+                        AddLine(drwList, objIdentifier, new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
+                        AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - thirdPreviousX - Dlength, startY, 0.0 - thirdOffset - Dlength, stepDegrees * arcStepLength, 0));
+                        AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - secondPreviousX - Clength, startY, 0.0 - secondOffset - Clength, stepDegrees * arcStepLength, 0));
                     }
                 }
                 else
@@ -300,24 +260,18 @@ namespace SteelsFab.Pipe.Geometry
                     firstOffset = num * Math.Cos(stepRadians) * Math.Tan(secondCutAngle * 0.0174532925);
                     secondOffset = num * Math.Cos(stepRadians) * Math.Tan(firstCutAngle * 0.0174532925);
                     thirdOffset = num * Math.Cos(stepRadians) * Math.Tan(thirdCutAngle * 0.0174532925);
-                    ix = drwList.Add(new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = otherDrwList.Add(new Line(0.0 - secondPreviousX - Dlength, startY, 0.0 - secondOffset - Dlength, stepDegrees * arcStepLength, 0));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = secondDrwList.Add(new Line(0.0 - thirdPreviousX - Clength, startY, 0.0 - thirdOffset - Clength, stepDegrees * arcStepLength, 0));
-                    _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(0.0 - previousX - Blength, startY, 0.0 - firstOffset - Blength, stepDegrees * arcStepLength, 0));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - secondPreviousX - Dlength, startY, 0.0 - secondOffset - Dlength, stepDegrees * arcStepLength, 0));
+                    AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - thirdPreviousX - Clength, startY, 0.0 - thirdOffset - Clength, stepDegrees * arcStepLength, 0));
                 }
                 previousX = firstOffset;
                 startY = stepDegrees * arcStepLength;
                 secondPreviousX = secondOffset;
                 thirdPreviousX = thirdOffset;
             }
-            ix = drwList.Add(new Line(0.0 - Blength + (firstCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - Dlength + (thirdCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0 - Clength + (secondCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(0.0 - Blength + (firstCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - Dlength + (thirdCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - Clength + (secondCutDepth / 2.0), Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
         }
 
         public void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
@@ -343,7 +297,6 @@ namespace SteelsFab.Pipe.Geometry
             double halfCircumference = Math.PI * mainRadius;
             double arcStep;
             arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((arcStart + arcEnd) / (hassasiyet / 2.0));
-            int ix;
             for (arcPosition = -1.0 * arcStart; arcPosition <= arcEnd; arcPosition += arcStep)
             {
                 lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
@@ -356,8 +309,7 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (arcPosition != -1.0 * arcStart)
                 {
-                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 }
                 startX = pipeLength - dlength;
                 startY = arcPosition + halfCircumference;
@@ -367,8 +319,7 @@ namespace SteelsFab.Pipe.Geometry
                 lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
                 pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) - (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
-                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
+                AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 startX = pipeLength - dlength;
                 startY = arcPosition + halfCircumference;
             }
@@ -376,16 +327,11 @@ namespace SteelsFab.Pipe.Geometry
             lateralOffset = (mainRadius * Math.Sin(arcPosition / mainRadius)) - num;
             sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
             pipeLength = (mainRadius * Math.Cos(arcPosition / mainRadius) * Math.Tan(complementAngle * degreesToRadians)) - (1.0 / Math.Cos(complementAngle * degreesToRadians) * sectionDepth);
-            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * mainRadius, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * mainRadius, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, Math.PI * 2.0 * mainRadius, 0.0 - hlength - dlength, 0.0, 0));
+            AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             pipeLength = 0.0;
             double branchCircumference = Math.PI * 2.0 * branchRadius;
             int roundedCircumference = (int)branchCircumference;
@@ -424,18 +370,14 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (arcPosition != 0.0 + (Math.PI * num))
                 {
-                    ix = otherDrwList.Add(new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * num)));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * num)));
                 }
                 startY = arcPosition - (Math.PI * num);
                 startX = 0.0 - pipeLength + minimumLength;
             }
-            ix = otherDrwList.Add(new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
         }
 
         public void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList otherDrwList, ArrayList otherObjIdentifier)
@@ -459,7 +401,6 @@ namespace SteelsFab.Pipe.Geometry
             double halfCircumference = Math.PI * num;
             double arcStep;
             arcStep = (!(branchRadius < 100.0)) ? 1.0 : ((arcStart + arcEnd) / hassasiyet);
-            int ix;
             for (arcPosition = -1.0 * arcStart; arcPosition <= arcEnd; arcPosition += arcStep)
             {
                 lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
@@ -472,8 +413,7 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (arcPosition != -1.0 * arcStart)
                 {
-                    ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 }
                 startX = pipeLength - dlength;
                 startY = arcPosition + halfCircumference;
@@ -483,8 +423,7 @@ namespace SteelsFab.Pipe.Geometry
                 lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
                 pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) - (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
-                ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
+                AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
                 startX = pipeLength - dlength;
                 startY = arcPosition + halfCircumference;
             }
@@ -492,16 +431,11 @@ namespace SteelsFab.Pipe.Geometry
             lateralOffset = (num * Math.Sin(arcPosition / num)) - offset;
             sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (lateralOffset * lateralOffset)));
             pipeLength = (num * Math.Cos(arcPosition / num) * Math.Tan(angle * degreesToRadians)) - (1.0 / Math.Cos(angle * degreesToRadians) * sectionDepth);
-            ix = drwList.Add(new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength - dlength, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num, 0.0 - hlength - dlength, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(startX, startY, pipeLength - dlength, arcPosition + halfCircumference));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength - dlength, Math.PI * 2.0 * num, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num, 0.0 - hlength - dlength, 0.0, 0));
+            AddLine(drwList, objIdentifier, new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
             pipeLength = 0.0;
             double branchCircumference = Math.PI * 2.0 * branchRadius;
             int roundedCircumference = (int)branchCircumference;
@@ -540,18 +474,14 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (arcPosition != 0.0 + (Math.PI * offset))
                 {
-                    ix = otherDrwList.Add(new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * offset)));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(startX, startY, 0.0 - pipeLength + minimumLength, arcPosition - (Math.PI * offset)));
                 }
                 startY = arcPosition - (Math.PI * offset);
                 startX = 0.0 - pipeLength + minimumLength;
             }
-            ix = otherDrwList.Add(new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - finalLength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + minimumLength, Math.PI * 2.0 * branchRadius, 0.0 - clength + minimumLength, 0.0, 0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - clength + minimumLength, 0.0, 0.0 - initialLength + minimumLength, 0.0, 1));
         }
 
         public static void CalculateVesselWithRadialBranches(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
@@ -607,7 +537,6 @@ namespace SteelsFab.Pipe.Geometry
             double sectionDepth;
             double arcLimit = num * Math.Atan(branchRadius / num / Math.Sqrt(1.0 - (branchRadius / num * (branchRadius / num))));
             arcStep = (!(innerRadius < 100.0)) ? 1.0 : (arcLimit / 360.0);
-            int ix;
             for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
                 outerChord = num * Math.Sin(endY / num);
@@ -615,8 +544,7 @@ namespace SteelsFab.Pipe.Geometry
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) + (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
                 if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit));
                 }
                 startX = circumference - k1;
                 startY = endY + arcLimit;
@@ -626,8 +554,7 @@ namespace SteelsFab.Pipe.Geometry
                 outerChord = num * Math.Sin(endY / num);
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
+                AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit));
                 startX = circumference - k1;
                 startY = endY + arcLimit;
             }
@@ -635,8 +562,7 @@ namespace SteelsFab.Pipe.Geometry
             outerChord = num * Math.Sin(endY / num);
             sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
             circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit));
             for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
                 outerChord = num * Math.Sin(endY / num);
@@ -644,8 +570,7 @@ namespace SteelsFab.Pipe.Geometry
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) + (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
                 if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
                 }
                 startX = circumference - k1;
                 startY = endY + arcLimit;
@@ -655,8 +580,7 @@ namespace SteelsFab.Pipe.Geometry
                 outerChord = num * Math.Sin(endY / num);
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
+                AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
                 startX = circumference - k1;
                 startY = endY + arcLimit;
             }
@@ -664,8 +588,7 @@ namespace SteelsFab.Pipe.Geometry
             outerChord = num * Math.Sin(endY / num);
             sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
             circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 2));
             for (endY = -1.0 * arcLimit; endY <= arcLimit; endY += arcStep)
             {
                 outerChord = num * Math.Sin(endY / num);
@@ -673,8 +596,7 @@ namespace SteelsFab.Pipe.Geometry
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) + (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
                 if (endY != -1.0 * arcLimit)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
                 }
                 startX = circumference - k1;
                 startY = endY + arcLimit;
@@ -684,8 +606,7 @@ namespace SteelsFab.Pipe.Geometry
                 outerChord = num * Math.Sin(endY / num);
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) - (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
+                AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
                 startX = circumference - k1;
                 startY = endY + arcLimit;
             }
@@ -693,16 +614,11 @@ namespace SteelsFab.Pipe.Geometry
             outerChord = num * Math.Sin(endY / num);
             sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
             circumference = (num * Math.Cos(endY / num) * Math.Tan(thirdComplement * degreesToRadians)) - (1.0 / Math.Cos(thirdComplement * degreesToRadians) * sectionDepth);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - k2, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - k2, Math.PI * 2.0 * num, 0.0 - k1 - k2, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - k2, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
+            AddLine(drwList, objIdentifier, new Line(startX, startY, circumference - k1, endY + arcLimit, 3));
+            AddLine(drwList, objIdentifier, new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - k2, Math.PI * 2.0 * num, 1));
+            AddLine(drwList, objIdentifier, new Line(0.0 - k1 - k2, Math.PI * 2.0 * num, 0.0 - k1 - k2, 0.0, 0));
+            AddLine(drwList, objIdentifier, new Line(0.0 - k1 - k2, 0.0, 0.0, 0.0, 1));
             startY = 0.0;
             secondStartX = 0.0;
             thirdStartX = 0.0;
@@ -742,25 +658,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     thirdLength -= lengthDifference;
                 }
-                if (endY == 0.0)
-                {
-                    firstInitial = firstMinimum = firstLength;
-                    secondInitial = secondMinimum = secondLength;
-                    thirdInitial = thirdMinimum = thirdLength;
-                    continue;
-                }
-                if (firstLength < firstMinimum)
-                {
-                    firstMinimum = firstLength;
-                }
-                if (secondLength < secondMinimum)
-                {
-                    secondMinimum = secondLength;
-                }
-                if (thirdLength < thirdMinimum)
-                {
-                    thirdMinimum = thirdLength;
-                }
+                RecordLengths();
             }
             for (endY = innerCircumference / 2.0; endY <= innerCircumference; endY += arcStep)
             {
@@ -782,25 +680,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     secondLength -= lengthDifference;
                 }
-                if (endY == 0.0)
-                {
-                    firstInitial = firstMinimum = firstLength;
-                    secondInitial = secondMinimum = secondLength;
-                    thirdInitial = thirdMinimum = thirdLength;
-                    continue;
-                }
-                if (firstLength < firstMinimum)
-                {
-                    firstMinimum = firstLength;
-                }
-                if (secondLength < secondMinimum)
-                {
-                    secondMinimum = secondLength;
-                }
-                if (thirdLength < thirdMinimum)
-                {
-                    thirdMinimum = thirdLength;
-                }
+                RecordLengths();
             }
             firstFinal = firstLength;
             secondFinal = secondLength;
@@ -828,23 +708,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     thirdLength -= lengthDifference;
                 }
-                if (endY == roundedCircumference / 4 * 3)
-                {
-                    Circumference = circumference;
-                }
-                if (endY != 0.0)
-                {
-                    ix = otherDrwList.Add(new Line(startY, startX, 0.0 - firstLength + firstMinimum, endY, 2));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = secondDrwList.Add(new Line(secondStartX, startX, 0.0 - secondLength + secondMinimum, endY, 3));
-                    _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = thirdDrwList.Add(new Line(thirdStartX, startX, 0.0 - thirdLength + thirdMinimum, endY, 4));
-                    _ = thirdObjIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = endY;
-                startY = 0.0 - firstLength + firstMinimum;
-                secondStartX = 0.0 - secondLength + secondMinimum;
-                thirdStartX = 0.0 - thirdLength + thirdMinimum;
+                AddEdges();
             }
             for (endY = innerCircumference / 2.0; endY <= innerCircumference; endY += arcStep)
             {
@@ -866,42 +730,58 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     secondLength -= lengthDifference;
                 }
+                AddEdges();
+            }
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - firstFinal + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 1));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, 0.0, 0));
+            AddLine(otherDrwList, otherObjIdentifier, new Line(0.0 - l1 + firstMinimum, 0.0, 0.0 - firstInitial + firstMinimum, 0.0, 1));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - secondFinal + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 1));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, 0.0, 0));
+            AddLine(secondDrwList, secondObjIdentifier, new Line(0.0 - l2 + secondMinimum, 0.0, 0.0 - secondInitial + secondMinimum, 0.0, 1));
+            AddLine(thirdDrwList, thirdObjIdentifier, new Line(0.0 - thirdFinal + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 1));
+            AddLine(thirdDrwList, thirdObjIdentifier, new Line(0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, 0.0, 0));
+            AddLine(thirdDrwList, thirdObjIdentifier, new Line(0.0 - l3 + thirdMinimum, 0.0, 0.0 - thirdInitial + thirdMinimum, 0.0, 1));
+
+            void RecordLengths()
+            {
+                if (endY == 0.0)
+                {
+                    firstInitial = firstMinimum = firstLength;
+                    secondInitial = secondMinimum = secondLength;
+                    thirdInitial = thirdMinimum = thirdLength;
+                    return;
+                }
+                if (firstLength < firstMinimum)
+                {
+                    firstMinimum = firstLength;
+                }
+                if (secondLength < secondMinimum)
+                {
+                    secondMinimum = secondLength;
+                }
+                if (thirdLength < thirdMinimum)
+                {
+                    thirdMinimum = thirdLength;
+                }
+            }
+
+            void AddEdges()
+            {
                 if (endY == roundedCircumference / 4 * 3)
                 {
                     Circumference = circumference;
                 }
                 if (endY != 0.0)
                 {
-                    ix = otherDrwList.Add(new Line(startY, startX, 0.0 - firstLength + firstMinimum, endY, 2));
-                    _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = secondDrwList.Add(new Line(secondStartX, startX, 0.0 - secondLength + secondMinimum, endY, 3));
-                    _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-                    ix = thirdDrwList.Add(new Line(thirdStartX, startX, 0.0 - thirdLength + thirdMinimum, endY, 4));
-                    _ = thirdObjIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(otherDrwList, otherObjIdentifier, new Line(startY, startX, 0.0 - firstLength + firstMinimum, endY, 2));
+                    AddLine(secondDrwList, secondObjIdentifier, new Line(secondStartX, startX, 0.0 - secondLength + secondMinimum, endY, 3));
+                    AddLine(thirdDrwList, thirdObjIdentifier, new Line(thirdStartX, startX, 0.0 - thirdLength + thirdMinimum, endY, 4));
                 }
                 startX = endY;
                 startY = 0.0 - firstLength + firstMinimum;
                 secondStartX = 0.0 - secondLength + secondMinimum;
                 thirdStartX = 0.0 - thirdLength + thirdMinimum;
             }
-            ix = otherDrwList.Add(new Line(0.0 - firstFinal + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - l1 + firstMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l1 + firstMinimum, 0.0, 0));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = otherDrwList.Add(new Line(0.0 - l1 + firstMinimum, 0.0, 0.0 - firstInitial + firstMinimum, 0.0, 1));
-            _ = otherObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0 - secondFinal + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 1));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0 - l2 + secondMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l2 + secondMinimum, 0.0, 0));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = secondDrwList.Add(new Line(0.0 - l2 + secondMinimum, 0.0, 0.0 - secondInitial + secondMinimum, 0.0, 1));
-            _ = secondObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = thirdDrwList.Add(new Line(0.0 - thirdFinal + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 1));
-            _ = thirdObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = thirdDrwList.Add(new Line(0.0 - l3 + thirdMinimum, Math.PI * 2.0 * innerRadius, 0.0 - l3 + thirdMinimum, 0.0, 0));
-            _ = thirdObjIdentifier.Add(new DrawingObject(2, ix));
-            ix = thirdDrwList.Add(new Line(0.0 - l3 + thirdMinimum, 0.0, 0.0 - thirdInitial + thirdMinimum, 0.0, 1));
-            _ = thirdObjIdentifier.Add(new DrawingObject(2, ix));
         }
 
         public static void CalculateAxialConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, ArrayList[] lines, ArrayList[] indices)
@@ -932,7 +812,6 @@ namespace SteelsFab.Pipe.Geometry
             double startX = 0.0;
             double startY = 0.0;
             double wrappedPosition = 0.0;
-            int firstLineIndex;
             int hasWrapped = 0;
             int crossingState = 0;
             double degreesToRadians = 0.0174532925;
@@ -988,8 +867,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (endY != -1.0 * arcLimit && crossingState == 0)
                     {
-                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
                     startY = wrappedPosition;
@@ -1024,8 +902,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (crossingState == 0)
                     {
-                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
                     startY = wrappedPosition;
@@ -1035,8 +912,7 @@ namespace SteelsFab.Pipe.Geometry
                 sectionDepth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (outerChord * outerChord)));
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(firstComplement * degreesToRadians)) - (1.0 / Math.Cos(firstComplement * degreesToRadians) * sectionDepth);
                 wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
-                firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 1));
                 arcLimit = num * Math.Atan(secondBranchRadius / num / Math.Sqrt(1.0 - (secondBranchRadius / num * (secondBranchRadius / num))));
                 for (endY = -1.0 * arcLimit; endY <= arcLimit; endY++)
                 {
@@ -1067,8 +943,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (endY != -1.0 * arcLimit && crossingState == 0)
                     {
-                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
                     startY = wrappedPosition;
@@ -1103,8 +978,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (crossingState == 0)
                     {
-                        firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                        _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                        AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
                     }
                     startX = circumference - expertPipes.offsetlengthK;
                     startY = wrappedPosition;
@@ -1114,16 +988,11 @@ namespace SteelsFab.Pipe.Geometry
                 sectionDepth = Math.Sqrt(Math.Abs((secondBranchRadius * secondBranchRadius) - (outerChord * outerChord)));
                 circumference = (num * Math.Cos(endY / num) * Math.Tan(secondComplement * degreesToRadians)) - (1.0 / Math.Cos(secondComplement * degreesToRadians) * sectionDepth);
                 wrappedPosition = (!(endY + halfCircumference + radialOffset > Math.PI * 2.0 * num)) ? (endY + halfCircumference + radialOffset) : (endY + halfCircumference + radialOffset - (Math.PI * 2.0 * num));
-                firstLineIndex = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
-                firstLineIndex = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
-                firstLineIndex = drwList[0].Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
-                firstLineIndex = drwList[0].Add(new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
-                firstLineIndex = drwList[0].Add(new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
-                _ = objIdentifier[0].Add(new DrawingObject(2, firstLineIndex));
+                AddLine(drwList[0], objIdentifier[0], new Line(startX, startY, circumference - expertPipes.offsetlengthK, wrappedPosition, 2));
+                AddLine(drwList[0], objIdentifier[0], new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
+                AddLine(drwList[0], objIdentifier[0], new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
+                AddLine(drwList[0], objIdentifier[0], new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
+                AddLine(drwList[0], objIdentifier[0], new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
                 double roundedCircumference = (int)(Math.PI * 2.0 * branchRadius);
                 int wholeCircumference = (int)roundedCircumference;
                 double shiftedOffset;
@@ -1163,8 +1032,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (endY != 0.0)
                     {
-                        firstLineIndex = drwList[i + 1].Add(new Line(startX, startY, circumference, endY));
-                        _ = objIdentifier[i + 1].Add(new DrawingObject(2, firstLineIndex));
+                        AddLine(drwList[i + 1], objIdentifier[i + 1], new Line(startX, startY, circumference, endY));
                     }
                     startY = endY;
                     startX = circumference;
@@ -1204,7 +1072,6 @@ namespace SteelsFab.Pipe.Geometry
             double sectionDepth;
             double arcStep;
             double arcLimit;
-            int ix;
             startY = 0.0;
             startX = 0.0;
             firstCutLength = 0.0;
@@ -1458,19 +1325,15 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                     {
-                        ix = lines[1].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 2));
-                        _ = indices[1].Add(new DrawingObject(2, ix));
+                        AddLine(lines[1], indices[1], new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 2));
                     }
                     startX = endY;
                     startY = 0.0 - thirdCurveLengths[pointIndex];
                     pointIndex++;
                 }
-                ix = lines[1].Add(new Line(0.0 - thirdCurveLengths[719], diameter * Math.PI, 0.0 - length, diameter * Math.PI, 1));
-                _ = indices[1].Add(new DrawingObject(2, ix));
-                ix = lines[1].Add(new Line(0.0 - length, diameter * Math.PI, 0.0 - length, 0.0, 2));
-                _ = indices[1].Add(new DrawingObject(2, ix));
-                ix = lines[1].Add(new Line(0.0 - length, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
-                _ = indices[1].Add(new DrawingObject(2, ix));
+                AddLine(lines[1], indices[1], new Line(0.0 - thirdCurveLengths[719], diameter * Math.PI, 0.0 - length, diameter * Math.PI, 1));
+                AddLine(lines[1], indices[1], new Line(0.0 - length, diameter * Math.PI, 0.0 - length, 0.0, 2));
+                AddLine(lines[1], indices[1], new Line(0.0 - length, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
             }
             if (secondDiameter > 0.0)
             {
@@ -1705,19 +1568,15 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                     {
-                        ix = lines[3].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 4));
-                        _ = indices[3].Add(new DrawingObject(2, ix));
+                        AddLine(lines[3], indices[3], new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 4));
                     }
                     startX = endY;
                     startY = 0.0 - thirdCurveLengths[pointIndex];
                     pointIndex++;
                 }
-                ix = lines[3].Add(new Line(0.0 - thirdCurveLengths[719], secondDiameter * Math.PI, 0.0 - secondLength, secondDiameter * Math.PI, 1));
-                _ = indices[3].Add(new DrawingObject(2, ix));
-                ix = lines[3].Add(new Line(0.0 - secondLength, secondDiameter * Math.PI, 0.0 - secondLength, 0.0, 4));
-                _ = indices[3].Add(new DrawingObject(2, ix));
-                ix = lines[3].Add(new Line(0.0 - secondLength, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
-                _ = indices[3].Add(new DrawingObject(2, ix));
+                AddLine(lines[3], indices[3], new Line(0.0 - thirdCurveLengths[719], secondDiameter * Math.PI, 0.0 - secondLength, secondDiameter * Math.PI, 1));
+                AddLine(lines[3], indices[3], new Line(0.0 - secondLength, secondDiameter * Math.PI, 0.0 - secondLength, 0.0, 4));
+                AddLine(lines[3], indices[3], new Line(0.0 - secondLength, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
             }
             if (!(otherDiameter > 0.0))
             {
@@ -1954,19 +1813,15 @@ namespace SteelsFab.Pipe.Geometry
             {
                 if (endY != 0.0 && thirdCurveLengths[pointIndex] > -1.0)
                 {
-                    ix = lines[2].Add(new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 3));
-                    _ = indices[2].Add(new DrawingObject(2, ix));
+                    AddLine(lines[2], indices[2], new Line(startY, startX, 0.0 - thirdCurveLengths[pointIndex], endY, 3));
                 }
                 startX = endY;
                 startY = 0.0 - thirdCurveLengths[pointIndex];
                 pointIndex++;
             }
-            ix = lines[2].Add(new Line(0.0 - thirdCurveLengths[719], otherDiameter * Math.PI, 0.0 - otherLength, otherDiameter * Math.PI, 1));
-            _ = indices[2].Add(new DrawingObject(2, ix));
-            ix = lines[2].Add(new Line(0.0 - otherLength, otherDiameter * Math.PI, 0.0 - otherLength, 0.0, 3));
-            _ = indices[2].Add(new DrawingObject(2, ix));
-            ix = lines[2].Add(new Line(0.0 - otherLength, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
-            _ = indices[2].Add(new DrawingObject(2, ix));
+            AddLine(lines[2], indices[2], new Line(0.0 - thirdCurveLengths[719], otherDiameter * Math.PI, 0.0 - otherLength, otherDiameter * Math.PI, 1));
+            AddLine(lines[2], indices[2], new Line(0.0 - otherLength, otherDiameter * Math.PI, 0.0 - otherLength, 0.0, 3));
+            AddLine(lines[2], indices[2], new Line(0.0 - otherLength, 0.0, 0.0 - thirdCurveLengths[0], 0.0, 1));
         }
 
         public static void CalculateMultiPipeConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, double otherDiameter, double otherAngle, ArrayList[] lines, ArrayList[] indices)
