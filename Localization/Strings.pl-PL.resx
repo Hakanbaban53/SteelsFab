@@ -1475,9 +1475,6 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Sprawdź kąt kolana, długości, promień gięcia i liczbę odcinków pośrednich od 1 do 64.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Sprawdź kąty odgałęzień.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Sprawdź średnicę.</value>
   </data>

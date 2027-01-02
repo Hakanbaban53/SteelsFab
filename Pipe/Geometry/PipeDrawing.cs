@@ -114,7 +114,6 @@ namespace SteelsFab.Pipe.Geometry
                 1 or 5 or 6 or 7 => 2,
                 2 or 12 => 1,
                 3 or 4 => 3,
-                8 => 4,
                 9 => radialBranches.Count + 1,
                 10 => expertBranches.Count + 1,
                 _ => 0
@@ -171,14 +170,6 @@ namespace SteelsFab.Pipe.Geometry
                         calculator.CalculatePipeOnFlatSurface(values[1], values[2], values[3], geometry[0], indices[0], geometry[1], indices[1]);
                         break;
                     }
-                case 8:
-                    if (values[2] <= 0 || values[3] <= 0 || values[4] <= 0 || values[2] == values[3])
-                    {
-                        return new PipeDrawingResult(2, PipeText("CheckTheBranchAngles"));
-                    }
-                    calculator.CalculateThreeBranchConnection(values[1], values[10], values[11], values[2], values[3], values[4], values[5], values[6],
-                        values[7], values[8], values[9], geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2], geometry[3], indices[3]);
-                    break;
                 case 9:
                     PipeCalculations.CalculateVesselWithRadialBranches(values[1], values[2], values[16], radialBranches, geometry, indices);
                     break;

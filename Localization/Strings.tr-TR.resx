@@ -1479,9 +1479,6 @@
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Açıyı, 1–64 ara parça sayısını, boyları ve dirsek yarıçapını kontrol edin.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Açıları kontrol edin.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Çapı kontrol edin.</value>
   </data>

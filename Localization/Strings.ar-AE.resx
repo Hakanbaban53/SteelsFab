@@ -1274,9 +1274,6 @@
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>تحقّق من زاوية الكوع والأطوال ونصف قطر الانحناء، ومن أن عدد المقاطع الوسطى بين 1 و64.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>تحقّق من زوايا الفروع.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>تحقّق من القطر.</value>
   </data>

@@ -1664,9 +1664,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Check the bend angle, 1–64 middle sections, lengths, and bend radius.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Check the branch angles.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Check the diameter.</value>
   </data>

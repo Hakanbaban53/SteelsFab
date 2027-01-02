@@ -1286,9 +1286,6 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Compruebe el ángulo, las longitudes, el radio del codo y que haya entre 1 y 64 tramos intermedios.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Compruebe los ángulos de los ramales.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Compruebe el diámetro.</value>
   </data>

@@ -1478,9 +1478,6 @@
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Проверьте угол, длины, радиус гиба и число промежуточных секций от 1 до 64.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Проверьте углы ответвлений.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Проверьте диаметр.</value>
   </data>

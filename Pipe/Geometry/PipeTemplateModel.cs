@@ -40,13 +40,6 @@ namespace SteelsFab.Pipe.Geometry
                         PipePreviewPart pipe = Tube(Vector3.Zero, contact, radius, 1, endPlane: plane);
                         return [PipePreviewPart.SurfaceAround(pipe, contact, plane), pipe];
                     }
-                case 8:
-                    return RadialAssembly(radius, values[8] + values[9],
-                    [
-                        (values[10], values[5], values[8], values[2], 0.0),
-                        (values[10], values[6], values[8], values[3], 0.0),
-                        (values[10], values[7], values[8], values[4], 0.0)
-                    ]);
                 case 9:
                     return RadialVessel(values[1] * .5, values[2], radial);
                 case 10:

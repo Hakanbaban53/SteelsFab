@@ -1286,9 +1286,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Verifique o ângulo, os comprimentos, o raio do cotovelo e os 1–64 segmentos intermédios.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Verifique os ângulos dos ramais.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Verifique o diâmetro.</value>
   </data>

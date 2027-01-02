@@ -1469,9 +1469,6 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Ellenőrizze a könyök szögét, a hosszokat, a sugarat és az 1–64 közbenső szakaszt.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Ellenőrizze az ágak szögeit.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Ellenőrizze az átmérőt.</value>
   </data>

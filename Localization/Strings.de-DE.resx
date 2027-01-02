@@ -1467,9 +1467,6 @@
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Prüfen Sie Bogenwinkel, Längen, Biegeradius und die Anzahl der 1–64 Mittelstücke.</value>
   </data>
-  <data name="Pipe.CheckTheBranchAngles" xml:space="preserve">
-    <value>Prüfen Sie die Abzweigwinkel.</value>
-  </data>
   <data name="Pipe.CheckTheDiameter" xml:space="preserve">
     <value>Prüfen Sie den Durchmesser.</value>
   </data>
